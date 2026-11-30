@@ -12,7 +12,7 @@ Geprüft vom Lead-Agenten. Belege: Befehle + Ausgaben stehen in `ai-log/00-lead.
 | GPU | NVIDIA RTX 5060 Ti auf dem Server | `nvidia-smi -L` – evtl. für schnelleres Headless-Rendering nutzbar |
 | Video | ffmpeg 8.0.1 | Trailer-Schnitt, Encoding 1080p |
 | Git | git 2.53, gh 2.106 | Repo lokal angelegt |
-| Testseite | Port 18104 (`$HH_PREVIEW_PORT`) | `vite preview --host 127.0.0.1 --port 18104` |
+| Testseite | HydraHive-Testseite, Port 18104 (`$HH_PREVIEW_PORT`) | **Kanal für alle Meilenstein-Vorschauen.** Läuft (HTTP 200). Später: `vite preview --host 127.0.0.1 --port 18104` auf den Build. |
 | Bilder | `generate_image` (OpenRouter: gpt-5-image(-mini), gemini-2.5-flash-image, gemini-3-pro-image), `plugin__minimax-creator__image` | Texturen, Plakate, Ladegrafik, Titel |
 | 3D | `image_to_3d` (+ `image_to_3d_status`) → .glb | Bild → GLB, z. B. Nikolaus/Rentier/Schneemann als Ergänzung zur prozeduralen Geometrie |
 | Musik | `generate_music` (Lyria 3 Pro/Clip), `openai/gpt-audio` | gemeinfreie Melodien arrangieren lassen; Alternative: selbst per Web Audio/Code synthetisieren (100 % nachweisbar) |
@@ -25,7 +25,7 @@ Geprüft vom Lead-Agenten. Belege: Befehle + Ausgaben stehen in `ai-log/00-lead.
 ## Fehlt / Blocker ❌ (braucht den Auftraggeber)
 | Was | Warum nötig | Status |
 |---|---|---|
-| **GitHub-Token für das Projekt** (`GH_TOKEN` ist **nicht** gesetzt) + Ziel-Repo | Abnahme L2: öffentlicher Deploy-Link über GitHub Pages | **offen** – alternativ itch.io-Zugang (Butler/API-Key) oder Upload durch den Auftraggeber |
+| Öffentlicher Deploy-Link (GitHub Pages / itch.io) | Abnahme L2 | **zurückgestellt** (Entscheid Auftraggeber 01.12.): Vorschauen laufen über die HydraHive-Testseite (Port 18104, „Testseite öffnen“). Für die Discord-Abgabe ggf. später klären. |
 | Discord-Post | Abgabe selbst | macht der Auftraggeber; wir liefern `media/POST.md` + Screenshots + Trailer |
 | Test auf echten Browsern (Firefox/Safari, Mittelklasse-Laptop) | Abnahme „60 FPS“, Zielbrowser | Server testet nur Headless-Chromium mit Software-GL → FPS-Werte dort nicht aussagekräftig. Bitte kurzer Gegentest durch den Auftraggeber. |
 

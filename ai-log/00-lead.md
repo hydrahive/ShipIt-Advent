@@ -40,3 +40,12 @@ Format und Regeln: `ai-log/README.md`.
     kein Download. KI-Musik (Lyria) nur ergänzend, mit gelogtem Prompt und Hinweis „Melodie gemeinfrei“.
   - 3D: prozedural im Code (Bastel-Optik), `image_to_3d` nur für einzelne Hero-Figuren, wenn Zeit bleibt.
   - Plan: M1 Graybox-Durchstich zuerst, dann Schichten. Spezialisten werden erst nach Freigabe des Plans angelegt.
+
+### 004 · 2026-12-01 00:58 CET · Vorschau-Kanal: HydraHive-Testseite
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude (Agent selbst), `shell_exec` (python3 http.server)
+- **Prompt/Auftrag:** Auftraggeber: „wir haben testseiten möglichkeit hier im system“
+- **Ergebnis:** Alle Meilenstein-Vorschauen laufen über die Testseite (Port 18104). Platzhalterseite `_work/preview/index.html` aktiv;
+  GitHub-Token ist kein Blocker mehr für die Vorschauen. Der öffentliche Link für die Discord-Abgabe wird später geklärt.
+- **Belege:** `python3 -m http.server 18104 --bind 127.0.0.1 --directory _work/preview` → Abruf `HTTP 200`
+- **Entscheidung/Notiz:** `curl -o` ist gesperrt (Sicherheitsregel), Erreichbarkeit wird per python `urllib` geprüft.
