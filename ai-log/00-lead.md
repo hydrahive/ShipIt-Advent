@@ -1,0 +1,42 @@
+# KI-Log: Lead/Architekt
+
+Agent: Projekt-Agent „SHIP-IT-Projekt“ (HydraHive2, Modell: Claude von Anthropic, Rolle Lead/Architekt).
+Format und Regeln: `ai-log/README.md`.
+
+### 001 · 2026-12-01 00:49 CET · Auftrag erhalten und wörtlich notiert
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude (Agent selbst), `file_write`
+- **Prompt/Auftrag:** Originalauftrag „Die Schneekugel“ + Infografik `aufgabe1.png`, Zusatz: „bitte den auftrag erst notieren wir benötigen genaue logfiles für alles“
+- **Ergebnis:** `docs/AUFTRAG.md` (Auftrag wörtlich + Eckdaten der Infografik), Infografik nach `docs/wettbewerb-aufgabe1.png` kopiert
+- **Belege:** sha256 Infografik `38c1435b0e6804b4cf7e15af74b93aebbb4a634eec1b963d1dbdf2936a0b01fe`
+
+### 002 · 2026-12-01 00:50 CET · Werkzeug-Bestandsaufnahme
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** `shell_exec`, `find_tools`, `find_skills`, `atelier_models`, `list_specialists`
+- **Prompt/Auftrag:** „schaue was du alles an werkzeugen zur verfügung hast und welche tools du noch benötigst“
+- **Ergebnis:** `docs/WERKZEUGE.md`. Kurzfassung: Node 22 / npm 10, lokales npm-Install OK (Cache nach /tmp), three 0.187.0, vite 8.4.0,
+  Playwright-Chromium 156 headless mit WebGL2, ffmpeg 8, git/gh, Bild-/3D-/Musik-/Video-/Sprach-Generatoren vorhanden.
+  Fehlt: GitHub-Token (Deploy), Test auf echter Hardware/Firefox/Safari.
+- **Belege (Ausgaben-Auszüge):**
+  - `node v22.23.5`, `npm 10.9.9`, `ffmpeg 8.0.1`, `git 2.53.0`, `gh 2.106.0`, `HH_PREVIEW_PORT=18104`, `kein GH_TOKEN`
+  - `npm view three version` → `0.187.0`; `npm view vite version` → `8.4.0` (mit `npm_config_cache=/tmp/npmcache-shipit`; ohne: `EROFS` auf ~/.npm)
+  - Probe-Install in `/tmp/shipit-probe`: `added 18 packages in 4s` (three, vite, typescript) – Ordner danach gelöscht
+  - Playwright-Probe: `webgl2: true version: 156.0.8078.4`
+  - `nvidia-smi -L` → `NVIDIA GeForce RTX 5060 Ti`
+  - Gesperrt (Sicherheitsregel): `npm -g`, direkter Aufruf der Chrome-Binary → nur über Playwright nutzen
+  - Musikmodelle (`atelier_models audio`): google/lyria-3-clip-preview, google/lyria-3-pro-preview, openai/gpt-audio, openai/gpt-audio-mini
+  - Spezialisten im Projekt: 0
+
+### 003 · 2026-12-01 00:52 CET · Projektstruktur, Zieldokument, Log-System
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude (Agent selbst), `file_write`, git
+- **Prompt/Auftrag:** Struktur für genaue Logfiles anlegen
+- **Ergebnis:** Repo `schneekugel/` (git, Branch main) mit `docs/AUFTRAG.md`, `docs/ZIEL.md` (Abnahme-Punkte T1–T5, S1–S4, U1–U2,
+  W1–W7, A1–A2, H1–H6, C1–C5, L1–L5 + Meilensteine), `docs/WERKZEUGE.md`, `ai-log/README.md` (Log-Format, Asset-Register),
+  `scripts/ailog.sh` (Helfer), `docs/STATUS.md`
+- **Belege:** erster Commit, siehe `git log`
+- **Entscheidung/Notiz:**
+  - Musik: bevorzugt selbst per Code (Web Audio, Noten der gemeinfreien Melodien) arrangiert → Herkunft lückenlos belegbar,
+    kein Download. KI-Musik (Lyria) nur ergänzend, mit gelogtem Prompt und Hinweis „Melodie gemeinfrei“.
+  - 3D: prozedural im Code (Bastel-Optik), `image_to_3d` nur für einzelne Hero-Figuren, wenn Zeit bleibt.
+  - Plan: M1 Graybox-Durchstich zuerst, dann Schichten. Spezialisten werden erst nach Freigabe des Plans angelegt.
