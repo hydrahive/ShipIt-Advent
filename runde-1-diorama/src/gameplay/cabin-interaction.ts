@@ -71,7 +71,7 @@ export function createCabinInteraction(ctx: Ctx, cabin: CabinApi, seat: ReturnTy
       if (state.current !== 'desk' || !Object.hasOwn(anchorKeys, id)) return;
       seat.aimAt(cabin.root.localToWorld(cabin.anchors[anchorKeys[id]].clone()));
     },
-    snapshot: () => ({ target, lean, progress, fire, fireLevel: cabin.controls.fireLevel(), lamp, candle, hasShaken,
+    snapshot: () => ({ yaw: seat.yaw, target, lean, progress, fire, fireLevel: cabin.controls.fireLevel(), lamp, candle, hasShaken,
       anchors: Object.fromEntries(Object.entries(anchorKeys).map(([id, key]) => [id, cabin.root.localToWorld(cabin.anchors[key].clone()).toArray()])) }),
     update(dt: number) {
       if (state.current !== 'desk') return;
@@ -88,7 +88,7 @@ export function createCabinInteraction(ctx: Ctx, cabin: CabinApi, seat: ReturnTy
         camera.position.lerp(approach, k); camera.lookAt(view.lerp(outside, k));
         actions.hint('Klicken oder Esc: Zurück zum Schreibtisch'); target = null; return;
       }
-      target = seat.dragging ? null : pick(hover) ?? (hover ? pick(null) : null);
+      target = seat.dragging ? null : pick(hover);
       if (!target) { actions.hint(null); return; }
       cabin.root.localToWorld(position.copy(cabin.anchors[anchorKeys[target]])).project(camera);
       glint.set(position.x, position.y); actions.hint(labels()[target], glint);

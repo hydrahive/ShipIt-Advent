@@ -68,6 +68,7 @@ export function createCabinCamera(ctx: Ctx, frame: Object3D, globeCenter: Vector
     },
     onTap(handler: typeof tapHandler) { tapHandler = handler; },
     get dragging() { return gesture?.dragged ?? false; },
+    get yaw() { return yaw; },
     update(dt: number, t: number) {
       yaw = MathUtils.damp(yaw, goalYaw, 13, dt); pitch = MathUtils.damp(pitch, goalPitch, 13, dt);
       // Shift both angles together to preserve the slew across every revolution.

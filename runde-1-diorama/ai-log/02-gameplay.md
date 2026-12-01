@@ -225,3 +225,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 052: Hütten-Kamera
 - **Ergebnis:** Ein Raycast auf CabinApi-Ziele zeigt den Hinweis und einen projizierten Lichtpunkt. Kamin blendet im Teststub einen warmen Lichtschein und Knistern ein; Fensterfahrt dauert 1,2 s. Kerze und Lampenlicht schalten über Controls. Erster Kugel-Klick schüttelt, der nächste startet den Einflug. Start und Schütteln behalten ihre Buttons.
 - **Belege:** npm run typecheck grün; Debug-Snapshot und Test-Zielführung nur unter ?debug.
+
+### 033 · 2026-12-01 15:42 CET · Sitzsteuerung und Blickaktionen per Browser geprüft
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 052: Hütten-Kamera
+- **Ergebnis:** Playwright prüft über 360° gedämpften Maus-Drag, Touch, Pitch-Grenzen, Atmung und getrennte Klicks. Alle fünf Ziele, beide Fenster-Rückwege, Kugel-Einflug, Sitzpose nach Rückflug und die bisherigen UI-Buttons sind getestet. Der Hinweis folgt beim Hover ausschließlich dem Mausstrahl; ohne Mausposition gilt die Bildmitte.
+- **Belege:** tests/cabin.mjs grün, 0 Konsolen-/Seiten-/HTTP-Fehler. _work/huette-kamera/{cabin.log,01-hinweis.png,02-fenster-lehnen.png}.
