@@ -89,7 +89,7 @@ try {
     await tick(32); assert.equal((await cabin()).target, id);
   }
   async function click() { await page.mouse.click(...center); await tick(); }
-  async function screenshot(name) { await tick(1, true); await page.screenshot({path: join(out, `${name}.png`)}); }
+  async function screenshot(name) { await tick(1, true); await page.screenshot({path: join(out, `${name}.png`), animations: "disabled"}); }
   await aim('fire'); assert.match(await hint.textContent(), /Kamin löschen/);
   await screenshot('01-hinweis');
   // Hütte blendet weich (Zeitkonstante 2,7/s, ~1,5 s laut Auftrag) → 2 s Spielzeit warten.
@@ -99,6 +99,27 @@ try {
   await click(); assert.equal((await cabin()).candle, true);
   await aim('lamp'); await click(); assert.equal((await cabin()).lamp, false);
   await click(); assert.equal((await cabin()).lamp, true);
+  const scroll = page.getByRole('dialog', { name: 'Lieber Weihnachtsmann …' });
+  await aim('wish'); assert.equal(await hint.textContent(), 'Wunschzettel lesen');
+  await click(); await scroll.waitFor();
+  assert.match(await scroll.textContent(), /Frohe Weihnachten aus der Schneekugel/);
+  await screenshot('schriftrolle-desktop');
+  await page.keyboard.press('Escape'); await scroll.waitFor({ state: 'hidden' });
+  assert.equal((await snapshot()).lock, false);
+  assert.equal(await page.evaluate(() => window.__SHIPIT__.state()), 'desk');
+  await click(); await scroll.getByRole('button', { name: 'Schriftrolle schließen' }).click();
+  await scroll.waitFor({ state: 'hidden' });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await tick(2);
+  await page.touchscreen.tap(195, 422); await scroll.waitFor();
+  await screenshot('schriftrolle-handy-hoch');
+  const box = await scroll.boundingBox();
+  assert.ok(box.x >= 0 && box.x + box.width <= 390 && box.y + box.height <= 844);
+  await page.touchscreen.tap(6, 6); await scroll.waitFor({ state: 'hidden' });
+  await page.setViewportSize({ width: 1100, height: 620 });
+  console.log('Schriftrolle OK · Mausklick, Tap, Schließknopf, Esc und Tap daneben');
+
   await aim('window'); const before = await snapshot();
   await click(); await tick(10); assert.ok((await cabin()).progress > .3 && (await cabin()).progress < .7);
   await tick(15); assert.equal((await cabin()).progress, 1);
