@@ -244,3 +244,24 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 033 · F1/F4/F5, R4/W4/W5; 0c81d13, f744d67, a086ab6
 - **Ergebnis:** F1: auf beiden Flanken konsistente Fellzeichnung, keine großen Schmierstellen oder nackte Flächen. F4: Beugung in beiden Gespann- und NPC-Phasen sichtbar, keine auffälligen Defekte. F5: Arme hängen neben den Hüften, wechselnder Armschwung, klar sichtbares Winken. Build/Typcheck grün; E2E, NPC, FX nacheinander bei Startlast 11,76 / 11,17 / 11,45 grün; zusätzlicher E2E mit Strg (Startlast 11,55) grün. 134 Draw Calls maximal im Spiel, 20 in den Figurenproben; alle vier Hufanker verändern sich. R4 bleibt für die vier unveränderten Ersatztypen unvollständig.
 - **Belege:** _work/realismus/figuren-n8/{F1-Profil,F4-Zyklus,F5-Arme}.png, {capture,e2e,e2e-strg,npc,fx}.log; dist 6.248.888 Byte; Vorschau 18248, 18104 belegt und unverändert.
+
+### 031 · 2026-12-01 03:43 CET · Realismus: Start Etappe 1c
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 035: Kuppelblick und Produktfoto-Nachweis ohne DOF.
+- **Ergebnis:** Desk bleibt im Dorf sichtbar; Kamera-Ferne 1800. Kein Sternenhimmel-Mesh. FrontSide-Fallback wird innen verworfen; oberhalb des Fensters endet das Zimmer offen. Tisch und Kerze liegen unter der Geländeebene und brauchen eine optische Approximation.
+- **Belege:** src/core/app.ts:126–127; src/gameplay/desk.ts:47; src/world/globe.ts:25–37; src/world/desk.ts:19–30.
+
+### 032 · 2026-12-01 03:47 CET · Realismus: Innenfläche zeigt den Raum statt Hintergrundfarbe
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + Gemini 2.5 Flash
+- **Prompt/Auftrag:** H5: Zimmer von innen sichtbar machen, ohne Schärfentiefe und ohne zweiten Geometriepass pro Frame.
+- **Ergebnis:** BackSide auf vorhandener Kugel, einmalige Cubemap des echten Zimmers aus angehobener Perspektive. Versuch 1: durch starke Mip-Unschärfe nur Farbbänder; Versuch 2: weniger Blur, niedrigerer scheinbarer Horizont und Blickwinkel machen Tisch, Kerze und Fenster erkennbar. Außenglas unverändert.
+- **Belege:** src/world/globeInterior.ts; _work/realismus/kugel-1c/Versuch-1-Ego.png und Dorf-Kuppel-{Ego,3rd}.png.
+
+### 033 · 2026-12-01 03:50 CET · Realismus: H5-Abnahme und Produktfoto-Nachweis
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + Gemini 2.5 Flash
+- **Prompt/Auftrag:** Auftrag 035 prüfen: Kamera-Blick von innen, Produktfoto, Draw Calls und Regressionssuiten.
+- **Ergebnis:** H5 anhand Ego- und Verfolgeraufnahme belegt. Frontal 7/10, Schreibtisch 6/10, Dorf/Nikolaus je 2/10; vollständiges R9 offen. E2E und FX sequentiell unter Last 12 gestartet, Exit 0; Dorf 68/103/102, Spitze 133, Build 6.670.864 Bytes. Preview-PID beendet, Port frei.
+- **Belege:** Feature 4b71317; _work/realismus/kugel-1c/{bildanalyse.md,e2e.log,fx.log,server-cleanup.log}.
