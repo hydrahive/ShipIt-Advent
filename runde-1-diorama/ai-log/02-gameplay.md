@@ -141,3 +141,38 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 034: Schlitten-Maussteuerung
 - **Ergebnis:** Der neue Playwright-Test prüft vier Rentiere, Maus-X/Y, W-Start, Abfangen und Landen ohne Vertikaltasten, Space/Strg und E. E2E und M2 fliegen mit Maus-Pitch und bremsen per S; der Dachstern-Anflug führt Kurs und Höhe pro Frame nach. Zwei anfängliche Stern-Anflüge verfehlten den Stern wegen Drehbegrenzung bzw. Aufschwingen; die Nachführung korrigiert beides. Maus-Pitch im Stand wird bis zum Start gespeichert (Reset nur beim Aufsetzen). Zwei Läufe wegen Last ≥12 nicht gestartet; erfolgreiche Läufe nacheinander. Keine Änderungen an World oder parallelen Modulen.
 - **Belege:** Implementierung a51e4a5, 496ca68, 08e77b3. Build inkl. tsc grün. Schlitten OK (Last 11,17; 32–72 Draw Calls; 6,23 m Steigflug, 1,19 m Höhenverlust, 0,000 m Bodenabstand). E2E OK inkl. Pointer Lock (Last 11,25; 4–127 Draw Calls; Umlenkung 52,57 m). Gameplay M2 OK inkl. Dachstern und HUD 12/12 (Last 11,93; 3–90 Draw Calls). Alle drei ohne Konsolen-, Seiten- oder HTTP-Fehler. Logs/Screenshots: shipitgithub/_work/gameplay/schlitten-maus/.
+
+### 021 · 2026-12-01 06:16 CET · GPU-Linkfehler auf RTX untersuchen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Briefing 044 gelesen; maximal sechs GPU-Läufe zur Eingrenzung.
+- **Ergebnis:** Objekt- und Programmzuordnung statt globaler Abschaltung der Schatten.
+- **Belege:** Basis ad728ea; vorhandene Abhängigkeiten lokal verlinkt; kein Download.
+
+### 022 · 2026-12-01 06:34 CET · Betroffene Fichtenschatten auf NVIDIA zugeordnet
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 044: sechs Eingrenzungsläufe auf RTX 5060 Ti.
+- **Ergebnis:** Draw-Trace ordnet die Programme der Dorfbaumkrone und den Waldinstanzen zu. FrontSide, RGBA-Packing, nativer Three-Fehlerhook, deaktivierter Post-FX und Startframe ohne Schatten beseitigen den Fehler nicht. Bei separatem Depth-Packing treten zusätzliche Links an den Stämmen auf; Chromium meldet außerdem GPU state invalid nach WaitForGetOffsetInRange. Die tiefere Ursache ist damit nicht bewiesen.
+- **Belege:** src/world/spruce.ts:25; src/world/village.ts:140 und :214–219. _work/qa/fps-gpu/044/{vorher,frontside,rgba,native,ohne-postfx,warmup}.log.
+
+### 023 · 2026-12-01 06:34 CET · GPU-Fixkandidat verworfen, sechs Suiten geprüft
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 044: Verifikation und Übergabe.
+- **Ergebnis:** Einmaliges Synchronisieren der GPU nach dem Upload der beiden Kronen-Geometrien vor dem ersten Schatten-Draw beseitigt die Linkfehler nicht. Experiment zurückgenommen. Keine Änderung der Weltoptik oder der Schattenparameter im Branch. Eigene Preview-Prozesse beendet; kein Merge/Push.
+- **Belege:** RTX: erster Frame 3313 ms, 2 LINKFAIL + 2 Three-Konsolenfehler. Fixkandidat: ebenso 2 LINKFAIL, Mittel 175,7/173,5/166,4 FPS. Auf dem Diagnose-Branch Build und e2e, npc, gameplay-m2, fx, audio-ingame und sleigh grün; Logs und Screenshots unter _work/qa/fps-gpu/044/. T3 im NVIDIA-Pfad nicht erfüllt.
+
+### 024 · 2026-12-01 06:42 CET · 044b: vollständige GPU-Shader gesichert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Briefing 044b gelesen; GLSL und Positionsarrays am ursprünglichen Fehler sichern.
+- **Ergebnis:** Hook speichert Shader-Typ und Quelle bereits bei WebGL-Einreichung. Der Treiber liefert nach dem Fehlschlag keinen gültigen Typ. Beide Quellenpaare vollständig; Positionsarrays beider Kronen exportiert.
+- **Belege:** 044b/vorher.log: 45/46 LINKFAIL, 3287 ms, 166,5/165,6/166,4 FPS Mittel. fail-{45,46}-{v,f}.glsl und crowns.json in _work/qa/fps-gpu/044b/.
+
+### 025 · 2026-12-01 06:44 CET · 044b: Minimal-Repro trennt Shadertext vom Spielzustand
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Reines Three.js mit PCF und separatem Kontext je Variante, dazu direkter Replay der gesicherten GLSL-Quellen.
+- **Ergebnis:** Alle neun Varianten linken auf beiden Backends fehlerfrei. Isolierter Shadertext, DoubleSide und Positionsgeometrie mit Instancing genügen nicht zur Reproduktion.
+- **Belege:** GPU_CAPTURE_DIR=… node tests/tools/gpu-repro.mjs; 044b/repro.log: 0 Fehler auf echter RTX 5060 Ti/Vulkan und SwiftShader.

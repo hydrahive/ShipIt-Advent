@@ -34,7 +34,7 @@ export function createApp(parent: HTMLElement) {
   renderer.outputColorSpace = SRGBColorSpace;
   parent.append(renderer.domElement);
   const scene = new Scene(); scene.background = new Color(0x0b1424);
-  scene.environment = studyEnvironment(renderer);
+  const studyEnv = studyEnvironment(renderer); let studyReady = false;
   scene.environmentIntensity = .66; // am Schreibtisch; im Dorf .30 (siehe state:change)
   const camera = new PerspectiveCamera(layout.DESK_CAMERA.fov, innerWidth / innerHeight, 1.3, 3200);
   camera.position.copy(layout.DESK_CAMERA.position);
@@ -88,7 +88,10 @@ export function createApp(parent: HTMLElement) {
   deskRoot.scale.setScalar(layout.DESK_SCALE);
   deskRoot.position.copy(center).addScaledVector(desk.anchors!.globeCenter, -layout.DESK_SCALE);
   deskRoot.add(desk.root);
+  // Glas und Kuppel lesen scene.environment beim Aufbau: kurz setzen, danach bis nach dem ersten Schattenpass lösen (Lead #050).
+  scene.environment = studyEnv;
   const globe = buildGlobe(quality.level, renderer, camera, scene, FEATURES.desk ? deskRoot : undefined);
+  scene.environment = null;
   const pivot = new Group(); pivot.position.copy(center); scene.add(pivot);
   villageRoot.position.copy(center).negate(); pivot.add(globe.root, villageRoot);
   villageRoot.add(village.root);
@@ -193,7 +196,17 @@ export function createApp(parent: HTMLElement) {
       followMoon(moon, moonFocus);
     }
     fx.update(dt, ms / 1000);
-    if (draw) { fx.render(dt); ui.update(); debugPanel.update(realDt); }
+    if (draw) {
+      if (!studyReady) {
+        // ANGLE/Vulkan (NVIDIA): Der erste Schattendurchlauf muss vor dem Anhängen der PMREM-Umgebung laufen,
+        // sonst scheitern zwei Depth-Programme der Tannenkronen beim Linken (Auftrag 044/044b, Lead #050).
+        // Beides läuft im selben Tick, vor dem ersten sichtbaren Frame.
+        fx.render(dt);
+        scene.environment = studyEnv;
+        studyReady = true;
+      }
+      fx.render(dt); ui.update(); debugPanel.update(realDt);
+    }
     input.endFrame();
   }
   if (!manualClock) {

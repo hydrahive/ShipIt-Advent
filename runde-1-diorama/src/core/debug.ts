@@ -12,6 +12,28 @@ export function createDebug(ctx: Ctx, parent: HTMLElement, controls: {
   step?(dt: number, draw?: boolean): void;
 }) {
   if (!ctx.debug) return { update(_dt: number) {} };
+  // Nur im expliziten GPU-Profil: laufenden Draw dem synchronen WebGL-Link zuordnen.
+  const gpu = Reflect.get(window, '__SHIPIT_GPU_TRACE__');
+  if (gpu) {
+    const renderer = ctx.renderer;
+    const render = renderer.renderBufferDirect.bind(renderer);
+    renderer.renderBufferDirect = (...args) => {
+      const [, , geometry, material, object] = args;
+      const path: string[] = [];
+      for (let node: typeof object | null = object; node; node = node.parent) path.unshift(node.name || node.type);
+      gpu.draw = { path: path.join('/'), id: object.id, geometry: geometry.type, material: material.name || material.type,
+        side: material.side, castShadow: object.castShadow };
+      try { return render(...args); } finally { gpu.draw = null; }
+    };
+    gpu.programs = () => renderer.info.programs?.map((p) => ({ id: p.id, name: p.name, usedTimes: p.usedTimes }));
+    if (gpu.native) renderer.debug.onShaderError = (gl, prog, vert, frag) => {
+      const shaders = [vert, frag];
+      console.error('LINKFAIL ' + JSON.stringify({ draw: gpu.draw, programs: gpu.programs(),
+        glError: gl.getError(), info: gl.getProgramInfoLog(prog), lost: gl.isContextLost(),
+        logs: shaders.map((s) => ({ compiled: gl.getShaderParameter(s, gl.COMPILE_STATUS), log: gl.getShaderInfoLog(s) })),
+        defines: shaders.map((s) => gl.getShaderSource(s)?.match(/^#define (?:DOUBLE_SIDED|USE_\w+|SHADOWMAP_TYPE_\w+|DEPTH_PACKING)\b[^\n]*/gm)) }));
+    };
+  }
   const log: { name: EventName; payload: unknown }[] = [];
   for (const name of eventNames) ctx.events.on(name, (payload) => {
     log.push({ name, payload }); if (log.length > 300) log.shift();
