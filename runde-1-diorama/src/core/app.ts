@@ -145,6 +145,7 @@ export function createApp(parent: HTMLElement) {
   if (debug) Object.assign(Reflect.get(window, '__SHIPIT__'), {
     ...(cabinInteraction && { cabin: cabinInteraction.snapshot, aimCabin: cabinInteraction.aim }),
     villageLife: life.debug,
+    deskFlight: flight.debugFlight,
     emitSnowballHit(targetId: string) {
       const position = houses.anchors[targetId];
       if (!targetId.startsWith('npc:') || !position) return false;

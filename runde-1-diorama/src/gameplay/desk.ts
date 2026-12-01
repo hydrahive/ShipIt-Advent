@@ -28,6 +28,7 @@ export function createDesk(ctx: Ctx, shaking: Object3D, playerPose: (pos: Vector
   const aim = new Vector3(), parallax = new Vector3();
   const outer = new Vector3(), ray = new Vector3();
   const seconds = () => ctx.features.transition ? LENS_SECONDS : LEGACY_SECONDS;
+  const startView = new Vector3();
   let wall = .72, elapsed = 0, crossed = false, rotation = 0, spring = 0;
   function findWall(entering: boolean) {
     outer.copy(entering ? start : end).sub(center);
@@ -49,7 +50,8 @@ export function createDesk(ctx: Ctx, shaking: Object3D, playerPose: (pos: Vector
       spring = rotation = 0; shaking.rotation.set(0, 0, 0);
       elapsed = 0; crossed = false;
       start.copy(camera.position);
-      camera.getWorldDirection(startAim).multiplyScalar(5).add(start);
+      camera.getWorldDirection(startView);
+      startAim.copy(startView).multiplyScalar(5).add(start);
       if (to === 'flyin') {
         if (!cabin) startAim.copy(deskAim);
         else camera.getWorldDirection(startAim).multiplyScalar(camera.position.distanceTo(center)).add(start);
@@ -103,6 +105,10 @@ export function createDesk(ctx: Ctx, shaking: Object3D, playerPose: (pos: Vector
     if (p === 1) state.go(entering ? 'village' : 'desk');
   }
   return {
+    debugFlight() {
+      return { elapsed, seconds: seconds(), wall, start: start.toArray(), end: end.toArray(),
+        startView: startView.toArray(), startAim: startAim.toArray() };
+    },
     skipFlyin() { if (state.current === 'flyin') { elapsed = seconds(); flight(0); } },
     update(dt: number, t: number) {
       if (state.current === 'flyin' || state.current === 'flyout') { flight(dt); return; }

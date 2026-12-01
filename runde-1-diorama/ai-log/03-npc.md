@@ -161,3 +161,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** 069 Punkt 3, ruhigeres Drehen
 - **Ergebnis:** Die E2E-Sitzprüfung misst relativ zur tatsächlichen Ruherichtung. Danach benötigte SwiftShader im Hüttenlauf mehr Wanduhrzeit für denselben Steigflug; nur das Wartebudget wurde erhöht. Nachprüfungen einzeln unter Sperre; keine Änderung an der Schlittensteuerung.
 - **Belege:** _work/npc/maus/{suiten,e2e,cabin,gameplay-m2,sleigh,build}.log; Startlast 0.29/13.75/5.56/11.06
+
+### 024 · 2026-12-01 22:58 CET · log(r1): Einflugstart mit beiden Mauswerten vermessen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/069-huette-fenster-baum-maus.md, Punkt 3
+- **Ergebnis:** Reproduzierbare Probe mit echter Sitzkamera und Einfluglogik: Der Drag ändert Startblick und Startziel, aber nicht Wandparameter (Schnitt auf Start–Ende) oder die 4,5-s-Uhr. Der Lead-Timeout nach exakt fünf Simulationssekunden ist damit nicht aus findWall erklärbar.
+- **Belege:** _work/npc/maus-einflug/{probe-input.mjs,startblick-vorher.log}; __SHIPIT__.deskFlight()
