@@ -950,3 +950,32 @@ Format und Regeln: `ai-log/README.md`.
   - `Screenshots/` ist leer. Die 3 Bilder liegen seit N7 umbenannt in `docs/ki-nachweis/` (`df16d28`), die STATUS-Frage war veraltet und ist jetzt geschlossen.
   - ki-nachweis/README um N9 ergänzt
   - A8 in GESPRAECH um den Stand der Nacht ergänzt (nur angehängt)
+
+### 052 · 2026-12-01 13:10 CET · N10–N12: große Welt, Schriftzug, Logo – Analyse und erste Welle (045a, 046, 047)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** analyze_image (openai/gpt-4o) auf 4 Inspirationsbildern, ffmpeg (avif/webp → png), Rechnung zur Kugelgeometrie
+- **Prompt/Auftrag:** N10–N12 wörtlich in `docs/GESPRAECH.md`, Ziele G1–G7 in `docs/ZIEL.md` (`448eafd`)
+- **Ergebnis:**
+  - Inspirationsbilder (jetzt `_work/inspiration/original/`, nicht im Repo, Herkunft unklar, nur als Vorlage):
+    - Boden bei 20–35 % der Kugelhöhe
+    - hügelig mit Terrassen, 8–10 kleine Häuser
+    - Bach mit Brücke, Pferdeschlitten, Figuren, Tiere
+    - großer Mond, warmes Fensterlicht gegen kühles Blau
+  - Ist: Boden bei **62 %** der Kugelhöhe (R 60, Mitte y −15), Fläche ca. 10 600 m²
+  - **Entscheidung Maßstab:** `DESK_SCALE` 400 → 800, `GLOBE_RADIUS` 60 → 120, Mitte y 36:
+    - Boden bei **35 %**, Fläche ca. 41 000 m² (3,9×)
+    - Die Kugel auf dem Tisch bleibt physisch gleich, der Dorfkern bleibt erhalten, außen ist Platz für neue Landschaft
+  - Logo: „Ship It Adventure“ oben links in `docs/wettbewerb-aufgabe1.png` (Text, Mütze, Schneeflocke, Eiszapfen)
+  - Schrift: `@fontsource/great-vibes` bzw. `pinyon-script` 5.3.0, OFL-1.1 (`npm view` mit `/tmp`-Cache, der globale Cache ist schreibgeschützt)
+  - **Erste Welle parallel**, ohne Datei-Überschneidung:
+    - 045a → schneekugel-engine: Weltgerüst und Maßstab (G1)
+    - 046 → schneekugel-fx: goldener Schriftzug und Logo (G7, G6)
+    - 047 → schneekugel-world: neue GLBs (Pferd, Pferdeschlitten, Reh, Rodelkind, 2 Bewohner) für G2 und G3
+  - **Zweite Welle** nach dem Merge von 045a:
+    - 045b Landschaft und ≥ 12 Häuser, Bach mit Brücke, Terrassen (G2)
+    - 048 Leben (G3)
+    - 049 Figuren am Schreibtisch sichtbar (G4)
+    - danach Ambiente-Feinschliff und Paarvergleich (G5)
+- **Entscheidung/Notiz:**
+  - Erst Maßstab, dann Inhalt: Häuser und Landschaft auf alter Größe zu bauen und danach zu skalieren hieße doppelte Arbeit.
+  - Assets und UI laufen unabhängig parallel.
