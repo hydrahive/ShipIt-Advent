@@ -169,3 +169,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Briefing 044b gelesen; GLSL und Positionsarrays am ursprünglichen Fehler sichern.
 - **Ergebnis:** Hook speichert Shader-Typ und Quelle bereits bei WebGL-Einreichung. Der Treiber liefert nach dem Fehlschlag keinen gültigen Typ. Beide Quellenpaare vollständig; Positionsarrays beider Kronen exportiert.
 - **Belege:** 044b/vorher.log: 45/46 LINKFAIL, 3287 ms, 166,5/165,6/166,4 FPS Mittel. fail-{45,46}-{v,f}.glsl und crowns.json in _work/qa/fps-gpu/044b/.
+
+### 025 · 2026-12-01 06:44 CET · 044b: Minimal-Repro trennt Shadertext vom Spielzustand
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Reines Three.js mit PCF und separatem Kontext je Variante, dazu direkter Replay der gesicherten GLSL-Quellen.
+- **Ergebnis:** Alle neun Varianten linken auf beiden Backends fehlerfrei. Isolierter Shadertext, DoubleSide und Positionsgeometrie mit Instancing genügen nicht zur Reproduktion.
+- **Belege:** GPU_CAPTURE_DIR=… node tests/tools/gpu-repro.mjs; 044b/repro.log: 0 Fehler auf echter RTX 5060 Ti/Vulkan und SwiftShader.
