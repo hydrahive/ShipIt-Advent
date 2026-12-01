@@ -785,3 +785,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 055a
 - **Ergebnis:** Die verdächtigen drei Formen entsprechen Lage und Lamellen der drei Strumpfbündchen, ohne eigene Emission. Vertices in diesem kleinen Bereich warm abgetönt; Raum-Builder bleibt unangetastet.
 - **Belege:** lights.ts; genaue visuelle Verifikation ausstehend.
+
+### 114 · 2026-12-01 17:35 CET · Realismus: Warme Resthelligkeit in Kugel und Raum
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** PMREM speichert kein starkes Feuer mehr im abgeschalteten Zustand, praktische Raumreflexe bleiben gedämpft. Emissive Dorfobjekte nicht außerhalb des erlaubten Dateibereichs geändert.
+- **Belege:** environment.ts; Punkt 5 betrifft die Lichtumgebung, nicht die Miniaturmaterialien.
