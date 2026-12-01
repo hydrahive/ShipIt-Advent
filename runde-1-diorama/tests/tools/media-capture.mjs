@@ -257,25 +257,35 @@ async function captureTrailer() {
 }
 
 async function encode() {
+  const length = frameCount / fps;
+  const sections = [0, 5, 6, 7].map((id, i) => ({
+    start: timeline[id].start / fps, track: ['desk', 'village', 'sleigh', 'finale'][i],
+  }));
+  const tail = sections.at(-1).start;
+  const crossfade = .65;
+  const trims = sections.map(({ start }, i) => {
+    const end = sections[i + 1]?.start ?? length;
+    return `[${i + 1}:a]atrim=duration=${end - start + (i < sections.length - 1 ? crossfade : 0)},asetpts=PTS-STARTPTS[a${i}]`;
+  });
   const font = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf';
   let decorate = '';
   try {
     await access(font);
     const style = `fontfile=${font}:fontcolor=0xffeed5:borderw=2:bordercolor=0x291e34:shadowy=3:shadowcolor=black@0.7`;
-    decorate = `,drawtext=${style}:text='Die Schneekugel':fontsize=69:x=(w-tw)/2:y=h*0.79:enable='between(t,0.5,5.5)'`
-      + `,drawtext=${style}:text='KI-generiert mit HydraHive':fontsize=44:x=(w-tw)/2:y=h*0.76:enable='gte(t,55)'`
-      + `,drawtext=${style}:text='github.com/hydrahive/ShipIt-Advent':fontsize=30:x=(w-tw)/2:y=h*0.82:enable='gte(t,55)'`;
-  } catch { await log('Lokaler Font fehlt; Trailer ohne eingebrannten Text.'); }
-  const tracks = ['desk', 'village', 'sleigh', 'finale'];
-  const filter = `[0:v]scale=1920:1080:flags=bicubic,setsar=1,format=yuv420p${decorate}[v];`
-    + '[1:a]atrim=duration=18.9,asetpts=PTS-STARTPTS[a1];[2:a]atrim=duration=19.9,asetpts=PTS-STARTPTS[a2];'
-    + '[3:a]atrim=duration=13.9,asetpts=PTS-STARTPTS[a3];[4:a]atrim=duration=11.4,asetpts=PTS-STARTPTS[a4];'
-    + '[a1][a2]acrossfade=d=0.9:c1=tri:c2=tri[x];[x][a3]acrossfade=d=0.9:c1=tri:c2=tri[y];'
-    + '[y][a4]acrossfade=d=0.9:c1=tri:c2=tri,volume=0.78,afade=t=in:d=0.6,afade=t=out:st=58.3:d=1.7[a]';
+    decorate = `,drawtext=${style}:text='Die Schneekugel':fontsize=69:x=(w-tw)/2:y=h*0.79:enable='between(t,0.5,${timeline[1].start / fps - .2})'`
+      + `,drawtext=${style}:text='KI-generiert mit HydraHive':fontsize=36:x=(w-tw)/2:y=h*0.87:enable='gte(t,${tail + .5})'`;
+  } catch { await log('Lokaler Font fehlt; das Wettbewerbssiegel bleibt sichtbar.'); }
+  const filter = [`[0:v]scale=1920:1080:flags=bicubic,setsar=1,format=yuv420p${decorate}[base]`,
+    '[5:v]scale=440:-1[logo]', `[base][logo]overlay=x=(W-w)/2:y=H*0.79:enable='gte(t,${tail + .5})'[v]`,
+    ...trims, `[a0][a1]acrossfade=d=${crossfade}:c1=tri:c2=tri[x]`,
+    `[x][a2]acrossfade=d=${crossfade}:c1=tri:c2=tri[y]`,
+    `[y][a3]acrossfade=d=${crossfade}:c1=tri:c2=tri,volume=0.78,apad,atrim=duration=${length},afade=t=in:d=0.6,afade=t=out:st=${length - 1.2}:d=1.2[a]`,
+  ].join(';');
   const args = ['-y', '-hide_banner', '-loglevel', 'warning', '-filter_complex_threads', '2', '-framerate', String(fps),
     '-start_number', '1', '-i', join(frames, 'frame-%06d.jpg'),
-    ...tracks.flatMap(track => ['-i', join(project, 'public/audio/music', `${track}.mp3`)]),
-    '-filter_complex', filter, '-map', '[v]', '-map', '[a]', '-t', '60', '-c:v', 'libx264', '-threads', '4',
+    ...sections.flatMap(({ track }) => ['-i', join(project, 'public/audio/music', `${track}.mp3`)]),
+    '-i', join(project, 'public/brand/shipit-adventure.png'),
+    '-filter_complex', filter, '-map', '[v]', '-map', '[a]', '-t', String(length), '-c:v', 'libx264', '-threads', '4',
     '-preset', 'fast', '-crf', '20', '-maxrate', '1750k', '-bufsize', '2300k', '-c:a', 'aac', '-b:a', '160k',
     '-movflags', '+faststart', join(media, 'trailer.mp4')];
   await done(spawn('/usr/bin/ffmpeg', args, { stdio: 'inherit' }));

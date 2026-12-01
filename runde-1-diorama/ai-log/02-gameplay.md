@@ -295,3 +295,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Trailer R2-LOOK
 - **Ergebnis:** Tabelle mit acht Einstellungen und Ereignissen; Einflug behält 4,5 s mit Linse bzw. 3,5 s ohne. Drei HUD-freie PNGs zeigen Totale, Glasübertritt und Dorfplatz. Die Hüttenkameras haben einen Schreibtisch-Fallback für das ausgeschaltete Flag.
 - **Belege:** node --check grün, Browserprobe separat.
+
+### 043 · 2026-12-01 19:08 CET · Schnittabhängige Musik und Finale-Siegel
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Trailer R2-LOOK
+- **Ergebnis:** Vier vorhandene Lyria-Tracks am Wechsel Dorf/Schlitten/Finale mit 0,65 s Überblendung, Schlussfade und Audio auf Framezahl getrimmt. Schlussbild nutzt das vorhandene Wettbewerbssiegel; kein neues Asset.
+- **Belege:** node --check grün; vollständigen Trailer rendert der Lead.
