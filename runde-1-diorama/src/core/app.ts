@@ -41,6 +41,14 @@ export function createApp(parent: HTMLElement) {
   scene.add(deskRoot, villageRoot, interiorsRoot, new HemisphereLight(0xd2e4ff, 0xa59595, 1.8), light);
   const quality = createQuality(renderer, events);
   const collision = createCollision(), audio = createAudio();
+  // Debug (Lead #029): stabile Audio-Zählung für Tests (welche SFX/Tracks wurden angefordert), unabhängig von Synthese-Interna.
+  if (new URLSearchParams(location.search).has('debug')) {
+    const calls: Record<string, number> = {}; const count = (k: string) => { calls[k] = (calls[k] ?? 0) + 1; };
+    const { sfx, music: play } = audio;
+    audio.sfx = (name, opts) => { count(`sfx:${name}`); sfx.call(audio, name, opts); };
+    audio.music = (track) => { count(`music:${track}`); play.call(audio, track); };
+    Object.assign(window, { __SHIPIT_AUDIO__: calls });
+  }
   const controls = createInput(renderer.domElement, () => { if (playing(state.current)) state.go('pause'); });
   const { input } = controls;
   const debug = new URLSearchParams(location.search).has('debug');
@@ -53,13 +61,16 @@ export function createApp(parent: HTMLElement) {
     if (audioReady || !FEATURES.music) return;
     audioReady = audio.unlock().then(() => { unlocked = true; audio.music(track); }).catch(() => { audioReady = undefined; });
   }
-  function music() {
-    unlockAudio(); audio.setMuted(!audio.muted); events.emit('music:toggle', { muted: audio.muted });
+  // A1 (Lead #029): Klicks auf UI/Canvas entsperren den Ton. Die Taste M vor dem ersten Klick merkt sich nur den Stumm-Wunsch,
+  // die Musik startet erst nach einem Klick, dann mit diesem Wunsch.
+  function music(fromKey = false) {
+    if (!fromKey || audioReady) unlockAudio();
+    audio.setMuted(!audio.muted); events.emit('music:toggle', { muted: audio.muted });
   }
   const ui = createHud(parent, camera, {
     start() { unlockAudio(); if (FEATURES.village && state.go('flyin') && !debug) input.lock(); },
     shake() { unlockAudio(); if (FEATURES.shake) events.emit('shake', { strength: 1, source: 'button' }); },
-    music, quality: quality.set,
+    music: () => music(false), quality: quality.set,
     resume() { if (state.current === 'pause' && state.go(state.previous) && !debug) input.lock(); },
     desk() { state.go('flyout'); },
   });
@@ -131,7 +142,7 @@ export function createApp(parent: HTMLElement) {
   renderer.setAnimationLoop((ms) => {
     const realDt = last === undefined ? 1 / 60 : (ms - last) / 1000;
     const dt = Math.min(Math.max(realDt, 0), .05); last = ms;
-    if (input.pressed('music')) music();
+    if (input.pressed('music')) music(true);
     if (input.pressed('pause')) {
       if (state.current === 'pause') state.go(state.previous);
       else if (playing(state.current)) state.go('pause');

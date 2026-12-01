@@ -110,8 +110,8 @@ try {
   await wait(() => Math.abs(window.__SHIPIT__.fxInfo().deskTilt) > .035);
   await shot('02-schneewirbel');
   await page.click('#shake');
-  await wait(() => window.fxAudio.glass > 0 && window.fxAudio.chime > 0);
-  console.log('Web Audio: Glas und Glöckchen verbunden');
+  await wait(() => (window.__SHIPIT_AUDIO__?.['sfx:glass'] ?? 0) > 0 && (window.__SHIPIT_AUDIO__?.['sfx:chime'] ?? 0) > 0);
+  console.log('Audio: glass + chime angefordert (__SHIPIT_AUDIO__, Lead #029)');
   for (const [q, count] of [['low', 420], ['medium', 900], ['high', 1550]]) {
     await quality(q, true);
     await wait(n => window.__SHIPIT__.fxInfo().swirl === n, count);
@@ -152,9 +152,9 @@ try {
   await shot('07-finale');
   await matrix('Finale');
   await quality('low');
-  await wait(() => window.fxAudio.choir > 0);
+  await wait(() => (window.__SHIPIT_AUDIO__?.['music:finale'] ?? 0) > 0);
   await wait(() => window.__SHIPIT__.fxInfo().finale && window.__SHIPIT__.fxInfo().fireworks === 0);
-  console.log('Web Audio: Formantfilter des Kapellenchors nach Finale verbunden');
+  console.log('Audio: Finale-Musik angefordert');
   assert.deepEqual(errors, []);
   console.log('FX OK · keine Konsolen-, Seiten- oder HTTP-Fehler');
 } finally {

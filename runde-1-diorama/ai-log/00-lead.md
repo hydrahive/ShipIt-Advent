@@ -443,3 +443,36 @@ Format und Regeln: `ai-log/README.md`.
 - **Nachtrag 028 (Lead-Fehler):** Commit `4cc3c87` (Briefing 027) hat per `git add -A` die Datei `_wt/r1-recherche-a/…/A-kugel-physik.md` versehentlich mitgenommen. Der Recherche-Worktree lag kurzzeitig im Repo statt im Workspace-`_wt/`.
   Die Datei ist mit diesem Merge-Commit entfernt, `_wt/` steht in der `.gitignore`. Das Dossier selbst kommt regulär über den Branch `r1/recherche/a`. Lehre: vor jedem Lead-Commit `git status -s` prüfen.
 - **Nachtrag 028:** Neuer Screenshot des Auftraggebers `Screenshots/Rechercheagenten.png` (02:28). Er wurde **nicht** in diesen Commit übernommen (der pre-commit-Hook hat ihn zu Recht abgefangen) und wird gesondert wie die ersten beiden umbenannt.
+
+### 029 · 2026-12-01 02:51 CET · Merge Audio-Realismus 028 + Kugel Etappe 1 (026), drei Fehler behoben, Recherche A fertig
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, tsc, Vite, Playwright, `analyze_image` (gemini-2.5-flash), python3 (Federmodell-Simulation)
+- **Prompt/Auftrag:** Rückmeldungen b6407275 (audio, „unvollständig“: A1 ❌, R7 ❌), b2eacb79 (realismus, „unvollständig“: R9 ❌), 566172e0 (recherche A, fertig)
+- **Ergebnis:**
+  - Merges:
+    - `r1/audio/realismus` (`abd9890`): 7 Lyria-Tracks, 3,45 MB, −20 LUFS, modellierte SFX
+    - `r1/realismus/kugel` (`c7fa504`): Fundament füllt die Kugel, Nussholz-Kragen, Flüssigkeitsglas, HDR, AgX
+  - Beide konfliktfrei.
+  - Bewertung der „unvollständig“-Punkte:
+    - **A1** (Taste M entsperrt den Ton vor dem Klick): echter Fehler in `app.ts` außerhalb des Audio-Bereichs → **vom Lead behoben**.
+      M vor dem ersten Klick speichert nur den Stumm-Wunsch, `unlockAudio` erst nach einem Klick. Der Test prüft das jetzt (`audio-ingame.mjs`).
+    - **R7:** Kapelle ohne eigenes Arrangement (2× OpenRouter-Stream-Abbruch). Vorläufig „Stille Nacht“, nachholen. Hörabnahme durch den Auftraggeber offen.
+    - **R9:** Kugel 3 → **6/10** (Lead-Gegenprüfung: ebenfalls 6/10). Untere Kugel gefüllt, sitzt im Kragen, nichts schwebt → R1 erfüllt.
+      Ziel 7 → Folgeauftrag 029 (Reflexe, Licht, Flocken-Physik, Funkenspur).
+  - **Fehler 1, Feder instabil:** `src/gameplay/desk.ts` Schüttel-Feder (explizites Euler mit ungedeckeltem `realDt`) explodierte unter 15 FPS. Gemessen wurden Neigungen bis 2,3·10⁵ rad, `fx.mjs` hing.
+    Fix: semi-implizit in Teilschritten ≤ 1/120 s. Simulation 60/15/8/4 FPS → max. 0,138/0,133/0,129/0,129 rad, klingt auf 0 ab.
+    **Relevant für echte langsame Laptops.**
+  - **Fehler 2, Test misst Synthese-Interna:** `fx.mjs` zählte Glas und Glöckchen über feste Filterfrequenzen (4900 Hz, 783,99 Hz). Nach dem Audio-Umbau gibt es die nicht mehr → Timeout.
+    Neu: `window.__SHIPIT_AUDIO__` (nur `?debug`) zählt angeforderte SFX und Tracks, der Test nutzt das.
+  - **Fehler 3, Test-Flake unter Last:** Server-Last ca. 10 (Spezialisten testen parallel), `audio-ingame` lief in Zeitlimits. Einzeln 2× grün. Lehre: Abnahme-Läufe nacheinander, nicht parallel.
+  - Recherche A: `docs/recherche/A-kugel-physik.md` (Branch `r1/recherche/a`, `96c70c0`), 10 Empfehlungen und 12 Quellen. Wird nach dem Testlauf gemergt. Recherche B vergeben (aa45df74).
+- **Belege:**
+  - `_work/qa/m2-real/fx-5.log`: `FX OK`. Draw Calls:
+    - Schreibtisch 54/126/126
+    - Dorf 78/110/110
+    - Schlitten 123/141/129
+    - **Finale 131/163/163** (vorher 289, das Risiko ist weg)
+  - Audio: `A1 Taste M vor Klick: 0 Context, RMS 0,00000`, nach Klick 0,0887, Mute 0,00000
+  - Build `dist` ca. 5,4 MB (davon Audio 3,45 MB)
+- **Abnahmelauf nacheinander** (`_work/qa/m2-real/final/run.log`): e2e, gameplay-m2, npc und fx grün. `audio-ingame` im Sammellauf rot (`Lowpass nach Einflug: 1215 Hz`, Grenze im Test des Audio-Spezialisten, Filter gleitet unter Last noch).
+  Einzeln danach (Last 0,28) → `AUDIO IM SPIEL OK`. Bekannte Test-Unschärfe, kein Spielfehler. Der Audio-Spezialist soll die Messung in Folgeauftrag robuster machen (abwarten bis der Filter steht).

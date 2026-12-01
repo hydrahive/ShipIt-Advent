@@ -90,6 +90,13 @@ try {
   assert.deepEqual(await page.evaluate(() => window.__audioTest.loads), [], 'kein Datei-Fetch vor Klick');
   assert.equal(before, 0, 'AudioContext vor dem ersten Klick');
   console.log('A1 vor Klick: 0 AudioContexts ✓');
+  // Taste M zweimal vor jedem Klick: darf keinen Ton starten (Befund schneekugel-audio, Fix Lead #029)
+  // zwei getrennte Tastendrücke (je eigener Frame): stumm an, stumm aus → Zustand danach wieder „an“
+  await page.keyboard.press('m'); await sleep(300); await page.keyboard.press('m'); await sleep(1500);
+  const preM = await peak(1000);
+  assert.equal(await page.evaluate(() => document.querySelector('[data-action="music"], #music')?.textContent?.includes('aus') ?? false), false, 'Musik-Schalter nach 2× M wieder „an“');
+  console.log(`A1 Taste M vor Klick: ${await page.evaluate(() => window.__audioTest.count())} Context, RMS max ${preM.toFixed(5)}`);
+  assert.ok(preM < 0.0005, 'M vor Klick bleibt still');
 
   await page.click('[data-action="shake"], button:has-text("Schütteln")');
   await page.waitForFunction(() => window.__audioTest.started.includes('desk'));
