@@ -22,3 +22,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** 020: Kinder, Schneemann und spielbare Karottenquest
 - **Ergebnis:** Mina und Fiete patrouillieren bei Frostbert. Die Karotte liegt am dorfnahen Teichufer; Frostbert bekommt die Nase bei der Abgabe. Welt-Nasensteuerung ist optional, lokale Karotte als Fallback.
 - **Belege:** npm run typecheck grün; src/npc/{index,errands,props,dialogs}.ts
+
+### 004 · 2026-12-01 02:03 CET · Zimtstern aus der Bäckerei
+- **Agent/Rolle:** schneekugel-npc / NPC-Narrative
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 020: Bäckerin und Zimt in der Werkstatt
+- **Ergebnis:** Erstes Gespräch drinnen liefert Plätzchen und Zimtauftrag. Die Außenversion bleibt als Begrüßung und für den unveränderten E2E-Pfad. Zwei Besorgungen teilen einen Trage-Slot; die Geschenk-Quest bleibt davon unabhängig.
+- **Belege:** npm run typecheck grün; src/npc/{index,errands,props,dialogs}.ts

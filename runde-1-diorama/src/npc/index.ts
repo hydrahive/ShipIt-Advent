@@ -2,9 +2,9 @@ import { Vector3 } from 'three';
 import type { Ctx, System } from '../core/types';
 import { buildCharacter } from '../world';
 import { createBehavior } from './behavior';
-import { baker, carrot, elf, snowman } from './dialogs';
+import { baker, carrot, cinnamon, elf, snowman } from './dialogs';
 import { createErrand } from './errands';
-import { carrotProp, snowmanNose } from './props';
+import { carrotProp, cinnamonProp, snowmanNose } from './props';
 import { bindQuestList } from './quest-list';
 
 type Kind = Parameters<typeof buildCharacter>[0];
@@ -20,9 +20,9 @@ interface Actor {
 }
 
 export function createNpcs(ctx: Ctx, anchors: Record<string, Vector3>): System {
-  const { state, player, layout, events, interact, hud } = ctx;
+  const { state, player, layout, events, interact, hud, audio } = ctx;
   const data = state.data;
-  bindQuestList(ctx, { presents: '5 Geschenke verteilen', carrot: carrot.title });
+  bindQuestList(ctx, { presents: '5 Geschenke verteilen', carrot: carrot.title, cinnamon: cinnamon.title });
   const outside = () => state.current === 'village';
   const inside = (room: Room) => state.current === 'interior' && data.currentHouse === room;
   const exteriorAnchor = (id: string, fallback: Vector3) => (anchors[id]?.y >= 0 ? anchors[id] : fallback).clone();
@@ -44,6 +44,21 @@ export function createNpcs(ctx: Ctx, anchors: Record<string, Vector3>): System {
     carrotItem.rotation.y = Math.PI / 4;
     ctx.villageRoot.add(carrotItem);
   }
+  const roomSpot = (key: string, room: Room, x: number, z: number) => {
+    const spec = layout.INTERIORS[room];
+    const anchor = anchors[key];
+    return anchor && Math.abs(anchor.y - layout.INTERIOR_Y) < .1 ? anchor.clone()
+      : new Vector3(spec.x + x, layout.INTERIOR_Y, spec.z + z);
+  };
+  const bakerSpot = roomSpot('npc:baker', 'bakery', 2.45, -1.65);
+  const bakeryOpen = ctx.features.interiors && !!anchors['inside:bakery'] && !!anchors['door:bakery'];
+  const workshopOpen = ctx.features.extraHouses && !!anchors['inside:workshop'] && !!anchors['door:workshop'];
+  const cinnamonItem = extras && bakeryOpen && workshopOpen ? cinnamonProp() : null;
+  const cinnamonQuest = cinnamonItem ? createErrand(ctx, anchors, { ...cinnamon, handsFull: carrot.handsFull,
+    id: 'cinnamon', key: 'cinnamon:workshop', spot: roomSpot('cinnamon:workshop', 'workshop', 3.2, -3.1),
+    item: cinnamonItem, available: () => inside('workshop') }) : null;
+  if (cinnamonItem) ctx.interiorsRoot.add(cinnamonItem);
+  let cookiesGiven = false;
   let setNose: ((show: boolean) => void) | undefined;
   let joke = 0;
   const cast: Actor[] = [
@@ -59,6 +74,18 @@ export function createNpcs(ctx: Ctx, anchors: Record<string, Vector3>): System {
       } },
     { id: 'baker', name: 'Bäckerin', kind: 'baker', spot: doorway('bakery', 2.7, 1.1), lines: () => baker.doorstep },
   ];
+  if (bakeryOpen) cast.push({ id: 'baker:inside', name: 'Bäckerin', kind: 'baker', room: 'bakery', spot: bakerSpot,
+    lines() {
+      if (cinnamonQuest?.deliver(bakerSpot)) return baker.returning;
+      if (!cookiesGiven || !cinnamonQuest) {
+        cookiesGiven = true;
+        hud.toast(baker.cookieToast); audio.sfx('present', { at: bakerSpot });
+        if (cinnamonQuest) { cinnamonQuest.start(); return [...baker.cookies, ...baker.offer]; }
+        return baker.cookies;
+      }
+      return cinnamonQuest.phase === 'done' ? baker.done : baker.waiting;
+    },
+  });
   if (carrotQuest) carrot.children.forEach((child, i) => {
     const sign = i === 0 ? -1 : 1;
     const spot = snowSpot.clone().add(new Vector3(sign * 1.6, 0, 1.2));
@@ -104,7 +131,7 @@ export function createNpcs(ctx: Ctx, anchors: Record<string, Vector3>): System {
   events.on('state:change', ({ to }) => {
     closeDialog();
     if (to === 'desk') {
-      joke = 0; setNose?.(false);
+      joke = 0; cookiesGiven = false; setNose?.(false);
       for (const actor of actors) actor.behavior.reset();
     }
   });

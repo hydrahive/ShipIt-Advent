@@ -9,7 +9,7 @@ export function createErrand(ctx: Ctx, anchors: Record<string, Vector3>, options
   const { state, interact, hud, audio, events } = ctx;
   const data = state.data;
   let phase: 'offer' | 'waiting' | 'returning' | 'done' = 'offer';
-  if (ctx.features.npcs && ctx.features.extraNpcs) anchors[key] = spot;
+  anchors[key] = spot;
   function sync() {
     item.visible = phase === 'waiting';
     if (phase === 'offer') { delete data.flags[id]; return; }

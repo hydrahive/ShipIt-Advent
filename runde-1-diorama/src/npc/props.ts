@@ -1,4 +1,4 @@
-import { ConeGeometry, Group, Mesh, MeshStandardMaterial, Vector3 } from 'three';
+import { ConeGeometry, CylinderGeometry, Group, Mesh, MeshStandardMaterial } from 'three';
 import type { Character } from './behavior';
 
 export function carrotProp(length: number, green: boolean) {
@@ -18,7 +18,17 @@ export function snowmanNose(character: Character): (show: boolean) => void {
   const controls = (character as Character & { controls?: { setNose?(on: boolean): void } }).controls;
   if (controls?.setNose) return (show) => controls.setNose?.(show);
   const nose = carrotProp(.32, false);
-  nose.position.copy(new Vector3(0, 1.39, .33));
+  nose.position.set(0, 1.39, .33);
   character.root.add(nose);
   return (show) => { nose.visible = show; };
+}
+
+export function cinnamonProp() {
+  const root = new Group();
+  const jar = new Mesh(new CylinderGeometry(.21, .22, .39, 10), new MeshStandardMaterial({ color: 0xb77641, emissive: 0x59351c }));
+  const lid = new Mesh(new CylinderGeometry(.24, .24, .09, 10), new MeshStandardMaterial({ color: 0xe9c575 }));
+  const band = new Mesh(new CylinderGeometry(.218, .222, .11, 10), new MeshStandardMaterial({ color: 0xf2dfa8 }));
+  jar.position.y = .22; lid.position.y = .44; band.position.y = .23;
+  root.add(jar, lid, band);
+  return root;
 }

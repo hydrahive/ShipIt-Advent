@@ -7,6 +7,12 @@ export const elf = {
 
 export const baker = {
   doorstep: ['Drinnen ist es warm, Nikolaus!', 'Komm herein, bevor die Plätzchen kalt werden.'],
+  cookies: ['Hier, probier ein Plätzchen!', 'Das ist natürlich nur die wichtige Qualitätskontrolle.'],
+  offer: ['Für die nächste Ladung fehlt mir noch Zimt.', 'In der Elfenwerkstatt steht eine Dose für mich bereit. Holst du sie?'],
+  waiting: ['Die Dose steht rechts hinten in der Elfenwerkstatt.', 'Wenn es nach Weihnachten duftet, bist du richtig.'],
+  returning: ['Da ist ja mein Zimt! Danke, Nikolaus.', 'Jetzt duftet es bis zum Mond. Für dich gibt’s einen Zimtstern!'],
+  done: ['Aus deiner Prise Zimt ist ein ganzes Blech geworden.', 'Pass auf, die Sterne sind noch lauwarm.'],
+  cookieToast: 'Ein warmes Plätzchen für Nikolaus!',
 };
 
 export const snowman = [
@@ -34,4 +40,10 @@ export const carrot = {
   pickupToast: 'Karotte gefunden! Bring sie zum Schneemann.',
   doneToast: 'Karottennase fertig: Frostbert kann wieder schnuppern!',
   handsFull: 'Bring erst weg, was du gerade trägst.',
+};
+
+export const cinnamon = {
+  title: 'Zimt für die Bäckerin', pickup: 'Zimtdose aufheben',
+  pickupToast: 'Zimt gefunden! Bring ihn in die Bäckerei.',
+  doneToast: 'Zimt abgeliefert – die Bäckerin schenkt dir einen Zimtstern!',
 };
