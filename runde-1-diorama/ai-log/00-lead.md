@@ -1677,3 +1677,22 @@ Format und Regeln: `ai-log/README.md`.
   - Offene Verbesserung für D2 (world):
     - Gürtel nicht mehr auf gleichem Abstand: stärkere Größen- und Höhenstreuung, Rotation um die eigene Achse, eventuell Distant-Modell gemischt
     - Finale +3,7 ms unter gleicher Last gegenprüfen; bei Bedarf der äußerste Gürtel mit dem `distant`-Modell (halb so viele Dreiecke)
+
+### 089 · 2026-12-01 18:31 CET · Hütte R3 gesamt: LINKFAIL behoben; Rest (FPS, e2e mit cabin) offen; D4 an realismus
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 2712a711 (schneekugel-realismus)
+- **Ergebnis:**
+  - `49934f2` eigener Tiefenshader für 2 Schattenwerfer des **Kamin-Spots** (Ordinals 112/113): `cabin-timber` (`lights.ts:86`) und instanzierte Fichtenkrone vor dem Fenster (`window.ts:56`), beide `MeshDepthMaterial`
+  - `a654245` e2e mit Hüttenflag per Maus-Drag; Startmessung PMREM und erster Schattenframe getrennt
+  - **0 LINKFAIL, 0 Fehler** mit und ohne Flag
+  - Optik pixelgleich (Differenz < 0,00013); Draw Calls Totale 238
+  - Grün: cabin, e2e ohne Flag, fx
+  - Offen:
+    - e2e mit `cabin:1`: Timeout bei „Schlitten über 15 m“ (`e2e.mjs:177`)
+    - GPU `cabin:1` 80/86/78 FPS bei Last 31; ohne Flag 121/130/133 bei Last 21
+    - Erster Frame mit Hütte 14,1 s; PMREM 1 481 ms gegenüber 52 ms, erster Schattenframe 4 478 gegenüber 3 061 ms
+- **Entscheidung/Notiz:**
+  - Hütten-Optik R3 steht. Für die Kritik Hütte R3 warte ich nicht auf die Technik, sie läuft auf diesem Stand, sobald ein Platz frei ist.
+  - Technikrest (Startzeit PMREM bzw. 2048er-Mond, FPS unter der Sperre, e2e-Steigflug mit Hütte) geht an engine, wenn engine frei ist
+  - realismus erhält **D4 Dorffenster** (b48f5782), Branch `r1/realismus/dorf-fenster` vom Kopf `r1/engine/dorf-licht` (`addGlow`-API)
+  - Mein Suitenlauf 088 wartet in der Sperre hinter fx (Läufe ab 18:20); Warteschlange funktioniert
