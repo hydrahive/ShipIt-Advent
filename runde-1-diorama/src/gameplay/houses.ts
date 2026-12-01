@@ -60,6 +60,7 @@ export function createHouses(ctx: Ctx, village: Built, interiors: ReturnType<typ
     if (altarFlames) altarFlames.visible = false;
   }
   resetRoomProps();
+  events.on('quality:change', ({ level }) => controls.setQuality(level));
   events.on('state:change', ({ to, from }) => {
     if (to === 'interior') controls.setActiveRoom(state.data.currentHouse as Room);
     else if (to !== 'pause' && (from === 'interior' || from === 'pause' || to === 'desk')) controls.setActiveRoom(null);

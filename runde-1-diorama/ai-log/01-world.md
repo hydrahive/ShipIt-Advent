@@ -480,3 +480,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 041 Schritt 2
 - **Ergebnis:** Meter-UVs auf Eichendielen, Kalkputz, Paneel und bogenförmigem Natursteinkamin. Fenster mit Nachtlandschaft und Mond; Zweig-Etagen ohne Außenschnee. Verträge und Kollider unverändert. Zwischenvergleich ohne Feuer: GPT-4o 4/10, Gemini 3/10, wie Basis.
 - **Belege:** _work/realismus/innen/{Vorher,Material}-Nikolaus-nah.png; src/world/{interiors,interiorPbr,interiorNight,spruce}.ts
+
+### 070 · 2026-12-01 05:20 CET · Realismus: Flackerndes Kaminlicht und Kanten-AO
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, GPT-4o, Gemini
+- **Prompt/Auftrag:** 041 Schritt 3
+- **Ergebnis:** Kamin-Punktlicht mit Schatten nur auf Hoch; auf Mittel/Niedrig flackernder Lichtfleck, über Qualitäts-Event umschaltbar. Vertex-AO an Wand- und Bodenkanten. Naturstein, Nacht, Zweige und Kaminlicht in der Sichtprüfung erkennbar, mehrere Gegenstände bleiben stilisiert. Licht-Nahaufnahme GPT-4o 4/10, Gemini 3/10; keine bessere Note belegt.
+- **Belege:** _work/realismus/innen/{Licht-Nikolaus-nah,Licht-Wohnstube}.png; src/world/interiorPbr.ts und interiors.ts

@@ -8,6 +8,7 @@ import { ball, box, Cutouts, cylinder, seed } from './craft';
 
 type RoomId = keyof typeof INTERIORS;
 interface InteriorControls {
+  setQuality(q: Quality): void;
   setFire(on: boolean): void;
   setTreeLights(on: boolean): void;
   /** Optional: null zeigt alle Räume (Graybox-kompatibel). */
@@ -23,7 +24,7 @@ function roomShell(id: RoomId, wall: number, trim: number, colliders: NonNullabl
   const planks = new Cutouts(), plaster = new Cutouts(), panels = new Cutouts();
   const real = id === 'livingroom';
   const surfaceBox = (c: number, x: number, y: number, z: number, w: number, h: number, d: number, batch: Cutouts) =>
-    (real ? batch : solid).add(box(w,h,d),c,x,y,z);
+    (real ? batch : solid).add(real ? new T.BoxGeometry(w,h,d,Math.ceil(w/.42),Math.ceil(h/.42),Math.ceil(d/.42)) : box(w,h,d),c,x,y,z);
   const put = (c: number, px: number, y: number, pz: number, sx: number, sy: number, sz: number) =>
     solid.add(box(sx, sy, sz), c, px, y, pz);
   const block = (px: number, py: number, pz: number, sx: number, sy: number, sz: number) => colliders.push({ type: 'box',
@@ -66,13 +67,13 @@ function roomShell(id: RoomId, wall: number, trim: number, colliders: NonNullabl
   solid.add(cylinder(.045, .045, h - lightY), wood, 0, (h + lightY) * .5, .15);
   solid.add(cylinder(.26, .44, .22, 8), brass, 0, lightY, .15);
   glow.add(ball(.21).scale(1.45, .45, 1.45), 0xffca80, 0, lightY - .1, .15);
-  const point = new T.PointLight(0xffbf89, id === 'chapel' ? 48 : 34, 15, 2);
+  const point = new T.PointLight(0xffbf89, id === 'chapel' ? 48 : id === 'livingroom' ? 12 : 34, 15, 2);
   point.position.set(0, lightY - .26, .15); root.add(point);
   glow.finish(root, new T.MeshBasicMaterial({ vertexColors: true }));
   if (real) {
-    finishInteriorSurface(planks, root, 'eiche', 2, 3.3);
-    finishInteriorSurface(plaster, root, 'putz', 1.7, 1.7);
-    finishInteriorSurface(panels, root, 'paneel', 1.66, 1.7);
+    finishInteriorSurface(planks, root, 'eiche', 2, 3.3, {hw,hd,h});
+    finishInteriorSurface(plaster, root, 'putz', 1.7, 1.7, {hw,hd,h});
+    finishInteriorSurface(panels, root, 'paneel', 1.66, 1.7, {hw,hd,h});
   }
   return { root, solid, put, block, anchor, point };
 }
@@ -251,7 +252,24 @@ function livingroom(r: Room) {
   g.add(new T.CylinderGeometry(.325, .067, .53, 10, 1, true).rotateX(.63).rotateZ(-.6), brass, gx + .456, 1.85, gz - .06);
   g.add(new T.TorusGeometry(.325, .025, 6, 10).rotateX(Math.PI / 2 + .63).rotateZ(-.6), brass, gx + .581, 2.024, gz + .096);
   block(gx, .62, gz, 1.17, 1.24, .92);
-  return { fireMesh, candleMesh, fireMaterial };
+  const hearth = new T.PointLight(0xff8a43, 21, 8, 2);
+  hearth.name = 'livingroom-hearth-shadow'; hearth.position.set(0,.61,-3.15);
+  hearth.castShadow = true; hearth.shadow.mapSize.set(256,256); hearth.shadow.bias = -.001;
+  hearth.shadow.camera.near = .12; hearth.shadow.camera.far = 8; hearth.visible = false;
+  r.root.add(hearth);
+  const glowMaterial = new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+    uniforms:{flicker:{value:.65}},
+    vertexShader:`varying vec2 tile; void main(){tile=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying vec2 tile; uniform float flicker; void main(){
+      float x=abs(tile.x*2.-1.), y=tile.y;
+      float a=exp(-4.8*x*x-3.6*y)*(1.-smoothstep(.76,1.,x))*(1.-smoothstep(.73,1.,y));
+      gl_FragColor=vec4(.92,.24,.055,a*flicker*.32);
+      #include <colorspace_fragment>
+    }`});
+  const hearthGlow = new T.Mesh(new T.PlaneGeometry(4.6,4).rotateX(-Math.PI/2),glowMaterial);
+  hearthGlow.name='livingroom-hearth-pool'; hearthGlow.position.set(0,.065,-.83); hearthGlow.visible=false;
+  r.root.add(hearthGlow);
+  return { fireMesh, candleMesh, fireMaterial, hearth, hearthGlow, glowMaterial };
 }
 
 function workshop(r: Room) {
@@ -352,7 +370,7 @@ function chapel(r: Room) {
   glass.finish(r.root, new T.MeshStandardMaterial({ vertexColors: true, emissive: 0xc27ca9, emissiveIntensity: .45, roughness: .8 }));
 }
 
-export function buildInteriors(_q: Quality): Built & { controls: InteriorControls } {
+export function buildInteriors(q: Quality): Built & { controls: InteriorControls } {
   const root = new T.Group(); root.name = 'interiors';
   const anchors: Record<string, T.Vector3> = {};
   const colliders: NonNullable<Built['colliders']> = [];
@@ -363,17 +381,29 @@ export function buildInteriors(_q: Quality): Built & { controls: InteriorControl
     chapel: roomShell('chapel', 0xc7b5ae, 0x806778, colliders, anchors),
   };
   bakery(rooms.bakery);
-  const { fireMesh, candleMesh, fireMaterial } = livingroom(rooms.livingroom);
+  const { fireMesh, candleMesh, fireMaterial, hearth, hearthGlow, glowMaterial } = livingroom(rooms.livingroom);
+  const syncFireLight = () => {
+    hearth.visible = fireMesh.visible && q === 'high';
+    hearthGlow.visible = fireMesh.visible && q !== 'high';
+  };
   workshop(rooms.workshop); chapel(rooms.chapel);
-  Object.values(rooms).forEach(room => { room.solid.finish(room.root); root.add(room.root); });
+  Object.values(rooms).forEach(room => {
+    const furniture=room.solid.finish(room.root);
+    if (room === rooms.livingroom) furniture.castShadow = furniture.receiveShadow = true;
+    root.add(room.root);
+  });
   return { root, colliders, anchors,
     controls: {
-      setFire(on) { fireMesh.visible = on; },
+      setFire(on) { fireMesh.visible = on; syncFireLight(); },
+      setQuality(next) { q = next; syncFireLight(); },
       setTreeLights(on) { candleMesh.visible = on; },
       setActiveRoom(id) { for (const [name, room] of Object.entries(rooms)) room.root.visible = id === null || id === name; },
     },
     update(_dt, t) {
       if (!fireMesh.visible || !rooms.livingroom.root.visible) return;
+      const flicker=.86 + .091*Math.sin(t*12.7) + .059*Math.sin(t*21.3);
+      hearth.intensity=25*flicker;
+      glowMaterial.uniforms.flicker.value=flicker;
       fireMaterial.emissiveIntensity = .75 + Math.sin(t * 15) * .13 + Math.sin(t * 8.3) * .12;
       fireMesh.scale.y = .95 + Math.sin(t * 11.2) * .07;
     },
