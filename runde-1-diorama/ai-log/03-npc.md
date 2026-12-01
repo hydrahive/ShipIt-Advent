@@ -1,3 +1,52 @@
 # KI-Log: NPC/Narrative
 
-Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+Format und Regeln: `ai-log/README.md`.
+
+### 001 · 2026-12-01 02:01 CET · Auftrag und Arbeitsstand
+- **Agent/Rolle:** schneekugel-npc / NPC-Narrative
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/020-npc-dialoge-quests.md; Kernauftrag mit aktualisierter Basis
+- **Ergebnis:** Worktree auf 3e71a45 statt der älteren Briefing-Basis 45f5519; vorhandene lokale Abhängigkeiten verlinkt, nichts installiert.
+- **Belege:** r1/npc/figuren; bestehendes Chromium und node_modules
+
+### 002 · 2026-12-01 02:01 CET · Dialoge und Geschenk-Quest entkoppelt
+- **Agent/Rolle:** schneekugel-npc / NPC-Narrative
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 020: cast aus presents.ts verschieben
+- **Ergebnis:** Dialoge, Blickkontakt und Wegpunkt-Verhalten liegen in src/npc. Elf startet die Quest per dialog:open; quest:update speist die gemeinsame Liste. Geschenke benötigen keinen Gegenstands-Slot.
+- **Belege:** npm run typecheck grün; src/npc/index.ts, behavior.ts, dialogs.ts, quest-list.ts; src/gameplay/presents.ts
+
+### 003 · 2026-12-01 02:02 CET · Frostberts Karottennase
+- **Agent/Rolle:** schneekugel-npc / NPC-Narrative
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 020: Kinder, Schneemann und spielbare Karottenquest
+- **Ergebnis:** Mina und Fiete patrouillieren bei Frostbert. Die Karotte liegt am dorfnahen Teichufer; Frostbert bekommt die Nase bei der Abgabe. Welt-Nasensteuerung ist optional, lokale Karotte als Fallback.
+- **Belege:** npm run typecheck grün; src/npc/{index,errands,props,dialogs}.ts
+
+### 004 · 2026-12-01 02:03 CET · Zimtstern aus der Bäckerei
+- **Agent/Rolle:** schneekugel-npc / NPC-Narrative
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 020: Bäckerin und Zimt in der Werkstatt
+- **Ergebnis:** Erstes Gespräch drinnen liefert Plätzchen und Zimtauftrag. Die Außenversion bleibt als Begrüßung und für den unveränderten E2E-Pfad. Zwei Besorgungen teilen einen Trage-Slot; die Geschenk-Quest bleibt davon unabhängig.
+- **Belege:** npm run typecheck grün; src/npc/{index,errands,props,dialogs}.ts
+
+### 005 · 2026-12-01 02:04 CET · Chor, Streicheln und Schneeball-Reaktionen
+- **Agent/Rolle:** schneekugel-npc / NPC-Narrative
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 020: Chor und zwei Stallrentiere; Schneeball-Event
+- **Ergebnis:** Chor nutzt den vorhandenen Musikpfad per location:change; Herzen sind ein interact-Signal. Treffer lösen Flucht/Lachen oder Frostberts Kommentar aus; ein gezielter Debug-Hook sendet das echte Event.
+- **Belege:** npm run typecheck und npm run build grün; src/npc/{index,behavior,dialogs}.ts; src/core/app.ts
+
+### 006 · 2026-12-01 02:07 CET · Browserprüfung und Testkorrektur
+- **Agent/Rolle:** schneekugel-npc / NPC-Narrative
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Playwright
+- **Prompt/Auftrag:** 020: jeden NPC, beide Besorgungen, Treffer und E2E prüfen
+- **Ergebnis:** Der erste Probelauf las beim zweiten E noch die alte Chor-Sprechblase. Der Test wartet jetzt auf den neuen Text statt nur auf Sichtbarkeit; erneuter Lauf grün.
+- **Belege:** node tests/npc.mjs: NPC OK, 0 Konsolen-, Seiten- und HTTP-Fehler; _work/npc/{npc.log,01-karottennase.png,02-zimt.png,03-chor.png,04-rentiere.png,05-schneeball.png}
+
+### 007 · 2026-12-01 02:07 CET · Abschluss W5 und H1
+- **Agent/Rolle:** schneekugel-npc / NPC-Narrative
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Playwright
+- **Prompt/Auftrag:** 020: W5/H1 nachweisen und Branch ohne Merge/Push übergeben
+- **Ergebnis:** W5: 10 verschiedene Figuren mit deutschsprachigen Sprechblasen. H1: vier betretene Häuser samt Inneninteraktion, beide Nebenquests 2/2, Chor und beide Stallrentiere geprüft. Unverändertes E2E komplett grün; World-Figuren und FX-Herzen bleiben getrennte Integrationen.
+- **Belege:** 8c0d891, b4a054a, 5c93c08, 3cc2c95 sowie der Testcommit mit diesem Eintrag; _work/npc/{npc.log,e2e.log}; npm run typecheck && npm run build
