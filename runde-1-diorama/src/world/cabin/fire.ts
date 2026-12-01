@@ -1,0 +1,59 @@
+import * as T from 'three';
+import { ball, Cutouts, part, seed } from '../craft';
+import { firePose } from './room';
+
+export function fireVisual(root:T.Group) {
+  const intensity={value:1}, clock={value:0};
+  const fire=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,forceSinglePass:true,
+    blending:T.AdditiveBlending,uniforms:{intensity,clock},
+    vertexShader:`varying vec2 fireUV;
+      void main(){fireUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying vec2 fireUV; uniform float intensity,clock;
+      float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float noise(vec2 p){vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
+        return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
+      float tongue(vec2 p,float a,float k){
+        float shape=p.x-a-sin(p.y*8.+clock*k)*p.y*.19;
+        shape+=(noise(p*vec2(5.,6.)-vec2(0.,clock*2.7))-.5)*(.065+.13*p.y);
+        return 1.-smoothstep(.035,.46,length(vec2(shape*(1.8+p.y*2.4),p.y*(.72+.12*sin(clock*k)))));
+      }
+      void main(){vec2 p=vec2(fireUV.x-.5,fireUV.y);
+        float g=max(tongue(p,.01,4.4),max(tongue(p+vec2(.13,.02),.01,5.8)*.89,tongue(p,.16,3.8)*.86));
+        g*=smoothstep(.0,.08,p.y)*(1.-smoothstep(.72,1.,p.y));
+        vec3 col=mix(vec3(2.0,.085,.005),vec3(5.2,1.35,.20),smoothstep(.05,.70,g));
+        col=mix(col,vec3(9.,6.5,2.1),smoothstep(.75,.99,g));
+        gl_FragColor=vec4(col,g*intensity);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`});
+  const flames=new T.Group();flames.name='cabin-flame';flames.position.set(firePose.x,.46,firePose.z+.19);root.add(flames);
+  const card=new T.PlaneGeometry(.61,.65);
+  for(const angle of [0,Math.PI*.52,-Math.PI*.34]) part(flames,card,fire).rotation.y=angle;
+  const glowMat=new T.MeshBasicMaterial({color:new T.Color().setRGB(2.4,.31,.045),transparent:true,opacity:.8,depthWrite:false});
+  const glow=part(root,ball(1).scale(.25,.023,.16),glowMat,firePose.x,.19,firePose.z+.15);glow.name='cabin-glow';
+  const coals=new Cutouts(),rng=seed(7489);
+  for(let i=0;i<22;i++) {
+    const r=.009+rng()*.020;
+    coals.add(ball(r).scale(.7,.35,1.9).rotateY(rng()*6),[0xe47e32,0xc84812,0xffac41][i%3],
+      firePose.x+(rng()-.5)*.49,.158+rng()*.12,firePose.z+.12+rng()*.21);
+  }
+  const char=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,emissive:0xff5414,emissiveIntensity:1});
+  const coal=coals.finish(root,char);coal.name='cabin-coal-cracks';
+  const ash = new T.MeshBasicMaterial({color:0x715351,side:T.DoubleSide,transparent:true,opacity:0,depthWrite:false,forceSinglePass:true});
+  const smoke = part(root,new T.PlaneGeometry(.14,.46),ash,firePose.x,.52,firePose.z+.21);
+  const smokeClock={value:0};
+  ash.onBeforeCompile=shader=>{
+    shader.uniforms.smokeAge=smokeClock;
+    shader.vertexShader='varying vec2 smokeUv;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nsmokeUv=uv;');
+    shader.fragmentShader='varying vec2 smokeUv; uniform float smokeAge;\n'+shader.fragmentShader.replace('#include <alphamap_fragment>',`#include <alphamap_fragment>
+      float plume = smokeUv.x-.5-.21*sin(smokeUv.y*7.5-smokeAge*2.7);
+      diffuseColor.a *= exp(-plume*plume*73.)*smoothstep(.0,.18,smokeUv.y)*(1.-smoothstep(.45,1.,smokeUv.y));`);
+  };
+  return (f:number,t:number,sinceOff:number)=>{
+    clock.value=t;intensity.value=f;flames.visible=f>.017;
+    flames.scale.y=.94+.09*Math.sin(t*5.7);
+    glow.visible=f>.013;glowMat.opacity=.82*f;char.emissiveIntensity=3.25*f + (sinceOff<9 ? .34*Math.exp(-sinceOff*.8):0);
+    smoke.visible=sinceOff<5 && f<.58;
+    ash.opacity=smoke.visible?.21*Math.exp(-sinceOff*.37):0;smokeClock.value=sinceOff;
+  };
+}

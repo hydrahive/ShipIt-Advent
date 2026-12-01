@@ -682,6 +682,47 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Ergebnis:** Flag cabin aus; per ff=cabin:1 realer Aufbau, Debug-Controls erreichbar. Hütte liefert eigene PMREM-Szene; #050-Schattenreihenfolge bleibt. Unbenutzter Dorf-Mondschatten am Hütten-Schreibtisch aus, K1-Totale 208 Calls. K1 vorher/nachher und Kamin aus erfasst.
 - **Belege:** _work/almhuette/{vorher,nachher}/; src/core/app.ts; tests/tools/r9-shots.mjs.
 
+### 099 · 2026-12-01 16:37 CET · Realismus: Belichtung ohne Exposure-Eingriff
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 053a
+- **Ergebnis:** Zwei schwach gekoppelt flackernde Bounce-Quellen an Decke und Herdstatt als im Briefing erlaubte Alternative zur Lade-Lightmap; keine neuen Schattenpässe. Neutral und Exposure unangetastet.
+- **Belege:** src/world/cabin/lights.ts; Typecheck Schritt 1.
+
+### 100 · 2026-12-01 16:38 CET · Realismus: Kaminfeuer und Schattenprofile
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 053a
+- **Ergebnis:** Drei gekreuzte HDR-Flammenkarten mit Noise, Glutbett und unregelmäßige Glutkanten. Wärmeres Feuer mit größerer Reichweite, Spot-Schatten auf Mittel/Hoch mit gedrosselter Bewegung, Cube-Schatten nur Hoch.
+- **Belege:** src/world/cabin/{fire,lights}.ts; Typecheck Schritt 2.
+
+### 101 · 2026-12-01 16:38 CET · Realismus: Mond, Fensterkreuz und Feuer-Ausklang
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 053a
+- **Ergebnis:** Mond hellt bei unveränderten praktischen Warmlichtern Richtung Fensteröffnung auf, vorhandene Bohlen und Sprossen werfen reale Schatten; kalter Reflex aus der Fensterlaibung plus Restglut/Asche und Rauchimpuls.
+- **Belege:** src/world/cabin/{fire,lights}.ts; Typecheck Schritt 3.
+
+### 102 · 2026-12-01 16:39 CET · Realismus: Glasumgebung, Kerze und Girlande
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 053a
+- **Ergebnis:** Kalte volle Rechteck-Emissionsfläche entfernt; lokale Lichtquellen an Sims und Kerze nachgeführt. Figur nicht ohne Nachweis entfernt.
+- **Belege:** src/world/cabin/{environment,lights}.ts; Typecheck Schritt 4.
+
+### 103 · 2026-12-01 16:43 CET · Realismus: Fensterlicht und Außentiefe
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 053a
+- **Ergebnis:** Dunklerer Nachthimmel, Mond tiefer gesetzt, rundere Schneepartikel, feinere Eisblumen, dezente reale PMREM-Spiegelung; zusätzlicher kalter Bounce aus der Fensterlaibung feinjustiert.
+- **Belege:** _work/huette-r2/licht/nachher/.
+
+### 104 · 2026-12-01 16:53 CET · Realismus: Abnahme Hüttenlicht Runde 2
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 053a
+- **Ergebnis:** Schwarz in Totale 65,236→10,803 %, Kamin aus Blau 2,149→14,393 % (B>max(R,G)+10). Spitzlichter weiterhin sehr selten. Fenster Mond/Frost/Reflex sichtbar; Kaminfeuer im festen Frame verdeckt. cabin und fx Exit 0, e2e Ladezeit 10127 ms, GPU 66,7 FPS am Schreibtisch auf Mittel und zwei LINKFAIL. Flag unverändert, alle eigenen Server beendet.
+- **Belege:** _work/huette-r2/licht/{nachher,messwerte.txt,cabin.log,e2e.log,fx.log,gpu.log,server-cleanup.log}.
 ### 099 · 2026-12-01 16:38 CET · R2-LOOK: Gebrochenes Natursteinmauerwerk
 - **Agent/Rolle:** schneekugel-world / World
 - **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js

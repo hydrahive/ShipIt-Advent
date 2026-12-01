@@ -239,3 +239,31 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 052: Abnahme gegen CabinApi-Stub und Kompatibilität ohne Flag.
 - **Ergebnis:** K2/K3 im Stub geprüft. Der eigentliche Hüttenbauer 051 bleibt separat; im Stub gibt es keine Kamin-Geometrie und keine eigenen Kaminschatten. Testserver beendet, bestehende Projektseite unverändert.
 - **Belege:** 64df5bf, 5974512, e3c0f3d; Build, cabin sowie e2e, npc, gameplay-m2, fx, audio-ingame und sleigh grün. Logs und Bildschirmfotos in _work/huette-kamera/.
+
+### 035 · 2026-12-01 17:12 CET · GPU-Depthfehler auf Schattendomänen eingegrenzt
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 054: Hütten-Technik
+- **Ergebnis:** GPU-Trace: Ordinal 103 cabin-timber und 104 forest-instances. Mond-Priming, PMREM beim ShadowMap-Render lösen und PMREM später backen helfen nicht. Hüttenlicht-Shadowkameras lassen nun nur die vorgesehenen Raumblocker zu; der Farbdurchlauf und der Dorfmond bleiben unverändert.
+- **Belege:** gpu-layer.log: RTX/Vulkan, 0 LINKFAIL, Mittel 114,7/116,3/115,0 FPS.
+
+### 036 · 2026-12-01 17:14 CET · Draw-Call-Budget im festen K1-Bild abgesichert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 054: Hütten-Technik
+- **Ergebnis:** Ziel bereits durch die Schattendomänen erreicht, kein zusätzliches Geometrie-Batching nötig. Kamerawerkzeug bricht bei mehr als 240 Draw Calls in k1-totale ab.
+- **Belege:** Mittel vorher/nachher: Totale 262/231, Kamin 158/127, Fenster 75/44, Kamin aus 118/118.
+
+### 037 · 2026-12-01 17:18 CET · GPU-Budget an echten Szenen verifiziert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 054: Hütten-Technik
+- **Ergebnis:** Altes Werkzeug versuchte verbotene Zustandswechsel und hielt Stationen fälschlich für Dorf/Finale. Nun kontrollierter Einflug und Rückflug, Zustandsassertion und Finale-FX-Nachweis. FPS_MIN_MEDIUM aktiviert das projektspezifische Budget; Schattenflackern bleibt unverändert.
+- **Belege:** RTX/Vulkan Mittel mit Hütte 119,1/128,9/128,8 FPS, keine Fehler; ohne Flag siehe nach-gpu-aus.log.
+
+### 038 · 2026-12-01 17:20 CET · Startzeit ohne Hütten-Flag gemessen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 054: Hütten-Technik
+- **Ergebnis:** E2E meldet 5721 ms bis zum ersten Frame ohne Flag bei Startlast 1,35. Die Hütte und ihr PMREM werden ohne Flag nicht erzeugt; kein Eingriff in den Standardstart nötig. SHIPIT_FIRST_FRAME_MS ermöglicht strengere Abnahme ohne Änderung des bisherigen Standards.
+- **Belege:** e2e.log: erster Frame 5721 ms. Paarvergleich (zwei Modelle, Gegenprobe) 4× Gleich, vollständiger Wortlaut unter _work/huette-technik/bewertung.md.

@@ -121,21 +121,29 @@ try {
     } };
     requestAnimationFrame(step);
   }));
+  // The normal state machine rejects desk → village and finale → desk.
+  // Use the real path and verify each station before measuring it.
   const stations = [
-    ['Schreibtisch', async () => { await page.evaluate(() => window.__SHIPIT__.go('desk')); }],
-    ['Dorf', async () => {
-      await page.evaluate(() => window.__SHIPIT__.go('village'));
-      await page.evaluate(() => { const d = window.__SHIPIT__; d.teleport(11, 14); });
+    ['Schreibtisch', 'desk', async () => {
+      await page.evaluate(() => {
+        const d = window.__SHIPIT__;
+        if (d.state() === 'village') { d.go('pause'); d.go('flyout'); }
+      });
     }],
-    ['Finale', async () => {
-      await page.evaluate(() => window.__SHIPIT__.go('village'));
+    ['Dorf', 'village', async () => {
+      await page.evaluate(() => { const d = window.__SHIPIT__; d.go('flyin'); d.skipFlyin(); d.teleport(11, 14); });
+    }],
+    ['Finale', 'village', async () => {
       await page.evaluate(() => { const d = window.__SHIPIT__; d.teleport(0, 21); d.finale?.(); });
     }],
   ];
   for (const level of (process.env.FPS_LEVELS ?? 'low,medium,high').split(',')) {
     await page.evaluate(l => { const s = document.getElementById('quality'); if (s) { s.value = l; s.dispatchEvent(new Event('change', { bubbles: true })); } }, level);
-    for (const [name, go] of stations) {
-      await go(); await sleep(2500);
+    for (const [name, expected, go] of stations) {
+      await go();
+      await page.waitForFunction(expected => window.__SHIPIT__.state() === expected, expected);
+      if (name === 'Finale') await page.waitForFunction(() => window.__SHIPIT__.fxInfo().finale);
+      await sleep(2500);
       if (output && name === 'Dorf') await page.screenshot({ path: join(output, `dorf-${level}.png`) });
       const r = await fps();
       rows.push({ level, name, fps: +r.fps.toFixed(1), p95ms: +r.p95.toFixed(1) });
@@ -145,6 +153,10 @@ try {
   if (capture) await page.evaluate(() => Promise.all(window.__gpuCapturePending));
   console.log('Konsolen-/Seitenfehler:', errors.length);
   if (errors.length) { console.log('Fehler:', errors); process.exitCode = 1; }
+  const budget = Number(process.env.FPS_MIN_MEDIUM ?? 0);
+  if (budget && rows.some(r => r.level === 'medium' && r.fps < budget)) {
+    console.error(`FPS-Budget auf Mittel unterschritten: ${budget}`); process.exitCode = 1;
+  }
   console.log('JSON', JSON.stringify({ gpu: gl, rows }));
 } finally {
   await browser?.close();

@@ -1325,3 +1325,40 @@ Format und Regeln: `ai-log/README.md`.
   - Das maßgebliche Protokoll ist `docs/GESPRAECH.md` (Repo-Wurzel). Dort habe ich die drei fehlenden Meldungen nachgetragen: **N20** (neueste Version sehen), **N21** (Endabnahme-Agent mit Fable/Astra), **N22** (Bäume abgestorben).
   - Die in #070 und im Briefing 057 genannte „N20“ ist also **N22**.
 - **Entscheidung/Notiz:** Logs werden nur ergänzt, deshalb steht die Korrektur hier und #070 bleibt unverändert.
+
+### 072 · 2026-12-01 17:32 CET · 054 Technik Hütte ✅ (K12), Hütte Runde 2 auf main (Flag aus)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung c0cf038d (schneekugel-engine, 054)
+- **Ergebnis:**
+  - Commits:
+    - `f6140d3` Hütten-Schatten auf Raumobjekte begrenzt (Shadow-Layer 1)
+    - `c6ec8d6` Draw-Call-Budget getestet
+    - `e2306fe` fps-gpu prüft echte Szenenwechsel
+    - `dc6efda` e2e mit 8-s-Startbudget
+  - **LINKFAIL-Ursache:**
+    - Der GPU-Trace ordnet Link 103 `cabin-timber` (`room.ts:116`) und Link 104 `forest-instances` (`village.ts:256`) zu.
+    - Die Hütten-Schattenkameras renderten die gesamte Dorfminiatur in der Kugel mit.
+    - Ein anderer PMREM-Zeitpunkt half nicht. Wirksam: `lights.ts:43–54`, Schattenkameras nur auf Layer 1 (Raumobjekte).
+  - Messwerte, RTX:
+
+    | Messung | Vorher | Nachher |
+    |---|---|---|
+    | `cabin:1` Mittel, FPS | 109,7 | **119,1 / 128,9 / 128,8** (0 LINKFAIL, 0 Fehler) |
+    | `cabin:0` Mittel, FPS | – | 155,5 / 156,4 / 158,3 |
+    | Draw Calls Totale | 262 | **231** |
+    | Draw Calls Kamin | 158 | **127** |
+    | Draw Calls Fenster | 75 | **44** |
+    | Draw Calls Kamin aus | 118 | 118 |
+    | e2e erster Frame | – | **5,72 s** |
+
+    `dist` 11,19 MB. 7 Suiten grün. Paarvergleich gpt-4o + Sonnet mit Gegenprobe: 4× „Gleich“.
+- **Lead-Prüfung:**
+  - Diff gesichtet: Shadow-Layer statt Optikänderung
+  - Merge `r1/engine/huette-technik` → main konfliktfrei; seit Merge-Base keine `src`-Änderung auf main
+  - `npm run build` grün, `dist` 11 MB
+  - `features.ts`: `cabin: false` bleibt, Standard-Spiel unberührt
+  - Eigener Suitelauf ausgelassen, weil Last ca. 16 (Regel < 12); der Spezialist maß bei Startlast 1,35
+- **Entscheidung/Notiz:**
+  - Licht und Material Runde 2 sowie die Technik gehen jetzt auf main, Flag weiter aus.
+  - So arbeiten Runde 3 (055a/b) und der Tannen-Fix 057 auf derselben Basis.
+  - **K12 für Hütte ✅.**

@@ -18,11 +18,11 @@ export function createDebug(ctx: Ctx, parent: HTMLElement, controls: {
     const renderer = ctx.renderer;
     const render = renderer.renderBufferDirect.bind(renderer);
     renderer.renderBufferDirect = (...args) => {
-      const [, , geometry, material, object] = args;
+      const [camera, , geometry, material, object] = args;
       const path: string[] = [];
       for (let node: typeof object | null = object; node; node = node.parent) path.unshift(node.name || node.type);
       gpu.draw = { path: path.join('/'), id: object.id, geometry: geometry.type, material: material.name || material.type,
-        side: material.side, castShadow: object.castShadow };
+        side: material.side, castShadow: object.castShadow, camera: camera.name, state: ctx.state.current, environment: Boolean(ctx.scene.environment) };
       try { return render(...args); } finally { gpu.draw = null; }
     };
     gpu.programs = () => renderer.info.programs?.map((p) => ({ id: p.id, name: p.name, usedTimes: p.usedTimes }));
