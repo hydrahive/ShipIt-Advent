@@ -54,7 +54,6 @@ export function createPost(ctx: Ctx) {
         cross: active ? finish.pass.uniforms.cross.value : 0,
         filmlook: active && ctx.features.filmlook,
         bars: active ? finish.pass.uniforms.bars.value : 0,
-        grainStrength: active ? finish.pass.uniforms.grainStrength.value : 0,
         warmth: active ? finish.pass.uniforms.warmth.value : 0,
         vignette: active ? finish.pass.uniforms.amount.value : 0,
         pixelRatio: renderer.getPixelRatio(), shadows: renderer.shadowMap.enabled,

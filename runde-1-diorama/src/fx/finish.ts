@@ -7,7 +7,7 @@ export function createFinish(ctx: Ctx) {
   const pass = new ShaderPass({
     uniforms: {
       tDiffuse: { value: null }, amount: { value: .22 }, strength: { value: .5 },
-      grainStrength: { value: 0 }, pixelRatio: { value: 1 }, bars: { value: 0 },
+      bars: { value: 0 },
       film: { value: 0 }, gain: { value: .04 }, lift: { value: .00085 },
       focus: { value: 0 }, cross: { value: 0 }, globeCenter: { value: new Vector2(.5, .5) }, globeRadius: { value: 1 },
       texel: { value: new Vector2(1, 1) }, warmth: { value: 1 }, frame: { value: 0 },
@@ -16,7 +16,7 @@ export function createFinish(ctx: Ctx) {
       void main() { uvScreen = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: `uniform sampler2D tDiffuse;
       uniform float amount, strength, warmth, frame;
-      uniform float focus, cross, globeRadius, film, gain, lift, grainStrength, pixelRatio, bars;
+      uniform float focus, cross, globeRadius, film, gain, lift, bars;
       uniform vec2 texel, globeCenter;
       varying vec2 uvScreen;
       float hash(vec2 p) {
@@ -47,8 +47,8 @@ export function createFinish(ctx: Ctx) {
         c.r = texture2D(tDiffuse, uv + offset).r;
         c.b = texture2D(tDiffuse, uv - offset).b;
         float blur = 0.0;
-        if (focus > 0.0 && radius > globeRadius * .90) {
-          blur = focus * smoothstep(.90, 1.16, radius / globeRadius);
+        if (focus > 0.0 && radius > globeRadius) {
+          blur = focus * smoothstep(1.0, 1.20, radius / globeRadius);
           vec2 b = texel * (11.0 * focus);
           vec3 soft = texture2D(tDiffuse, uv + b * vec2(.93,.31)).rgb
             + texture2D(tDiffuse, uv + b * vec2(-.81,-.43)).rgb
@@ -79,11 +79,6 @@ export function createFinish(ctx: Ctx) {
         c.rgb *= (1.0 + grain * strength * mix(.048,.014,smoothstep(.04,.65,x)));
         // Nullzentriertes Dither nach den Blur-Taps: löst Farbstufen im Himmel auf.
         if (blur > 0.0) c.rgb += grain * (.0034 * blur) * sqrt(clamp(c.rgb, 0.0, 1.0));
-        if (grainStrength > 0.0) {
-          float cssGrain = hash(floor(gl_FragCoord.xy / (2.15 * pixelRatio)) + vec2(frame * 19.0, frame * 37.0)) - .5;
-          float mid = smoothstep(.015,.26,x) * (1.0 - smoothstep(.45,1.0,x));
-          c.rgb = max(vec3(0.0), c.rgb + cssGrain * grainStrength * mid);
-        }
         c.rgb *= 1.0 - amount * smoothstep(.19,1.65,dot(v,v));
         if (bars > 0.0) c.rgb *= smoothstep(bars - texel.y, bars + texel.y, min(uvScreen.y, 1.0 - uvScreen.y));
         gl_FragColor = vec4(c.rgb, c.a);
@@ -111,6 +106,7 @@ export function createFinish(ctx: Ctx) {
           ctx.camera.updateMatrixWorld();
           projected.copy(center).applyMatrix4(ctx.camera.matrixWorldInverse);
           const depth = -projected.z;
+          const offAxis = Math.hypot(projected.x, projected.y) / Math.max(1, depth);
           if (depth <= 0) u.focus.value = u.cross.value = 0;
           else {
             projected.applyMatrix4(ctx.camera.projectionMatrix);
@@ -120,7 +116,7 @@ export function createFinish(ctx: Ctx) {
             // außerhalb des Bilds; stattdessen läuft die Brechungswelle nach außen.
             u.globeRadius.value = u.cross.value > 0 && radial <= 1.13 && u.focus.value === 0
               ? MathUtils.lerp(.26, .76, 1 - MathUtils.smoothstep(radial, .90, 1.10))
-              : MathUtils.clamp(focal * radius / Math.sqrt(Math.max(1, depth * depth - radius * radius)), .02, 2);
+              : MathUtils.clamp(focal * radius * (1.04 + offAxis) / Math.sqrt(Math.max(1, depth * depth - radius * radius)), .02, 3);
           }
         }
       }
@@ -129,8 +125,6 @@ export function createFinish(ctx: Ctx) {
         if (candidate instanceof PointLight) fire = candidate;
       }
       u.film.value = Number(ctx.features.filmlook);
-      u.grainStrength.value = ctx.features.filmlook ? (ctx.quality.level === 'high' ? .042 : .036) : 0;
-      u.pixelRatio.value = ctx.renderer.getPixelRatio();
       if (flying) flightStart ??= t;
       const flightAge = t - (flightStart ?? t);
       const duration = ctx.features.transition ? 4.5 : 3.5;

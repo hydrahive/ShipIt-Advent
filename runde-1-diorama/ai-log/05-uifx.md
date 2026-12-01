@@ -278,3 +278,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Filmlook an/aus gegenüberstellen, angehobenes Schwarz und Kosten messen.
 - **Ergebnis:** Dorf/Kuppel/Finale: p2 unverändert 16/20/21; 152/139/153 Draw Calls unverändert. A/B und BA jeweils Gleich; Korn auch verstärkt im 200-%-Bild nicht sicher erkennbar. p95 Schreibtisch 11,1→15,3, Dorf 9,7→10,0, Finale 10,1→10,4 ms; Startlast 13,53/14,79, 0 Linkfehler. Filmlook bleibt aus.
 - **Belege:** _work/fx/p4/{bewertung.md,korn-final-200prozent.png,film-0,film-final,gpu-ab.log}
+
+### 038 · 2026-12-01 18:22 CET · P4: Nicht nachweisbares Zusatzkorn entfernt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Schreibtischkosten isolieren und nicht sichtbares Korn streichen.
+- **Ergebnis:** Zweiter Hash pro Pixel entfernt; Basiskorn und Linsen-Dither unverändert. Halation ändert nur Uniform-Tints. FPS_DIST und FPS_STATION erlauben A/B mit instrumentierten Builds.
+- **Belege:** _work/fx/p4/sperre; src/fx/{finish,post}.ts
