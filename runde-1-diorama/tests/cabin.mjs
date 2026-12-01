@@ -65,7 +65,8 @@ try {
   }
   assert.ok(totalTurn < -2 * Math.PI);
   assert.equal((await events('shake')).length, 0, 'Drag nie als Klick behandeln');
-  assert.equal((await cabin()).fire, false);
+  // Lead #061: Die echte Hütte (051) startet mit brennendem Kamin (erster Eindruck); der Stub startete aus.
+  assert.equal((await cabin()).fire, true);
   await page.mouse.move(420, 100); await page.mouse.down(); await page.mouse.move(420, 485); await page.mouse.up();
   await tick(22); assert.ok(Math.abs((await snapshot()).pitch - 35 * Math.PI / 180) < .003);
   const cdp = await page.context().newCDPSession(page);
@@ -83,10 +84,11 @@ try {
   }
   async function click() { await page.mouse.click(...center); await tick(); }
   async function screenshot(name) { await tick(1, true); await page.screenshot({path: join(out, `${name}.png`)}); }
-  await aim('fire'); assert.match(await hint.textContent(), /Kamin anzünden/);
+  await aim('fire'); assert.match(await hint.textContent(), /Kamin löschen/);
   await screenshot('01-hinweis');
-  await click(); await tick(12); assert.ok((await cabin()).fireLevel > .8);
-  await click(); await tick(16); assert.ok((await cabin()).fireLevel < .03);
+  // Hütte blendet weich (Zeitkonstante 2,7/s, ~1,5 s laut Auftrag) → 2 s Spielzeit warten.
+  await click(); await tick(40); assert.ok((await cabin()).fireLevel < .03, `Kamin aus: ${(await cabin()).fireLevel}`);
+  await click(); await tick(40); assert.ok((await cabin()).fireLevel > .8, `Kamin wieder an: ${(await cabin()).fireLevel}`);
   await aim('candle'); await click(); assert.equal((await cabin()).candle, false);
   await click(); assert.equal((await cabin()).candle, true);
   await aim('lamp'); await click(); assert.equal((await cabin()).lamp, false);
