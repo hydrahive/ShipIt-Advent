@@ -192,6 +192,7 @@ try {
   await clearPath('chapel');
   console.log('KAPELLE: eigener MP3-Buffer ohne Tiefpass gestartet');
 
+  // Der Rückflug muss auch nach der Kapelle auf die Außenmusik wechseln.
   const deskStarts = await page.evaluate(() => window.__audioTest.started.filter(name => name === 'desk').length);
   assert.equal(await page.evaluate(() => window.__SHIPIT__.go('pause')), true);
   assert.equal(await page.evaluate(() => window.__SHIPIT__.go('flyout')), true);
@@ -201,6 +202,8 @@ try {
       && window.__audioTest.started.filter(name => name === 'desk').length > previousStarts;
   }, deskStarts, { timeout: 10000 });
   await page.waitForFunction(() => window.__SHIPIT__.state() === 'desk' && window.__audioTest.path('desk')?.cutoff >= 15000);
+  assert.equal(await page.evaluate(() => window.__audioTest.started.filter(name => name === 'desk').length), deskStarts + 1,
+    'Rückflug startet die Außenmusik einmal, Landung startet sie nicht erneut');
   console.log('A2 Rückflug: Außenmusik blendet gefiltert ein und öffnet am Schreibtisch');
   assert.deepEqual(errors, [], 'keine Konsolenfehler');
   // Den ersten Renderer freigeben, bevor der Fallback eine frische Seite lädt.
