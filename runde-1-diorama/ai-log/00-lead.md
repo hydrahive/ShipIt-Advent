@@ -369,3 +369,17 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Der Kugel-Umbau startet sofort und wartet nicht auf die Recherche: Das Problem ist klar beschrieben, das Dossier fließt ein, sobald es da ist.
   - Etappe 2 (Dorf-PBR, Figuren per Bild → 3D) folgt nach Recherche B und der Auswertung der 3D-Probe (Job `ac002d41`).
+
+### 025 · 2026-12-01 02:20 CET · Machbarkeitsprobe Bild → 3D: Nikolaus tragfähig
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** `image_to_3d` (Backend comfyui, quality good), `analyze_image` (gemini-2.5-flash), Playwright/three.js (`tests/tools/glb-probe.mjs`, neu)
+- **Prompt/Auftrag:** Probe aus Eintrag 023 (Job `ac002d41-779e-4b30-b182-4e2215cf57f3`)
+- **Ergebnis:**
+  - GLB in 56,3 s: 282 352 → 19 985 Dreiecke, 5,0 MB → **190 KB** (Meshopt-komprimiert), Textur 589×778, Höhe 1,8 m, Füße bei y = 0
+  - Render (AgX, RoomEnvironment): **Realismus 6–7/10** (vorher Graybox-Nikolaus 2/10), Rückseite 9/10 plausibel
+  - Schwächen: leicht verwaschene Textur, vereinfachte Hände und Stiefel, Kapuze geht in den Bart über. Für 3–8 m Spielabstand ausreichend.
+  - Lehre: KI-GLBs brauchen `GLTFLoader.setMeshoptDecoder(MeshoptDecoder)` (`three/addons/libs/meshopt_decoder.module.js`). Das geht in den Skill.
+  - Werkzeug-Notiz: `image_to_3d` legt Dateien unter `<workspace>/models/` ab. Sie werden nach `_work/assets/` verschoben.
+- **Belege:** `_work/assets/realismus-probe/nikolaus-3d-{0,1,2}.png`, `nikolaus-referenz.json` (Kennzahlen), Probe-Ausgabe `Dreiecke 19985 Fehler 0`
+- **Entscheidung/Notiz:** Die Kette **Bild (gemini-3-pro-image, A-Pose, neutraler Grund) → image_to_3d (good, 20k Dreiecke)** wird Standard für alle Figuren
+  (Nikolaus, 4 Rentiere, Bäckerin, Elf, 2 Kinder, Schneemann, 3 Sänger, Dorfbewohner). Häuser bleiben prozedural mit PBR-Texturen (Draw Calls, Kollision).
