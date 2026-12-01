@@ -36,8 +36,9 @@ export function createApp(parent: HTMLElement) {
   const scene = new Scene(); scene.background = new Color(0x0b1424);
   const studyEnv = studyEnvironment(renderer); let studyReady = false;
   scene.environmentIntensity = .66; // am Schreibtisch; im Dorf .30 (siehe state:change)
-  const camera = new PerspectiveCamera(layout.DESK_CAMERA.fov, innerWidth / innerHeight, 1.3, 3200);
+  const camera = new PerspectiveCamera(layout.DESK_CAMERA.fov, innerWidth / innerHeight, layout.DESK_NEAR, layout.DESK_FAR);
   camera.position.copy(layout.DESK_CAMERA.position);
+  camera.position.y += layout.DESK_FRAME_OFFSET_Y;
   const deskRoot = new Group(), villageRoot = new Group(), interiorsRoot = new Group();
   const light = new DirectionalLight(0xffe6ce, 2.4); light.position.set(-15, 30, 20);
   // Lead #033 (Feedback N8 „extrem nebelig“): Der Schleier kam nicht vom Dunst-Shader (A/B: Dunst 0 → Kontrast unverändert),

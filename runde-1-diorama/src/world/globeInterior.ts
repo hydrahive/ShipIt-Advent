@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { DESK_UNITS_SCALE, DESK_FRAME_OFFSET_Y, VILLAGE_FAR } from '../config/layout';
 import { moonDirection } from './moon';
 import { nightSky } from './nightSky';
 
@@ -15,8 +16,9 @@ export function globeInterior(desk: T.Group, scene: T.Scene) {
   key.position.set(-15, 30, 20); room.add(key);
   const target = new T.WebGLCubeRenderTarget(128, { type: T.HalfFloatType,
     generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
-  const capture = new T.CubeCamera(1, 1800, target);
-  capture.position.set(22, 38, 172);
+  const capture = new T.CubeCamera(DESK_UNITS_SCALE, VILLAGE_FAR, target);
+  capture.position.set(22, 38, 172).multiplyScalar(DESK_UNITS_SCALE);
+  capture.position.y += DESK_FRAME_OFFSET_Y;
   room.add(capture);
 
   const material = new T.ShaderMaterial({

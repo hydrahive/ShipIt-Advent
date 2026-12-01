@@ -6,6 +6,8 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { deskShot, roomShot } from './layout-camera.mjs';
+import { GLOBE_CENTER, GLOBE_RADIUS } from '../../src/config/layout.ts';
 import { assertPortFree } from './port-guard.mjs';
 
 const project = fileURLToPath(new URL('../../', import.meta.url));
@@ -16,10 +18,12 @@ const port = Number(process.env.PROBE_PORT ?? 18289);
 const url = `http://127.0.0.1:${port}`;
 const onlyDesk = process.argv.includes('--desk-only');
 const shots = {
-  'r9-schreibtisch': { position: [0,70,260], target: [0,0,0], fov: 35 },
-  'r9-kugel-nah': { position: [0,10,205], target: [0,-19,0], fov: 47 },
+  'r9-schreibtisch': deskShot([0,70,260], [0,0,0], 35),
+  'r9-kugel-nah': deskShot([0,10,205], [0,-19,0], 47),
   'r9-dorf': { position: [11,1.72,14], target: [-9,2.1,-13], fov: 65 },
-  'r9-nikolaus': { position: [-20,-98.68,1.3], target: [-20,-98.98,-1.48], fov: 57 },
+  'r9-nikolaus': roomShot([-20,-98.68,1.3], [-20,-98.98,-1.48], 57),
+  'g1-frontal': { position: [0,GLOBE_CENTER.y,3.8 * GLOBE_RADIUS], target: [0,GLOBE_CENTER.y,0], fov: 37 },
+  'h5-kuppelblick': { position: [11,3,14], target: [0,16,-14], fov: 68 },
 };
 await assertPortFree(port);
 await mkdir(output, { recursive: true });
@@ -46,21 +50,24 @@ try {
   await page.goto(`${url}/?debug`);
   await page.waitForFunction(() => window.__SHIPIT__?.info().render.calls > 0);
   await page.selectOption('#quality', 'medium');
-  await page.addStyleTag({ content: '.ship-ui { visibility:hidden!important }' });
-  await page.evaluate(() => {
-    const renderer = window.__SHIPIT_TUNE__.renderer;
-    const render = renderer.render;
-    renderer.render = function (scene, camera) {
-      const shot = window.__R9_SHOT__;
-      if (shot && scene === window.__SHIPIT_SCENE__) {
-        camera.position.set(...shot.position);
-        camera.lookAt(...shot.target);
-        camera.fov = shot.fov;
-        camera.updateProjectionMatrix();
-      }
-      return render.call(this, scene, camera);
-    };
-  });
+  async function setupCamera() {
+    await page.addStyleTag({ content: '.ship-ui { visibility:hidden!important }' });
+    await page.evaluate(() => {
+      const renderer = window.__SHIPIT_TUNE__.renderer;
+      const render = renderer.render;
+      renderer.render = function (scene, camera) {
+        const shot = window.__R9_SHOT__;
+        if (shot && scene === window.__SHIPIT_SCENE__) {
+          camera.position.set(...shot.position);
+          camera.lookAt(...shot.target);
+          camera.fov = shot.fov;
+          camera.updateProjectionMatrix();
+        }
+        return render.call(this, scene, camera);
+      };
+    });
+  }
+  await setupCamera();
   async function capture(name) {
     await page.evaluate(shot => { window.__R9_SHOT__ = shot; }, shots[name]);
     await page.evaluate(() => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(ok)))));
@@ -71,8 +78,30 @@ try {
     console.log(`${file}: ${metrics[name]} Draw Calls`);
   }
   await capture('r9-schreibtisch');
+  await capture('r9-kugel-nah');
+  await capture('g1-frontal');
   if (!onlyDesk) {
-    await capture('r9-kugel-nah');
+    if (process.argv.includes('--flight')) {
+      await page.goto(`${url}/?debug&manualClock`);
+      await page.waitForFunction(() => window.__SHIPIT__?.manualClock);
+      await page.addStyleTag({ content: '.ship-ui { visibility:hidden!important }' });
+      await page.evaluate(() => { const d = window.__SHIPIT__; d.step(.05); document.querySelector('#start').click(); });
+      const distances = [];
+      for (const [index, steps] of [7, 24, 26].entries()) {
+        const camera = await page.evaluate(steps => {
+          const d = window.__SHIPIT__;
+          for (let i = 1; i < steps; i++) d.step(.05, false);
+          d.step(.05); return d.snapshot().camera;
+        }, steps);
+        distances.push(Math.hypot(camera[0] - GLOBE_CENTER.x, camera[1] - GLOBE_CENTER.y, camera[2] - GLOBE_CENTER.z));
+        await page.screenshot({path: join(output, `einflug-${index + 1}.png`)});
+      }
+      assert.ok(distances[0] > GLOBE_RADIUS && distances[2] < GLOBE_RADIUS && distances[1] < distances[0]);
+      console.log('Einflug: Kameraabstände zum Kugelzentrum', distances.map(d => d.toFixed(2)).join(' → '));
+      await page.goBack();
+      await page.waitForFunction(() => window.__SHIPIT__?.info().render.calls > 0);
+      await setupCamera();
+    }
     await page.evaluate(() => {
       window.__R9_SHOT__ = null;
       document.querySelector('#start').click();
@@ -80,6 +109,8 @@ try {
     });
     await page.waitForFunction(() => window.__SHIPIT__.state() === 'village');
     await capture('r9-dorf');
+    await page.waitForFunction(() => window.__SHIPIT_SCENE__.getObjectByName('globe-glass').material.isShaderMaterial);
+    await capture('h5-kuppelblick');
     await page.evaluate(() => {
       window.__R9_SHOT__ = null;
       const d = window.__SHIPIT__, [x,,z] = d.anchors()['door:livingroom'];

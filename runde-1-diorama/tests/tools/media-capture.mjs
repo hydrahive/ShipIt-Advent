@@ -1,3 +1,4 @@
+import { deskShot, roomShot } from './layout-camera.mjs';
 // npm run build && node tests/tools/media-capture.mjs [--stills|--trailer]
 // PROBE_PORT, SHIPIT_SCREENSHOTS, MEDIA_GPU=vulkan, MEDIA_WIDTH=1280, MEDIA_FPS=24.
 import assert from 'node:assert/strict';
@@ -43,10 +44,10 @@ function done(child) {
   });
 }
 const pose = (position, target, fov) => ({ position, target, fov });
-const desk = pose([15, 44, 230], [6, -1, 0], 38);
+const desk = deskShot([15, 44, 230], [6, -1, 0], 38);
 const village = pose([11, 2.9, 15], [-3, 3.9, -9], 60);
 const finale = pose([0, 3.5, 23], [0, 10, -14], 64);
-const room = pose([-23.1, -98.12, 2.65], [-19.45, -98.45, -2.35], 62);
+const room = roomShot([-23.1, -98.12, 2.65], [-19.45, -98.45, -2.35], 62);
 const dt = 1 / fps;
 
 async function open(w, h) {
@@ -165,9 +166,9 @@ async function clip(label, seconds, makePose, options = {}) {
 }
 async function captureTrailer() {
   await open(width, height);
-  await clip('Schreibtisch', 8, (_, p) => pose([-25 + p * 38, 46 - p * 5, 245 - p * 16], [6, -1, 0], 37));
+  await clip('Schreibtisch', 8, (_, p) => deskShot([-25 + p * 38, 46 - p * 5, 245 - p * 16], [6, -1, 0], 37));
   await page.evaluate(() => document.querySelector('#shake').click());
-  await clip('Schütteln', 6, (_, p) => pose([13 - p * 22, 41 - p * 4, 229 - p * 8], [2, -2, 0], 37));
+  await clip('Schütteln', 6, (_, p) => deskShot([13 - p * 22, 41 - p * 4, 229 - p * 8], [2, -2, 0], 37));
   assert.ok(await page.evaluate(() => window.__SHIPIT__.events.some(e => e.name === 'shake')));
   await page.evaluate(() => window.__SHIPIT__.go('flyin'));
   await clip('Einflug', 4);

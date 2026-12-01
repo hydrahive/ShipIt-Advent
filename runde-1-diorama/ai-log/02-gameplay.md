@@ -176,3 +176,31 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Reines Three.js mit PCF und separatem Kontext je Variante, dazu direkter Replay der gesicherten GLSL-Quellen.
 - **Ergebnis:** Alle neun Varianten linken auf beiden Backends fehlerfrei. Isolierter Shadertext, DoubleSide und Positionsgeometrie mit Instancing genügen nicht zur Reproduktion.
 - **Belege:** GPU_CAPTURE_DIR=… node tests/tools/gpu-repro.mjs; 044b/repro.log: 0 Fehler auf echter RTX 5060 Ti/Vulkan und SwiftShader.
+
+### 026 · 2026-12-01 13:12 CET · Weltgerüst N10 begonnen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Briefing 045a und Maßvorgaben.
+- **Ergebnis:** Dorfkern bleibt unskaliert. Vorher-Bilder mit unverändertem Build.
+- **Belege:** Basis 85cb3a1, _work/weltgeruest/vorher/.
+
+### 027 · 2026-12-01 13:12 CET · Freigegebene Weltmaße und Kamerarahmen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 045a: Weltgerüst
+- **Ergebnis:** R=120, Mitte y=36, Grundfläche mit Nennradius 114 und unveränderten Kernkoordinaten. Räume auf -116: Böden 24 m über Tisch und höchste Decke unter -107, also unter der Glaskugel. Außenkamera behält den aus Sicht des Schreibtischs alten relativen Rahmen.
+- **Belege:** y_min=-84, (0+84)/240=35 %, π·114²=40828 m².
+
+### 028 · 2026-12-01 13:13 CET · Weltverbraucher und optischen Maßstab angepasst
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 045a: Weltgerüst
+- **Ergebnis:** Terrain mit 94 Ringen und 144 Segmenten; Verwehungen wandern zum neuen Rand. Kameraclips und Schreibtischpose folgen dem neuen Maß. Kuppel-Capture sowie Glas-Dicke, Absorption und Kerzenglanz skalieren; Schnee bleibt im Schnittkreis. Richtungslicht, spielernahe Schattenbox und Winkelgrößen der Sterne bleiben absolut bzw. winkelbasiert. Foundation, Finish und Fluggrenzen beziehen Maße schon aus dem Layout.
+- **Belege:** npm run typecheck grün.
+
+### 029 · 2026-12-01 13:19 CET · Kameraaufnahmen und Regressionspfade migriert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 045a: Weltgerüst
+- **Ergebnis:** R9 und Medienaufnahmen transformieren Posen in den neuen Präsentationsrahmen. R9 belegt Einflug und H5; E2E misst den Kuppelabstand am Layout. Leeres Vorland erhält gröbere Terrain-Ringe bei gleichbleibendem Detailabstand im Dorfkern. Zwei GPU-Läufe bleiben fehlerfrei, der zweite liefert Mittel 103,3/104,1/101,3 FPS; die Ringzahl allein erklärt das verfehlte 150-FPS-Ziel nicht.
+- **Belege:** npm run build und r9-shots.mjs grün; GPU-Protokoll _work/weltgeruest/fps-gpu.log.

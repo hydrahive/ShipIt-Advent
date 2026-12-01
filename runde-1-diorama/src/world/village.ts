@@ -21,12 +21,15 @@ export function groundHeight(x: number, z: number) {
   const r = Math.hypot(x, z);
   const d = Math.hypot(x - SLED_HILL.x, z - SLED_HILL.z) / SLED_HILL.radius;
   const hill = Math.max(0, 1 - d * d) ** 2 * SLED_HILL.height;
-  const drift = Math.min(1, Math.max(0, (r - 47) / 5)) * (0.25 + 0.19 * Math.sin(x * 0.3 + z * 0.25));
+  const drift = Math.min(1, Math.max(0, (r - (WALK_RADIUS - 6)) / 5)) * (0.25 + 0.19 * Math.sin(x * 0.3 + z * 0.25));
   return hill + drift;
 }
 
 function terrain(root: T.Group) {
-  const rings = 48, slices = 96;
+  // Preserve the village-core tessellation; the empty apron does not need it.
+  const coreRadius = Math.min(GROUND_RADIUS, 55), coreRings = Math.ceil(coreRadius / 1.22);
+  const edgeRings = Math.ceil((GROUND_RADIUS - coreRadius) / 4);
+  const rings = coreRings + edgeRings, slices = 96;
   const positions = [0, 0, 0], indices: number[] = [];
   const colors: number[] = [], uv = [0, 0];
   const rng = seed(77);
@@ -38,7 +41,8 @@ function terrain(root: T.Group) {
   color(.63);
   for (let k = 1; k <= rings; k++) for (let i = 0; i < slices; i++) {
     const a = i / slices * Math.PI * 2;
-    let r = k * GROUND_RADIUS / rings;
+    let r = k <= coreRings ? k * coreRadius / coreRings
+      : coreRadius + (k - coreRings) * (GROUND_RADIUS - coreRadius) / edgeRings;
     // Last ring follows the sphere at the actual drift height, not a nominal flat disk.
     if (k === rings) for (let pass = 0; pass < 4; pass++) {
       const dy = groundHeight(r * Math.cos(a), r * Math.sin(a)) - GLOBE_CENTER.y;

@@ -216,7 +216,7 @@ try {
   await station('09', 'sterne', '11 am Boden/per Haus und 1 im Schlitten; HUD 12/12');
   await aim(0, 300);
   await page.keyboard.down('s');
-  try { await wait(() => document.querySelector('#prompt').textContent.includes('Schlitten verlassen')); }
+  try { await page.waitForFunction(() => document.querySelector('#prompt').textContent.includes('Schlitten verlassen'), null, { timeout: 60000 }); }
   finally { await page.keyboard.up('s'); }
   await press('e'); await state('village');
   assert.deepEqual(errors, []);
