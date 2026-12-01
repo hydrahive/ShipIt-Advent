@@ -1543,3 +1543,15 @@ Format und Regeln: `ai-log/README.md`.
   - Ab jetzt höchstens 5 gleichzeitige Aufträge (Systemgrenze), entsprechend priorisieren
   - Wir arbeiten über Nacht weiter, Merges macht der Lead ohne Rückfrage (Arbeitsweise ohne Nutzer)
   - Die realistische Kritiknote steht in STATUS offen
+
+### 083 · 2026-12-01 18:03 CET · N24/N25: Kugelinhalt wirkt eckig → Ursache Layout, Briefing 064 Waldring
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - Code: Bodenscheibe rund (`GROUND_RADIUS` 114, Ring-Geometrie), Glas 120. Der Innenblick ist ein Cube-Capture, verschiebt aber nicht den Inhalt.
+  - gpt-5 zu `r9-kugel-nah`: „circular rim, no straight edges, not shifted“
+  - Draufsicht `_work/kugelform/draufsicht.png` (aus `outerTerrain.shape`, Hainen und Verwehungen nachgerechnet): 4 Haine und 4 Hügel auf den Diagonalen. gpt-5: „rough four-corner/square layout“, kahle Sektoren bei 12, 3, 6 und 9 Uhr.
+  - Briefing `064-kugel-rund.md`: Randwulst rundum plus Waldring mit ca. 180–260 instanzierten Tannen
+- **Entscheidung/Notiz:**
+  - Der Vorschlag des Nutzers (mehr Wald, Hügel) ist die richtige Lösung, kein Optik-Fix am Glas nötig
+  - **Vergabe nach dem Merge der Tannen** (Basis `spruce`), an world bzw. den ersten freien Spezialisten. Zurzeit laufen 5 von 5 Aufträgen.
+  - Priorität vor D5 (Figurenlicht): Die Kugel ist der erste Eindruck und betrifft Schreibtisch, Hütte und Dorf
