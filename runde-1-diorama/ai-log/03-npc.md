@@ -64,3 +64,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Hütte R3: Flammen und Sitzsicht
 - **Ergebnis:** Die alte Sitzachse zum Glutbett schneidet die Tischplatte. Das Sitzauge wandert an die rechte Tischkante, der Sessel weiter nach rechts/hinten, die Strümpfe seitlich und höher. Blick, Rückflug und Raycast nutzen unverändert den gemeinsamen Sitz- bzw. Feueranker.
 - **Belege:** desk.ts:126–135; cabin-camera.ts:13–20; cabin/room.ts:59–77; npm run typecheck und npm run build
+
+### 010 · 2026-12-01 19:36 CET · fix(r1): Lampenklick vom neuen Sitzplatz freihalten
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Hütte R3: Flammen und Sitzsicht
+- **Ergebnis:** Der gesperrte Cabin-Lauf fand einen echten Rückschritt: die Kugel fing den Lampenklick ab. Nur in der Hütte rückt die Lampe auf die dem Sitz zugewandte Seite; ihr Trefferanker kommt jetzt direkt aus den Requisiten. Der Offline-Strahltest bestätigt freie Lampen- und Feuerachsen. Die eine Bildsperre kam vor dem Werkzeug-Timeout nicht zustande; der eine Cabin-Lauf wurde nicht wiederholt.
+- **Belege:** _work/huette-feuer/{cabin.log,sitzstrahlen.log,build.log,bilder.log}; npm run typecheck; npm run build
