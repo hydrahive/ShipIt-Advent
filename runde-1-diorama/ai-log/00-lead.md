@@ -2339,3 +2339,17 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Maus zurück an npc mit den A/B-Messwerten. Verdacht: Der Einflug startet aus der Sitzpose; die träge Kamera (bzw. `aimAt globe` aus `cabin-interaction`) verschiebt Start bzw. `findWall` oder der Einflug wartet auf die Drehung zur Kugel.
   - Baum: Die Kritik gibt mit 5 schlechter als die bisherige 6 → bleibt wie er ist; ggf. eine kleinere Nachrunde, falls Zeit bleibt
+
+### 122 · 2026-12-01 23:21 CET · npc und audio-ingame: fx-Fix auf main gemergt (Probe) → npc grün, Audio-Rückflug auf main-Stand weiter rot
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung ecff7410 (schneekugel-fx)
+- **Ergebnis:**
+  - fx-Befund:
+    - **Spielfehler** `audio/index.ts:130`: Der Trackwechsel beim Rückflug hing am exakten Filterwert .82, sodass Kapellen- bzw. Dorfmusik weiterlief. Fix `5d8aca8`: `app.ts:185–188` emittiert `location:change desk` beim Eintritt in `flyout`.
+    - **Testfehler** `npc.mjs:186–197`: zweite WebGL-Seite neben der ersten; jetzt erst schließen, dann `domcontentloaded` und `step` abwarten (`9154412`)
+  - Lead-Probe `r1/lead/suiten` (main `8169a52` + fx): Lauf 122 → **npc ✅, e2e ✅, cabin ✅, gameplay-m2 ✅, sleigh ✅, fx ✅, touch ✅**; **audio-ingame ❌** (`:199`, dreimal, Last 13–15)
+  - Lead-Diagnose am Timeout: `state desk, path desk cutoff 19000, starts 2 (prev 1), started [desk, village, chapel, desk]` → Neustart der Außenmusik erfolgt; der Filter während `flyout` wird nicht beobachtet. Verdacht: neuer Pfad mit offenem Filter, `setLowpass` mit gleichem Wert kehrt früh zurück.
+  - Folgeauftrag 3c955c83 an fx im Lead-Worktree
+- **Entscheidung/Notiz:**
+  - Noch kein Merge nach main: Ein Rückflug ohne Glasfilter wäre zwar „nur“ Ton, aber der neue Code soll erst grün sein
+  - npc-Testfix allein ist unkritisch, kommt mit dem Audiofix zusammen
