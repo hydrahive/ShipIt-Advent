@@ -792,3 +792,30 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Restabnahme zu 057 auf b6a4a06
 - **Ergebnis:** Erster FX-Lauf bei 11,65 komplett grün; zweiter zulässig gestartet, durch äußeres Befehlszeitlimit nach vollständiger Messmatrix abgebrochen, kein fxInfo-Fehler reproduziert. Vergleich mit eingefrorenem main, E2E, Gameplay-M2 und GPU nicht innerhalb der Lastgrenzen. Ursache nicht bewiesen; kein Tannen-Code geändert.
 - **Belege:** _work/tannen-rest/*.log
+### 110 · 2026-12-01 18:32 CET · Realismus: Variierte Fenster hinter dorfLook
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** D4 Dorffenster
+- **Ergebnis:** Deterministische Farbe und Leuchtdichte je Fenster, rund ein Fünftel dunkel, prozedurale Sprossen, Vorhänge und Verlauf in bestehendem Batch; lokale Scheinpositionen bleiben bei der Weiler-Zusammenführung erhalten.
+- **Belege:** houses.ts und outerHouses.ts; Typecheck.
+
+### 111 · 2026-12-01 18:33 CET · Realismus: Fensterschein über D3-Instanzen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** D4 Dorffenster
+- **Ergebnis:** Optionale Gruppe window hat nur einen Bodenbatch, keinen Halo. Schalter wirkt weiterhin ausschließlich auf Laternen. Scheinpunkte aus Haus- und Weilertransforms; am Schreibtisch und in der Hütte ausgeblendet.
+- **Belege:** src/fx/{index,lanternGlow}.ts; Build.
+
+### 112 · 2026-12-01 18:33 CET · Realismus: Unabhängige Lichtgruppen prüfen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** D4 Dorffenster
+- **Ergebnis:** Gameplay-Test prüft Fensterschein bei ausgeschalteten Laternen.
+- **Belege:** tests/gameplay-m2.mjs.
+
+### 113 · 2026-12-01 19:05 CET · Realismus: Dorffenster: prozeduraler Raum und gerichteter Schein
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** D4 Dorffenster
+- **Ergebnis:** Blickabhängige Schnittpunkte mit Rückwand, Boden und Seiten des Pseudoraums; warme Laibungskante im Fensterbatch. Bodenlicht weiter vor der Fassade, stärker und entlang der Fensternormalen gestreckt. Kein zusätzlicher Draw Call, Änderungen hinter dorfLook.
+- **Belege:** houses.ts, fx/index.ts und fx/lanternGlow.ts; Produktionsbuild; Bildlauf unter _work/dorf-fenster/runde2/.

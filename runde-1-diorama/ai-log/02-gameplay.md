@@ -267,3 +267,45 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 054: Hütten-Technik
 - **Ergebnis:** E2E meldet 5721 ms bis zum ersten Frame ohne Flag bei Startlast 1,35. Die Hütte und ihr PMREM werden ohne Flag nicht erzeugt; kein Eingriff in den Standardstart nötig. SHIPIT_FIRST_FRAME_MS ermöglicht strengere Abnahme ohne Änderung des bisherigen Standards.
 - **Belege:** e2e.log: erster Frame 5721 ms. Paarvergleich (zwei Modelle, Gegenprobe) 4× Gleich, vollständiger Wortlaut unter _work/huette-technik/bewertung.md.
+
+### 039 · 2026-12-01 17:57 CET · D1: Mattes Gelände und niedriger Dunst
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 062: Dorf D1 und D3
+- **Ergebnis:** Dunkle blaue Spuren und raue Texturproben ersetzten bei Flag an die alten spiegelnden Rillen: hochrauer Schnee, zwei nicht periodische Rauschskalen, unregelmäßig auslaufende Spuren, seltene Glitzerpunkte. Bodendunst setzt in der Tiefe und unter drei Metern zu. Pflaster und Flag-aus-Pfad bleiben erhalten.
+- **Belege:** Build inkl. Typprüfung; A/B und Suiten separat.
+
+### 040 · 2026-12-01 17:59 CET · D3: Instanzierte warme Laternenhöfe
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 062: Dorf D1 und D3
+- **Ergebnis:** Zwei additive Instanzbatches ohne Punktlichter, Geländegefälle wird pro Fleck berücksichtigt. Der Laternen-Schalter und der Spielzustand steuern Sichtbarkeit. addGlow nimmt Dorfposition, Farbe und Radius für D4 an.
+- **Belege:** npm run build grün; Bilder und GPU-Regression folgen.
+
+### 041 · 2026-12-01 18:00 CET · A/B-Aufnahmen und Laternenschalter-Prüfung
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 062: Dorf D1 und D3
+- **Ergebnis:** Aufnahmewerkzeuge akzeptieren SHIPIT_FLAGS, R9 optional einen separaten Build für D1. Gameplay M2 prüft mit gesetztem Flag zusätzlich die Sichtbarkeit beider Glow-Batches über ihre Gruppe.
+- **Belege:** D1- und D3-Build grün; Logs unter _work/dorf/.
+
+### 042 · 2026-12-01 18:22 CET · D1/D3: Abnahmegrenzen dokumentiert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 062: Schnee, Dunst und Laternen vergleichen.
+- **Ergebnis:** D1 trifft materialtechnische Ziele, aber beide Bildmodelle bevorzugen den Ausgangsschnee; D3 gewinnt mit Gegenprobe. D1/D3 bleiben standardmäßig aus. Flag-aus rendert unveränderte Shader und keine Glow-Daten; Pixelidentität animierter Aufnahmen nicht behauptet.
+- **Belege:** 4435472, cfc149d, ed118b6. RTX ohne Link-/Konsolenfehler; Lastsprünge verhindern belastbare p95-Abnahme. Dorf 151/151/153, Hütten-Totale 231. Fog p2 16/16. Gameplay M2 und NPC grün, E2E 10693 ms, FX unvollständig, Sleigh wegen Last nicht gestartet. _work/dorf/.
+
+### 043 · 2026-12-01 18:26 CET · D1 Nacharbeit: Pulverstruktur und Helligkeit
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 062: Dorf D1 und D3
+- **Ergebnis:** Originales Windrelief und Normaltextur bleiben erhalten. Helle, leicht kühle Albedo und rotierter, nichtperiodisch gewichteter Detailmaßstab brechen Wiederholung. Rauheit bleibt 0,96, D3 unverändert.
+- **Belege:** npm run build grün; Abnahme über die gemeinsame Testsperre.
+
+### 044 · 2026-12-01 18:44 CET · GLSL-Compileprobe korrigiert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 062: Dorf D1 und D3
+- **Ergebnis:** Aufnahme mit Flag an meldete GLSL-Syntaxfehler: patch ist reserviert. Variable umbenannt; erste Bilder mit fehlerhaftem Shader sind keine Abnahme.
+- **Belege:** build-korrigiert.log; neuer Sammellauf über dieselbe Testsperre.

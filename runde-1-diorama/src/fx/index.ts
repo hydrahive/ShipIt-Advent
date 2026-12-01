@@ -1,17 +1,39 @@
+import type { WindowPool } from '../world/houses';
 import type { Ctx, System } from '../core/types';
 import { createSnow } from './snow';
 import { createAmbientFx } from './ambient';
 // Fußspuren: zuständig ist gameplay/footprints.ts (Lead-Merge #028, Doppelung entfernt). fx/footprints.ts bleibt als Referenz ungenutzt.
 import { createFinale } from './finale';
-import { InstancedMesh, Points, type Vector3 } from 'three';
+import { createLanternGlow } from './lanternGlow';
+import { InstancedMesh, Points, Vector3 } from 'three';
 import { createPost } from './post';
 
-export function createFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, anchors: Record<string, Vector3>): System & { render(dt: number): void; info(): unknown } {
+export function createFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, anchors: Record<string, Vector3>): System & { render(dt: number): void; info(): unknown; addGlow?: ReturnType<typeof createLanternGlow>['addGlow'] } {
   const snow = createSnow(ctx), post = createPost(ctx);
   const ambient = createAmbientFx(ctx, deskAnchors, anchors);
   const finale = createFinale(ctx, anchors);
+  const glow = ctx.features.dorfLook ? createLanternGlow(ctx) : undefined;
+  if (glow) for (const [id, at] of Object.entries(anchors)) {
+    if (id.startsWith('lantern:')) glow.addGlow(at.clone().add(new Vector3(0, 2.71, 0)), 0xffbd72, 3.65);
+  }
+  if (glow) {
+    const point = new Vector3(), outwardWorld = new Vector3();
+    ctx.villageRoot.updateWorldMatrix(true, true);
+    ctx.villageRoot.traverse(object => {
+      const windows = object.userData.windowPools as WindowPool[] | undefined;
+      if (!windows) return;
+      for (const { position, tint, radius, outward } of windows) {
+        object.localToWorld(point.copy(position));
+        ctx.villageRoot.worldToLocal(point);
+        object.localToWorld(outwardWorld.copy(position).add(outward));
+        ctx.villageRoot.worldToLocal(outwardWorld);
+        glow.addGlow(point, tint, radius, 'window', outwardWorld.sub(point));
+      }
+    });
+  }
   return {
-    update(dt, t) { snow.update(t); ambient.update(dt); finale.update(dt); post.update(dt, t); },
+    addGlow: glow?.addGlow,
+    update(dt, t) { snow.update(t); ambient.update(dt); finale.update(dt); glow?.update(); post.update(dt, t); },
     render: post.render,
     info() {
       const count = (name: string) => {
@@ -24,6 +46,6 @@ export function createFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, anchors
         finale: ctx.scene.getObjectByName('fx-finale')?.visible ?? false,
         deskTilt: ctx.villageRoot.parent?.rotation.z ?? 0 };
     },
-    dispose() { snow.dispose(); post.dispose(); ambient.dispose(); finale.dispose(); },
+    dispose() { snow.dispose(); post.dispose(); ambient.dispose(); finale.dispose(); glow?.dispose(); },
   };
 }

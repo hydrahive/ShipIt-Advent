@@ -1,6 +1,7 @@
+import { FEATURES } from '../config/features';
 import * as T from 'three';
 import type { HouseSpec } from '../config/layout';
-import { ball, box, Cutouts, cylinder } from './craft';
+import { ball, box, Cutouts, cylinder, seed } from './craft';
 import { overlay, surface } from './dorfPbr';
 import { walnut } from './walnut';
 
@@ -23,6 +24,47 @@ amber.onBeforeCompile = shader => {
     totalEmissiveRadiance *= vColor.rgb * (.35 + .7 * grad * vignette) * (1. - .32 * curtain);
   `);
 };
+
+// Brightness and color share the existing vertex-color channel; no extra batch.
+const windowLight = new T.MeshStandardMaterial({ vertexColors: true, emissive: 0xffffff, emissiveIntensity: 1 });
+windowLight.onBeforeCompile = shader => {
+  shader.vertexShader = 'varying vec2 paneUV;\n' + shader.vertexShader.replace('#include <begin_vertex>',
+    '#include <begin_vertex>\n paneUV = uv;');
+  shader.fragmentShader = 'varying vec2 paneUV;\n' + shader.fragmentShader
+    .replace('#include <color_fragment>', `#include <color_fragment>
+      diffuseColor.rgb = vec3(.022, .027, .031);`)
+    .replace('#include <emissivemap_fragment>', `
+      vec2 p = paneUV;
+      float cross = smoothstep(.024, .044, abs(p.x-.5)) * smoothstep(.029,.053,abs(p.y-.426));
+      float hem = .18 + .16*p.y + .025*sin(p.y*8.);
+      float open = smoothstep(hem-.016, hem+.022, min(p.x,1.-p.x));
+      float folds = .17 + .08*sin(p.x*66.) + .045*sin(p.x*101.);
+      // Trace into a shallow room in pane space. Derivatives recover the UV
+      // basis even on rotated panes and houses merged in world coordinates.
+      vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition);
+      vec2 ux = dFdx(p), uy = dFdy(p);
+      float det = ux.x*uy.y-ux.y*uy.x;
+      float signUV = det < 0. ? -1. : 1.;
+      vec3 tx = normalize(signUV*(dx*uy.y-dy*ux.y)+vec3(1e-10));
+      vec3 ty = normalize(signUV*(dy*ux.x-dx*uy.x)+vec3(1e-10));
+      vec3 view = normalize(vViewPosition);
+      vec2 ray = clamp(-vec2(dot(view,tx),dot(view,ty))/max(.30,abs(dot(view,normal))),-2.,2.);
+      vec2 bounds = mix(vec2(-.21,-.19),vec2(1.21,1.08),step(vec2(0.),ray));
+      vec2 hit = (bounds-p)/mix(vec2(-1.),vec2(1.),step(vec2(0.),ray))/max(abs(ray),vec2(.001));
+      float depth = min(.67,min(hit.x,hit.y));
+      vec2 roomUV = p+depth*ray;
+      float floorLit = 1.-smoothstep(-.19,.25,roomUV.y);
+      float lamp = exp(-12.*dot(roomUV-vec2(.60,.16),roomUV-vec2(.60,.16)));
+      float room = .16+.56*floorLit+.60*lamp;
+      // A low shelf or sill in the recess, and warm grazing light on the reveal.
+      room *= 1.-.52*(1.-smoothstep(.017,.041,abs(roomUV.y-.11)));
+      float rim = 1.-smoothstep(.014,.083,min(min(p.x,1.-p.x), p.y));
+      totalEmissiveRadiance *= vColor.rgb * (cross * mix(folds,room,open) + .18*rim);
+
+    `);
+};
+
+export interface WindowPool { position: T.Vector3; tint: T.Color; radius: number; outward: T.Vector3 }
 
 let materials: ReturnType<typeof houseMaterials> | undefined;
 function houseMaterials() {
@@ -73,8 +115,20 @@ function snowLip(length: number, depth: number, height: number, phase: number) {
   return result;
 }
 
-export function house(spec: Pick<HouseSpec, 'id'>, outside?: 'mill' | 'wood' | 'farm' | 'barn') {
+export function house(spec: Pick<HouseSpec, 'id'>, outside?: 'mill' | 'wood' | 'farm' | 'barn', instanceId: string = spec.id) {
   const g = new T.Group();
+  const d4 = FEATURES.dorfLook;
+  const random = seed([...instanceId].reduce((n,c) => Math.imul(n,31)+c.charCodeAt(0),16));
+  const pools: WindowPool[] = [];
+  if (d4) g.userData.windowPools = pools;
+  function pane(legacy: number, spill?: T.Vector3, outward?: T.Vector3) {
+    if (!d4) return legacy;
+    const t = random(), brightness = random() < .20 ? 0 : .46 + .50 * random();
+    // sRGB endpoints approximate 2200 and 3200 K before linearization.
+    const tint = new T.Color().setRGB(1, .58+.14*t, .23+.24*t, T.SRGBColorSpace);
+    if (spill && outward && brightness > 0) pools.push({position:spill,tint:tint.clone().multiplyScalar(.40+.72*brightness),radius:2.58,outward});
+    return tint.multiplyScalar(brightness).getHex();
+  }
   const [wall, roof, accent] = outside === 'barn' ? [0xa76c57,0x714431,0x995443] : outside === 'mill' ? [0xabb9c5,0x4f6c83,0x526d61] : facade[spec.id];
   const h = spec.id === 'chapel' ? 4.7 : spec.id === 'house6' ? 3.65 : 4.2;
   const rise = 2.45;
@@ -108,7 +162,7 @@ export function house(spec: Pick<HouseSpec, 'id'>, outside?: 'mill' | 'wood' | '
     const c = Math.cos(angle), s = Math.sin(angle);
     const piece = (batch: Cutouts, color: number, w: number, h: number, d: number, u: number, v: number, depth: number) =>
       batch.add(box(w, h, d).rotateY(angle), color, x + c * u + s * depth, y + v, z - s * u + c * depth);
-    piece(lit, 0xffc270, 1.09, 1.35, .038, 0, 0, .04);
+    piece(lit, pane(0xffc270, new T.Vector3(x+s*1.62,y,z+c*1.62), new T.Vector3(s,0,c)), 1.09, 1.35, .038, 0, 0, .04);
     for (const sign of [-1, 1]) {
       piece(p, timber, .12, 1.55, .17, sign * .58, 0, .10);
       piece(p, timber, 1.25, .12, .17, 0, sign * .71, .10);
@@ -148,12 +202,13 @@ export function house(spec: Pick<HouseSpec, 'id'>, outside?: 'mill' | 'wood' | '
     roofing.add(cylinder(0, 1.57, 2.7, 4).rotateY(Math.PI / 4), roofTint, 0, 9.75, 2.33);
     p.add(ball(.22), 0xf6c566, 0, 11.19, 2.33);
     p.add(new T.TorusGeometry(.57, .12, 6, 12), accent, 0, 6.9, 3.3);
-    lit.add(cylinder(.49, .49, .12).rotateX(Math.PI / 2), 0xffc778, 0, 6.9, 3.32);
+    lit.add(cylinder(.49, .49, .12).rotateX(Math.PI / 2), pane(0xffc778), 0, 6.9, 3.32);
     p.add(box(.12, .95, .19), roof, 0, 6.9, 3.4);
     p.add(box(.95, .12, .19), roof, 0, 6.9, 3.4);
   } else {
     p.add(box(1.35, .95, .17), accent, 0, h + .70, 2.99);
-    for (const x of [-.28, .28]) lit.add(box(.46, .71, .1), 0xffca7d, x, h + .70, 3.09);
+    if (d4) lit.add(box(1.05, .71, .1), pane(0xffca7d), 0, h + .70, 3.09);
+    else for (const x of [-.28, .28]) lit.add(box(.46, .71, .1), 0xffca7d, x, h + .70, 3.09);
   }
   if (outside === 'mill') {
     const x = 3.17, y = 1.90;
@@ -169,6 +224,6 @@ export function house(spec: Pick<HouseSpec, 'id'>, outside?: 'mill' | 'wood' | '
     metric(roofing.finish(g, materials.roof), 2.8, true), metric(p.finish(g, materials.oak), 1.6)]) {
     batch.castShadow = batch.receiveShadow = true;
   }
-  lit.finish(g, amber);
+  lit.finish(g, d4 ? windowLight : amber);
   return g;
 }

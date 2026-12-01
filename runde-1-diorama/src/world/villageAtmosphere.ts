@@ -1,6 +1,8 @@
 import * as T from 'three';
 import { GLOBE_CENTER, GLOBE_RADIUS } from '../config/layout';
 
+import { FEATURES } from '../config/features';
+
 const globeCenter = new T.Vector3().copy(GLOBE_CENTER);
 /** Lead #033: gemeinsamer Regler für den Dorf-Dunst (1 = Standard, 0 = aus), z. B. für Qualität/Tests. */
 export const villageFogScale = { value: 1 };
@@ -35,6 +37,10 @@ export function villageAtmosphere(root: T.Object3D) {
           float fogPath = max(0., length(vViewPosition) - eyeOutside - 4.);
           float groundMist = 1. - smoothstep(-1., 18., villageY);
           float fogAmt = (1. - exp(-fogPath * (.0023 + .0034 * groundMist))) * smoothstep(-10., -.5, villageY) * fogScale;
+          ${FEATURES.dorfLook ? `
+          // Start beyond the near foreground; do not lift blacks across the frame.
+          fogAmt += .046 * fogScale * smoothstep(13., 49., fogPath) * (1. - smoothstep(.25, 3., villageY));
+          ` : ''}
           gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(.23,.31,.44), fogAmt);
           #include <tonemapping_fragment>
         `);

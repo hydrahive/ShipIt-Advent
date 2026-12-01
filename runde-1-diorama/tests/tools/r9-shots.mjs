@@ -21,7 +21,8 @@ const cabinOn = process.argv.includes('--cabin-on');
 const flightShots = process.argv.includes('--flight');
 const flightOnly = process.argv.includes('--flight-only');
 const filmOnly = process.argv.includes('--film');
-const flags = [cabinOn ? 'cabin:1' : '', process.env.R9_FLAGS ?? ''].filter(Boolean).join(',');
+// Lead #101: R9_FLAGS (main) und SHIPIT_FLAGS (Dorf-Branches) gelten beide.
+const flags = [cabinOn ? 'cabin:1' : '', process.env.R9_FLAGS ?? '', process.env.SHIPIT_FLAGS ?? ''].filter(Boolean).join(',');
 const pageUrl = new URL('/?debug', url);
 if (flags) pageUrl.searchParams.set('ff', flags);
 const local = ([x,y,z]) => [x * 800, GLOBE_CENTER.y + (y-.995) * 800, z * 800];
@@ -44,7 +45,7 @@ await assertPortFree(port);
 await mkdir(output, { recursive: true });
 let server, browser;
 try {
-  server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(port), '--host', '127.0.0.1', '--strictPort', '--bypass-lock'],
+  server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(port), '--host', '127.0.0.1', '--strictPort', '--bypass-lock', ...(process.env.SHIPIT_DIST ? ['--outDir', process.env.SHIPIT_DIST] : [])],
     { cwd: project, detached: true });
   await writeFile(join(output, 'preview.pid'), `${server.pid}\n`);
   await new Promise((ok, fail) => {
