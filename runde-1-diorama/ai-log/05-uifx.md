@@ -64,3 +64,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** MSAA in Mittel/Hoch ohne zusätzlichen Draw Call.
 - **Ergebnis:** Zwei/vier Samples nach RGBA16F-Capability; nur das Render-/Bloom-Ziel multisampled. Finish-Ziel ohne Depth. Niedrig unverändert.
 - **Belege:** src/fx/post.ts; _work/r9/042-aa/
+
+### 010 · 2026-12-01 05:18 CET · Ein Finish-Pass für Kamera und Farbe
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Ränder, Korn, Split-Toning und S-Kurve ohne weiteren Draw Call.
+- **Ergebnis:** Linear-HDR-Finish ersetzt Vignette, bestehender OutputPass unverändert im Tonemapping. Die Wärme folgt der Lichtüberblendung; Korn multipliziert statt Schwarz anzuheben. AA-Lauf: Draw Calls 174/178/104/19 unverändert.
+- **Belege:** src/fx/finish.ts; _work/r9/042-{aa,finish}/
