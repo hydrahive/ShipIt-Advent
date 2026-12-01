@@ -18,6 +18,7 @@ import { createPlayer } from '../gameplay/player';
 import { createSleigh } from '../gameplay/sleigh';
 import { createPresents } from '../gameplay/presents';
 import { createNpcs } from '../npc';
+import { createTouch } from '../ui/touch';
 import { createHud } from '../ui/hud';
 import { buildCabin, buildDesk, buildGlobe, buildInteriors, buildVillage, villageFogScale } from '../world';
 import { createCollision } from './collision';
@@ -65,6 +66,7 @@ export function createApp(parent: HTMLElement) {
   }
   const controls = createInput(renderer.domElement, () => { if (playing(state.current)) state.go('pause'); });
   const { input } = controls;
+  const touch = FEATURES.touch ? createTouch(parent, controls, FEATURES.snowballs) : undefined;
   const player: Ctx['player'] = { position: new Vector3(), yaw: 0, object: null };
   const interact = createInteract(player.position, events, () => playing(state.current));
   let audioReady: Promise<void> | undefined;
@@ -229,7 +231,8 @@ export function createApp(parent: HTMLElement) {
     if (input.pressed('interact')) interact.trigger();
     houses.lateUpdate(dt, ms / 1000);
     const nearest = interact.nearest();
-    ui.hud.setPrompt(!nearest ? null : typeof nearest.label === 'function' ? nearest.label() : nearest.label);
+    const prompt = !nearest ? null : typeof nearest.label === 'function' ? nearest.label() : nearest.label;
+    ui.hud.setPrompt(prompt); touch?.update(state.current, prompt);
     if (deskRoot.visible) desk.update?.(dt, ms / 1000);
     if (pivot.visible) { globe.update?.(dt, ms / 1000); village.update?.(dt, ms / 1000); }
     if (villageRoot.visible) {

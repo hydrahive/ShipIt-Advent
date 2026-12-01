@@ -364,3 +364,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 070: Touch-Steuerung
 - **Ergebnis:** virtual(action, down) setzt eigene gehaltene und einmalige Aktionen; look(dx, dy) speist dieselben Blickdeltas wie die Maus. Loslassen einer Quelle löscht die andere nicht.
 - **Belege:** Input-API in src/core/input.ts.
+
+### 053 · 2026-12-01 21:22 CET · Touch-Oberfläche und automatische Erkennung
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 070: Touch-Steuerung
+- **Ergebnis:** Pointer-Capture trennt Stick, Wischen und Tasten beim Mehrfingerbetrieb. Stickrichtung wird auf bestehende Aktionen abgebildet; ab 85 Prozent sprintet die Figur. Interaktion zeigt das aktuelle Ziel, Steigen/Sinken passen zum Schlitten. Bedienung ist DOM-basiert, ohne zusätzliche Draw Calls.
+- **Belege:** npm run typecheck.
