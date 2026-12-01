@@ -36,3 +36,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 015 · Abnahme T5, S1, S2, W1; Dorf 77a8b87, Tisch/Kugel 7064cf8, Nikolaus in diesem Commit
 - **Ergebnis:** T5/S1/S2 in der gebauten Szene geprüft. W1 visuell geprüft, weiche Spielgrenze im M0-Branch nicht integriert; vorhandener Schlitten nur als Graybox ergänzt. World-Nebel in der Dorfvorschau angewandt; Engine kann villageFog für den zustandsabhängigen Nebel nutzen und groundHeight an die Kollision geben. Startseite unverändert M0; Dargestelltes über separate Vorschau geprüft. Keine Asset-Dateien, kein Download, keine Installation.
 - **Belege:** npm run typecheck und npm run build erfolgreich. node _work/world/capture.mjs: 18 Browserfälle ohne Fehler, maximal 125 Calls, 210824 Dreiecke, 2 Punktlichter, 1 Shadow-Map. Erste Messung hatte einen 404 fürs Favicon der Testseite, behoben per Data-URL. Screenshots, capture.log und renderer-info.json in shipitgithub/_work/world/.
+
+### 006 · 2026-12-01 01:51 CET · Auftragsbeginn 017
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Shell
+- **Prompt/Auftrag:** Briefing 017, Bastel-Optik für W3/W4/W5 und T5
+- **Ergebnis:** Basis 626fe6d laut Folgeauftrag, vor dem älteren Hash im Briefing. Vorhandene lokale Abhängigkeiten verlinkt; kein Download und keine Installation. Gameplay-Worktree nur gelesen.
+- **Belege:** r1/world/figuren, ARCHITEKTUR §1–2 und §5–6, src/world/index.ts
+
+### 007 · 2026-12-01 01:51 CET · Schlitten und Vierergespann
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, tsc
+- **Prompt/Auftrag:** 017 · W4/T5: geschnitzte Kufen, Geschirr, vier Rentiere und Spurpunkte
+- **Ergebnis:** Verleimtes Holz, Jute, Filz und Pappgeweih aus gebündelten Werkstücken. Je Rentier ein bewegter Spurpunkt am äußeren Hinterhuf; Zügel folgen dem Kopf. seat unverändert.
+- **Belege:** src/world/{sleigh,reindeer}.ts; npm run typecheck grün

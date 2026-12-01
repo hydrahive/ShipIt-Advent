@@ -48,24 +48,8 @@ export function buildInteriors(_q: Quality): Built {
 // Nikolaus: bewegliche Filzfigur mit Gesicht nach +z.
 export { buildSanta } from './santa';
 
-/** Schlitten mit 4 Rentieren (Blick +z). setRun(speed 0..1) treibt den Laufzyklus. Anker 'seat' = Kameraposition Ego. */
-export function buildSleigh(): Built & { setRun(speed: number, t: number): void } {
-  const root = new THREE.Group();
-  const sled = new THREE.Mesh(new THREE.BoxGeometry(2, 1.2, 3), mat(0xa31d22));
-  sled.position.y = 0.8;
-  root.add(sled);
-  const deer: THREE.Mesh[] = [];
-  for (let i = 0; i < 4; i++) {
-    const d = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.2, 1.6), mat(0x7b5233));
-    d.position.set(i % 2 ? 0.8 : -0.8, 1, 3.5 + Math.floor(i / 2) * 2.4);
-    deer.push(d); root.add(d);
-  }
-  return {
-    root,
-    anchors: { seat: new THREE.Vector3(0, 2.2, -0.4) },
-    setRun: (s, t) => deer.forEach((d, i) => { d.position.y = 1 + Math.abs(Math.sin(t * 8 + i)) * 0.25 * s; }),
-  };
-}
+// Schlitten und Gespann: Blick +z, seat und animierte trail-Anker im lokalen Raum.
+export { buildSleigh } from './sleigh';
 
 /** Generische Figur für NPCs. kind bestimmt Aussehen. Füße y=0, Blick +z. */
 export function buildCharacter(kind: 'child' | 'baker' | 'elf' | 'snowman' | 'singer' | 'reindeer' | 'villager'): Built & { animate(mode: 'idle' | 'walk' | 'talk' | 'laugh' | 'run' | 'sing', t: number): void } {
