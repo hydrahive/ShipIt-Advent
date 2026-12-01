@@ -95,3 +95,15 @@ export function spruce(height: number, width: number, hero = false, snowy = true
   const trunk = new T.Mesh(trunkGeo, bark);
   return { crown, trunk, ornaments };
 }
+
+/** Keep cabin trees out of the village atmosphere shader, which patches materials in place. */
+export function isolateCabinSpruceMaterials(root: T.Object3D) {
+  const copies = new Map<T.Material, T.Material>();
+  root.traverse(object => {
+    if (!(object instanceof T.Mesh) || !object.material || (object.material !== foliage && object.material !== bark)) return;
+    const original = object.material as T.Material;
+    let material = copies.get(original);
+    if (!material) { material = original.clone(); copies.set(original, material); }
+    object.material = material;
+  });
+}

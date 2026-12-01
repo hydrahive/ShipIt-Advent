@@ -427,3 +427,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 071: Starttexturen
 - **Ergebnis:** Revert von 7ba2106; die Wand-Boden-Fuge bleibt bei Auftrag 072b.
 - **Belege:** Bläulicher Saum: _work/start-texturen/final/start-texturen/start-baum.png.
+
+### 062 · 2026-12-02 00:40 CET · 071b: Hütten- und Dorfbaum-Materialien getrennt
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 071: Starttexturen
+- **Ergebnis:** Die Dorfatmosphäre schrieb ihren Shader in die gemeinsamen Fichtenmaterialien. Der Dunstwert begann bei 1 und blieb nach dem Dorfbesuch bei 0,34 bzw. nach dem Rückflug bei 0. Die Hütte erhält pro Fichtenmaterial eine eigene Kopie vor dem Dorfbau. Ein Fehler im Textur-Warmup lässt den Start weiterlaufen.
+- **Belege:** Build und Typprüfung grün. GPU-Vergleich folgt.

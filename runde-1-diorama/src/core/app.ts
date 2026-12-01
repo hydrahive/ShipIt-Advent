@@ -105,6 +105,7 @@ export async function createApp(parent: HTMLElement) {
     loading.style.cssText = 'position:absolute;inset:0;display:grid;place-items:center;background:#101927;color:#fff3d4;font:16px system-ui;z-index:10';
     parent.append(loading);
     try { await prepareStartTextures(cabin.root, renderer); }
+    catch (error) { console.warn('Hüttentexturen konnten nicht vollständig vorbereitet werden.', error); }
     finally { loading.remove(); }
   }
   const environmentStart = performance.now();
