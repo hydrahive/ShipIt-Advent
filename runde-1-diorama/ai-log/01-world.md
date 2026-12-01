@@ -127,3 +127,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 026 / R2 R5 · Materialdetails und atmosphärische Staffelung
 - **Ergebnis:** Analytische Kontakt-AO im opaken Material unter Sockel und Requisiten; PBR-Holzdielen, Stoffrelief und glasierte Keramik. Lichter mit quadratischem Falloff in skalierten Dorfeinheiten. Generierter Dämmerungsblick statt Papierfenster. Höhenabhängiger Dunst nur auf dem Dorf. Die erste Sichtprüfung zeigte zu wenig Glasreflexion und einen scheinbaren Spalt; stärkerer Fresnel-Reflex und kürzerer Brechungsweg am Sockel. Typfehler der Texturfarbraum-Signatur aus der Vorstufe korrigiert.
 - **Belege:** src/world/{desk,walnut,globe,foundation,villageAtmosphere}.ts; public/textures/realismus/window-winter.webp; CREDITS.md.
+
+### 019 · 2026-12-01 02:27 CET · Realismus: Abnahme am Produktionsbuild und Bildvergleich
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright/Chromium, tsc, Vite, analyze_image (Gemini 2.5 Flash)
+- **Prompt/Auftrag:** 026 / R1 R2 R5 R9 · vor/nach, Schreibtisch/Kugel/Einflug/Dorf, Renderbudget und E2E
+- **Ergebnis:** Geometrieprobe: gemeinsame Terrain-/Kappenkante ohne Abweichung, Sockeleinlass 13 % des Durchmessers. E2E im relativen Produktiv-Unterpfad grün, auch Hoch-Variante; max. 198 Draw Calls, 2.065.357 B. Vision: Kugel frontal 3→6/10, unten 5/10, Tisch 5→5/10, Dorf 2 (Lead)→3/10, Nikolaus 2/10 ohne Baseline; R9 nicht erreicht. Dossier A @ 96c70c0 nach Veröffentlichung geprüft: 1/3/4/5/6/9 umgesetzt oder angepasst, 2 verworfen zugunsten 3, 7/10 zurückgestellt, 8 parallel FX. Keine fremden Dateien installiert.
+- **Belege:** _work/realismus/kugel/{abnahme.md,capture.log,e2e.log,e2e-high.log,*.png}; Vorschau 18227/kugel/ (18104 bereits belegt).
