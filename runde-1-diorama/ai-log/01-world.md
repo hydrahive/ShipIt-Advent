@@ -730,3 +730,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 057 · Silhouette
 - **Ergebnis:** Breite/Höhe ~0,40 im Wald und ~0,39 im Hain. Fenster profitiert vom identischen Distant-Profil ohne Signaturänderung. Keine Änderungen an Instanzanzahl oder Kollidern.
 - **Belege:** src/world/village.ts:234,253
+
+### 106 · 2026-12-01 17:39 CET · Tannen: Schnee auf sichtbare Astpartien rücken
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, Playwright
+- **Prompt/Auftrag:** 057 · Krone isoliert kontrollieren
+- **Ergebnis:** Erste Isolation: geschlossener Kern verdeckte zu viel Schnee. Auflagen leicht erhöhen und nach außen verschieben; unveränderter Hero-Pfad und unveränderte Batchstruktur.
+- **Belege:** _work/tannen/kronen.log; src/world/spruce.ts

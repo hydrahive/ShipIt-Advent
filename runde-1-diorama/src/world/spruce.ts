@@ -47,8 +47,8 @@ function forestCrown(b: Cutouts, height: number, width: number, snowy: boolean, 
       b.add(spray(span,w,rise,false,distant?4:5).rotateY(a),greens[Math.floor(rng()*greens.length)],0,at,0);
       // Snow sits over the inner part of the selected branches, not their tips.
       if(snowy && rng()<.45) {
-        b.add(spray(span*(.58+rng()*.16),w*.69,rise*.52,true,3).rotateY(a),
-          j%2?0xe8eef5:0xdde6f0,0,at+.077,0);
+        b.add(spray(span*(.66+rng()*.16),w*.74,rise*.52,true,3).translate(span*.14,0,0).rotateY(a),
+          j%2?0xe8eef5:0xdde6f0,0,at+height*.022,0);
       }
     }
   }
