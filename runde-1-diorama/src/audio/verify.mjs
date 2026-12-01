@@ -30,7 +30,7 @@ try {
         audioProbe.gains.push(n);
         const connect = n.connect.bind(n);
         n.connect = (...args) => {
-          if (args[0] === audioProbe.gains[1]) audioProbe.tracks.push(n);
+          if (args[0] instanceof GainNode && args[0].gain.value === 0.82) audioProbe.tracks.push(n);
           return connect(...args);
         };
         return n;
@@ -48,7 +48,7 @@ try {
     const c = audioProbe.contexts[0];
     const meter = c.createAnalyser();
     meter.fftSize = 4096;
-    audioProbe.filters[0].connect(meter); // Master-Ausgang hinter dem Lowpass
+    audioProbe.gains[0].connect(meter); // Master misst beide Musikbusse und bleibt hinter dem Mute
     audioProbe.measure = () => {
       const samples = new Float32Array(meter.fftSize);
       meter.getFloatTimeDomainData(samples);

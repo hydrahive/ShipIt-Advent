@@ -148,3 +148,10 @@ Verworfene bzw. fehlgeschlagene Versuche (Prompts wörtlich):
 - **Prompt/Auftrag:** prompts/059-audio-dorf-klar.md
 - **Ergebnis:** whoosh bleibt die Schnittstelle. Tiefer Druckimpuls mit fallendem Luftrauschen trifft auf kurze, nicht harmonische Glas-Körpermoden. Keine Datei und kein Download.
 - **Belege:** src/audio/sfx.ts
+
+### 021 · 2026-12-01 17:45 CET · Audiotest auf getrennte Signalpfade umgestellt
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; OfflineAudioContext / Chromium
+- **Prompt/Auftrag:** prompts/059-audio-dorf-klar.md
+- **Ergebnis:** Integration verfolgt Knotenverbindungen ab MP3-Quelle: Außenmusik im Ein- und Rückflug gefiltert, Dorf und Kapelle ohne Tiefpass. M-vor-Klick und Decode-Fallback bleiben erhalten. Offline nach Änderung: bei 2/4/8 kHz 0,00 dB Verlust in allen Innenbussen, Außenbus weiterhin −12,19/−25,18/−38,70 dB. Neuer Druckklang: Peak 0,266 und RMS 0,029 im Mono-Render, kein Clipping.
+- **Belege:** tests/audio-ingame.mjs; src/audio/verify.mjs; shipitgithub/_work/audio-dorf-klar/offline-after.log
