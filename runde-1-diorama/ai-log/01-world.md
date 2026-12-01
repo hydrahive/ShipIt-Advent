@@ -737,3 +737,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 057 · Krone isoliert kontrollieren
 - **Ergebnis:** Erste Isolation: geschlossener Kern verdeckte zu viel Schnee. Auflagen leicht erhöhen und nach außen verschieben; unveränderter Hero-Pfad und unveränderte Batchstruktur.
 - **Belege:** _work/tannen/kronen.log; src/world/spruce.ts
+
+### 107 · 2026-12-01 17:43 CET · Tannen: Bildvergleich und Prüfgrenzen dokumentieren
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, Pillow, GPT-4o
+- **Prompt/Auftrag:** 057 · 3143a0f, d6bbb14, 203f6e4
+- **Ergebnis:** GPT-4o bevorzugt finalen Stand in beiden Reihenfolgen. Isolierte Kronen Wald/Hain/Fenster: Grün 32,3→90,6 / 29,4→95,0 / 27,4→96,8 Prozent. Grau/Weiß 18,2→6,4 / 17,1→3,8 / 17,0→2,4. Test-Hero pixelgleich, 9120 Dreiecke und Schmuckpositionen identisch. Feste Kamera-Draw-Calls identisch, Build grün. E2E und Schlitten grün in der sequenziellen Prüfung (E2E vor dem finalen Schneeversatz), FX TypeError bei fxInfo, Gameplay-M2 und GPU wegen Lastgrenzen nicht gestartet. Lead-Port unverändert.
+- **Belege:** _work/tannen/{bewertung.md,farbmessung.log,kronen.log,vorher.log,final.log,build-final.log,e2e.log,fx.log,sleigh.log,gameplay-m2.log,gpu-vorher.log,gpu-nachher.log}; AB-final.png, BA-final.png
