@@ -80,8 +80,27 @@ export function cabinRoom(root: T.Group) {
   for(let i=0;i<4;i++) wood.add(box(.61,.043,.23),0x8e694e,-1.88,.51+i*.30,BACK+.20);
   for(const x of [-2.197,-1.56]) wood.add(box(.045,1.54,.25),0x906749,x,.78,BACK+.20);
 
+  const extraBoughs=new Cutouts();
   const tree=spruce(1.49,.47,true,false); tree.crown.position.copy(treePose); tree.trunk.position.copy(treePose);
-  tree.crown.receiveShadow=true; root.add(tree.crown,tree.trunk);
+  tree.crown.receiveShadow=true; root.add(tree.trunk);
+  const source=tree.crown.geometry.clone();
+  const vertexColors=source.attributes.color;
+  extraBoughs.add(source,0x32533b,0,0,0);
+  for(let i=0;i<11;i++)for(let j=0;j<5;j++) {
+    const a=2.4*i+j*1.257, width=.33*(1-i/12), y=.29+i*.101;
+    extraBoughs.add(ball(1).scale(width*.60,.034,width*.19).rotateY(-a),j%2?0x39563a:0x2a4632,
+      Math.cos(a)*width*.59,y,Math.sin(a)*width*.59);
+  }
+  const foliageMaterial=new T.MeshStandardMaterial({vertexColors:true,roughness:.92,side:T.DoubleSide});
+  foliageMaterial.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec3 sprig;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nsprig=position;');
+    shader.fragmentShader='varying vec3 sprig;\n'+shader.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+      vec3 wav=vec3(sin(sprig.x*380.+sprig.y*240.),0.,sin(sprig.z*370.-sprig.y*290.));
+      normal=normalize(normal+wav*.089);`);
+  };
+  const crown=extraBoughs.finish(root,foliageMaterial); crown.position.copy(treePose); crown.receiveShadow=true;
+  const crownColors=crown.geometry.attributes.color;
+  for(let i=0;i<vertexColors.count;i++) crownColors.setXYZ(i,vertexColors.getX(i),vertexColors.getY(i),vertexColors.getZ(i));
   wood.add(timberUV(bevel(.36,.09,.37),'x',.17),0xb18a61,treePose.x,.05,treePose.z);
   const bulbs=new Cutouts(), ornaments=new Cutouts(), gifts=new Cutouts();
   tree.ornaments.forEach(({x,y,z},i)=>{
@@ -93,11 +112,17 @@ export function cabinRoom(root: T.Group) {
   for(let i=0;i<5;i++) {
     const x=treePose.x+(i%3-1)*.142, y=.051+i%3*.009, z=treePose.z+.17+Math.floor(i/3)*.153;
     const angle=(rng()-.5)*.8, w=.095+rng()*.05, h=y*2;
-    gifts.add(bevel(w,h,.10,.003).rotateY(angle),[0x984338,0xd3b88f,0x566952][i%3],x,y,z);
-    gifts.add(box(w*1.014,h*.13,.103).rotateY(angle),0xe0b56d,x,y,z);
+    const paper=new T.BoxGeometry(w,h,.10,5,4,5), pp=paper.attributes.position;
+    for(let v=0;v<pp.count;v++) {
+      const a=pp.getX(v),b=pp.getY(v),c=pp.getZ(v),d=.0016*Math.sin(a*82+b*148+c*173)*Math.cos(c*154-a*94);
+      pp.setXYZ(v,a*(1+d*21),b*(1+d*23),c*(1+d*20));
+    }
+    paper.computeVertexNormals();
+    gifts.add(paper.rotateY(angle),[0x984338,0xd3b88f,0x566952][i%3],x,y,z);
+    gifts.add(box(w*1.014,h*.17,.104).rotateY(angle),0xe0b56d,x,y,z);
     gifts.add(box(.019,.003,.106).rotateY(angle),0xd6ac63,x,h+.003,z);
-    gifts.add(new T.TorusGeometry(.016,.003,5,9).rotateZ(.69).rotateY(angle),0xe3bc76,x-.011,h+.013,z);
-    gifts.add(new T.TorusGeometry(.016,.003,5,9).rotateZ(-.69).rotateY(angle),0xdbad67,x+.011,h+.013,z);
+    gifts.add(new T.TorusGeometry(.016,.0034,6,12).scale(1.38,.69,1).rotateZ(.69).rotateY(angle),0xe3bc76,x-.011,h+.013,z);
+    gifts.add(new T.TorusGeometry(.016,.0034,6,12).scale(1.38,.69,1).rotateZ(-.69).rotateY(angle),0xdbad67,x+.011,h+.013,z);
   }
   ornaments.finish(root,new T.MeshPhysicalMaterial({vertexColors:true,metalness:.61,roughness:.245,clearcoat:.65,clearcoatRoughness:.22})).name='cabin-tree-baubles';
   gifts.finish(root,new T.MeshStandardMaterial({vertexColors:true,roughness:.68})).name='cabin-tree-gifts';
