@@ -99,3 +99,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 022: Gameplay M2
 - **Ergebnis:** Acht Sterne draußen und je einer in vier Innenräumen. Der Dachstern wird nur im Schlitten durch Berührung gesammelt; andere reagieren auf E oder Berührung. Deaktivierte Häuser und Schlitten erhalten erreichbare Ersatzplätze. stars=true ist die genehmigte Konfigurationsausnahme.
 - **Belege:** npm run typecheck grün.
+
+### 015 · 2026-12-01 02:19 CET · M2-Abnahme und NPC-Schnittprobe
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 022: Gameplay M2
+- **Ergebnis:** Playwright prüft Wurfbogen, acht Spritzer, Boden und Elf, E-Aktionen in vier Räumen, Teich, Glocke, Laternen, Q, Fußspuren und alle zwölf Sterne. Dachstern wird tatsächlich angeflogen. Der erste E2E-Lauf erwartete noch Sterne 0/0; die Assertion berücksichtigt jetzt das Stars-Flag. Im Test wurde außerdem die Gruppierung der Glocke unter plaza und die Sichtbarkeit pausierter Innenraumsterne präzisiert. NPC 3cc2c95 wurde nur in eine Kopie unter _work übernommen; der erste Süd-Anflug auf den versetzten Elf traf den Hauscollider, der korrigierte Wurf vom Platz löst die sichtbare Elf-Reaktion aus. Kein Merge oder Push.
+- **Belege:** npm run typecheck und npm run build grün; Gameplay M2 OK (9–179 Draw Calls, Eis 1,70 m vs. Land 0,00 m, 12/12); E2E OK inkl. Pointer Lock (10–209 Draw Calls); NPC-Schnittprobe OK (9–243 Draw Calls). Jeweils 0 Konsolen-/Seiten-/HTTP-Fehler. Logs/Screenshots: shipitgithub/_work/gameplay/m2/. Implementierungscommits: fc835d3, c625d77, 677398f, 0b19653, a53bfc7, 168aee9.

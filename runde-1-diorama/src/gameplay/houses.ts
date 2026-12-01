@@ -23,6 +23,7 @@ export function createHouses(ctx: Ctx, village: Built, interiors: ReturnType<typ
     const bounds = child.geometry.boundingBox;
     return bounds && bounds.min.y > 1.4 && bounds.max.y < 2.4 && bounds.min.z > -7 && bounds.max.z < -6;
   });
+  if (altarFlames) altarFlames.name = 'chapel-flames';
   const gift = new Group();
   const tree = anchors['tree:livingroom'];
   if (livingroom && tree) {
@@ -144,9 +145,7 @@ export function createHouses(ctx: Ctx, village: Built, interiors: ReturnType<typ
   const snowballs = createSnowballs(ctx, anchors);
   const villageActions = createVillageActions(ctx, village, anchors);
   const stars = createStars(ctx, anchors);
-  let time = 0;
-  return { anchors, lateUpdate(dt: number) { villageActions.update(dt); stars.update(time); }, update(dt: number, t: number) {
-    time = t;
+  return { anchors, lateUpdate(dt: number, t: number) { villageActions.update(dt); stars.update(t); }, update(dt: number, t: number) {
     if (ctx.interiorsRoot.visible) interiors.update?.(dt, t);
     snowballs.update(dt);
   } };

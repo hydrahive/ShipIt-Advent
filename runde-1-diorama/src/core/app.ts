@@ -111,8 +111,9 @@ export function createApp(parent: HTMLElement) {
     walker.update(dt, ms / 1000);
     houses.update(dt, ms / 1000);
     sleigh.update(dt, ms / 1000);
-    presents.update(dt, ms / 1000); houses.lateUpdate(dt);
+    presents.update(dt, ms / 1000);
     if (input.pressed('interact')) interact.trigger();
+    houses.lateUpdate(dt, ms / 1000);
     const nearest = interact.nearest();
     ui.hud.setPrompt(!nearest ? null : typeof nearest.label === 'function' ? nearest.label() : nearest.label);
     if (deskRoot.visible) desk.update?.(dt, ms / 1000);

@@ -17,7 +17,7 @@ export function createStars(ctx: Ctx, anchors: Record<string, Vector3>) {
   const geometry = new ExtrudeGeometry(shape, { depth: .09, bevelEnabled: true, bevelSize: .035, bevelThickness: .035, bevelSegments: 1 });
   geometry.translate(0, 0, -.045);
   const material = new MeshStandardMaterial({ color: 0xffc951, emissive: 0xe9a530, emissiveIntensity: .8, metalness: .48, roughness: .38 });
-  const stars: { id: string; spot: Vector3; mesh: Mesh; available: () => boolean; collected: boolean }[] = [];
+  const stars: { id: string; spot: Vector3; mesh: Mesh; room?: Room; available: () => boolean; collected: boolean }[] = [];
   const ground = (x: number, z: number) => new Vector3(x, collision.groundHeight(x, z), z);
   const playerCenter = new Vector3();
   function collect(star: typeof stars[number]) {
@@ -34,7 +34,7 @@ export function createStars(ctx: Ctx, anchors: Record<string, Vector3>) {
     const mesh = new Mesh(geometry, material); mesh.name = id;
     (room ? interiorsRoot : villageRoot).add(mesh);
     anchors[id] = spot;
-    const star = { id, spot, mesh, collected: false, available: () => !star.collected && (room
+    const star = { id, spot, mesh, room, collected: false, available: () => !star.collected && (room
       ? state.current === 'interior' && state.data.currentHouse === room
       : roof ? state.current === 'sleigh' : state.current === 'village') };
     stars.push(star);
@@ -71,8 +71,8 @@ export function createStars(ctx: Ctx, anchors: Record<string, Vector3>) {
   });
   function pose(t: number) {
     for (const star of stars) {
-      star.mesh.visible = !star.collected && (star.spot.y >= layout.INTERIOR_Y / 2 || star.available() ||
-        (state.current === 'pause' && state.previous === 'interior'));
+      star.mesh.visible = !star.collected && (!star.room || (state.data.currentHouse === star.room && (state.current === 'interior' ||
+        (state.current === 'pause' && state.previous === 'interior'))));
       if (!star.mesh.visible) continue;
       star.mesh.rotation.y = t * 1.65;
       star.mesh.position.copy(star.spot); star.mesh.position.y += .88 + Math.sin(t * 3 + star.spot.x) * .15;

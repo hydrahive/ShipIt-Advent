@@ -184,7 +184,7 @@ try {
     await wait((n) => window.__SHIPIT__.snapshot().data.presents === n, i + 1);
     console.log(`Geschenk ${i + 1}/5: ${id.split(':')[1]}`);
   }
-  assert.match(await text('#counters'), /Geschenke 5\/5 · Sterne 0\/0/);
+  assert.equal(await text('#counters'), `Geschenke 5/5 · Sterne 0/${await evaluate(() => window.__SHIPIT__.flags.stars ? 12 : 0)}`);
   assert.match(await text('#quests'), /✓.*5\/5/);
   assert.match(await text('#toast'), /Geschafft!/);
   assert.equal(await eventCount('present:delivered'), 5);

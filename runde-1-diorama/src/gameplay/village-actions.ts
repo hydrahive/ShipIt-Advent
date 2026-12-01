@@ -4,7 +4,7 @@ import type { Built, Ctx } from '../core/types';
 // The current World bell is merged with its frame. Only its metal and clapper
 // vertices move; switch to a named pivot when World exposes one.
 function bellSwing(root: Built['root'], anchor: Vector3) {
-  const mesh = root.children.find((child): child is Mesh => {
+  const mesh = root.getObjectsByProperty('isMesh', true).find((child): child is Mesh => {
     if (!(child instanceof Mesh) || child instanceof InstancedMesh || !child.geometry.hasAttribute('color')) return false;
     child.geometry.computeBoundingBox();
     const b = child.geometry.boundingBox;
@@ -13,6 +13,7 @@ function bellSwing(root: Built['root'], anchor: Vector3) {
       Math.abs((b.min.z + b.max.z) / 2 - anchor.z) < .02 && b.max.x - b.min.x < 2.2;
   });
   if (!mesh) return (_angle: number) => {};
+  mesh.name = 'village-bell';
   const p = mesh.geometry.attributes.position, n = mesh.geometry.attributes.normal;
   const pivotY = 2.27, vertices: { i: number; x: number; y: number; nx: number; ny: number }[] = [];
   for (let i = 0; i < p.count; i++) {
@@ -46,6 +47,7 @@ export function createVillageActions(ctx: Ctx, village: Built, anchors: Record<s
   const bulbs = village.root.children.find((child): child is InstancedMesh => child instanceof InstancedMesh &&
     child.material instanceof MeshStandardMaterial && child.material.emissive.getHex() === 0xff992f);
   if (bulbs && bulbs.material instanceof MeshStandardMaterial) {
+    bulbs.name = 'plaza-lanterns';
     const material = bulbs.material;
     const onColor = material.color.clone(), onGlow = material.emissiveIntensity;
     const setLights = (on: boolean) => { material.color.copy(onColor).multiplyScalar(on ? 1 : .22); material.emissiveIntensity = on ? onGlow : 0; };
