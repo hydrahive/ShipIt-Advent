@@ -1,6 +1,6 @@
 import * as T from 'three';
 
-type Surface = 'fachwerk' | 'schindeldach-schnee' | 'kopfstein-schnee' | 'schnee';
+type Surface = 'fachwerk' | 'schindeldach-schnee' | 'kopfstein-schnee' | 'schnee' | 'fichtenrinde';
 const cache = new Map<string, T.Texture>();
 function map(name: Surface, channel: 'albedo' | 'normal' | 'roughness') {
   const key = `${name}-${channel}`;

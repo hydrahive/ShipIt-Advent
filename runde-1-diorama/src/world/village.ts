@@ -5,6 +5,7 @@ import { BELL, BIG_TREE, FOREST, GLOBE_CENTER, GLOBE_RADIUS, GROUND_RADIUS, HOUS
 import { FEATURES } from '../config/features';
 import { ball, box, Cutouts, cylinder, felt, part, pose, seed, stamp } from './craft';
 import { house } from './houses';
+import { spruce } from './spruce';
 import { villageMoon } from './moon';
 import { foundation } from './foundation';
 import { overlay, surface } from './dorfPbr';
@@ -97,18 +98,17 @@ function plaza(root: T.Group) {
   root.add(g);
   const rng = seed(412);
   const tree = new Cutouts();
-  tree.add(cylinder(.8, 1.05, 2), 0x6a483d, BIG_TREE.x, 1, BIG_TREE.z);
   const height = BIG_TREE.height;
-  for (let i = 0; i < 4; i++) {
-    const h = height * (.48 - i * .041), y = height * (.29 + i * .14), r = 4.65 - i * .91;
-    tree.add(cylinder(0, r, h, 9).rotateY(i * .36), i % 2 ? 0x226052 : 0x28594c, BIG_TREE.x, y, BIG_TREE.z);
-    tree.add(cylinder(0, .85 * r, h * .84, 9).rotateY(i * .36), 0xcbdfe4, BIG_TREE.x, y + h * .095, BIG_TREE.z);
-    for (let j = 0; j < 12; j++) {
-      const a = j * Math.PI / 6 + i * .55, d = r * (.82 + .11 * rng());
-      tree.add(ball(.24 + .12 * rng()), [0xbb434f, 0xffc15a, 0x66bdc0][(i + j) % 3],
-        BIG_TREE.x + Math.cos(a) * d, y - h * .36 + .28 * Math.sin(2 * a), BIG_TREE.z + Math.sin(a) * d);
-    }
+  const model = spruce(height - 1.8, 4.55, true);
+  const decorated = new T.Group(); decorated.name = 'village-tree';
+  decorated.position.set(BIG_TREE.x, 0, BIG_TREE.z);
+  root.add(decorated);
+  for (const mesh of [model.crown, model.trunk]) {
+    mesh.castShadow = mesh.receiveShadow = true;
+    decorated.add(mesh);
   }
+  model.ornaments.forEach(({ x, y, z }, i) => tree.add(ball(.13 + .10 * rng()),
+    [0xa92538, 0xe9b754, 0x74a7aa][i % 3], x, y, z));
   const star = new T.Shape();
   for (let i = 0; i < 10; i++) {
     const a = Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? .54 : 1.17;
@@ -116,8 +116,9 @@ function plaza(root: T.Group) {
   }
   star.closePath();
   tree.add(new T.ExtrudeGeometry(star, { depth: .23, bevelEnabled: false }).rotateY(-.22),
-    0xffcf59, BIG_TREE.x, height - 1.17, BIG_TREE.z);
-  tree.finish(root).castShadow = true;
+    0xffcf59, 0, height - 1.17, 0);
+  const baubles = tree.finish(decorated, new T.MeshStandardMaterial({ vertexColors: true, roughness: .33, metalness: .34, emissive: 0x352913, emissiveIntensity: .35 }));
+  baubles.castShadow = true;
 
   const bell = new Cutouts();
   for (const x of [-.85, .85]) bell.add(box(.2, 2.45, .26), 0x715147, BELL.x + x, 1.225, BELL.z);
@@ -172,15 +173,14 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
     trees.push(pose(x, y, z, a, size));
     colliders.push({ type: 'cylinder', x, z, r: .8 * size, yMin: y, yMax: y + 6.4 * size });
   }
-  const pine = new Cutouts();
-  pine.add(cylinder(.24, .45, 1.6, 6), 0x6c4a3f, 0, .8, 0);
-  for (let i = 0; i < 3; i++) {
-    pine.add(cylinder(0, 1.87 - i * .42, 3.2, 7).rotateY(i * .38), 0x2a5c51, 0, 2.5 + i * 1.15, 0);
-    pine.add(cylinder(0, 1.49 - i * .33, 2.65, 7).rotateY(i * .38), 0xc0d8dd, 0, 2.88 + i * 1.15, 0);
+  const pine = spruce(6.2, 1.95);
+  const forest = stamp(pine.crown.geometry, pine.crown.material, trees);
+  const trunks = stamp(pine.trunk.geometry, pine.trunk.material, trees);
+  forest.name = 'forest-instances'; trunks.name = 'forest-trunks';
+  for (const mesh of [forest, trunks]) {
+    mesh.castShadow = mesh.receiveShadow = true;
+    root.add(mesh);
   }
-  const pineModel = pine.finish(new T.Group());
-  const forest = stamp(pineModel.geometry, pineModel.material, trees);
-  forest.name = 'forest-instances'; forest.castShadow = true; root.add(forest);
   for (let i = 0; i < 74; i++) {
     const a = i * 2.399, r = WALK_RADIUS - 4.4 + rng() * 6;
     const x = r * Math.cos(a), z = r * Math.sin(a);

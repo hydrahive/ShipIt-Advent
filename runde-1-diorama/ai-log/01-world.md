@@ -314,3 +314,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 032b
 - **Ergebnis:** Normalkarten WebP q85, Roughness 512² q89; Hashes und Credits aktualisiert. Rindenkarten bleiben für den folgenden Baum-Commit.
 - **Belege:** _work/realismus/dorf-b/build.log; scripts/dorf-pbr.py.
+
+### 046 · 2026-12-01 04:08 CET · Realismus: Fichtenzweige, Rinde und Weihnachtsbaum
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 032b
+- **Ergebnis:** Wald und Weihnachtsbaum nutzen gedrehte, gezackte Zweig-Etagen; Schneeauflage, Stamm-PBR, Kugeln und Spitze. Wald bleibt instanziert. Augenhöhe 2/10; Schichtstruktur wird erkannt, Nadeldetail bleibt vereinfacht.
+- **Belege:** _work/realismus/dorf-b/Tannen-{Augenhoehe,Wald}.png; keine Browserfehler.
