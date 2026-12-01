@@ -423,3 +423,31 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Einzeländerung am Nordlicht gegen unveränderten HDR-Pfad isolieren.
 - **Ergebnis:** Nur abgesichertes pow in finale.ts:48, unveränderte Post-/Finish-Kette von 6991b1b: alle Flag-Varianten 0 NaNs und 0 Inf bei 4× MSAA. Korrektur zum vorherigen Log: MSAA wird nicht deaktiviert; die MSAA-Ablation war eine Diagnose, nicht Teil des Produktcodes. Die negative Basis kann durch Interpolation am Bandrand auftreten; Bloom verbreitete die NaNs.
 - **Belege:** _work/trailer-nan/nur-pow.log; src/fx/finale.ts:48
+
+### 059 · 2026-12-01 22:16 CET · Rückflug wählt Außenmusik explizit
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Audio-Regression auf dem Rückflug beheben.
+- **Ergebnis:** Der Wechsel lag implizit an der exakten Filterkante .82. Die Linse setzt den Filter nach Landung auf 0, und beim Altflug ist die exakte Kante nicht verlässlich. Szenenwechsel wählt jetzt den Track beim Rückflug; Filter regelt nur noch Klang.
+- **Belege:** src/core/app.ts; src/audio/index.ts; tests/audio-ingame.mjs
+
+### 060 · 2026-12-01 22:17 CET · NPC-Test gibt den ersten Renderer frei
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Traffic-Prüfung mit eigener manueller Uhr zuverlässig starten.
+- **Ergebnis:** Erste Seite vor zweiter WebGL-Initialisierung schließen. DOM-Bereitschaft plus vorhandener step-Hook statt vollständigem Laden aller Spielressourcen; Traffic-Fehler weiterhin erfassen.
+- **Belege:** tests/npc.mjs
+
+### 061 · 2026-12-01 22:31 CET · NPC und Rückflug-Audio unter Sperre geprüft
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright
+- **Prompt/Auftrag:** Beide betroffenen Suiten gegen aktuellen Main-Stand mit Fixes laufen lassen.
+- **Ergebnis:** Build und Suiten grün. Exklusive Sperre nach 48 s, Startlast 10,90, Audio Exit 0 und NPC Exit 0. Audio filtert beim Rückflug und öffnet am Schreibtisch; Gespann hält vor NPC, 1,46 m Abstand, und fährt nach Freigabe weiter. Der erste Versuch endete schon beim Warten auf die Sperre.
+- **Belege:** _work/suiten-npc-audio/{build,run,audio,npc}.log
+
+### 062 · 2026-12-01 23:42 CET · Rückflug-Filter unabhängig vom Playwright-Abtastfenster prüfen
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright
+- **Prompt/Auftrag:** Audio-Rückflug nach Touch und Fensterfix prüfen.
+- **Ergebnis:** Der Diagnosebuild startet desk synchron in flyout; gemeinsamer Außenfilter, kein neuer Filter. Ziel 976,7 Hz und effektive 976,7 Hz vor der nächsten Rampe trotz Frame-Lücken bis 0,89 s. Test speichert effektive Min-Frequenz im Browser während flyout statt nur per rAF zu pollen. Kein Spielcode geändert. Audio (980,2 Hz) und NPC grün bei Last 12,03/12,40; nach Ablauf des Aufruflimits e2e/cabin exklusiv grün bei Last 15,13/14,79.
+- **Belege:** _work/audio-rueckflug/{diagnose,run,nachlauf,audio-ingame,npc,e2e-nachlauf,cabin-nachlauf}.log

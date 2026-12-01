@@ -192,16 +192,50 @@ try {
   await clearPath('chapel');
   console.log('KAPELLE: eigener MP3-Buffer ohne Tiefpass gestartet');
 
+  // Der Rückflug muss auch nach der Kapelle auf die Außenmusik wechseln.
   const deskStarts = await page.evaluate(() => window.__audioTest.started.filter(name => name === 'desk').length);
-  assert.equal(await page.evaluate(() => window.__SHIPIT__.go('pause')), true);
-  assert.equal(await page.evaluate(() => window.__SHIPIT__.go('flyout')), true);
-  await page.waitForFunction(previousStarts => {
-    const path = window.__audioTest.path('desk');
-    return window.__SHIPIT__.state() === 'flyout' && path && !path.bypass && path.cutoff < 8000
-      && window.__audioTest.started.filter(name => name === 'desk').length > previousStarts;
-  }, deskStarts, { timeout: 10000 });
+  // Observe the actual filter in-page. Playwright's rAF polling can miss the
+  // short lens-filter window when SwiftShader stalls between rendered frames.
+  const returning = await page.evaluate(async previousStarts => {
+    const app = window.__SHIPIT__, audio = window.__audioTest;
+    if (!app.go('pause') || !app.go('flyout')) throw new Error('Rückflug nicht gestartet');
+    return new Promise(resolve => {
+      let minCutoff = Infinity;
+      const sample = () => {
+        const path = audio.path('desk');
+        if (app.state() === 'flyout' && path && !path.bypass
+            && audio.started.filter(name => name === 'desk').length > previousStarts) {
+          minCutoff = Math.min(minCutoff, path.cutoff);
+        }
+      };
+      const timer = setInterval(sample, 10);
+      // A render can begin before a timer gets another turn. Snapshot the
+      // effective frequency before the next glide replaces its automation.
+      const ramp = AudioParam.prototype.linearRampToValueAtTime;
+      AudioParam.prototype.linearRampToValueAtTime = function (...args) {
+        sample();
+        return ramp.apply(this, args);
+      };
+      let frame;
+      const finish = () => {
+        cancelAnimationFrame(frame); clearInterval(timer); clearTimeout(limit);
+        AudioParam.prototype.linearRampToValueAtTime = ramp;
+        resolve({ minCutoff, state: app.state(), starts: audio.started.filter(name => name === 'desk').length });
+      };
+      const limit = setTimeout(finish, 20000);
+      const checkLanding = () => {
+        sample();
+        if (app.state() === 'desk') finish();
+        else frame = requestAnimationFrame(checkLanding);
+      };
+      frame = requestAnimationFrame(checkLanding);
+    });
+  }, deskStarts);
+  assert.ok(returning.state === 'desk' && returning.minCutoff < 8000, JSON.stringify(returning));
   await page.waitForFunction(() => window.__SHIPIT__.state() === 'desk' && window.__audioTest.path('desk')?.cutoff >= 15000);
-  console.log('A2 Rückflug: Außenmusik blendet gefiltert ein und öffnet am Schreibtisch');
+  assert.equal(await page.evaluate(() => window.__audioTest.started.filter(name => name === 'desk').length), deskStarts + 1,
+    'Rückflug startet die Außenmusik einmal, Landung startet sie nicht erneut');
+  console.log(`A2 Rückflug: Außenmusik bei ${returning.minCutoff.toFixed(1)} Hz gefiltert, am Schreibtisch offen`);
   assert.deepEqual(errors, [], 'keine Konsolenfehler');
   // Den ersten Renderer freigeben, bevor der Fallback eine frische Seite lädt.
   await page.close();

@@ -187,8 +187,9 @@ export function createApp(parent: HTMLElement) {
     ui.hud.show(to === 'desk' ? 'desk' : to === 'pause' ? 'pause' : playing(to) ? 'game' : 'none');
     if (to === 'pause' || to === 'flyout' || to === 'desk') { input.unlock(); controls.clear(); }
     if (to === 'desk') { state.data.flags = {}; state.data.carrying = null; }
-    if (to === 'desk' || (to === 'village' && from !== 'pause')) {
-      events.emit('location:change', { location: to });
+    // Die Außenmusik soll schon beim Rückflug durch den Glasfilter hörbar sein.
+    if (to === 'desk' || to === 'flyout' || (to === 'village' && from !== 'pause')) {
+      events.emit('location:change', { location: to === 'flyout' ? 'desk' : to });
     }
   });
   events.on('location:change', ({ location }) => {
