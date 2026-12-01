@@ -135,9 +135,11 @@ function prepareMaterial(material: T.Material, id: WorldModel) {
     map.needsUpdate = true;
   }
   material.roughness = id === 'reindeer' || id === 'snowman' ? .69 : id === 'santa' ? .59 : .65;
-  if (FEATURES.dorfLook && id === 'santa') {
-    material.roughness = .86; material.metalness = 0;
-    if (material instanceof T.MeshPhysicalMaterial) material.clearcoat = 0;
+  // Lead #109: Wolle, Filz und Fell sind matt. Mit dorfLook gilt das für ALLE Figuren
+  // (gpt-5: „excessive metallic/specular response … overpowering local lamp lighting“).
+  if (FEATURES.dorfLook) {
+    material.roughness = id === 'snowman' ? .92 : .88; material.metalness = 0;
+    if (material instanceof T.MeshPhysicalMaterial) { material.clearcoat = 0; material.sheen = .35; material.sheenRoughness = .8; }
   }
   material.envMapIntensity = FEATURES.dorfLook ? (id === 'snowman' ? .29 : .24) : id === 'santa' ? .80 : .65;
 }
