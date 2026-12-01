@@ -292,3 +292,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Balkenhöhe 2,39:1 bei Hin- und Rückflug, Wärme bei Kamin an/aus messen.
 - **Ergebnis:** Prüfung im manuellen Takt; Kamerazustände und Shader-Werte werden als JSON ausgegeben.
 - **Belege:** tests/tools/r9-shots.mjs --film-check
+
+### 040 · 2026-12-01 18:42 CET · P4: Leistungsfix und Funktionen unter Sperre belegt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright
+- **Prompt/Auftrag:** Schreibtisch-A/B, Tint-Ablation, Flugbalken und Kaminwärme.
+- **Ergebnis:** RTX 5060 Ti p95 7,2→7,6 ms (+0,4); Dorf 8,8→7,7, Finale 7,0→7,0. Alter Filmlook 7,2 und ohne Tints 7,5: historischer +4,2-Ausreißer nicht reproduzierbar, kein Halation-Nachweis. Zusatzkorn entfernt. Balken beidseitig je 0,12808, außerhalb 0; warmth 0,9801→0,2203 bei Feuer aus. Sechs Suiten Exit 0.
+- **Belege:** _work/fx/p4/sperre/{run.log,gpu-0.log,gpu-1.log,diag-original.log,diag-neutral.log,funktion.log}
