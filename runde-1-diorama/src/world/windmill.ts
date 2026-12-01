@@ -29,7 +29,7 @@ export function addWindmill(root: T.Group, ground: number) {
   const fixed=tower.finish(scratch), rotating=sails.finish(scratch);
   const geo=mergeGeometries([fixed.geometry,rotating.geometry])!;
   const start = fixed.geometry.attributes.position.count;
-  const p = geo.attributes.position, n = geo.attributes.normal;
+  const p = geo.attributes.position as T.BufferAttribute, n = geo.attributes.normal as T.BufferAttribute;
   const p0=rotating.geometry.attributes.position.array.slice(), n0=rotating.geometry.attributes.normal.array.slice();
   fixed.geometry.dispose(); rotating.geometry.dispose(); rotating.material.dispose();
   p.setUsage(T.DynamicDrawUsage); n.setUsage(T.DynamicDrawUsage);

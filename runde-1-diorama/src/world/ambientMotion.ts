@@ -52,7 +52,9 @@ export function moveBoat(boat: T.Object3D, t: number) {
   const side=Math.cos(Math.PI*turning)*(reverse?1:-1);
   const heading=Math.atan2(brookX(z+.2)-brookX(z-.2),.4);
   boat.position.set(brookX(z)+side*.49,brookY(z)+.017*Math.sin(t*2.7),z);
-  boat.rotation.set(.018*Math.sin(t*1.41),heading+Math.PI*(Number(reverse)+turning),.035*Math.sin(t*1.9),'YXZ');
+  const slope=Math.atan2(brookY(z+1.6)-brookY(z-1.6),3.2);
+  const pitch=side*slope*Math.cos(heading)+.018*Math.sin(t*1.41);
+  boat.rotation.set(pitch,heading+Math.PI*(Number(reverse)+turning),.035*Math.sin(t*1.9),'YXZ');
 }
 
 export function buildAmbientMotion(root: T.Group, height: (x:number,z:number)=>number) {

@@ -876,3 +876,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 065 B3 · Boot unter der Brücke; keine zusätzlichen Lichter
 - **Ergebnis:** Flacher Holzkahn mit emissivem Laternenglas, leichtem Schaukeln und U-Wenden in den Endzonen. Zeithook dreht beide Mühlen und bewegt Kahn. Drei Meshes ohne eigene Schattenpass-Draws.
 - **Belege:** src/world/{ambientMotion,village}.ts
+
+### 127 · 2026-12-01 18:55 CET · N26: Bachneigung und Lichtung stabilisieren
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Three.js, Vite SSR
+- **Prompt/Auftrag:** Boot soll dem Wasserspiegel folgen; Wald nur lokal ändern
+- **Ergebnis:** Der Kahn neigt sich entsprechend der Bachhöhe. Die Lichtung filtert fertige Instanzen, damit die Setzfolge des übrigen Walds unverändert bleibt. Der Rotor markiert nur Feldbereiche seiner nicht interleavten Attribute für den Upload.
+- **Belege:** src/world/{ambientMotion,village,windmill}.ts

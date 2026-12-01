@@ -250,7 +250,6 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
           outerTrees.some(o=>Math.hypot(x-o.position.x,z-o.position.z)<3.35+1.6*(1-cluster))) continue;
       const size = .50 + .90 * ringRng();
       const yaw=ringRng()*Math.PI*2, leanX=(ringRng()-.5)*.11, leanZ=(ringRng()-.5)*.11;
-      if (FEATURES.kugelLeben && nearWindmill(x,z)) continue;
       const ground = groundHeight(x,z);
       let low = ground;
       for(let j=0;j<8;j++) {
@@ -261,7 +260,7 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
       tree.rotation.x=leanX; tree.rotation.z=leanZ;
       outerTrees.push(tree);
       if (belt === 2) farTrees.push(tree);
-      if (r < WALK_RADIUS) colliders.push({type:'cylinder',x,z,r:.68*size,yMin:low-.12,yMax:ground+6.7*size});
+      if (r < WALK_RADIUS && !(FEATURES.kugelLeben && nearWindmill(x,z))) colliders.push({type:'cylinder',x,z,r:.68*size,yMin:low-.12,yMax:ground+6.7*size});
     }
   }
   // One trunk batch, two crown meshes; the established 057 silhouette is
@@ -273,7 +272,8 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
     ['outer-groves',grove.crown,outerTrees.filter(tree=>!rimSet.has(tree))],
     ['outer-grove-rim-lod',rim.crown,farTrees], ['outer-grove-trunks',grove.trunk,outerTrees],
   ] as const) {
-    const mesh=stamp(model.geometry,model.material,instances);
+    const shown=FEATURES.kugelLeben ? instances.filter(({position:p})=>!nearWindmill(p.x,p.z)) : instances;
+    const mesh=stamp(model.geometry,model.material,shown);
     mesh.name=name; mesh.receiveShadow=true; root.add(mesh);
   }
   rim.trunk.geometry.dispose();
