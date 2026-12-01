@@ -65,14 +65,26 @@ const profiles: Record<Profile, number> = { human: 0, santa: 1, deer: 2, snow: 3
 export function bindFigureMotion(model: T.Group, profile: Profile) {
   const h = new T.Box3().setFromObject(model).getSize(new T.Vector3()).y;
   const motion = new T.Vector4(0, 0, 7, 0), gesture = new T.Vector4(), size = new T.Vector4(h, 0, 0, 0);
-  function patch(mat: T.Material, normal: boolean) {
-    mat.customProgramCacheKey = () => `figure-n8-${profile}-${normal}`;
+  function patch(mat: T.Material, normal: boolean, fur = false) {
+    mat.customProgramCacheKey = () => `figure-n8-${profile}-${normal}-${fur}`;
     mat.onBeforeCompile = shaderInfo => {
       shaderInfo.uniforms.figureMotion = { value: motion };
       shaderInfo.uniforms.figureGesture = { value: gesture };
       shaderInfo.uniforms.figureSize = { value: size };
       shaderInfo.vertexShader = `#define FIGURE_PROFILE ${profiles[profile]}\n${shader}\n${shaderInfo.vertexShader}`
         .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed = figBend(transformed);');
+      if (fur) {
+        shaderInfo.vertexShader = `attribute vec2 reflectedFurUV; attribute float reflectedFurMix;
+          varying vec2 vFurUV; varying float vFurMix;\n${shaderInfo.vertexShader}`.replace('#include <uv_vertex>', `
+          #include <uv_vertex>
+          vFurUV = (mapTransform * vec3(reflectedFurUV, 1.0)).xy;
+          vFurMix = reflectedFurMix;
+        `);
+        shaderInfo.fragmentShader = `varying vec2 vFurUV; varying float vFurMix;\n${shaderInfo.fragmentShader}`
+          .replace('#include <map_fragment>', `
+            diffuseColor *= mix(texture2D(map, vMapUv), texture2D(map, vFurUV), vFurMix);
+          `);
+      }
       if (normal) shaderInfo.vertexShader = shaderInfo.vertexShader.replace('#include <beginnormal_vertex>', /* glsl */`
 #include <beginnormal_vertex>
 vec3 n = normalize(objectNormal);
@@ -86,7 +98,7 @@ objectNormal = normalize(cross(figBend(position + .006 * tangent1) - bendOrigin,
   }
   model.traverse(o => {
     if (!(o instanceof T.Mesh) || o.name === 'model-santa-sack') return;
-    const elevated = (m: T.Material) => { const clone = m.clone(); patch(clone, true); return clone; };
+    const elevated = (m: T.Material) => { const clone = m.clone(); patch(clone, true, !!o.geometry.getAttribute('reflectedFurUV') && m instanceof T.MeshStandardMaterial && !!m.map); return clone; };
     o.material = Array.isArray(o.material) ? o.material.map(elevated) : elevated(o.material);
     const depth = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking });
     patch(depth, false); o.customDepthMaterial = depth;

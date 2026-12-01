@@ -196,3 +196,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Arme absenken und Gehen, Winken und Übergeben aus gleicher Schulter ableiten
 - **Ergebnis:** Gemessene Schulterzone für v2, weiche Maske; A-Pose vor dem sagittalen Armschwung korrigiert. Gegenphase zu den Beinen. Geschenk bei beidarmiger Übergabe mittig. Analog für Kind und Gehilfen.
 - **Belege:** src/world/figure-motion.ts, src/world/santa.ts
+
+### 029 · 2026-12-01 03:20 CET · Realismus/N8: F1 Fell auf die Gegenseite projiziert
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js GLSL
+- **Prompt/Auftrag:** Referenzseite im kanonischen Modell −x; Gegenseite soll dieselbe Fellzeichnung erhalten
+- **Ergebnis:** UV-Spiegelprojektion mit Tiefenauswahl statt Mesh-Halbierung: vier rekonstruierte Beine und Geweih bleiben intakt, Übergang an der Körpermitte wird weich überblendet. Keine neue Texturdatei und kein zusätzlicher Draw Call.
+- **Belege:** src/world/reindeer-uv.ts, src/world/models.ts, src/world/figure-motion.ts
