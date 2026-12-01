@@ -738,3 +738,31 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - R9 verlangt „Bildanalyse ≥ 7“ ohne festgelegtes Modell oder Skala. Der Lead bewertet ab jetzt mit **beiden** Modellen und legt den Maßstab offen: Foto (Gemini) und Echtzeit-Spielgrafik (gpt-4o). Der Bericht nennt beide Werte ehrlich.
   - Die Schreibtisch-Station nähert sich mit 171–178 Draw Calls der Grenze von 200, die die Lead-Briefings für Mittel setzen. Bei weiteren Kugel-Effekten im Blick behalten.
+
+### 042 · 2026-12-01 04:51 CET · Merge Dorf-Schnee 032c und Figuren-Look 038, Integration grün, R9-Messung vereinheitlicht
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, Playwright (6 Suiten)
+- **Prompt/Auftrag:** Rückmeldungen
+  - 78f47dc1 (realismus 032c): gpt-4o 5 → 6, Gemini 2, Streuung 28,6 → 34,2, R5 ❌
+  - 4ff7939f (world 038): Nikolaus nah 4 → 6, E2E/FX-Timeouts unter Last, R9 ❌
+- **Ergebnis:**
+  - Merge `43e4cc9` (032c):
+    - Windrillen, zwei gedrehte Normal-Skalen
+    - Glitzer in Weltzellen nach Mondrichtung
+    - Wege und Kufenspuren im selben Material, keine zusätzlichen Draw Calls
+  - Merge `251b6a3` (038), Dossier B umgesetzt:
+    - Nr. 2 `models.ts:116–125`
+    - Nr. 3 `:127–128,163–169`
+    - Nr. 4 `figure-contact.ts` (InstancedMesh)
+    - dazu Wollrelief am Mantel; der Sheen-Versuch wurde verworfen und dokumentiert
+  - Keine Konflikte. CREDITS unverändert (42 Assets).
+  - Integration auf main: build ✅ (dist 9,39 MB), e2e, npc, gameplay-m2, fx, audio-ingame und sleigh **alle ✅**. Die Timeouts aus dem Bericht von world waren Last-Effekte, auf main nicht reproduzierbar.
+  - Die R9-Noten bisher sind nicht vergleichbar (Kameras, Modelle, Skalen gemischt). Briefing **039** an schneekugel-realismus:
+    - Skript `tests/tools/r9-shots.mjs` mit 4 festen Kameras
+    - Gemini mit Foto-Maßstab und gpt-4o mit Echtzeit-Maßstab, Wortlaut fest
+    - Schreibtisch auf ≥ 7 bringen (Kaustik, Holz, Kerzenflackern), weil er der erste Eindruck ist
+    - Auftrag daab1da0
+- **Belege:** `_work/qa/m042/run.log`, Reports 01a22f91 und 01a22fa2
+- **Entscheidung/Notiz:**
+  - Trotz verfehlter Einzelziele gemergt: messbarer Fortschritt, alle Suiten grün, Budget gehalten (höchstens 178 Draw Calls auf Mittel).
+  - Danach Nikolaus-Feinschliff (Haut, Hände, Look-At Nr. 8) an world.
