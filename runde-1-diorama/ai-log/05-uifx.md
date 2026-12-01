@@ -423,3 +423,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Einzeländerung am Nordlicht gegen unveränderten HDR-Pfad isolieren.
 - **Ergebnis:** Nur abgesichertes pow in finale.ts:48, unveränderte Post-/Finish-Kette von 6991b1b: alle Flag-Varianten 0 NaNs und 0 Inf bei 4× MSAA. Korrektur zum vorherigen Log: MSAA wird nicht deaktiviert; die MSAA-Ablation war eine Diagnose, nicht Teil des Produktcodes. Die negative Basis kann durch Interpolation am Bandrand auftreten; Bloom verbreitete die NaNs.
 - **Belege:** _work/trailer-nan/nur-pow.log; src/fx/finale.ts:48
+
+### 059 · 2026-12-01 22:16 CET · Rückflug wählt Außenmusik explizit
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Audio-Regression auf dem Rückflug beheben.
+- **Ergebnis:** Der Wechsel lag implizit an der exakten Filterkante .82. Die Linse setzt den Filter nach Landung auf 0, und beim Altflug ist die exakte Kante nicht verlässlich. Szenenwechsel wählt jetzt den Track beim Rückflug; Filter regelt nur noch Klang.
+- **Belege:** src/core/app.ts; src/audio/index.ts; tests/audio-ingame.mjs

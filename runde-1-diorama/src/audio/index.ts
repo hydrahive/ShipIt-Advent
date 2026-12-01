@@ -130,12 +130,8 @@ export function createAudio(): Audio {
     setLowpass(amount) {
       const next = unit(amount);
       if (next === lowpass) return;
-      // Der Rückflug beginnt am inneren Endwert .82 und öffnet das Glasfilter.
-      // Die Hütte schon jetzt dumpf einblenden, nicht erst beim Zustandswechsel zu desk.
-      const leaving = lowpass === .82 && next < lowpass;
       lowpass = next;
       if (graph && context) glide(graph.outsideLowpass.frequency, cutoff(lowpass), context.currentTime, 0.09);
-      if (leaving && wanted && wanted !== 'desk') music('desk');
     },
     setMuted(m) {
       if (m === muted) return;
