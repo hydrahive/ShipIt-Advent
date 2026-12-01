@@ -12,3 +12,13 @@ villager-b
 Photoreal full body single Alpine village woman circa 1900, burgundy and muted navy thick wool clothing and knitted bonnet, small tightly knit wicker basket held low at one hip, other arm hanging slightly away as a relaxed A-pose, both boots separated and visible. Centered straight front studio photograph, entire subject isolated against plain middle gray seamless background, neutral light without cast shadows, no words.
 villager-c
 Photoreal full body single Alpine village wood gatherer man circa 1900 with sheepskin jacket, pine-green scarf, charcoal trousers, dark boots, wearing a tied small bundle of split logs strapped tightly to his back and visible above one shoulder. Relaxed frontal A-pose, arms hang freely slightly away from torso, entire figure including boots centered on plain mid gray seamless background, diffuse light no floor shadow, no words.
+
+horse-alt
+Square orthographic full-animal photoreal reference for 3D scan, sturdy dark chestnut Alpine draft horse facing directly RIGHT in perfect side profile, deep blue wool blanket over its back, anatomical head and four spaced dark hooves plainly visible. Exactly one isolated horse against completely flat single-color gray #777777, no contact shadow or floor, no cropping, realistic fine fur, clear compact silhouette, broad soft studio lighting, no text.
+
+image_to_3d · good · 18000 Zieldreiecke
+Full-body chestnut Alpine draft horse in winter blanket, four legs and separated hooves, facing right.
+Antique wooden two-seat Alpine horse-drawn sleigh with paired metal runners and short shafts, without horse or people.
+Antlerless European roe doe in winter fur, one whole animal with four separate legs, facing right.
+Alpine child seated on a complete small Davos wooden toboggan, two runners, one coherent object.
+Full-body Alpine village woman with wicker basket held low at one hip, original winter clothing, intact human anatomy.

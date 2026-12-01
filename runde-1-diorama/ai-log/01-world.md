@@ -542,3 +542,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 047 · sechs freistehende Motive, keine Platzierung
 - **Ergebnis:** Vorlagen als Rohdateien abgelegt; zwei gleichzeitige Rekonstruktionen maximal. Bestehende Weltdateien und Gameplay bleiben unangetastet.
 - **Belege:** 6c413f463ee46c29623425efe4338fd19b628e114a4e250aa7fcfb9ca6550975  child-sled.jpeg;94b51e2d8db339b73c0823793a46d1df18ce253b9f2909f941906181dda3f1e4  deer-doe.jpeg;5d6985a5c9958b696d22668d58aec13993f512924af75aa92ae60cec4f0d8871  horse.jpeg;4c2f45469f7d984ea0fba853846a16224b161aa359794466c212ff55f4d26865  horse-sleigh.jpeg;2d555f95d4b0b1a60e033a11ad93d7f4ebf713041986d37f9579c67b929ed8cc  villager-b.jpeg;bb8e86176785d2f04ac1eae383cac43339f00c4cbdf32e06c0214dd12134ac20  villager-c.jpeg;
+
+### 079 · 2026-12-01 13:18 CET · Realismus: Pferdeschlitten geprüft
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, ComfyUI, GPT-4o
+- **Prompt/Auftrag:** 047 · Erstes Paar
+- **Ergebnis:** Pferdeschlitten vollständig, GPT-4o 5/10. Pferd mit 779 Dreiecken stark verzerrt; anderer Profilbildansatz für den einzigen Neuversuch vorgemerkt. Nur brauchbare GLBs registriert.
+- **Belege:** _work/assets-welt/{horse,horse-sleigh}-0.png

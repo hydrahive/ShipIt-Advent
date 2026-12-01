@@ -12,6 +12,7 @@ const specs = {
   villager: { height: 1.79 },
   baker: { height: 1.75 },
   snowman: { height: 1.85 },
+  'horse-sleigh': { height: 1.48 },
   'child-b': { height: 1.38 },
   reindeer: { height: 2.46, yaw: -Math.PI / 2, largestComponent: true },
 } satisfies Record<string, ModelSpec>;
