@@ -827,3 +827,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Phase 3 Maßnahme 2 hinter dorfLook
 - **Ergebnis:** Ein geneigter Decal-Batch für Laternen, Zäune, Baumfuß und Hausecken, nur im Dorfzustand. Schneemann bleibt beim Figurenbatch; keine Außenbänke in der Basis.
 - **Belege:** src/world/villageContact.ts, src/world/village.ts, src/core/app.ts
+
+### 120 · 2026-12-01 18:32 CET · D2: Requisitenmaßstab hinter dorfLook
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** Phase 3 Maßnahme 5, nur Maßstab
+- **Ergebnis:** Laterne 70 Prozent, Christbaumkugeln 40 Prozent; Koordinaten, Stern und Hero-Krone unverändert.
+- **Belege:** src/world/village.ts

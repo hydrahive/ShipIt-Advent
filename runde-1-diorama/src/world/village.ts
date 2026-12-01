@@ -156,7 +156,7 @@ function plaza(root: T.Group) {
     mesh.castShadow = mesh.receiveShadow = true;
     decorated.add(mesh);
   }
-  model.ornaments.forEach(({ x, y, z }, i) => tree.add(ball(.13 + .10 * rng()),
+  model.ornaments.forEach(({ x, y, z }, i) => tree.add(ball((.13 + .10 * rng()) * (FEATURES.dorfLook ? .4 : 1)),
     [0xa92538, 0xe9b754, 0x74a7aa][i % 3], x, y, z));
   const star = new T.Shape();
   for (let i = 0; i < 10; i++) {
@@ -331,6 +331,7 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
     return pose(PLAZA.x + PLAZA.radius * Math.cos(a), 0, PLAZA.z + PLAZA.radius * Math.sin(a), a);
   });
   for (const [x,z] of outerLanterns) lanterns.push(pose(x, groundHeight(x,z), z));
+  if (FEATURES.dorfLook) lanterns.forEach(lantern => lantern.scale.setScalar(.7));
   const lamp = new Cutouts();
   lamp.add(cylinder(.065, .18, 2.55, 8), 0x526271, 0, 1.275, 0);
   lamp.add(box(.48, .11, .48), 0x514657, 0, 2.44, 0);
