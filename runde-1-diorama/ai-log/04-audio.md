@@ -22,3 +22,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/016-audio-engine.md
 - **Ergebnis:** Stille Nacht (Franz Xaver Gruber, 1818; gest. 1863, Schutzfrist >70 Jahre abgelaufen). Aus dem Gedächtnis gesetzt, eigene Harmonien. Celesta/Pad, transponierter Ooh-Chor und gefiltertes Reed mit modelliertem Knacken.
 - **Belege:** src/audio/scores/stille-nacht.ts; assets.jsonl Zeile 1; Typecheck grün.
+
+### 004 · 2026-12-01 01:41 CET · O Tannenbaum: Dorf und Werkstatt
+- **Agent/Rolle:** ChatGPT / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/016-audio-engine.md
+- **Ergebnis:** Überlieferte Volksweise, Textfassung Ernst Anschütz 1824 (gest. 1861); historische Melodie gemeinfrei. Glockenspiel/Pizzicato im Dorf, bewegte Celesta in der Werkstatt, eigene Harmonien.
+- **Belege:** src/audio/scores/o-tannenbaum.ts; assets.jsonl Zeile 2; Typecheck grün.
