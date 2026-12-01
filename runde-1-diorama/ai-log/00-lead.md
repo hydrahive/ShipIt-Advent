@@ -893,3 +893,21 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Ab jetzt läuft `fps-gpu.mjs` im Abnahmelauf vor jedem Merge mit, damit GPU-only-Fehler auffallen.
   - Lehre: Headless-SwiftShader reicht für „keine Konsolenfehler“ nicht.
+
+### 049 · 2026-12-01 06:41 CET · GPU-Shaderfehler: 044 hat zugeordnet, Ursache offen → Lead-Gegenproben, Briefing 044b (Minimal-Repro)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Playwright mit ANGLE/Vulkan (RTX 5060 Ti), Link-Zähler-Hook, Geometrie-Inventar
+- **Prompt/Auftrag:** Rückmeldung 1bacc440 (engine 044): Zuordnung zur foliage-Depth von village-tree und forest-instances, 6 Läufe ohne Fix, T3 ❌
+- **Ergebnis:**
+  - Lead-Gegenproben:
+    - Es sind immer die Link-Aufrufe **45 und 46 von 89**, auch mit `ff=npcs:0`. Mit `postfx:0` verschoben auf 60 und 61 von 119, aber derselbe Fehler.
+    - Chrome-Flags `--disable-features=ParallelShaderCompile` und `--disable-gpu-shader-disk-cache`: Fehler bleibt (dabei rAF auf 60 begrenzt)
+    - `--use-gl=egl` fällt auf SwiftShader zurück, keine Aussage
+    - Geometrie-Inventar: village-tree 27 360 Vertices ohne Index (1,15 MB, größtes Mesh der Szene), forest-instances 15 000 Vertices × 35
+    - Beide Shader liefern `COMPILE_STATUS false` mit leerem Info-Log → wahrscheinlich ein Fehler in ANGLE/Vulkan bzw. im Treiber, kein GLSL-Fehler
+  - Briefing **044b**: Shader-Quellen sichern, Minimal-Repro mit reinem Three.js auf Vulkan und SwiftShader, gezielter Workaround (shadowSide, customDepthMaterial, Index-Buffer). Auftrag 3e073cc9.
+  - Den Diagnose-Commit `ce6239d` hat der Lead nicht gemergt, er bleibt auf dem Branch für 044b.
+- **Entscheidung/Notiz:**
+  - Echte Nutzer laufen über D3D11 bzw. Metal. Headless Linux mit Vulkan ist ein Sonderfall.
+  - Trotzdem kein Abschalten der Baumschatten als Notlösung. Erst Repro, dann ein gezielter Workaround.
+  - Ist bis zum Freeze nichts belegt, kommt es als bekanntes Problem mit Einordnung in STATUS.
