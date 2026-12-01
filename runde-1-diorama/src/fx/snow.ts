@@ -10,7 +10,8 @@ export function createSnow(ctx: Ctx) {
   const { events, state, features, villageRoot, collision, layout } = ctx;
   const originY = layout.GLOBE_CENTER.y;
   const radius = layout.GLOBE_RADIUS - 1;
-  const radialLimit = radius - 2.25; // enough headroom above the terrain drift at the shell
+  const scaleDesk = layout.DESK_UNITS_SCALE;
+  const radialLimit = Math.min(radius, layout.GROUND_RADIUS) - 2.25; // enough headroom above the terrain drift at the shell
   // One irregular creased flake, shared by every particle. Opaque so the glass
   // transmission buffer sees the snow, with no transparent sort or depth issue.
   const geometry = new BufferGeometry();
@@ -42,7 +43,7 @@ export function createSnow(ctx: Ctx) {
     const top = originY + Math.sqrt(radius ** 2 - r ** 2);
     const spawnHeight = floor + Math.max(0, top - floor) * (.25 + random() * .70);
     // Stokes-inspired v ∝ r², compressed to account for plate-shaped drag.
-    const sink = 3.1 + 4.6 * ((size - .19) / .52) ** 2;
+    const sink = (3.1 + 4.6 * ((size - .19) / .52) ** 2) * scaleDesk;
     return { x, y: i % 5 === 0 ? Math.min(floor + sink * 6, spawnHeight) : floor + .035, z,
       size, sink, vx: 0, vy: 0, vz: 0, phase: random() * tau, rate: (.55 + random() * .9) * tau,
       yaw: random() * tau, settled: i % 5 !== 0, circulating: i % 7 === 0 };
@@ -64,12 +65,12 @@ export function createSnow(ctx: Ctx) {
     const handedness = random() < .5 ? -1 : 1;
     age = 0;
     for (const f of particles) {
-      const a = Math.atan2(f.z, f.x), flow = (13 + random() * 9) * handedness * impulse;
-      const radial = (random() - .56) * 9 * impulse;
-      const lift = (5 + random() * (16 + 1.5 * f.sink)) * impulse;
+      const a = Math.atan2(f.z, f.x), flow = (13 + random() * 9) * handedness * impulse * scaleDesk;
+      const radial = (random() - .56) * 9 * impulse * scaleDesk;
+      const lift = (5 * scaleDesk + random() * (16 * scaleDesk + 1.5 * f.sink)) * impulse;
       f.vx = Math.cos(a) * radial - Math.sin(a) * flow;
       f.vz = Math.sin(a) * radial + Math.cos(a) * flow;
-      f.vy = Math.min(36, f.vy * .20 + lift);
+      f.vy = Math.min(36 * scaleDesk, f.vy * .20 + lift);
       f.settled = false;
     }
   });
@@ -129,7 +130,7 @@ export function createSnow(ctx: Ctx) {
         highest = Math.max(highest, f.y);
         if (Math.hypot(f.x, f.y - originY, f.z) > layout.GLOBE_RADIUS) outside++;
         // Playable camera sees finer flakes than the miniature/product shot.
-        const scale = f.size * (inside ? .29 : 1);
+        const scale = f.size * (inside ? .29 : scaleDesk);
         dummy.position.set(f.x, f.y, f.z);
         dummy.scale.set(scale, scale, scale);
         dummy.rotation.set(f.settled ? 0 : .42 * Math.sin(f.phase), f.yaw + .48 * Math.sin(f.phase + 1.5),

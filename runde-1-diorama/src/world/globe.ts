@@ -1,14 +1,14 @@
 import * as T from 'three';
 import type { Built, Quality } from '../core/types';
-import { GLOBE_RADIUS } from '../config/layout';
+import { DESK_UNITS_SCALE, GLOBE_RADIUS } from '../config/layout';
 import { globeInterior } from './globeInterior';
 
 /** A single screen-space transmission layer represents the glass + water/glycerin path. */
 export function buildGlobe(q: Quality, renderer: T.WebGLRenderer, camera: T.Camera,
   scene: T.Scene, desk?: T.Group): Built {
   const fluidGlass = new T.MeshPhysicalMaterial({
-    color: 0xffffff, transmission: 1, ior: 1.5, thickness: 19,
-    attenuationColor: new T.Color(0xc8f1ed), attenuationDistance: 170,
+    color: 0xffffff, transmission: 1, ior: 1.5, thickness: 19 * DESK_UNITS_SCALE,
+    attenuationColor: new T.Color(0xc8f1ed), attenuationDistance: 170 * DESK_UNITS_SCALE,
     roughness: .018, specularIntensity: 1, clearcoat: 0,
     depthWrite: false,
   });
@@ -38,7 +38,7 @@ export function buildGlobe(q: Quality, renderer: T.WebGLRenderer, camera: T.Came
   // is approximated by a short effective refraction ray rather than sampling a second shell.
   const fallback = new T.MeshPhysicalMaterial({ color: 0xd4f3fa, ior: 1.5, roughness: .09,
     transparent: true, opacity: .14, depthWrite: false, clearcoat: .35 });
-  const root = new T.Mesh<T.SphereGeometry, T.Material>(new T.SphereGeometry(GLOBE_RADIUS + .16, 128, 80), q === 'low' ? fallback : fluidGlass);
+  const root = new T.Mesh<T.SphereGeometry, T.Material>(new T.SphereGeometry(GLOBE_RADIUS + .16 * DESK_UNITS_SCALE, 128, 80), q === 'low' ? fallback : fluidGlass);
   root.name = 'globe-glass';
   root.renderOrder = 10;
   const center = new T.Vector3(), eye = new T.Vector3();
@@ -51,7 +51,7 @@ export function buildGlobe(q: Quality, renderer: T.WebGLRenderer, camera: T.Came
     const inside = center.distanceToSquared(eye) < root.geometry.parameters.radius ** 2;
     if (flame instanceof T.PointLight) {
       flame.getWorldPosition(candleWorld.value);
-      candleFlux.value = flame.intensity / 5600 * .68;
+      candleFlux.value = flame.intensity / (5600 * DESK_UNITS_SCALE ** 2) * .68;
     }
     const hasView = inside && interior?.ready(renderer, time - started);
     root.material = hasView && interior ? interior.material

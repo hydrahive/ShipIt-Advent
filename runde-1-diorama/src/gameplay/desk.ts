@@ -9,6 +9,7 @@ export function createDesk(ctx: Ctx, shaking: Object3D, playerPose: (pos: Vector
   const center = new Vector3().copy(layout.GLOBE_CENTER);
   const deskBase = new Vector3().copy(layout.DESK_CAMERA.position);
   const deskAim = new Vector3().copy(layout.DESK_CAMERA.target);
+  deskBase.y += layout.DESK_FRAME_OFFSET_Y; deskAim.y += layout.DESK_FRAME_OFFSET_Y;
   const start = new Vector3(), end = new Vector3(), startAim = new Vector3(), endAim = new Vector3();
   const aim = new Vector3(), parallax = new Vector3();
   let elapsed = 0, crossed = false, rotation = 0, spring = 0;
@@ -44,7 +45,7 @@ export function createDesk(ctx: Ctx, shaking: Object3D, playerPose: (pos: Vector
     const aimMix = MathUtils.smoothstep(p, .25, 1);
     aim.lerpVectors(startAim, endAim, aimMix);
     camera.rotation.z = 0; camera.lookAt(aim);
-    clips(MathUtils.lerp(1.3, .075, nearVillage), MathUtils.lerp(3200, 1800, nearVillage), MathUtils.lerp(layout.DESK_CAMERA.fov, 64, nearVillage));
+    clips(MathUtils.lerp(layout.DESK_NEAR, .075, nearVillage), MathUtils.lerp(layout.DESK_FAR, layout.VILLAGE_FAR, nearVillage), MathUtils.lerp(layout.DESK_CAMERA.fov, 64, nearVillage));
     const inside = camera.position.distanceTo(center) <= layout.GLOBE_RADIUS;
     if (!crossed && inside === entering) { crossed = true; hud.flash(); audio.sfx('whoosh'); }
     audio.setLowpass(nearVillage * .82);
@@ -59,9 +60,9 @@ export function createDesk(ctx: Ctx, shaking: Object3D, playerPose: (pos: Vector
       parallax.x = MathUtils.damp(parallax.x, input.pointer.x, 4, dt);
       parallax.y = MathUtils.damp(parallax.y, input.pointer.y, 4, dt);
       const angle = Math.sin(t * .22) * .22 + parallax.x * .12;
-      camera.position.set(deskBase.x + Math.sin(angle) * deskBase.z, deskBase.y + parallax.y * 17, Math.cos(angle) * deskBase.z);
-      camera.lookAt(aim.copy(deskAim).addScaledVector(parallax, 5));
-      clips(1.3, 3200, layout.DESK_CAMERA.fov);
+      camera.position.set(deskBase.x + Math.sin(angle) * deskBase.z, deskBase.y + parallax.y * 17 * layout.DESK_UNITS_SCALE, Math.cos(angle) * deskBase.z);
+      camera.lookAt(aim.copy(deskAim).addScaledVector(parallax, 5 * layout.DESK_UNITS_SCALE));
+      clips(layout.DESK_NEAR, layout.DESK_FAR, layout.DESK_CAMERA.fov);
       // Federdämpfung (Lead #029): semi-implizit in Teilschritten ≤ 1/120 s. Vorher explizites Euler mit
       // ungedeckeltem realDt → bei < ~15 FPS instabil (Kugel drehte bis 2·10^5 rad, gemessen unter SwiftShader).
       const steps = Math.min(8, Math.max(1, Math.ceil(Math.min(dt, .1) * 120)));
