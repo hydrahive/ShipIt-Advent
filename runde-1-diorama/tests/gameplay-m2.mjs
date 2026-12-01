@@ -178,21 +178,45 @@ try {
   await teleport(roofX, roofZ);
   assert.equal((await snapshot()).data.stars, 11, 'Dachstern bleibt zu Fuß unerreichbar');
   await act('sleigh'); await state('sleigh');
-  const launch = await snapshot();
-  const heading = Math.atan2(launch.position[0] - roofX, launch.position[2] - roofZ);
-  await aim((launch.yaw - heading) / .0032);
-  await page.locator('canvas').click({ position: { x: 25, y: 25 } });
-  await page.keyboard.down('Space');
-  try { await wait((y) => window.__SHIPIT__.snapshot().position[1] > y - .92, roofY); }
-  finally { await page.keyboard.up('Space'); }
+  // Erst Richtung Dorf auf Dachhöhe steigen, dann waagerecht zum Stern eindrehen.
+  await aim(0, -300);
   await page.keyboard.down('w');
-  try { await waitEvents('star:collected', 12); }
+  try { await wait((y) => window.__SHIPIT__.snapshot().position[1] > y - 1.2, roofY); }
   finally { await page.keyboard.up('w'); }
+  await aim(0, 276);
+  await wait(() => window.__SHIPIT__.snapshot().position[1] > 7);
+  // Yaw ist pro Frame begrenzt. Den Zielwinkel deshalb anhand der jeweils
+  // aktuellen Position nachführen, nicht per festem Winkel im ersten Frame.
+  const approachFrames = await evalPage(([tx, ty, tz]) => new Promise((resolve) => {
+    const d = window.__SHIPIT__;
+    let nearest = Infinity, atNearest, frames = 0;
+    let pitchTarget = 35 * Math.PI / 180 - 276 * .0024;
+    const fly = () => {
+      const { position: [x, y, z], yaw, data } = d.snapshot();
+      const distance = Math.hypot(x - tx, z - tz);
+      if (distance < nearest) { nearest = distance; atNearest = [x, y, z]; }
+      if (data.stars === 12 || ++frames === 180) { resolve({ count: data.stars, nearest, atNearest }); return; }
+      const heading = Math.atan2(x - tx, z - tz);
+      const error = Math.atan2(Math.sin(yaw - heading), Math.cos(yaw - heading));
+      // Längere Frames können beim Abfangen zusätzliche Höhe bringen.
+      const pitch = Math.max(-.26, Math.min(.25, (ty - y) * .19 - .052));
+      d.look(error / .0032, (pitchTarget - pitch) / .0024);
+      pitchTarget = pitch;
+      requestAnimationFrame(fly);
+    };
+    requestAnimationFrame(fly);
+  }), [roofX, roofY, roofZ]);
+  assert.equal(approachFrames.count, 12, `Anflug Dachstern ${JSON.stringify({ roofX, roofY, roofZ, ...approachFrames })}`);
   const collected = await events('star:collected');
   assert.deepEqual(collected.map(({ id }) => id).sort(), allStars.map(([id]) => id).sort());
   assert.deepEqual(collected.at(-1), { id: 'star:roof', count: 12, total: 12 });
   assert.match(await page.locator('#counters').textContent(), /Sterne 12\/12/);
   await station('09', 'sterne', '11 am Boden/per Haus und 1 im Schlitten; HUD 12/12');
+  await aim(0, 300);
+  await page.keyboard.down('s');
+  try { await wait(() => document.querySelector('#prompt').textContent.includes('Schlitten verlassen')); }
+  finally { await page.keyboard.up('s'); }
+  await press('e'); await state('village');
   assert.deepEqual(errors, []);
   console.log('Gameplay M2 OK · 0 Konsolen-/Seiten-/HTTP-Fehler');
 } finally {

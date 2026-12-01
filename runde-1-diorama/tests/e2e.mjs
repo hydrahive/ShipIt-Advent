@@ -156,7 +156,9 @@ try {
   }
   await byAnchor('sleigh'); await state('sleigh');
   await wait(() => window.__SHIPIT__.snapshot().camera[1] > 2 && window.__SHIPIT__.snapshot().yaw > .4);
-  await hold(['Space'], () => wait(() => window.__SHIPIT__.snapshot().position[1] > 16));
+  await aim(0, -300);
+  await hold(['w'], () => wait(() => window.__SHIPIT__.snapshot().position[1] > 15));
+  await aim(0, 276); // von +35° auf etwa −3°, gleicht den leichten Auftrieb aus
   const beforeTurn = (await snapshot()).yaw;
   await aim(145); await wait((yaw) => window.__SHIPIT__.snapshot().yaw < yaw - .3, beforeTurn);
   await press('e'); await wait(() => document.querySelector('#toast').textContent.includes('Erst landen'));
@@ -165,7 +167,8 @@ try {
   const distance = Math.hypot(fx, fy + 15, fz);
   assert.ok(distance > 51 && distance <= 55.05 && fy > 10, `Umlenkung bei d=${distance}`);
   await station('09', 'schlitten-flug', `Umlenkung bei ${distance.toFixed(2)} m`);
-  await hold(['s', 'c'], () => wait(() => document.querySelector('#prompt').textContent.includes('Schlitten verlassen'), null, 15000));
+  await aim(0, 300);
+  await hold(['s'], () => wait(() => document.querySelector('#prompt').textContent.includes('Schlitten verlassen'), null, 15000));
   { const s = await snapshot(); assert.ok(Math.abs(s.position[1] - s.ground) < 0.03, `Landung y=${s.position[1]} Boden=${s.ground}`); }
   await station('10', 'schlitten-landung');
   await press('e'); await state('village');

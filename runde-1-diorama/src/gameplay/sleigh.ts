@@ -122,7 +122,7 @@ export function createSleigh(ctx: Ctx, village: Built, place: (p: Vector3, yaw?:
       root.position.copy(candidate);
       if (grounded() && vy <= 0) {
         vy = 0;
-        if (flaring) pitchTarget = 0;
+        if (flaring && !onGround) pitchTarget = 0;
       }
       roll = MathUtils.damp(roll, (MathUtils.clamp(turn / Math.max(dt, .01) * .10, -.43, .43) + (deflecting ? .16 : 0)) * Math.min(speed / 5, 1) * MathUtils.smoothstep(clearance(), 0, 1.2), 5, dt);
       root.rotation.set(-pitch * .5 * MathUtils.smoothstep(clearance(), 0, 2.5), yaw + Math.PI, roll, 'YXZ');

@@ -134,3 +134,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 034: Schlitten-Maussteuerung
 - **Ergebnis:** Kurzer Einstiegstoast und situationsabhängiger Ausstiegs-Prompt erklären die Maussteuerung. CONTROLS_HELP ergänzt den Schlitten-Eintrag wie ausdrücklich erlaubt; Tastenbelegung unverändert.
 - **Belege:** src/gameplay/sleigh.ts und src/config/controls.ts.
+
+### 020 · 2026-12-01 03:31 CET · W4-Flugtest, Landung und Regressionen geprüft
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 034: Schlitten-Maussteuerung
+- **Ergebnis:** Der neue Playwright-Test prüft vier Rentiere, Maus-X/Y, W-Start, Abfangen und Landen ohne Vertikaltasten, Space/Strg und E. E2E und M2 fliegen mit Maus-Pitch und bremsen per S; der Dachstern-Anflug führt Kurs und Höhe pro Frame nach. Zwei anfängliche Stern-Anflüge verfehlten den Stern wegen Drehbegrenzung bzw. Aufschwingen; die Nachführung korrigiert beides. Maus-Pitch im Stand wird bis zum Start gespeichert (Reset nur beim Aufsetzen). Zwei Läufe wegen Last ≥12 nicht gestartet; erfolgreiche Läufe nacheinander. Keine Änderungen an World oder parallelen Modulen.
+- **Belege:** Implementierung a51e4a5, 496ca68, 08e77b3. Build inkl. tsc grün. Schlitten OK (Last 11,17; 32–72 Draw Calls; 6,23 m Steigflug, 1,19 m Höhenverlust, 0,000 m Bodenabstand). E2E OK inkl. Pointer Lock (Last 11,25; 4–127 Draw Calls; Umlenkung 52,57 m). Gameplay M2 OK inkl. Dachstern und HUD 12/12 (Last 11,93; 3–90 Draw Calls). Alle drei ohne Konsolen-, Seiten- oder HTTP-Fehler. Logs/Screenshots: shipitgithub/_work/gameplay/schlitten-maus/.
