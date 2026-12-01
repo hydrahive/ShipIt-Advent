@@ -43,3 +43,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Letztes Teilstück: tests/e2e.mjs mit Screenshot- und Draw-Call-Protokoll.
 - **Ergebnis:** Normaler Debug-Durchlauf unabhängig von Pointer Lock; Zusatzprüfung auf diesem Chromium kann echten Lock und vertrauenswürdige Mausbewegung ohne Debug bestätigen. Zwei Hausaktionen, drei Dialoge, Kuppelumlenkung, Landung, fünf getrennte Lieferungen und zurück zum Schreibtisch geprüft.
 - **Belege:** SHIPIT_POINTER_LOCK=1 node tests/e2e.mjs → E2E OK, 0 Konsolen-/Seiten-/HTTP-Fehler, erster Frame 480 ms, Einflug 3533 ms, 4–71 Draw Calls. Belege: shipitgithub/_work/gameplay/{e2e.log,01-*.png … 14-*.png}.
+
+### 007 · 2026-12-01 01:50 CET · Übergabe des Graybox-Durchstichs
+- **Agent/Rolle:** ChatGPT / Gameplay
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** Branch mit Einzelcommits und Abnahmebelegen übergeben; nicht mergen oder pushen.
+- **Ergebnis:** Code: 67c509b, e9286bf, c705470, 1cbd2d3; Test: c461d81. T1, T3, S3, U1, W2, W3, W4, W6, W7 im Graybox-Stand geprüft; U2 visuell grün, akustisch noch offen (stummer Audio-Platzhalter). Keine Fremdassets, keine Vertragsdatei geändert.
+- **Belege:** npm run typecheck und npm run build grün; dist 578103 Byte inklusive Verzeichniseinträge. Audio-Aufruf: src/gameplay/desk.ts:50–51; Stubs: src/audio/index.ts:10–13.
