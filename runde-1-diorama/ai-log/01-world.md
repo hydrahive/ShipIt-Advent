@@ -723,3 +723,37 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 053a
 - **Ergebnis:** Schwarz in Totale 65,236→10,803 %, Kamin aus Blau 2,149→14,393 % (B>max(R,G)+10). Spitzlichter weiterhin sehr selten. Fenster Mond/Frost/Reflex sichtbar; Kaminfeuer im festen Frame verdeckt. cabin und fx Exit 0, e2e Ladezeit 10127 ms, GPU 66,7 FPS am Schreibtisch auf Mittel und zwei LINKFAIL. Flag unverändert, alle eigenen Server beendet.
 - **Belege:** _work/huette-r2/licht/{nachher,messwerte.txt,cabin.log,e2e.log,fx.log,gpu.log,server-cleanup.log}.
+### 099 · 2026-12-01 16:38 CET · R2-LOOK: Gebrochenes Natursteinmauerwerk
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 053b Schritt 1; Basis 511075c und unabhängige Kritik Runde 1
+- **Ergebnis:** Unregelmäßige polygonale Steine mit Fase, eigener UV-Streuung, tiefen Mörtelfugen, Feuerraumseiten aus Schamotte, Rußfarben und schwerem Sims. Vorhandener registrierter Stein-PBR-Satz statt neuer Medien. firePose und Trefferobjekte bleiben.
+- **Belege:** src/world/cabin/{propsMasonry,room,materials}.ts
+
+### 100 · 2026-12-01 16:39 CET · R2-LOOK: Bohlen, Dielen und Tischholz
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 053b Schritt 2
+- **Ergebnis:** Gefaste Blockbohlen mit Lehmhinterleger, Rissen und Stirnholz. Dielen gestaffelt und im Laufbereich heller abgenutzt. Tisch im Hüttenpfad mit gefasten Längsplanken und feinen Gebrauchsspuren.
+- **Belege:** src/world/cabin/{propsWood,room,materials}.ts; src/world/desk.ts
+
+### 101 · 2026-12-01 16:39 CET · R2-LOOK: Innenbaum mit feinen Astetagen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 053b Schritt 3
+- **Ergebnis:** Schneefreie Hero-Zweigtechnik, separate glänzende physikalische Kugeln, warme Lichter zwischen Zweigen und fünf Geschenke aus einem Batch. Sockel und treePose unverändert im Raum.
+- **Belege:** src/world/cabin/room.ts
+
+### 102 · 2026-12-01 16:41 CET · R2-LOOK: Drehprofile, Stoff und Dampf
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js GLSL
+- **Prompt/Auftrag:** 053b Schritt 4
+- **Ergebnis:** Lathe-Kerze mit unregelmäßiger Schmelzkante, Lampenfuß und Stoffschirm; vorhandene glasierte Lathe-Tasse bleibt. Zwei gewundene Flächen in einem Dampf-Draw statt fünf Kugeln. Ohrensessel, Deckenwellen und geprägte Buchrücken; je ein weicher Kontaktbatch für Tisch und Boden.
+- **Belege:** src/world/cabin/propsFinish.ts, src/world/desk.ts; npm run typecheck grün
+
+### 103 · 2026-12-01 16:41 CET · R2-LOOK: Tannengirlande und gestrickte Strümpfe
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 053b Schritt 5
+- **Ergebnis:** Bündel aus räumlich ausgerichteten Nadelzweigen, dezentere Lichter und Beeren. Strümpfe mit gerippten Bündchen und Wollrelief, kleine Deko auf dem Sims. Namen der bestehenden Batches und Anker erhalten.
+- **Belege:** src/world/cabin/room.ts

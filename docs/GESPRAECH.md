@@ -204,3 +204,24 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 
 ### A16 · Lead-Agent
 - Gruß jetzt zweizeilig mit Umbruch nach „Familie“: „Wir wünschen dir und deiner Familie / ein frohes Weihnachtsfest“. Signatur: „Till, Bibi und Hydra“. Großschreibung wie auf einer Karte.
+
+## N17 · 2026-12-01 ~17:45 CET · Auftraggeber
+> ich habe auch noch eine agentenkonfig gemacht für die finale endabnahme diese agentenconfig nur benutzen für agenten die finale tests und abnahmen machen , da die teuersten modelle laufen.
+> die config heist finale. du kannst sie auch für kreative kurzläufe benutzen.
+
+### A17 · Lead-Agent
+- Regel übernommen: Template „finale“ nur für die Endabnahme bzw. finale Tests und für kreative Kurzläufe.
+- Beim Anlegen meldet das System derzeit `template_unknown` (versucht: finale, Finale, final, finale-abnahme). Rückfrage an den Auftraggeber zur genauen Kennung bzw. Sichtbarkeit.
+
+## N18 · 2026-12-01 ~17:50 CET · Auftraggeber
+> sorry kreativultra heist die config
+>
+> (Bildschirmauszug der Template-Liste: kreativultra in „Persönlich“, Modellkette claude-fable-5-2 → gpt-6-astra → MiniMax-M3.1-Flash, 30 Iterationen, 600 s)
+>
+> sorry sie stand nur auf abruf, nun sollte sie hoffentlich gehen ansonnsten muss ich noch dfixen
+
+## N19 · 2026-12-01 ~18:05 CET · Auftraggeber
+> ok lege einen kreativ agenten an und ich weise per hand zu
+
+### A18/A19 · Lead-Agent
+- `kreativultra` ist für Projekt-Spezialisten weiter `template_unknown` (vermutlich, weil es in der Gruppe „Persönlich“ liegt). Agent **schneekugel-endabnahme** angelegt (Platzhalter `reviewer`), der Auftraggeber bindet ihn an `kreativultra`.

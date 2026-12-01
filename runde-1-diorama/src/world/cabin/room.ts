@@ -1,6 +1,9 @@
-import { cabinTimber, cabinStone, cabinWool } from './materials';
+import { cabinTimber, cabinStone, cabinWool, cabinEndGrain } from './materials';
 import * as T from 'three';
 import { ball, box, Cutouts, cylinder, part, seed } from '../craft';
+import { bevel, rings, timberUV } from './propsWood';
+import { armchair, books, floorContact } from './propsFinish';
+import { masonry } from './propsMasonry';
 import { spruce } from '../spruce';
 
 export const windowPose = { x: -.65, y: 1.32, z: -1.02, w: 1.06, h: .83 };
@@ -11,7 +14,15 @@ const W=2.5, FRONT=2.75, BACK=windowPose.z, HEIGHT=2.43;
 export function cabinRoom(root: T.Group) {
   const rng=seed(512), wood=new Cutouts(), stone=new Cutouts(), upholstery=new Cutouts(), decor=new Cutouts();
   const timber=()=>[0xc39c73,0xb48c68,0xb79070,0xd0a780][Math.floor(rng()*4)];
-  const log=(length:number,r:number)=>cylinder(r*.99,r,length,9).rotateZ(Math.PI/2);
+  const cutEnds=new Cutouts(), chink=new Cutouts(), marks=new Cutouts();
+  const log=(length:number,r:number)=>timberUV(bevel(length,r*1.93,r*2.18,.026),'x',rng()*4);
+  for (const x of [-W,W]) chink.add(box(.14,HEIGHT,FRONT-BACK),0x554435,x,HEIGHT*.5,(FRONT+BACK)*.5);
+  for(let k=0;k<16;k++) {
+    const y=.074+k*.153, tint=k%4?0x986c49:0x7d613d;
+    for (const x of [-W-.086,W+.086]) cutEnds.add(rings(.069).rotateZ(Math.PI/2),tint,x,y,BACK);
+    const x=-2.34+rng()*4.7;
+    for(let i=0;i<2;i++) marks.add(box(.065+rng()*.16,.004,.002).rotateZ((rng()-.5)*.09),0x39271f,x+i*.122,y+.026,BACK+.09);
+  }
   for(let i=0;i<16;i++) {
     const y=.074+i*.153, r=.076+rng()*.012;
     if (y>windowPose.y-windowPose.h/2-.05 && y<windowPose.y+windowPose.h/2+.05) {
@@ -22,11 +33,20 @@ export function cabinRoom(root: T.Group) {
     wood.add(log(5.15,r),timber(),0,y,FRONT);
     for (const x of [-W,W]) wood.add(log(FRONT-BACK+.22,r).rotateY(Math.PI/2),timber(),x,y,(FRONT+BACK)/2);
   }
-  for(let j=0;j<21;j++) {
-    const x=(j-10)*.24;
-    wood.add(box(.238,.045,FRONT-BACK),timber(),x,-.024,(FRONT+BACK)/2);
-    wood.add(box(.238,.058,FRONT-BACK),timber(),x,HEIGHT,(FRONT+BACK)/2);
+  let edge=-W;
+  while (edge<W-.04) {
+    const width=Math.min(W-edge,.17+rng()*.16), x=edge+width*.5;
+    const split=BACK+.76+rng()*2.2;
+    for(const [a,b] of [[BACK,split],[split,FRONT]]) {
+      const color=Math.abs(x-.30)<.52?[0xc3a17e,0xb99772][Math.floor(rng()*2)]:timber();
+      wood.add(timberUV(bevel(width-.004,.045,b-a-.007,.006),'z',rng()*4),color,x,-.024,(a+b)*.5);
+    }
+    wood.add(timberUV(box(width-.004,.058,FRONT-BACK),'z',rng()*4),timber(),x,HEIGHT,(FRONT+BACK)*.5);
+    edge+=width;
   }
+  chink.finish(root).name='cabin-clay-chinking';
+  marks.finish(root).name='cabin-timber-splits';
+  const endGrain=cabinEndGrain(); cutEnds.finish(root,endGrain).name='cabin-beam-ends';
   for (const z of [-.80,-.12,.62,1.36,2.1,2.68]) wood.add(box(5,.16,.17),0xa67958,0,HEIGHT-.105,z);
   for (const x of [-1.23,-.08]) {
     wood.add(box(.092,.99,.14),0x926a48,x,windowPose.y,BACK+.076);
@@ -37,63 +57,63 @@ export function cabinRoom(root: T.Group) {
   wood.add(box(1.31,.069,.29),0xb99163,windowPose.x,.86,BACK+.145);
 
   const fx=firePose.x, fz=-.76;
-  stone.add(box(1.16,.11,.73),0x716966,fx,.057,fz+.19);
-  stone.add(box(.80,.64,.14),0x2d2726,fx,.38,fz-.13);
-  for(let row=0;row<14;row++) {
-    const y=.18+row*.151;
-    for(let i=0;i<5;i++) {
-      if(row<4 && i>0 && i<4) continue;
-      const x=fx+(i-2)*(.19-row*.004)+(row%2-.5)*.045;
-      stone.add(ball(1).scale(.126-row*.002,.092,.13).rotateY(rng()*2),[0x989087,0x7d7772,0xa69a8b,0x6a6865][(row+i)%4],x,y,fz+(row<4?.17:.018));
-    }
-  }
-  for (const side of [-1,1]) for(let row=0;row<4;row++) stone.add(ball(1).scale(.12,.096,.258),0x77706a,fx+side*.366,.20+row*.149,fz+.025);
-  wood.add(box(1.15,.095,.34),0xa16f47,fx,.85,fz+.13);
+  masonry(stone,wood,fx,fz).finish(root).name='cabin-mortar';
   for (let i=0;i<3;i++) {
-    const x=fx-.32+i*.29, c=i===1?0x5c6649:0x9a3540;
-    upholstery.add(ball(1).scale(.064,.151,.031),c,x,.669,fz+.31);
-    upholstery.add(ball(1).scale(.105,.046,.039).rotateZ(.23),c,x+.031,.556,fz+.32);
-    upholstery.add(ball(1).scale(.071,.030,.037),0xe2d6c6,x,.789,fz+.31);
+    const x=fx-.32+i*.29, c=i===1?0x53704d:0x9a3540, y=.68+(i%2)*.012, z=fz+.41;
+    upholstery.add(bevel(.106,.214,.046,.023).rotateZ(.071*(i-1)),c,x,y,z);
+    upholstery.add(ball(1).scale(.074,.042,.030).rotateZ(-.14),c,x+.031,y-.112,z+.006);
+    upholstery.add(bevel(.126,.047,.058,.013),0xd6c6af,x,y+.095,z+.002);
+    for (let j=0;j<4;j++) upholstery.add(box(.086,.004,.004),j%2?0xb7a58d:0xd9c7aa,x,y+.075+j*.011,z+.032);
+  }
+  for(const x of [fx-.48,fx+.44]) {
+    decor.add(cylinder(.028,.039,.030,10),0x89724d,x,.943,fz+.21);
+    decor.add(ball(.029).scale(.81,1.19,.81),0xa74c38,x,.981,fz+.21);
+    decor.add(cylinder(.008,.010,.030,6),0x6a4830,x,1.016,fz+.21);
   }
 
   const ax=1.48,az=.20;
-  upholstery.add(ball(1).scale(.48,.16,.45),0x6e3e39,ax,.44,az);
-  upholstery.add(ball(1).scale(.45,.59,.19).rotateX(-.12),0x743f37,ax,.82,az-.33);
-  for (const x of [ax-.44,ax+.44]) {
-    upholstery.add(ball(1).scale(.12,.18,.46),0x764944,x,.62,az);
-    for(const z of [az-.28,az+.29]) wood.add(cylinder(.036,.024,.33,9),0x824e35,x,.16,z);
-  }
-  const cloth=new T.PlaneGeometry(.53,.87,22,32), p=cloth.attributes.position;
-  for(let i=0;i<p.count;i++) {
-    const u=p.getX(i),v=(p.getY(i)+.435)/.87;
-    p.setXYZ(i,ax-.15+u,.47+.51*Math.max(0,1-v*1.52)+.022*Math.sin(u*48+v*5),az-.41+v*.78);
-  }
-  cloth.computeVertexNormals(); upholstery.add(cloth,0xcca178,0,0,0);
+  armchair(upholstery,wood,ax,az);
+  floorContact(root,'cabin-floor-contact',[[ax,.006,az,.60,.59],[treePose.x,.006,treePose.z,.52,.49],[-1.88,.006,BACK+.21,.38,.29],[fx,.006,fz+.30,.71,.56],[-.7,.006,.325,.16,.15],[.7,.006,.325,.16,.15],[-.7,.006,-.325,.16,.15],[.7,.006,-.325,.16,.15]]);
   upholstery.add(ball(1).scale(.90,.023,.70),0x774038,.92,.014,.83);
   upholstery.add(ball(1).scale(.81,.021,.61),0x985e46,.92,.020,.83);
-  for(let i=0;i<21;i++) {
-    const x=-2.08+(i%7)*.069,y=.63+Math.floor(i/7)*.30,z=BACK+.20;
-    decor.add(box(.050,.15+rng()*.067,.14).rotateZ((rng()-.5)*.17),[0x733c35,0x41625a,0x665342,0x846b51][i%4],x,y,z);
-  }
+  books(decor,BACK);
   for(let i=0;i<4;i++) wood.add(box(.61,.043,.23),0x8e694e,-1.88,.51+i*.30,BACK+.20);
   for(const x of [-2.197,-1.56]) wood.add(box(.045,1.54,.25),0x906749,x,.78,BACK+.20);
 
-  const tree=spruce(1.39,.44,false,false); tree.crown.position.copy(treePose); tree.trunk.position.copy(treePose); root.add(tree.crown,tree.trunk);
-  const bulbs=new Cutouts();
-  for(let i=0;i<36;i++) {
-    const a=i*2.39,y=.30+i*.025,r=.41*(1-y/1.53);
-    decor.add(ball(.027),[0xab2b37,0xc99447,0x62917f][i%3],treePose.x+Math.cos(a)*r,y,treePose.z+Math.sin(a)*r);
-    bulbs.add(ball(.011),i%3===0?0xffbc83:0xffe6a3,treePose.x+Math.cos(a+.46)*r,y+.02,treePose.z+Math.sin(a+.46)*r);
+  const tree=spruce(1.49,.47,true,false); tree.crown.position.copy(treePose); tree.trunk.position.copy(treePose);
+  tree.crown.receiveShadow=true; root.add(tree.crown,tree.trunk);
+  wood.add(timberUV(bevel(.36,.09,.37),'x',.17),0xb18a61,treePose.x,.05,treePose.z);
+  const bulbs=new Cutouts(), ornaments=new Cutouts(), gifts=new Cutouts();
+  tree.ornaments.forEach(({x,y,z},i)=>{
+    const px=treePose.x+x, pz=treePose.z+z, y0=treePose.y+y;
+    ornaments.add(new T.SphereGeometry(.021+rng()*.012,14,9),[0xa62232,0xc68a42,0x366a61,0xbfb8a5][i%4],px,y0-.039,pz);
+    ornaments.add(cylinder(.0045,.0045,.010,6),0xc79856,px,y0-.010,pz);
+    bulbs.add(ball(.0055),i%4===0?0xffbe83:0xffe6a3,px*.999,y0+.007,pz);
+  });
+  for(let i=0;i<5;i++) {
+    const x=treePose.x+(i%3-1)*.142, y=.051+i%3*.009, z=treePose.z+.17+Math.floor(i/3)*.153;
+    const angle=(rng()-.5)*.8, w=.095+rng()*.05, h=y*2;
+    gifts.add(bevel(w,h,.10,.003).rotateY(angle),[0x984338,0xd3b88f,0x566952][i%3],x,y,z);
+    gifts.add(box(w*1.014,h*.13,.103).rotateY(angle),0xe0b56d,x,y,z);
+    gifts.add(box(.019,.003,.106).rotateY(angle),0xd6ac63,x,h+.003,z);
+    gifts.add(new T.TorusGeometry(.016,.003,5,9).rotateZ(.69).rotateY(angle),0xe3bc76,x-.011,h+.013,z);
+    gifts.add(new T.TorusGeometry(.016,.003,5,9).rotateZ(-.69).rotateY(angle),0xdbad67,x+.011,h+.013,z);
   }
-  for(let i=0;i<30;i++) {
-    const x=fx-.50+i/29;
-    decor.add(ball(1).scale(.079,.028,.034).rotateZ((rng()-.5)*2),i%2?0x385944:0x284d3b,x,.905-.04*Math.sin(i/29*Math.PI),fz+.25);
-    if(i%3===0) bulbs.add(ball(.012),0xffcf84,x,.896,fz+.29);
+  ornaments.finish(root,new T.MeshPhysicalMaterial({vertexColors:true,metalness:.61,roughness:.245,clearcoat:.65,clearcoatRoughness:.22})).name='cabin-tree-baubles';
+  gifts.finish(root,new T.MeshStandardMaterial({vertexColors:true,roughness:.68})).name='cabin-tree-gifts';
+  // Branchlets sweep in two directions over a curved cord; a second layer hangs over the lip.
+  const needles=new Cutouts();
+  for(let i=0;i<29;i++) {
+    const u=i/28,x=fx-.52+u*1.04,y=.928-.065*Math.sin(u*Math.PI), z=fz+.32+.043*Math.sin(u*Math.PI);
+    for (const side of [-1,1]) for(let j=0;j<4;j++) {
+      const a=side*(.35+j*.21), span=.023+rng()*.033, v=y+.012+(rng()-.5)*.032;
+      needles.add(cylinder(0,.0036,span*2,4).rotateZ(a+side*.77).rotateX(j*.43),[0x31543d,0x49634b,0x223f30,0x55715a][(i+j)%4],x+side*j*.008,v,z+side*.018+j*.008);
+    }
+    if(i%3===0) bulbs.add(ball(.006),i%2?0xffd69a:0xe6a66f,x+.01,y+.012,z+.034);
+    if(i%5===0) decor.add(ball(.013),0x893b37,x,y+.008,z+.028);
   }
+  needles.finish(root).name='cabin-mantel-fir';
   const woodMesh=wood.finish(root,cabinTimber()); woodMesh.name='cabin-timber';
-  const { position, uv } = woodMesh.geometry.attributes;
-  for (let i=0;i<uv.count;i++) uv.setXY(i, uv.getX(i) + Math.floor(position.getY(i)*6.54)*.391,
-    uv.getY(i) + Math.floor(position.getX(i)*4.17)*.283);
   const stoneMesh=stone.finish(root,cabinStone()); stoneMesh.name='cabin-masonry';
   const clothMesh=upholstery.finish(root,cabinWool()); clothMesh.name='cabin-textiles';
   const trim=decor.finish(root); trim.name='cabin-books-and-garland';

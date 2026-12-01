@@ -1185,3 +1185,33 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Der Weihnachtsgruß (N16) ist unabhängig davon schon auf main (`7ce4031`).
   - Die Hütte bleibt hinter dem Flag, bis die Kritik ≥ 8 gibt. Wenn Runde 3 das nicht schafft, entscheide ich vor dem Freeze anhand eines Paarvergleichs gegen das alte Zimmer, welche Version ausgeliefert wird.
+
+### 064 · 2026-12-01 16:59 CET · 053b Material (Schleife nach Schritt 5) gemergt, Template kreativultra, Endabnahme-Agent angelegt
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, Playwright, fps-gpu, r9-shots (`--cabin --cabin-on --desk-only`), analyze_image (openai/gpt-5)
+- **Prompt/Auftrag:** Rückmeldung 6359e53f (world 053b): „Loop erkannt“. Auftraggeber N17–N19 zum Template.
+- **Ergebnis 053b:**
+  - Alle 5 Schritte committet:
+    - `89b9941` Naturstein-Ofen
+    - `f09beca` Holzvariation
+    - `ed82a64` Baum mit Glanzschmuck
+    - `3f31d14` Requisiten und Kontaktschatten
+    - `a8a3c02` Girlande und Strümpfe
+  - Lead-Prüfung:
+    - Build grün, `cabin.mjs` grün
+    - fps-gpu mit Hütte Mittel **126/127/130 FPS**, 0 LINKFAIL. Der erste Lauf mit 66–76 FPS war Fremdlast (e2e des parallelen Licht-Laufs, Last 13,6).
+    - Draw Calls: Totale 222, Kamin 118, Fenster 39
+  - Merge `ba90320`, Flag `cabin` bleibt aus
+  - Lead-Vorschau gpt-5 (nur Material) auf den echten Hüttenbildern: Kamin 4, Sims 5, Girlande 3, Strümpfe 3, Holz 6, Wände 4, Decke 3, Bücher 3, Tasse 6, Dampf jetzt **6** (vorher Kugeln)
+  - **Restmängel Material für Runde 3:**
+    - Kaminsteine noch zu regelmäßig, fast sechseckig, gleiche Fugen
+    - Blockbohlen und Decke mit Kachel-Look
+    - Bücher als Quader
+    - Girlande flach
+    - Strümpfe blockig
+    - Tischbeine ohne Fasen
+    - Gesamthelligkeit 3/10, das gehört zu 053a Licht
+- **Template:**
+  - Der Auftraggeber nennt „kreativultra“ (N18): Modelle claude-fable-5-2, dann gpt-6-astra, dann MiniMax-M3.1-Flash, 30 Iterationen, 600 s, Gruppe „Persönlich“
+  - `create_specialist(template=kreativultra)` liefert `template_unknown`, auch nachdem „Nur auf Abruf“ entfernt war
+  - N19: Lead legt an, Auftraggeber bindet per Hand. → **schneekugel-endabnahme** (`61515fcb…`) mit Platzhalter `reviewer`, Prompt für die Endabnahme (baut nichts, bewertet Belege, Urteil Freigabe / mit Auflagen / keine). Regel im Projektgedächtnis `shipit.regel.template-finale`.
