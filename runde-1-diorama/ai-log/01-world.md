@@ -438,3 +438,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 039
 - **Ergebnis:** Vier Aufnahmen auf 251b6a3 ohne Spieländerung, mit gleicher Qualität und festen Kameras, je zwei Bewertungsskalen. Vorher Schreibtisch 6/6, Kugel 6/6, Dorf 3/4, Nikolaus 6/3. Preview per PID in finally beendet.
 - **Belege:** _work/r9/2026-12-01_04-52-16-vorher/{bewertung.md,messung.json}.
+
+### 064 · 2026-12-01 04:54 CET · Realismus: Animierte Tisch-Kaustik
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 039
+- **Ergebnis:** Kaustik als gerichtete gebrochene Lichtbögen auf Holz/Leinen; keine Zusatzgeometrie. Schrittaufnahme 174 Calls, Gemini 6, GPT-4o 6.
+- **Belege:** _work/r9/039-schritt1-kaustik/; Dossier A Nr. 7.

@@ -60,11 +60,12 @@ function room(root: T.Group, q: Quality) {
 }
 
 // A small analytic ambient contact footprint stays in the opaque transmission pass.
-function contact(material: T.MeshStandardMaterial) {
+function contact(material: T.MeshStandardMaterial, clock: { value: number }) {
   material.onBeforeCompile = (shader) => {
-    shader.vertexShader = 'varying vec2 deskXZ;\n' + shader.vertexShader.replace('#include <begin_vertex>',
-      '#include <begin_vertex>\n deskXZ = position.xz;');
-    shader.fragmentShader = 'varying vec2 deskXZ;\n' + shader.fragmentShader.replace('#include <aomap_fragment>', `
+    shader.uniforms.deskClock = clock;
+    shader.vertexShader = 'varying vec2 deskXZ; varying float deskHeight;\n' + shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\n deskXZ = position.xz; deskHeight = position.y;');
+    shader.fragmentShader = 'varying vec2 deskXZ; varying float deskHeight; uniform float deskClock;\n' + shader.fragmentShader.replace('#include <aomap_fragment>', `
       #include <aomap_fragment>
       float pedestal = 1. - smoothstep(.124, .170, length(deskXZ * vec2(1.,.94)));
       float lamp = 1. - smoothstep(.061, .080, length(deskXZ - vec2(-.267,-.133)));
@@ -83,12 +84,22 @@ function contact(material: T.MeshStandardMaterial) {
       reflectedLight.indirectSpecular *= ao;
       reflectedLight.directDiffuse *= mix(.50,1.,ao) * (1. - .49 * vessel);
       reflectedLight.directSpecular *= 1. - .38 * vessel;
+      // A broken warm caustic opposite the flame. It rides in the opaque
+      // receiver shader and cannot shine through the pedestal or on the legs.
+      vec2 causticUv = (deskXZ - vec2(-.155,.036)) * vec2(8.,13.);
+      float arc = length(causticUv) + .073 * sin(causticUv.x * 6.4 + deskClock * 1.8);
+      float width = .045 + fwidth(arc);
+      float ridge = 1. - smoothstep(.015,width,abs(arc - .74));
+      float echo = 1. - smoothstep(.02,width * 1.6,abs(arc - .87));
+      float receiver = smoothstep(.774,.775,deskHeight) * (1. - pedestal);
+      float caustic = (ridge + echo * .25) * receiver * smoothstep(.13,.96,causticUv.y);
+      totalEmissiveRadiance += vec3(.34,.16,.047) * caustic * (.83 + .17 * sin(deskClock * 11.4));
     `);
   };
   return material;
 }
 
-function table(root: T.Group) {
+function table(root: T.Group, clock: { value: number }) {
   const wood = new Cutouts();
   for (let i = 0; i < 7; i++) {
     const plank = box(1.6, .05, .1135), uv = plank.attributes.uv;
@@ -98,7 +109,7 @@ function table(root: T.Group) {
   wood.add(box(1.57, .07, .037), 0xead8ca, 0, .701, .365);
   for (const x of [-.70, .70]) for (const z of [-.325, .325]) wood.add(box(.064, .72, .065), 0xffe6d3, x, .36, z);
   const finish = walnut(1.15, 1, false); finish.vertexColors = true; finish.normalScale.set(.35,.35);
-  wood.finish(root, contact(finish)).receiveShadow = true;
+  wood.finish(root, contact(finish, clock)).receiveShadow = true;
   const linen = new Cutouts();
   linen.add(box(.43, .003, .63), 0x694052, -.012, TABLE + .0015, .058);
   for (const x of [-.207, .183]) {
@@ -114,7 +125,7 @@ function table(root: T.Group) {
     }
   });
   weave.colorSpace = T.NoColorSpace; weave.wrapS = weave.wrapT = T.RepeatWrapping; weave.repeat.set(28, 38);
-  linen.finish(root, contact(new T.MeshStandardMaterial({ vertexColors: true, roughness: .92, bumpMap: weave, bumpScale: .0018 })));
+  linen.finish(root, contact(new T.MeshStandardMaterial({ vertexColors: true, roughness: .92, bumpMap: weave, bumpScale: .0018 }), clock));
   pedestal(root);
 }
 
@@ -264,9 +275,10 @@ export function buildDesk(q: Quality): Built {
   const key = new T.PointLight(0xd8e9ff, 1.45 * DESK_SCALE ** 2, 2.15 * DESK_SCALE, 2);
   key.position.set(-1.06, TABLE + BASE + RADIUS + .74, .40);
   root.add(key);
-  table(root);
+  const clock = { value: 0 };
+  table(root, clock);
   const { cocoa, update } = props(root);
-  const tick = (t: number) => { snow(t); update(t); };
+  const tick = (t: number) => { clock.value = t; snow(t); update(t); };
   tick(0);
   return { root, anchors: { globeCenter: new T.Vector3(0, TABLE + BASE + RADIUS, 0), cocoa }, update: (_dt, t) => tick(t) };
 }
