@@ -841,3 +841,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Formabgleich mit outerHouses
 - **Ergebnis:** Ecken berücksichtigen Mühlendrehung und längere Scheunen. Keine Änderung an Hausmeshes.
 - **Belege:** src/world/village.ts
+
+### 122 · 2026-12-01 18:47 CET · Kugelform und D2: Statische Prüfung
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, TypeScript, Vite SSR
+- **Prompt/Auftrag:** 064 Folgeauftrag und D2 · Geometrie und Flag prüfen
+- **Ergebnis:** Typprüfung und Build grün. 166 Randbäume (108 nah, 58 fern) statt 46 auf main; 568 statt 1208 Dreiecke pro Fernkrone, etwa 37.000 Dreiecke gegenüber derselben Bestückung ohne Fernstufe gespart. D2-Flag erzeugt exakt einen anfangs unsichtbaren Batch mit 124 Kontakten (248 Dreiecke); Laternenmatrix prüft .7/1. Browserbelege bleiben bis zur Freigabe der Testsperre offen.
+- **Belege:** _work/kugelform/064-nacharbeit/{geometrie,build,gpu-ab,bilder,suiten}.log
