@@ -4,10 +4,17 @@ import type { Input } from './types';
 export function createInput(canvas: HTMLCanvasElement, onLockLost: () => void) {
   const held = new Set<string>();
   const fresh = new Set<string>();
+  const virtualHeld = new Set<Action>();
+  const virtualFresh = new Set<Action>();
+  function virtual(action: Action, down: boolean) {
+    if (!down) { virtualHeld.delete(action); return; }
+    if (!virtualHeld.has(action)) virtualFresh.add(action);
+    virtualHeld.add(action);
+  }
   const mapped = new Set<string>(Object.values(CONTROLS).flat());
   const pointer = { x: 0, y: 0 };
   let x = 0, y = 0, wasLocked = false, intentional = false;
-  function clear() { held.clear(); fresh.clear(); }
+  function clear() { held.clear(); fresh.clear(); virtualHeld.clear(); virtualFresh.clear(); x = y = 0; }
   function look(dx: number, dy: number) { x += dx; y += dy; }
   addEventListener('keydown', (ev) => {
     if (!mapped.has(ev.code) || (ev.target instanceof HTMLButtonElement && ev.code === 'Space')) return;
@@ -29,8 +36,8 @@ export function createInput(canvas: HTMLCanvasElement, onLockLost: () => void) {
   });
   const input: Input = {
     pointer,
-    down: (action: Action) => CONTROLS[action].some((code) => held.has(code)),
-    pressed: (action: Action) => CONTROLS[action].some((code) => fresh.has(code)),
+    down: (action: Action) => virtualHeld.has(action) || CONTROLS[action].some((code) => held.has(code)),
+    pressed: (action: Action) => virtualFresh.has(action) || CONTROLS[action].some((code) => fresh.has(code)),
     mouseDelta: () => ({ x, y }),
     lock() {
       if (this.locked) return;
@@ -39,7 +46,7 @@ export function createInput(canvas: HTMLCanvasElement, onLockLost: () => void) {
     },
     unlock() { if (this.locked) { intentional = true; document.exitPointerLock(); } },
     get locked() { return document.pointerLockElement === canvas; },
-    endFrame() { fresh.clear(); x = y = 0; },
+    endFrame() { fresh.clear(); virtualFresh.clear(); x = y = 0; },
   };
-  return { input, look, clear };
+  return { input, look, clear, virtual };
 }

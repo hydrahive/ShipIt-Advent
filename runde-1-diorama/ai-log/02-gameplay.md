@@ -357,3 +357,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Trailer R2-LOOK
 - **Ergebnis:** Ein deterministischer, unsichtbarer Vorspann gewinnt Höhe und richtet den Schlitten auf den Wald aus. Die Verfolgerkamera liest den Zustand direkt beim Rendern und benötigt keinen zusätzlichen Simulationsschritt.
 - **Belege:** node --check und git diff --check grün.
+
+### 052 · 2026-12-01 21:22 CET · Virtuelle Eingaben für Touch
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 070: Touch-Steuerung
+- **Ergebnis:** virtual(action, down) setzt eigene gehaltene und einmalige Aktionen; look(dx, dy) speist dieselben Blickdeltas wie die Maus. Loslassen einer Quelle löscht die andere nicht.
+- **Belege:** Input-API in src/core/input.ts.
