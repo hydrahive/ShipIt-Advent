@@ -1,66 +1,151 @@
-import { BufferAttribute, BufferGeometry, Points, ShaderMaterial } from 'three';
+import { BufferGeometry, Color, DoubleSide, DynamicDrawUsage, Float32BufferAttribute, InstancedMesh,
+  MeshStandardMaterial, Object3D } from 'three';
 import type { Ctx } from '../core/types';
+import { seed } from '../world/craft';
 
-const counts = { low: 420, medium: 900, high: 1550 };
-const duration = 7.4;
+const counts = { low: 900, medium: 1600, high: 2100 };
+const drag = Math.LN2 / 1.65; // exponential current, half-life in seconds
 
 export function createSnow(ctx: Ctx) {
-  const { events, state, features, camera, renderer } = ctx;
+  const { events, state, features, villageRoot, collision, layout } = ctx;
+  const originY = layout.GLOBE_CENTER.y;
+  const radius = layout.GLOBE_RADIUS - 1;
+  const radialLimit = radius - 2.25; // enough headroom above the terrain drift at the shell
+  // One irregular creased flake, shared by every particle. Opaque so the glass
+  // transmission buffer sees the snow, with no transparent sort or depth issue.
   const geometry = new BufferGeometry();
-  const seeds = new Float32Array(counts.high * 3);
-  for (let i = 0; i < seeds.length; i++) seeds[i] = Math.random();
-  geometry.setAttribute('position', new BufferAttribute(seeds, 3));
-  const material = new ShaderMaterial({
-    transparent: true, depthWrite: false,
-    uniforms: { age: { value: duration }, strength: { value: 1 }, pixels: { value: 1 } },
-    vertexShader: `
-      uniform float age, strength, pixels;
-      varying float opacity;
-      void main() {
-        vec3 s = position;
-        float phase = age / ${duration};
-        float gust = (1.0 - exp(-age * 3.0)) * exp(-age * .48);
-        float rise = min(1.0, gust * 1.65 * strength);
-        float radius = 3.0 + 46.0 * sqrt(s.x);
-        float angle = 6.283 * s.y + (1.0 - exp(-age * .49)) * (4.2 + 5.2 * (1.0 - s.x));
-        float height = .09 + rise * (4.0 + 26.0 * s.z) * (1.0 - .68 * s.x);
-        vec4 mv = modelViewMatrix * vec4(radius * cos(angle), height, radius * sin(angle), 1.0);
-        gl_Position = projectionMatrix * mv;
-        gl_PointSize = clamp((.18 + .35 * s.z) * pixels / max(1.0, -mv.z), 1.0, 21.0);
-        opacity = smoothstep(0.0, .35, age) * (1.0 - smoothstep(.44 + s.z * .16, 1.0, phase));
-      }
-    `,
-    fragmentShader: `
-      varying float opacity;
-      void main() {
-        float r = length(gl_PointCoord - .5);
-        gl_FragColor = vec4(.93, .97, 1.0, opacity * (1.0 - smoothstep(.25, .5, r)));
-        #include <colorspace_fragment>
-      }
-    `,
+  geometry.setAttribute('position', new Float32BufferAttribute([
+    -.93, 0, -.26, -.28, .04, -.69, .66, 0, -.51, .87, -.08, .27, .13, 0, .63, -.57, .04, .40, 0, .13, 0,
+  ], 3));
+  geometry.setIndex([0,6,1, 1,6,2, 2,6,3, 3,6,4, 4,6,5, 5,6,0]);
+  geometry.computeVertexNormals();
+  const matte = new MeshStandardMaterial({ color: 0xf0f6ff, side: DoubleSide, roughness: .69 });
+  const foil = new MeshStandardMaterial({ color: 0xf4fbff, side: DoubleSide, roughness: .22, metalness: .38 });
+  const flakes = new InstancedMesh(geometry, matte, counts.high * .9);
+  const glints = new InstancedMesh(geometry, foil, counts.high * .1);
+  flakes.name = 'liquid-flakes'; glints.name = 'liquid-flakes-foil';
+  for (const mesh of [flakes, glints]) {
+    mesh.instanceMatrix.setUsage(DynamicDrawUsage); mesh.frustumCulled = false; villageRoot.add(mesh);
+  }
+  // The legacy World builder owns this object. Remove it from rendering here,
+  // without changing village.ts (parallel World branch); restore on disposal.
+  const oldFall = villageRoot.getObjectByName('snowfall-instances');
+  const legacyVisibility = oldFall?.visible;
+  if (oldFall) oldFall.visible = false;
+
+  const random = seed(2908), tau = Math.PI * 2;
+  const particles = Array.from({ length: counts.high }, (_, i) => {
+    const r = Math.sqrt(random()) * radialLimit, angle = random() * tau;
+    const x = r * Math.cos(angle), z = r * Math.sin(angle);
+    const size = .19 + .52 * random() ** 2;
+    const floor = collision.groundHeight(x, z);
+    const top = originY + Math.sqrt(radius ** 2 - r ** 2);
+    const spawnHeight = floor + Math.max(0, top - floor) * (.25 + random() * .70);
+    // Stokes-inspired v ∝ r², compressed to account for plate-shaped drag.
+    const sink = 3.1 + 4.6 * ((size - .19) / .52) ** 2;
+    return { x, y: i % 5 === 0 ? Math.min(floor + sink * 6, spawnHeight) : floor + .035, z,
+      size, sink, vx: 0, vy: 0, vz: 0, phase: random() * tau, rate: (.55 + random() * .9) * tau,
+      yaw: random() * tau, settled: i % 5 !== 0, circulating: i % 7 === 0 };
   });
-  const points = new Points(geometry, material);
-  points.name = 'fx-snow-swirl'; points.frustumCulled = false; points.visible = false;
-  ctx.villageRoot.add(points);
-  let age = duration;
-  const off = [events.on('shake', ({ strength, source }) => {
+  const dummy = new Object3D(), tint = new Color();
+  for (let i = 0; i < particles.length; i++) {
+    const glitter = i % 10 === 0;
+    (glitter ? glints : flakes).setColorAt(glitter ? i / 10 : i - 1 - Math.floor(i / 10),
+      tint.setScalar(.68 + random() * .32));
+  }
+  let lastTime: number | undefined;
+  let age = Infinity;
+  let awake = 0, total = 0, airborne = 0, highest = 0, outside = 0;
+  const off = events.on('shake', ({ strength, source }) => {
     if (!features.shake) return;
     if (source !== 'quake' && state.current !== 'desk') return;
     if (source === 'quake' && state.current !== 'village' && state.current !== 'finale') return;
+    const impulse = Math.max(.25, Math.min(1.5, strength));
+    const handedness = random() < .5 ? -1 : 1;
     age = 0;
-    material.uniforms.strength.value = Math.max(.25, Math.min(1.5, strength));
-    // Q: Taste, Sperrzeit, Kamerawackeln und Ton liegen bei gameplay/village-actions.ts (Lead-Merge #028); FX liefert nur den Wirbel.
-  }), events.on('state:change', ({ to }) => {
-    if (to === 'desk') age = duration;
-  })];
+    for (const f of particles) {
+      const a = Math.atan2(f.z, f.x), flow = (13 + random() * 9) * handedness * impulse;
+      const radial = (random() - .56) * 9 * impulse;
+      const lift = (5 + random() * (16 + 1.5 * f.sink)) * impulse;
+      f.vx = Math.cos(a) * radial - Math.sin(a) * flow;
+      f.vz = Math.sin(a) * radial + Math.cos(a) * flow;
+      f.vy = Math.min(36, f.vy * .20 + lift);
+      f.settled = false;
+    }
+  });
+
   return {
-    update(dt: number) {
-      if (state.current !== 'pause') age = Math.min(duration, age + dt);
-      points.visible = age < duration;
-      geometry.setDrawRange(0, points.visible ? counts[ctx.quality.level] : 0);
-      material.uniforms.age.value = age;
-      material.uniforms.pixels.value = renderer.domElement.height * camera.projectionMatrix.elements[5] * .5;
+    update(t: number) {
+      // Do not advance on pause or catch up several seconds after tab suspension.
+      const dt = lastTime === undefined ? 0 : Math.min(.25, Math.max(0, t - lastTime));
+      lastTime = t;
+      if (!villageRoot.visible || state.current === 'pause') return;
+      age += dt;
+      const inside = state.current === 'village' || state.current === 'sleigh' || state.current === 'finale';
+      const fade = Math.exp(-dt * drag);
+      const travel = (1 - fade) / drag;
+      const n = counts[ctx.quality.level];
+      awake = total = airborne = highest = outside = 0;
+      let m = 0, g = 0;
+      for (let i = 0; i < particles.length; i++) {
+        const f = particles[i];
+        if (f.settled && inside && f.circulating && age > 6) {
+          // Continuous slow snow for the playable view, reset only at the ceiling.
+          const ceiling = originY + Math.sqrt(Math.max(0, radius ** 2 - f.x ** 2 - f.z ** 2));
+          const floor = collision.groundHeight(f.x, f.z);
+          if (ceiling - floor > 4) {
+            f.y = ceiling - (1 + random() * (ceiling - floor - 3)); f.settled = false;
+          }
+        }
+        if (!f.settled) {
+          f.phase = (f.phase + f.rate * dt) % tau;
+          f.x += f.vx * travel + .62 * Math.sin(f.phase) * dt;
+          f.z += f.vz * travel + .54 * Math.cos(f.phase) * dt;
+          f.y += f.vy * travel - f.sink * (inside && age >= 6 && f.circulating ? .53 : 1) * (1 + .14 * Math.sin(f.phase)) * dt;
+          f.vx *= fade; f.vy *= fade; f.vz *= fade;
+          // Restrict motion to the connected volume above the terrain and inside
+          // the inner glass. Cancel the outward flow component at the wall.
+          const r = Math.hypot(f.x, f.z);
+          if (r > radialLimit) {
+            const nx = f.x / r, nz = f.z / r;
+            f.x = nx * radialLimit; f.z = nz * radialLimit;
+            const outward = Math.max(0, f.vx * nx + f.vz * nz);
+            f.vx -= nx * outward; f.vz -= nz * outward;
+          }
+          const ceiling = originY + Math.sqrt(radius ** 2 - f.x ** 2 - f.z ** 2);
+          const floor = collision.groundHeight(f.x, f.z) + .035;
+          if (f.y >= ceiling) { f.y = ceiling; f.vy = Math.min(0, f.vy); }
+          if (f.y <= floor) {
+            f.y = floor; f.settled = f.vy <= f.sink * 1.12;
+            if (f.settled) f.vx = f.vy = f.vz = 0;
+          }
+        }
+        if (i >= n) continue;
+        total++;
+        if (!f.settled) {
+          airborne++;
+          if (age < Infinity && !(age >= 6 && f.circulating && inside)) awake++;
+        }
+        highest = Math.max(highest, f.y);
+        if (Math.hypot(f.x, f.y - originY, f.z) > layout.GLOBE_RADIUS) outside++;
+        // Playable camera sees finer flakes than the miniature/product shot.
+        const scale = f.size * (inside ? .29 : 1);
+        dummy.position.set(f.x, f.y, f.z);
+        dummy.scale.set(scale, scale, scale);
+        dummy.rotation.set(f.settled ? 0 : .42 * Math.sin(f.phase), f.yaw + .48 * Math.sin(f.phase + 1.5),
+          f.settled ? 0 : .32 * Math.cos(f.phase));
+        dummy.updateMatrix();
+        if (i % 10 === 0) glints.setMatrixAt(g++, dummy.matrix);
+        else flakes.setMatrixAt(m++, dummy.matrix);
+      }
+      flakes.count = m; glints.count = g;
+      flakes.instanceMatrix.needsUpdate = glints.instanceMatrix.needsUpdate = true;
     },
-    dispose() { off.forEach(fn => fn()); points.removeFromParent(); geometry.dispose(); material.dispose(); },
+    info: () => ({ total, airborne, awake, highest, outside, age: Number.isFinite(age) ? age : null }),
+    dispose() {
+      off(); flakes.removeFromParent(); glints.removeFromParent(); flakes.dispose(); glints.dispose();
+      geometry.dispose(); matte.dispose(); foil.dispose();
+      if (oldFall) oldFall.visible = legacyVisibility ?? true;
+    },
   };
 }

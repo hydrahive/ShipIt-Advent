@@ -182,3 +182,31 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 027 · R4 und R9; Vorstufen 7b308df, 8efdeff, 2a5bcb6, 4b5f737
 - **Ergebnis:** 4 GLB-Dateien: Nikolaus, Rentier (viermal im Gespann plus NPC), Werkstattgehilfe und Kind B. R4 nicht vollständig; vier Bewohner-Typen bleiben absichtlich im Fallback. R9 verfehlt: Nikolaus im Spiel 4/10, eigenem World-Render 5/10; Schreibtisch/Kugel/Dorf jeweils 3/10 auf der Auftragsbasis. Positiv: 1.306.275 Byte dist, Unterpfad-Deploy und E2E ok, maximal 153 Calls im finalen E2E (154 beim ersten Lauf). Verträge einschließlich Fehlerfallback und ?models=legacy geprüft. Keine Engine-Datei geändert. CREDITS für den kombinierten Stand aus dem Asset-Register aktualisieren.
 - **Belege:** npm run typecheck && npm run build; _work/realismus/figuren/{vertragsprobe.log,e2e-final.log,unterpfad.log,capture.log,modell-messwerte.json}; E2E OK · 0 Konsolen-, Seiten- und HTTP-Fehler. Vorschau 18231, Lead-Port 18104 nicht übernommen.
+
+### 020 · 2026-12-01 03:08 CET · Realismus: Start Etappe 1b
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 029 und Dossier A: Glas, Hauptlicht, Flocken, Hufspur und Abnahme.
+- **Ergebnis:** Worktree d5ce740 eingerichtet, ursprüngliche Frontalansicht im Debug reproduziert.
+- **Belege:** _work/realismus/kugel-1b/base-frontal.png (126 Draw Calls; Hoch)
+
+### 021 · 2026-12-01 03:09 CET · Realismus: HDR-Emitter und Tischlicht
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Knackige PMREM-Reflexe und gerichteter Schatten ohne zusätzlichen Shadow-Pass.
+- **Ergebnis:** Fenstersprossen, Vorhänge, Lampenschirm und Flamme als lineare HDR-Geometrie; Glas geglättet, Strahl verlängert, weicher analytischer Schlagschatten gegen die Fensterseite.
+- **Belege:** _work/realismus/kugel-1b/optik-frontal.png; 126 Calls bei Hoch.
+
+### 022 · 2026-12-01 03:10 CET · Realismus: Sinkende Flocken statt Points-Wirbel
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** R6: Instanzplättchen mit Sinkrate, Auslaufen des Flüssigkeitswirbels und Ablagerung.
+- **Ergebnis:** Ein Flüssigkeitssystem aus Mattschnee und Folie ersetzt FX-Points und blendet die alte Dorf-Schneefallinstanz aus. Stokes-Näherung, Kugelgrenze, Bodenabfrage und fortlaufender feiner Innen-Schnee.
+- **Belege:** src/fx/snow.ts; tests/fx.mjs misst Instanzen, Hüllgrenze und Absetzen.
+
+### 023 · 2026-12-01 03:11 CET · Realismus: Goldfunken aus animierten Hufankern
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** trail:0–3 an das existierende Schlitten-Rig binden, ohne an parallelen World-/Gameplay-Dateien zu arbeiten.
+- **Ergebnis:** Öffentlicher World-Builder merkt Live-Anker per WeakMap; FX konvertiert Rig lokal → Welt → Village lokal, ohne Positions-Fallbacks. Auch auf Niedrig werden alle Hufe reihum bedient.
+- **Belege:** src/world/index.ts, src/fx/ambient.ts; FX-Test prüft die vier Quellen.

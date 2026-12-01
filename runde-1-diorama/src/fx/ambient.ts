@@ -1,5 +1,6 @@
 import { Vector3 } from 'three';
 import type { Ctx } from '../core/types';
+import { sleighTrailAnchors } from '../world';
 import { createMoteBatch } from './motes';
 
 export function createAmbientFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, anchors: Record<string, Vector3>) {
@@ -12,13 +13,14 @@ export function createAmbientFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, 
   const pos = new Vector3(), last = new Vector3();
   const cocoa = deskAnchors.cocoa ?? new Vector3(.283, .875, .154);
   const oven = anchors['oven:bakery'] ?? new Vector3(layout.INTERIORS.bakery.x, layout.INTERIOR_Y, layout.INTERIORS.bakery.z - 3);
+  let trailIndex = 0, emittedHooves = 0;
   let bakery = false, cupClock = 0, ovenClock = 0, trailClock = 0, flightAge = 0;
   const rand = (span: number) => (Math.random() - .5) * span;
   const off = [
     events.on('location:change', ({ location }) => { bakery = location === 'bakery'; if (!bakery) scent.clear(); }),
     events.on('state:change', ({ to, from }) => {
       if (to === 'desk') all.forEach(batch => batch.clear());
-      if (to === 'sleigh' && from !== 'pause') { last.copy(player.position); flightAge = trailClock = 0; }
+      if (to === 'sleigh' && from !== 'pause') { last.copy(player.position); flightAge = trailClock = trailIndex = emittedHooves = 0; }
     }),
     events.on('interact', ({ id }) => {
       if (id !== 'pet:reindeer') return;
@@ -53,24 +55,22 @@ export function createAmbientFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, 
           trailClock %= .04;
           const count = { low: 2, medium: 4, high: 6 }[ctx.quality.level];
           const sleigh = villageRoot.getObjectByName('sleigh');
-          for (let i = 0; i < count; i++) {
-            // Live-Anker als Objektknoten; wenn World nur hinter den Kulissen Vector3 liefert,
-            // emittieren zwei vordere Quellen im Blickfeld sowie zwei hinter den Kufen.
-            const anchor = sleigh?.getObjectByName(`trail:${i % 4}`);
-            if (anchor) villageRoot.worldToLocal(anchor.getWorldPosition(pos));
-            else {
-              const side = (i % 2 ? 1 : -1) * (1.45 + rand(.55));
-              const ahead = i % 4 < 2 ? 5.3 : -1.9;
-              pos.set(player.position.x + side * Math.cos(player.yaw) - ahead * Math.sin(player.yaw),
-                player.position.y + (ahead > 0 ? 1.65 : .45) + rand(.45),
-                player.position.z - side * Math.sin(player.yaw) - ahead * Math.cos(player.yaw));
-            }
-            sparks.spawn(pos, rand(2), rand(.9), rand(2), .75 + Math.random() * .4, .38 + Math.random() * .24, .98, 1, .7);
+          const live = sleigh && sleighTrailAnchors(sleigh);
+          if (sleigh && live) for (let i = 0; i < count; i++) {
+            const hoof = trailIndex++ % 4;
+            const local = live[`trail:${hoof}`];
+            if (!local) continue;
+            sleigh.localToWorld(pos.copy(local));
+            villageRoot.worldToLocal(pos);
+            sparks.spawn(pos, rand(2.4), .54 + rand(1.05), rand(2.4), .83 + Math.random() * .34,
+              .39 + Math.random() * .37, .98, 1, .63);
+            emittedHooves |= 1 << hoof;
           }
         }
       }
       all.forEach(batch => batch.update(dt));
     },
+    trailSources: () => emittedHooves,
     dispose() { off.forEach(fn => fn()); all.forEach(batch => batch.dispose()); },
   };
 }

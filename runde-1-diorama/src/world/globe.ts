@@ -5,9 +5,9 @@ import { GLOBE_RADIUS } from '../config/layout';
 /** A single screen-space transmission layer represents the glass + water/glycerin path. */
 export function buildGlobe(q: Quality): Built {
   const fluidGlass = new T.MeshPhysicalMaterial({
-    color: 0xffffff, transmission: 1, ior: 1.5, thickness: 17,
+    color: 0xffffff, transmission: 1, ior: 1.5, thickness: 19,
     attenuationColor: new T.Color(0xc8f1ed), attenuationDistance: 170,
-    roughness: .038, specularIntensity: 1, clearcoat: .18, clearcoatRoughness: .028,
+    roughness: .018, specularIntensity: 1, clearcoat: 0,
     depthWrite: false,
   });
   fluidGlass.envMapIntensity = 1.45;

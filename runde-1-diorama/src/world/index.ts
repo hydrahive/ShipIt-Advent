@@ -6,7 +6,17 @@ export { buildVillage, groundHeight, villageFog } from './village';
 export { buildInteriors } from './interiors';
 // Figuren und Schlitten in lokalen Koordinaten, Blick nach +z.
 export { buildSanta } from './santa';
-export { buildSleigh } from './sleigh';
+import type { Object3D, Vector3 } from 'three';
+import { buildSleigh as buildSleighRig } from './sleigh';
+
+// Keep live local anchors by rig root; Gameplay and FX use the same instance.
+const rigAnchors = new WeakMap<Object3D, Record<string, Vector3>>();
+export function buildSleigh(): ReturnType<typeof buildSleighRig> {
+  const rig = buildSleighRig();
+  if (rig.anchors) rigAnchors.set(rig.root, rig.anchors);
+  return rig;
+}
+export function sleighTrailAnchors(root: Object3D) { return rigAnchors.get(root); }
 export { buildCharacter } from './character';
 export { preloadWorldModels } from './models';
 export { villageFogScale } from './villageAtmosphere';

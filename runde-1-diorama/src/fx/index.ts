@@ -11,7 +11,7 @@ export function createFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, anchors
   const ambient = createAmbientFx(ctx, deskAnchors, anchors);
   const finale = createFinale(ctx, anchors);
   return {
-    update(dt) { snow.update(dt); ambient.update(dt); finale.update(dt); },
+    update(dt, t) { snow.update(t); ambient.update(dt); finale.update(dt); },
     render: post.render,
     info() {
       const count = (name: string) => {
@@ -19,8 +19,8 @@ export function createFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, anchors
         if (!object?.visible) return 0;
         return object instanceof Points ? object.geometry.drawRange.count : object instanceof InstancedMesh ? object.count : 0;
       };
-      return { post: post.info(), swirl: count('snow-swirl'), steam: count('cocoa-steam'), scent: count('bakery-scent'),
-        sparks: count('sleigh-sparks'), footprints: (ctx.scene.getObjectByName('footprints') as InstancedMesh | undefined)?.count ?? 0, fireworks: count('fireworks'),
+      return { post: post.info(), swirl: snow.info().awake, liquidSnow: snow.info(), steam: count('cocoa-steam'), scent: count('bakery-scent'),
+        sparks: count('sleigh-sparks'), trailSources: ambient.trailSources(), footprints: (ctx.scene.getObjectByName('footprints') as InstancedMesh | undefined)?.count ?? 0, fireworks: count('fireworks'),
         finale: ctx.scene.getObjectByName('fx-finale')?.visible ?? false,
         deskTilt: ctx.villageRoot.parent?.rotation.z ?? 0 };
     },
