@@ -6,7 +6,7 @@ import type { Ctx } from '../core/types';
 export function createFinish(ctx: Ctx) {
   const pass = new ShaderPass({
     uniforms: {
-      tDiffuse: { value: null }, amount: { value: .22 }, strength: { value: 1 },
+      tDiffuse: { value: null }, amount: { value: .22 }, strength: { value: .5 },
       texel: { value: new Vector2(1, 1) }, warmth: { value: 1 }, frame: { value: 0 },
     },
     vertexShader: `varying vec2 uvScreen;

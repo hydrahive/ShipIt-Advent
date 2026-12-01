@@ -71,3 +71,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Ränder, Korn, Split-Toning und S-Kurve ohne weiteren Draw Call.
 - **Ergebnis:** Linear-HDR-Finish ersetzt Vignette, bestehender OutputPass unverändert im Tonemapping. Die Wärme folgt der Lichtüberblendung; Korn multipliziert statt Schwarz anzuheben. AA-Lauf: Draw Calls 174/178/104/19 unverändert.
 - **Belege:** src/fx/finish.ts; _work/r9/042-{aa,finish}/
+
+### 011 · 2026-12-01 05:19 CET · 042: Finish-Intensität halbiert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Gemini 2.5 Flash; GPT-4o
+- **Prompt/Auftrag:** Sicht-Screening der Zwischenstände, bei sinkender Note korrigieren.
+- **Ergebnis:** Kontaktbogen-Screening AA 4/6, 5/7, 3/5, 3/5; Finish 5/6, 6/6, 4/5, 3/4. Screening nicht mit Einzelbildnoten gleichsetzen. Finish-Stärke 1 → 0,5; Vanilla-Vignette bleibt.
+- **Belege:** _work/r9/042-{aa,finish}/kontakt.png; _work/r9/042-finish-halb/
