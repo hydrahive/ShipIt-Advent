@@ -1900,3 +1900,23 @@ Format und Regeln: `ai-log/README.md`.
     - Sitzplatz-Sichtachse: Strümpfe und Sessel aus der Achse
 
     Das ist kein Optikschliff, sondern die Behebung von Fehlern, die der Nutzer sehen würde.
+
+### 099 · 2026-12-01 19:15 CET · Kugelschnee: Timeout nur durch Sperre, Ergebnis gut; Dorfschnee final bewertet → D1 raus aus dorfLook
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 9ec72652 (schneekugel-fx): „Timeout nach 1800s“
+- **Ergebnis:**
+  - **Kugelschnee (065A):**
+    - Commits `f474b01` Wolke bis unter die Kuppel, `5d38079` Dauerschnee in der Miniatur, `496085b` Test, `b1a91db` Log
+    - Physik-Probe: Schüttel-Spitze 150,3 von 156 = **96 % der Kuppelhöhe**; nach 18 s am Schreibtisch `ambientAirborne` 90, also Dauerschnee vorhanden
+    - Sperrlauf nach 1500 s aufgegeben (Exit 75); Nachlauf PID 3231699 wartet weiter
+  - **Dorfschnee final** (`_work/dorf/schnee-r2-final/`, Stand `4f84880`):
+    - mit `dorfLook:1` alles grün (Bilder, fog-ab, e2e, fx, sleigh; Last 7,6–15)
+    - Einzelbewertung Schnee 0 → 1: gpt-5 **4 → 4** („obvious repeating ripple/stripe patterns“), Sonnet **7 → 7**
+    - PIL unteres Drittel: std 34 → 25
+  - Folgeauftrag 982d77bf an fx (nur Code):
+    - D1 auf eigenes Flag `dorfSchnee` (Standard aus) umhängen; Laternen und Dunst bleiben bei `dorfLook`
+    - `tests/tools/glsl-reserved.mjs` als `check:glsl` vor dem Build
+- **Entscheidung/Notiz:**
+  - **D1 wird nicht ausgeliefert:** zwei Runden ohne Verbesserung, der alte Schnee ist gleich gut und bewährt. Es gilt die Regel aus #096.
+  - Statt D1 komplett zu verwerfen, bleibt es abschaltbar im Code, falls doch noch eine Nachrunde möglich ist
+  - fx bekommt das, weil engine am Trailer arbeitet und D1 Shader-Arbeit ist
