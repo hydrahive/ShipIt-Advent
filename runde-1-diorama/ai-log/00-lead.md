@@ -1281,3 +1281,16 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Vorschau ohne Merge, `main` bleibt unverändert
   - Technik-Fixes aus 054 sind noch nicht enthalten, deshalb sind Shader-Fehler bzw. Ruckler auf NVIDIA möglich
+
+### 068 · 2026-12-01 17:23 CET · Neuer Spezialist schneekugel-endabnahme eingeplant
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Nutzer: „der neue agent ist auch einsatzbereit, er arbeitet mit fable und astra, er soll für die endabnahme und kreativtechniken und erweiterungen da sein.“
+- **Ergebnis:**
+  - `schneekugel-endabnahme` ist vorhanden und aktiv, mit breitem Werkzeugsatz (u. a. web_browser, generate_video, image_to_3d, ask_agent)
+  - `list_specialists` zeigt als Modell noch `claude-opus-5-5`. Laut Nutzer laufen Fable und Astra, vermutlich über das Template. Das prüfe ich beim ersten Auftrag am Bericht.
+- **Entscheidung/Notiz:** Einsatzplan:
+  1. kreativer Kurzlauf für Phase 2 (Übergang Kugel → Dorf) und Phase 4 (Filmlook), sobald die Hütte steht
+  2. Trailer (20–30 s) und 3 Screenshots
+  3. Endabnahme vor dem Freeze, Mi ca. 18:00, damit bis 20:00 Zeit zum Abschalten per Flag bleibt
+  - Kein Merge oder Push durch ihn
+  - Die Bewertung von Phase 1 bleibt bei schneekugel-kritik, damit die Noten vergleichbar bleiben
