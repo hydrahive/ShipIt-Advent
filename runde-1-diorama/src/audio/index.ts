@@ -1,7 +1,8 @@
 import type { Audio, MusicTrack, SfxName } from '../core/types';
 import { createBeds, glide } from './ambience';
+import { createMusicFiles, type LocationTrack } from './files';
 import { createGraph, cutoff } from './graph';
-import { scheduleWindow, trackInput, type Score } from './score';
+import { playNote, scheduleWindow, trackInput, type Score } from './score';
 import { scores } from './scores';
 import { playEffect } from './sfx';
 import { unit } from './synth';
@@ -10,7 +11,7 @@ const FADE = 1.5;
 const LOOKAHEAD = 0.18;
 const TIMER_MS = 40;
 
-type Layer = ReturnType<typeof trackInput> & { score: Score; start: number; cursor: number; end: number };
+type Layer = ReturnType<typeof trackInput> & { score: Score; buffer?: AudioBuffer; start: number; cursor: number; end: number };
 
 export function createAudio(): Audio {
   let muted = false;
@@ -20,6 +21,8 @@ export function createAudio(): Audio {
   let sceneGain = 0;
   let wanted: MusicTrack | undefined;
   let active: MusicTrack | undefined;
+  let room: LocationTrack = 'desk';
+  let files: ReturnType<typeof createMusicFiles> | undefined;
   let layer: Layer | undefined;
   let context: AudioContext | undefined;
   let graph: ReturnType<typeof createGraph> | undefined;
@@ -31,21 +34,29 @@ export function createAudio(): Audio {
   function tick() {
     if (!context || context.state !== 'running' || !graph) return;
     const t = context.currentTime;
-    if (wanted && wanted !== active) {
+    const buffer = files?.get(room);
+    if (wanted && (wanted !== active || buffer !== layer?.buffer)) {
       const score = scores[wanted];
-      if (score) {
-        if (layer) {
-          layer.end = t + FADE;
-          glide(layer.gain.gain, 0, t, FADE);
-          retiring.push(layer);
-        }
-        const start = t + 0.025;
-        const input = trackInput(context, graph.music, score);
-        input.gain.gain.value = 0;
-        glide(input.gain.gain, 1, start, layer ? FADE : 0.24);
-        layer = { ...input, score, start, cursor: start, end: Infinity };
-        active = wanted;
+      if (layer) {
+        layer.end = t + FADE;
+        glide(layer.gain.gain, 0, t, FADE);
+        retiring.push(layer);
       }
+      const start = t + 0.025;
+      const input = trackInput(context, graph.music, score);
+      input.gain.gain.value = 0;
+      glide(input.gain.gain, 1, start, layer ? FADE : 0.24);
+      let source: AudioBufferSourceNode | undefined;
+      if (buffer) {
+        source = context.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+        source.connect(input.gain);
+        source.start(start);
+      }
+      layer = { ...input, score, buffer, start, cursor: start, end: Infinity,
+        dispose() { source?.stop(); source?.disconnect(); input.dispose(); } };
+      active = wanted;
     }
     for (let i = retiring.length - 1; i >= 0; i--) {
       if (retiring[i].end <= t) retiring.splice(i, 1)[0].dispose();
@@ -54,7 +65,13 @@ export function createAudio(): Audio {
       const from = Math.max(voice.cursor, t);
       const to = Math.min(t + LOOKAHEAD, voice.end);
       if (to > from) {
-        scheduleWindow(voice.score, graph.synth, voice.gain, voice.start, from, to);
+        if (!voice.buffer) scheduleWindow(voice.score, graph.synth, voice.gain, voice.start, from, to);
+        else if (voice.score.gramophone) {
+          // Oberflächenrauschen läuft unabhängig vom Musikpuffer im selben Filterpfad.
+          playNote(graph.synth, voice.gain, from, { voice: 'crackle', note: 0, at: 0, length: 0.85, level: 0.12 });
+          voice.cursor = from + 0.82;
+          continue;
+        }
         voice.cursor = to;
       }
     }
@@ -72,7 +89,12 @@ export function createAudio(): Audio {
         beds.wind(wind);
       }
       if (context.state !== 'running') await context.resume();
-      if (timer === undefined) timer = window.setInterval(tick, TIMER_MS);
+      if (timer === undefined) {
+        files = createMusicFiles(context);
+        void files.preload();
+        if (room !== 'desk') void files.load(room);
+        timer = window.setInterval(tick, TIMER_MS);
+      }
       tick();
     },
     sfx(name, opts) {
@@ -83,7 +105,12 @@ export function createAudio(): Audio {
       lastEffect.set(name, t);
       playEffect(graph.synth, graph.sfx, name, t + 0.008, opts);
     },
-    music(track) { wanted = track; tick(); },
+    music(track) {
+      if (track !== 'gramophone') room = track;
+      wanted = track;
+      void files?.load(room);
+      tick();
+    },
     ambience(name, gain = 1) {
       const next = unit(gain);
       if (scene === name && sceneGain === next) return;

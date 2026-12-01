@@ -57,3 +57,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/016-audio-engine.md
 - **Ergebnis:** A1/A2 im Audiomodul geprüft: Lazy Unlock, M/Button am Signal, 1,5-s-Crossfade, Einflug-Lowpass mit Dorf-Ambiente, Fahrtwind, Panorama und 18 hörbare synthetische SFX. Neun WAVs à 10 s ohne Clipping, höchste Spitze 0,34707. Typecheck/Build grün (532 KiB). Die beauftragte Basis b2289d9 hat keine Audio-Integration in src/main.ts; die Abnahme im Spiel bleibt für A1/A2 offen. Melodien ohne externen Notenabgleich.
 - **Belege:** src/audio/{demo.html,verify.mjs}; _work/audio/{verify.log,build.log,*.wav}; assets.jsonl Zeilen 1–4 (SHA-256 geprüft); Implementierungscommits a4ef39d, 2d18a63, ffad50d, d9d27e0, b3d7e66.
+
+### 009 · 2026-12-01 02:24 CET · Start: Audio-Realismus auf eigener Basis
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/028-audio-realismus.md; aktueller Folgeauftrag
+- **Ergebnis:** Basis gemäß Folgeauftrag 5f24241 statt 4cc3c87 im älteren Briefing. Vorhandene node_modules verlinkt; nichts installiert.
+- **Belege:** Branch r1/audio/realismus; docs/STIL.md §Ton; Audio-Vertrag in src/core/types.ts unverändert.
+
+### 010 · 2026-12-01 02:24 CET · Dateilader und ausfallsichere Wiedergabe
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/028-audio-realismus.md §5
+- **Ergebnis:** Fetch/Decode erst ab Unlock, Schreibtisch zuerst, übrige Titel im Hintergrund. Synthese läuft sofort und bei Dateifehlern weiter. Crossfade nutzt vorhandene Busse. Grammophon nutzt die Datei des zuletzt gewählten Orts, gefiltert und mit Oberflächenrauschen, sonst die bisherige Partitur.
+- **Belege:** src/audio/files.ts; src/audio/index.ts
