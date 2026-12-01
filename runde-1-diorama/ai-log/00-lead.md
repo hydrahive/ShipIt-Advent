@@ -942,3 +942,11 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Den Workaround erst nach dem Paarvergleich gemergt. Ohne Lead-Prüfung wäre eine sichtbare Glas-Regression auf main gelandet.
   - Lehre: Auch Fixes für Konsolenfehler brauchen einen optischen Vorher/Nachher-Vergleich.
+
+### 051 · 2026-12-01 12:37 CET · N9 Auftraggeber: Screenshots freigegeben (private IP)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** N9 wörtlich in `docs/GESPRAECH.md`
+- **Ergebnis:**
+  - `Screenshots/` ist leer. Die 3 Bilder liegen seit N7 umbenannt in `docs/ki-nachweis/` (`df16d28`), die STATUS-Frage war veraltet und ist jetzt geschlossen.
+  - ki-nachweis/README um N9 ergänzt
+  - A8 in GESPRAECH um den Stand der Nacht ergänzt (nur angehängt)

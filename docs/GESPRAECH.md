@@ -118,3 +118,24 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 
 ### A8 · Lead-Agent (Zusammenfassung, wird fortgeschrieben)
 - Feedback als Auftragsliste F1–F6 in `runde-1-diorama/docs/STATUS.md` aufgenommen, Arbeit läuft über Nacht weiter (Recherche + Fixes).
+- Fortschreibung bis ~07:15 (Details: `runde-1-diorama/ai-log/00-lead.md` #033–#050, Status `runde-1-diorama/docs/STATUS.md`):
+  - F1–F5 auf main:
+    - F1/F4/F5 `e9315f4`
+    - F2 `d7caefe`
+    - F3 `2277d0d`
+  - F6 Recherche und Realismus:
+    - Dossier B vollständig
+    - Dorf-PBR, Licht, Tannen, Sterne, Schnee
+    - Bewohner aus Bild→3D, Innenräume
+    - Kamera-Look mit MSAA und Finish
+  - Medienpaket v1 (3 Screenshots, 60-s-Trailer), README, `AI_PROCESS.md`, Discord-Post-Entwurf
+  - FPS auf echter GPU gemessen (RTX 5060 Ti, Mittel ca. 170), dabei einen nur auf der GPU auftretenden Shader-Fehler gefunden und behoben (`f476817`)
+  - R9 (Bildanalyse ≥ 7) nicht überall erreicht, offen ausgewiesen
+
+## N9 · 2026-12-01 ~12:37 CET · Auftraggeber
+> gutren morgen, sehr cool bis jetzt, die bilder können ins repo ist eine private ip
+
+### A9 · Lead-Agent
+- Die Frage aus STATUS („Screenshots aus `Screenshots/` veröffentlichen?“) war veraltet. Alle drei Bilder liegen seit der Freigabe in N7 umbenannt und unverändert unter `runde-1-diorama/docs/ki-nachweis/` (Commit `df16d28`). `Screenshots/` ist leer.
+- Mit N9 ist zusätzlich bestätigt: Die sichtbare IP ist privat, eine Veröffentlichung ist unbedenklich. Die Frage ist in STATUS geschlossen.
+

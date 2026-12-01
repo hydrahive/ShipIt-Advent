@@ -10,5 +10,5 @@ laut Wettbewerbsregeln („KI-Nachweis: Chat-Link oder Screenshot“).
 | `2026-12-01_0228_hydrahive-recherche-und-realismus-agenten.png` | 01.12.2026 02:28 | Phase Kurswechsel Fotorealismus: Recherche- und Realismus-Agenten bei der Arbeit, Dateibrowser mit Asset-Ordnern, Testseite 18104 | `860e41db70fc` |
 
 - Aufgenommen vom Auftraggeber, unverändert übernommen. Ursprüngliche Namen: `hydra_arbeit1.png`, `hydra_arbeit_2.png`, `Rechercheagenten.png`.
-- Veröffentlichung freigegeben vom Auftraggeber am 01.12.2026 ~02:08 („ja screenshots ins repo, bitte umbenennen“). Siehe `docs/GESPRAECH.md` N7.
+- Veröffentlichung freigegeben vom Auftraggeber am 01.12.2026 ~02:08 („ja screenshots ins repo, bitte umbenennen“). Siehe `docs/GESPRAECH.md` N7. Am 01.12. ~12:37 (N9) erneut bestätigt: Die sichtbare IP ist eine private IP.
 - Neue Screenshots: Namensschema `JJJJ-MM-TT_HHMM_<inhalt-in-kurz>.png`, Eintrag in dieser Tabelle.

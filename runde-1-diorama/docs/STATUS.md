@@ -1,6 +1,6 @@
 # Status „Die Schneekugel“
 
-Stand: 2026-12-01 06:00 CET · Phase: **M2 inhaltlich erreicht**, Medienpaket v1 liegt vor
+Stand: 2026-12-01 12:40 CET · Phase: **M2 inhaltlich erreicht**, Medienpaket v1 liegt vor
 
 | Meilenstein | Termin | Status |
 |---|---|---|
@@ -74,4 +74,4 @@ Jede Etappe ist zusätzlich mit einem **Paarvergleich mit vertauschten Seiten** 
 - **60 FPS auf „Mittel“:** auf der lokalen NVIDIA RTX 5060 Ti (ANGLE/Vulkan, 1920×1080) gemessen mit `tests/tools/fps-gpu.mjs`: Mittel ca. 170 FPS, Hoch ca. 150, Niedrig ca. 208 (`_work/qa/fps-gpu/fps-final.log`). Schwächere Geräte (Laptop mit integrierter Grafik) noch ungetestet. Bitte kurz selbst prüfen.
 - ~~GPU-only-Konsolenfehler~~ ✅ behoben (`f476817`): 0 Linkfehler auf RTX 5060 Ti/Vulkan, Glas-Reflexionen unverändert.
 - Trailer v1: Das Finale (11 s) ist aus 720p/10 Bildern pro Sekunde hochskaliert (Vulkan-Renderfehler), beim Neuschnitt verbessern.
-- Frage an den Auftraggeber: Dürfen die Screenshots aus `Screenshots/` veröffentlicht werden? (teilmaskierte Admin-IP)
+- ~~Screenshots veröffentlichen?~~ ✅ freigegeben (N7, N9: „private IP“), liegen in `docs/ki-nachweis/`.
