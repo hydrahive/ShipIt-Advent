@@ -1,6 +1,6 @@
 # Status „Die Schneekugel“
 
-Stand: 2026-12-01 20:30 CET · Phase: **M2 erreicht, R2-LOOK in Umsetzung** (Phasen 1–4 auf `main`, neue Flags bis zum Inhaltsstopp Mi 13:00 aus)
+Stand: 2026-12-02 00:15 CET · Phase: **R2-LOOK online** (Freigabe Auftraggeber N32; alle Phasen-Flags an, Touch automatisch)
 
 | Meilenstein | Termin | Status |
 |---|---|---|
@@ -39,15 +39,16 @@ Build 10,5 MB, höchstens 178 Draw Calls auf Mittel (Grenze 300). Beleg: `_work/
 | **R9 Bildanalyse ≥ 7** | 🟡 **nicht erreicht** | siehe unten |
 | H1–H6 | ✅ | 4 Häuser, Schneemann, Chor, Rentiere, Schneebälle, Teich, Finale, Kuppel-Blick (`2c39bb6`), Fußspuren, Q-Beben |
 | C5 12 Sterne | ✅ | gameplay-m2 |
-| C1–C4 | ⛔ abgeschaltet | Flags `sledding`, `sleighRings`, `touch`, `outro` = false |
+| C3 Mobile-Touch | ✅ | automatisch bei Touch-Geräten (`features.ts:43`): Stick, Wischen, Kontextknöpfe; `tests/touch.mjs` (iPhone hoch/quer, iPad) |
+| C1, C2, C4 | ⛔ abgeschaltet | Flags `sledding`, `sleighRings`, `outro` = false |
 | L1 README, CREDITS | ✅ | `README.md`, `CREDITS.md` (54 Assets) |
 | L2 Deploy-Link | ✅ | GitHub Pages |
 | L3 Screenshots und Trailer | ✅ v1 | `media/`: 3 Screenshots 1920×1080, `trailer.mp4` 60 s 1080p/30 fps mit Musik (14,5 MB); Neuaufnahme nach dem Freeze mit `tests/tools/media-capture.mjs` |
 | L4 KI-Nachweis | ✅ | `ai-log/*.md`, `AI_PROCESS.md`, Discord-Post-Entwurf `media/POST.md` |
 | L5 End-to-End | ✅ | `tests/e2e.mjs` + Protokolle |
 
-## R2-LOOK (Auftrag N15) – Stand 01.12. 20:30
-Alle Pakete liegen auf `main`, hinter Feature-Flags. Was ohne Flag wirkt, ist mit „live“ markiert.
+## R2-LOOK (Auftrag N15) – Stand 02.12. 00:15
+Alle Pakete sind auf `main` **und online** (`7ca9743`: Flags an). Rückfall je Paket über `src/config/features.ts`.
 
 | Paket | Flag | Stand | Beleg |
 |---|---|---|---|
@@ -63,6 +64,17 @@ Alle Pakete liegen auf `main`, hinter Feature-Flags. Was ohne Flag wirkt, ist mi
 | Gespann, Arm, Ausweichen (N27) | live | ✅ Gespann 10/9 | Lead #110 |
 | Dorfschnee D1 | `dorfSchnee` | ⛔ aus, ohne Verbesserung (4 → 4) | Lead #099 |
 
+**Nachträge nach Nutzertests (N26–N31, alle online):**
+| Meldung | Ergebnis | Beleg |
+|---|---|---|
+| Schnee nur bis zur Mitte, Kugel wirkt tot (N26) | Schütteln bis 96 % der Kuppel, Dauerschnee 6 → 9/10 | Lead #108 |
+| Gespann quer, Arm gehoben, keine Kollision (N27) | Gespann 10/9, Arme unten, Ausweichen | Lead #110 |
+| Figuren-Rückseiten (N27) | ❌ offen, drei Wege erprobt | Lead #114 |
+| Fensterwelt fehlt (N30) | Sichtweite 8 → 34 m, Himmelskuppel; 7/10 | Lead #121 |
+| Maus zu empfindlich (N30) | Hütte −49 %, Dorf −28 %, träger | Lead #124/#125 |
+| Tablet/Handy (N31) | Touch-Steuerung | Lead #121 |
+| Rückflug: Dorfmusik lief weiter | Außenmusik wechselt beim Abflug, gefiltert | Lead #126 |
+
 **Technik mit allen Kandidaten-Flags** (Lead #101/#102, RTX 5060 Ti):
 - Mittel 113–162 FPS
 - 0 LINKFAIL
@@ -75,7 +87,9 @@ Alle Pakete liegen auf `main`, hinter Feature-Flags. Was ohne Flag wirkt, ist mi
 - **Kritiknote ≥ 8 nicht erreicht:** Hütte 3–5, Dorf 4–6. Die Kritik hält das mit prozeduraler Geometrie ohne Fotoscans für nicht erreichbar.
 - **Figuren-Rückseiten (N27):** Nikolaus, Dorfbewohner und Rentier sind von hinten bzw. seitlich verwaschen (2–4/10). Drei Wege wurden erprobt (Material, Mehransicht, Projektion), keiner ist abnahmefähig (Lead #114).
 - **Armschwung beim Gehen** steif (2/10), dafür kein gehobener Arm mehr
-- **Vorschau-Trailer:** schwarze Hütten-Totale und schwarzes Rechteck im Finale, Ursache in Klärung (Lead #113)
+- ~~Schwarzes Rechteck im Finale~~ behoben: NaN im Nordlicht-Shader (NVIDIA/Vulkan), `f167f1d` (Lead #116)
+- Christbaum in der Hütte eher dunkel; eine grünere Variante wurde schlechter bewertet (6 → 5) und nicht übernommen (Lead #121)
+- Touch nur mit Chromium-Geräteemulation geprüft, nicht auf echtem iOS-Safari
 - Fensterkreuz-Schatten des Mondes nicht eindeutig sichtbar
 
 ## R9 – Realismus ehrlich
