@@ -799,3 +799,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 055b · Hütte Material R3
 - **Ergebnis:** Hellere Regalkanten und asymmetrische Anordnung, Rückenprägung und Abrieb in alter Geometriegruppe.
 - **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 116 · 2026-12-01 17:49 CET · R3 Material: Turbulenter Dampf
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Schmalere Bande und mehrskaliges advectiertes Rauschen statt gleichmäßiger Dampfsäule, weiterhin im einzelnen Dampf-Draw.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts

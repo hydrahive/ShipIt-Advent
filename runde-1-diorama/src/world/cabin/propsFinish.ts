@@ -7,11 +7,18 @@ export const lathe=(profile:number[][], segments=32)=>new T.LatheGeometry(profil
 
 export function steamRibbon(root:T.Group,x:number,y:number,z:number) {
   const b=new Cutouts();
-  for(const a of [0,Math.PI/2]) b.add(new T.PlaneGeometry(.12,.19,4,14).translate(0,.095,0).rotateY(a),0xffffff,0,0,0);
+  for(const a of [0,Math.PI/2]) b.add(new T.PlaneGeometry(.085,.18,4,20).translate(0,.095,0).rotateY(a),0xffffff,0,0,0);
   const t={value:0};
   const mat=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{t},
     vertexShader:`uniform float t; varying vec2 v; void main(){v=uv; vec3 p=position; p.x+=sin(v.y*7.-t*1.6)*.021*v.y; p.z+=cos(v.y*8.-t*1.4)*.014*v.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
-    fragmentShader:`uniform float t; varying vec2 v; void main(){float n=sin(v.y*24.-t*2.7+v.x*3.)*.28+sin(v.y*51.-t*4.2-v.x*9.)*.19;float x=(v.x-.5-.14*sin(v.y*7.-t*1.3));float a=exp(-x*x/(.009+.037*v.y))*smoothstep(0.,.11,v.y)*(1.-smoothstep(.31,1.,v.y));gl_FragColor=vec4(.71,.76,.81,a*(.55+n)*.20);}`});
+    fragmentShader:`uniform float t; varying vec2 v;
+      float hash(vec2 p){return fract(sin(dot(p,vec2(123.3,315.7)))*43758.54);}
+      float noise(vec2 p){vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+      void main(){vec2 q=vec2(v.x*8.,v.y*13.-t*.94);
+        float n=noise(q)*.65+noise(q*2.7-vec2(t*.31,0.))*.35;
+        float x=v.x-.5-.17*sin(v.y*9.-t*1.6)-(n-.5)*v.y*.39;
+        float a=exp(-x*x/(.006+.026*v.y))*smoothstep(0.,.09,v.y)*(1.-smoothstep(.30,1.,v.y));
+        gl_FragColor=vec4(.71,.76,.81,a*smoothstep(.22,.85,n)*.145);}`});
   const m=b.finish(root,mat);m.name='cabin-cocoa-steam';m.position.set(x,y,z);
   return (time:number)=>{t.value=time;};
 }
