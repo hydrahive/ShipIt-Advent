@@ -1248,3 +1248,25 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Optik und Technik laufen getrennt, damit Runde 3 die Kritik-Mängel und 054 die Technik zugleich abarbeiten.
   - Merge nach main erst, wenn 054 grün ist. Die Hütte bleibt hinter dem Flag.
+
+### 066 · 2026-12-01 17:13 CET · Kritik Runde 2: 4/3/2/3, Belichtung gerettet, Noten stagnieren → Runde 3 (letzte) vorbereitet
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung e163b4f5 (schneekugel-kritik)
+- **Ergebnis:**
+  - Gesamtnoten (Runde 1 → 2): Totale 4 → 4, Kamin an 3 → 3, Fenster 3 → **2**, Kamin aus 2 → 3
+  - Besser:
+    - Belichtung trägt (Schwarz 45–65 % → 7–26 %)
+    - Warm-Kalt-Dramaturgie mit sichtbaren Quellen
+    - Bruchstein statt Kieselpolster
+    - rote Figur weg
+    - Mondfassung neu ausgeleuchtet (kalt 2,3 → 19,9 %)
+  - Neu bzw. schlechter:
+    - Kachelraster im Schnee draußen
+    - drei kaltweiße Lamellen-Leuchtrechtecke unter dem Sims
+    - harter Glanzstreifen auf dem Tisch
+    - Feuer vom festen Kamerapunkt weiter nicht sichtbar (Tischkante)
+    - Mond ohne Richtung und ohne Fensterkreuz-Schatten, Tischmitte bei Feuer aus weiter warm
+  - Briefings **055a** (Licht, schneekugel-realismus) und **055b** (Material, schneekugel-world) für Runde 3 geschrieben, je Mängelliste nach Wirkung, ohne Datei-Überschneidung. **Start nach Abschluss von 054** (Technik), damit beide auf dem bereinigten Stand arbeiten.
+- **Entscheidung/Notiz:**
+  - Die Kamera `k1-kamin` darf neu gesetzt werden, weil die Tischkante die Kaminöffnung verdeckt. Das ist ein Bildgestaltungsfehler, kein Optik-Mangel des Raums. Zusätzlich muss das Feuer auch vom Sitzplatz aus sichtbar sein.
+  - **Realistische Einschätzung:** Von 2–4 auf ≥ 8 in einer Runde ist unwahrscheinlich. Die Bewertungsskala der Kritik („fällt im Kinotrailer nicht auf“) trifft auf prozedurale WebGL-Geometrie ohne Fotoscans. Wird Runde 3 nicht ≥ 8, entscheide ich vor dem Freeze per Paarvergleich gegen das alte Zimmer, ob die Hütte (Flag an) ausgeliefert wird, und weise die Note in STATUS offen aus.
