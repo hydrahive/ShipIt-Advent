@@ -1496,3 +1496,26 @@ Format und Regeln: `ai-log/README.md`.
   - Stand optisch angenommen
   - Folgeauftrag b5376eb9 (gleicher Spezialist): Technik (e2e, fps-gpu), Fensterkreuz eingrenzen, Tiefen bei Kamin aus +0,3 Blenden ohne Ambient
   - **Sessel verdeckt Kamin** → Aufgabe von world (055b Punkt 1 erlaubt schon das Versetzen). Wird nach dem laufenden Auftrag 8e55cdca nachgefordert, falls dort nicht gelöst.
+
+### 081 · 2026-12-01 17:54 CET · 058 Linse umgesetzt, Teilabnahme → Farbsaum, Restabnahme, danach P4-Filmlook
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung e420444a (schneekugel-fx)
+- **Ergebnis:**
+  - Commits:
+    - `ff1d285` Fahrkurve und Flag `transition`
+    - `b635c39` Finish-Shader
+    - `cb39f97` Aufnahmen
+    - `cee4f84`
+    - `0506a7c` Teilabnahme
+  - Build und `r9-shots --flight-only` mit `transition:1` grün; Hin- und Rückflug je 1× whoosh, Uniforms zurückgesetzt
+  - Draw Calls Anflug 249, Glas 195, Dorf 194
+  - Vorher-Bilder, `cabin:1`, Niedrig, Paarvergleich, Suiten und GPU fehlen (Last > 12)
+  - **Lead-Bildcheck gpt-5:**
+    - Anflug: „convincing focus pull … true lens DOF with bokeh, not a cheap box blur“
+    - Glas: „cinematic pass-through“, aber „heavy rainbow CA/striping … could be read as a glitch“, leichtes Banding
+  - **Lastursache** (`ps`): 24 Kerne, Spitzen kommen vom Chrome-GPU-Prozess der parallelen Playwright- bzw. r9-Läufe (realismus, audio). Die Last bleibt deshalb dauerhaft bei 15–28, solange 3–4 Spezialisten testen.
+- **Entscheidung/Notiz:**
+  - Folgeauftrag 670c3c2f: Farbsaum auf einen Randring maskieren; Restabnahme mit Lastregel „höchstens 2× 5 min warten, sonst Suiten bei < 16 mit Last-Angabe; GPU A/B direkt hintereinander unter gleicher Last“
+  - Danach P4-Filmlook auf `r1/fx/filmlook`, gestapelt auf die Linse
+  - **Lastregel gelockert:** Mit 4 parallel testenden Spezialisten wird < 12 bzw. < 8 nicht mehr erreicht. Vergleichsmessungen (A/B unmittelbar hintereinander) bleiben unter gleicher Last aussagekräftig. Absolute FPS-Werte melde ich nur mit Last-Angabe und bestätige sie vor der Endabnahme in einem ruhigen Fenster.
+  - Flag `transition` bleibt aus, bis die Restabnahme vorliegt
