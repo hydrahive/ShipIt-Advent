@@ -51,3 +51,20 @@ Agent: schneekugel-recherche / Recherche. Format und Regeln: `ai-log/README.md`.
   die wenigen inhaltlich passenden Treffer verwendet, Rest durch lokale three.js-Source-Prüfung ersetzt.
 - **Belege:** Datei `docs/recherche/E-schnee-winterdorf.md`, 6 web_search-Aufrufe, lokale Prüfung `node_modules/three/src/objects/LOD.js`,
   `node_modules/three/examples/jsm/math/SimplexNoise.js`. Spielcode nicht geändert, nicht gemergt, nicht gepusht.
+
+### 010 · 2026-12-01 (R2-LOOK Phase 0) · Dossier F Physik geschrieben und committet
+- **Agent/Rolle:** schneekugel-recherche-2 / Recherche
+- **Modell/Tool:** claude-sonnet-5 (Agent selbst), web_search, lokale Prüfung node_modules/@dimforge/rapier3d-compat,
+  node_modules/three/examples/jsm/physics, package.json/package-lock.json
+- **Prompt/Auftrag:** ai-log/prompts/050F-recherche-F.md (R2-LOOK Phase 0, Abnahme K0)
+- **Ergebnis:** `docs/recherche/F-physik.md` (155 Zeilen): Kurzfazit, Empfehlungstabelle (9 Techniken: Rapier-Verzicht,
+  three-mesh-bvh-Verzicht, bestehende Analytik-Kollision, Vertex-Shader-Wind Bäume/Stoff, Flüssigkeitspartikel (Dossier
+  A), Wirbel-Decay, Ast-Schnee-Burst, Schlitten-Trägheit), 5 TS-Skizzen, 5 Referenzbilder beschrieben, Quellenliste.
+  Kernbefund: `@dimforge/rapier3d-compat` 0.12 steht NICHT in package.json, nur als Dev-Peer von `@types/three`;
+  `three/addons/physics/RapierPhysics.js` laedt zur Laufzeit von einem CDN (andere Version 0.21.0) – daher Empfehlung
+  "nicht einsetzen". `three-mesh-bvh` ist nicht installiert. Schlitten-Traegheit (`sleigh.ts`, MathUtils.damp) und
+  Flocken-Sinkphysik (`fx/snow.ts`, Dossier A) sind bereits umgesetzt, nur Wirbel-Decay und Ast-Schnee neu skizziert.
+- **Belege:** Datei `docs/recherche/F-physik.md`, Befehl `grep -n rapier package.json package-lock.json`,
+  4 web_search-Aufrufe, lokale Pruefung `node_modules/three/examples/jsm/physics/RapierPhysics.js:3` (CDN-URL),
+  `node_modules/@dimforge/rapier3d-compat/package.json` (Version 0.12.0). Spielcode nicht geaendert, nicht gemergt,
+  nicht gepusht.
