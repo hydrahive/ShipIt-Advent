@@ -1,3 +1,4 @@
+import { cabinWindow } from './window';
 import { cabinLights } from './lights';
 import * as T from 'three';
 import type { Built, Quality } from '../../core/types';
@@ -37,6 +38,7 @@ export function buildCabin(_q: Quality): CabinBuilt {
     mesh.position.copy(at); mesh.name=`cabin-hit:${action}`; mesh.userData.interact=action; root.add(mesh); return mesh;
   });
   const lighting=cabinLights(root,fixtures,_q);
+  const weather=cabinWindow(root);
   return {root,anchors,interactables,controls:lighting.controls,setQuality:lighting.setQuality,
-    update(dt,t){fixtures.update(t);lighting.update(dt,t);}};
+    update(dt,t){fixtures.update(t);lighting.update(dt,t);weather(t);}};
 }

@@ -667,3 +667,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 051
 - **Ergebnis:** Flammen, Glut, Funken, flackerndes 1900-K-nahes Licht; echte, statisch wiederverwendete Schatten und weich auslaufende Schaltung für Feuer, Kerze und Lampe. Prüfungsstand Typecheck.
 - **Belege:** src/world/cabin/lights.ts.
+
+### 097 · 2026-12-01 15:40 CET · Realismus: Fenster: räumliche Tiefe und Eisblumen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 051
+- **Ergebnis:** Schneehang, 28 instanzierte Fichten, Schneepartikel, Mond/Halo und prozedurale Eisblumen-Alpha als separate Scheibenebene.
+- **Belege:** src/world/cabin/window.ts; Typecheck.

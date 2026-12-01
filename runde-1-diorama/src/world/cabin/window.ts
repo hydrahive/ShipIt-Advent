@@ -1,0 +1,64 @@
+import * as T from 'three';
+import { DESK_SCALE } from '../../config/layout';
+import { pose, seed, stamp } from '../craft';
+import { spruce } from '../spruce';
+import { windowPose } from './room';
+
+function frost() {
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
+  const c=canvas.getContext('2d')!,rng=seed(704);
+  function branch(x:number,y:number,a:number,length:number,depth:number) {
+    const u=x+Math.cos(a)*length,v=y+Math.sin(a)*length;
+    c.lineWidth=.47+.31*depth;c.strokeStyle=`rgba(213,235,255,${.33+.13*depth})`;
+    c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke();
+    if(depth>0) for(const side of [-1,1]) for(const f of [.33,.68]) branch(x+(u-x)*f,y+(v-y)*f,a+side*.92,length*.46,depth-1);
+  }
+  for(let i=0;i<64;i++) {
+    const edge=i%4,d=rng()*13,b=rng()*256;
+    const [x,y,a]=[[b,d,Math.PI/2],[256-d,b,Math.PI],[b,256-d,-Math.PI/2],[d,b,0]][edge];
+    branch(x,y,a+(rng()-.5)*.8,8+rng()*31,2);
+  }
+  const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;
+  return map;
+}
+
+export function cabinWindow(root:T.Group) {
+  const outside=new T.Group();outside.name='cabin-window-outside';root.add(outside);
+  const slope=new T.PlaneGeometry(17,25,32,36).rotateX(-Math.PI/2), p=slope.attributes.position;
+  const ground=(x:number,z:number)=>.57+.22*Math.sin(x*.72)+.19*Math.sin(z*.7+x*.41)+.066*(-z-3);
+  for(let i=0;i<p.count;i++) {
+    const x=p.getX(i)-.6,z=p.getZ(i)-13.6;p.setXYZ(i,x,ground(x,z),z);
+  }
+  slope.computeVertexNormals();
+  const snow=new T.Mesh(slope,new T.MeshStandardMaterial({color:0x9ebde1,roughness:.94}));outside.add(snow);
+  const trees=spruce(2.6,.65,false,true,true), rng=seed(419);
+  const forest=Array.from({length:28},(_,i)=>{
+    const x=(rng()-.5)*13-1.1,z=-3.6-Math.floor(i/7)*3.35-rng()*3;
+    return pose(x,ground(x,z),z,rng()*Math.PI*2,.52+rng()*.52);
+  });
+  outside.add(stamp(trees.crown.geometry,trees.crown.material,forest),stamp(trees.trunk.geometry,trees.trunk.material,forest));
+  const sky=new T.Mesh(new T.PlaneGeometry(41,28),new T.ShaderMaterial({
+    vertexShader:'varying vec2 skyUV;void main(){skyUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:`varying vec2 skyUV;void main(){
+      vec3 sky=mix(vec3(.048,.080,.15),vec3(.006,.013,.043),smoothstep(.26,.76,skyUV.y));
+      float d=length((skyUV-vec2(.395,.600))*vec2(1.46,1.));
+      sky+=vec3(.65,.78,1.)*(2.*(1.-smoothstep(.0145,.016,d))+.10*exp(-d*38.));
+      gl_FragColor=vec4(sky,1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }` }));sky.position.set(-.6,6,-25);outside.add(sky);
+  const geo=new T.BufferGeometry(), xyz=new Float32Array(105*3);
+  geo.setAttribute('position',new T.BufferAttribute(xyz,3).setUsage(T.DynamicDrawUsage));
+  const flakes=new T.Points(geo,new T.PointsMaterial({color:0xd9edff,size:.020*DESK_SCALE,transparent:true,opacity:.76,depthWrite:false}));
+  flakes.frustumCulled=false;outside.add(flakes);
+  const seeds=Array.from({length:105},()=>[rng(),rng(),rng()]);
+  const glass=new T.Mesh(new T.PlaneGeometry(windowPose.w,windowPose.h),new T.MeshBasicMaterial({map:frost(),transparent:true,depthWrite:false,opacity:.68}));
+  glass.position.set(windowPose.x,windowPose.y,windowPose.z+.079);glass.name='cabin-window-frost';root.add(glass);
+  return (t:number)=>{
+    for(let i=0;i<seeds.length;i++) {
+      const [x,y,z]=seeds[i];xyz[i*3]=(x-.53)*5.7+.12*Math.sin(t*.66+i);
+      xyz[i*3+1]=.56+4.8*((1+y-((.07+.06*z)*t)%1)%1);xyz[i*3+2]=-1.40-z*11;
+    }
+    geo.attributes.position.needsUpdate=true;
+  };
+}
