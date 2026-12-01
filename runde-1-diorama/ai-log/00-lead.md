@@ -2019,3 +2019,22 @@ Format und Regeln: `ai-log/README.md`.
   - Werkzeug abgenommen. Der volle Trailer wird nach den Merges (Dorf gesamt, Kugelschnee, Feuer) mit den endgültigen Flags gerendert, Mi ca. 13:15 laut Endabnahme-Plan, plus eine Vorschau heute Nacht.
   - Merge `r1/engine/trailer` nach main zusammen mit dem Dorf-Merge (gleiche Basis wie die Hütte, keine `src`-Überschneidung)
   - In `media/` liegt noch der alte 60-s-Trailer (`trailer.mp4`, 14 MB) aus Runde 1; der neue wird `trailer.mp4`, der alte `trailer-lang.mp4`
+
+### 105 · 2026-12-01 19:39 CET · Lead-Sammellauf Dorf grün → `r1/dorf-gesamt` auf main (Flags aus); Figurenlicht draußen bleibt schwach
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - **Sammellauf 101** (`_work/lead-tests/101-dorf/`, exklusiv, Last 4–15, Flags `dorfLook:1,kugelLeben:1`):
+    - **e2e, npc, gameplay-m2, fx, sleigh, audio-ingame, cabin: alle Exit 0**
+    - GPU Mittel 0 → 1: Schreibtisch p95 10,0 → 10,1, Dorf 7,2 → 7,5, Finale 7,2 → 7,2; erster Frame 4,3 → 4,5 s; **0 LINKFAIL**
+    - Draw Calls: Dorf 152 → 157, Kuppel 139 → 144, Schreibtisch 211 → 213
+  - **Lead-Einzelbewertung gpt-5**, Flag 0 → 1:
+    - `r9-dorf`: Fenster 7 → 7, Laternen 6 → 6, **Figuren-Licht 3 → 3**, Erdung 6 → 5, Film 5 → 4. „characters … uniformly front-lit and overly metallic“
+    - `h5-kuppelblick`: Fenster 6 → 5, Laternen 4 → 4, Film 5 → 6. „don't cast convincing falloff … warm spill onto the snow“
+    - Einordnung: Das Paket bringt messbar Licht (Glows, Fenster mit Tiefe, Waldring, Mühlen), aber gpt-5 bewertet die Gesamtwirkung **neutral**. Figurenlicht und Lichtabfall sind die Lücke.
+  - Wasserrad-Fix `8757e9d` eingespielt (`6f7c53e`)
+  - **Gemergt nach main `fd0443b`**, konfliktfrei; GLSL-Check (103 Dateien) und Build grün, dist 11 MB; alle neuen Flags **aus**
+  - Worktrees `figurenlicht`, `dorf-fenster`, `dorf-licht`, `kugel-rund` entfernt; Lead-Wartenden 100-fenster (überholt) beendet
+  - Folgeauftrag 2ec8e4a4 an realismus: Figuren draußen (Nacht-PMREM bzw. Metalness) und Lichtabfall; Branch `r1/realismus/figuren-aussen`
+- **Entscheidung/Notiz:**
+  - **`kugelLeben` vorläufig an** (Mühlen, Kahn: 6–7/10, keine Kosten, Wunsch N26)
+  - **`dorfLook` vorläufig unentschieden:** an, wenn die Nachrunde das Figurenlicht ≥ 5 bringt, sonst Teilpaket (Waldring und Fenster immer, weil der Waldring N24/N25 löst). Der Waldring hängt laut Code **nicht** an `dorfLook`, sondern ist immer aktiv.
