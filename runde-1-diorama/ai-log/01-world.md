@@ -210,3 +210,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** trail:0–3 an das existierende Schlitten-Rig binden, ohne an parallelen World-/Gameplay-Dateien zu arbeiten.
 - **Ergebnis:** Öffentlicher World-Builder merkt Live-Anker per WeakMap; FX konvertiert Rig lokal → Welt → Village lokal, ohne Positions-Fallbacks. Auch auf Niedrig werden alle Hufe reihum bedient.
 - **Belege:** src/world/index.ts, src/fx/ambient.ts; FX-Test prüft die vier Quellen.
+
+### 031 · 2026-12-01 03:43 CET · Realismus: Start Etappe 1c
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 035: Kuppelblick und Produktfoto-Nachweis ohne DOF.
+- **Ergebnis:** Desk bleibt im Dorf sichtbar; Kamera-Ferne 1800. Kein Sternenhimmel-Mesh. FrontSide-Fallback wird innen verworfen; oberhalb des Fensters endet das Zimmer offen. Tisch und Kerze liegen unter der Geländeebene und brauchen eine optische Approximation.
+- **Belege:** src/core/app.ts:126–127; src/gameplay/desk.ts:47; src/world/globe.ts:25–37; src/world/desk.ts:19–30.
+
+### 032 · 2026-12-01 03:47 CET · Realismus: Innenfläche zeigt den Raum statt Hintergrundfarbe
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + Gemini 2.5 Flash
+- **Prompt/Auftrag:** H5: Zimmer von innen sichtbar machen, ohne Schärfentiefe und ohne zweiten Geometriepass pro Frame.
+- **Ergebnis:** BackSide auf vorhandener Kugel, einmalige Cubemap des echten Zimmers aus angehobener Perspektive. Versuch 1: durch starke Mip-Unschärfe nur Farbbänder; Versuch 2: weniger Blur, niedrigerer scheinbarer Horizont und Blickwinkel machen Tisch, Kerze und Fenster erkennbar. Außenglas unverändert.
+- **Belege:** src/world/globeInterior.ts; _work/realismus/kugel-1c/Versuch-1-Ego.png und Dorf-Kuppel-{Ego,3rd}.png.

@@ -1,9 +1,11 @@
 import * as T from 'three';
 import type { Built, Quality } from '../core/types';
 import { GLOBE_RADIUS } from '../config/layout';
+import { globeInterior } from './globeInterior';
 
 /** A single screen-space transmission layer represents the glass + water/glycerin path. */
-export function buildGlobe(q: Quality): Built {
+export function buildGlobe(q: Quality, renderer: T.WebGLRenderer, camera: T.Camera,
+  scene: T.Scene, desk?: T.Group): Built {
   const fluidGlass = new T.MeshPhysicalMaterial({
     color: 0xffffff, transmission: 1, ior: 1.5, thickness: 19,
     attenuationColor: new T.Color(0xc8f1ed), attenuationDistance: 170,
@@ -24,17 +26,19 @@ export function buildGlobe(q: Quality): Built {
   // is approximated by a short effective refraction ray rather than sampling a second shell.
   const fallback = new T.MeshPhysicalMaterial({ color: 0xd4f3fa, ior: 1.5, roughness: .09,
     transparent: true, opacity: .14, depthWrite: false, clearcoat: .35 });
-  const root = new T.Mesh(new T.SphereGeometry(GLOBE_RADIUS + .16, 128, 80), q === 'low' ? fallback : fluidGlass);
+  const root = new T.Mesh<T.SphereGeometry, T.Material>(new T.SphereGeometry(GLOBE_RADIUS + .16, 128, 80), q === 'low' ? fallback : fluidGlass);
   root.name = 'globe-glass';
   root.renderOrder = 10;
   const center = new T.Vector3(), eye = new T.Vector3();
-  root.onBeforeRender = (renderer, scene, camera) => {
-    fluidGlass.envMap = fallback.envMap = scene.environment;
+  const interior = desk && globeInterior(desk, scene);
+  fluidGlass.envMap = fallback.envMap = scene.environment;
+  let started: number | undefined;
+  return { root, update(_dt, time) {
+    started ??= time;
     root.getWorldPosition(center); camera.getWorldPosition(eye);
-    // Update the material for the next render-list build. Interior views need no
-    // transmission pass since the camera only sees the back faces of this shell.
-    root.material = renderer.transmissionResolutionScale <= .3 || center.distanceToSquared(eye) < GLOBE_RADIUS ** 2
-      ? fallback : fluidGlass;
-  };
-  return { root };
+    const inside = center.distanceToSquared(eye) < root.geometry.parameters.radius ** 2;
+    const hasView = inside && interior?.ready(renderer, time - started);
+    root.material = hasView && interior ? interior.material
+      : renderer.transmissionResolutionScale <= .3 || inside ? fallback : fluidGlass;
+  } };
 }

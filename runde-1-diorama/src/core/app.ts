@@ -82,11 +82,12 @@ export function createApp(parent: HTMLElement) {
   renderer.domElement.addEventListener('click', () => { if (playing(state.current) && !debug) input.lock(); });
   const ctx: Ctx = { renderer, scene, camera, deskRoot, villageRoot, interiorsRoot, state, events, input, quality,
     features: FEATURES, collision, interact, audio, hud: ui.hud, layout, player, debug };
-  const desk = buildDesk(quality.level), globe = buildGlobe(quality.level), village = buildVillage(quality.level);
+  const desk = buildDesk(quality.level), village = buildVillage(quality.level);
   const center = new Vector3().copy(layout.GLOBE_CENTER);
   deskRoot.scale.setScalar(layout.DESK_SCALE);
   deskRoot.position.copy(center).addScaledVector(desk.anchors!.globeCenter, -layout.DESK_SCALE);
   deskRoot.add(desk.root);
+  const globe = buildGlobe(quality.level, renderer, camera, scene, FEATURES.desk ? deskRoot : undefined);
   const pivot = new Group(); pivot.position.copy(center); scene.add(pivot);
   villageRoot.position.copy(center).negate(); pivot.add(globe.root, villageRoot);
   villageRoot.add(village.root);
