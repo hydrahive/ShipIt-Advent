@@ -158,3 +158,15 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
   - G4 schon in der Schreibtisch-Ansicht laufende Figuren sichtbar
   - G5 mehr Ambiente („wie eine richtig coole Open-Source-Map“)
 - Wartet auf die Inspirationsbilder, bevor die Briefings final geschrieben werden. Erste Analyse des Ist-Zustands läuft (Code und Bildanalyse).
+
+## N12 · 2026-12-01 ~13:00 CET · Auftraggeber
+> ok habe 4 hochgeladen
+
+> villeicht können wir noch "shit-ip" mit einfliessen lassen das logo, und in der schreibtisch übersicht noch einen schonen schriftzug, wie auf einer weihnachtskarte, aufschrifft
+> oben wir wünschen eine frohe weihnachtszeit und unten till und hydra, das ganze in einer schönen schreibschrifft in gold glänzend.
+
+### A12 · Lead-Agent
+- 4 Inspirationsbilder in `shipitgithub/schneekugel/` (jpg, webp, 2× avif), für die Analyse nach PNG gewandelt (`_work/inspiration/insp-1…4.png`).
+- Neue Wünsche:
+  - G6: „Ship-It“-Logo einbinden (gelesen als „Ship It“, Tippfehler „shit-ip“)
+  - G7: Schriftzug in der Schreibtisch-Ansicht wie auf einer Weihnachtskarte, oben „Wir wünschen eine frohe Weihnachtszeit“, unten „Till und Hydra“, goldglänzende Schreibschrift
