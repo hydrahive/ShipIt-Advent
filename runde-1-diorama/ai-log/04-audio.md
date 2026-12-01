@@ -15,3 +15,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/016-audio-engine.md
 - **Ergebnis:** Lazy Unlock, drei Busse, Master-Ausblendung und Glasfilter, drei Ambient-Betten und separates Fahrtwindbett. Alle 18 Effekte aus Oszillatoren/FM/Rauschen, Welt-X als Panorama. Zeitbasierter Lookahead-Looper mit 1,5 s Crossfade und Offline-Zeitachse; Partituren folgen.
 - **Belege:** npm run typecheck: Exit 0; src/audio/{index,graph,sfx,synth,ambience,score}.ts
+
+### 003 · 2026-12-01 01:40 CET · Stille Nacht: Schreibtisch, Kapelle und Grammophon
+- **Agent/Rolle:** ChatGPT / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/016-audio-engine.md
+- **Ergebnis:** Stille Nacht (Franz Xaver Gruber, 1818; gest. 1863, Schutzfrist >70 Jahre abgelaufen). Aus dem Gedächtnis gesetzt, eigene Harmonien. Celesta/Pad, transponierter Ooh-Chor und gefiltertes Reed mit modelliertem Knacken.
+- **Belege:** src/audio/scores/stille-nacht.ts; assets.jsonl Zeile 1; Typecheck grün.
