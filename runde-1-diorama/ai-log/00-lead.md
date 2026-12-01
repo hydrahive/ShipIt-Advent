@@ -2412,3 +2412,25 @@ Format und Regeln: `ai-log/README.md`.
     - media-verify, Einzelbewertung gpt-5 plus PIL
     - Branch `r1/engine/media`
 - **Entscheidung/Notiz:** Der alte Trailer (01.12. 06:03, alter Look) wird ersetzt statt als `trailer-lang.mp4` behalten. Er zeigt einen überholten Stand und kostet 14 MB im 40-MB-Budget. Er bleibt in der Git-Historie (`f075ed0`).
+
+### 128 · 2026-12-02 00:11 CET · N33: zwei Fehler und vier Extras als Einzelpunkte, fünf Aufträge parallel
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** N33 (wörtlich in `docs/GESPRAECH.md`)
+- **Ergebnis:**
+  - Medienauftrag c49388b7 abgebrochen: Die Medien entstehen erst nach N33 neu.
+  - Vorlage „Ship-It-Schiff“ geklärt: Im Logo-Schriftzug ist kein Schiff (gpt-5, `public/brand/shipit-adventure.png`). Gemeint ist das Origami-Papierboot mit rotem Wimpel unten in `docs/wettbewerb-aufgabe1.png` (x 250–480, y 1340–1480; Ausschnitt `_work/n33/papierschiff.png`).
+  - Aufträge, Briefings wörtlich in `ai-log/prompts/071–075`:
+
+    | Punkt | Auftrag | Rolle |
+    |---|---|---|
+    | F1 Startladen | f455fb8f | engine |
+    | F2 Balkenspalten | 046cea0c | realismus |
+    | X1 Papierschiff | a8d0ccfe | world |
+    | X2 Marshmallow | 7db5084e | npc |
+    | X3 Schriftrolle | f22f8372 | fx |
+    | X4 Kerze | – | fx, nach X3 |
+
+  - STATUS.md: Abschnitt „N33-Punkte“ als Fortschrittstabelle
+- **Entscheidung/Notiz:**
+  - X2 und X3 berühren beide `cabin-interaction.ts` und `types.ts`; beide Rollen sind angewiesen, die Änderungen klein zu halten, der Lead führt zusammen.
+  - Der Text der Schriftrolle kommt in `src/config/wunschzettel.ts`, bis dahin als markierter Platzhalter.
