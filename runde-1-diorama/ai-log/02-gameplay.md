@@ -120,3 +120,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 034: Schlitten-Maussteuerung
 - **Ergebnis:** Gedämpfter Pitch ±35° steuert zusammen mit Tempo und leichtem Auftrieb die Höhe. Maus nach oben hebt die Nase wie beim Blick zu Fuß; INVERT_MOUSE_Y ermöglicht die Umkehr. Space und Strg/C bleiben Zusatzsteuerung. Bank folgt gedämpft der Gierrate; Kamera übernimmt nur einen Teil.
 - **Belege:** src/gameplay/sleigh.ts; Browserbelege folgen.
+
+### 018 · 2026-12-01 03:19 CET · Flare, Ausgleiten und W-Start
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 034: Schlitten-Maussteuerung
+- **Ergebnis:** Unter 2,5 m und 7 m/s stellt der Schlitten ohne Steigbefehl den Pitch waagerecht. Die auf Bodenabstand begrenzte Sinkrate fängt auch steile Anflüge ab. Am Boden gleiten die Kufen aus; E bleibt bis Tempo ≤2,5 gesperrt. W startet mit mindestens 14° Steigwinkel.
+- **Belege:** src/gameplay/sleigh.ts; Browserbelege folgen.
