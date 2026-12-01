@@ -459,3 +459,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 039
 - **Ergebnis:** Glasreflex nimmt Position und Flackern der vorhandenen Kerzenleuchte auf; feine Staubpunkte teilen die Dampf-Geometrie. Schrittaufnahme 174 Calls, Gemini 6, GPT-4o 6.
 - **Belege:** _work/r9/039-schritt3-kerze/.
+
+### 067 · 2026-12-01 05:04 CET · Realismus: Finale R9-Bildprüfung
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 039
+- **Ergebnis:** Final Gemini/GPT-4o: Schreibtisch 7/6 (vorher 6/6), Kugel 5/6, Dorf 3/5, Nikolaus 4/4. Ziel mindestens GPT-4o 7 verfehlt. Vier Kameras 174/178/104/19 Calls, FX-Spitze auf Mittel 178, Build 9.396.723 Bytes. E2E Exit 0; FX zunächst Timeout beim Feuerwerksauslauf, dann unverändert Exit 0. Eigene PIDs beendet, beide Ports frei.
+- **Belege:** _work/r9/039-final/{bewertung.md,messung.json,dist.txt,e2e-1.log,fx-1.log,fx-2.log,server-cleanup.log}.
