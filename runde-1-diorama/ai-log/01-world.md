@@ -862,3 +862,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 065 B1 · vorhandenes Rad beweglich machen
 - **Ergebnis:** Das alte Rad bleibt bei Flag 0 unverändert. Bei Flag 1 kommt die Achse in den Häuserbatch und ein separater Rotor an die Wasserkante. Die Schaufeln tauchen sichtbar ein.
 - **Belege:** src/world/{waterWheel,houses,outerHouses}.ts
+
+### 125 · 2026-12-01 18:52 CET · N26: Windmühle auf Randhügel
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Three.js
+- **Prompt/Auftrag:** 065 B2 · Lichtung und lesbare Flügel
+- **Ergebnis:** Hügelstandort ostwärts hinter dem Dorf. Steinbau, Dach und vier bespannte Flügel bilden einen Mesh-Batch. Nur Flügelpositionen und -normalen drehen, keine Schattenpass-Kosten.
+- **Belege:** src/world/{windmill,village}.ts

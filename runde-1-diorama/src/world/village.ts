@@ -1,3 +1,4 @@
+import { WINDMILL } from './windmill';
 import { villageContact, type Contact } from './villageContact';
 import { outerLanterns, outerPaths } from './outerPaths';
 import { outerHouses } from "./outerHouses";
@@ -200,6 +201,8 @@ function stable(root: T.Group) {
   b.finish(g).castShadow = true;
 }
 
+const nearWindmill = (x:number,z:number) => Math.hypot(x-WINDMILL.x,z-WINDMILL.z)<WINDMILL.clearing;
+
 function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
   if (FEATURES.pond) {
     const ice = new Cutouts();
@@ -245,14 +248,16 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
           HAMLETS.some(h=>Math.hypot(x-h.x,z-h.z)<h.size*4.7+2.2) || !pathClear(x,z) ||
           outerTrees.some(o=>Math.hypot(x-o.position.x,z-o.position.z)<3.35+1.6*(1-cluster))) continue;
       const size = .50 + .90 * ringRng();
+      const yaw=ringRng()*Math.PI*2, leanX=(ringRng()-.5)*.11, leanZ=(ringRng()-.5)*.11;
+      if (FEATURES.kugelLeben && nearWindmill(x,z)) continue;
       const ground = groundHeight(x,z);
       let low = ground;
       for(let j=0;j<8;j++) {
         const angle=j*Math.PI/4;
         low=Math.min(low,groundHeight(x+Math.cos(angle)*2.12*size,z+Math.sin(angle)*2.12*size));
       }
-      const tree = pose(x, low, z, ringRng()*Math.PI*2, size);
-      tree.rotation.x=(ringRng()-.5)*.11; tree.rotation.z=(ringRng()-.5)*.11;
+      const tree = pose(x, low, z, yaw, size);
+      tree.rotation.x=leanX; tree.rotation.z=leanZ;
       outerTrees.push(tree);
       if (belt === 2) farTrees.push(tree);
       if (r < WALK_RADIUS) colliders.push({type:'cylinder',x,z,r:.68*size,yMin:low-.12,yMax:ground+6.7*size});
@@ -297,7 +302,7 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
     const tree = outerTrees[Math.floor(i * outerTrees.length / 74)];
     const a = i * 2.399, offset = 1.5 + rng() * 1.5;
     const x = tree.position.x + Math.cos(a) * offset, z = tree.position.z + Math.sin(a) * offset;
-    if (Math.hypot(x,z) > 111 || !pathClear(x,z)) continue;
+    if (Math.hypot(x,z) > 111 || !pathClear(x,z) || (FEATURES.kugelLeben && nearWindmill(x,z))) continue;
     const o = pose(x, groundHeight(x, z), z, a);
     o.scale.set(1 + rng() * 1.35, .29 + rng() * .52, .68 + rng() * .82);
     drifts.push(o);
