@@ -24,6 +24,12 @@ export function createPost(ctx: Ctx) {
     'float v = luminance( texel.xyz );',
     'float v = luminance( texel.xyz ) + .23 * max(0.0, texel.r - texel.b);',
   );
+  // Äußere Mips ergeben den sanften rotwarmen Lichthof ohne weitere Taps.
+  if (ctx.features.filmlook) {
+    bloom.bloomTintColors[2].set(1.035, .986, .948);
+    bloom.bloomTintColors[3].set(1.10, .946, .856);
+    bloom.bloomTintColors[4].set(1.17, .908, .77);
+  }
   const finish = createFinish(ctx);
   const output = new OutputPass();
   output.needsSwap = false; // Letzter Pass schreibt direkt auf den Bildschirm.

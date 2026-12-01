@@ -250,3 +250,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Sichtbares CSS-skaliertes Korn, 2,39:1 nur während der Fahrt.
 - **Ergebnis:** Korn nach dem Grading; Balken ganz zuletzt, ohne Körnung. Rampen auf Ein-/Rückflug beschränkt und nach Zustandswechsel zurückgesetzt; Debug liefert Stärken.
 - **Belege:** src/fx/{finish,post}.ts
+
+### 034 · 2026-12-01 18:03 CET · P4: Halation in äußeren Bloom-Mips
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Sparsamen warmen Lichthof ergänzen.
+- **Ergebnis:** Die äußeren Bloom-Mips werden abgestuft rotwarm, ohne neue Texturzugriffe/Renderpasses; Filmlook aus lässt alle Tints unberührt.
+- **Belege:** src/fx/post.ts
