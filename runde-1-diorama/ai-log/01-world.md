@@ -848,3 +848,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 064 Folgeauftrag und D2 · Geometrie und Flag prüfen
 - **Ergebnis:** Typprüfung und Build grün. 166 Randbäume (108 nah, 58 fern) statt 46 auf main; 568 statt 1208 Dreiecke pro Fernkrone, etwa 37.000 Dreiecke gegenüber derselben Bestückung ohne Fernstufe gespart. D2-Flag erzeugt exakt einen anfangs unsichtbaren Batch mit 124 Kontakten (248 Dreiecke); Laternenmatrix prüft .7/1. Browserbelege bleiben bis zur Freigabe der Testsperre offen.
 - **Belege:** _work/kugelform/064-nacharbeit/{geometrie,build,gpu-ab,bilder,suiten}.log
+
+### 123 · 2026-12-01 18:51 CET · N26: Bewegte Miniaturen planen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Three.js, Playwright
+- **Prompt/Auftrag:** 065 Teil B · Rad, Windmühle und Bachkahn hinter kugelLeben
+- **Ergebnis:** Bachmühlenrad aus starrem Häuserbatch lösen; Windmühle mit eigenem Standort im Waldring und kompakter gemeinsamer Turm-/Flügelgeometrie; niedriger Kahn mit emissiver Buglaterne. Testlauf im Vordergrund unter Sperre.
+- **Belege:** ai-log/prompts/065-kugel-leben.md#teil-b--world-bewegung-in-der-kugel

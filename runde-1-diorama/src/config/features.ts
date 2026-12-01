@@ -15,6 +15,7 @@ export const FEATURES = {
   // SHOULD
   cabin: false, // R2-LOOK Phase 1 (Hütte, Sitzkamera, Blick und Klick): erst nach Bild- und Technikabnahme freigeben, ?ff=cabin:1
   dorfLook: false, // R2-LOOK Phase 3 (Schnee, Kontaktschatten, Laternen, Fenster, Figurenlicht): erst nach Abnahme, ?ff=dorfLook:1
+  kugelLeben: false, // N26: bewegte Mühlen und Bachkahn, ?ff=kugelLeben:1
   extraHouses: true,     // Werkstatt + Kapelle begehbar
   extraNpcs: true,
   snowballs: true,
