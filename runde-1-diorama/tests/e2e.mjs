@@ -181,7 +181,7 @@ try {
   await byAnchor('sleigh'); await state('sleigh');
   await wait(() => window.__SHIPIT__.snapshot().camera[1] > 2 && window.__SHIPIT__.snapshot().yaw > .4);
   await aim(0, -300);
-  // Wie bei der späteren Kuppel-Umlenkung: unter SwiftShader kann die Spielzeit langsamer laufen.
+  // Lead #119: Mit cabin läuft SwiftShader langsamer; der dt-Deckel verlängert den Steigflug.
   await hold(['w'], () => wait(() => window.__SHIPIT__.snapshot().position[1] > 15, null, 45000));
   await aim(0, 276); // von +35° auf etwa −3°, gleicht den leichten Auftrieb aus
   const beforeTurn = (await snapshot()).yaw;

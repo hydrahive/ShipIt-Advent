@@ -357,3 +357,45 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Trailer R2-LOOK
 - **Ergebnis:** Ein deterministischer, unsichtbarer Vorspann gewinnt Höhe und richtet den Schlitten auf den Wald aus. Die Verfolgerkamera liest den Zustand direkt beim Rendern und benötigt keinen zusätzlichen Simulationsschritt.
 - **Belege:** node --check und git diff --check grün.
+
+### 052 · 2026-12-01 21:22 CET · Virtuelle Eingaben für Touch
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 070: Touch-Steuerung
+- **Ergebnis:** virtual(action, down) setzt eigene gehaltene und einmalige Aktionen; look(dx, dy) speist dieselben Blickdeltas wie die Maus. Loslassen einer Quelle löscht die andere nicht.
+- **Belege:** Input-API in src/core/input.ts.
+
+### 053 · 2026-12-01 21:22 CET · Touch-Oberfläche und automatische Erkennung
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 070: Touch-Steuerung
+- **Ergebnis:** Pointer-Capture trennt Stick, Wischen und Tasten beim Mehrfingerbetrieb. Stickrichtung wird auf bestehende Aktionen abgebildet; ab 85 Prozent sprintet die Figur. Interaktion zeigt das aktuelle Ziel, Steigen/Sinken passen zum Schlitten. Bedienung ist DOM-basiert, ohne zusätzliche Draw Calls.
+- **Belege:** npm run typecheck.
+
+### 054 · 2026-12-01 21:23 CET · Pointer Lock auf Touch übersprungen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 070: Touch-Steuerung
+- **Ergebnis:** Zentrale Sperre in createInput verhindert Lock-Aufrufe und Lock-Verlust-Pause auf Touch; Desktop-Aufrufe bleiben unverändert.
+- **Belege:** src/core/input.ts und app.ts.
+
+### 055 · 2026-12-01 21:23 CET · Schreibtisch-Gesten und bestehende Hüttenbedienung
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 070: Touch-Steuerung
+- **Ergebnis:** Wenn die Hütte aus ist, bedient Ziehen die bestehende Parallaxe; Start/Schütteln bleiben native Buttons. Die Hütte nutzt unverändert ihre eigenen Pointer-Gesten. Nur der Spielcanvas sperrt native Gesten, kein globales Zoomverbot.
+- **Belege:** npm run build grün; Browserprüfung folgt.
+
+### 056 · 2026-12-01 21:24 CET · Playwright-Geräteprobe ohne Tastatur
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 070: Touch-Steuerung
+- **Ergebnis:** Drei Gerätekontexte, echte Touch-Events, Mehrfingerbetrieb, Abbruch, Schreibtisch/Hütte und beide Spielmodi. Screenshots ohne Änderung an der Produktionsszene.
+- **Belege:** node --check grün; Browserlauf unter gemeinsamer Sperre.
+
+### 057 · 2026-12-01 21:35 CET · Touch- und Desktop-Abnahme abgeschlossen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 070: Touch-Steuerung
+- **Ergebnis:** Der erste emulierte Mehrfingerlauf verfehlte den Blicknachweis. Ein Einzelwisch und mehrere getaktete Schritte auf der Blickfläche belegen beide Pfade ohne Änderung des Builds. Drei Geräteprofile grün, Desktop mit echtem Pointer Lock ebenfalls grün.
+- **Belege:** touch OK bei Last 13,50; E2E 10,23, Gameplay M2 13,48, Sleigh 14,80 jeweils grün. Logs und Screenshots unter _work/touch/. Physische iOS-Geräte nicht geprüft.

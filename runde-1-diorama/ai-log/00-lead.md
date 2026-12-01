@@ -2257,3 +2257,85 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Alles **vor Mi 13:00**. Fenster und Maus sind Spielgefühl, also Priorität.
   - Maus: zuerst Konstanten; einen Regler nur, wenn er schnell und sauber geht
+
+### 118 · 2026-12-01 21:20 CET · N31: kein Touch auf Tablet/Handy → 070 Touch-Steuerung an engine
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - C3 Mobile-Touch war COULD (`touch: false`, ungebaut); `AUFTRAG.md:55` „Mobile: Touch-Steuerung als Nice-to-have“
+  - Die Architektur passt: Aktionen über `held`/`fresh` in `input.ts`, Kamera über `look(dx, dy)`, Hütte schon mit Pointer-Events
+  - Briefing `070-touch.md`: Stick, Wisch-Umschauen, Knöpfe, Auto-Erkennung, kein Pointer-Lock, Playwright-Gerätetest
+- **Entscheidung/Notiz:**
+  - **Hochgestuft von COULD auf SHOULD:** Eine echte Spielerin ist ohne Tastatur ausgeschlossen, und Discord-Juroren testen oft am Handy
+  - Flag `touch` wird automatisch je Gerät aktiv; am Desktop ändert sich nichts
+  - Berührt `input.ts`, parallel zum Maus-Auftrag 069 (npc: `cabin-camera.ts`, `player.ts`, `sleigh.ts`), also ohne Dateiüberschneidung
+  - Performance auf Mobil (Qualitätsstufe Niedrig automatisch?) prüfe ich nach dem Touch-Ergebnis
+
+### 119 · 2026-12-01 21:52 CET · N32: „öffentlich schalten“ → Kandidaten-Flags auf main vorbereitet, zwei Testerwartungen angepasst
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Nutzer N32: „die aktuelle version kann eigentlich öffentlich geschaltet werden die ist schon gut, die 2 3 macken schaffen wir noch“
+- **Ergebnis:**
+  - `features.ts` (lokal auf main, noch nicht gepusht): `cabin`, `transition`, `filmlook`, `dorfLook`, `kugelLeben` = true (`kugelSchnee` war schon true, `dorfSchnee` false, `touch` false); Build grün, 11 MB
+  - Absicherungslauf `_work/lead-tests/119-live/` mit den neuen Standardwerten:
+    - **gameplay-m2 OK**
+    - **cabin rot:** `'flyin' !== 'village'` nach 72 Ticks
+    - **e2e rot:** Timeout „Schlitten über 15 m“ (`e2e.mjs:177`); bei Last 0,5 reproduziert
+  - **Ursache cabin:** Testerwartung. 72 × 0,05 s = 3,6 s, die Linse fliegt aber 4,5 s (`desk.ts:7`) → `tick(100)`
+  - **Ursache e2e:** Lead-Messung (`schlitten.mjs`), Höhe über 8 s:
+
+    | Umgebung | Flags | Höhe nach 8 s |
+    |---|---|---|
+    | SwiftShader | alle an | 1,0 m |
+    | SwiftShader | `cabin:0` | 5,1 m |
+    | echte GPU (Vulkan) | alle an | 2,5 → **103,5 m**, 60 FPS |
+    | echte GPU (Vulkan) | `cabin:0` | identisch |
+
+    → **kein Spielfehler**: Mit Hütte rendert SwiftShader langsamer, und die Spielzeit (dt-Deckel 0,05) läuft entsprechend langsamer. Wartezeit im Test 10 → 45 s, Begründung im Kommentar.
+  - Lauf 3 (cabin, e2e, sleigh, npc, fx, audio-ingame) mit den angepassten Tests gestartet (PID 3379431)
+- **Entscheidung/Notiz:**
+  - Der Auftraggeber gibt den Stand frei. **Push der Flags erst nach grünem Lauf 3**, weil Pages bei jedem Push live geht
+  - Touch, Maus und Fenster bzw. Baum laufen weiter und kommen danach als Fixes nach (Nutzer: „die 2 3 macken schaffen wir noch“)
+  - Der Inhaltsstopp Mi 13:00 entfällt damit für die Flags; die Endabnahme 16:00 bleibt
+
+### 120 · 2026-12-01 22:14 CET · R2-LOOK öffentlich geschaltet (`7ca9743`); npc und audio-ingame rot, auch mit Flags aus
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - Lauf 3 (angepasste Tests, neue Standardwerte): **cabin ✅, e2e ✅, sleigh ✅, fx ✅**, gameplay-m2 ✅ (Lauf 1)
+  - **npc ❌** (`npc.mjs:191` `page.goto` Timeout 30 s, zweite Seite mit `manualClock`) und **audio-ingame ❌** (`audio-ingame.mjs:198` Rückflug: Außenmusik `desk` wird nicht neu gestartet bzw. gefiltert)
+  - Gegenprobe mit `features.ts` = alter Stand (alle Flags aus, wie bis dahin online): **beide ebenfalls ❌** → kein Freischaltungsfehler. Zuletzt grün in Lauf 101 (`dorf-gesamt`, 19:25). Danach gemergt: Figurenlicht/Nacht-PMREM (`37e75c6`, `af61684`), Gespann/Ausweichen (`2c3af7a`, `8b279b4`)
+  - **Gepusht** `7ca9743` (Flags `cabin`, `transition`, `filmlook`, `dorfLook`, `kugelLeben` = true); Pages-Workflow ✅ 44 s → **online**
+  - Live-Prüfung per curl in Datei: von der Sicherheitsregel blockiert, entfällt; der Pages-Lauf ist der Beleg
+- **Entscheidung/Notiz:**
+  - Freigabe durch den Auftraggeber (N32). Die zwei roten Suiten sind Regressionen der letzten Merges, unabhängig von den Flags → Auftrag an fx (frei)
+  - Rückfall: `git revert 7ca9743` schaltet alle Flags in < 1 min zurück
+
+### 121 · 2026-12-01 22:56 CET · N30/N31: Touch und Fensterwelt online; Maus bremst Einflug (Test rot) → zurück an npc; Baum nicht übernommen
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldungen 01b0a54b (npc, Maus), 88fcb301 (engine, Touch), 9aad44f8 (realismus, Fenster und Baum)
+- **Ergebnis:**
+  - **Touch** (`40e8b04` … `d812cab`):
+    - `virtual(action, down)`, Stick, Wischfläche, Kontextknöpfe, Auto-Erkennung (`features.ts:43`, `pointer: coarse` bzw. `ontouchstart`), kein Pointer-Lock
+    - `touch.mjs` in 3 Geräteprofilen grün
+    - gpt-5 Handy quer: „controls clearly visible, thumb-friendly, scene center clear“
+  - **Fenster** (`16afab3`):
+    - Kamera-Ferne in der Hütte 8 m → 34 m (`desk.ts:120`), Himmelskuppel statt Ebene, Lehnblick ausgerichtet
+    - gpt-5 Lehnpose: „continuous, no black voids“ 7/10
+  - **Baum** (`c5d78e7`): Note 6 → **5**, also **nicht übernommen**
+  - **Maus** (`613acd5`, `7f4527b`, `2573fe4`):
+    - Sitzkamera .0055 → .0028, Dämpfung 13 → 6,5; Spieler .0025 → .0018
+    - Lead-Sammellauf 121: **e2e rot**, Einflug `flightMs` 6 050–6 750 ms statt 4 500 ± 500
+  - **A/B-Eingrenzung** (exklusive Sperre):
+
+    | Stand | Ergebnis |
+    |---|---|
+    | main | e2e ✅ 4 750 ms |
+    | main + Touch | e2e ✅ 4 800 ms |
+    | main + Touch + Fenster | e2e ✅ 4 917 ms, cabin ✅, touch ✅ |
+    | main + Maus (mit Lead-Testkorrektur) | e2e ❌ 6 366 ms, cabin ❌ (`flyin` statt `village` nach 100 Ticks) |
+    | main + Maus, Dämpfung wieder 13 | e2e ❌ 5 300 ms |
+
+    Die npc-Branch allein (Flags noch aus, also ohne Hütte) war grün (3 783 ms). **Die Verlangsamung entsteht erst mit `cabin` und der Maus-Änderung zusammen.**
+  - **Gemergt** (fast-forward) `a034efe`: Touch + Fenster; Build grün; gepusht → online
+  - Worktrees der Lead-Proben entfernt
+- **Entscheidung/Notiz:**
+  - Maus zurück an npc mit den A/B-Messwerten. Verdacht: Der Einflug startet aus der Sitzpose; die träge Kamera (bzw. `aimAt globe` aus `cabin-interaction`) verschiebt Start bzw. `findWall` oder der Einflug wartet auf die Drehung zur Kugel.
+  - Baum: Die Kritik gibt mit 5 schlechter als die bisherige 6 → bleibt wie er ist; ggf. eine kleinere Nachrunde, falls Zeit bleibt

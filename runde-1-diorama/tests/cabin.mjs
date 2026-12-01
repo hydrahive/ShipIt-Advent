@@ -109,9 +109,10 @@ try {
   await aim('globe'); await click(); assert.equal((await events('shake')).length, 1);
   assert.match(await hint.textContent(), /Hineinfliegen/);
   await click(); assert.equal(await page.evaluate(() => window.__SHIPIT__.state()), 'flyin');
-  await tick(72); assert.equal(await page.evaluate(() => window.__SHIPIT__.state()), 'village');
+  // Lead #119: Flugdauer hängt am Flag transition (3,5 s alt, 4,5 s Linse); 100 Ticks · 0,05 s = 5 s.
+  await tick(100); assert.equal(await page.evaluate(() => window.__SHIPIT__.state()), 'village');
   await page.evaluate(() => { const d = window.__SHIPIT__; d.go('pause'); d.go('flyout'); });
-  await tick(72); const seat = await snapshot();
+  await tick(100); const seat = await snapshot();
   assert.equal(await page.evaluate(() => window.__SHIPIT__.state()), 'desk');
   assert.ok(Math.hypot(...seat.camera.map((v, i) => v - initial.camera[i])) < 7);
   await page.locator('#shake').click(); assert.equal((await events('shake')).length, 2);

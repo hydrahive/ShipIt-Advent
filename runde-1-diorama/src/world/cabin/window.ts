@@ -25,10 +25,10 @@ function frost() {
 
 export function cabinWindow(root:T.Group) {
   const outside=new T.Group();outside.name='cabin-window-outside';root.add(outside);
-  const slope=new T.PlaneGeometry(17,25,32,36).rotateX(-Math.PI/2), p=slope.attributes.position;
+  const slope=new T.PlaneGeometry(54,34,72,48).rotateX(-Math.PI/2), p=slope.attributes.position;
   const ground=(x:number,z:number)=>.57+.22*Math.sin(x*.72)+.19*Math.sin(z*.7+x*.41)+.066*(-z-3);
   for(let i=0;i<p.count;i++) {
-    const x=p.getX(i)-.6,z=p.getZ(i)-13.6;p.setXYZ(i,x,ground(x,z),z);
+    const x=p.getX(i)-.6,z=p.getZ(i)-18.1;p.setXYZ(i,x,ground(x,z),z);
   }
   slope.computeVertexNormals();
   const snow=new T.Mesh(slope,new T.MeshStandardMaterial({color:0xa7c3e3,roughness:.80}));outside.add(snow);
@@ -56,16 +56,18 @@ export function cabinWindow(root:T.Group) {
   opaqueCabinDepth(crown);
   snow.receiveShadow=true;
   outside.add(crown,stamp(trees.trunk.geometry,trees.trunk.material,forest));
-  const sky=new T.Mesh(new T.PlaneGeometry(41,28),new T.ShaderMaterial({
-    vertexShader:'varying vec2 skyUV;void main(){skyUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`varying vec2 skyUV;void main(){
-      vec3 sky=mix(vec3(.007,.017,.041),vec3(.004,.010,.025),smoothstep(.26,.76,skyUV.y));
-      float d=length((skyUV-vec2(.392,.435))*vec2(1.46,1.));
-      sky+=vec3(.65,.78,1.)*(.89*(1.-smoothstep(.0105,.012,d))+.024*exp(-d*65.));
+  const sky=new T.Mesh(new T.SphereGeometry(30,40,20),new T.ShaderMaterial({
+    side:T.BackSide,
+    vertexShader:'varying vec3 skyRay;void main(){skyRay=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:`varying vec3 skyRay;void main(){
+      vec3 ray=normalize(skyRay);
+      vec3 sky=mix(vec3(.007,.017,.041),vec3(.004,.010,.025),smoothstep(-.05,.60,ray.y));
+      float d=length(ray-normalize(vec3(-.16,.19,-1.)));
+      sky+=vec3(.65,.78,1.)*(.89*(1.-smoothstep(.019,.023,d))+.024*exp(-d*65.));
       gl_FragColor=vec4(sky,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
-    }` }));sky.position.set(-.6,6,-25);outside.add(sky);
+    }` }));sky.position.set(windowPose.x,windowPose.y,windowPose.z);outside.add(sky);
   const geo=new T.BufferGeometry(), xyz=new Float32Array(105*3);
   geo.setAttribute('position',new T.BufferAttribute(xyz,3).setUsage(T.DynamicDrawUsage));
   const flakes=new T.Points(geo,new T.PointsMaterial({color:0xd9edff,size:.010*DESK_SCALE,transparent:true,opacity:.55,depthWrite:false}));

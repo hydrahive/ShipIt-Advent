@@ -14,10 +14,10 @@ export const FEATURES = {
   questPresents: true,
   music: true,
   // SHOULD
-  cabin: false, // R2-LOOK Phase 1 (Hütte, Sitzkamera, Blick und Klick): erst nach Bild- und Technikabnahme freigeben, ?ff=cabin:1
-  dorfLook: false, // R2-LOOK Phase 3 (Laternen, Bodendunst, Fenster, Kontaktschatten, Figurenlicht): erst nach Abnahme, ?ff=dorfLook:1
+  cabin: true, // R2-LOOK Phase 1 (Hütte, Sitzkamera, Blick und Klick): erst nach Bild- und Technikabnahme freigeben, ?ff=cabin:1
+  dorfLook: true, // R2-LOOK Phase 3 (Laternen, Bodendunst, Fenster, Kontaktschatten, Figurenlicht): erst nach Abnahme, ?ff=dorfLook:1
   dorfSchnee: false, // Experimentelles D1-Schneerelief, unabhängig vom Dorflook (Lead #099: nicht ausliefern).
-  kugelLeben: false, // N26: bewegte Mühlen und Bachkahn, ?ff=kugelLeben:1
+  kugelLeben: true, // N26: bewegte Mühlen und Bachkahn, ?ff=kugelLeben:1
   extraHouses: true,     // Werkstatt + Kapelle begehbar
   extraNpcs: true,
   snowballs: true,
@@ -25,8 +25,8 @@ export const FEATURES = {
   finale: true,
   domeView: true,
   postfx: true,
-  filmlook: false,
-  transition: false, // Phase 2 „Linse“: erst nach Bild- und Technikabnahme freigeben.
+  filmlook: true,
+  transition: true, // Phase 2 „Linse“: erst nach Bild- und Technikabnahme freigeben.
   footprints: true,
   quakeQ: true,
   // COULD
@@ -40,6 +40,7 @@ export const FEATURES = {
 export type FeatureName = keyof typeof FEATURES;
 
 export function applyFeatureOverrides(search = typeof location !== 'undefined' ? location.search : ''): void {
+  FEATURES.touch = typeof window !== 'undefined' && (matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window);
   const ff = new URLSearchParams(search).get('ff');
   if (!ff) return;
   for (const part of ff.split(',')) {
