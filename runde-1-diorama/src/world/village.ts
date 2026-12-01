@@ -1,3 +1,4 @@
+import { outerHouses } from "./outerHouses";
 import { outerTerrain } from './outerTerrain';
 import { snowTracks } from './snowTracks';
 import { snowRelief } from './snowRelief';
@@ -308,6 +309,7 @@ export function buildVillage(q: Quality): Built {
     anchors[`chimney:${h.id}`] = new T.Vector3(h.x, 7, h.z);
     colliders.push({ type: 'cylinder', x: h.x, z: h.z, r: 4, yMin: 0, yMax: h.id === 'chapel' ? 11.4 : 7 });
   }
+  outerHouses(root, anchors, colliders);
   scenery(root, colliders);
   villageAtmosphere(root);
   const moon = villageMoon();

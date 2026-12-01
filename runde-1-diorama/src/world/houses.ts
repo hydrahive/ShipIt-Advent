@@ -73,20 +73,21 @@ function snowLip(length: number, depth: number, height: number, phase: number) {
   return result;
 }
 
-export function house(spec: HouseSpec) {
+export function house(spec: Pick<HouseSpec, 'id'>, outside?: 'mill' | 'wood' | 'farm' | 'barn') {
   const g = new T.Group();
-  const [wall, roof, accent] = facade[spec.id];
+  const [wall, roof, accent] = outside === 'barn' ? [0xa76c57,0x714431,0x995443] : outside === 'mill' ? [0xabb9c5,0x4f6c83,0x526d61] : facade[spec.id];
   const h = spec.id === 'chapel' ? 4.7 : spec.id === 'house6' ? 3.65 : 4.2;
   const rise = 2.45;
   const p = new Cutouts(), lit = new Cutouts(), masonry = new Cutouts(), roofing = new Cutouts();
   materials ??= houseMaterials();
   const wallTint = new T.Color(wall).lerp(new T.Color(0xffffff), .67).getHex();
   const roofTint = new T.Color(roof).lerp(new T.Color(0xffffff), .78).getHex();
-  masonry.add(box(5.85, h - .64, 5.85), wallTint, 0, (h + .64) / 2, 0);
+  const walls = outside === 'wood' || outside === 'barn' ? p : masonry;
+  walls.add(box(5.85, h - .64, 5.85), wallTint, 0, (h + .64) / 2, 0);
   masonry.add(box(5.94, .64, 5.94), 0xbfc4c7, 0, .32, 0);
   // Geschlossener Fachwerkgiebel mit überstehendem Satteldach.
   const profile = new T.Shape().moveTo(-3, 0).lineTo(3, 0).lineTo(0, rise).closePath();
-  masonry.add(new T.ExtrudeGeometry(profile, { depth: 5.85, bevelEnabled: false }), wallTint, 0, h, -2.925);
+  walls.add(new T.ExtrudeGeometry(profile, { depth: 5.85, bevelEnabled: false }), wallTint, 0, h, -2.925);
   const slope = Math.atan2(rise, 3), length = 4.25;
   for (const s of [-1, 1]) {
     roofing.add(box(length, 0.32, 6.55).rotateZ(-s * slope), roofTint, s * 1.56, h + 1.22, 0);
@@ -153,6 +154,16 @@ export function house(spec: HouseSpec) {
   } else {
     p.add(box(1.35, .95, .17), accent, 0, h + .70, 2.99);
     for (const x of [-.28, .28]) lit.add(box(.46, .71, .1), 0xffca7d, x, h + .70, 3.09);
+  }
+  if (outside === 'mill') {
+    const x = 3.17, y = 1.90;
+    p.add(new T.TorusGeometry(1.47,.13,7,28).rotateY(Math.PI / 2), 0x9a7051, x, y, 0);
+    p.add(cylinder(.20,.20,.63,10).rotateZ(Math.PI / 2), 0x9e8a77, x, y, 0);
+    for (let i=0; i<10; i++) {
+      const a=i*Math.PI/5;
+      p.add(box(.14,1.53,.125).rotateX(a),0x9a765c,x,y+.74*Math.cos(a),.74*Math.sin(a));
+      p.add(box(.38,.34,.15).rotateX(a),0x7d563e,x,y+1.50*Math.cos(a),1.50*Math.sin(a));
+    }
   }
   for (const batch of [metric(masonry.finish(g, materials.wall), 3),
     metric(roofing.finish(g, materials.roof), 2.8, true), metric(p.finish(g, materials.oak), 1.6)]) {

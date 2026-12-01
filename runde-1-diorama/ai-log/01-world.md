@@ -577,3 +577,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 045b
 - **Ergebnis:** Gelände steigt außerhalb des Kerns in Stufen zu Aussicht, Nordschulter und Osthang an, fällt vor der Glaswand ab; Grundhöhe und Kollisionsmodell bleiben gekoppelt.
 - **Belege:** src/world/outerTerrain.ts; Schritt 1 Typecheck.
+
+### 084 · 2026-12-01 14:23 CET · Realismus: Weiler, Höfe und Mühle
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 045b
+- **Ergebnis:** Acht nicht begehbare Außenhäuser in zwei Materialgruppen-Sektoren (je vier Batches), Schornstein- und Türanker plus Collider; bestehende Quest-Ziele unverändert.
+- **Belege:** src/world/outerHouses.ts; Schritt 2 Typecheck.
