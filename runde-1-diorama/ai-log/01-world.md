@@ -1125,3 +1125,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 069, Punkte 1 und 2
 - **Ergebnis:** Alte Far-Grenze 6400 = 8 m schneidet Himmel bei 25 m und entfernte Tannen weg. Durch Blickwinkel kommen seitliche Hanggrenzen hinzu. Hütte erhält 34 m Fernsicht, breiten Hang und durchgehende Himmelskuppel; Lehnziel schaut durch die Öffnung.
 - **Belege:** _work/huette-fenster-baum/vorher.log sowie Diagnosebilder.
+
+### 163 · 2026-12-02 00:12 CET · X1: Origami-Boot nach Wettbewerbsvorlage
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** Auftrag 073: Weißes Origami-Papierboot mit rotem Wimpel statt Holzboot. Fahrweg, Wenden und Schaukeln bleiben unverändert.
+- **Ergebnis:** Manuell gefaltete Polygonflächen nach Vorlage; Boot bleibt im vorhandenen Sammelmesh, ohne zusätzlichen Pass.
+- **Belege:** ai-log/prompts/073-papierschiff.md; docs/wettbewerb-aufgabe1.png
+
+### 164 · 2026-12-02 00:36 CET · X1: Gefaltetes Papierboot und bestehende Bachbewegung
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5; Three.js; Playwright
+- **Prompt/Auftrag:** Weißes Origami-Papierboot mit rotem Wimpel als gemeinsames Dorf-/Kugelmodell einsetzen.
+- **Ergebnis:** Scharf gefaltete Papierlagen, dunklere Überlappungen, roter Wimpel und maßstabsgefilterte Papierfasern im bisherigen Batch; moveBoat bytegleich. Build und E2E grün, 0 Konsolen-, Seiten- und HTTP-Fehler.
+- **Belege:** src/world/paperBoat.ts; src/world/ambientMotion.ts; _work/papierschiff/{build.log,e2e.log}

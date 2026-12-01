@@ -1,38 +1,10 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { BROOK, HAMLETS } from '../config/layout';
-import { box, Cutouts } from './craft';
+import { addPaperBoat } from './paperBoat';
 import { brookX, brookY } from './outerTerrain';
 import { addWaterWheel } from './waterWheel';
 import { addWindmill, WINDMILL } from './windmill';
-
-// Hull, fittings and emissive glass in the same batch.
-function addBoat(root: T.Group) {
-  const b = new Cutouts();
-  const deck = [[0,2.01],[-.50,1.08],[-.63,-.43],[-.47,-1.62],[.47,-1.62],[.63,-.43],[.50,1.08]];
-  const hull = (bottom: number, top: number, inset: number) => {
-    const positions = deck.flatMap(([x,z])=>[x*inset,bottom,z*.79,x,top,z]);
-    const indices:number[]=[];
-    for (let i=0;i<deck.length;i++) {
-      const a=i*2, j=((i+1)%deck.length)*2;
-      indices.push(a,a+1,j,j,a+1,j+1);
-      if (i>=2) indices.push(1,2*i+1,2*i-1);
-    }
-    const g=new T.BufferGeometry();
-    g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
-    g.setIndex(indices); g.computeVertexNormals(); return g;
-  };
-  b.add(hull(-.24,.19,.64),0x6a2e20,0,0,0);
-  b.add(hull(.17,.24,1),0xbc7843,0,0,0);
-  for (const z of [-1.12,-.51,.10,.71]) b.add(box(.94,.07,.29),0x6e462e,0,.255,z);
-  b.add(box(.18,.047,1.09).rotateY(-.21),0xd6ac6f,.19,.31,-.42);
-  for (const y of [.293,.558]) b.add(box(.31,.045,.30),0x55382a,0,y,1.12);
-  for (const x of [-.118,.118]) for (const z of [1.01,1.23]) b.add(box(.032,.25,.032),0x55382a,x,.426,z);
-  // Distinct green channel ratio marks the amber glass (not the dark wood).
-  b.add(box(.223,.227,.221),0xffda49,0,.425,1.12);
-  const boat=b.finish(root); boat.name='ambient-brook-boat';
-  return boat;
-}
 
 const endA=BROOK.fromZ+5, endB=BROOK.toZ-5;
 const travel=41, turn=2.7;
@@ -60,25 +32,39 @@ export function buildAmbientMotion(root: T.Group, height: (x:number,z:number)=>n
   const wheel=addWaterWheel(sources,mill.z);
   const ground=height(WINDMILL.x,WINDMILL.z);
   const wind=addWindmill(sources,ground);
-  const boat=addBoat(sources);
+  const boat=addPaperBoat(sources);
   const parts=sources.children as T.Mesh<T.BufferGeometry>[];
   const geo=mergeGeometries(parts.map(o=>o.geometry))!;
   const p=geo.attributes.position as T.BufferAttribute, n=geo.attributes.normal as T.BufferAttribute;
   p.setUsage(T.DynamicDrawUsage); n.setUsage(T.DynamicDrawUsage);
-  const glow=new Float32Array(p.count), colours=boat.geometry.attributes.color;
-  const boatStart=p.count-colours.count;
-  for(let i=0;i<colours.count;i++) {
-    glow[boatStart+i]=Number(colours.getY(i)>.60*colours.getX(i));
+  const restPaper = new Float32Array(p.count * 3);
+  const boatPoints = boat.geometry.attributes.position;
+  const boatStart = p.count - boatPoints.count;
+  for (let i=0;i<boatPoints.count;i++) {
+    // Store local coordinates once, so the fibres move with the paper.
+    restPaper.set([boatPoints.getX(i),boatPoints.getY(i),boatPoints.getZ(i)],(boatStart+i)*3);
   }
-  geo.setAttribute('lanternGlow',new T.BufferAttribute(glow,1));
-  // The sources span the valley. Animated bounds stay inside the globe.
+  const paper = new Float32Array(p.count);
+  paper.fill(1,boatStart);
+  geo.setAttribute('paper',new T.BufferAttribute(paper,1));
+  geo.setAttribute('paperRest',new T.BufferAttribute(restPaper,3));
+  // Keep the mill and boat in the same batch, including through the globe.
   const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.80});
   material.onBeforeCompile=shader=>{
-    shader.vertexShader='attribute float lanternGlow; varying float vLanternGlow;\n'+shader.vertexShader
-      .replace('#include <begin_vertex>','#include <begin_vertex>\n vLanternGlow=lanternGlow;');
-    shader.fragmentShader='varying float vLanternGlow;\n'+shader.fragmentShader
-      .replace('#include <emissivemap_fragment>',
-        '#include <emissivemap_fragment>\n totalEmissiveRadiance += vec3(1.9,.86,.20)*vLanternGlow;');
+    const varyings='varying float vPaper; varying vec3 vPaperRest;\n';
+    shader.vertexShader='attribute float paper; attribute vec3 paperRest;\n'+varyings+shader.vertexShader
+      .replace('#include <begin_vertex>','#include <begin_vertex>\n vPaper=paper; vPaperRest=paperRest;');
+    shader.fragmentShader=varyings+shader.fragmentShader
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        vec3 paperQ = vPaperRest * vec3(1.,.61,1.);
+        float footprint = max(length(dFdx(paperQ)),length(dFdy(paperQ)));
+        float fibres = sin(dot(paperQ,vec3(205.,81.,154.)))*sin(dot(paperQ,vec3(174.,335.,-115.)));
+        diffuseColor.rgb *= 1.0 + .14*vPaper*fibres*(1.-smoothstep(.007,.030,footprint));
+      `)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        // A little transmitted light in the thin paper without a transparent pass.
+        totalEmissiveRadiance += diffuseColor.rgb * (.048*vPaper);
+      `);
   };
   const batch=new T.Mesh(geo,material);
   batch.name='ambient-motion-batch'; batch.receiveShadow=true; batch.frustumCulled=false;
