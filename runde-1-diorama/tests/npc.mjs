@@ -183,12 +183,17 @@ try {
   assert.equal(reset.carrying, null);
   for (const id of ['carrot', 'cinnamon', 'presents']) assert.equal(reset.flags[id], undefined);
   assert.deepEqual(errors, []);
+  // Den ersten Renderer samt seinen GPU-Ressourcen vor der zweiten Seite freigeben.
+  await page.close();
+  page = undefined;
   // Eigene Spieluhr: exakt 3 s, unabhängig von der Hostlast und ohne Render-Schleife.
   const traffic = await browser.newPage({ viewport: { width: 640, height: 360 } });
   traffic.on('pageerror', e => errors.push(e.message));
+  traffic.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  traffic.on('response', res => { if (res.status() >= 400) errors.push(`HTTP ${res.status()}: ${res.url()}`); });
   try {
     const manual = new URL(url); manual.searchParams.set('manualClock', '');
-    await traffic.goto(manual.href);
+    await traffic.goto(manual.href, { waitUntil: 'domcontentloaded' });
     await traffic.waitForFunction(() => window.__SHIPIT__?.step);
     const result = await traffic.evaluate(() => {
       const api = window.__SHIPIT__;

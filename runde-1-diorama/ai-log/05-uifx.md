@@ -430,3 +430,17 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Audio-Regression auf dem Rückflug beheben.
 - **Ergebnis:** Der Wechsel lag implizit an der exakten Filterkante .82. Die Linse setzt den Filter nach Landung auf 0, und beim Altflug ist die exakte Kante nicht verlässlich. Szenenwechsel wählt jetzt den Track beim Rückflug; Filter regelt nur noch Klang.
 - **Belege:** src/core/app.ts; src/audio/index.ts; tests/audio-ingame.mjs
+
+### 060 · 2026-12-01 22:17 CET · NPC-Test gibt den ersten Renderer frei
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Traffic-Prüfung mit eigener manueller Uhr zuverlässig starten.
+- **Ergebnis:** Erste Seite vor zweiter WebGL-Initialisierung schließen. DOM-Bereitschaft plus vorhandener step-Hook statt vollständigem Laden aller Spielressourcen; Traffic-Fehler weiterhin erfassen.
+- **Belege:** tests/npc.mjs
+
+### 061 · 2026-12-01 22:31 CET · NPC und Rückflug-Audio unter Sperre geprüft
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright
+- **Prompt/Auftrag:** Beide betroffenen Suiten gegen aktuellen Main-Stand mit Fixes laufen lassen.
+- **Ergebnis:** Build und Suiten grün. Exklusive Sperre nach 48 s, Startlast 10,90, Audio Exit 0 und NPC Exit 0. Audio filtert beim Rückflug und öffnet am Schreibtisch; Gespann hält vor NPC, 1,46 m Abstand, und fährt nach Freigabe weiter. Der erste Versuch endete schon beim Warten auf die Sperre.
+- **Belege:** _work/suiten-npc-audio/{build,run,audio,npc}.log
