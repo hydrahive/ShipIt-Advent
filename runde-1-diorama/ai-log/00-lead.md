@@ -1039,3 +1039,20 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Glanz-Messwert nicht als Abnahmekriterium für Maßstabs-Änderungen; der Paarvergleich mit zwei Modellen zählt.
   - Skill `realismus-bewertung` wird auf das zweite Modell umgestellt.
+
+### 056 · 2026-12-01 14:29 CET · Bildmodelle: veraltete IDs, Umstieg, Fehlerbericht
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** analyze_image (Test je Modell mit einer Frage), error_report_prepare
+- **Prompt/Auftrag:** N13 und N14 (`docs/GESPRAECH.md`)
+- **Ergebnis:**
+  - 404 bei google/gemini-2.5-flash (Standard des Werkzeugs), gemini-2.5-pro, gemini-3-pro-preview und anthropic/claude-3-5-sonnet
+  - ✅ bei openai/gpt-4o, openai/gpt-5, anthropic/claude-sonnet-4.5 und google/gemini-3-flash-preview
+  - Skill `realismus-bewertung` umgestellt:
+    - Echtzeit: gpt-4o
+    - Foto: gemini-3-flash-preview
+    - Gegenprobe: claude-sonnet-4.5
+    - MiniMax nur noch als Notnagel
+  - Fehlerbericht an HydraHive: `4R3pjbENaMU7UMKy`, liegt im Hilfe-Fenster zum Prüfen und Senden
+- **Entscheidung/Notiz:**
+  - Gemini-3-Noten sind mit den früheren Gemini-2.5-Noten (R9-Tabelle in STATUS) nicht direkt vergleichbar. Der nächste R9-Lauf wird als neue Basis markiert.
+  - Laufende Spezialisten (045b, 048) haben noch den MiniMax-Hinweis. Ihr Ergebnis bleibt gültig, die Lead-Prüfung läuft mit den neuen Modellen.

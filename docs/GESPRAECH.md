@@ -170,3 +170,16 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 - Neue Wünsche:
   - G6: „Ship-It“-Logo einbinden (gelesen als „Ship It“, Tippfehler „shit-ip“)
   - G7: Schriftzug in der Schreibtisch-Ansicht wie auf einer Weihnachtskarte, oben „Wir wünschen eine frohe Weihnachtszeit“, unten „Till und Hydra“, goldglänzende Schreibschrift
+
+## N13 · 2026-12-01 ~14:05 CET · Auftraggeber
+> wiso fehlern die bildmodelle ?
+
+### A13 · Lead-Agent
+- Die alten Versionen (gemini-2.5-flash/-pro, claude-3-5-sonnet, auch gemini-3-pro-preview) sind bei OpenRouter abgeschaltet (404). Die Werkzeugbeschreibung von `analyze_image` nennt sie noch, gemini-2.5-flash sogar als Standard.
+- Funktionierend getestet: gpt-4o, gpt-5, claude-sonnet-4.5, gemini-3-flash-preview. Umstieg und Skill angepasst.
+
+## N14 · 2026-12-01 ~14:10 CET · Auftraggeber
+> ok mache das
+
+### A14 · Lead-Agent
+- Fehlerbericht an HydraHive vorbereitet (ID 4R3pjbENaMU7UMKy). Er liegt im Hilfe-Fenster und wird vom Auftraggeber geprüft und gesendet.
