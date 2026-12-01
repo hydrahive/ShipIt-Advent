@@ -327,3 +327,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 036b · Vier GLBs im Dorf, Bildanalyse und Regression; 8fb8131, 4a0213b, 04dea09
 - **Ergebnis:** Alle vier Modelle im echten Dorf sichtbar; Chor zweimal Sängerin und Jori als Dorfbewohner. Bildanalyse (Figur allein): Bäckerin 6/10, Sängerin 6/10, Schneemann 7/10, Dorfbewohner 7/10. Gesicht/Oberfläche des Schneemanns in sehr nahen Proben unruhig, im Spiel ohne fliegende Fragmente; menschliche Figuren etwas glatter als der Nikolaus. Nase vor Quest unsichtbar und Karottenquest erfolgreich. e2e/npc/fx Exit 0, Startlast 10,94/5,90/8,09; Dorf 40/80/79 Calls; Build 7300489 Byte. Eigener Vite per PID beendet, Port 18254 frei; Lead-Port 18104 unverändert.
 - **Belege:** _work/realismus/bewohner/{Baeckerin,Saengerin,Schneemann,Dorfbewohner}.png und {screenshots,e2e,npc,fx}-final.log; npm run typecheck && npm run build
+
+### 048 · 2026-12-01 04:09 CET · Realismus: Start 038 und vergleichbare Nahaufnahme
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, analyze_image
+- **Prompt/Auftrag:** 038 · Dossier B Nr. 2–4 auf c2c790a
+- **Ergebnis:** Standardkamera in der Wohnstube statt Totale im Dorf (64°/5 m), keine Änderung an Kamera oder Licht. Basis 4/10, geschätzt 60–65 % Bildhöhe.
+- **Belege:** _work/realismus/figuren-look/Vorher-Nikolaus-nah.png
+
+### 049 · 2026-12-01 04:09 CET · Realismus: Figurenfilter und PBR-Reflexion
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** Dossier B Nr. 2+3
+- **Ergebnis:** Farbrohtexturen sRGB, trilineare Mipmaps, 8× (Hardware-Clamp); Datenmaps unangetastet. Roughness 0,59–0,69, Env-Intensität 0,65–0,80 pro Material; vorhandene Szene-Umgebung, kein neues Licht.
+- **Belege:** src/world/models.ts
