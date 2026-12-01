@@ -2382,3 +2382,11 @@ Format und Regeln: `ai-log/README.md`.
   - gameplay-m2 im Lauf rot (Timeout Schneeball-Spray), Wiederholung **✅** → Ausreißer unter Last
   - **Gemergt** (fast-forward) und gepusht → **online**
   - Werte: Sitzkamera 0,0055 → 0,0028 rad/px, Dämpfung 13 → 6,5; Dorf 0,0025 → 0,0018; Einflug zielt immer auf die Kugelmitte
+
+### 125 · 2026-12-01 23:39 CET · Korrektur zu #124: Merge erst jetzt (`191eb28`)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - In #124 schlug `git merge --ff-only` fehl, weil main schon den Log-Commit #123 hatte. Der Eintrag „online“ war damit **verfrüht**.
+  - Der echte Merge folgt jetzt als `191eb28` (no-ff), Build grün, gepusht → **jetzt online**
+  - Branch und Worktree `r1/lead/maus2` entfernt
+- **Entscheidung/Notiz:** Lehre: Nach `--ff-only` den Rückgabewert prüfen, bevor das Log geschrieben wird
