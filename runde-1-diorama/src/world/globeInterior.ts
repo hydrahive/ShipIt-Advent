@@ -1,4 +1,6 @@
 import * as T from 'three';
+import { moonDirection } from './moon';
+import { nightSky } from './nightSky';
 
 /** Cached optical proxy: photograph the actual desk once, without the miniature.
  * The apparent viewpoint is raised to keep the tabletop visible over the opaque
@@ -19,7 +21,7 @@ export function globeInterior(desk: T.Group, scene: T.Scene) {
 
   const material = new T.ShaderMaterial({
     side: T.BackSide,
-    uniforms: { roomMap: { value: target.texture } },
+    uniforms: { roomMap: { value: target.texture }, moonDir: { value: moonDirection } },
     vertexShader: `varying vec3 shellPos, shellNormal;
       void main() {
         shellNormal = mat3(modelMatrix) * normal;
@@ -27,6 +29,7 @@ export function globeInterior(desk: T.Group, scene: T.Scene) {
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
       }`,
     fragmentShader: `uniform samplerCube roomMap;
+      ${nightSky}
       varying vec3 shellPos, shellNormal;
       void main() {
         vec3 n = normalize(shellNormal);
@@ -37,7 +40,8 @@ export function globeInterior(desk: T.Group, scene: T.Scene) {
         vec3 bend = normalize(mix(ray, n, .18) - vec3(0., .72, 0.));
         vec3 desk = textureLod(roomMap, bend, 0.85 + .8 * (1. - incidence)).rgb;
         float rim = .07 + .24 * pow(1. - incidence, 3.);
-        gl_FragColor = vec4(mix(desk * .81, vec3(.24,.34,.44), rim), 1.);
+        vec3 room = mix(desk * .81, vec3(.24,.34,.44), rim);
+        gl_FragColor = vec4(horizonReflection(room, ray), 1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,

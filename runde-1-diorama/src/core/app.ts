@@ -1,3 +1,4 @@
+import { followMoon } from '../world/moon';
 import { studyEnvironment } from '../world/studyEnvironment';
 import { NeutralToneMapping, SRGBColorSpace, Color, DirectionalLight, Group, HemisphereLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
 import { createAudio } from '../audio';
@@ -33,7 +34,7 @@ export function createApp(parent: HTMLElement) {
   parent.append(renderer.domElement);
   const scene = new Scene(); scene.background = new Color(0x0b1424);
   scene.environment = studyEnvironment(renderer);
-  scene.environmentIntensity = .66; // am Schreibtisch; im Dorf .45 (siehe state:change)
+  scene.environmentIntensity = .66; // am Schreibtisch; im Dorf .30 (siehe state:change)
   const camera = new PerspectiveCamera(layout.DESK_CAMERA.fov, innerWidth / innerHeight, 1.3, 3200);
   camera.position.copy(layout.DESK_CAMERA.position);
   const deskRoot = new Group(), villageRoot = new Group(), interiorsRoot = new Group();
@@ -116,8 +117,10 @@ export function createApp(parent: HTMLElement) {
     villageRoot.traverse((c) => { if (/^(character:|sleigh$)/.test(c.name)) c.visible = show; });
   };
   const globeCenter = new Vector3().copy(layout.GLOBE_CENTER);
-  const deskLook = () => { hemi.intensity = 1.8; scene.environmentIntensity = .66; };
-  const villageLook = () => { hemi.intensity = 0; scene.environmentIntensity = .45; villageFogScale.value = .5; };
+  const moon = village.root.getObjectByName('village-moon') as DirectionalLight;
+  const moonFocus = new Vector3();
+  const deskLook = () => { hemi.intensity = 1.8; light.intensity = 2.4; scene.environmentIntensity = .66; };
+  const villageLook = () => { hemi.intensity = 0; light.intensity = 0; scene.environmentIntensity = .30; villageFogScale.value = .34; };
   events.on('state:change', ({ to, from }) => {
     if (to === 'desk' || to === 'flyout') deskLook();
     if (to === 'village' || to === 'interior' || to === 'sleigh' || to === 'finale') villageLook();
@@ -162,7 +165,8 @@ export function createApp(parent: HTMLElement) {
       miniDetail(d < layout.GLOBE_RADIUS * 1.6);
       // weiche Lichtüberblendung Schreibtisch → Dorf zwischen 2,5 R und 0,8 R Kameraabstand (Lead #033)
       const k = Math.min(1, Math.max(0, (layout.GLOBE_RADIUS * 2.5 - d) / (layout.GLOBE_RADIUS * 1.7)));
-      hemi.intensity = 1.8 * (1 - k); scene.environmentIntensity = .66 + (.45 - .66) * k; villageFogScale.value = .5 * k;
+      hemi.intensity = 1.8 * (1 - k); light.intensity = 2.4 * (1 - k);
+      scene.environmentIntensity = .66 + (.30 - .66) * k; villageFogScale.value = .34 * k;
     }
     walker.update(dt, ms / 1000);
     houses.update(dt, ms / 1000);
@@ -175,6 +179,12 @@ export function createApp(parent: HTMLElement) {
     ui.hud.setPrompt(!nearest ? null : typeof nearest.label === 'function' ? nearest.label() : nearest.label);
     if (deskRoot.visible) desk.update?.(dt, ms / 1000);
     if (pivot.visible) { globe.update?.(dt, ms / 1000); village.update?.(dt, ms / 1000); }
+    if (villageRoot.visible) {
+      const mode = state.current === 'pause' ? state.previous : state.current;
+      if (playing(mode)) moonFocus.copy(player.position).setY(0);
+      else moonFocus.set(0, 0, 0);
+      followMoon(moon, moonFocus);
+    }
     fx.update(dt, ms / 1000);
     fx.render(dt);
     ui.update(); debugPanel.update(realDt); input.endFrame();

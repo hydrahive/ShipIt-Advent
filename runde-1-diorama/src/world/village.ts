@@ -5,6 +5,8 @@ import { BELL, BIG_TREE, FOREST, GLOBE_CENTER, GLOBE_RADIUS, GROUND_RADIUS, HOUS
 import { FEATURES } from '../config/features';
 import { ball, box, Cutouts, cylinder, felt, part, pose, seed, stamp } from './craft';
 import { house } from './houses';
+import { spruce } from './spruce';
+import { villageMoon } from './moon';
 import { foundation } from './foundation';
 import { overlay, surface } from './dorfPbr';
 import { villageAtmosphere } from './villageAtmosphere';
@@ -26,8 +28,12 @@ function terrain(root: T.Group) {
   const positions = [0, 0, 0], indices: number[] = [];
   const colors: number[] = [], uv = [0, 0];
   const rng = seed(77);
-  const color = () => colors.push(...new T.Color(0xf1f6ff).multiplyScalar(.92 + rng() * .08).toArray());
-  color();
+  const white = new T.Color(0xf1f6ff);
+  const color = (ao = 1) => {
+    const shade = ao * (.92 + rng() * .08);
+    colors.push(white.r * shade, white.g * shade, white.b * shade);
+  };
+  color(.63);
   for (let k = 1; k <= rings; k++) for (let i = 0; i < slices; i++) {
     const a = i / slices * Math.PI * 2;
     let r = k * GROUND_RADIUS / rings;
@@ -39,6 +45,7 @@ function terrain(root: T.Group) {
     const x = r * Math.cos(a), z = r * Math.sin(a);
     // Low drifts bank against house walls without changing collision or the rim.
     let bank = 0;
+    let contact = .32 * Math.exp(-((x - BIG_TREE.x) ** 2 + (z - BIG_TREE.z) ** 2) / 5.2);
     for (const house of HOUSES) {
       const a = house.rotY ?? Math.atan2(-house.x, -house.z);
       const dx = x - house.x, dz = z - house.z;
@@ -46,11 +53,12 @@ function terrain(root: T.Group) {
       const v = dx * Math.sin(a) + dz * Math.cos(a);
       const wall = Math.max(u, Math.abs(v));
       const door = v > 0 ? T.MathUtils.smoothstep(u, .7, 1.4) : 1;
+      contact = Math.max(contact, .28 * (1 - T.MathUtils.smoothstep(2.8, 4.65, wall)));
       bank = Math.max(bank, .18 * Math.exp(-((wall - 3.05) ** 2) / .64) * door);
     }
     positions.push(x, groundHeight(x, z) + (k === rings ? 0 : bank), z);
     uv.push(x / 3.6, -z / 3.6);
-    color();
+    color(1 - contact);
     const p = 1 + (k - 1) * slices + i, q = 1 + (k - 1) * slices + (i + 1) % slices;
     if (k === 1) indices.push(0, q, p);
     else indices.push(p - slices, q - slices, p, q - slices, q, p);
@@ -90,18 +98,17 @@ function plaza(root: T.Group) {
   root.add(g);
   const rng = seed(412);
   const tree = new Cutouts();
-  tree.add(cylinder(.8, 1.05, 2), 0x6a483d, BIG_TREE.x, 1, BIG_TREE.z);
   const height = BIG_TREE.height;
-  for (let i = 0; i < 4; i++) {
-    const h = height * (.48 - i * .041), y = height * (.29 + i * .14), r = 4.65 - i * .91;
-    tree.add(cylinder(0, r, h, 9).rotateY(i * .36), i % 2 ? 0x226052 : 0x28594c, BIG_TREE.x, y, BIG_TREE.z);
-    tree.add(cylinder(0, .85 * r, h * .84, 9).rotateY(i * .36), 0xcbdfe4, BIG_TREE.x, y + h * .095, BIG_TREE.z);
-    for (let j = 0; j < 12; j++) {
-      const a = j * Math.PI / 6 + i * .55, d = r * (.82 + .11 * rng());
-      tree.add(ball(.24 + .12 * rng()), [0xbb434f, 0xffc15a, 0x66bdc0][(i + j) % 3],
-        BIG_TREE.x + Math.cos(a) * d, y - h * .36 + .28 * Math.sin(2 * a), BIG_TREE.z + Math.sin(a) * d);
-    }
+  const model = spruce(height - 1.8, 4.55, true);
+  const decorated = new T.Group(); decorated.name = 'village-tree';
+  decorated.position.set(BIG_TREE.x, 0, BIG_TREE.z);
+  root.add(decorated);
+  for (const mesh of [model.crown, model.trunk]) {
+    mesh.castShadow = mesh.receiveShadow = true;
+    decorated.add(mesh);
   }
+  model.ornaments.forEach(({ x, y, z }, i) => tree.add(ball(.13 + .10 * rng()),
+    [0xa92538, 0xe9b754, 0x74a7aa][i % 3], x, y, z));
   const star = new T.Shape();
   for (let i = 0; i < 10; i++) {
     const a = Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? .54 : 1.17;
@@ -109,8 +116,9 @@ function plaza(root: T.Group) {
   }
   star.closePath();
   tree.add(new T.ExtrudeGeometry(star, { depth: .23, bevelEnabled: false }).rotateY(-.22),
-    0xffcf59, BIG_TREE.x, height - 1.17, BIG_TREE.z);
-  tree.finish(root).castShadow = true;
+    0xffcf59, 0, height - 1.17, 0);
+  const baubles = tree.finish(decorated, new T.MeshStandardMaterial({ vertexColors: true, roughness: .33, metalness: .34, emissive: 0x352913, emissiveIntensity: .35 }));
+  baubles.castShadow = true;
 
   const bell = new Cutouts();
   for (const x of [-.85, .85]) bell.add(box(.2, 2.45, .26), 0x715147, BELL.x + x, 1.225, BELL.z);
@@ -165,15 +173,14 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
     trees.push(pose(x, y, z, a, size));
     colliders.push({ type: 'cylinder', x, z, r: .8 * size, yMin: y, yMax: y + 6.4 * size });
   }
-  const pine = new Cutouts();
-  pine.add(cylinder(.24, .45, 1.6, 6), 0x6c4a3f, 0, .8, 0);
-  for (let i = 0; i < 3; i++) {
-    pine.add(cylinder(0, 1.87 - i * .42, 3.2, 7).rotateY(i * .38), 0x2a5c51, 0, 2.5 + i * 1.15, 0);
-    pine.add(cylinder(0, 1.49 - i * .33, 2.65, 7).rotateY(i * .38), 0xc0d8dd, 0, 2.88 + i * 1.15, 0);
+  const pine = spruce(6.2, 1.95);
+  const forest = stamp(pine.crown.geometry, pine.crown.material, trees);
+  const trunks = stamp(pine.trunk.geometry, pine.trunk.material, trees);
+  forest.name = 'forest-instances'; trunks.name = 'forest-trunks';
+  for (const mesh of [forest, trunks]) {
+    mesh.castShadow = mesh.receiveShadow = true;
+    root.add(mesh);
   }
-  const pineModel = pine.finish(new T.Group());
-  const forest = stamp(pineModel.geometry, pineModel.material, trees);
-  forest.name = 'forest-instances'; forest.castShadow = true; root.add(forest);
   for (let i = 0; i < 74; i++) {
     const a = i * 2.399, r = WALK_RADIUS - 4.4 + rng() * 6;
     const x = r * Math.cos(a), z = r * Math.sin(a);
@@ -260,14 +267,8 @@ export function buildVillage(q: Quality): Built {
   }
   scenery(root, colliders);
   villageAtmosphere(root);
-  const moon = new T.DirectionalLight(0xc8dcff, 1.65);
-  moon.name = 'village-moon'; moon.position.set(-37, 52, -28);
-  moon.castShadow = q !== 'low';
-  const shadow = moon.shadow;
-  shadow.mapSize.setScalar(q === 'high' ? 2048 : 1024);
-  Object.assign(shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: .5, far: 160 });
-  shadow.normalBias = .10;
-  root.add(moon, new T.HemisphereLight(0xb7c9f1, 0x756984, .62)); // Lead #033: 1,36 → ,62 (Schleier, Feedback N8); globales Hemi ist im Dorf aus
+  const moon = villageMoon();
+  root.add(moon, moon.target, new T.HemisphereLight(0xa6c6ff, 0x726678, .31));
   const snow = snowfall(root, q); snow(0);
   return { root, anchors, colliders, update: (_dt, t) => snow(t) };
 }

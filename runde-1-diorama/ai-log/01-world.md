@@ -327,3 +327,38 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 036b · Vier GLBs im Dorf, Bildanalyse und Regression; 8fb8131, 4a0213b, 04dea09
 - **Ergebnis:** Alle vier Modelle im echten Dorf sichtbar; Chor zweimal Sängerin und Jori als Dorfbewohner. Bildanalyse (Figur allein): Bäckerin 6/10, Sängerin 6/10, Schneemann 7/10, Dorfbewohner 7/10. Gesicht/Oberfläche des Schneemanns in sehr nahen Proben unruhig, im Spiel ohne fliegende Fragmente; menschliche Figuren etwas glatter als der Nikolaus. Nase vor Quest unsichtbar und Karottenquest erfolgreich. e2e/npc/fx Exit 0, Startlast 10,94/5,90/8,09; Dorf 40/80/79 Calls; Build 7300489 Byte. Eigener Vite per PID beendet, Port 18254 frei; Lead-Port 18104 unverändert.
 - **Belege:** _work/realismus/bewohner/{Baeckerin,Saengerin,Schneemann,Dorfbewohner}.png und {screenshots,e2e,npc,fx}-final.log; npm run typecheck && npm run build
+
+### 044 · 2026-12-01 04:06 CET · Realismus: Mond, gerichtete Schatten und Kontakt-AO
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 032b
+- **Ergebnis:** Unsichtbaren globalen Gegenfüller im Dorf ausgeblendet; enger, texelgerasterter 2048er Mondschatten und dezente Kontakt-AO. Licht-Aufnahme 2/10; gerichtete blaugraue Schatten und kein flächiger Schleier, aber Modelle und Hintergrund weiterhin stilisiert.
+- **Belege:** _work/realismus/dorf-b/Licht-Augenhoehe.png; Schritt 1 nach Bildanalyse abgeschlossen.
+
+### 045 · 2026-12-01 04:06 CET · Realismus: Texturbudget und Herkunft
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 032b
+- **Ergebnis:** Normalkarten WebP q85, Roughness 512² q89; Hashes und Credits aktualisiert. Rindenkarten bleiben für den folgenden Baum-Commit.
+- **Belege:** _work/realismus/dorf-b/build.log; scripts/dorf-pbr.py.
+
+### 046 · 2026-12-01 04:08 CET · Realismus: Fichtenzweige, Rinde und Weihnachtsbaum
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 032b
+- **Ergebnis:** Wald und Weihnachtsbaum nutzen gedrehte, gezackte Zweig-Etagen; Schneeauflage, Stamm-PBR, Kugeln und Spitze. Wald bleibt instanziert. Augenhöhe 2/10; Schichtstruktur wird erkannt, Nadeldetail bleibt vereinfacht.
+- **Belege:** _work/realismus/dorf-b/Tannen-{Augenhoehe,Wald}.png; keine Browserfehler.
+
+### 047 · 2026-12-01 04:10 CET · Realismus: Nachthimmel ohne Verlust des Kuppelfensters
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 032b
+- **Ergebnis:** Sternenband am Horizont mit Mond und Halo in Richtung des Hauptlichts; steilere Sicht bleibt der Zimmer-Cubemap vorbehalten. Kein zusätzlicher Draw Call.
+- **Belege:** _work/realismus/dorf-b/Final-{Mond,Kuppel,Augenhoehe}.png.
+
+### 048 · 2026-12-01 04:23 CET · Realismus: Endabnahme Dorf Etappe B
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 032b
+- **Ergebnis:** Vergleichsfrage 3/10 vor und nach 032b, alternative Bewertung 2/10. Mond, Sterne, gerichtete Schatten, Zweige und Fenster im Kuppelblick sichtbar; Schreibtisch/Kerze im finalen Winkel nicht eindeutig belegt. Dunst-A/B p2–p98 10–218 / 9–219 bei .34/0. Build 8.757.222 Bytes; FX-Spitze 178, Dorf 84/132/132. e2e, gameplay-m2, npc und FX Exit 0; im ersten FX-Lauf Echtzeit-Timeout am Feuerwerksauslauf, im zweiten mit 60 s unveränderter Auslauf-Assertion grün. Starterfassung jeweils Last unter 12. Preview per PID beendet; Port frei.
+- **Belege:** _work/realismus/dorf-b/{bildanalyse.md,e2e.log,gameplay-m2.log,npc.log,fx.log,fx-erster-lauf.log,fog.log,server-cleanup.log}.
