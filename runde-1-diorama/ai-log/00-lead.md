@@ -1429,3 +1429,31 @@ Format und Regeln: `ai-log/README.md`.
   - Phase 2 startet parallel zu Phase 1, Runde 3: keine Datei-Überschneidung (fx: `finish.ts`/`desk.ts`; realismus: `cabin/*`; audio: `src/audio/*`)
   - Flag `transition` geht nur bei grüner Abnahme auf an
   - Last ca. 28, deshalb in allen Briefings zuerst Code, Tests später
+
+### 078 · 2026-12-01 17:45 CET · 057 Tannen optisch ✅, Technik offen → Restnachweis + 055b Material R3
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 9df0778c (schneekugel-world)
+- **Ergebnis:**
+  - Commits:
+    - `3143a0f` dichter und grüner
+    - `d6bbb14` Breite/Höhe ca. 0,40
+    - `203f6e4` Schneepolster sichtbar
+    - `b6a4a06` Nachweis
+  - Kronen grün:
+    - Wald 32 → **91 %**
+    - Hain 29 → **95 %**
+    - Fenster 27 → **97 %**
+  - Grau/Weiß 17–18 → 2–6 %
+  - Dreiecke halbiert, da breitere Zweige weniger Segmente brauchen; Draw Calls auf allen Kameras gleich
+  - Hero-Baum pixelgleich
+  - Paarvergleich gpt-4o mit Gegenprobe: beide Male neu besser („lebendiger, fülliger“)
+  - **Lead-Bildcheck** (gpt-4o, `final/wald-nah.png`, `final/r9-dorf.png`): „dense and green, visible snow, no artifacts“, Schnee also nicht verloren
+  - Offen:
+    - `fx.mjs` Exit 1 (`__SHIPIT__` undefined bei `fxInfo`, Zeile 130), vermutlich Reload unter Last 29
+    - gameplay-m2 und fps-gpu wegen Last nicht gelaufen
+- **Entscheidung/Notiz:**
+  - Noch kein Merge, erst Restnachweis
+  - Folgeauftrag 8e55cdca an denselben Spezialisten:
+    - Teil 1: Restnachweis Tannen
+    - Teil 2: 055b Hütte Material R3 auf neuem Branch `r1/world/huette-material-r3`
+  - Hinweis an world: Layer 1 für neue Schattenwerfer, Draw Calls ≤ 240
