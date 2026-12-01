@@ -5,7 +5,7 @@ import { createMoteBatch } from './motes';
 
 export function createAmbientFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, anchors: Record<string, Vector3>) {
   const { deskRoot, villageRoot, interiorsRoot, state, events, player, layout } = ctx;
-  const steam = createMoteBatch(ctx, deskRoot, 'fx-cocoa-steam', 28);
+  const steam = createMoteBatch(ctx, deskRoot, 'fx-cocoa-steam', 36);
   const scent = createMoteBatch(ctx, interiorsRoot, 'fx-bakery-scent', 36);
   const sparks = createMoteBatch(ctx, villageRoot, 'fx-sleigh-sparks', 192, true);
   const bursts = createMoteBatch(ctx, villageRoot, 'fx-interaction-particles', 160);
@@ -14,7 +14,7 @@ export function createAmbientFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, 
   const cocoa = deskAnchors.cocoa ?? new Vector3(.283, .875, .154);
   const oven = anchors['oven:bakery'] ?? new Vector3(layout.INTERIORS.bakery.x, layout.INTERIOR_Y, layout.INTERIORS.bakery.z - 3);
   let trailIndex = 0, emittedHooves = 0;
-  let bakery = false, cupClock = 0, ovenClock = 0, trailClock = 0, flightAge = 0;
+  let bakery = false, cupClock = 0, dustClock = .2, ovenClock = 0, trailClock = 0, flightAge = 0;
   const rand = (span: number) => (Math.random() - .5) * span;
   const off = [
     events.on('location:change', ({ location }) => { bakery = location === 'bakery'; if (!bakery) scent.clear(); }),
@@ -41,6 +41,11 @@ export function createAmbientFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, 
         cupClock -= .16;
         pos.set(cocoa.x + rand(.026), cocoa.y + .012, cocoa.z + rand(.023));
         steam.spawn(pos, .013 + rand(.018), .045 + rand(.02), rand(.014), 2, .029, .28, 0);
+      }
+      if (state.current === 'desk' && (dustClock += dt) >= .185) {
+        dustClock %= .185;
+        pos.set(.211 + rand(.15), .861 + Math.random() * .15, .051 + rand(.14));
+        steam.spawn(pos, rand(.023), .014 + rand(.011), rand(.014), 2.8 + rand(1.3), .0026 + Math.random() * .0035, .37, 5);
       }
       if (bakery && state.current === 'interior' && (ovenClock += dt) >= .12) {
         ovenClock -= .12;

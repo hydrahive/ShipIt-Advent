@@ -286,6 +286,7 @@ function props(root: T.Group) {
   const core = part(root, ball(.005), new T.MeshBasicMaterial({ color: 0xffeeba }), candle.x, TABLE + .103, candle.z + .002);
   core.scale.set(.73, 1.8, .70);
   const spark = new T.PointLight(0xffa45d, .035 * DESK_SCALE ** 2, .40 * DESK_SCALE, 2);
+  spark.name = 'desk-candle-light';
   spark.position.set(candle.x, TABLE + .119, candle.z); root.add(spark);
   const warm = new T.PointLight(0xffcc92, .21 * DESK_SCALE ** 2, .92 * DESK_SCALE, 2);
   warm.position.set(lampX, TABLE + .193, lampZ); root.add(warm);

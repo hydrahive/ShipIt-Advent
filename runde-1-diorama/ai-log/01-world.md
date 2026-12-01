@@ -452,3 +452,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 039
 - **Ergebnis:** Walnuss-Normalen und gefilterte Poren, glattere Vorhangfalten und prozeduraler Lampenschirm. Reservierten GLSL-Bezeichner im Browser gefunden und korrigiert. 174 Calls, Gemini 5, GPT-4o 6.
 - **Belege:** _work/r9/039-schritt2-material/.
+
+### 066 · 2026-12-01 04:57 CET · Realismus: Flackerndes Glaslicht und Partikel
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 039
+- **Ergebnis:** Glasreflex nimmt Position und Flackern der vorhandenen Kerzenleuchte auf; feine Staubpunkte teilen die Dampf-Geometrie. Schrittaufnahme 174 Calls, Gemini 6, GPT-4o 6.
+- **Belege:** _work/r9/039-schritt3-kerze/.
