@@ -84,7 +84,9 @@ export function createSnow(ctx: Ctx) {
         // A fast upward current lifts a fraction of the cloud, then releases it
         // to gravity. The local ceiling prevents a flat sheet at the apex.
         const top = ceilingAt(f.x, f.z);
-        f.lift = Math.max(0, top - f.y) * (.58 + .41 * random()) * Math.min(1, impulse);
+        const fraction = .58 + .41 * random();
+        const nearAxis = f.x ** 2 + f.z ** 2 < (.23 * radius) ** 2;
+        f.lift = Math.max(0, top - f.y) * (nearAxis ? .99 : fraction) * Math.min(1, impulse);
         f.vy = 0;
       }
       f.settled = false;

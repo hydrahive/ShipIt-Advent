@@ -368,3 +368,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Standard an, Flag aus mit alter Physik und unverändertem Dorf-Rieseln.
 - **Ergebnis:** Schüttelhub, Außen-Rieseln und veränderte Wiederanlauf-/Sinkregeln sind gemeinsam geschaltet. Test und Aufnahmeskript unterscheiden beide Modi.
 - **Belege:** src/fx/snow.ts; src/config/features.ts; tests/fx.mjs
+
+### 051 · 2026-12-01 19:35 CET · Schüttelspitze auch auf Niedrig stabilisiert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** FX-Höhenprüfung nach wiederholtem Schütteln auf Niedrig.
+- **Ergebnis:** Der erste Browserlauf erreichte die Höhenassertion nicht. Wenige Flocken nahe der Achse nehmen nun den maximalen lokalen Hub unabhängig vom Zufallswert; übrige Verteilung und Aus-Pfad unverändert.
+- **Belege:** _work/kugel-leben/abschluss/fx.log; src/fx/snow.ts
