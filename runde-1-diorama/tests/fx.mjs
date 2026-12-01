@@ -164,7 +164,10 @@ try {
   await matrix('Finale');
   await quality('low');
   await wait(() => (window.__SHIPIT_AUDIO__?.['music:finale'] ?? 0) > 0);
-  await wait(() => window.__SHIPIT__.fxInfo().finale && window.__SHIPIT__.fxInfo().fireworks === 0);
+  // Finale-Age läuft in gedeckelter Simulationszeit; SwiftShader kann bei Last
+  // deutlich länger als 25 s Echtzeit benötigen. Die Auslauf-Assertion bleibt.
+  await page.waitForFunction(() => window.__SHIPIT__.fxInfo().finale && window.__SHIPIT__.fxInfo().fireworks === 0,
+    null, { timeout: 60000 });
   console.log('Audio: Finale-Musik angefordert');
   assert.deepEqual(errors, []);
   console.log('FX OK · keine Konsolen-, Seiten- oder HTTP-Fehler');

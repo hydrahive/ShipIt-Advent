@@ -328,3 +328,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 032b
 - **Ergebnis:** Sternenband am Horizont mit Mond und Halo in Richtung des Hauptlichts; steilere Sicht bleibt der Zimmer-Cubemap vorbehalten. Kein zusätzlicher Draw Call.
 - **Belege:** _work/realismus/dorf-b/Final-{Mond,Kuppel,Augenhoehe}.png.
+
+### 048 · 2026-12-01 04:23 CET · Realismus: Endabnahme Dorf Etappe B
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 032b
+- **Ergebnis:** Vergleichsfrage 3/10 vor und nach 032b, alternative Bewertung 2/10. Mond, Sterne, gerichtete Schatten, Zweige und Fenster im Kuppelblick sichtbar; Schreibtisch/Kerze im finalen Winkel nicht eindeutig belegt. Dunst-A/B p2–p98 10–218 / 9–219 bei .34/0. Build 8.757.222 Bytes; FX-Spitze 178, Dorf 84/132/132. e2e, gameplay-m2, npc und FX Exit 0; im ersten FX-Lauf Echtzeit-Timeout am Feuerwerksauslauf, im zweiten mit 60 s unveränderter Auslauf-Assertion grün. Starterfassung jeweils Last unter 12. Preview per PID beendet; Port frei.
+- **Belege:** _work/realismus/dorf-b/{bildanalyse.md,e2e.log,gameplay-m2.log,npc.log,fx.log,fx-erster-lauf.log,fog.log,server-cleanup.log}.
