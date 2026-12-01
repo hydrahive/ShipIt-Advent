@@ -1097,3 +1097,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Erster Messlauf: Hütte 229→235 Calls, obwohl nur drei Meshes ergänzt
 - **Ergebnis:** Glas rendert die Miniaturszene ein zweites Mal. Darum alle drei Objekte in einem dynamischen Batch zusammenfassen, mit expliziter Emissionsmaske nur für das Laternenglas. A/B-Bildprobe wartet jetzt auf den ersten Frame mit Draw Calls.
 - **Belege:** _work/kugelform/065-n26/erster-stand/{bilder.log,messung.json}
+
+### 159 · 2026-12-01 19:40 CET · Realismus: Figurenlicht ohne Studio-PMREM
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Figurenlicht und Lichtfall im Dorf
+- **Ergebnis:** GLB-JSON geprüft: elf Modelle mit Metallfaktor 0, ohne Metallmap oder Klarlack. Schreibtisch-Umgebung wurde bisher auch im Dorf verwendet und pro Figurmaterial übernommen. Einmalige schwache Nacht-PMREM nur hinter dorfLook; Innenräume und Glasaufnahme behalten ihre alte Umgebung.
+- **Belege:** _work/figuren-aussen/materialien.txt; app.ts, nightEnvironment.ts; Build.
