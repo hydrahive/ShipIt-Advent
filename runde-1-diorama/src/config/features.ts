@@ -4,6 +4,7 @@
 export const FEATURES = {
   // MUST
   desk: true,
+  cabin: false, // Phase 1: Sitzkamera und Interaktion, aktivierbar mit ?ff=cabin:1
   shake: true,
   flyin: true,
   village: true,

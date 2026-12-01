@@ -6,6 +6,7 @@ import { createAudio } from '../audio';
 import { applyFeatureOverrides, FEATURES } from '../config/features';
 import * as layout from '../config/layout';
 import { createFx } from '../fx';
+import { createCabinCamera } from '../gameplay/cabin-camera';
 import { createDesk } from '../gameplay/desk';
 import { createHouses } from '../gameplay/houses';
 import { createPlayer } from '../gameplay/player';
@@ -99,7 +100,8 @@ export function createApp(parent: HTMLElement) {
   villageRoot.add(village.root);
   for (const collider of village.colliders ?? []) collision.add(collider, 'village');
   const walker = createPlayer(ctx);
-  const flight = createDesk(ctx, pivot, walker.cameraPose);
+  const cabinCamera = FEATURES.cabin && FEATURES.desk ? createCabinCamera(ctx, deskRoot, desk.anchors!.globeCenter) : undefined;
+  const flight = createDesk(ctx, pivot, walker.cameraPose, cabinCamera);
   const houses = createHouses(ctx, village, buildInteriors(quality.level), walker.place);
   const sleigh = createSleigh(ctx, village, walker.place);
   const presents = createPresents(ctx, houses.anchors);

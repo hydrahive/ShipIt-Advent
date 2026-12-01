@@ -204,3 +204,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 045a: Weltgerüst
 - **Ergebnis:** R9 und Medienaufnahmen transformieren Posen in den neuen Präsentationsrahmen. R9 belegt Einflug und H5; E2E misst den Kuppelabstand am Layout. Leeres Vorland erhält gröbere Terrain-Ringe bei gleichbleibendem Detailabstand im Dorfkern. Zwei GPU-Läufe bleiben fehlerfrei, der zweite liefert Mittel 103,3/104,1/101,3 FPS; die Ringzahl allein erklärt das verfehlte 150-FPS-Ziel nicht.
 - **Belege:** npm run build und r9-shots.mjs grün; GPU-Protokoll _work/weltgeruest/fps-gpu.log.
+
+### 030 · 2026-12-01 15:38 CET · Hütten-Kamera Phase 1 begonnen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Briefing 052 und Schnittstelle von 051 gelesen.
+- **Ergebnis:** Zweig von 058cfb0; cabin bleibt standardmäßig aus. Test gegen Stub, keine Änderung an der parallelen Hütte.
+- **Belege:** Worktree _wt/r1-engine-huette-kamera.
+
+### 031 · 2026-12-01 15:38 CET · Sitzkamera und CabinApi
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 052: Hütten-Kamera
+- **Ergebnis:** Gedämpftes Pointer-Drag für Maus und Touch mit 360° Yaw, Pitch −55°/+35°, Atembewegung und Klickschwelle. Die Sitzpose ist 1,15 m über Boden und 0,55 m vor der Kugel; Rückflug endet dort. Alter Orbit bleibt der Standard.
+- **Belege:** npm run typecheck grün.
