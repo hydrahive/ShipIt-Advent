@@ -61,7 +61,11 @@ vorliegt (Datei:Zeile, Befehl + Ausgabe, Screenshot-Pfad).
 - **H6** Sound-Feinschliff, Bloom/Vignette, Fußspuren, Q-Beben.
 
 ### COULD
-- **C1** Rodeln · **C2** Flug-Parcours · **C3** Mobile-Touch · **C4** Outro zurück zum Schreibtisch · **C5** 12 Sterne sammeln.
+- **C1** Rodeln
+- **C2** Flug-Parcours
+- **C3** Mobile-Touch
+- **C4** Outro zurück zum Schreibtisch
+- **C5** 12 Sterne sammeln
 
 ### Lieferung
 - **L1** README.md (Steuerung, Build, Deploy, Credits-Verweis), CREDITS.md vollständig mit Lizenzen.
