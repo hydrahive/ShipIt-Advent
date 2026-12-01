@@ -619,3 +619,30 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 045b
 - **Ergebnis:** 14 Häuser, ca. 36.644 m² nominaler Laufradius, echte Brückenquerung bis x=-80; Dorf 112 auf Mittel (+11 zum Briefing), GPU auf Mittel 127,9/139,7/132,6 FPS ohne Fehler. Fünf Suiten grün, FX scheitert zunächst am Feuerwerks-Timeout und beim Retry an der 25-Prozent-Flockengrenze (225/900). Übersicht bevorzugt Nachher in beiden Richtungen, Frontal inkonsistent; MiniMax nicht freigeschaltet. Alle eigenen Ports frei.
 - **Belege:** _work/landschaft/{paarvergleich.md,bridge.log,tests.log,fx.log,fx-repeat.log,gpu.log,server-cleanup.log}.
+### 083 · 2026-12-01 14:22 CET · Realismus: Dorf erhält dekorative Laufwege
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 048 auf 0a00ce3; unterwegs ohne neue GLBs
+- **Ergebnis:** 8 Spaziergänger, 3 Rehe, 2 Zugrentiere und 3 Rodelkinder plus Wagen; keine Interaktables oder Questanker. Dekorative Wege im Kern und Waldrand.
+- **Belege:** src/npc/villageLife.ts; src/config/layout.ts
+
+### 084 · 2026-12-01 14:22 CET · Realismus: Rauch aus registrierten Schornsteinen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 048 Schritt 2, ein Points-Batch für alle chimney:-Anker
+- **Ergebnis:** Sanft driftender graublauer Rauch, bereits am Schreibtisch aktiv. Erweiterungsring braucht nur weitere chimney:-Anker, keine separate Emitter-Logik.
+- **Belege:** src/fx/{ambient,motes}.ts
+
+### 085 · 2026-12-01 14:23 CET · Realismus: Animierte Schreibtisch-Fernstufe
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js GLSL
+- **Prompt/Auftrag:** 048 Schritt 3
+- **Ergebnis:** Acht laufende Bewohner als farbige Instanzen mit Beinschwung, Wechsel auf Detailmodelle unter 2,5 Kugelradien. Spieler-, NPC- und Questlogik bleiben unberührt.
+- **Belege:** src/npc/lifeMiniature.ts und src/core/app.ts
+
+### 086 · 2026-12-01 14:47 CET · Realismus: Dorfleben und Fernstufe im Spiel gemessen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, NVIDIA ANGLE/Vulkan, GPT-4o
+- **Prompt/Auftrag:** 048 · 0c562cf, 4e05e43, 3e047be
+- **Ergebnis:** Debug über 3 s: 17 bewegte Entitäten, davon 16 Personen/Tiere; in der Hierarchie sichtbar. 6 chimney:-Anker, ein Rauchbatch mit 72 Partikeln in der Probe, Fenster in der Bildanalyse bestätigt. Schreibtisch 8 bewegte Proxy-Instanzen, 171–179 Calls; GPT-4o erkennt die Figuren im Zoom nicht, G4 bleibt offen. GPU Mittel 126,3/135,7/146 FPS, keine Link-/Konsolenfehler. E2E, NPC, Gameplay-M2, Schlitten und Audio grün; FX zweimal Timeout beim Abklingen des Feuerwerks nach vollständiger Messmatrix. Build und Typcheck grün, dist 11.149.996 Byte; keine neuen GLBs. Preview 18260 per PID beendet; Prüfports frei.
+- **Belege:** _work/leben/{proof,detail,gpu,fx-erster,fx-letzter,e2e,npc,gameplay-m2,sleigh-letzter,audio-final}.log; bildanalyse.txt, Dorf.png, Pferdeschlitten-nah.png, Schreibtisch-Kugel-Vergleich.png

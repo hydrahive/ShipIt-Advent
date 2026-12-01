@@ -1,3 +1,4 @@
+import { createVillageLife } from '../npc/villageLife';
 import { followMoon } from '../world/moon';
 import { studyEnvironment } from '../world/studyEnvironment';
 import { NeutralToneMapping, SRGBColorSpace, Color, DirectionalLight, Group, HemisphereLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
@@ -103,6 +104,7 @@ export function createApp(parent: HTMLElement) {
   const sleigh = createSleigh(ctx, village, walker.place);
   const presents = createPresents(ctx, houses.anchors);
   const npcs = createNpcs(ctx, houses.anchors);
+  const life = createVillageLife(ctx);
   const fx = createFx(ctx, desk.anchors ?? {}, houses.anchors);
   const manualClock = debug && new URLSearchParams(location.search).has('manualClock');
   let virtualMs = 0;
@@ -115,6 +117,7 @@ export function createApp(parent: HTMLElement) {
     } : undefined,
   });
   if (debug) Object.assign(Reflect.get(window, '__SHIPIT__'), {
+    villageLife: life.debug,
     emitSnowballHit(targetId: string) {
       const position = houses.anchors[targetId];
       if (!targetId.startsWith('npc:') || !position) return false;
@@ -137,8 +140,8 @@ export function createApp(parent: HTMLElement) {
   events.on('state:change', ({ to, from }) => {
     if (to === 'desk' || to === 'flyout') deskLook();
     if (to === 'village' || to === 'interior' || to === 'sleigh' || to === 'finale') villageLook();
-    if (to === 'desk') miniDetail(false);
-    if (to === 'village' || to === 'interior' || to === 'sleigh' || to === 'finale') miniDetail(true);
+    if (to === 'desk') { miniDetail(false); life.setDistant(true); }
+    if (to === 'village' || to === 'interior' || to === 'sleigh' || to === 'finale') { miniDetail(true); life.setDistant(false); }
     const location = to === 'pause' ? from : to;
     const inside = location === 'interior';
     interiorsRoot.visible = inside; pivot.visible = villageRoot.visible = !inside; deskRoot.visible = !inside && FEATURES.desk;
@@ -174,6 +177,7 @@ export function createApp(parent: HTMLElement) {
     if (state.current === 'flyin' || state.current === 'flyout') {
       const d = camera.position.distanceTo(globeCenter);
       miniDetail(d < layout.GLOBE_RADIUS * 1.6);
+      life.setDistant(d >= layout.GLOBE_RADIUS * 2.5);
       // weiche Lichtüberblendung Schreibtisch → Dorf zwischen 2,5 R und 0,8 R Kameraabstand (Lead #033)
       const k = Math.min(1, Math.max(0, (layout.GLOBE_RADIUS * 2.5 - d) / (layout.GLOBE_RADIUS * 1.7)));
       hemi.intensity = 1.8 * (1 - k); light.intensity = 2.4 * (1 - k);
@@ -184,6 +188,7 @@ export function createApp(parent: HTMLElement) {
     sleigh.update(dt, ms / 1000);
     presents.update(dt, ms / 1000);
     npcs.update(dt, ms / 1000);
+    life.update(dt, ms / 1000);
     if (input.pressed('interact')) interact.trigger();
     houses.lateUpdate(dt, ms / 1000);
     const nearest = interact.nearest();

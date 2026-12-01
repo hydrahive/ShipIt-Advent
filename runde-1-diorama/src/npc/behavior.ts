@@ -3,11 +3,11 @@ import type { buildCharacter } from '../world';
 
 export type Character = ReturnType<typeof buildCharacter>;
 
-export function createBehavior(character: Character, spot: Vector3, waypoints: Vector3[] = []) {
+export function createBehavior(character: Character, spot: Vector3, waypoints: Vector3[] = [], options?: { ambient: boolean; speed: number }) {
   const { root } = character;
   root.position.copy(spot);
   let next = 0;
-  let rest = 2;
+  let rest = options?.ambient ? 0 : 2;
   let reactUntil = 0;
   let running = false;
   const direction = new Vector3(), gaze = new Vector3();
@@ -34,9 +34,10 @@ export function createBehavior(character: Character, spot: Vector3, waypoints: V
       }
       else if (target && !talking && !singing && (rest -= dt) <= 0) {
         direction.copy(target).sub(root.position);
+        if (options?.ambient) direction.y = 0;
         const distance = direction.length();
-        if (distance < .02) { next = (next + 1) % waypoints.length; rest = 2.2; }
-        else { root.position.addScaledVector(direction, Math.min(1, dt * .7 / distance)); mode = 'walk'; }
+        if (distance < .02) { next = (next + 1) % waypoints.length; rest = options?.ambient ? 0 : 2.2; }
+        else { root.position.addScaledVector(direction, Math.min(1, dt * (options?.speed ?? .7) / distance)); mode = 'walk'; }
       } else direction.set(0, 0, 0);
       if (Math.hypot(direction.x, direction.z) > .05) {
         const yaw = Math.atan2(direction.x, direction.z);
