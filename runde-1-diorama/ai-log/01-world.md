@@ -120,3 +120,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 026 / R2 R5 · klare Flüssigkeit, Fresnel, Reflexe, AgX
 - **Ergebnis:** Ein transmissives Material mit Glas-Fresnel (IOR 1,5), effektiver kurzer Brechungsstrecke und schwacher blaugrüner Absorption statt zwei verschachtelter transmissiver Meshes (Three.js sähe die innere Schicht im Transmission-Target nicht). HDR-Studie mit Fensterscheiben, Lampe, Kerze und weichem Bounce; keine Fremdaufnahme. Low und Innenkamera fahren ohne Transmissionspass.
 - **Belege:** src/world/{globe,studyEnvironment}.ts; src/core/app.ts Renderer/Umgebung; npm run typecheck.
+
+### 018 · 2026-12-01 02:22 CET · Realismus: Kontaktschatten, Schreibtisch und Luftperspektive
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, google/gemini-3-pro-image-preview, ffmpeg
+- **Prompt/Auftrag:** 026 / R2 R5 · Materialdetails und atmosphärische Staffelung
+- **Ergebnis:** Analytische Kontakt-AO im opaken Material unter Sockel und Requisiten; PBR-Holzdielen, Stoffrelief und glasierte Keramik. Lichter mit quadratischem Falloff in skalierten Dorfeinheiten. Generierter Dämmerungsblick statt Papierfenster. Höhenabhängiger Dunst nur auf dem Dorf. Die erste Sichtprüfung zeigte zu wenig Glasreflexion und einen scheinbaren Spalt; stärkerer Fresnel-Reflex und kürzerer Brechungsweg am Sockel. Typfehler der Texturfarbraum-Signatur aus der Vorstufe korrigiert.
+- **Belege:** src/world/{desk,walnut,globe,foundation,villageAtmosphere}.ts; public/textures/realismus/window-winter.webp; CREDITS.md.

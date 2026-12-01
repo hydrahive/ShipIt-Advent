@@ -36,8 +36,8 @@ export function foundation(rim: readonly number[]) {
     ` + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       vec3 p = bedrockPos;
       float coarse = rockNoise(p*.21), fine = rockNoise(p*2.7);
-      float level = p.y + (coarse-.5)*8.;
-      float seams = smoothstep(.28,.65,rockNoise(vec3(p.x*.19,level*.77,p.z*.19)));
+      float level = p.y + (coarse-.5)*4. + (fine-.5)*.8;
+      float seams = smoothstep(.26,.69,rockNoise(vec3(p.x*.68,level*.92,p.z*.68)));
       vec3 stone = mix(vec3(.067,.059,.054),vec3(.23,.213,.193),.57*seams+.43*fine);
       vec3 earth = mix(vec3(.075,.042,.024),vec3(.20,.126,.079),.55*coarse+.45*fine);
       vec3 strata = mix(stone,earth,smoothstep(-22.,-18.,level)*(1.-smoothstep(-10.,-7.,level)));

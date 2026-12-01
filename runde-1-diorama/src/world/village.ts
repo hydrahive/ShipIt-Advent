@@ -6,6 +6,7 @@ import { FEATURES } from '../config/features';
 import { ball, box, Cutouts, cylinder, felt, part, pose, seed, stamp } from './craft';
 import { house } from './houses';
 import { foundation } from './foundation';
+import { villageAtmosphere } from './villageAtmosphere';
 
 // State-dependent fog belongs to the engine: a global Scene.fog would swallow the desk.
 export const villageFog = { color: 0x899fbe, near: 24, far: 167 } as const;
@@ -245,6 +246,7 @@ export function buildVillage(q: Quality): Built {
     colliders.push({ type: 'cylinder', x: h.x, z: h.z, r: 4, yMin: 0, yMax: h.id === 'chapel' ? 11.4 : 7 });
   }
   scenery(root, colliders);
+  villageAtmosphere(root);
   const moon = new T.DirectionalLight(0xc8dcff, 1.65);
   moon.name = 'village-moon'; moon.position.set(-37, 52, -28);
   moon.castShadow = q !== 'low';
