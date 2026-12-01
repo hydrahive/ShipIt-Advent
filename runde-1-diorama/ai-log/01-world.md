@@ -113,3 +113,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 027 · Rentier in Profilansicht, 12000 Ziel-Dreiecke, 2,46 m
 - **Ergebnis:** Profil zeigt vier Beine und Schnauze rechts. -90° Ausrichtung bringt Blick auf +z. Zwei isolierte Bodenfragmente durch Komponentenauswahl entfernt. Vier Instanzen teilen Geometrie/Textur; Holz, dunkle Lederriemen und Metallbeschläge am Schlitten. Sitz und Spur-Anker bleiben.
 - **Belege:** public/models/reindeer.glb, roh 11941 Dreiecke, 168812 Byte; _work/realismus/figuren/reindeer-probe-*.png; tsc grün
+
+### 017 · 2026-12-01 02:33 CET · Realismus: Bewohner-Fabrik und erste taugliche Modelle
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, google/gemini-3-pro-image-preview, ComfyUI (good), glb-probe, analyze_image
+- **Prompt/Auftrag:** 027 · Bewohner sieben Typen, zwei Kinder-Referenzen
+- **Ergebnis:** Werkstattgehilfe und Kind B vollständig rekonstruiert und eingebunden. Erstläufe von Bäckerin, Kind A, Schneemann ergeben unvollständige Netze (962, 436, 901 Dreiecke); Probe-Render bestätigt kaputte Silhouetten. Erneute Referenzen in ¾-Ansicht und stärkerer Trennung zum Hintergrund. Nur geprüfte Assets ausgeliefert; unbrauchbare bleiben in _work.
+- **Belege:** src/world/character.ts, ai-log/prompts/027-figuren-referenzen.txt; _work/realismus/figuren/*-probe-0.png; tsc grün

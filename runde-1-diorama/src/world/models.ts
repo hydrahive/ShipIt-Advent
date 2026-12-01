@@ -5,6 +5,8 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 type ModelSpec = { height: number; yaw?: number; centerX?: number; largestComponent?: boolean };
 const specs = {
   santa: { height: 1.8 },
+  elf: { height: 1.62 },
+  'child-b': { height: 1.38 },
   reindeer: { height: 2.46, yaw: -Math.PI / 2, largestComponent: true },
 } satisfies Record<string, ModelSpec>;
 export type WorldModel = keyof typeof specs;

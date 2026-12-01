@@ -1,6 +1,7 @@
 import * as T from 'three';
 import type { Built } from '../core/types';
 import { ball, box, Cutouts, cylinder, pose } from './craft';
+import { attachWorldModel, type WorldModel } from './models';
 import { dowel, reindeer } from './reindeer';
 
 type Kind = 'child' | 'baker' | 'elf' | 'snowman' | 'singer' | 'reindeer' | 'villager';
@@ -77,10 +78,7 @@ function snowman(): Character & { controls: NoseControl } {
   } };
 }
 
-/** Füße bei y=0, Gesicht +z. Jeder Bogen aus Filz/Pappe wird pro Gelenk gebündelt. */
-export function buildCharacter(kind: 'snowman'): Character & { controls: NoseControl };
-export function buildCharacter(kind: Kind): Character;
-export function buildCharacter(kind: Kind): Character {
+function buildLegacyCharacter(kind: Kind): Character {
   if (kind === 'snowman') return snowman();
   if (kind === 'reindeer') {
     const deer = reindeer();
@@ -186,4 +184,22 @@ export function buildCharacter(kind: Kind): Character {
   }
   animate('idle', 0);
   return { root, animate };
+}
+
+const figureModels: Partial<Record<Kind, WorldModel>> = { child: 'child-b', elf: 'elf', reindeer: 'reindeer' };
+
+/** Füße bei y=0, Gesicht +z. Ohne geladenes Modell bleibt die Ersatzfigur aktiv. */
+export function buildCharacter(kind: 'snowman'): Character & { controls: NoseControl };
+export function buildCharacter(kind: 'child', variant?: 'a' | 'b'): Character;
+export function buildCharacter(kind: Kind): Character;
+export function buildCharacter(kind: Kind, _variant?: 'a' | 'b'): Character {
+  const fallback = buildLegacyCharacter(kind);
+  const root = new T.Group(); root.name = `character:${kind}`;
+  fallback.root.name = `fallback:${kind}`; root.add(fallback.root);
+  const id = figureModels[kind];
+  if (id) attachWorldModel(id, root, group => {
+    if (kind === 'reindeer') group.scale.setScalar(.81);
+    fallback.root.visible = false;
+  });
+  return { root, controls: fallback.controls, animate(mode, t) { fallback.animate(mode, t); } };
 }
