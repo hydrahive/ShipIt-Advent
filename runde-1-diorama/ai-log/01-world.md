@@ -78,3 +78,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 017 · Lead-Sichtprüfung: wärmere Häuser, Watte-Schnee, Mond/Sterne im Zimmerfenster
 - **Ergebnis:** Fenster strahlen über ihr Material statt neue Lichtquellen. Nahtloses prozedurales Bodenrelief ohne geänderte Kollisionshöhe oder zusätzlichen Draw Call. Fenstermond als warme Sichel und sichtbare gestanzte Sternkreuze.
 - **Belege:** src/world/{houses,village,desk}.ts; npm run typecheck und npm run build grün.
+
+### 012 · 2026-12-01 02:03 CET · Sichtprüfung: lesbarer Backofen und Figuren
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, analyze_image
+- **Prompt/Auftrag:** 017 · Sichtprüfung der vier Räume, des Gespanns und der NPC-Reihe
+- **Ergebnis:** Erste Sichtprüfung: Bäckerin von Theke verdeckt, Backkammer wirkte wie Kamin, Sessel und Grammophon außerhalb des Bilds. Bäckerin an freie Thekenseite verschoben, Backkammer mit Gussrahmen und Broten versehen, Zimtsterne geformt; Weitwinkel der Wohnstube erweitert. Nachsichtprüfung bestätigt Lesbarkeit; keine neue Lichtquelle.
+- **Belege:** src/world/interiors.ts; _work/world/017/{Baeckerei,Wohnstube,Werkstatt,Kapelle,Schlitten-nah,Figurenreihe}.png
+
+### 013 · 2026-12-01 02:03 CET · Abschluss: Renderbudget und Integrationsprobe
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Vite, tsc, Playwright/Chromium
+- **Prompt/Auftrag:** 017 · T5 W3 W4 W5; Etappen 3b49e2e, 6ebc7a5, db0f1a4, a262d59, 7ee2e8d; Sichtkorrektur in diesem Commit
+- **Ergebnis:** Branch-Build grün; 45 World-Ansichten bei drei Qualitätsstufen, maximal 270 Draw Calls (Low 130), max. vier Punktlichter in der Szene bzw. eins je Raum. Nur für die Integrationsprobe Main 3e71a45 in ignorierten Arbeitsordner exportiert und World-Dateien darüber kopiert: unveränderter E2E und Variante mit Werkstatt, Kapelle und Strg erfolgreich. Gameplay-Snapshot verwendet bei Aktivitäten weiterhin Graybox-Props und platziert drei sprechende Figuren draußen. setFire/setTreeLights/setActiveRoom, Prop-Wechsel und Innen-NPC-Hooks bleiben zur Übergabe. Die Lead-Testseite 18104 wurde nicht verändert; eigene Vorschau auf 18207. Keine fremden Assets.
+- **Belege:** npm run typecheck && npm run build; _work/world/017/{renderer-info.json,capture.log,integration-build.log,integration-e2e.log,integration-extra.log}; http://127.0.0.1:18207/_work/world/ansichten.html

@@ -96,7 +96,7 @@ function flames(pieces: Cutouts, x: number, y: number, z: number, size: number) 
 
 function bakery(r: Room) {
   const { put: p, solid: g, block } = r;
-  r.anchor('oven', 0, -3); r.anchor('npc:baker', 2.3, -1.92);
+  r.anchor('oven', 0, -3); r.anchor('npc:baker', 1.27, -1.93);
   windowCard(r, 3.32, 2.53, -3.86);
   p(0x7b433d, 0, .12, -3.36, 2.26, .24, 1.13);
   p(0x9d5a48, 0, 1.77, -3.63, 2.03, .31, .68);
@@ -110,8 +110,17 @@ function bakery(r: Room) {
   for (const x of [-.91, .91]) for (let i = 0; i < 3; i++) p(i % 2 ? 0xb67256 : 0xba745e, x, .3 + i * .237, -3.46, .205, .222, .36);
   p(wood, 0, 2.04, -3.63, 2.28, .18, .73);
   p(0x6a4942, 0, 2.92, -3.73, .62, 1.6, .48);
+  // Backkammer mit gusseiserner Einfassung, heißem Backstein und sichtbaren Broten.
+  p(0x513f42, 0, .51, -3.38, 1.46, .10, .2);
+  for (const x of [-.688, .688]) p(0x46424a, x, .89, -3.32, .096, .82, .106);
+  for (let i = 0; i < 7; i++) {
+    const a = i * Math.PI / 6;
+    g.add(box(.325, .095, .09).rotateZ(a - Math.PI / 2), 0x46424a, .683 * Math.cos(a), 1.246 + .306 * Math.sin(a), -3.34);
+  }
+  p(0xc1895f, 0, .573, -3.47, 1.29, .046, .44);
+  for (const x of [-.39, .03, .44]) g.add(ball(1).scale(.174, .097, .143), 0xd69558, x, .64, -3.404);
   const coals = new Cutouts();
-  for (const x of [-.45, -.18, .1, .34]) flames(coals, x, .33, -3.37, .1);
+  coals.add(box(1.16, .061, .07), 0xf1a355, 0, .357, -3.37);
   coals.finish(r.root, lampMaterial());
   block(0, 1, -3.55, 2.25, 2, .9);
   // Mehltheke mit geriffelter Front und Verkaufsauslage.
@@ -124,11 +133,17 @@ function bakery(r: Room) {
     g.add(ball(1).scale(.31, .15, .16).rotateY(-.1), 0xd89556, x, y, z);
     for (const dx of [-.13, 0, .13]) g.add(box(.038, .025, .132).rotateY(.34), cream, x + dx, y + .133, z);
   };
+  const cookie = new T.Shape();
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6, radius = i % 2 ? .054 : .103;
+    if (!i) cookie.moveTo(radius, 0); else cookie.lineTo(radius * Math.cos(a), radius * Math.sin(a));
+  }
+  cookie.closePath();
   const tray = (x: number, y: number, z: number) => {
     p(0x5c5350, x, y, z, .91, .045, .49);
     for (let i = 0; i < 6; i++) {
       const cx = x + (i % 3 - 1) * .26, cz = z + (i < 3 ? -.112 : .112);
-      g.add(cylinder(.088, .09, .04, 8), 0xcc854e, cx, y + .039, cz);
+      g.add(new T.ExtrudeGeometry(cookie, { depth: .033, bevelEnabled: false }).rotateX(-Math.PI / 2).rotateY(i), 0xcc854e, cx, y + .024, cz);
       g.add(box(.085, .015, .034).rotateY(i), cream, cx, y + .065, cz);
     }
   };
