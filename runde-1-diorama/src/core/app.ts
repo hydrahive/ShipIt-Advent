@@ -1,0 +1,108 @@
+import { Color, DirectionalLight, Group, HemisphereLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
+import { createAudio } from '../audio';
+import { applyFeatureOverrides, FEATURES } from '../config/features';
+import * as layout from '../config/layout';
+import { createDesk } from '../gameplay/desk';
+import { createPlayer } from '../gameplay/player';
+import { createHud } from '../ui/hud';
+import { buildDesk, buildGlobe, buildVillage } from '../world';
+import { createCollision } from './collision';
+import { createDebug } from './debug';
+import { createEvents } from './events';
+import { createInput } from './input';
+import { createInteract } from './interact';
+import { createQuality } from './quality';
+import { createState } from './state';
+import type { Ctx, GameState, MusicTrack } from './types';
+
+const playing = (state: GameState) => state === 'village' || state === 'interior' || state === 'sleigh' || state === 'finale';
+
+export function createApp(parent: HTMLElement) {
+  applyFeatureOverrides();
+  const events = createEvents(), state = createState(events);
+  const renderer = new WebGLRenderer({ antialias: true });
+  parent.append(renderer.domElement);
+  const scene = new Scene(); scene.background = new Color(0x0b1424);
+  const camera = new PerspectiveCamera(layout.DESK_CAMERA.fov, innerWidth / innerHeight, 1.3, 3200);
+  camera.position.copy(layout.DESK_CAMERA.position);
+  const deskRoot = new Group(), villageRoot = new Group(), interiorsRoot = new Group();
+  const light = new DirectionalLight(0xffe6ce, 2.4); light.position.set(-15, 30, 20);
+  scene.add(deskRoot, villageRoot, interiorsRoot, new HemisphereLight(0xd2e4ff, 0xa59595, 1.8), light);
+  const quality = createQuality(renderer, events);
+  const collision = createCollision(), audio = createAudio();
+  const controls = createInput(renderer.domElement, () => { if (playing(state.current)) state.go('pause'); });
+  const { input } = controls;
+  const debug = new URLSearchParams(location.search).has('debug');
+  const player: Ctx['player'] = { position: new Vector3(), yaw: 0, object: null };
+  const interact = createInteract(player.position, events, () => playing(state.current));
+  let audioReady: Promise<void> | undefined;
+  let track: MusicTrack = 'desk';
+  function unlockAudio() {
+    if (audioReady || !FEATURES.music) return;
+    audioReady = audio.unlock().then(() => audio.music(track)).catch(() => { audioReady = undefined; });
+  }
+  function music() {
+    unlockAudio(); audio.setMuted(!audio.muted); events.emit('music:toggle', { muted: audio.muted });
+  }
+  const ui = createHud(parent, camera, {
+    start() { unlockAudio(); if (FEATURES.village && state.go('flyin') && !debug) input.lock(); },
+    shake() { unlockAudio(); if (FEATURES.shake) events.emit('shake', { strength: 1, source: 'button' }); },
+    music, quality: quality.set,
+    resume() { if (state.current === 'pause' && state.go(state.previous) && !debug) input.lock(); },
+    desk() { state.go('flyout'); },
+  });
+  parent.addEventListener('click', unlockAudio);
+  renderer.domElement.addEventListener('click', () => { if (playing(state.current) && !debug) input.lock(); });
+  const ctx: Ctx = { renderer, scene, camera, deskRoot, villageRoot, interiorsRoot, state, events, input, quality,
+    features: FEATURES, collision, interact, audio, hud: ui.hud, layout, player, debug };
+  const desk = buildDesk(quality.level), globe = buildGlobe(quality.level), village = buildVillage(quality.level);
+  const center = new Vector3().copy(layout.GLOBE_CENTER);
+  deskRoot.scale.setScalar(layout.DESK_SCALE);
+  deskRoot.position.copy(center).addScaledVector(desk.anchors!.globeCenter, -layout.DESK_SCALE);
+  deskRoot.add(desk.root);
+  const pivot = new Group(); pivot.position.copy(center); scene.add(pivot);
+  villageRoot.position.copy(center).negate(); pivot.add(globe.root, villageRoot);
+  villageRoot.add(village.root);
+  for (const collider of village.colliders ?? []) collision.add(collider, 'village');
+  const walker = createPlayer(ctx);
+  const flight = createDesk(ctx, pivot, walker.cameraPose);
+  const debugPanel = createDebug(ctx, parent, { ...controls, place: walker.place, skipFlyin: flight.skipFlyin, anchors: () => village.anchors ?? {} });
+  events.on('state:change', ({ to, from }) => {
+    const location = to === 'pause' ? from : to;
+    const inside = location === 'interior';
+    interiorsRoot.visible = inside; pivot.visible = villageRoot.visible = !inside; deskRoot.visible = !inside && FEATURES.desk;
+    ui.hud.show(to === 'desk' ? 'desk' : to === 'pause' ? 'pause' : playing(to) ? 'game' : 'none');
+    if (to === 'pause' || to === 'flyout' || to === 'desk') { input.unlock(); controls.clear(); }
+    if (to === 'desk' || (to === 'village' && from !== 'pause')) {
+      track = to; events.emit('location:change', { location: to });
+    }
+  });
+  events.on('music:toggle', ({ muted }) => ui.syncMusic(muted));
+  events.on('quality:change', ({ level }) => ui.syncQuality(level));
+  ui.hud.setCounters(state.data);
+  function resize() {
+    camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight);
+  }
+  addEventListener('resize', resize); resize();
+  state.go('desk');
+  let last: number | undefined;
+  renderer.setAnimationLoop((ms) => {
+    const realDt = last === undefined ? 1 / 60 : (ms - last) / 1000;
+    const dt = Math.min(Math.max(realDt, 0), .05); last = ms;
+    if (input.pressed('music')) music();
+    if (input.pressed('pause')) {
+      if (state.current === 'pause') state.go(state.previous);
+      else if (playing(state.current)) state.go('pause');
+    }
+    flight.update(realDt, ms / 1000);
+    walker.update(dt, ms / 1000);
+    if (input.pressed('interact')) interact.trigger();
+    const nearest = interact.nearest();
+    ui.hud.setPrompt(!nearest ? null : typeof nearest.label === 'function' ? nearest.label() : nearest.label);
+    if (deskRoot.visible) desk.update?.(dt, ms / 1000);
+    if (pivot.visible) { globe.update?.(dt, ms / 1000); village.update?.(dt, ms / 1000); }
+    renderer.render(scene, camera);
+    ui.update(); debugPanel.update(realDt); input.endFrame();
+  });
+  return ctx;
+}

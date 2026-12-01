@@ -1,0 +1,47 @@
+import { Vector3 } from 'three';
+import type { Ctx, EventName, GameState } from './types';
+
+const eventNames: EventName[] = ['state:change', 'shake', 'quality:change', 'interact', 'dialog:open', 'dialog:close', 'quest:update', 'present:delivered', 'star:collected', 'snowball:hit', 'sleigh:enter', 'sleigh:exit', 'door:enter', 'door:exit', 'finale:start', 'music:toggle', 'location:change'];
+
+export function createDebug(ctx: Ctx, parent: HTMLElement, controls: {
+  place(position: Vector3, yaw?: number): void;
+  look(dx: number, dy: number): void;
+  skipFlyin(): void;
+  anchors(): Record<string, Vector3>;
+}) {
+  if (!ctx.debug) return { update(_dt: number) {} };
+  const log: { name: EventName; payload: unknown }[] = [];
+  for (const name of eventNames) ctx.events.on(name, (payload) => {
+    log.push({ name, payload }); if (log.length > 300) log.shift();
+  });
+  const panel = document.createElement('pre'); panel.id = 'debug-panel'; parent.querySelector('.ship-ui')?.append(panel);
+  let fps = 0, elapsed = 0;
+  const info = () => ({ fps, render: { ...ctx.renderer.info.render }, memory: { ...ctx.renderer.info.memory } });
+  Object.assign(window, { __SHIPIT__: {
+    state: () => ctx.state.current,
+    go: (next: GameState) => ctx.state.go(next),
+    info,
+    teleport(x: number, z: number) {
+      if (!Number.isFinite(x) || !Number.isFinite(z) || !['village', 'interior'].includes(ctx.state.current)) return false;
+      controls.place(new Vector3(x, ctx.collision.groundHeight(x, z), z), ctx.player.yaw); return true;
+    },
+    interactNearest: () => ctx.interact.trigger(),
+    look: controls.look,
+    skipFlyin: controls.skipFlyin,
+    flags: ctx.features,
+    events: log,
+    anchors: () => Object.fromEntries(Object.entries(controls.anchors()).map(([id, p]) => [id, p.toArray()])),
+    snapshot: () => ({ data: structuredClone(ctx.state.data), position: ctx.player.position.toArray(), yaw: ctx.player.yaw,
+      camera: ctx.camera.position.toArray(), roll: ctx.camera.rotation.z, lock: ctx.input.locked,
+      nearest: ctx.interact.nearest()?.id, roots: { desk: ctx.deskRoot.visible, village: ctx.villageRoot.visible, interiors: ctx.interiorsRoot.visible } }),
+  } });
+  return {
+    update(dt: number) {
+      fps += (1 / Math.max(dt, .001) - fps) * .07;
+      elapsed += dt;
+      if (elapsed < .25) return;
+      elapsed = 0;
+      panel.textContent = `${ctx.state.current} · ${Math.round(fps)} FPS · ${info().render.calls} Draw Calls`;
+    },
+  };
+}

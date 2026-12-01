@@ -1,0 +1,22 @@
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #101927; }
+#app, #app canvas, .ship-ui { position: absolute; inset: 0; }
+.ship-ui { pointer-events: none; color: #fff7e7; font: 16px/1.35 system-ui, sans-serif; }
+.ship-ui [hidden] { display: none !important; }
+#desk-menu, #pause-menu, #toast, #speech, #prompt, #counters, #quests, #debug-panel {
+  background: #131f32ef; border: 1px solid #b6d6ee66; border-radius: .65rem; padding: .65rem .9rem;
+}
+#desk-menu, #pause-menu { position: absolute; pointer-events: auto; }
+#desk-menu { left: 1rem; bottom: 1rem; }
+#pause-menu { top: 50%; left: 50%; transform: translate(-50%, -50%); width: max-content; max-width: 90vw; max-height: 90vh; overflow: auto; }
+.ship-ui h1, .ship-ui h2 { margin: 0 0 .4rem; }
+.ship-ui button, .ship-ui select { margin: .25rem .25rem .25rem 0; padding: .35rem .55rem; font: inherit; color: #111f2e; background: #f5e8ce; border-radius: .35rem; }
+.ship-ui button { cursor: pointer; }
+#counters { position: absolute; top: 1rem; left: 1rem; }
+#quests { position: absolute; top: 3.6rem; left: 1rem; list-style: none; }
+#prompt, #toast, #speech { position: absolute; left: 50%; transform: translateX(-50%); }
+#prompt { bottom: 1rem; } #toast { bottom: 4.4rem; }
+#speech { transform: translate(-50%, -100%); width: max-content; max-width: min(20rem, 75vw); }
+#speech p { margin: .25rem 0 0; }
+#fade, #flash { position: absolute; inset: 0; opacity: 0; }
+#fade { background: #080d17; transition: opacity ease-in-out; }
+#debug-panel { position: absolute; right: 1rem; top: 1rem; margin: 0; font-size: .75rem; }
