@@ -2457,3 +2457,12 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - **Lead-Fehler:** Ich habe in #129 eine SwiftShader-Messung (`shots.mjs:5`) als Beleg akzeptiert. Die Bildprüfung zeigte nur das Ergebnis des Software-Renderers, nicht das, was der Nutzer auf seiner GPU sieht.
   - Neue Regel für Bildbelege: Sichtbare Hütten- und Dorf-Fixes werden auf GPU (Vulkan) belegt. SwiftShader nur für Logik-Tests.
+
+### 131 · 2026-12-02 00:27 CET · N35: Grußtext für die Schriftrolle
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - Text wörtlich in `docs/GESPRAECH.md` (N35) und `_work/n33/wunschzettel-text.txt`. Länge **443 Zeichen**; die Angabe „434“ in A35 ist ein Tippfehler.
+  - fx (f22f8372) hat `ec7fd07` „Wunschzettel als Pergamentrolle öffnen“ auf `r1/fx/schriftrolle` und arbeitet noch an `tests/cabin.mjs`. Ich greife nicht in den laufenden Worktree ein.
+- **Entscheidung/Notiz:**
+  - Der Text kommt beim Merge durch den Lead in `src/config/wunschzettel.ts`. Kein Titel „Lieber Weihnachtsmann …“: Der Text ist eine Erzählung, kein Brief. Ein Absatz, Anführungszeichen „…“ wie im Original.
+  - Der Text ist fast dreimal so lang wie der Platzhalter. Deshalb Layout-Prüfung auf Desktop und Handy hochkant (Lesbarkeit, ggf. Scrollen in der Rolle).
