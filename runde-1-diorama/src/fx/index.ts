@@ -3,12 +3,27 @@ import { createSnow } from './snow';
 import { createAmbientFx } from './ambient';
 import { createFootprints } from './footprints';
 import { createFinale } from './finale';
-import type { Vector3 } from 'three';
+import { InstancedMesh, Points, type Vector3 } from 'three';
 import { createPost } from './post';
 
-export function createFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, anchors: Record<string, Vector3>): System & { render(dt: number): void } {
+export function createFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, anchors: Record<string, Vector3>): System & { render(dt: number): void; info(): unknown } {
   const snow = createSnow(ctx), post = createPost(ctx);
   const ambient = createAmbientFx(ctx, deskAnchors, anchors), footprints = createFootprints(ctx);
   const finale = createFinale(ctx, anchors);
-  return { update(dt) { snow.update(dt); ambient.update(dt); footprints.update(); finale.update(dt); }, render: post.render, dispose() { snow.dispose(); post.dispose(); ambient.dispose(); footprints.dispose(); finale.dispose(); } };
+  return {
+    update(dt) { snow.update(dt); ambient.update(dt); footprints.update(); finale.update(dt); },
+    render: post.render,
+    info() {
+      const count = (name: string) => {
+        const object = ctx.scene.getObjectByName(`fx-${name}`);
+        if (!object?.visible) return 0;
+        return object instanceof Points ? object.geometry.drawRange.count : object instanceof InstancedMesh ? object.count : 0;
+      };
+      return { post: post.info(), swirl: count('snow-swirl'), steam: count('cocoa-steam'), scent: count('bakery-scent'),
+        sparks: count('sleigh-sparks'), footprints: count('footprints'), fireworks: count('fireworks'),
+        finale: ctx.scene.getObjectByName('fx-finale')?.visible ?? false,
+        deskTilt: ctx.villageRoot.parent?.rotation.z ?? 0 };
+    },
+    dispose() { snow.dispose(); post.dispose(); ambient.dispose(); footprints.dispose(); finale.dispose(); },
+  };
 }

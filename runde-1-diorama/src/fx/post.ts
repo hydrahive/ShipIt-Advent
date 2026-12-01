@@ -47,6 +47,16 @@ export function createPost(ctx: Ctx) {
   const previousAutoReset = renderer.info.autoReset;
   renderer.info.autoReset = false;
   return {
+    info() {
+      const active = Boolean(composer && ctx.features.postfx && ctx.quality.level !== 'low');
+      const target = bloom.renderTargetBright;
+      const moon = ctx.villageRoot.getObjectByName('village-moon');
+      return { active, bloom: active ? [target.width, target.height] : null,
+        vignette: active ? vignette.uniforms.amount.value : 0,
+        pixelRatio: renderer.getPixelRatio(), shadows: renderer.shadowMap.enabled,
+        shadowSize: moon instanceof DirectionalLight ? moon.shadow.map?.width ?? 0 : 0,
+        buffer: renderer.getDrawingBufferSize(size).toArray() };
+    },
     render(dt: number) {
       renderer.info.reset(); // gesamte Frame-Kosten inkl. Schatten, Glas und Fullscreen-Pässen
       if (!ctx.features.postfx || ctx.quality.level === 'low') { renderer.render(scene, camera); return; }

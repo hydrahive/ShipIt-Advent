@@ -75,7 +75,7 @@ export function createApp(parent: HTMLElement) {
   const sleigh = createSleigh(ctx, village, walker.place);
   const presents = createPresents(ctx, houses.anchors);
   const fx = createFx(ctx, desk.anchors ?? {}, houses.anchors);
-  const debugPanel = createDebug(ctx, parent, { ...controls, place: walker.place, skipFlyin: flight.skipFlyin, anchors: () => houses.anchors });
+  const debugPanel = createDebug(ctx, parent, { ...controls, place: walker.place, skipFlyin: flight.skipFlyin, anchors: () => houses.anchors, fxInfo: fx.info });
   events.on('state:change', ({ to, from }) => {
     const location = to === 'pause' ? from : to;
     const inside = location === 'interior';

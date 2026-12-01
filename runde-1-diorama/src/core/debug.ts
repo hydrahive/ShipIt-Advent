@@ -8,6 +8,7 @@ export function createDebug(ctx: Ctx, parent: HTMLElement, controls: {
   look(dx: number, dy: number): void;
   skipFlyin(): void;
   anchors(): Record<string, Vector3>;
+  fxInfo(): unknown;
 }) {
   if (!ctx.debug) return { update(_dt: number) {} };
   const log: { name: EventName; payload: unknown }[] = [];
@@ -21,6 +22,7 @@ export function createDebug(ctx: Ctx, parent: HTMLElement, controls: {
     state: () => ctx.state.current,
     go: (next: GameState) => ctx.state.go(next),
     info,
+    fxInfo: controls.fxInfo,
     teleport(x: number, z: number) {
       if (!Number.isFinite(x) || !Number.isFinite(z) || !['village', 'interior'].includes(ctx.state.current)) return false;
       controls.place(new Vector3(x, ctx.collision.groundHeight(x, z), z), ctx.player.yaw); return true;

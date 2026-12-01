@@ -59,13 +59,13 @@ export function createAmbientFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, 
             const anchor = sleigh?.getObjectByName(`trail:${i % 4}`);
             if (anchor) villageRoot.worldToLocal(anchor.getWorldPosition(pos));
             else {
-              const side = (i % 2 ? 1 : -1) * (1.15 + rand(.50));
-              const ahead = i % 4 < 2 ? 4.15 : -1.9;
+              const side = (i % 2 ? 1 : -1) * (1.45 + rand(.55));
+              const ahead = i % 4 < 2 ? 5.3 : -1.9;
               pos.set(player.position.x + side * Math.cos(player.yaw) - ahead * Math.sin(player.yaw),
-                player.position.y + (ahead > 0 ? 1.15 : .45) + rand(.45),
+                player.position.y + (ahead > 0 ? 1.65 : .45) + rand(.45),
                 player.position.z - side * Math.sin(player.yaw) - ahead * Math.cos(player.yaw));
             }
-            sparks.spawn(pos, rand(2), rand(.9), rand(2), .75 + Math.random() * .4, .31 + Math.random() * .20, .92, 1, .7);
+            sparks.spawn(pos, rand(2), rand(.9), rand(2), .75 + Math.random() * .4, .38 + Math.random() * .24, .98, 1, .7);
           }
         }
       }

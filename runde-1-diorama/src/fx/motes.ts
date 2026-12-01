@@ -24,8 +24,10 @@ export function createMoteBatch(ctx: Ctx, parent: Object3D, name: string, capaci
         float shape = 1.0 - smoothstep(.08, 1.0, length(p));
         vec3 color = vec3(.91,.95,1.0);
         if (look.y > .5 && look.y < 1.5) {
-          color = vec3(1.7,.76,.16);
-          shape *= shape;
+          color = vec3(2.4,.85,.055);
+          float tail = (1.0 - smoothstep(.035,.18,abs(p.x))) * (1.0 - smoothstep(.30,1.0,abs(p.y)));
+          float arms = (1.0 - smoothstep(.035,.13,abs(p.y))) * (1.0 - smoothstep(.25,.68,abs(p.x)));
+          shape = max(shape * .64, max(tail, arms));
         } else if (look.y > 1.5 && look.y < 2.5) {
           color = vec3(1.0,.13,.31);
           p.y += .30 * sqrt(abs(p.x));

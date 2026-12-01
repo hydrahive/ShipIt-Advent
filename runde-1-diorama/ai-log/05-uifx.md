@@ -43,3 +43,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Startscreen, HUD, Toasts und Sprechblasen thematisch gestalten.
 - **Ergebnis:** Systemserif, CSS-Papier, rote Anhänger und barrierearm dekorierte Zähler; keine Mediendateien.
 - **Belege:** src/ui/hud.{ts,css}; npm run build
+
+### 007 · 2026-12-01 02:12 CET · Abnahme im Chromium und Übergabe
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright/Chromium; analyze_image
+- **Prompt/Auftrag:** FX-Screenshots und Profilmatrix messen; vollständigen E2E-Durchlauf prüfen.
+- **Ergebnis:** Chromium/SwiftShader: FX- und E2E-Durchlauf grün, keine Konsolen-, Seiten- oder HTTP-Fehler, maximal 128 Draw Calls; 684 KiB dist. Sichtcheck bestätigt Schneewirbel, Papier-HUD und Finalebild; Schlitten-Pool in der Egoansicht aktiv, goldene Spur im Standbild nicht eindeutig bestätigt. Keine neuen Assets. Parallel-NPC/World nicht integriert.
+- **Belege:** tests/fx.mjs; tests/e2e.mjs; _work/fx/fx.log, _work/fx/e2e-final.log, _work/fx/01–07*.png; Commit für Tests und Feinschliff (dieser Eintrag)
