@@ -19,17 +19,17 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
   spot.name='cabin-fire-spot';spot.position.copy(fire.position);
   spot.target.position.set(.03,.94,1.07);root.add(spot,spot.target);
   spot.shadow.camera.near=.10*DESK_SCALE;spot.shadow.camera.far=3.8*DESK_SCALE;
-  const moon = new T.DirectionalLight(0x8dbdff,3.8);
-  moon.name='cabin-window-moon'; moon.position.set(windowPose.x-.67,2.03,windowPose.z-2.36);
-  moon.target.position.set(windowPose.x+.36,.87,windowPose.z+1.24);
+  const moon = new T.DirectionalLight(0x83baff,5.8);
+  moon.name='cabin-window-moon'; moon.position.set(windowPose.x-1.42,2.12,windowPose.z-1.85);
+  moon.target.position.set(windowPose.x+.79,.85,windowPose.z+1.03);
   root.add(moon, moon.target);
   // Diffuse bounce from the lit wooden reveal and floor. Direct moon still
   // traverses the actual aperture and its opaque timber cross.
   const moonBounce = new T.PointLight(0x8dbdff,3.8*DESK_SCALE**2,4.4*DESK_SCALE,2);
   moonBounce.position.set(windowPose.x+.48,1.57,windowPose.z+.74);
   root.add(moonBounce);
-  Object.assign(moon.shadow.camera,{ left:-1.55*DESK_SCALE,right:1.55*DESK_SCALE,
-    top:1.4*DESK_SCALE,bottom:-1.4*DESK_SCALE,near:.1*DESK_SCALE,far:4.7*DESK_SCALE });
+  Object.assign(moon.shadow.camera,{ left:-1.10*DESK_SCALE,right:1.10*DESK_SCALE,
+    top:1.03*DESK_SCALE,bottom:-1.03*DESK_SCALE,near:.1*DESK_SCALE,far:4.7*DESK_SCALE });
   moon.shadow.camera.updateProjectionMatrix();
   const string=new T.PointLight(0xffcd85,.018*DESK_SCALE**2,1.25*DESK_SCALE,2);
   string.position.copy(treePose).y=1.04; string.name='cabin-string-bounce'; root.add(string);
@@ -52,6 +52,10 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
     const o=root.getObjectByName(name); if(o) { o.castShadow=true; o.layers.enable(cabinCasters); }
   }
   root.getObjectByName('walnut-pedestal')?.layers.enable(cabinCasters);
+  moon.shadow.normalBias=.00045*DESK_SCALE;
+  moon.shadow.bias=-.000065;
+  moon.shadow.radius=1;
+  // The actual frame and cross share cabin-timber; no second caster geometry.
   function setQuality(q: Quality) {
     for (const [light,on,size] of [[fire,q==='high',1024],[spot,q!=='low',q==='high'?1024:512],[moon,q!=='low',1024],
       [fixtures.spark,q==='high',512],[fixtures.warm,q==='high',512]] as const) {
@@ -85,6 +89,7 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
       // Cube map is only baked on high/quality changes; the spot makes the live shadow.
       shadowTick=Math.floor(t*8);
     }
+    moonBounce.intensity=(1.42+.60*(1-f))*DESK_SCALE**2;
     bounce.intensity=2.6*DESK_SCALE**2*f*(.65+.35*flicker);
     hearthBounce.intensity=.93*DESK_SCALE**2*f*(.80+.20*flicker);
     fire.color.setRGB(1,.27+.08*flicker,.075+.025*flicker);

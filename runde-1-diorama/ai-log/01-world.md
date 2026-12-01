@@ -764,3 +764,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 055a
 - **Ergebnis:** Flammen näher an die Öffnung, farbige Ränder und begrenzte additive Überstrahlung durch deckungsbasiertes Mischen. Kamin-Nahkamera rechts am Tisch vorbei; separater Sitzplatznachweis ergänzt.
 - **Belege:** fire.ts und r9-shots.mjs.
+
+### 111 · 2026-12-01 17:34 CET · Realismus: Gerichtete Mondachse und Schatten
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Engeres Mondfrustum, kleinerer Bias und Fensterkreuz im vorhandenen Layer-1-Bohlenbatch; den diffusen Mond-Bounce zugunsten der gerichteten Quelle begrenzt.
+- **Belege:** lights.ts; kein zusätzlicher Schattenwerfer.
