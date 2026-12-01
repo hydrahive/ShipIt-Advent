@@ -71,3 +71,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/063-dorf-d5-figurenlicht.md
 - **Ergebnis:** Nikolaus erhält höhere Rauheit ohne Klarlack und getrennte, in Ruhekoordinaten verankerte Faser-Normalen für Mantel, Pelz und Bart. Die bestehende Detailfilterung verhindert Flimmern in der Totale; keine neue Textur und kein weiterer Pass.
 - **Belege:** npm run typecheck; src/world/figure-motion.ts und models.ts
+
+### 011 · 2026-12-01 18:14 CET · feat(r1): Kontaktschatten unter beiden Stiefeln bündeln
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/063-dorf-d5-figurenlicht.md
+- **Ergebnis:** Der vorhandene Instanz-Batch bleibt der einzige Draw Call. Zweibeiner erhalten zwei weich auslaufende Fußkontakte, der Schneemann einen breiteren Stand. Kontakte blenden beim Abheben aus; unveränderte Scheiben bei Flag aus.
+- **Belege:** npm run typecheck; src/world/figure-contact.ts und models.ts
