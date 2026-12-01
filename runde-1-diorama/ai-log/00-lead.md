@@ -1396,3 +1396,15 @@ Format und Regeln: `ai-log/README.md`.
   - 056a (Phase 2, klein) läuft weiter, kein doppelter Auftrag
   - Danach **ein** größerer Auftrag: Phase 4 Filmlook und Endabnahme-Plan (Prüfliste, Trailer, Screenshots)
   - Die tatsächliche Laufzeit prüfe ich am Bericht
+
+### 076 · 2026-12-01 17:38 CET · 056a abgebrochen (max_tokens 16384) → 056b in Stücken
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung a18c4d64: „max_tokens (16384) erreicht, Tool-Argumente unvollständig“, keine Datei geschrieben
+- **Ergebnis:**
+  - Ursache: Die ganze Datei wurde in einem einzigen `file_write`-Aufruf geschrieben und hat so das Ausgabelimit gesprengt
+  - Neu als 056b (Auftrag f985e425):
+    - 4 Stücke zu je höchstens 25 Zeilen (`file_write` + 3× `cat >>`)
+    - Ist-Stand des Einflugs (`desk.ts:44–63`) als Fakten im Briefing mitgegeben, damit er nicht mehr lesen muss
+- **Entscheidung/Notiz:**
+  - Die erhöhten Limits betreffen offenbar Laufzeit bzw. Iterationen, das Ausgabelimit pro Antwort steht weiter bei 16 384
+  - Regel für schneekugel-endabnahme: Dateien immer in Stücken von höchstens 25–40 Zeilen schreiben lassen
