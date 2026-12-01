@@ -445,3 +445,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 040 Schritt 1
 - **Ergebnis:** Hautton- und Bartmasken aus Modellraum und Albedo; gekacheltes Mikrorelief, materialabhängige Roughness, subtiler warmer Hautsaum und fasergerichteter Bartreflex. Keine weiteren Draw Calls.
 - **Belege:** src/world/figure-motion.ts, Haut-Nikolaus-nah.png
+
+### 065 · 2026-12-01 04:54 CET · Realismus: Ortsabhängiger Figurensaum
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js GLSL
+- **Prompt/Auftrag:** 040 Schritt 2
+- **Ergebnis:** Schwacher Fresnel-Saum, kühl im Dorf und warm innen. Vorhandenes state:change aus dem Spieler-System speist das Uniform; keine weiteren Lampen oder Draw Calls.
+- **Belege:** src/world/{figure-motion,models}.ts, src/gameplay/player.ts

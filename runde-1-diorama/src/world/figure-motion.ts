@@ -92,6 +92,7 @@ const profiles: Record<Profile, number> = { human: 0, santa: 1, deer: 2, snow: 3
 export function bindFigureMotion(model: T.Group, profile: Profile) {
   const h = new T.Box3().setFromObject(model).getSize(new T.Vector3()).y;
   const motion = new T.Vector4(0, 0, 7, 0), gesture = new T.Vector4(), size = new T.Vector4(h, 0, 0, 0);
+  const rim = new T.Vector3(.088,.13,.205);
   function patch(mat: T.Material, normal: boolean, fur = false) {
     mat.customProgramCacheKey = () => `figure-look-${profile}-${normal}-${fur}`;
     mat.onBeforeCompile = shaderInfo => {
@@ -110,6 +111,17 @@ export function bindFigureMotion(model: T.Group, profile: Profile) {
         shaderInfo.fragmentShader = `varying vec2 vFurUV; varying float vFurMix;\n${shaderInfo.fragmentShader}`
           .replace('#include <map_fragment>', `
             diffuseColor *= mix(texture2D(map, vMapUv), texture2D(map, vFurUV), vFurMix);
+          `);
+      }
+      if (normal) {
+        shaderInfo.uniforms.figureRim = { value: rim };
+        shaderInfo.fragmentShader = `uniform vec3 figureRim;\n${shaderInfo.fragmentShader}`
+          .replace('#include <opaque_fragment>', `
+            // Oben hinten etwas stärker; kein separates Licht und kein zweiter Pass.
+            float rimEdge = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 2.6);
+            float rimSide = .28 + .72 * smoothstep(-.30, .65, dot(normal, normalize(vec3(-.43,.83,-.35))));
+            outgoingLight += figureRim * diffuseColor.rgb * rimEdge * rimSide;
+            #include <opaque_fragment>
           `);
       }
       if (normal && profile === 'santa') {
@@ -179,6 +191,10 @@ objectNormal = normalize(cross(figBend(position + .006 * tangent1) - bendOrigin,
   }
   model.traverse(o => {
     if (!(o instanceof T.Mesh) || o.name === 'model-santa-sack') return;
+    o.onBeforeRender = (_renderer, scene) => {
+      if (scene.userData.figureIndoor === true) rim.set(.21,.12,.063);
+      else rim.set(.088,.13,.205);
+    };
     const elevated = (m: T.Material) => { const clone = m.clone(); patch(clone, true, !!o.geometry.getAttribute('reflectedFurUV') && m instanceof T.MeshStandardMaterial && !!m.map); return clone; };
     o.material = Array.isArray(o.material) ? o.material.map(elevated) : elevated(o.material);
     const depth = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking });

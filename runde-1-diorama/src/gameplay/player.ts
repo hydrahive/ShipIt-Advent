@@ -20,6 +20,7 @@ export function createPlayer(ctx: Ctx) {
     player.position.copy(position); player.yaw = yaw; pitch = -.15; vy = 0; step = skid = 0; velocity.set(0, 0, 0);
   }
   events.on('state:change', ({ to, from }) => {
+    ctx.scene.userData.figureIndoor = (to === 'pause' ? from : to) === 'interior';
     santa.root.visible = to === 'village' || to === 'interior' || (to === 'pause' && (from === 'village' || from === 'interior'));
     if (to === 'flyin') {
       const start = layout.PLAYER_START;
