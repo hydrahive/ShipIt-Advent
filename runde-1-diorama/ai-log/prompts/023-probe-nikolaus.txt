@@ -1,0 +1,8 @@
+# generate_image · model google/gemini-3-pro-image · 1024x1024 · transparent=false · 01.12.2026 02:11
+Full-body photorealistic 3D character reference of an original Saint Nicholas / Father Christmas figure, standing in neutral A-pose, front view, facing camera, arms slightly away from body. Long deep-red wool coat with white fur trim, wide brown leather belt with brass buckle, black leather boots, full natural white beard, red hood with fur trim, kind elderly face, brown jute sack on the ground beside him. Even soft studio lighting, plain light grey seamless background, no text, no logo, no shadow clutter, high detail fabric and fur, product-photography quality.
+
+# generate_image · model google/gemini-3-pro-image · 1024x1024 · transparent=false · 01.12.2026 02:12
+Seamless tileable PBR albedo texture, top-down orthographic view of fresh fluffy snow surface with subtle wind ripples, tiny sparkling ice crystals, soft natural variation, very slight bluish tint in micro-shadows, no objects, no footprints, even diffuse lighting, no vignette, photographic detail, 4k texture quality.
+
+# image_to_3d · Eingabe nikolaus-referenz.png · quality good · max_triangles 20000 · height_m 1.8 · Job ac002d41-779e-4b30-b182-4e2215cf57f3
+Photorealistic Father Christmas in red fur-trimmed coat, white beard, black boots, jute sack, A-pose

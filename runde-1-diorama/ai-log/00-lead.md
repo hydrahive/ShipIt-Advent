@@ -331,3 +331,28 @@ Format und Regeln: `ai-log/README.md`.
   - Sterne (C5, eigentlich COULD) jetzt mit dazu: kleiner Aufwand, großer Spielspaß, und es ist genug Zeit.
   - Q: Engine macht das Kamerawackeln, FX den Wirbel.
   - Die Ausnahme `features.ts` (Flag `stars`) ist bewusst freigegeben.
+
+### 023 · 2026-12-01 02:12 CET · Kurswechsel Fotorealismus (Auftraggeber N7), Screenshots übernommen, Machbarkeitsprobe
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude (Agent selbst), `analyze_image` (gemini-2.5-flash), `atelier_models`, `generate_image` (google/gemini-3-pro-image), `image_to_3d`
+- **Prompt/Auftrag:** N7 (wörtlich in `docs/GESPRAECH.md`): Screenshots ins Repo und umbenennen; Stand ist funktionale Alpha, Grafik und Ton noch davor;
+  Kugel unten leer, flache Erde schwebt; Schneekugel-Design aufs Maximum, realistischere Figuren, Richtung Fotorealismus; Recherche zu Physik, Design und Verhalten.
+- **Ergebnis:**
+  - Screenshots → `runde-1-diorama/docs/ki-nachweis/2026-12-01_0138_…png`, `…_0141_…png` mit README (Commit `82961a4`)
+  - **Ehrliche Eigenbewertung per Bildanalyse** (streng, Maßstab Fotorealismus):
+    - Kugel: Glas ohne sichtbare Brechung und Fresnel, untere Hälfte leer, Dorf schwebt als Scheibe → Befund des Auftraggebers bestätigt
+    - Dorf auf Augenhöhe: **2/10 Realismus** (flache Schatten, glatte Einfarb-Materialien, Cartoon-Figur, Kegel-Bäume)
+    - Die frühere 8,5–9/10 galt für „Bastel-Stil“, nicht für Realismus. Das war die falsche Messlatte.
+  - `docs/STIL.md`: neue Stil-Bibel (physisch korrekte Schneekugel, PBR mit generierten Texturen, HDRI, realistische Figuren per Bild → 3D, realer Ton)
+  - `docs/ZIEL.md`: neue Abnahme-Punkte **R1–R9** (Priorität direkt nach MUST)
+  - **Machbarkeitsprobe Medien-Modelle:**
+    - `generate_image` (google/gemini-3-pro-image), Prompt wörtlich in `prompts/023-probe-nikolaus.txt`
+      - Ergebnis: fotorealistischer Nikolaus in A-Pose auf neutralem Grund, laut Bildanalyse ohne Logos und gut als Bild-→3D-Vorlage geeignet
+    - Schnee-Albedo-Textur: fotorealistisch, ohne Vignette, ohne Nähte (bedingt kachelbar)
+    - `image_to_3d` gestartet, Job `ac002d41-779e-4b30-b182-4e2215cf57f3` (quality good, 20 000 Dreiecke, 1,8 m)
+  - Werkzeug-Notiz: `generate_image` legt Dateien unter `<workspace>/generated/` ab. Die Dateien werden nach `shipitgithub/_work/assets/` verschoben, der Hauptordner bleibt sauber.
+- **Entscheidung/Notiz:**
+  - Die drei laufenden Aufträge (NPC 020, FX 021, Engine 022) laufen weiter. Logik, Quests, Partikel-Mechanik und Gameplay sind stilunabhängig.
+    Optik-Teile (Papier-UI, Filz-Figuren) werden nach dem Merge im Realismus-Umbau ersetzt.
+  - Der Realismus-Umbau wird in Etappen geschnitten, die Kugel zuerst (größter Hebel, Hauptmotiv von Startscreen und Trailer).
+  - Verfügbare Bildmodelle laut `atelier_models`: 68, u. a. FLUX 3, gemini-3-pro-image, gpt-image-2, Seedream 5.5, `tencent/hy-world-2.1-panorama` (HDRI/Panorama).

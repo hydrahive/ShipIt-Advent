@@ -52,6 +52,17 @@ vorliegt (Datei:Zeile, Befehl + Ausgabe, Screenshot-Pfad).
 - **A1** Musik startet erst nach Klick, M/Button schaltet stumm; nur gemeinfreie Melodien, selbst arrangiert/generiert, Herkunft geloggt.
 - **A2** SFX: Glöckchen, Glas, Schritte, Tür, Schlittenglocken, Wind; Lowpass-Übergang.
 
+### REALISMUS (Kurswechsel N7, 01.12. ~02:08 – Priorität direkt nach MUST, siehe docs/STIL.md)
+- **R1** Schneekugel physisch korrekt: Glas sitzt im Sockel-Kragen, untere Kugel durch Fundament (Schnee/Fels/Erde) lückenlos bis zur Glaswand gefüllt, nichts schwebt, Flüssigkeitsfüllung.
+- **R2** Glas fotorealistisch: Brechung, Fresnel-Reflexion der Umgebung (HDRI), Glanzlichter von Kerze/Lampe/Fenster, Sockel mit Holzmaserung und Plakette.
+- **R3** PBR-Materialien mit generierten Texturen (Albedo/Normal/Roughness) für Holz, Schnee, Fassaden, Dächer, Stein, Stoffe – keine glatten Einfarbflächen.
+- **R4** Realistische Figuren (Nikolaus, Rentiere, Bewohner) als 3D-Modelle aus Bild→3D, im Spiel bewegt.
+- **R5** Licht realistisch: Schatten, Tonemapping, Umgebungslicht aus HDRI, AO, Nebel/Atmosphäre.
+- **R6** Flocken mit Sinkphysik in Flüssigkeit (Taumeln, Strömung nach Schütteln, Absetzen).
+- **R7** Audio realistisch: Musik als echte Arrangements gemeinfreier Melodien (Generator), realistische Geräusche.
+- **R8** Recherche-Dossier (Physik, Design, Verhalten) mit Quellen; umgesetzte Empfehlungen markiert.
+- **R9** Realismus-Bewertung per Bildanalyse ≥ 7/10 für Schreibtisch, Kugel nah, Dorf, Nikolaus; Budget T2/T5 weiter eingehalten.
+
 ### SHOULD (bis Feature-Freeze, sonst deaktivieren)
 - **H1** Weitere Häuser (Ziel 4) und NPCs (Ziel 5+ inkl. Schneemann, Chor, Rentiere streicheln, Bäckerin, Kinder).
 - **H2** Schneebälle (F) mit Bogen, Spritzer, NPC-Reaktion.
