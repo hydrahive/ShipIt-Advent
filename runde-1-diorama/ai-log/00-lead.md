@@ -356,3 +356,16 @@ Format und Regeln: `ai-log/README.md`.
     Optik-Teile (Papier-UI, Filz-Figuren) werden nach dem Merge im Realismus-Umbau ersetzt.
   - Der Realismus-Umbau wird in Etappen geschnitten, die Kugel zuerst (größter Hebel, Hauptmotiv von Startscreen und Trailer).
   - Verfügbare Bildmodelle laut `atelier_models`: 68, u. a. FLUX 3, gemini-3-pro-image, gpt-image-2, Seedream 5.5, `tencent/hy-world-2.1-panorama` (HDRI/Panorama).
+
+### 024 · 2026-12-01 02:14 CET · Recherche- und Realismus-Spezialisten angelegt, Aufträge 024–026
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** `create_specialist` (Templates `recherche`, `frontend`), `configure_specialist`, `ask_agent`
+- **Prompt/Auftrag:** wörtlich: `prompts/024-recherche-a-kugel-physik.md`, `prompts/025-recherche-b-figuren-verhalten.md`, `prompts/026-realismus-kugel.md`
+- **Ergebnis:**
+  - `schneekugel-recherche` (Template recherche: 32 Schritte, ca. 15 min) mit Werkzeugen für Websuche, Lesen und Schreiben
+  - `schneekugel-realismus` (frontend) mit Bild- und 3D-Generatoren
+  - Recherche in zwei schmale Dossiers geteilt (A: Kugel und Flocken-Physik, B: Figuren, Animation, Verhalten), damit sie ins Budget passen
+  - Realismus Etappe 1 = die Kugel (Hauptmotiv): Fundament, Sockel-Kragen, Glas, Flüssigkeit, HDRI, Tonemapping
+- **Entscheidung/Notiz:**
+  - Der Kugel-Umbau startet sofort und wartet nicht auf die Recherche: Das Problem ist klar beschrieben, das Dossier fließt ein, sobald es da ist.
+  - Etappe 2 (Dorf-PBR, Figuren per Bild → 3D) folgt nach Recherche B und der Auswertung der 3D-Probe (Job `ac002d41`).
