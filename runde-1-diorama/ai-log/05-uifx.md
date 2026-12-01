@@ -50,3 +50,17 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** FX-Screenshots und Profilmatrix messen; vollständigen E2E-Durchlauf prüfen.
 - **Ergebnis:** Chromium/SwiftShader: FX- und E2E-Durchlauf grün, keine Konsolen-, Seiten- oder HTTP-Fehler, maximal 128 Draw Calls; 684 KiB dist. Sichtcheck bestätigt Schneewirbel, Papier-HUD und Finalebild; Schlitten-Pool in der Egoansicht aktiv, goldene Spur im Standbild nicht eindeutig bestätigt. Keine neuen Assets. Parallel-NPC/World nicht integriert.
 - **Belege:** tests/fx.mjs; tests/e2e.mjs; _work/fx/fx.log, _work/fx/e2e-final.log, _work/fx/01–07*.png; Commit für Tests und Feinschliff (dieser Eintrag)
+
+### 008 · 2026-12-01 05:17 CET · 042: Auftrag und frischer Vorher-Lauf
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; Gemini 2.5 Flash; GPT-4o
+- **Prompt/Auftrag:** AA, fotografischer Finish-Pass und Bloom gegen ccdd167 prüfen.
+- **Ergebnis:** Vorhandenen Branch fast-forward auf ccdd167 gebracht. Frische Baseline Gemini/GPT-4o: 4/6, 3/6, 3/4, 4/3; historische Noten von 039 weichen ab.
+- **Belege:** _work/r9/042-vorher/{capture.log,bewertung.md}
+
+### 009 · 2026-12-01 05:17 CET · AA für das HDR-Szenenziel
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** MSAA in Mittel/Hoch ohne zusätzlichen Draw Call.
+- **Ergebnis:** Zwei/vier Samples nach RGBA16F-Capability; nur das Render-/Bloom-Ziel multisampled. Finish-Ziel ohne Depth. Niedrig unverändert.
+- **Belege:** src/fx/post.ts; _work/r9/042-aa/

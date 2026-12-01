@@ -32,7 +32,12 @@ export function createPost(ctx: Ctx) {
   const output = new OutputPass();
   let composer: EffectComposer | undefined;
   const size = new Vector2();
-  let width = 0, height = 0, ratio = 0, scale = 0;
+  let width = 0, height = 0, ratio = 0, scale = 0, samples = 0;
+  // RGBA16F kann weniger Samples als der Default-Framebuffer unterstützen.
+  const gl = renderer.getContext() as WebGL2RenderingContext; // Three r187 setzt WebGL2 voraus.
+  const supportedSamples: number[] = ctx.features.postfx
+    ? Array.from(gl.getInternalformatParameter(gl.RENDERBUFFER, gl.RGBA16F, gl.SAMPLES) ?? [])
+    : [];
   const previousAutoReset = renderer.info.autoReset;
   renderer.info.autoReset = false;
   return {
@@ -40,7 +45,7 @@ export function createPost(ctx: Ctx) {
       const active = Boolean(composer && ctx.features.postfx && ctx.quality.level !== 'low');
       const target = bloom.renderTargetBright;
       const moon = ctx.villageRoot.getObjectByName('village-moon');
-      return { active, bloom: active ? [target.width, target.height] : null,
+      return { active, samples: active ? samples : 0, bloom: active ? [target.width, target.height] : null,
         vignette: active ? vignette.uniforms.amount.value : 0,
         pixelRatio: renderer.getPixelRatio(), shadows: renderer.shadowMap.enabled,
         shadowSize: moon instanceof DirectionalLight ? moon.shadow.map?.width ?? 0 : 0,
@@ -51,6 +56,9 @@ export function createPost(ctx: Ctx) {
       if (!ctx.features.postfx || ctx.quality.level === 'low') { renderer.render(scene, camera); return; }
       if (!composer) {
         composer = new EffectComposer(renderer);
+        // Nur das Szenen-/Bloom-Ziel benötigt Depth und MSAA, nicht der Finish-Pass.
+        composer.renderTarget1.depthBuffer = false;
+        composer.renderTarget2.resolveDepthBuffer = false;
         for (const pass of [renderPass, bloom, vignette, output]) composer.addPass(pass);
       }
       renderer.getSize(size);
@@ -58,11 +66,20 @@ export function createPost(ctx: Ctx) {
       const nextScale = ctx.quality.level === 'high' ? 2 : 1;
       if (width !== size.x || height !== size.y || ratio !== pixelRatio || scale !== nextScale) {
         bloom.scale = scale = nextScale;
+        const requested = scale === 2 ? 4 : 2;
+        const target = composer.renderTarget2;
+        const actual = Math.min(requested, Math.max(0, ...supportedSamples));
+        if (samples !== actual) {
+          target.dispose(); // GPU-Framebuffer mit anderer Samplezahl neu anlegen.
+          target.samples = samples = actual;
+        }
         vignette.uniforms.amount.value = scale === 2 ? .27 : .22;
         if (ratio !== pixelRatio) composer.setPixelRatio(ratio = pixelRatio);
         composer.setSize(width = size.x, height = size.y);
       }
       composer.render(dt);
+      // Nach dem einzigen Swap des Stacks wieder dasselbe RT für die Szene nutzen.
+      if (composer.readBuffer !== composer.renderTarget2) composer.swapBuffers();
     },
     dispose() {
       renderer.info.autoReset = previousAutoReset;
