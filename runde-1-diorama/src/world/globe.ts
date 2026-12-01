@@ -13,14 +13,26 @@ export function buildGlobe(q: Quality, renderer: T.WebGLRenderer, camera: T.Came
     depthWrite: false,
   });
   fluidGlass.envMapIntensity = 1.45;
+  const flame = desk?.getObjectByName('desk-candle-light');
+  const candleWorld = { value: new T.Vector3() }, candleFlux = { value: 0 };
   fluidGlass.onBeforeCompile = (shader) => {
-    shader.vertexShader = 'varying float glassLatitude;\n' + shader.vertexShader.replace('#include <begin_vertex>',
-      '#include <begin_vertex>\n glassLatitude = normalize(position).y;');
+    shader.uniforms.candleWorld = candleWorld; shader.uniforms.candleFlux = candleFlux;
+    shader.vertexShader = 'varying float glassLatitude; varying vec3 glassWorld;\n' + shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\n glassLatitude = normalize(position).y; glassWorld = (modelMatrix * vec4(position,1.)).xyz;');
     // Near the opaque socket there is almost no refracted path through the water.
     // Taper the screen-space offset there to avoid sampling outside the actual vessel.
-    shader.fragmentShader = 'varying float glassLatitude;\n' + shader.fragmentShader.replace('#include <transmission_fragment>',
+    shader.fragmentShader = 'varying float glassLatitude; varying vec3 glassWorld; uniform vec3 candleWorld; uniform float candleFlux;\n' + shader.fragmentShader.replace('#include <transmission_fragment>',
       T.ShaderChunk.transmission_fragment.replace('material.thickness = thickness;',
-        'material.thickness = thickness * mix(.10, 1., smoothstep(-.78,-.20,glassLatitude));'));
+        'material.thickness = thickness * mix(.10, 1., smoothstep(-.78,-.20,glassLatitude));'))
+      .replace('#include <opaque_fragment>', `
+        vec3 toFlame = normalize(mat3(viewMatrix) * (candleWorld - glassWorld));
+        vec3 viewRay = normalize(vViewPosition);
+        vec3 mirrorRay = reflect(-viewRay, normal);
+        float shape = smoothstep(.994, .99985, dot(toFlame, mirrorRay));
+        float speck = shape * shape * max(0., dot(normal, toFlame));
+        outgoingLight += vec3(.96,.38,.085) * speck * candleFlux;
+        #include <opaque_fragment>
+      `);
   };
   // The air/glass interface controls Fresnel (1.50); the much smaller water-side path
   // is approximated by a short effective refraction ray rather than sampling a second shell.
@@ -37,6 +49,10 @@ export function buildGlobe(q: Quality, renderer: T.WebGLRenderer, camera: T.Came
     started ??= time;
     root.getWorldPosition(center); camera.getWorldPosition(eye);
     const inside = center.distanceToSquared(eye) < root.geometry.parameters.radius ** 2;
+    if (flame instanceof T.PointLight) {
+      flame.getWorldPosition(candleWorld.value);
+      candleFlux.value = flame.intensity / 5600 * .68;
+    }
     const hasView = inside && interior?.ready(renderer, time - started);
     root.material = hasView && interior ? interior.material
       : renderer.transmissionResolutionScale <= .3 || inside ? fallback : fluidGlass;

@@ -34,6 +34,9 @@ export function createMoteBatch(ctx: Ctx, parent: Object3D, name: string, capaci
           shape = 1.0 - smoothstep(.61,.71,length(p));
         } else if (look.y > 2.5 && look.y < 3.5) {
           color = vec3(1.0,.70,.30);
+        } else if (look.y > 4.5) {
+          color = vec3(1.5,.87,.40);
+          shape *= shape;
         } else if (look.y > 3.5) {
           color = mix(vec3(2.0,.32,.54), vec3(.21,1.7,1.4), step(.33,look.z));
           color = mix(color, vec3(2.0,1.0,.19), step(.66,look.z));

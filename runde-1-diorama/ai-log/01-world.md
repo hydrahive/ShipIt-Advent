@@ -466,3 +466,37 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 040 · 250d1d5, a7d1086, e757a7c
 - **Ergebnis:** GPT-4o Echtzeitmaßstab 4→4, Gemini Fotomaßstab 6→7; R9-Ziel nach GPT-4o offen. Bäckerin am echten Renderpfad Kopf-Yaw 0,223 rad bei Körper-Yaw 0; außerhalb 6 m gegen null gedämpft. Nach grünem e2e/npc/fx-Lauf nur Fallback-Guard ergänzt, erneut Build, Typprüfung und Blickprobe grün. Mittel 174/178/101/23/121/123 Calls, dist 9397562 Byte. Preview per PID beendet, Port 18257 frei, Lead-Port 18104 unverändert.
 - **Belege:** _work/realismus/nikolaus-fein/{Vorher-Nikolaus-nah,Final-Nikolaus-nah,Baeckerin-Look-At}.png, bildanalyse.txt, {look,e2e,npc,fx}.log
+### 063 · 2026-12-01 04:53 CET · Realismus: Reproduzierbares R9-Protokoll und Vorherlauf
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 039
+- **Ergebnis:** Vier Aufnahmen auf 251b6a3 ohne Spieländerung, mit gleicher Qualität und festen Kameras, je zwei Bewertungsskalen. Vorher Schreibtisch 6/6, Kugel 6/6, Dorf 3/4, Nikolaus 6/3. Preview per PID in finally beendet.
+- **Belege:** _work/r9/2026-12-01_04-52-16-vorher/{bewertung.md,messung.json}.
+
+### 064 · 2026-12-01 04:54 CET · Realismus: Animierte Tisch-Kaustik
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 039
+- **Ergebnis:** Kaustik als gerichtete gebrochene Lichtbögen auf Holz/Leinen; keine Zusatzgeometrie. Schrittaufnahme 174 Calls, Gemini 6, GPT-4o 6.
+- **Belege:** _work/r9/039-schritt1-kaustik/; Dossier A Nr. 7.
+
+### 065 · 2026-12-01 04:56 CET · Realismus: Materialstruktur auf vorhandenen Flächen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 039
+- **Ergebnis:** Walnuss-Normalen und gefilterte Poren, glattere Vorhangfalten und prozeduraler Lampenschirm. Reservierten GLSL-Bezeichner im Browser gefunden und korrigiert. 174 Calls, Gemini 5, GPT-4o 6.
+- **Belege:** _work/r9/039-schritt2-material/.
+
+### 066 · 2026-12-01 04:57 CET · Realismus: Flackerndes Glaslicht und Partikel
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 039
+- **Ergebnis:** Glasreflex nimmt Position und Flackern der vorhandenen Kerzenleuchte auf; feine Staubpunkte teilen die Dampf-Geometrie. Schrittaufnahme 174 Calls, Gemini 6, GPT-4o 6.
+- **Belege:** _work/r9/039-schritt3-kerze/.
+
+### 067 · 2026-12-01 05:04 CET · Realismus: Finale R9-Bildprüfung
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 039
+- **Ergebnis:** Final Gemini/GPT-4o: Schreibtisch 7/6 (vorher 6/6), Kugel 5/6, Dorf 3/5, Nikolaus 4/4. Ziel mindestens GPT-4o 7 verfehlt. Vier Kameras 174/178/104/19 Calls, FX-Spitze auf Mittel 178, Build 9.396.723 Bytes. E2E Exit 0; FX zunächst Timeout beim Feuerwerksauslauf, dann unverändert Exit 0. Eigene PIDs beendet, beide Ports frei.
+- **Belege:** _work/r9/039-final/{bewertung.md,messung.json,dist.txt,e2e-1.log,fx-1.log,fx-2.log,server-cleanup.log}.
