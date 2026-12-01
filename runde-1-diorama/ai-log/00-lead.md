@@ -2071,3 +2071,28 @@ Format und Regeln: `ai-log/README.md`.
   - **Priorität vor allen Optik-Feinarbeiten.** Sichtbare Fehler in der Spielfigur bzw. bei NPCs sind für Spieler auffälliger als Kritiknoten.
   - Bei den Figuren zuerst Nikolaus (Spielfigur von hinten) und Dorfbewohner
   - Neu erzeugen mit image_to_3d und `views` ist erlaubt (lokale GPU, CC0/selbst), aber mit Zeitrahmen; als Rückfall Projektion bzw. Material
+
+### 108 · 2026-12-01 19:56 CET · Merges: Hütten-Feuer (`e9e68b2`) und Kugelschnee (live, Flag an)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Lead-Lauf 106; Rückmeldung 2abc3878 (schneekugel-fx): „Timeout nach 1800s“
+- **Ergebnis:**
+  - **Hütten-Feuer (Lead 106):**
+    - Hütten-Bilder, cabin und e2e grün (Last 6–8); Totale 236 Draw Calls
+    - Einzelbewertung gpt-5 „real fire with flame tongues and embers“: R3 `bild-2` **1/10** → neu `k1-kamin` **9/10**, Sitzplatz **9/10** („only a bit of the left wooden edge“)
+    - Totale: einladend 9, Film 6, Stimmigkeit 8
+    - **Gemergt** `e9e68b2`, Build grün; `cabin` weiter aus
+  - **Kugelschnee:**
+    - Commits `330689a` Flag `kugelSchnee` (Standard **an**), `b98bda1` Spitze auf Niedrig, `ed3360e` Test
+    - Abnahme `_work/kugel-leben/abschluss/final/`:
+      - e2e und cabin grün
+      - fx im ersten Lauf Timeout (Last 13,5), Nachlauf **FX OK**
+      - GPU Schreibtisch 156,7 → 153,6 FPS
+    - Messwerte 0 → 1:
+      - Schüttelspitze 24 → **149** von 156
+      - Ruhe nach 30 s: in der Luft 0 → **100**
+    - Einzelbewertung „gently falling“: **6 → 9**; Schütteln „85 % der Kuppel“
+    - Konflikt `r9-shots.mjs` gelöst: `--snow` und beide Flag- bzw. Dist-Namen
+    - **Gemergt**, Build grün; ein überholter Gesamt-Nachlauf (PIDs 3277002/3, 3279814) beendet
+- **Entscheidung/Notiz:**
+  - Der Kugelschnee ist **jetzt online aktiv** (Flag an, Nutzerwunsch N26). Bei Problemen `?ff=kugelSchnee:0` bzw. das Flag umstellen.
+  - Hüttenfeuer: Der sichtbarste Kritikpunkt der Hütte ist damit behoben
