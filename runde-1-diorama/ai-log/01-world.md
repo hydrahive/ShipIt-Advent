@@ -134,3 +134,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 026 / R1 R2 R5 R9 · vor/nach, Schreibtisch/Kugel/Einflug/Dorf, Renderbudget und E2E
 - **Ergebnis:** Geometrieprobe: gemeinsame Terrain-/Kappenkante ohne Abweichung, Sockeleinlass 13 % des Durchmessers. E2E im relativen Produktiv-Unterpfad grün, auch Hoch-Variante; max. 198 Draw Calls, 2.065.357 B. Vision: Kugel frontal 3→6/10, unten 5/10, Tisch 5→5/10, Dorf 2 (Lead)→3/10, Nikolaus 2/10 ohne Baseline; R9 nicht erreicht. Dossier A @ 96c70c0 nach Veröffentlichung geprüft: 1/3/4/5/6/9 umgesetzt oder angepasst, 2 verworfen zugunsten 3, 7/10 zurückgestellt, 8 parallel FX. Keine fremden Dateien installiert.
 - **Belege:** _work/realismus/kugel/{abnahme.md,capture.log,e2e.log,e2e-high.log,*.png}; Vorschau 18227/kugel/ (18104 bereits belegt).
+
+### 020 · 2026-12-01 03:08 CET · Realismus: Start Etappe 1b
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 029 und Dossier A: Glas, Hauptlicht, Flocken, Hufspur und Abnahme.
+- **Ergebnis:** Worktree d5ce740 eingerichtet, ursprüngliche Frontalansicht im Debug reproduziert.
+- **Belege:** _work/realismus/kugel-1b/base-frontal.png (126 Draw Calls; Hoch)
+
+### 021 · 2026-12-01 03:09 CET · Realismus: HDR-Emitter und Tischlicht
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Knackige PMREM-Reflexe und gerichteter Schatten ohne zusätzlichen Shadow-Pass.
+- **Ergebnis:** Fenstersprossen, Vorhänge, Lampenschirm und Flamme als lineare HDR-Geometrie; Glas geglättet, Strahl verlängert, weicher analytischer Schlagschatten gegen die Fensterseite.
+- **Belege:** _work/realismus/kugel-1b/optik-frontal.png; 126 Calls bei Hoch.
