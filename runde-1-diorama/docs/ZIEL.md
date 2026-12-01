@@ -14,9 +14,10 @@ vorliegt (Datei:Zeile, Befehl + Ausgabe, Screenshot-Pfad).
 | Abgabe (Link + KI-Nachweis im Discord) | **Mi 02.12., 23:59** |
 
 ## Verbindliche Leitplanken
-- Repo: `schneekugel/` im Projekt-Workspace. Three.js 0.187.x + TypeScript + Vite, statischer Build in `dist/`, `base: './'`.
+- Repo: `shipitadvent/`, Ordner `runde-1-diorama/` (Monorepo für alle 4 Runden, seit 01.12. 01:08; vorher eigenes Repo `schneekugel/`). Three.js 0.187.x + TypeScript + Vite, statischer Build in `dist/`, `base: './'`.
 - Keine Fremdaufnahmen, keine Marken/geschützten Figuren. Jede Quelle → `CREDITS.md`.
-- Jeder Agent führt `ai-log/<rolle>.md` nach den Regeln in `ai-log/README.md`.
+- Jeder Agent führt `ai-log/<rolle>.md` nach den Regeln in `ai-log/README.md` und `../docs/workflows/`.
+- Git nach `../docs/workflows/02-git.md` (Branches `r1/<rolle>/<thema>`, Commit-Trailer `Agent:`/`Modell:`).
 - Arbeitsdateien, Logs, Probeläufe nur in `_work/<thema>/` oder `/tmp`.
 
 ## Abnahme-Punkte
