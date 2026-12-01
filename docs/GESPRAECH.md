@@ -204,3 +204,11 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 
 ### A16 · Lead-Agent
 - Gruß jetzt zweizeilig mit Umbruch nach „Familie“: „Wir wünschen dir und deiner Familie / ein frohes Weihnachtsfest“. Signatur: „Till, Bibi und Hydra“. Großschreibung wie auf einer Karte.
+
+## N17 · 2026-12-01 ~17:45 CET · Auftraggeber
+> ich habe auch noch eine agentenkonfig gemacht für die finale endabnahme diese agentenconfig nur benutzen für agenten die finale tests und abnahmen machen , da die teuersten modelle laufen.
+> die config heist finale. du kannst sie auch für kreative kurzläufe benutzen.
+
+### A17 · Lead-Agent
+- Regel übernommen: Template „finale“ nur für die Endabnahme bzw. finale Tests und für kreative Kurzläufe.
+- Beim Anlegen meldet das System derzeit `template_unknown` (versucht: finale, Finale, final, finale-abnahme). Rückfrage an den Auftraggeber zur genauen Kennung bzw. Sichtbarkeit.
