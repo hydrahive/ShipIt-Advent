@@ -1111,3 +1111,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Figurenlicht und Lichtfall im Dorf
 - **Ergebnis:** Fensterschein um 24 % und Laternenradius von 3,65 auf 4,65 m verbreitert; moderate additive Verstärkung, keine neuen Draw Calls oder Lichtquellen.
 - **Belege:** src/fx/index.ts; Bildprobe und Build unter _work/figuren-aussen/.
+
+### 161 · 2026-12-01 19:53 CET · Realismus: Abnahme Figurenlicht
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Figurenlicht und Lichtfall im Dorf
+- **Ergebnis:** Figurenlicht bleibt 3/10; Fenster 7→5, Laternen 5→6, Erdung 6→6, Film 5→4. Kuppel-Lichtfall weiterhin nicht überzeugend. Das lokale IBL-Debuginstrument saß am alternativen Aufnahmepfad und lief nicht; kein separater Debug-Nachweis. Beide Hauptansichten unverändert 157/144 Calls. e2e, npc und gameplay-m2 in exklusiver Sperre Exit 0. Kein weiterer Bildlauf.
+- **Belege:** _work/figuren-aussen/{bewertung.md,bildsperre.log,suitensperre.log,vorher,nachher,e2e.log,npc.log,gameplay-m2.log}.
