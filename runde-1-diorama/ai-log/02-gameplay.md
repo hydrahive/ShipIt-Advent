@@ -371,3 +371,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 070: Touch-Steuerung
 - **Ergebnis:** Pointer-Capture trennt Stick, Wischen und Tasten beim Mehrfingerbetrieb. Stickrichtung wird auf bestehende Aktionen abgebildet; ab 85 Prozent sprintet die Figur. Interaktion zeigt das aktuelle Ziel, Steigen/Sinken passen zum Schlitten. Bedienung ist DOM-basiert, ohne zusätzliche Draw Calls.
 - **Belege:** npm run typecheck.
+
+### 054 · 2026-12-01 21:23 CET · Pointer Lock auf Touch übersprungen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 070: Touch-Steuerung
+- **Ergebnis:** Zentrale Sperre in createInput verhindert Lock-Aufrufe und Lock-Verlust-Pause auf Touch; Desktop-Aufrufe bleiben unverändert.
+- **Belege:** src/core/input.ts und app.ts.

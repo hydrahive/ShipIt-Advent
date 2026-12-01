@@ -1,7 +1,7 @@
 import { CONTROLS, type Action } from '../config/controls';
 import type { Input } from './types';
 
-export function createInput(canvas: HTMLCanvasElement, onLockLost: () => void) {
+export function createInput(canvas: HTMLCanvasElement, onLockLost: () => void, allowLock = true) {
   const held = new Set<string>();
   const fresh = new Set<string>();
   const virtualHeld = new Set<Action>();
@@ -26,7 +26,7 @@ export function createInput(canvas: HTMLCanvasElement, onLockLost: () => void) {
   addEventListener('blur', clear);
   document.addEventListener('pointerlockchange', () => {
     const locked = document.pointerLockElement === canvas;
-    if (!locked && wasLocked && !intentional) { clear(); onLockLost(); }
+    if (allowLock && !locked && wasLocked && !intentional) { clear(); onLockLost(); }
     intentional = false;
     wasLocked = locked;
   });
@@ -40,7 +40,7 @@ export function createInput(canvas: HTMLCanvasElement, onLockLost: () => void) {
     pressed: (action: Action) => virtualFresh.has(action) || CONTROLS[action].some((code) => fresh.has(code)),
     mouseDelta: () => ({ x, y }),
     lock() {
-      if (this.locked) return;
+      if (!allowLock || this.locked) return;
       try { void canvas.requestPointerLock()?.catch(() => { /* z. B. Headless */ }); }
       catch { /* Browser ohne Pointer Lock */ }
     },

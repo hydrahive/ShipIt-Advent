@@ -64,7 +64,7 @@ export function createApp(parent: HTMLElement) {
     audio.music = (track) => { count(`music:${track}`); play.call(audio, track); };
     Object.assign(window, { __SHIPIT_AUDIO__: calls, __SHIPIT_TUNE__: { renderer, fog: villageFogScale } });
   }
-  const controls = createInput(renderer.domElement, () => { if (playing(state.current)) state.go('pause'); });
+  const controls = createInput(renderer.domElement, () => { if (playing(state.current)) state.go('pause'); }, !FEATURES.touch);
   const { input } = controls;
   const touch = FEATURES.touch ? createTouch(parent, controls, FEATURES.snowballs) : undefined;
   const player: Ctx['player'] = { position: new Vector3(), yaw: 0, object: null };
