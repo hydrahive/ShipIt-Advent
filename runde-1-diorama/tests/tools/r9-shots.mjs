@@ -59,7 +59,7 @@ try {
   await page.waitForFunction(() => window.__SHIPIT__?.info().render.calls > 0);
   await page.selectOption('#quality', 'medium');
   async function setupCamera() {
-    await page.addStyleTag({ content: '.ship-ui { visibility:hidden!important }' });
+    await page.addStyleTag({ content: '.ship-ui, #christmas-card { visibility:hidden!important }' });
     await page.evaluate(() => {
       const renderer = window.__SHIPIT_TUNE__.renderer;
       const render = renderer.render;
@@ -111,7 +111,7 @@ try {
     if (process.argv.includes('--flight')) {
       await page.goto(`${url}/?debug&manualClock`);
       await page.waitForFunction(() => window.__SHIPIT__?.manualClock);
-      await page.addStyleTag({ content: '.ship-ui { visibility:hidden!important }' });
+      await page.addStyleTag({ content: '.ship-ui, #christmas-card { visibility:hidden!important }' });
       await page.evaluate(() => { const d = window.__SHIPIT__; d.step(.05); document.querySelector('#start').click(); });
       const distances = [];
       for (const [index, steps] of [7, 24, 26].entries()) {
