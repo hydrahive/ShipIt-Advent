@@ -820,3 +820,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 064 Folgeauftrag · Ring verfeinern und Ferngeometrie begrenzen
 - **Ergebnis:** Größerer radialer und tangentialer Jitter, Dichtewellen und Lichtungen; Größen .5–1.4, leichte Neigung, Stammfuß nach tiefstem Bodenpunkt unter Krone. Äußerste Kronen als eigener vereinfachter 057-Batch, Stämme weiter gemeinsam.
 - **Belege:** src/world/{village,spruce}.ts
+
+### 119 · 2026-12-01 18:32 CET · D2: Statische Bodenkontakte
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** Phase 3 Maßnahme 2 hinter dorfLook
+- **Ergebnis:** Ein geneigter Decal-Batch für Laternen, Zäune, Baumfuß und Hausecken, nur im Dorfzustand. Schneemann bleibt beim Figurenbatch; keine Außenbänke in der Basis.
+- **Belege:** src/world/villageContact.ts, src/world/village.ts, src/core/app.ts

@@ -1,3 +1,4 @@
+import { villageContact, type Contact } from './villageContact';
 import { outerLanterns, outerPaths } from './outerPaths';
 import { outerHouses } from "./outerHouses";
 import { buildBrook } from './brook';
@@ -339,6 +340,21 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
   lampPosts.name = 'village-lamp-posts'; root.add(lampPosts);
   root.add(stamp(box(.36, .44, .36).translate(0, 2.71, 0),
     new T.MeshStandardMaterial({ color: 0xffd49d, emissive: 0xff992f, emissiveIntensity: 1.1 }), lanterns));
+  if (FEATURES.dorfLook) {
+    const feet: Contact[] = [[BIG_TREE.x,BIG_TREE.z,2.1,1.85,.63],
+      // Snowman has no static base mesh; the character contact batch owns it.
+      ...lanterns.map(({position:p}): Contact=>[p.x,p.z,.75,.70,.70]),
+      ...fences.map(({position:p}): Contact=>[p.x,p.z,.43,.39,.61])];
+    for (const h of [...HOUSES,...HAMLETS]) {
+      const a = ('rotY' in h ? h.rotY : undefined) ?? Math.atan2(-h.x,-h.z);
+      const size = 'size' in h ? h.size : 1;
+      for (const x of [-2.84,2.84]) for (const z of [-2.84,2.84]) feet.push([
+        h.x+size*(x*Math.cos(a)+z*Math.sin(a)), h.z+size*(-x*Math.sin(a)+z*Math.cos(a)),
+        1.15*size,.96*size,.61,
+      ]);
+    }
+    root.add(villageContact(feet,groundHeight));
+  }
 }
 
 function snowfall(root: T.Group, q: Quality) {
