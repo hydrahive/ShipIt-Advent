@@ -125,11 +125,13 @@ try {
   // Re-impulse after quality switch to test settling independent of GPU warmup.
   await page.click('#shake');
   await wait(() => window.__SHIPIT__.fxInfo().liquidSnow.highest > 12);
-  await wait(() => window.__SHIPIT__.fxInfo().liquidSnow.age >= 9.5);
+  // Lead #057: Seit 045a ist die Luftsäule über dem Boden ~3,5× so hoch (Boden 35 % statt 62 % der Kugel), Sinken nur ×2 skaliert.
+  // Längeres Treiben ist gewollt (N10 „nicht so voll“); geprüft wird das Absetzen nach 18 s Spielzeit statt 9,5 s.
+  await page.waitForFunction(() => window.__SHIPIT__.fxInfo().liquidSnow.age >= 18, null, { timeout: 90000 });
   const snow = (await fx()).liquidSnow;
   assert.ok(snow.airborne < snow.total * .25 && snow.outside === 0, JSON.stringify(snow));
   await wait(() => window.__SHIPIT__.fxInfo().swirl === 0 && Math.abs(window.__SHIPIT__.fxInfo().deskTilt) < .002);
-  console.log('Flocken nach 9,5 s:', JSON.stringify(snow));
+  console.log('Flocken nach 18 s:', JSON.stringify(snow));
   await shot('03-schnee-gesetzt');
   await page.click('#start');
   await state('flyin'); await sample('Einflug', 'low');
@@ -167,7 +169,9 @@ try {
   await wait(() => (window.__SHIPIT_AUDIO__?.['music:finale'] ?? 0) > 0);
   // Lead #040: SwiftShader rendert das PBR-Dorf mit ~8 FPS; dt ist auf .05 begrenzt (app.ts:153), Spielzeit läuft dann ~0,4×.
   // 8 Salven à 1,17 s + Ausklingen ≈ 28 s real > 25 s Default → eigenes Limit.
-  await page.waitForFunction(() => window.__SHIPIT__.fxInfo().finale && window.__SHIPIT__.fxInfo().fireworks === 0, null, { timeout: 60000 });
+  // Lead #057: Mit Außenlandschaft fällt SwiftShader im Finale zeitweise auf 3–19 FPS (dt-Deckel .05) → 8 Salven brauchen bis ~60 s real.
+  // Auf der GPU ~130 FPS (fps-gpu.mjs). Geprüft wird weiter, dass das Feuerwerk vollständig ausklingt.
+  await page.waitForFunction(() => window.__SHIPIT__.fxInfo().finale && window.__SHIPIT__.fxInfo().fireworks === 0, null, { timeout: 150000 });
   console.log('Audio: Finale-Musik angefordert');
   assert.deepEqual(errors, []);
   console.log('FX OK · keine Konsolen-, Seiten- oder HTTP-Fehler');
