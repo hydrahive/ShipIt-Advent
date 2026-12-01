@@ -19,6 +19,6 @@ export function cabinEnvironment(renderer:T.WebGLRenderer,cabin:CabinBuilt) {
     if (o instanceof T.Light && !o.name.startsWith('cabin-window-moon')) o.intensity *= .34;
   });
   const baker=new T.PMREMGenerator(renderer);
-  try {return baker.fromScene(scene,.009,.012,25).texture;}
+  try {return baker.fromScene(scene,.009,.012,25,{size:128}).texture;}
   finally {baker.dispose();}
 }
