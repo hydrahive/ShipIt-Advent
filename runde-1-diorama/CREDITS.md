@@ -42,6 +42,24 @@ Automatisch erzeugt aus `ai-log/assets.jsonl` (`scripts/credits.py`). Jede Datei
 | `public/textures/dorf/schnee-roughness.webp` | generate_image / scripts/dorf-pbr.py (PIL) / google/gemini-3-pro-image | eigene Erzeugung (KI) | KI-generiert (aus schnee-albedo.webp; roughness abgeleitet) | `d121d5d89fa5` |
 | `public/textures/realismus/window-winter.webp` | generate_image / ffmpeg / google/gemini-3-pro-image-preview | eigene Erzeugung (KI, Gemini 3 Pro Image) | KI-generiert | `cf07f6475b84` |
 
+## KI-generiert; Google Gemini 3 Pro Image Preview, child-sled-alt.jpeg; Job 270eef3b-8aa7-44dc-b3ae-022c8427b99f
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/models/child-sled.glb` | image_to_3d / ComfyUI (good) | Eigene Erzeugung (KI), keine Fremdaufnahme | KI-generiert; Google Gemini 3 Pro Image Preview, child-sled-alt.jpeg; Job 270eef3b-8aa7-44dc-b3ae-022c8427b99f | `804f6ee1535b` |
+
+## KI-generiert; Google Gemini 3 Pro Image Preview, deer-doe.jpeg; Job edfecf9b-a44c-4082-9e37-614437d8c693
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/models/deer-doe.glb` | image_to_3d / ComfyUI (good) | Eigene Erzeugung (KI), keine Fremdaufnahme | KI-generiert; Google Gemini 3 Pro Image Preview, deer-doe.jpeg; Job edfecf9b-a44c-4082-9e37-614437d8c693 | `450923b34fe0` |
+
+## KI-generiert; Google Gemini 3 Pro Image Preview, horse-sleigh.jpeg; Job f87b0db4-3fbd-4749-88f8-2d97e712c154
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/models/horse-sleigh.glb` | image_to_3d / ComfyUI (good) | Eigene Erzeugung (KI), keine Fremdaufnahme | KI-generiert; Google Gemini 3 Pro Image Preview, horse-sleigh.jpeg; Job f87b0db4-3fbd-4749-88f8-2d97e712c154 | `f14fba2dc528` |
+
 ## KI-generiert; Google Gemini 3 Pro Image Preview; baker.png, lokal auf neutralen Grund gesetzt als baker-alt.jpg; Job 4f5a78f1-11df-4cff-8b7f-b313cb4587b3
 
 | Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
@@ -184,4 +202,3 @@ Automatisch erzeugt aus `ai-log/assets.jsonl` (`scripts/credits.py`). Jede Datei
 | `src/audio/scores/kling-gloeckchen.ts` | Web Audio / TypeScript / OpenAI ChatGPT | Public Domain (Melodie), Arrangement eigene Erzeugung | gemeinfrei (Kling, Glöckchen, Volksweise, 19. Jh.) | `ba5ce3006413` |
 | `src/audio/scores/o-tannenbaum.ts` | Web Audio / TypeScript / OpenAI ChatGPT | Public Domain (Melodie), Arrangement eigene Erzeugung | gemeinfrei (O Tannenbaum, Volksweise (Text: Ernst Anschütz), 1824) | `9483c4bbf183` |
 | `src/audio/scores/stille-nacht.ts` | Web Audio / TypeScript / OpenAI ChatGPT | Public Domain (Melodie), Arrangement eigene Erzeugung | gemeinfrei (Stille Nacht, Franz Xaver Gruber, 1818) | `a002ad902555` |
-
