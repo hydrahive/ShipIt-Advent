@@ -1302,3 +1302,18 @@ Format und Regeln: `ai-log/README.md`.
   - Erster Einsatz des neuen Spezialisten als reiner Konzeptlauf, ohne Risiko für den Code, parallel zu 054
   - Gewinn: Phase 2 und 4 sind vorgeplant, sobald die Hütte steht, und es gibt eine Reihenfolge der Arbeitspakete bis zum Freeze
   - Das tatsächlich genutzte Modell lasse ich im Bericht nennen
+
+### 070 · 2026-12-01 17:29 CET · N20: Tannen wirken abgestorben → 057 an schneekugel-world
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** N20 (Nutzer); Briefing `ai-log/prompts/057-tannen-gesund.md` (Auftrag 9df0778c)
+- **Ergebnis:** Ursache im Code:
+  - `spruce.ts`: Nicht-Hero-Bäume haben 8 bzw. bei `distant` 5 Etagen mit 10 → 5 bzw. 7 → 4 schmalen Zweigen
+  - Nadeln sehr dunkel, auf 80 % der Zweige grau-blaue Schneeauflage
+  - Folge: Durchblick auf den Stamm und eine graue Krone, „Gerippe“
+  - Der Weihnachtsbaum (hero: 11 Etagen, 13 Zweige, breit) ist nicht betroffen, das deckt sich mit der Meldung
+- **Entscheidung/Notiz:**
+  - Eigener Branch `r1/world/tannen-gesund` von main
+  - Unabhängig von der Hütte, betrifft Dorf, Wald und Fensterblick
+  - Die Hütten-Runde 055b für world startet erst danach
+  - Hero-Baum unverändert
+  - Last zurzeit ca. 15, daher Tests erst unter 12
