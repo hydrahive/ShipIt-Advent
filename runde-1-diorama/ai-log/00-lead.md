@@ -1555,3 +1555,35 @@ Format und Regeln: `ai-log/README.md`.
   - Der Vorschlag des Nutzers (mehr Wald, Hügel) ist die richtige Lösung, kein Optik-Fix am Glas nötig
   - **Vergabe nach dem Merge der Tannen** (Basis `spruce`), an world bzw. den ersten freien Spezialisten. Zurzeit laufen 5 von 5 Aufträgen.
   - Priorität vor D5 (Figurenlicht): Die Kugel ist der erste Eindruck und betrifft Schreibtisch, Hütte und Dorf
+
+### 084 · 2026-12-01 18:10 CET · Merges Audio 059 und Tannen 057; Hütte R3 gesamt; 064 Kugel rund, 063 D5, Hütten-Technik vergeben
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldungen ea3c9567 (audio), b5376eb9 (realismus), 8e55cdca (world)
+- **Ergebnis:**
+  - **Audio 059 ✅:**
+    - Befund per Offline-Render bestätigt: Im Dorf lagen Musik, SFX und Ambiente bei −25 dB bei 4 kHz, jetzt 0 dB. Nur die Außenmusik bleibt bei 962 Hz.
+    - Neuer `whoosh` als Druckstoß
+    - audio-ingame, e2e und gameplay-m2 grün
+    - **Gemergt** `20370cc`
+  - **Tannen 057 ✅:**
+    - fx grün, der `fxInfo`-Fehler kam nicht wieder (Lastartefakt)
+    - **Gemergt** `9315991`
+    - Lead-Lauf auf main bei Last ca. 20: **e2e OK, gameplay-m2 OK, sleigh OK**, jeweils 0 Fehler (`_work/lead-tests/*-084.log`)
+    - Build grün
+  - **Hütte Licht-Nachtrag:**
+    - `bc1f50c` Mond 2048, `84cc69d` kalter Bodenreflex
+    - Kamin aus: Blau 44 %, Schwarz 41 %
+    - Fensterkreuz weiter nicht eindeutig
+    - **2 LINKFAIL** (Ordinal 107/108, Muster wie 054), e2e mit `cabin:1` im Timeout (erster Frame 9,6 s)
+  - **Hütte Material R3:**
+    - 8 Commits (`b75323c` … `e6d646a`), Totale 233, cabin grün
+    - gpt-4o bevorzugt R3 beide Male, Sonnet wählt beide Male links (Positionsbias, ohne Aussage)
+  - `r1/huette-r3-gesamt` = Licht R3 + Material R3 + main, konfliktfrei (`336c1a4`)
+  - Vergeben:
+    - **064 Kugel rund** → world (80f2f0ec)
+    - **063 D5 Figurenlicht** → npc (b05a80fb)
+    - **Hütten-Technik** (LINKFAIL, e2e mit Flag) → realismus auf `r1/huette-r3-gesamt` (2712a711)
+- **Entscheidung/Notiz:**
+  - Das Fensterkreuz schließe ich für Phase 1 ab, keine weitere Optikrunde. Die Technik hat Vorrang.
+  - Kritik Hütte R3 erst nach grüner Technik, auf dem Gesamtstand
+  - Worktrees von Tannen und Audio entfernt
