@@ -272,3 +272,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 032a Schritte 1–4; Schritt 1:, fünf lokale Lead-Albedos registrieren und periodische Sobel-/Roughness-Karten ableiten.
 - **Ergebnis:** 15 WebP-Dateien inklusive der noch nicht eingebundenen Rinde aus 032b; keine Downloads oder neuen Pakete.
 - **Belege:** scripts/dorf-pbr.py; public/textures/dorf/; ai-log/assets.jsonl; CREDITS.md.
+
+### 040 · 2026-12-01 03:55 CET · Realismus: Fachwerk, Schindeln, Steinsockel und Holz im Spiel
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 032a Schritt 2: vier Haus-Batches und Texturen im metrischen Maßstab.
+- **Ergebnis:** Drei PBR-Batches plus Fenster; Steinsockel wechselt die drei Karten im Wandmaterial. Ein WebGL-Fehler durch falsch angenommenen Vertex-Color-Typ behoben, Mischung befindet sich jetzt direkt beim Texturlesen.
+- **Belege:** _work/realismus/dorf/Schritt-2-*.png; schritt-2.log: je 4 Meshes, keine Fehler.
