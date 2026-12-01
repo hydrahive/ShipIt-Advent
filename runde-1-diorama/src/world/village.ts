@@ -1,3 +1,4 @@
+import { snowRelief } from './snowRelief';
 import * as T from 'three';
 import type { Built, Quality } from '../core/types';
 import { BELL, BIG_TREE, FOREST, GLOBE_CENTER, GLOBE_RADIUS, GROUND_RADIUS, HOUSES,
@@ -69,6 +70,7 @@ function terrain(root: T.Group) {
   tile.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
   tile.setIndex(indices); tile.computeVertexNormals();
   const finish = overlay(surface('schnee', 1.23), 'kopfstein-schnee', `
+    ${snowRelief}
     float paving(vec2 uv) {
       vec2 p = uv * 3.6 - vec2(${PLAZA.x.toFixed(2)}, ${(-PLAZA.z).toFixed(2)});
       float broken = .56 * sin(p.x * 2.7 + p.y * 1.4) + .29 * cos(p.y * 4.1 - p.x * 2.9);
@@ -79,7 +81,18 @@ function terrain(root: T.Group) {
   const blend = finish.onBeforeCompile;
   finish.onBeforeCompile = function (shader, renderer) {
     blend.call(this, shader, renderer);
-    shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', `
+    shader.fragmentShader = shader.fragmentShader
+      .replace('texture2D(normalMap, vNormalMapUv).xyz', 'snowNormalSample(normalMap, vNormalMapUv, 1. - dorfMix)')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        float snowTone = snowNoise(vMapUv * .36 + 8.9) * 2. - 1.;
+        diffuseColor.rgb *= 1. + (1. - dorfMix) * snowTone * vec3(.06,.046,.032);
+      `).replace('#include <aomap_fragment>', `#include <aomap_fragment>
+        // Self-occlusion of wind-carved troughs that the unchanged mesh cannot cast.
+        float reliefHeight = snowHeight(vMapUv * 3.6);
+        float leeOcclusion = (1. - smoothstep(-.17,.23,reliefHeight)) * (1. - dorfMix);
+        reflectedLight.indirectDiffuse *= 1. - .48 * leeOcclusion;
+        reflectedLight.directDiffuse *= 1. - .52 * leeOcclusion;
+      `).replace('#include <normal_fragment_begin>', `
       vec2 grain = vMapUv * 1360.;
       float crystal = step(.989, fract(sin(dot(mod(floor(grain), 289.), vec2(127.1, 311.7))) * 43758.5453));
       crystal *= (1. - dorfMix) * (1. - smoothstep(.5, 1.5, max(fwidth(grain.x), fwidth(grain.y))));

@@ -362,3 +362,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 032b
 - **Ergebnis:** Vergleichsfrage 3/10 vor und nach 032b, alternative Bewertung 2/10. Mond, Sterne, gerichtete Schatten, Zweige und Fenster im Kuppelblick sichtbar; Schreibtisch/Kerze im finalen Winkel nicht eindeutig belegt. Dunst-A/B p2–p98 10–218 / 9–219 bei .34/0. Build 8.757.222 Bytes; FX-Spitze 178, Dorf 84/132/132. e2e, gameplay-m2, npc und FX Exit 0; im ersten FX-Lauf Echtzeit-Timeout am Feuerwerksauslauf, im zweiten mit 60 s unveränderter Auslauf-Assertion grün. Starterfassung jeweils Last unter 12. Preview per PID beendet; Port frei.
 - **Belege:** _work/realismus/dorf-b/{bildanalyse.md,e2e.log,gameplay-m2.log,npc.log,fx.log,fx-erster-lauf.log,fog.log,server-cleanup.log}.
+
+### 053 · 2026-12-01 04:28 CET · Realismus: Schnee-Makrostruktur gemessen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 032c
+- **Ergebnis:** Großskalige Farbvariation, Sastrugi-Normalen, zwei gedrehte Normal-Skalen und optische Mulden-AO, unveränderte Geometrie. Slope-Verstärkung brachte 31,00 statt 31,01, daher Ansatz gewechselt. Schritt 1: σL 31,15, Gemini 2/10, GPT-4o 4/10; keine Verbesserung der unabhängigen Bildnote.
+- **Belege:** _work/realismus/dorf-c/{Schritt1-Augenhoehe.png,streuung.txt}.
