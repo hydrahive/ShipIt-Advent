@@ -76,12 +76,21 @@ export function createApp(parent: HTMLElement) {
   const presents = createPresents(ctx, houses.anchors);
   const npcs = createNpcs(ctx, houses.anchors);
   const debugPanel = createDebug(ctx, parent, { ...controls, place: walker.place, skipFlyin: flight.skipFlyin, anchors: () => houses.anchors });
+  if (debug) Object.assign(Reflect.get(window, '__SHIPIT__'), {
+    emitSnowballHit(targetId: string) {
+      const position = houses.anchors[targetId];
+      if (!targetId.startsWith('npc:') || !position) return false;
+      events.emit('snowball:hit', { targetId, position: position.clone() });
+      return true;
+    },
+  });
   events.on('state:change', ({ to, from }) => {
     const location = to === 'pause' ? from : to;
     const inside = location === 'interior';
     interiorsRoot.visible = inside; pivot.visible = villageRoot.visible = !inside; deskRoot.visible = !inside && FEATURES.desk;
     ui.hud.show(to === 'desk' ? 'desk' : to === 'pause' ? 'pause' : playing(to) ? 'game' : 'none');
     if (to === 'pause' || to === 'flyout' || to === 'desk') { input.unlock(); controls.clear(); }
+    if (to === 'desk') { state.data.flags = {}; state.data.carrying = null; }
     if (to === 'desk' || (to === 'village' && from !== 'pause')) {
       events.emit('location:change', { location: to });
     }

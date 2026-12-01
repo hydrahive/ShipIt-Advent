@@ -29,3 +29,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** 020: Bäckerin und Zimt in der Werkstatt
 - **Ergebnis:** Erstes Gespräch drinnen liefert Plätzchen und Zimtauftrag. Die Außenversion bleibt als Begrüßung und für den unveränderten E2E-Pfad. Zwei Besorgungen teilen einen Trage-Slot; die Geschenk-Quest bleibt davon unabhängig.
 - **Belege:** npm run typecheck grün; src/npc/{index,errands,props,dialogs}.ts
+
+### 005 · 2026-12-01 02:04 CET · Chor, Streicheln und Schneeball-Reaktionen
+- **Agent/Rolle:** schneekugel-npc / NPC-Narrative
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 020: Chor und zwei Stallrentiere; Schneeball-Event
+- **Ergebnis:** Chor nutzt den vorhandenen Musikpfad per location:change; Herzen sind ein interact-Signal. Treffer lösen Flucht/Lachen oder Frostberts Kommentar aus; ein gezielter Debug-Hook sendet das echte Event.
+- **Belege:** npm run typecheck und npm run build grün; src/npc/{index,behavior,dialogs}.ts; src/core/app.ts

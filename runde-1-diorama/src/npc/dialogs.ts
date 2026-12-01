@@ -47,3 +47,28 @@ export const cinnamon = {
   pickupToast: 'Zimt gefunden! Bring ihn in die Bäckerei.',
   doneToast: 'Zimt abgeliefert – die Bäckerin schenkt dir einen Zimtstern!',
 };
+
+export const choir = {
+  listen: 'Dem Chor zuhören', stop: 'Chor verabschieden',
+  singers: [
+    { name: 'Alma', lines: ['Wir singen so leise, dass sogar der Schnee zuhört.', 'Wenn du weiterwillst, sag einfach noch einmal Bescheid.'] },
+    { name: 'Jori', lines: ['Ich singe heute die tiefen Töne.', 'Die hohen hat sich der Wind schon geliehen.'] },
+    { name: 'Tilda', lines: ['Auf drei gehen die Stimmen auf Reisen!', 'Keine Sorge, vor dem Abendessen sind sie zurück.'] },
+  ],
+  ending: ['Danke fürs Zuhören, Nikolaus!', 'Den letzten Ton schicken wir dir hinterher.'],
+};
+
+export const reindeer = {
+  pet: 'streicheln',
+  animals: [
+    { name: 'Flocke', lines: ['Flocke stupst deine Hand an.', 'Genau da hinterm Ohr, bitte!'] },
+    { name: 'Knopf', lines: ['Knopf schnaubt zufrieden.', 'Jetzt fehlt nur noch ein Heukeks.'] },
+  ],
+  toast: (name: string) => `${name} freut sich über die Streicheleinheit!`,
+};
+
+export const snowball = {
+  snowman: ['Oh, danke für den Nachschub!', 'Den Schnee kann ich gut für meine Winterfigur brauchen.'],
+  child: (name: string) => `${name} hüpft kichernd zur Seite.`,
+  adult: (name: string) => `${name} lacht und klopft den Schnee ab.`,
+};
