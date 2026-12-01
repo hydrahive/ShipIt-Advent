@@ -221,3 +221,23 @@ Format und Regeln: `ai-log/README.md`.
   - Commit-Trailer des Spezialisten lauten `Agent: ChatGPT / Audio` und `Modell: OpenAI ChatGPT`. Laut Plattform ist es `schneekugel-audio` mit Modell `openai-codex/gpt-6.2-sol`. Die Historie bleibt unverändert (kein Umschreiben), die Zuordnung gilt hiermit. Der Skill `bereich-schneekugel` schreibt die genauen Werte jetzt vor.
   - Offen: Melodien „aus dem Gedächtnis“ gesetzt, Hörprüfung durch einen Menschen steht aus (Frage an den Auftraggeber).
   - Neuer, vom Nutzer `hh` angelegter Ordner `Screenshots/` (2 HydraHive-Screenshots, vermutlich KI-Nachweis) nur lokal von Git ausgenommen (`.git/info/exclude`), **nicht** gelöscht. Veröffentlichung im öffentlichen Repo entscheidet der Auftraggeber: Sichtbar sind ein teilmaskierter Admin-IP-Hinweis und eine fremde Projekt-Task.
+
+### 016 · 2026-12-01 01:49 CET · Rückmeldung World (a2e7bb20) geprüft und gemergt
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, tsc, Vite, `analyze_image` (google/gemini-2.5-flash), Bericht `.hydrahive/reports/01a22f08-0734-…md`
+- **Prompt/Auftrag:** Prüfung nach Ablauf 05
+- **Ergebnis:** Branch `r1/world/optik` (`77a8b87` Dorf, `7064cf8` Schreibtisch+Kugel, `9324303` Nikolaus) per `--no-ff` gemergt.
+  - S1 ✅, S2 ✅, T5 ✅ (max. 125 Draw Calls in 18 Browserfällen)
+  - W1: Optik ✅. Die weiche Spielgrenze ist Engine-Sache und wird mit dem Durchstich abgenommen.
+- **Belege (selbst nachgeprüft):**
+  - `git diff --name-only b2289d9..r1/world/optik` → nur `src/world/*` und `ai-log/*`; 8 Dateien, +775/−107
+  - Build nach Merge grün
+  - Eigene Sichtprüfung mit `analyze_image`:
+    - `_work/world/Schreibtisch-Totale.png` → alle S1-Objekte erkannt, Wunschzettel lesbar, Titel „Die Schneekugel“ am Sockel, Stimmung 8,5/10
+    - `_work/world/Dorf-Augenhoehe.png` → Baum, Laternen, Tannen, Schneefall, Nikolaus, Stimmung 9/10
+  - Keine neuen Mediendateien (alles zur Laufzeit erzeugt), daher keine Register-Einträge
+- **Entscheidung/Notiz:**
+  - Hinweise für die Feinschliff-Runde: Hausfenster heller leuchten lassen, etwas Textur auf Watte-Schnee, Sterne/Mond am Himmel (Sichtprüfung).
+  - Trailer wieder ungenau (`Agent: SHIP-IT World-Builder / 3D`, `Modell: ChatGPT (OpenAI)`). Zuordnung hiermit: `schneekugel-world`, `openai-codex/gpt-6.2-sol`.
+    Der Skill wurde nach dem Start dieses Auftrags präzisiert und gilt für alle Folgeaufträge.
+  - Engine-Branch (`1cbd2d3`, läuft noch) ändert weder `src/world` noch `src/audio`, daher ist kein Merge-Konflikt zu erwarten.
