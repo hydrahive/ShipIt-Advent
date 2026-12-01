@@ -76,3 +76,18 @@ export function createTouch(parent: HTMLElement, input: VirtualInput, snowballs:
     },
   };
 }
+
+/** Legacy Orbit: map a finger position to the same parallax as mouse hover. */
+export function bindDeskTouch(canvas: HTMLCanvasElement, isDesk: () => boolean, pointer: { x: number; y: number }) {
+  const move = (e: PointerEvent) => {
+    if (e.pointerType === 'mouse' || !e.isPrimary || !isDesk()) return;
+    const r = canvas.getBoundingClientRect();
+    pointer.x = Math.min(1, Math.max(-1, 2 * (e.clientX - r.left) / r.width - 1));
+    pointer.y = Math.min(1, Math.max(-1, 1 - 2 * (e.clientY - r.top) / r.height));
+  };
+  canvas.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' || !e.isPrimary || !isDesk()) return;
+    canvas.setPointerCapture(e.pointerId); move(e);
+  });
+  canvas.addEventListener('pointermove', move);
+}

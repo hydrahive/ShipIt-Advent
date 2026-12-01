@@ -378,3 +378,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 070: Touch-Steuerung
 - **Ergebnis:** Zentrale Sperre in createInput verhindert Lock-Aufrufe und Lock-Verlust-Pause auf Touch; Desktop-Aufrufe bleiben unverändert.
 - **Belege:** src/core/input.ts und app.ts.
+
+### 055 · 2026-12-01 21:23 CET · Schreibtisch-Gesten und bestehende Hüttenbedienung
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 070: Touch-Steuerung
+- **Ergebnis:** Wenn die Hütte aus ist, bedient Ziehen die bestehende Parallaxe; Start/Schütteln bleiben native Buttons. Die Hütte nutzt unverändert ihre eigenen Pointer-Gesten. Nur der Spielcanvas sperrt native Gesten, kein globales Zoomverbot.
+- **Belege:** npm run build grün; Browserprüfung folgt.
