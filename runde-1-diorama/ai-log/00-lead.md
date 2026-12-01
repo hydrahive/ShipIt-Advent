@@ -1709,3 +1709,269 @@ Format und Regeln: `ai-log/README.md`.
   - Kommt in die Warteschlange; fx und world sind belegt (Linse bzw. Filmlook, Ring bzw. D2)
   - **Priorität vor D2-Verfeinerungen:** Die Kugel ist der erste Eindruck. Schnee von oben und Dauerschnee sind wenig Aufwand mit großer Wirkung.
   - Teil A geht als Nächstes an fx, Teil B an world oder npc (npc ist nach dem Figurenlicht frei; Animation passt)
+
+### 091 · 2026-12-01 18:44 CET · Merges Linse (058) und Filmlook (P4), Flags aus; 065 Teil A an fx
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 85187667 (schneekugel-fx)
+- **Ergebnis:**
+  - **Linse:**
+    - `7abf585` Kugelinneres ohne Blur; Einzelbild Anflug weiter 6/10 („Miniatur leicht weich“)
+    - e2e-Flug 3 550 ms. Korrektur zu #085: Flug nutzt `realDt`, der dt-Deckel war nicht die Ursache.
+    - 6 Suiten grün unter Sperre
+    - GPU-Paar 0 LINKFAIL, Differenz wegen fallender Last nicht aussagekräftig, kein Aufschlag erkennbar
+    - Flug-Spitze 356/357 Draw Calls, unabhängig vom Flag (Zimmer und Dorf gleichzeitig plus Schatten und Transmission)
+  - **Filmlook:**
+    - Zusatzkorn entfernt (`657e6b4`)
+    - GPU bei Last 5–6: Schreibtisch +0,4 ms, Dorf −1,1, Finale ±0. Der frühere +4,2-ms-Ausreißer war nicht reproduzierbar (Last).
+    - Letterbox 12,8 % je Rand = 2,39:1 nur beim Flug; `warmth` bei Kamin aus 0,98 → 0,22
+    - 6 Suiten grün
+  - **Gemergt:** `f48d0c7` (Linse), `b816e13` (Filmlook), konfliktfrei; Build grün; Flags `transition` und `filmlook` **aus**
+  - Worktrees Linse und Filmlook entfernt
+  - **065 Teil A** (Schnee bis oben, Dauerschnee) → fx (9ec72652), Branch `r1/fx/kugel-schnee`
+- **Entscheidung/Notiz:**
+  - Flags bleiben bis zur Endabnahme aus, Freischaltung als Paket beim Inhaltsstopp Mi 13:00 nach Gesamtbild
+  - **Vorläufige Lead-Empfehlung:** `transition` an (Gewinn 3 → 8 belegt); `filmlook` an, wenn die Kritik ihn nicht als schlechter sieht
+  - Mein Suitenlauf 088 (Kugel rund) wartet noch in der Sperre, aktuell hält engine sie für den Dorfschnee
+
+### 092 · 2026-12-01 18:50 CET · 064-Nacharbeit + D2 umgesetzt, Abnahme hängt in der Sperren-Warteschlange
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 29309d7b (schneekugel-world)
+- **Ergebnis:**
+  - Commits:
+    - `a0c5152`, `f48b595`, `f0fe179`, `182a810`
+    - Protokoll `08b3f4e`
+  - Waldring:
+    - 166 Randbäume, unregelmäßig mit Lichtungen
+    - 58 Fernkronen mit 568 statt 1 208 Dreiecken
+  - D2 hinter `dorfLook`:
+    - 1 Kontaktschatten-Batch (124 Kontakte)
+    - Laternen auf 70 %, Christbaumkugeln auf 40 %
+  - typecheck und build grün
+  - Bilder, GPU und Suiten: in der Sperre eingereiht, Agentenlauf vorher beendet
+  - Warteschlange um 18:50: 8 Sperrläufe
+    - engine: Dorfschnee, hält die Sperre seit 18:42, bisher e2e/fx/sleigh Exit 1
+    - world: Ring-GPU, D2-Bilder, Suiten
+    - fx: Kugelschnee, Lead 088, weitere
+  - **Lead 088 abgebrochen** (PID 3188895): Der Stand ist durch die Nacharbeit überholt, die Läufe von world prüfen den neuen Stand
+- **Entscheidung/Notiz:**
+  - Ergebnisse der eingereihten world-Läufe liegen danach unter `_work/kugel/` bzw. `_work/kugelform/064-nacharbeit/`. Der Lead wertet sie selbst aus, sobald sie durch sind, ohne neuen Agentenauftrag.
+  - **Lehre:** Agenten reihen Sperrläufe im Hintergrund ein und beenden ihren Lauf; die Ergebnisse kommen dann ohne Bericht. Künftig im Briefing verlangen: Sperrlauf im Vordergrund mit `timeout`, oder Ergebnisdatei samt Pfad nennen.
+
+### 093 · 2026-12-01 18:53 CET · D5 Nacharbeit: Timeout 1800 s → klein neu geschnitten; Sperren-Warteschlange
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung d228d06a (schneekugel-npc): „Timeout nach 1800s“
+- **Ergebnis:**
+  - Keine neuen Commits (HEAD weiter `f8c263c`)
+  - Ursache:
+    - Der Diagnose-Lauf wartete 993 s in der Sperre
+    - Danach schlug `dorf.mjs` (eigenes Skript) fehl: „RangeError: Ungültiger Capture-Zeitschritt“
+    - Ein zweiter Wartender (PID 3203452) hing noch, vom Lead beendet; keine verwaisten Server
+  - Neu als cbafc074:
+    - zuerst Code-Analyse ohne Browser (Verdacht: IBL-Dämpfung aus 009 greift nur innen)
+    - Fix
+    - höchstens 1 Bild-Sperrlauf mit dem Standardwerkzeug `r9-shots`, im Vordergrund mit `timeout 900`
+    - keine Suiten, keine GPU-Messung (übernimmt der Lead)
+  - **Sperre um 18:53:**
+    - aktiv: world (D2-Bilder); GPU bei 0 %, Last ca. 10
+    - wartend: realismus (Fenster), world (Suiten), engine (Schnee-final), fx (Kugelschnee)
+- **Entscheidung/Notiz:**
+  - Die Sperre löst das Lastproblem (Last 30 → 10), verlängert aber die Wartezeit: 4–6 Läufe zu je 5–15 min
+  - Gegenmaßnahmen: Aufträge kleiner schneiden, Suiten bündeln, Bilder vor Suiten; Suiten für mehrere Branches bündelt der Lead künftig vor dem Merge selbst
+  - **Optimierung für später:** Die Sperre ist global, aber Bilder (r9-shots) und Suiten wären zu zweit parallel tragbar (Last ca. 10 bei einem Lauf). Erwägen: 2 Plätze (Semaphore) statt 1. Vorerst nicht geändert, damit die Messwerte stabil bleiben.
+
+### 094 · 2026-12-01 18:56 CET · Dorfschnee: Timeout, Shader-Fehler `patch` (Fix `4f84880` wartet in Sperre); Hütte gesamt + main; engine Teil 2 Hütten-Startzeit
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 0e84aa26 (schneekugel-engine): „Timeout nach 1800s“
+- **Ergebnis:**
+  - Commits:
+    - `86536f3` Schnee heller und strukturierter
+    - `4f84880` reservierten GLSL-Bezeichner ersetzt
+  - `schnee-r2`-Lauf:
+    - mit `dorfLook:1` **Shader-Fehler „'patch' : syntax error“** (`bilder-1.log`), `patch` ist in ESSL reserviert
+    - e2e, fx und sleigh deshalb Exit 1
+    - Einzelbewertung Ausgangsstand 4/10
+  - Lauf `schnee-r2-final` (PID 3206188, Stand mit Fix) wartet in der Sperre, Ergebnis nach `_work/dorf/schnee-r2-final/`
+  - `r1/huette-r3-gesamt` + main (Linse, Filmlook) gemergt: `85ea7c3`
+    - Konflikt in `r9-shots.mjs` gelöst: `pageUrl` aus main plus `manualClock` für `--cabin` aus Hütte R3 über `startUrl`
+    - `node --check` und Build grün
+  - Folgeauftrag f3715964 an engine:
+    - Teil 1: Bilder von `schnee-r2-final` auswerten, ohne aktives Warten
+    - Teil 2: Hütten-Startzeit 14,1 s (PMREM 1 481 ms, Schatten), zuerst Code-Analyse, dann 1 Sperrlauf
+- **Entscheidung/Notiz:**
+  - Ein Shader-Fehler durch reservierte Wörter muss im Build auffallen, nicht erst im Browser
+  - **Für später:** Wortliste (`patch`, `sample`, `input`, `output`, `filter`, `common`, `partition`, `active`, `resource` …) als grep im Build-Skript
+
+### 095 · 2026-12-01 18:57 CET · D5 Figurenlicht: Ursache gefunden (`1da7929`), Bilder offen; Kritik Hütte R3 gestartet
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung cbafc074 (schneekugel-npc)
+- **Ergebnis:**
+  - **Ursache Frontlicht draußen:**
+    - Schreibtisch-PMREM bleibt Szenenumgebung im Dorf (`app.ts:95,164,241`), mit Aufhellfläche vorn (`studyEnvironment.ts:41–46`)
+    - Figuren-IBL dafür `models.ts:142,181–186`
+    - Dorf-Hemi 0,31 (`village.ts:356–357`)
+    - Kein Kameralicht
+  - Fix `1da7929` (`figure-motion.ts:236–249,264–267`): indirekte Aufhellung auf der mondabgewandten Seite reduziert, hinter `dorfLook`; typecheck und build grün
+  - Bild-Sperrlauf: Exit 75 nach 15 s. Bei kurzem `SHIPIT_LOCK_WAIT` aufgegeben, deshalb keine Bilder.
+  - **Kritik Hütte R3** → schneekugel-kritik (59dd4dc6)
+    - Bilder aus `_work/huette-r3/technik/nachher/` (Gesamtstand `59ad3ca`, Licht R3 + Material R3 + LINKFAIL-Fix)
+    - 4 feste Einstellungen + Sitzplatzbild
+    - Einzelbewertung statt A|B (Positionsbias)
+- **Entscheidung/Notiz:**
+  - **Dorf-Figuren:** Ursache plausibel und sauber belegt. Bilder entstehen beim Lead-Sammellauf vor dem Merge der Dorf-Pakete (D1/D3, D2, D4, D5 zusammen unter `dorfLook`), kein eigener Sperrlauf für npc.
+  - npc ist danach frei für 065 Teil B, falls world es nicht schafft. Sonst als Reserve für die Endabnahme-Vorbereitung (Trailer-Skript).
+
+### 096 · 2026-12-01 19:03 CET · D4 Fenster: Timeout (Sperre 1 263 s), Arbeit und Sammellauf gesichert; Nachrunde Lichtfall und Tiefe
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung b48f5782 (schneekugel-realismus): „Timeout nach 1800s“
+- **Ergebnis:**
+  - Commits:
+    - `6abd098` Fenster mit Vorhang und Variation
+    - `77253f6` Fensterschein unabhängig vom Laternenschalter
+    - `dc41f02` Test
+    - `15109cd` GLSL-Fix aus der Basis
+  - Sammellauf `_work/dorf-fenster/` (eigener Hintergrundlauf):
+    - e2e OK (Last 11,5), gameplay-m2 OK (14,6)
+    - Draw Calls Dorf 151 → 154, Kuppel 138 → 141, Hütte 231
+    - fx und GPU um 19:01 noch offen
+  - **Lead-Einzelbewertung gpt-5:**
+    - `r9-dorf` 0 → 1: Fenster 4 → 4, Schnee 5 → 5, Laternen 7 → 7, Film 2 → 3
+    - `h5-kuppelblick`: Fenster 6 → 6, Film 4 → 5. „flat emissive textures with no interior depth or light spill“
+    - PIL unteres Drittel: mean 130 → 130, std 34 → 25
+- **Entscheidung/Notiz:**
+  - Kleine Nachrunde f814ff79: Lichtfall auf Schnee und Fassade verstärken, Interior-Mapping light, 1 Bild-Sperrlauf, keine Suiten
+  - **Schnee bleibt der Engpass im Dorfbild** (gpt-5 „biggest flaw“ in beiden Bildern): D1 nach Fix `4f84880` mit `std` 25 statt 34, „repetitively tiled, plasticky“. Entscheidung nach dem engine-Ergebnis: Ist D1 nicht ≥ 6, nehme ich D1 aus dem Dorf-Paket (alter Schnee bleibt) und behalte D3, D4, D2 und D5.
+
+### 097 · 2026-12-01 19:05 CET · Hütten-Startzeit: 2 Fixes, Lead verifiziert; Testsperre mit 2 Plätzen; Trailer-Werkzeug an engine
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung f3715964 (schneekugel-engine)
+- **Ergebnis:**
+  - Startzeit-Ursache Hütte:
+    - `app.ts:95–97`: PMREM synchron vor dem ersten Frame aus einem Klon der ganzen Hütte (`environment.ts`, `fromScene`)
+    - `app.ts:238–248`: Warmup-Render der kompletten Filmszene vor dem eigentlichen ersten Frame
+    - `lights.ts:102–106`: Mond 2048
+  - Fixes:
+    - `f042056` PMREM 128 px/Seite
+    - `cb82a23` Schatten-Warmup in ein 1×1-Ziel statt zweitem Filmrender
+  - Build grün. Verifikation fehlt, weil die Sperre nach 220 s Wartezeit aufgab.
+  - Dorfschnee-final: um 19:03 noch kein Ergebnis (`schnee-r2-final` wartet)
+  - **Sperre umgebaut** (`132fa15`): zwei Plätze
+    - **exklusiv** (Standard, beide Plätze) für Suiten und GPU
+    - **geteilt** (`SHIPIT_LOCK_SHARED=1`) für reine Bildaufnahmen
+    - Exklusive Wartende haben Vorrang
+    - Platz 0 = alte Datei, damit alte Wartende verträglich bleiben
+  - Skill `shipit-testlauf` aktualisiert: absoluter Pfad, Wartezeit ≥ 900, Spar-Regel, reservierte GLSL-Namen
+  - **Lead-Sammellauf Hütte** `_work/lead-tests/097-huette/` (PID-Datei dort): build, e2e, cabin, fps-gpu mit und ohne `cabin`, Bilder. Exklusiv eingereiht, Wartezeit 3600 s.
+  - **Trailer-Werkzeug** → engine (e281cc8b), Branch `r1/engine/trailer` von `r1/huette-r3-gesamt`: 25-s-Shotliste, Flags per Parameter, 3 Screenshots, `media-verify` angepasst, Probelauf nur Screenshots ohne Hütte
+- **Entscheidung/Notiz:**
+  - Warteschlange um 19:03: fenster-alt (läuft), schnee-final, kugelschnee, n26, Lead-Hütte
+  - Spezialisten-Timeouts kamen fast nur vom Warten. Gegenmittel: Spar-Regel (Suiten sammelt der Lead) und geteilte Bildplätze.
+
+### 098 · 2026-12-01 19:09 CET · Kritik Hütte R3: 5/3/3/3/4 — Phase 1 abgeschlossen, 8 nicht erreicht; Lead-Vergleich Eröffnungsbild
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 59dd4dc6 (schneekugel-kritik), `_work/kritik/phase1-runde3/bewertung.md`
+- **Ergebnis:**
+  - Noten R2 → R3:
+    - Totale 4 → **5**
+    - Kamin 3 → 3
+    - Fenster 2 → **3**
+    - Kamin aus 3 → 3
+    - Sitzplatz neu **4**
+  - Belegt behoben: Glanzstreifen (Hellanteil 3,2 → 0,85 %), Leuchtrechtecke, Schneeraster. Kamin aus erstmals kalt (37 % kalte gegen 6 % warme Pixel).
+  - Weiter offen:
+    - Feuer als „Leuchtfleck ohne Flammenzungen“, die angekündigten Flammen sind im Bild nicht zu sehen
+    - Mond ohne Richtung und ohne Sprossenschatten
+    - Sitzplatz: Strümpfe und Sessel verdecken das Feuer
+    - Bäume draußen wie Pappe
+    - keine Spitzlichter über 250
+  - Fazit der Kritik: „eine 8 ist mit diesem Ansatz nicht erreichbar“, realistisch 5–6
+  - **Lead-Vergleich Eröffnungsbild, Hütte gegen altes Zimmer** (Einzelbewertung, gleiche Frage):
+    - gpt-5, einladend/Film/Stimmigkeit: Zimmer 9/7/8, Hütte 9/6/7
+    - Sonnet, einladend: Zimmer 8, Hütte 9
+    - Ergebnis: **gleichwertig**, keine klare Überlegenheit
+- **Entscheidung/Notiz:**
+  - **Phase 1 ist nach 3 Runden abgeschlossen** (Auftragsregel höchstens 3 Runden); Ziel ≥ 8 verfehlt. Das steht offen in STATUS und im Abschlussbericht.
+  - **Flag `cabin`, vorläufig:** einschalten, **wenn** der Lead-Techniklauf 097 grün ist (erster Frame < 8 s, ≥ 100 FPS Mittel, 0 LINKFAIL, e2e und cabin grün). Begründung:
+    - Die Hütte ist der Kern des R2-LOOK-Auftrags und des Nutzerwunschs
+    - Sie bietet Interaktionen (Kamin, Fenster, Kerze, Lampe, Blick)
+    - Der erste Eindruck ist mindestens gleichwertig
+  - Endgültig am Mi um 13:00 mit dem Gesamtbild
+  - **Gezielte Fehlerbehebung statt neuer Runde** (wenn Kapazität frei ist, nach den Dorf-Paketen):
+    - Feuer sichtbar mit Flammenzungen; die Kritik sieht in R3 keine, obwohl Commit `3ecf157`
+    - Sitzplatz-Sichtachse: Strümpfe und Sessel aus der Achse
+
+    Das ist kein Optikschliff, sondern die Behebung von Fehlern, die der Nutzer sehen würde.
+
+### 099 · 2026-12-01 19:15 CET · Kugelschnee: Timeout nur durch Sperre, Ergebnis gut; Dorfschnee final bewertet → D1 raus aus dorfLook
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 9ec72652 (schneekugel-fx): „Timeout nach 1800s“
+- **Ergebnis:**
+  - **Kugelschnee (065A):**
+    - Commits `f474b01` Wolke bis unter die Kuppel, `5d38079` Dauerschnee in der Miniatur, `496085b` Test, `b1a91db` Log
+    - Physik-Probe: Schüttel-Spitze 150,3 von 156 = **96 % der Kuppelhöhe**; nach 18 s am Schreibtisch `ambientAirborne` 90, also Dauerschnee vorhanden
+    - Sperrlauf nach 1500 s aufgegeben (Exit 75); Nachlauf PID 3231699 wartet weiter
+  - **Dorfschnee final** (`_work/dorf/schnee-r2-final/`, Stand `4f84880`):
+    - mit `dorfLook:1` alles grün (Bilder, fog-ab, e2e, fx, sleigh; Last 7,6–15)
+    - Einzelbewertung Schnee 0 → 1: gpt-5 **4 → 4** („obvious repeating ripple/stripe patterns“), Sonnet **7 → 7**
+    - PIL unteres Drittel: std 34 → 25
+  - Folgeauftrag 982d77bf an fx (nur Code):
+    - D1 auf eigenes Flag `dorfSchnee` (Standard aus) umhängen; Laternen und Dunst bleiben bei `dorfLook`
+    - `tests/tools/glsl-reserved.mjs` als `check:glsl` vor dem Build
+- **Entscheidung/Notiz:**
+  - **D1 wird nicht ausgeliefert:** zwei Runden ohne Verbesserung, der alte Schnee ist gleich gut und bewährt. Es gilt die Regel aus #096.
+  - Statt D1 komplett zu verwerfen, bleibt es abschaltbar im Code, falls doch noch eine Nachrunde möglich ist
+  - fx bekommt das, weil engine am Trailer arbeitet und D1 Shader-Arbeit ist
+
+### 100 · 2026-12-01 19:17 CET · Fenster-Nachrunde `2ec4de4`; Lead-Bildlauf eingereiht; Endabnahme-Plan an endabnahme
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung f814ff79 (schneekugel-realismus)
+- **Ergebnis:**
+  - `2ec4de4`: blickabhängiger prozeduraler Innenraum, warme Laibung, längerer Lichtfleck. Build grün, Bilder offen (Sperre).
+  - Lead-Bildlauf `_work/lead-tests/100-fenster/` (geteilt, `dorfLook` 0/1) eingereiht
+  - Sperre um 19:17: Lead 097 (Hütte, exklusiv) läuft bei **Last 3,8**; die Warteschlange ist auf 2 geteilte Bildläufe geschrumpft
+  - **Endabnahme-Plan** → schneekugel-endabnahme (f0d54c64): Prüfliste K0–K13/G1–G7, Ablauf Mi 13–18 Uhr, Flag-Matrix, Trailer
+- **Entscheidung/Notiz:**
+  - realismus ist jetzt frei und bleibt bewusst als **Reserve** unbeschäftigt, damit die Sperre nicht wieder voll läuft
+  - Nächste Aufgabe für realismus nach den Merges: Restmängel aus dem Sammellauf
+
+### 101 · 2026-12-01 19:20 CET · D1 → `dorfSchnee`, GLSL-Check; Sammelbranch `r1/dorf-gesamt`; Lead-Sammellauf Dorf
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 982d77bf (schneekugel-fx)
+- **Ergebnis:**
+  - fx:
+    - `5d7a5a7`: D1 an eigenes Flag `dorfSchnee` (aus). Bei aus ist das Terrain identisch mit main, auch mit `dorfLook` an (statischer Vergleich `_work/dorf/d1-glsl/terrain-vergleich.log`).
+    - `de7e5b1`: `check:glsl` als `prebuild`. Schlägt auf `4f84880^` an (`snowRelief.ts:42/51` `patch`), auf dem Kopf 0 Befunde in 98 Dateien.
+  - **Sammelbranch `r1/dorf-gesamt`** (von main, Worktree `_wt/r1-dorf-gesamt`), nacheinander gemergt:
+    1. `dorf-fenster` (`06debbb`): Konflikte mit main gelöst
+       - `fx/index.ts`: `post.update` aus main + `glow`/`addGlow` aus D4
+       - `r9-shots.mjs`: `R9_FLAGS` und `SHIPIT_FLAGS` gelten beide
+    2. `dorf-licht` (`ba355bd`) ohne Konflikt
+    3. `figurenlicht` (`e80265b`) ohne Konflikt
+    4. `kugel-rund` (`0323b57`): Konflikte gelöst
+       - `house()`-Signatur: `instanceId` (D4) + `millShaft` (065B), Aufruf in `outerHouses` angepasst
+       - `features.ts`: `dorfLook` + `dorfSchnee` + `kugelLeben`
+  - typecheck, `check:glsl` und build grün
+  - **Lead-Sammellauf** `_work/lead-tests/101-dorf/`:
+    - `bilder.sh` (geteilt): r9-shots mit `dorfLook:0` bzw. `dorfLook:1,kugelLeben:1`, Hütte `--cabin --cabin-on`
+    - `suiten.sh` (exklusiv): e2e, npc, gameplay-m2, fx, sleigh, audio-ingame, cabin mit Flags an; GPU A/B
+- **Entscheidung/Notiz:**
+  - Ein gemeinsamer Lauf für alle Dorf-Pakete statt fünf einzelner (Lehre aus den Sperr-Timeouts)
+  - Merge nach main nach Auswertung, Flags weiter aus
+  - 065B (Mühlen und Schiff) ist schon im Branch `kugel-rund` (`116cddf`), obwohl der world-Bericht noch aussteht; ich prüfe es im selben Lauf mit
+
+### 102 · 2026-12-01 19:21 CET · Hütte R3 auf main (Flag aus); Endabnahme-Plan; Trailerlänge festgelegt
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Lead-Lauf 097 ausgewertet; Rückmeldung f0d54c64 (schneekugel-endabnahme)
+- **Ergebnis:**
+  - **Lead 097** (`r1/huette-r3-gesamt` `cb82a23`, exklusive Sperre, Last 2,7–13,9):
+    - e2e OK; erster Frame ohne Hütte **664 ms** (PMREM 78 ms)
+    - cabin OK („Feuer weich ein/aus, Lampe/Kerze, Fensterfahrt, Kugel/Einflug, 0 Fehler“)
+    - fps-gpu mit `cabin:1`: **erster Frame 5 847 ms** (vorher 14 132), Mittel **112,7/131,6/132,4**, Hoch 90/113/114, **0 LINKFAIL, 0 Fehler**
+    - fps-gpu ohne Flag: erster Frame 4 476 ms, Mittel 144/162/158, 0 LINKFAIL
+  - **Gemergt** `9385ad2`: Hütte R3 (Licht, Material, LINKFAIL-Fix, Startzeit-Fixes, Linse/Filmlook-Merge); Build grün, dist 11 MB; `cabin` bleibt **aus** bis Mi 13:00
+  - **Endabnahme-Plan** `docs/konzept/endabnahme-plan.md` (70 Zeilen): Prüfliste K0–K13/G1–G7, Ablauf 13–20 Uhr, Flag-Matrix, Trailer
+    - Abschaltreihenfolge: `kugelLeben` → `dorfLook` → `cabin`
+- **Entscheidung/Notiz:**
+  - **Trailerlänge:** ZIEL widerspricht sich (L3 „60–90 s“ aus AUFTRAG.md Runde 1 gegen K13 „20–30 s“ aus AUFTRAG-R2-LOOK). R2-LOOK ist der jüngere Auftrag und ersetzt den Look-Teil, daher gilt **K13: 20–30 s**. Der alte 60-s-Trailer bleibt als `media/trailer-lang.mp4` erhalten, falls vorhanden, damit L3 nicht verloren geht.
+  - **Kugelschnee bekommt ein Flag** (`kugelSchnee`, Standard **an**), damit er bei einem Problem abschaltbar ist, wie im Plan empfohlen. Auftrag an fx.
+  - **Trailer:** zwei Schnittfolgen (mit und ohne `cabin`) im Skript, Hinweis an engine
+  - Belegordner `_work/endabnahme/` wie vorgeschlagen

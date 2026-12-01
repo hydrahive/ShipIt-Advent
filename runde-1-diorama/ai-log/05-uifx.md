@@ -354,3 +354,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Vorher-/Nachher-Höhe, Ruheschnee und Absetzen belegen.
 - **Ergebnis:** Build grün. Vereinfachte Node-Probe mit flachem Boden: 25,49→150,28 von 156 Einheiten; nach 30 s 100/1600 Ruheschneeflocken, nach 18 s 10/1600 Restwolke. Browserblock erhielt die gemeinsame Sperre nach 1500 s nicht (Exit 75); keine Browser- oder GPU-Ergebnisse vorgetäuscht.
 - **Belege:** _work/kugel-leben/{build.log,physik-probe.log,run.log,run.sh}
+
+### 049 · 2026-12-01 19:23 CET · Kugelschnee mit Hütte R3 integriert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Main übernehmen und Aufnahme-Konflikt lösen.
+- **Ergebnis:** Start-URL der Hütte behält die manuelle Uhr; der Schnee-Modus nutzt sie ebenso. Beide Flag-Variablen unterstützt, R9_FLAGS hat bei Duplikaten Vorrang. Syntax und Build grün.
+- **Belege:** tests/tools/r9-shots.mjs; npm run build

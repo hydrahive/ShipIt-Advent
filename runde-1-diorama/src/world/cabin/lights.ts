@@ -1,3 +1,4 @@
+import { opaqueCabinDepth } from './shadowDepth';
 import { fireVisual } from './fire';
 import * as T from 'three';
 import type { Quality } from '../../core/types';
@@ -19,23 +20,53 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
   spot.name='cabin-fire-spot';spot.position.copy(fire.position);
   spot.target.position.set(.03,.94,1.07);root.add(spot,spot.target);
   spot.shadow.camera.near=.10*DESK_SCALE;spot.shadow.camera.far=3.8*DESK_SCALE;
-  const moon = new T.DirectionalLight(0x8dbdff,3.8);
-  moon.name='cabin-window-moon'; moon.position.set(windowPose.x-.67,2.03,windowPose.z-2.36);
-  moon.target.position.set(windowPose.x+.36,.87,windowPose.z+1.24);
+  const moon = new T.DirectionalLight(0x83baff,5.8);
+  moon.name='cabin-window-moon';
+  // Project the centre of the physical cross just behind the right-hand cup,
+  // not onto the front edge of the tabletop and onwards into the seating area.
+  const cross = new T.Vector3(windowPose.x, windowPose.y, windowPose.z + .11);
+  const tableFootprint = new T.Vector3(.46, .775, -.10);
+  moon.target.position.copy(tableFootprint);
+  moon.position.copy(cross).addScaledVector(tableFootprint.clone().sub(cross), -3);
+
   root.add(moon, moon.target);
   // Diffuse bounce from the lit wooden reveal and floor. Direct moon still
   // traverses the actual aperture and its opaque timber cross.
-  const moonBounce = new T.PointLight(0x8dbdff,3.8*DESK_SCALE**2,4.4*DESK_SCALE,2);
+  const moonBounce = new T.PointLight(0x8dbdff,1.42*DESK_SCALE**2,4.4*DESK_SCALE,2);
   moonBounce.position.set(windowPose.x+.48,1.57,windowPose.z+.74);
   root.add(moonBounce);
-  Object.assign(moon.shadow.camera,{ left:-1.55*DESK_SCALE,right:1.55*DESK_SCALE,
-    top:1.4*DESK_SCALE,bottom:-1.4*DESK_SCALE,near:.1*DESK_SCALE,far:4.7*DESK_SCALE });
+  // Secondary, cool reflection off the floor near the window. It lifts the
+  // near-field under the furniture rather than flattening the whole room.
+  const floorBounce = new T.PointLight(0x9dc6ff,0,2.1*DESK_SCALE,2);
+  floorBounce.name='cabin-moon-floor-bounce';
+  floorBounce.position.set(.13,.21,.24);
+  root.add(floorBounce);
+  Object.assign(moon.shadow.camera,{ left:-1.10*DESK_SCALE,right:1.10*DESK_SCALE,
+    top:1.03*DESK_SCALE,bottom:-1.03*DESK_SCALE,near:.1*DESK_SCALE,far:4.7*DESK_SCALE });
   moon.shadow.camera.updateProjectionMatrix();
   const string=new T.PointLight(0xffcd85,.018*DESK_SCALE**2,1.25*DESK_SCALE,2);
   string.position.copy(treePose).y=1.04; string.name='cabin-string-bounce'; root.add(string);
   const mantel = new T.PointLight(0xffc28a,.038*DESK_SCALE**2,.72*DESK_SCALE,2);
   mantel.name='cabin-garland-bounce'; mantel.position.set(firePose.x,.98,firePose.z+.28);root.add(mantel);
+  // The three striped rectangles are the knitted stocking cuffs, not lights.
+  // Suppress their grazing sheen and the cool diffuse hotspot on the cuff bands
+  // without affecting the armchair or changing the room builder's geometry.
+  const textile = root.getObjectByName('cabin-textiles');
+  if (textile instanceof T.Mesh) {
+    const {position,color}=textile.geometry.attributes;
+    for(let i=0;i<position.count;i++) {
+      if(Math.abs(position.getX(i)-firePose.x)<.45 && position.getY(i)>.73 &&
+        position.getY(i)<.82 && position.getZ(i)<-.26 && position.getZ(i)>-.43) {
+        color.setXYZ(i,color.getX(i)*.67,color.getY(i)*.48,color.getZ(i)*.34);
+      }
+    }
+    color.needsUpdate=true;
+  }
   fixtures.spark.distance=.37*DESK_SCALE;
+  const lampPool=new T.SpotLight(0xffcc92,0,.68*DESK_SCALE,.82,.59,2);
+  lampPool.position.copy(fixtures.warm.position);
+  lampPool.target.position.copy(fixtures.warm.position).setY(.765).add(new T.Vector3(.05,0,.028));
+  lampPool.name='cabin-lamp-downlight';root.add(lampPool,lampPool.target);
   const lamps=[fire,fixtures.spark,fixtures.warm];
   for(const light of lamps){ light.shadow.camera.near=.04*DESK_SCALE; light.shadow.camera.far=light===fire?1.55*DESK_SCALE:.75*DESK_SCALE; }
   // Cabin fixtures illuminate room blockers, not the playable miniature
@@ -51,9 +82,24 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
   for(const name of ['cabin-timber','cabin-masonry','cabin-textiles']) {
     const o=root.getObjectByName(name); if(o) { o.castShadow=true; o.layers.enable(cabinCasters); }
   }
+  const timberCaster = root.getObjectByName('cabin-timber');
+  if (timberCaster instanceof T.Mesh) opaqueCabinDepth(timberCaster);
   root.getObjectByName('walnut-pedestal')?.layers.enable(cabinCasters);
+  moon.shadow.normalBias=.00018*DESK_SCALE;
+  moon.shadow.bias=-.000065;
+  moon.shadow.radius=1;
+  // The actual frame and cross share cabin-timber; no second caster geometry.
+  // The desk's first PBR receiver is the tabletop/legs batch (see table()).
+  const tabletop = root.getObjectByName('cabin-desk')?.children.find(o =>
+    o instanceof T.Mesh && o.material instanceof T.MeshPhysicalMaterial && o.receiveShadow);
+  if (tabletop instanceof T.Mesh && tabletop.material instanceof T.MeshPhysicalMaterial) {
+    tabletop.material.roughness=1;
+    tabletop.material.clearcoat=0;
+    tabletop.material.envMapIntensity=.21;
+    tabletop.material.specularIntensity=.47;
+  }
   function setQuality(q: Quality) {
-    for (const [light,on,size] of [[fire,q==='high',1024],[spot,q!=='low',q==='high'?1024:512],[moon,q!=='low',1024],
+    for (const [light,on,size] of [[fire,q==='high',1024],[spot,q!=='low',q==='high'?1024:512],[moon,q!=='low',2048],
       [fixtures.spark,q==='high',512],[fixtures.warm,q==='high',512]] as const) {
       light.castShadow=on;
       if(light.shadow.mapSize.x!==size){light.shadow.map?.dispose();light.shadow.map=null;light.shadow.mapSize.setScalar(size);}
@@ -61,6 +107,10 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
     }
   }
   setQuality(quality);
+  const candleCore = fixtures.core.material;
+  if (candleCore instanceof T.MeshBasicMaterial) candleCore.color.setRGB(3.8,3.05,1.9);
+  const bulbMaterial=fixtures.bulb.material;
+  if (bulbMaterial instanceof T.MeshBasicMaterial) bulbMaterial.color.setRGB(2.4,1.8,.93);
   const updateFire=fireVisual(root);
   let shadowTick=-1, lastOff=-100;
   const rng=seed(9102), n=24, pos=new Float32Array(n*3);
@@ -85,6 +135,8 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
       // Cube map is only baked on high/quality changes; the spot makes the live shadow.
       shadowTick=Math.floor(t*8);
     }
+    moonBounce.intensity=(1.42+.60*(1-f))*DESK_SCALE**2;
+    floorBounce.intensity=.105*DESK_SCALE**2*(1-f);
     bounce.intensity=2.6*DESK_SCALE**2*f*(.65+.35*flicker);
     hearthBounce.intensity=.93*DESK_SCALE**2*f*(.80+.20*flicker);
     fire.color.setRGB(1,.27+.08*flicker,.075+.025*flicker);
@@ -97,6 +149,6 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
     geo.attributes.position.needsUpdate=true;embers.material.opacity=f*.69;
     fixtures.spark.intensity*=c*1.65;fixtures.flame.visible=fixtures.core.visible=c>.025;
     fixtures.flame.scale.multiplyScalar(.47+.53*c);
-    fixtures.warm.intensity=.21*DESK_SCALE**2*l;fixtures.bulb.visible=l>.025;fixtures.shadeMaterial.emissiveIntensity=.20*l;
+    fixtures.warm.intensity=.058*DESK_SCALE**2*l;lampPool.intensity=.112*DESK_SCALE**2*l;fixtures.bulb.visible=l>.025;fixtures.shadeMaterial.emissiveIntensity=.20*l;
   }};
 }

@@ -2,7 +2,7 @@ import { cabinEnvironment } from '../world/cabin/environment';
 import { createVillageLife } from '../npc/villageLife';
 import { followMoon } from '../world/moon';
 import { studyEnvironment } from '../world/studyEnvironment';
-import { NeutralToneMapping, SRGBColorSpace, Color, DirectionalLight, Group, HemisphereLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
+import { NeutralToneMapping, SRGBColorSpace, Color, DirectionalLight, Group, HemisphereLight, MeshBasicMaterial, PerspectiveCamera, Scene, Vector3, WebGLRenderer, WebGLRenderTarget } from 'three';
 import { createAudio } from '../audio';
 import { applyFeatureOverrides, FEATURES } from '../config/features';
 import * as layout from '../config/layout';
@@ -92,7 +92,9 @@ export function createApp(parent: HTMLElement) {
     features: FEATURES, collision, interact, audio, hud: ui.hud, layout, player, debug };
   const cabin = FEATURES.cabin && FEATURES.desk ? buildCabin(quality.level) : undefined;
   const desk = cabin ?? buildDesk(quality.level), village = buildVillage(quality.level);
+  const environmentStart = performance.now();
   const studyEnv = cabin ? cabinEnvironment(renderer, cabin) : studyEnvironment(renderer);
+  if (debug) performance.measure('shipit:pmrem', { start: environmentStart, end: performance.now() });
   if (cabin) {
     events.on('quality:change', ({level}) => cabin.setQuality(level));
     if (debug) Object.assign(window, { __SHIPIT_CABIN_WORLD__: cabin });
@@ -237,7 +239,24 @@ export function createApp(parent: HTMLElement) {
         // ANGLE/Vulkan (NVIDIA): Der erste Schattendurchlauf muss vor dem Anhängen der PMREM-Umgebung laufen,
         // sonst scheitern zwei Depth-Programme der Tannenkronen beim Linken (Auftrag 044/044b, Lead #050).
         // Beides läuft im selben Tick, vor dem ersten sichtbaren Frame.
-        fx.render(dt);
+        const firstShadowStart = performance.now();
+        if (cabin && renderer.shadowMap.enabled) {
+          // Warm only the depth variants with the original shadow casters. The
+          // color pass and transmission must not compile twice at startup.
+          const target = new WebGLRenderTarget(1, 1);
+          const material = new MeshBasicMaterial({ colorWrite: false });
+          const previousTarget = renderer.getRenderTarget();
+          const previousMaterial = scene.overrideMaterial;
+          scene.overrideMaterial = material;
+          renderer.setRenderTarget(target);
+          try { renderer.render(scene, camera); }
+          finally {
+            renderer.setRenderTarget(previousTarget);
+            scene.overrideMaterial = previousMaterial;
+            material.dispose(); target.dispose();
+          }
+        } else fx.render(dt);
+        if (debug) performance.measure('shipit:first-shadow-frame', { start: firstShadowStart, end: performance.now() });
         scene.environment = studyEnv;
         studyReady = true;
       }

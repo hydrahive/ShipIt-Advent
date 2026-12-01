@@ -758,6 +758,158 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Ergebnis:** Bündel aus räumlich ausgerichteten Nadelzweigen, dezentere Lichter und Beeren. Strümpfe mit gerippten Bündchen und Wollrelief, kleine Deko auf dem Sims. Namen der bestehenden Batches und Anker erhalten.
 - **Belege:** src/world/cabin/room.ts
 
+### 110 · 2026-12-01 17:34 CET · Realismus: Feuerform und Sichtachsen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Flammen näher an die Öffnung, farbige Ränder und begrenzte additive Überstrahlung durch deckungsbasiertes Mischen. Kamin-Nahkamera rechts am Tisch vorbei; separater Sitzplatznachweis ergänzt.
+- **Belege:** fire.ts und r9-shots.mjs.
+
+### 111 · 2026-12-01 17:34 CET · Realismus: Gerichtete Mondachse und Schatten
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Engeres Mondfrustum, kleinerer Bias und Fensterkreuz im vorhandenen Layer-1-Bohlenbatch; den diffusen Mond-Bounce zugunsten der gerichteten Quelle begrenzt.
+- **Belege:** lights.ts; kein zusätzlicher Schattenwerfer.
+
+### 112 · 2026-12-01 17:35 CET · Realismus: Tischreflexe
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Rauere Tischplatte mit geringerer Umgebungs- und Spiegelkomponente, lokale Lichtreflexe bleiben.
+- **Belege:** lights.ts, keine Änderungen an desk.ts.
+
+### 113 · 2026-12-01 17:35 CET · Realismus: Rechtecke unter dem Sims
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Die verdächtigen drei Formen entsprechen Lage und Lamellen der drei Strumpfbündchen, ohne eigene Emission. Vertices in diesem kleinen Bereich warm abgetönt; Raum-Builder bleibt unangetastet.
+- **Belege:** lights.ts; genaue visuelle Verifikation ausstehend.
+
+### 114 · 2026-12-01 17:35 CET · Realismus: Warme Resthelligkeit in Kugel und Raum
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** PMREM speichert kein starkes Feuer mehr im abgeschalteten Zustand, praktische Raumreflexe bleiben gedämpft. Emissive Dorfobjekte nicht außerhalb des erlaubten Dateibereichs geändert.
+- **Belege:** environment.ts; Punkt 5 betrifft die Lichtumgebung, nicht die Miniaturmaterialien.
+
+### 115 · 2026-12-01 17:35 CET · Realismus: Fenster: Nacht und materialisierte Tiefe
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Periodisches Sinus-Produkt durch gedrehtes gefiltertes Rauschen ersetzt; echte Fichtenkronen als Schattenwerfer auf Layer 1, weniger Frost, kleinere Flocken und begrenzte Mondscheibe.
+- **Belege:** window.ts; ein zusätzlicher instanzierter Schattenwerfer.
+
+### 116 · 2026-12-01 17:35 CET · Realismus: Lampenfleck statt flächigem Warmlicht
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Vorhandenes Lampenpunktlicht abgeschwächt, Spot ohne Schattenpass aus demselben Schirm zum Tisch.
+- **Belege:** lights.ts; kein neuer Draw-Pass.
+
+### 117 · 2026-12-01 17:35 CET · Realismus: Spitzlichter auf sichtbaren Emittenten
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** HDR nur im kompakten Feuerkern, Kerzenkern und Leuchtmittel; globales Exposure und Bloom unverändert.
+- **Belege:** fire.ts und lights.ts; Produktionsbuild erfolgreich.
+
+### 118 · 2026-12-01 17:41 CET · Realismus: Sichtnachweise und Fenster-Gegenprobe
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Kameraprobe mit fester Simulationszeit für Feuer und Ausblendung, zusätzlicher Blick vom Sitzplatz. Die Nahkamera zeigt Flammen, der unveränderte Sitzplatz bleibt verdeckt. Beide Bildmodelle widersprechen sich nach dem Seitentausch; kein Fenster-Sieg.
+- **Belege:** _work/huette-r3/licht/{nachher,bewertung.md,messwerte.txt}.
+
+### 119 · 2026-12-01 17:49 CET · Realismus: Abnahme Hüttenlicht Runde 3
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Kamin-Nahbild zeigt Flammen, Sitzbild nicht. Kalte Pixel bei Kamin aus 13,43→37,73 %, Kreuzschatten nicht eindeutig, Totale 18,46 % Schwarz. Fenster-Gegenprobe beider Modelle inkonsistent. Totale 237 Calls; cabin und fx Exit 0, e2e Navigationstimeout bei 10 s, kein FPS-Start unter Last 8. Preview per PID geschlossen.
+- **Belege:** _work/huette-r3/licht/{nachher,messwerte.txt,bewertung.md,cabin.log,e2e.log,fx.log,gpu.log,server-cleanup.log}.
+
+### 120 · 2026-12-01 17:55 CET · Realismus: Nachtrag: Technikprobe vor Lichtänderungen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** E2E erneut mit cabin:1, Startlast 11,08; unveränderter page.goto-Timeout nach 10 s. GPU-Messung vorbereitet, Ergebnis folgt separat.
+- **Belege:** _work/huette-r3/licht/nachtrag/{e2e.log,e2e-last.txt}.
+
+### 121 · 2026-12-01 17:58 CET · Realismus: Sprossenprojektion und GPU-Nachmessung
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Debug: Strahl durch die Sprossenmitte zielte auf den vorderen Tischrand (.298,.775,.326) und den Boden weit rechts (1.647,0,2.083). Neu auf (.46,.775,-.10), Schattenkarte 2048 und kleinerer Normalbias. Debug-Nachher zeigt laut Bildanalyse eine Kreuzform auf dem Tisch, aber kein gesicherter harter Schatten im Abnahmebild. GPU-Startlast 13,57; 113,3/125,6/122,0 FPS auf Mittel, zwei LINKFAIL.
+- **Belege:** _work/huette-r3/licht/nachtrag/{debug-vorher.png,debug-nachher.png,debug-vorher.log,debug-nachher.log,gpu.log}.
+
+### 122 · 2026-12-01 18:00 CET · Realismus: Nachtrag: Fill bei erloschenem Kamin
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Lokaler kalter Bounce ohne Ambient-Änderung und ohne Schattenpass. Kamin aus Schwarz 43,00→41,32 %, Blau 37,73→43,76 %. Tischunterseite laut Bildanalyse weiterhin dunkel, kein harter Sprossenschatten im finalen Abnahmebild. Totale 235 Calls. E2E und GPU nicht freigabefähig; GPU-Lauf vor dem zusätzlichen Fill. Eigene Ports frei.
+- **Belege:** _work/huette-r3/licht/nachtrag/{final,capture.log,e2e.log,e2e-last.txt,gpu.log,gpu-last.txt,server-cleanup.log}.
+### 110 · 2026-12-01 17:47 CET · R3 Material: Polstersessel und Decke
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Weiche Radien, Keder und matte Wolle; etwas aus der Kaminachse gerückt. Bestehender Textilbatch wirft auf Layer 1 Schatten.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 111 · 2026-12-01 17:47 CET · R3 Material: Kontakte und mattes Tischholz
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Weiche dunkle Bodenkontakte im vorhandenen Decal-Bündel, Tisch inklusive Mappe. Glanzfilm auf der Hüttenplatte durch matte Oberfläche ersetzt.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 112 · 2026-12-01 17:48 CET · R3 Material: Keramik und Wachs
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Tassenfuß, Töpferspur, Lippe und geschwungener Bogenhenkel in einem Keramik-Batch. Wachskrater mit rauem Sheen; getrennter Layer-1-Schattenwerfer, bei insgesamt gleicher Zahl Tischbatches.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 113 · 2026-12-01 17:48 CET · R3 Material: Nadelzweige und Geschenkpapier
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Dichterer Innenbaum mit feiner prozeduraler Nadel-Normale und zusätzlicher Aststaffelung im bestehenden Kronenbatch. Geknittertes Papier und plastischere Schleifen.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 114 · 2026-12-01 17:49 CET · R3 Material: Steine, Schamotte und Asche
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Gebrochene Steine mit wechselnden Winkeln und versetzten Stößen, abklingender Ruß, matte Mörtelfugen und Aschesplitter im Steinbatch.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 115 · 2026-12-01 17:49 CET · R3 Material: Regal und gealterte Buchrücken
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Hellere Regalkanten und asymmetrische Anordnung, Rückenprägung und Abrieb in alter Geometriegruppe.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 116 · 2026-12-01 17:49 CET · R3 Material: Turbulenter Dampf
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Schmalere Bande und mehrskaliges advectiertes Rauschen statt gleichmäßiger Dampfsäule, weiterhin im einzelnen Dampf-Draw.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 117 · 2026-12-01 17:49 CET · R3 Material: Gewebter Vorhang
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Weiche Faltenbahnen mit Textilrelief im vorhandenen Schatten-/Textilbatch, neben dem Fensterbereich. Fensterdatei und Trefferobjekt unverändert.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 118 · 2026-12-01 18:01 CET · R3 Material: Bild- und Technikprobe dokumentieren
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, GPT-4o, Claude Sonnet 4.5
+- **Prompt/Auftrag:** 055b · acht Material-Schritte
+- **Ergebnis:** Build grün. Totale 233 Calls, Kamin 123, Fenster 47, Kamin aus 118. Cabin Exit 0 bei Last 11,13. Weitere Suiten sowie FPS wegen Last nicht gestartet. GPT-4o bevorzugt neu in beiden Reihenfolgen, Sonnet jeweils links und damit unentschieden. Vergleich mit Kritik-R2 enthält auch Unterschiede zwischen den Basen; kein isolierter Lichtvergleich.
+- **Belege:** _work/huette-r3/material/{endstand,nah,bewertung.md,screenshots.log,cabin.log}
 ### 104 · 2026-12-01 17:31 CET · Tannen: Dichte, Grün und Schnee neu abstimmen
 - **Agent/Rolle:** schneekugel-world / World
 - **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
@@ -792,3 +944,24 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Restabnahme zu 057 auf b6a4a06
 - **Ergebnis:** Erster FX-Lauf bei 11,65 komplett grün; zweiter zulässig gestartet, durch äußeres Befehlszeitlimit nach vollständiger Messmatrix abgebrochen, kein fxInfo-Fehler reproduziert. Vergleich mit eingefrorenem main, E2E, Gameplay-M2 und GPU nicht innerhalb der Lastgrenzen. Ursache nicht bewiesen; kein Tannen-Code geändert.
 - **Belege:** _work/tannen-rest/*.log
+
+### 137 · 2026-12-01 18:15 CET · Realismus: Vulkan-Linkfehler auf zwei Tiefendraws eingegrenzt
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Hütte R3 Gesamt: Technik
+- **Ergebnis:** Trace 112/113 am Kamin-Spot: cabin-timber und instanzierte Außenkrone, beide MeshDepthMaterial. Ohne USE_SHADOWMAP reproduzierbar. Gezielter opaker GLSL3-Tiefenpfad löst beide Fehler im Mittel-Trace; sichtbare Materialien, Geometrie, Schatten-Layer und Mondkartengröße unverändert.
+- **Belege:** _work/huette-r3/technik/0{1,2,3}-trace.log.
+
+### 138 · 2026-12-01 18:15 CET · Realismus: Startmessung für beide Raumvarianten
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Hütte R3 Gesamt: Technik
+- **Ergebnis:** E2E prüfte vor dem Fix ausschließlich Hover-Parallaxe. Mit cabin:1 jetzt Drag/Yaw; die Ladegrenze bleibt unverändert. Separate Debug-Performancewerte für PMREM und ersten Schattenframe.
+- **Belege:** src/core/app.ts, tests/e2e.mjs.
+
+### 139 · 2026-12-01 18:30 CET · Realismus: Abnahme Hütte R3 Gesamt
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Hütte R3 Gesamt: Technik
+- **Ergebnis:** 0 LINKFAIL/0 Konsolenfehler mit und ohne Flag. GPU mit Flag 80,0/85,7/78,2 FPS bei Last 31,07; ohne 121,4/129,5/132,5 bei 21,39. cabin/e2e ohne Flag/fx grün, e2e mit Flag erreicht Einflug und Dorf, scheitert am Zeitlimit im Schlitten-Steigflug. PMREM und erster Schattenframe gemessen; kein isolierter 2048-Nachweis. Totale vor/nach 238 Calls, PIL RGB-Differenz im Mittel < .00013/255; visuell gleich.
+- **Belege:** _work/huette-r3/technik/{final-gpu-cabin.log,final-gpu-desk.log,e2e.log,e2e-cabin.log,cabin.log,fx.log,Paar-Totale.png}.

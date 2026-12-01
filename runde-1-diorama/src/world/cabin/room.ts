@@ -57,7 +57,7 @@ export function cabinRoom(root: T.Group) {
   wood.add(box(1.31,.069,.29),0xb99163,windowPose.x,.86,BACK+.145);
 
   const fx=firePose.x, fz=-.76;
-  masonry(stone,wood,fx,fz).finish(root).name='cabin-mortar';
+  masonry(stone,wood,fx,fz).finish(root,new T.MeshStandardMaterial({vertexColors:true,roughness:.95,envMapIntensity:.22})).name='cabin-mortar';
   for (let i=0;i<3;i++) {
     const x=fx-.32+i*.29, c=i===1?0x53704d:0x9a3540, y=.68+(i%2)*.012, z=fz+.41;
     upholstery.add(bevel(.106,.214,.046,.023).rotateZ(.071*(i-1)),c,x,y,z);
@@ -71,17 +71,36 @@ export function cabinRoom(root: T.Group) {
     decor.add(cylinder(.008,.010,.030,6),0x6a4830,x,1.016,fz+.21);
   }
 
-  const ax=1.48,az=.20;
+  const ax=1.64,az=.19;
   armchair(upholstery,wood,ax,az);
-  floorContact(root,'cabin-floor-contact',[[ax,.006,az,.60,.59],[treePose.x,.006,treePose.z,.52,.49],[-1.88,.006,BACK+.21,.38,.29],[fx,.006,fz+.30,.71,.56],[-.7,.006,.325,.16,.15],[.7,.006,.325,.16,.15],[-.7,.006,-.325,.16,.15],[.7,.006,-.325,.16,.15]]);
+  floorContact(root,'cabin-floor-contact',[[ax,.006,az,.56,.52], ...([-1,1] as const).flatMap(s=>[-.30,.31].map(d=>[ax+s*.37,.007,az+d,.113,.113] as const)),[treePose.x,.006,treePose.z,.52,.49],[-1.88,.006,BACK+.21,.38,.29],[fx,.006,fz+.30,.71,.56],[-.7,.006,.325,.16,.15],[.7,.006,.325,.16,.15],[-.7,.006,-.325,.16,.15],[.7,.006,-.325,.16,.15]]);
   upholstery.add(ball(1).scale(.90,.023,.70),0x774038,.92,.014,.83);
   upholstery.add(ball(1).scale(.81,.021,.61),0x985e46,.92,.020,.83);
   books(decor,BACK);
-  for(let i=0;i<4;i++) wood.add(box(.61,.043,.23),0x8e694e,-1.88,.51+i*.30,BACK+.20);
-  for(const x of [-2.197,-1.56]) wood.add(box(.045,1.54,.25),0x906749,x,.78,BACK+.20);
+  for(let i=0;i<4;i++) wood.add(box(.61,.043,.23),0xc0a183,-1.88,.51+i*.30,BACK+.20);
+  for(const x of [-2.197,-1.56]) wood.add(box(.045,1.54,.25),0xab8667,x,.78,BACK+.20);
 
+  const extraBoughs=new Cutouts();
   const tree=spruce(1.49,.47,true,false); tree.crown.position.copy(treePose); tree.trunk.position.copy(treePose);
-  tree.crown.receiveShadow=true; root.add(tree.crown,tree.trunk);
+  tree.crown.receiveShadow=true; root.add(tree.trunk);
+  const source=tree.crown.geometry.clone();
+  const vertexColors=source.attributes.color;
+  extraBoughs.add(source,0x32533b,0,0,0);
+  for(let i=0;i<11;i++)for(let j=0;j<5;j++) {
+    const a=2.4*i+j*1.257, width=.33*(1-i/12), y=.29+i*.101;
+    extraBoughs.add(ball(1).scale(width*.60,.034,width*.19).rotateY(-a),j%2?0x39563a:0x2a4632,
+      Math.cos(a)*width*.59,y,Math.sin(a)*width*.59);
+  }
+  const foliageMaterial=new T.MeshStandardMaterial({vertexColors:true,roughness:.92,side:T.DoubleSide});
+  foliageMaterial.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec3 sprig;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nsprig=position;');
+    shader.fragmentShader='varying vec3 sprig;\n'+shader.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+      vec3 wav=vec3(sin(sprig.x*380.+sprig.y*240.),0.,sin(sprig.z*370.-sprig.y*290.));
+      normal=normalize(normal+wav*.089);`);
+  };
+  const crown=extraBoughs.finish(root,foliageMaterial); crown.position.copy(treePose); crown.receiveShadow=true;
+  const crownColors=crown.geometry.attributes.color;
+  for(let i=0;i<vertexColors.count;i++) crownColors.setXYZ(i,vertexColors.getX(i),vertexColors.getY(i),vertexColors.getZ(i));
   wood.add(timberUV(bevel(.36,.09,.37),'x',.17),0xb18a61,treePose.x,.05,treePose.z);
   const bulbs=new Cutouts(), ornaments=new Cutouts(), gifts=new Cutouts();
   tree.ornaments.forEach(({x,y,z},i)=>{
@@ -93,11 +112,17 @@ export function cabinRoom(root: T.Group) {
   for(let i=0;i<5;i++) {
     const x=treePose.x+(i%3-1)*.142, y=.051+i%3*.009, z=treePose.z+.17+Math.floor(i/3)*.153;
     const angle=(rng()-.5)*.8, w=.095+rng()*.05, h=y*2;
-    gifts.add(bevel(w,h,.10,.003).rotateY(angle),[0x984338,0xd3b88f,0x566952][i%3],x,y,z);
-    gifts.add(box(w*1.014,h*.13,.103).rotateY(angle),0xe0b56d,x,y,z);
+    const paper=new T.BoxGeometry(w,h,.10,5,4,5), pp=paper.attributes.position;
+    for(let v=0;v<pp.count;v++) {
+      const a=pp.getX(v),b=pp.getY(v),c=pp.getZ(v),d=.0016*Math.sin(a*82+b*148+c*173)*Math.cos(c*154-a*94);
+      pp.setXYZ(v,a*(1+d*21),b*(1+d*23),c*(1+d*20));
+    }
+    paper.computeVertexNormals();
+    gifts.add(paper.rotateY(angle),[0x984338,0xd3b88f,0x566952][i%3],x,y,z);
+    gifts.add(box(w*1.014,h*.17,.104).rotateY(angle),0xe0b56d,x,y,z);
     gifts.add(box(.019,.003,.106).rotateY(angle),0xd6ac63,x,h+.003,z);
-    gifts.add(new T.TorusGeometry(.016,.003,5,9).rotateZ(.69).rotateY(angle),0xe3bc76,x-.011,h+.013,z);
-    gifts.add(new T.TorusGeometry(.016,.003,5,9).rotateZ(-.69).rotateY(angle),0xdbad67,x+.011,h+.013,z);
+    gifts.add(new T.TorusGeometry(.016,.0034,6,12).scale(1.38,.69,1).rotateZ(.69).rotateY(angle),0xe3bc76,x-.011,h+.013,z);
+    gifts.add(new T.TorusGeometry(.016,.0034,6,12).scale(1.38,.69,1).rotateZ(-.69).rotateY(angle),0xdbad67,x+.011,h+.013,z);
   }
   ornaments.finish(root,new T.MeshPhysicalMaterial({vertexColors:true,metalness:.61,roughness:.245,clearcoat:.65,clearcoatRoughness:.22})).name='cabin-tree-baubles';
   gifts.finish(root,new T.MeshStandardMaterial({vertexColors:true,roughness:.68})).name='cabin-tree-gifts';
@@ -113,9 +138,20 @@ export function cabinRoom(root: T.Group) {
     if(i%5===0) decor.add(ball(.013),0x893b37,x,y+.008,z+.028);
   }
   needles.finish(root).name='cabin-mantel-fir';
+  // Schwere Stoffbahnen neben der Scheibe; keine Interaktion und kein extra Draw.
+  for(const side of [-1,1]) {
+    const fall=new T.PlaneGeometry(.268,.984,23,19), a=fall.attributes.position, uv=fall.attributes.uv;
+    for(let i=0;i<a.count;i++) {
+      const u=uv.getX(i),v=uv.getY(i), wave=Math.sin(u*27+v*.45), taper=.76+.24*(1-v);
+      a.setXYZ(i,windowPose.x+side*(.57+(u-.49)*.268*taper+.027*(1-v)),
+        windowPose.y+(v-.47)*.984+.011*wave*(1-v),BACK+.117+.024*wave+.022*(1-v));
+      uv.setXY(i,u*1.7,v*4.4);
+    }
+    fall.computeVertexNormals();upholstery.add(fall,0x795044,0,0,0);
+  }
   const woodMesh=wood.finish(root,cabinTimber()); woodMesh.name='cabin-timber';
   const stoneMesh=stone.finish(root,cabinStone()); stoneMesh.name='cabin-masonry';
-  const clothMesh=upholstery.finish(root,cabinWool()); clothMesh.name='cabin-textiles';
+  const clothMesh=upholstery.finish(root,cabinWool()); clothMesh.name='cabin-textiles'; clothMesh.castShadow=true; clothMesh.layers.enable(1);
   const trim=decor.finish(root); trim.name='cabin-books-and-garland';
   bulbs.finish(root,new T.MeshBasicMaterial({vertexColors:true})).name='cabin-string-lights';
   const ember=new Cutouts();
