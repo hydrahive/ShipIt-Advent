@@ -35,6 +35,9 @@ export function createHud(parent: HTMLElement, camera: PerspectiveCamera, action
   logo.alt = 'Ship It Adventure';
   logo.width = 837; logo.height = 121;
 
+  const cabinHint = append('div', 'cabin-hint'); cabinHint.hidden = true;
+  const cabinGlint = append('div', 'cabin-glint'); cabinGlint.hidden = true;
+  cabinGlint.setAttribute('aria-hidden', 'true');
   const game = append('section', 'game-hud');
   const counters = append('div', 'counters', game);
   const presentsCount = append('span', 'present-count', counters);
@@ -99,6 +102,15 @@ export function createHud(parent: HTMLElement, camera: PerspectiveCamera, action
   hud.show('none');
   return {
     hud,
+    setCabinHint(text: string | null, point?: { x: number; y: number }) {
+      if (cabinHint.textContent !== (text ?? '')) cabinHint.textContent = text ?? '';
+      cabinHint.hidden = !text;
+      cabinGlint.hidden = !text || !point || Math.abs(point.x) > 1 || Math.abs(point.y) > 1;
+      if (point && !cabinGlint.hidden) {
+        cabinGlint.style.left = `${(1 + point.x) * 50}%`;
+        cabinGlint.style.top = `${(1 - point.y) * 50}%`;
+      }
+    },
     syncMusic(muted: boolean) { music.textContent = `Musik: ${muted ? 'aus' : 'an'}`; music.setAttribute('aria-pressed', String(muted)); },
     syncQuality(level: Quality) { quality.value = level; },
     update() {

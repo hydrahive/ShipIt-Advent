@@ -218,3 +218,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 052: Hütten-Kamera
 - **Ergebnis:** Gedämpftes Pointer-Drag für Maus und Touch mit 360° Yaw, Pitch −55°/+35°, Atembewegung und Klickschwelle. Die Sitzpose ist 1,15 m über Boden und 0,55 m vor der Kugel; Rückflug endet dort. Alter Orbit bleibt der Standard.
 - **Belege:** npm run typecheck grün.
+
+### 032 · 2026-12-01 15:39 CET · Blick-und-Klick mit Stub und Hinweis verdrahtet
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 052: Hütten-Kamera
+- **Ergebnis:** Ein Raycast auf CabinApi-Ziele zeigt den Hinweis und einen projizierten Lichtpunkt. Kamin blendet im Teststub einen warmen Lichtschein und Knistern ein; Fensterfahrt dauert 1,2 s. Kerze und Lampenlicht schalten über Controls. Erster Kugel-Klick schüttelt, der nächste startet den Einflug. Start und Schütteln behalten ihre Buttons.
+- **Belege:** npm run typecheck grün; Debug-Snapshot und Test-Zielführung nur unter ?debug.

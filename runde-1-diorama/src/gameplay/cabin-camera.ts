@@ -59,7 +59,14 @@ export function createCabinCamera(ctx: Ctx, frame: Object3D, globeCenter: Vector
     pose(camera.position, restAim); camera.lookAt(restAim);
   });
   return {
-    pose, onTap(handler: typeof tapHandler) { tapHandler = handler; },
+    pose,
+    aimAt(world: Vector3) {
+      const direction = world.clone().sub(frame.localToWorld(localEye.clone()));
+      const desired = Math.atan2(-direction.x, -direction.z);
+      goalYaw = yaw + Math.atan2(Math.sin(desired - yaw), Math.cos(desired - yaw));
+      goalPitch = MathUtils.clamp(Math.atan2(direction.y, Math.hypot(direction.x, direction.z)), rotation.min, rotation.max);
+    },
+    onTap(handler: typeof tapHandler) { tapHandler = handler; },
     get dragging() { return gesture?.dragged ?? false; },
     update(dt: number, t: number) {
       yaw = MathUtils.damp(yaw, goalYaw, 13, dt); pitch = MathUtils.damp(pitch, goalPitch, 13, dt);
