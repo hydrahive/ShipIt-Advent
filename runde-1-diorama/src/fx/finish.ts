@@ -1,4 +1,4 @@
-import { MathUtils, Vector2, Vector3 } from 'three';
+import { MathUtils, PointLight, Vector2, Vector3 } from 'three';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import type { Ctx } from '../core/types';
 
@@ -7,6 +7,7 @@ export function createFinish(ctx: Ctx) {
   const pass = new ShaderPass({
     uniforms: {
       tDiffuse: { value: null }, amount: { value: .22 }, strength: { value: .5 },
+      film: { value: 0 }, gain: { value: .04 }, lift: { value: .00085 },
       focus: { value: 0 }, cross: { value: 0 }, globeCenter: { value: new Vector2(.5, .5) }, globeRadius: { value: 1 },
       texel: { value: new Vector2(1, 1) }, warmth: { value: 1 }, frame: { value: 0 },
     },
@@ -14,7 +15,7 @@ export function createFinish(ctx: Ctx) {
       void main() { uvScreen = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: `uniform sampler2D tDiffuse;
       uniform float amount, strength, warmth, frame;
-      uniform float focus, cross, globeRadius;
+      uniform float focus, cross, globeRadius, film, gain, lift;
       uniform vec2 texel, globeCenter;
       varying vec2 uvScreen;
       float hash(vec2 p) {
@@ -67,6 +68,11 @@ export function createFinish(ctx: Ctx) {
         vec3 warm = vec3(.052, .010, -.068) * smoothstep(.33,.9,x);
         c.rgb *= (1.0 + contrast) * (1.0 + strength * (cool * mix(1.15,.66,warmth) + warm * mix(.40,1.25,warmth)));
 
+        if (film > 0.0) {
+          c.rgb += lift * mix(vec3(.48,.76,1.15), vec3(.90,.73,.60), warmth) * (1.0 - smoothstep(.0,.30,x));
+          c.rgb *= 1.0 + gain * smoothstep(.23,1.0,x) * mix(vec3(.81,1.0,1.05), vec3(1.16,.98,.69), warmth);
+        }
+
         // Multiplikatives Korn hebt den Schwarzwert auch bei animierter Phase nicht an.
         float grain = hash(floor(gl_FragCoord.xy) + vec2(frame * 19.0, frame * 37.0)) - .5;
         c.rgb *= (1.0 + grain * strength * mix(.048,.014,smoothstep(.04,.65,x)));
@@ -78,6 +84,7 @@ export function createFinish(ctx: Ctx) {
   const center = new Vector3().copy(ctx.layout.GLOBE_CENTER);
   const projected = new Vector3();
   let time = 0;
+  let fire: PointLight | undefined;
   return {
     pass,
     update(dt: number) {
@@ -107,9 +114,17 @@ export function createFinish(ctx: Ctx) {
           }
         }
       }
-      const warm = state === 'desk' || state === 'boot' ? 1
+      if (ctx.features.filmlook && ctx.features.cabin && !fire) {
+        const candidate = ctx.deskRoot.getObjectByName('cabin-fire-light');
+        if (candidate instanceof PointLight) fire = candidate;
+      }
+      u.film.value = Number(ctx.features.filmlook);
+      const deskWarmth = ctx.features.filmlook && fire
+        ? .22 + .78 * MathUtils.clamp(fire.intensity / (2.15 * ctx.layout.DESK_SCALE ** 2), 0, 1)
+        : 1;
+      const warm = state === 'desk' || state === 'boot' ? deskWarmth
         : state === 'flyin' || state === 'flyout'
-          ? MathUtils.clamp((ctx.camera.position.distanceTo(center) / radius - .8) / 1.7, 0, 1)
+          ? deskWarmth * MathUtils.clamp((radial - .8) / 1.7, 0, 1)
           : state === 'interior' ? .74 : 0;
       pass.uniforms.warmth.value = MathUtils.damp(pass.uniforms.warmth.value, warm, 8, dt);
       if (ctx.state.current !== 'pause') time += dt;

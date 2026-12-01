@@ -236,3 +236,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Hütten-Anflug überschritt im ersten Vergleich den 300er-Grenzwert.
 - **Ergebnis:** Near/Far/FOV und Zielblende folgen derselben Ortskurve wie im Altflug. In der Hütte keine zusätzliche Zielverschiebung für die Sitzkamera. Diagnose gibt auch bei fehlgeschlagenem Draw-Budget den konkreten Messwert aus.
 - **Belege:** _work/uebergang/nach-feedback/cabin-1-transition-1.log; desk.ts
+
+### 032 · 2026-12-01 18:03 CET · P4: Lift/Gain und Kamin-Weißabgleich
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Dezentes Grading hinter filmlook, Standard aus.
+- **Ergebnis:** Getönter Lift unter .001 linear, Gain nur auf Lichtern. Hütte wärmer bei höherer lokaler Feuerintensität, ohne Hütte bleibt der bisherige Warmwert. Keine Änderung an der Hütte.
+- **Belege:** src/fx/finish.ts; src/config/features.ts
