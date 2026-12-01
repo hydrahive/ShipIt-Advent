@@ -1270,3 +1270,14 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Die Kamera `k1-kamin` darf neu gesetzt werden, weil die Tischkante die Kaminöffnung verdeckt. Das ist ein Bildgestaltungsfehler, kein Optik-Mangel des Raums. Zusätzlich muss das Feuer auch vom Sitzplatz aus sichtbar sein.
   - **Realistische Einschätzung:** Von 2–4 auf ≥ 8 in einer Runde ist unwahrscheinlich. Die Bewertungsskala der Kritik („fällt im Kinotrailer nicht auf“) trifft auf prozedurale WebGL-Geometrie ohne Fotoscans. Wird Runde 3 nicht ≥ 8, entscheide ich vor dem Freeze per Paarvergleich gegen das alte Zimmer, ob die Hütte (Flag an) ausgeliefert wird, und weise die Note in STATUS offen aus.
+
+### 067 · 2026-12-01 17:18 CET · Testseite auf neuesten Hütten-Stand umgestellt
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Nutzer: „kann ich schon die neuste version sehen oder dauert es noch“
+- **Ergebnis:**
+  - Testport 18104 zeigte den alten main-Build (vite preview, PID 2504475, per PID beendet)
+  - Jetzt läuft dort ein Vite-Dev-Server (PID 3115976) auf dem Worktree `_wt/preview` mit Stand `d0c0707`, also Licht und Material Runde 2 = der Stand der Kritik-Runde 2
+  - Aufruf mit `?ff=cabin:1`
+- **Entscheidung/Notiz:**
+  - Vorschau ohne Merge, `main` bleibt unverändert
+  - Technik-Fixes aus 054 sind noch nicht enthalten, deshalb sind Shader-Fehler bzw. Ruckler auf NVIDIA möglich
