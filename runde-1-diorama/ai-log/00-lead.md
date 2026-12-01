@@ -1215,3 +1215,36 @@ Format und Regeln: `ai-log/README.md`.
   - Der Auftraggeber nennt „kreativultra“ (N18): Modelle claude-fable-5-2, dann gpt-6-astra, dann MiniMax-M3.1-Flash, 30 Iterationen, 600 s, Gruppe „Persönlich“
   - `create_specialist(template=kreativultra)` liefert `template_unknown`, auch nachdem „Nur auf Abruf“ entfernt war
   - N19: Lead legt an, Auftraggeber bindet per Hand. → **schneekugel-endabnahme** (`61515fcb…`) mit Platzhalter `reviewer`, Prompt für die Endabnahme (baut nichts, bewertet Belege, Urteil Freigabe / mit Auflagen / keine). Regel im Projektgedächtnis `shipit.regel.template-finale`.
+
+### 065 · 2026-12-01 17:05 CET · Licht Runde 2 (053a) mit Material kombiniert, Kritik Runde 2 und Technik 054 parallel
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, fps-gpu, r9-shots (`--cabin --cabin-on --desk-only`), PIL
+- **Prompt/Auftrag:** Rückmeldung 3659da8d (realismus 053a): 5 Schritte committet, Messziele teils erreicht, Technik nicht
+- **Ergebnis:**
+  - 053a-Commits:
+    - `a183f79` Feuer-Bounce
+    - `5be4eec` Flammenkarten, Glut, Spot-Schatten auf Mittel
+    - `23cd1b8` Mond, Restglut, Rauchfaden
+    - `c331944` Glanzfleck weg, Kerze und Girlande lokal
+    - `216589f` Fenster mit Mond, Flocken, Eisblumen, Reflex
+  - Material Runde 2 (main) in den Licht-Branch gemergt (`d0c0707`), konfliktfrei
+  - **Kombinierter Stand**, Lead-Messung mit gleicher Methode wie die Kritik:
+
+    | Kamera | Schwarz < 8 (Runde 1 → jetzt) | Blau dominiert | Draw Calls |
+    |---|---|---|---|
+    | k1-totale | 65 % → **12,5 %** | 21 % | **262** |
+    | k1-kamin | 51 % → **7,0 %** | 3,5 % | 158 |
+    | k1-fenster | 45 % → **10,0 %** | 55 % | 75 |
+    | k1-kamin-aus | 55 % → 27 % | **13,4 %** (Ziel 25 %) | 118 |
+
+  - Technik offen:
+    - fps-gpu mit Hütte Mittel 109–116 FPS bei Last < 4 (der Spezialist maß 63–67 unter Last)
+    - **4× LINKFAIL**, Depth mit USE_MAP bzw. INSTANCING und DOUBLE_SIDED, Muster wie #050
+    - Draw Calls Totale 262 > 240
+    - e2e einmal 10,1 s
+  - Parallel:
+    - **Kritik Runde 2** (e163b4f5) mit den kombinierten Bildern plus Runde-1-Vergleich
+    - **054** → schneekugel-engine: LINKFAIL, Draw Calls, Ladezeit auf Branch `r1/engine/huette-technik` (= Licht + Material)
+- **Entscheidung/Notiz:**
+  - Optik und Technik laufen getrennt, damit Runde 3 die Kritik-Mängel und 054 die Technik zugleich abarbeiten.
+  - Merge nach main erst, wenn 054 grün ist. Die Hütte bleibt hinter dem Flag.
