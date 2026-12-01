@@ -155,3 +155,10 @@ Verworfene bzw. fehlgeschlagene Versuche (Prompts wörtlich):
 - **Prompt/Auftrag:** prompts/059-audio-dorf-klar.md
 - **Ergebnis:** Integration verfolgt Knotenverbindungen ab MP3-Quelle: Außenmusik im Ein- und Rückflug gefiltert, Dorf und Kapelle ohne Tiefpass. M-vor-Klick und Decode-Fallback bleiben erhalten. Offline nach Änderung: bei 2/4/8 kHz 0,00 dB Verlust in allen Innenbussen, Außenbus weiterhin −12,19/−25,18/−38,70 dB. Neuer Druckklang: Peak 0,266 und RMS 0,029 im Mono-Render, kein Clipping.
 - **Belege:** tests/audio-ingame.mjs; src/audio/verify.mjs; shipitgithub/_work/audio-dorf-klar/offline-after.log
+
+### 022 · 2026-12-01 17:59 CET · Abschluss: Produktionssuiten für Dorfmix und Glasdurchtritt
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Lyria-MP3-Bestand; Playwright / Chromium; Vite
+- **Prompt/Auftrag:** prompts/059-audio-dorf-klar.md; A2 U2 K6
+- **Ergebnis:** Build Exit 0 (Startlast 11,92; bestehende Font-Pfadwarnung), Audiotest Exit 0 (11,21), E2E Exit 0 (11,70). Gameplay M2 zuerst nach 12/12 Sternen beim Warten auf Schlitten-Ausstieg Timeout (11,08), unveränderte Wiederholung Exit 0 (11,18). Außenmusik im Einflug gemessen bei 6833,5 Hz; Dorf- und Kapellen-MP3 ohne Tiefpass im Ausgangspfad, Rückflug öffnet Außenfilter. Kein manueller Hörtest. Port 18104 unverändert; Branch-Preview 18292.
+- **Belege:** shipitgithub/_work/audio-dorf-klar/{status,offline-before,offline-after,build,test-audio,e2e,gameplay-m2,gameplay-m2-retry}.log; Routing 554b9ea, SFX cb4c599, Test fa9b42b
