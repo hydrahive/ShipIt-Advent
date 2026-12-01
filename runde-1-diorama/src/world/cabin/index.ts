@@ -27,7 +27,7 @@ export function buildCabin(_q: Quality): CabinBuilt {
   const globe = fixtures.globeCenter;
   const anchors = { globeCenter: globe, globe: globe.clone(), fireplace: firePose.clone(),
     window: new T.Vector3(windowPose.x,windowPose.y,windowPose.z+.13), candle:new T.Vector3(.211,.861,.051),
-    lamp:new T.Vector3(-.267,1.01,-.133), cocoa:fixtures.cocoa };
+    lamp:fixtures.lampAnchor, cocoa:fixtures.cocoa };
   const hits: [CabinAction, T.Vector3, [number,number,number]][] = [
     ['fire',anchors.fireplace,[.73,.65,.38]], ['window',anchors.window,[1.06,.83,.08]], ['candle',anchors.candle,[.077,.16,.075]],
     ['lamp',anchors.lamp,[.18,.27,.18]], ['globe',anchors.globe,[.29,.29,.29]],

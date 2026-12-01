@@ -85,3 +85,23 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/063-dorf-d5-figurenlicht.md
 - **Ergebnis:** 009 dämpft IBL in beiden Räumen, ersetzt aber nicht die Schreibtisch-PMREM (helle Fenster und frontseitige Bounce-Fläche); das Hemi bei 0,31 hellt Mondschatten zusätzlich auf. Weder Kameralicht noch der unter dorfLook kompilierte-out Rim erklären es. Außen dämpft der Fix nur indirektes Licht anhand der festen Mondrichtung; direktes Licht, D3 und die bereits angenommene Innenbeleuchtung bleiben unverändert.
 - **Belege:** models.ts:142,181–186; app.ts:95,164,241; studyEnvironment.ts:17–27,41–46; village.ts:356–357; moon.ts:24–29; npm run typecheck und npm run build
+### 008 · 2026-12-01 19:13 CET · fix(r1): Flammenzungen und Glut im Kamin trennen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Hütte R3: Flammen und Sitzsicht
+- **Ergebnis:** Drei fast deckende, gekreuzte Karten mit HDR-Weiß bis 12 verwischen im Bloom; der flache Glow liegt unter den Flammen, nicht als Deckel davor. Eine Karte zeichnet vier schmale, separat flackernde Flammenzungen. Kleine, getrennte Glutstücke liegen vor den Scheiten; der restliche Glow liegt tiefer und weiter hinten.
+- **Belege:** Basis fire.ts:20–33,55; post.ts:20–26; _work/huette-feuer/debug-r3-kamin-ausschnitt.png (Ausschnitt aus Kritikbild); npm run typecheck
+
+### 009 · 2026-12-01 19:13 CET · fix(r1): Sitzblick am Tisch vorbei zum Kamin führen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Hütte R3: Flammen und Sitzsicht
+- **Ergebnis:** Die alte Sitzachse zum Glutbett schneidet die Tischplatte. Das Sitzauge wandert an die rechte Tischkante, der Sessel weiter nach rechts/hinten, die Strümpfe seitlich und höher. Blick, Rückflug und Raycast nutzen unverändert den gemeinsamen Sitz- bzw. Feueranker.
+- **Belege:** desk.ts:126–135; cabin-camera.ts:13–20; cabin/room.ts:59–77; npm run typecheck und npm run build
+
+### 010 · 2026-12-01 19:36 CET · fix(r1): Lampenklick vom neuen Sitzplatz freihalten
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Hütte R3: Flammen und Sitzsicht
+- **Ergebnis:** Der gesperrte Cabin-Lauf fand einen echten Rückschritt: die Kugel fing den Lampenklick ab. Nur in der Hütte rückt die Lampe auf die dem Sitz zugewandte Seite; ihr Trefferanker kommt jetzt direkt aus den Requisiten. Der Offline-Strahltest bestätigt freie Lampen- und Feuerachsen. Die eine Bildsperre kam vor dem Werkzeug-Timeout nicht zustande; der eine Cabin-Lauf wurde nicht wiederholt.
+- **Belege:** _work/huette-feuer/{cabin.log,sitzstrahlen.log,build.log,bilder.log}; npm run typecheck; npm run build

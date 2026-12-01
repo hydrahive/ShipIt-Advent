@@ -231,7 +231,8 @@ function props(root: T.Group, cabin=false) {
   } else b.add(wax,0xf0cdab,candle.x,TABLE+.049,candle.z);
   b.add(ball(.009).scale(.35, 1.25, .48), 0xffe6c6, candle.x + .017, TABLE + .073, candle.z + .003);
   b.add(cylinder(.0016, .002, .008, 6), 0x332333, candle.x, TABLE + .096, candle.z);
-  const lampX = -.267, lampZ = -.133;
+  // In the cabin keep the lamp on the near side of the globe from the seated eye.
+  const lampX = cabin ? -.45 : -.267, lampZ = cabin ? .19 : -.133;
   b.add(cabin?lathe([[0,0],[.064,0],[.068,.004],[.065,.009],[.057,.015],[.035,.021],[.010,.018],[0,.018]]):cylinder(.062,.069,.015,20),0x26716d,lampX,TABLE+(cabin?0:.008),lampZ);
   b.add(cylinder(.008, .012, .244), 0xa87a4a, lampX, TABLE + .129, lampZ);
   b.add(cylinder(.018, .013, .020), 0xc29658, lampX, TABLE + .251, lampZ);
@@ -338,7 +339,7 @@ function props(root: T.Group, cabin=false) {
   if(cabin) floorContact(root,'cabin-table-contact',[[0,TABLE+.004,0,.158,.155],[lampX,TABLE+.003,lampZ,.086,.084],[candle.x,TABLE+.004,candle.z,.052,.049],[cocoa.x,TABLE+.004,cocoa.z,.060,.058],[plate.x,TABLE+.003,plate.z,.09,.09],[.097,TABLE+.0045,.211,.098,.101]]);
   const steam = Array.from({ length: cabin?0:5 }, () => part(root, ball(.01),
     new T.MeshBasicMaterial({ color: 0xdedff0, opacity: .12, transparent: true, depthWrite: false })));
-  return { cocoa, flame, core, bulb, spark, warm, shadeMaterial, update: (t: number) => {
+  return { cocoa, flame, core, bulb, spark, warm, shadeMaterial, lampAnchor: new T.Vector3(lampX, TABLE + shade, lampZ), update: (t: number) => {
     const flutter = Math.sin(t * 11.4) * .54 + Math.sin(t * 17.3) * .25;
     spark.intensity = (.035 + flutter * .009) * DESK_SCALE ** 2;
     flame.scale.set(.63 - flutter * .16, 1.49 + flutter * .23, .63);

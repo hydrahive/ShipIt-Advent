@@ -12,30 +12,42 @@ export function fireVisual(root:T.Group) {
       float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
       float noise(vec2 p){vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
         return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
-      float tongue(vec2 p,float a,float k){
-        float shape=p.x-a-sin(p.y*8.+clock*k)*p.y*.19;
-        shape+=(noise(p*vec2(5.,6.)-vec2(0.,clock*2.7))-.5)*(.065+.13*p.y);
-        return 1.-smoothstep(.035,.46,length(vec2(shape*(1.8+p.y*2.4),p.y*(.53+.15*sin(clock*k)))));
+      // p.y=0 is the ember bed. Every tongue has its own moving tip and taper.
+      float tongue(vec2 p,float base,float width,float height,float phase) {
+        height *= .91 + .09*sin(clock*7.4+phase) + .065*sin(clock*13.8+phase*2.7);
+        float rise=clamp(p.y/height,0.,1.);
+        float bend=rise*(.058*sin(rise*5.7-clock*4.6+phase)+.042*sin(phase));
+        float flicker=noise(vec2(rise*7.4+phase,clock*5.4));
+        float span=width*(.12+.88*pow(1.-rise,.82))*(.84+.24*flicker);
+        float crosswise=abs(p.x-base-bend)/max(span,.002);
+        return (1.-smoothstep(.60,1.08,crosswise))*(1.-smoothstep(.87,1.,rise));
       }
       void main(){vec2 p=vec2(fireUV.x-.5,fireUV.y);
-        float g=max(tongue(p,.01,4.4),max(tongue(p+vec2(.13,.02),.01,5.8)*.89,tongue(p,.16,3.8)*.86));
-        g*=smoothstep(.0,.08,p.y)*(1.-smoothstep(.78,1.,p.y));
-        vec3 col=mix(vec3(.69,.024,.004),vec3(1.7,.35,.052),smoothstep(.05,.70,g));
-        col=mix(col,vec3(12.,10.4,8.0),smoothstep(.90,.995,g));
-        gl_FragColor=vec4(col,smoothstep(.03,.64,g)*intensity);
+        float a=tongue(p,-.257,.137,.66,1.3);
+        float b=tongue(p,-.070,.148,.95,3.8);
+        float c=tongue(p,.152,.145,.79,5.1);
+        float d=tongue(p,.302,.093,.51,7.3);
+        float shape=max(max(a,b),max(c,d));
+        float envelope=smoothstep(.018,.09,p.y);
+        float heat=shape*(1.-smoothstep(.18,.89,p.y));
+        float striation=noise(vec2(p.x*24.+p.y*5.,p.y*13.-clock*7.5));
+        heat*=.86+.14*striation;
+        vec3 col=mix(vec3(.48,.016,.002),vec3(1.02,.246,.018),smoothstep(.025,.56,shape));
+        col=mix(col,vec3(1.25,1.01,.62),smoothstep(.44,.94,heat));
+        gl_FragColor=vec4(col,shape*envelope*intensity);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`});
-  const flames=new T.Group();flames.name='cabin-flame';flames.position.set(firePose.x,.424,firePose.z+.25);root.add(flames);
-  const card=new T.PlaneGeometry(.54,.56);
-  for(const angle of [0,Math.PI*.52,-Math.PI*.34]) part(flames,card,fire).rotation.y=angle;
-  const glowMat=new T.MeshBasicMaterial({color:new T.Color().setRGB(2.4,.31,.045),transparent:true,opacity:.8,depthWrite:false});
-  const glow=part(root,ball(1).scale(.25,.023,.16),glowMat,firePose.x,.19,firePose.z+.15);glow.name='cabin-glow';
+  const flames=new T.Group();flames.name='cabin-flame';flames.position.set(firePose.x,.183,firePose.z+.271);root.add(flames);
+  const card=new T.PlaneGeometry(.57,.48).translate(0,.24,0);
+  part(flames,card,fire).renderOrder=1;
+  const glowMat=new T.MeshBasicMaterial({color:new T.Color().setRGB(.83,.095,.013),transparent:true,opacity:.18,depthWrite:false});
+  const glow=part(root,ball(1).scale(.22,.017,.106),glowMat,firePose.x,.141,firePose.z+.133);glow.name='cabin-glow';
   const coals=new Cutouts(),rng=seed(7489);
-  for(let i=0;i<22;i++) {
-    const r=.009+rng()*.020;
-    coals.add(ball(r).scale(.7,.35,1.9).rotateY(rng()*6),[0xe47e32,0xc84812,0xffac41][i%3],
-      firePose.x+(rng()-.5)*.49,.158+rng()*.12,firePose.z+.12+rng()*.21);
+  for(let i=0;i<34;i++) {
+    const r=.005+rng()*.016;
+    coals.add(ball(r).scale(.7,.35,1.9).rotateY(rng()*6),[0xa32208,0xeb4c0d,0xff9b32][i%3],
+      firePose.x+(rng()-.5)*.50,.124+rng()*.033,firePose.z+.294+rng()*.115);
   }
   const char=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,emissive:0xff5414,emissiveIntensity:1});
   const coal=coals.finish(root,char);coal.name='cabin-coal-cracks';
@@ -52,7 +64,7 @@ export function fireVisual(root:T.Group) {
   return (f:number,t:number,sinceOff:number)=>{
     clock.value=t;intensity.value=f;flames.visible=f>.017;
     flames.scale.y=.94+.09*Math.sin(t*5.7);
-    glow.visible=f>.013;glowMat.opacity=.82*f;char.emissiveIntensity=3.25*f + (sinceOff<9 ? .34*Math.exp(-sinceOff*.8):0);
+    glow.visible=f>.013;glowMat.opacity=.18*f;char.emissiveIntensity=.69*f + (sinceOff<9 ? .34*Math.exp(-sinceOff*.8):0);
     smoke.visible=sinceOff<5 && f<.58;
     ash.opacity=smoke.visible?.21*Math.exp(-sinceOff*.37):0;smokeClock.value=sinceOff;
   };
