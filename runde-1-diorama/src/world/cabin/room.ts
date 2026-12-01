@@ -71,9 +71,9 @@ export function cabinRoom(root: T.Group) {
     decor.add(cylinder(.008,.010,.030,6),0x6a4830,x,1.016,fz+.21);
   }
 
-  const ax=1.48,az=.20;
+  const ax=1.64,az=.19;
   armchair(upholstery,wood,ax,az);
-  floorContact(root,'cabin-floor-contact',[[ax,.006,az,.60,.59],[treePose.x,.006,treePose.z,.52,.49],[-1.88,.006,BACK+.21,.38,.29],[fx,.006,fz+.30,.71,.56],[-.7,.006,.325,.16,.15],[.7,.006,.325,.16,.15],[-.7,.006,-.325,.16,.15],[.7,.006,-.325,.16,.15]]);
+  floorContact(root,'cabin-floor-contact',[[ax,.006,az,.56,.52], ...([-1,1] as const).flatMap(s=>[-.30,.31].map(d=>[ax+s*.37,.007,az+d,.113,.113] as const)),[treePose.x,.006,treePose.z,.52,.49],[-1.88,.006,BACK+.21,.38,.29],[fx,.006,fz+.30,.71,.56],[-.7,.006,.325,.16,.15],[.7,.006,.325,.16,.15],[-.7,.006,-.325,.16,.15],[.7,.006,-.325,.16,.15]]);
   upholstery.add(ball(1).scale(.90,.023,.70),0x774038,.92,.014,.83);
   upholstery.add(ball(1).scale(.81,.021,.61),0x985e46,.92,.020,.83);
   books(decor,BACK);
@@ -115,7 +115,7 @@ export function cabinRoom(root: T.Group) {
   needles.finish(root).name='cabin-mantel-fir';
   const woodMesh=wood.finish(root,cabinTimber()); woodMesh.name='cabin-timber';
   const stoneMesh=stone.finish(root,cabinStone()); stoneMesh.name='cabin-masonry';
-  const clothMesh=upholstery.finish(root,cabinWool()); clothMesh.name='cabin-textiles';
+  const clothMesh=upholstery.finish(root,cabinWool()); clothMesh.name='cabin-textiles'; clothMesh.castShadow=true; clothMesh.layers.enable(1);
   const trim=decor.finish(root); trim.name='cabin-books-and-garland';
   bulbs.finish(root,new T.MeshBasicMaterial({vertexColors:true})).name='cabin-string-lights';
   const ember=new Cutouts();

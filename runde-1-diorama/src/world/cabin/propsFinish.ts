@@ -1,5 +1,6 @@
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import * as T from 'three';
-import { ball, box, Cutouts, seed } from '../craft';
+import { box, Cutouts, seed } from '../craft';
 import { bevel } from './propsWood';
 
 export const lathe=(profile:number[][], segments=32)=>new T.LatheGeometry(profile.map(([r,y])=>new T.Vector2(r,y)),segments);
@@ -24,19 +25,23 @@ export function floorContact(root:T.Group,id:string,spots:readonly (readonly [nu
 }
 
 export function armchair(cloth:Cutouts,wood:Cutouts,x:number,z:number) {
-  cloth.add(bevel(.92,.24,.84,.075),0x6a3b36,x,.345,z);
-  cloth.add(bevel(.69,.17,.72,.07),0x8c5148,x,.487,z+.039);
-  cloth.add(bevel(.76,.78,.228,.105).rotateX(-.11),0x79463f,x,.84,z-.35);
+  // Polster mit kontinuierlichen Radien; eigene Keder folgen den Sitzkanten.
+  const pad=(w:number,h:number,d:number,r:number)=>new RoundedBoxGeometry(w,h,d,4,r);
+  cloth.add(pad(.88,.25,.81,.11),0x6a3b36,x,.323,z);
+  cloth.add(pad(.67,.146,.71,.069),0x8c5148,x,.477,z+.039);
+  cloth.add(pad(.745,.78,.245,.11).rotateX(-.11),0x79463f,x,.84,z-.35);
+  const piping=(points:number[][])=>new T.TubeGeometry(new T.CatmullRomCurve3(points.map(v=>new T.Vector3(...v))),23,.004,5,false);
   for(const s of [-1,1]){
-    cloth.add(bevel(.22,.37,.31,.072).rotateY(-s*.27).rotateZ(-s*.13),0x885149,x+s*.387,1.07,z-.263);
-    cloth.add(bevel(.17,.18,.76,.069).rotateX(.072),0x94574e,x+s*.415,.64,z+.071);
+    cloth.add(pad(.201,.39,.33,.096).rotateY(-s*.36).rotateZ(-s*.17),0x885149,x+s*.368,1.065,z-.257);
+    cloth.add(pad(.184,.172,.729,.079).rotateX(.072),0x94574e,x+s*.376,.626,z+.071);
+    cloth.add(piping([[0,.01,-.28],[s*.056,.054,-.18],[s*.065,.056,.09],[s*.047,.048,.29],[0,.015,.33]]),0x623936,x+s*.376,.62,z+.079);
     for(const d of [-.30,.31]) wood.add(bevel(.067,.234,.067,.012).rotateZ(-s*.10),0x876144,x+s*.37,.12,z+d);
   }
-  for(let i=0;i<5;i++)cloth.add(ball(.018).scale(1,1,.42),0x553535,x+(i-2)*.116,.864+(i%2)*.092,z-.224);
-  const blanket = new T.PlaneGeometry(.47,.85,28,30), p=blanket.attributes.position, uv=blanket.attributes.uv;
+  cloth.add(piping([[-.30,0,-.17],[-.296,0,.28],[-.245,0,.343],[0,-.008,.354],[.245,0,.343],[.296,0,.28],[.30,0,-.17]]),0x673d38,x,.471,z+.039);
+  const blanket = new T.PlaneGeometry(.47,.85,36,48), p=blanket.attributes.position, uv=blanket.attributes.uv;
   for(let i=0;i<p.count;i++) {
     const u=p.getX(i),v=uv.getY(i), fold=.013*Math.sin(u*48+v*5)+.011*Math.cos(u*29-v*8);
-    p.setXYZ(i,x-.11+u,.543+.66*Math.pow(Math.max(0,1-v*1.63),1.25)+fold,z-.44+v*.78+fold);
+    p.setXYZ(i,x-.11+u,.543+.66*(1-T.MathUtils.smoothstep(v,.05,.62))+fold,z-.44+v*.78+fold);
     uv.setXY(i,uv.getX(i)*1.8,v*2.6);
   }
   blanket.computeVertexNormals();cloth.add(blanket,0xc0a482,0,0,0);

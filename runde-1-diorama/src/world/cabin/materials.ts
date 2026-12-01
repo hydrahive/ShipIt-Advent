@@ -32,7 +32,7 @@ export function cabinStone() {
     roughnessMap:get('roughness'),roughness:1,normalScale:new T.Vector2(.80,.80)});
 }
 export function cabinWool() { return new T.MeshPhysicalMaterial({vertexColors:true,side:T.DoubleSide,roughness:.96,
-  sheen:.58,sheenRoughness:.84,sheenColor:new T.Color(0xad7763),bumpMap:grain(true),bumpScale:.012}); }
+  sheen:.28,sheenRoughness:.93,sheenColor:new T.Color(0x875b51),envMapIntensity:.35,bumpMap:grain(true),bumpScale:.0026}); }
 
 // Actual end sections have radial growth rings instead of longitudinal UVs.
 export function cabinEndGrain() {

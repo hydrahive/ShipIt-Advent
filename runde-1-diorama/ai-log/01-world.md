@@ -757,3 +757,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 053b Schritt 5
 - **Ergebnis:** Bündel aus räumlich ausgerichteten Nadelzweigen, dezentere Lichter und Beeren. Strümpfe mit gerippten Bündchen und Wollrelief, kleine Deko auf dem Sims. Namen der bestehenden Batches und Anker erhalten.
 - **Belege:** src/world/cabin/room.ts
+
+### 110 · 2026-12-01 17:47 CET · R3 Material: Polstersessel und Decke
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Weiche Radien, Keder und matte Wolle; etwas aus der Kaminachse gerückt. Bestehender Textilbatch wirft auf Layer 1 Schatten.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts
