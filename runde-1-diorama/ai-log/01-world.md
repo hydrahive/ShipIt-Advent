@@ -723,3 +723,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 057 · Abgestorbene Kronen; Basis dc15160
 - **Ergebnis:** Breite, grünere Sprays mit geschlossenem Kronenkern. Distant 7 und Wald 10 Etagen; weniger Profilsegmente pro Zweig. Schnee heller, nur rund 45 % und mit freien Spitzen. Hero-Pfad unverändert, Stamm und Krone weiterhin zwei Batches.
 - **Belege:** src/world/spruce.ts
+
+### 105 · 2026-12-01 17:31 CET · Tannen: Silhouetten im Wald und Außenhain
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 057 · Silhouette
+- **Ergebnis:** Breite/Höhe ~0,40 im Wald und ~0,39 im Hain. Fenster profitiert vom identischen Distant-Profil ohne Signaturänderung. Keine Änderungen an Instanzanzahl oder Kollidern.
+- **Belege:** src/world/village.ts:234,253
