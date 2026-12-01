@@ -1632,3 +1632,27 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Innen nehme ich an; draußen fehlt die Hauptwirkung
   - Lehre: Eigene Lastwarteschleifen der Agenten führen zum Loop-Abbruch → Testsperre (#085) ersetzt sie
+
+### 087 · 2026-12-01 18:25 CET · D1/D3: Laternen angenommen, Schnee zu grau → Nacharbeit
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung c60e134c (schneekugel-engine, 062)
+- **Ergebnis:**
+  - Commits: `4435472` D1, `cfc149d` D3, `ed118b6` Werkzeuge, `f13c585` Protokoll
+  - Glanz- bzw. Kachelursache belegt:
+    - `village.ts:101–106`: verdichteter Schnee blau, Rauheit 0,41
+    - `village.ts:72`: feste UV
+    - `dorfPbr.ts:11`: RepeatWrapping
+    - `snowTracks.ts:31–35`: Doppelspur
+  - Draw Calls: Dorf 151 → 153, Hütte 231
+  - fog-ab: 0 Stufen; gameplay-m2 und npc grün
+  - e2e: erster Frame 10,7 s bei Last 14, fx ohne OK, sleigh nicht gelaufen
+  - `addGlow(pos, tint, radius)` für D4
+- **Lead-Einzelbewertung gpt-5:**
+  - Schnee aus 3 („plastic-shiny ice“), D1 an 4 („uniformly smooth“)
+  - Ausschnitt: D1 „grey/dull“, alt „powder/ripple texture with good depth“
+  - PIL unteres Drittel: RGB 114/131/163 → 103/115/134, std L 34 → 21
+  - Gesamtbild mit D3: Laternen 7, Film 5 gegenüber 4
+- **Entscheidung/Notiz:**
+  - **D3 angenommen**
+  - D1: Mattigkeit richtig, aber Helligkeit und Struktur gingen mit verloren
+  - Folgeauftrag 0e84aa26: Albedo hell, alte Normalstärke ohne Kachelung, eventuell Sparkle. Abnahme per Einzelbewertung ≥ 6 und PIL (Mittel ≥ 110, std ≥ 28); Suiten und GPU unter Sperre.
