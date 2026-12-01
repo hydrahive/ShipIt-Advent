@@ -383,3 +383,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 032c
 - **Ergebnis:** Wege aus vorhandenen Türpositionen abgeleitet, parallele Kufenspuren zum Stall, rauere lockere Ränder und glatterer, optisch verdichteter Schnee; keine zusätzliche Geometrie.
 - **Belege:** _work/realismus/dorf-c/Final-{Augenhoehe,Platz,Haus}.png.
+
+### 056 · 2026-12-01 04:40 CET · Realismus: Endabnahme Dorf Etappe C
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 032c
+- **Ergebnis:** Vordergrund-σL 28,64 (Referenz mit gleicher PIL-Methode), 31,15 nach Schritt 1, 34,15 final gegenüber Ziel 35. Lead-Referenz 19,3 mit eigenem Crop nicht reproduziert. Gemini final 2/10, GPT-4o 6/10; optionaler Schritt 4 offen. Build 9.388.968 Bytes, FX-Spitze 178, Dorf 48/100/100. gameplay-m2, npc und fx Exit 0; E2E erster Lauf Landungs-Timeout, unveränderte sequentielle Wiederholung grün. Nebel-A/B und Serverbereinigung protokolliert.
+- **Belege:** _work/realismus/dorf-c/{bildanalyse.md,streuung.txt,e2e-repeat.log,fx.log,fog-kontrast.txt,server-cleanup.log}.
