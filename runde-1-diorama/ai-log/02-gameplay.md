@@ -64,3 +64,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 022: Gameplay M2
 - **Ergebnis:** Kamin und Baumkerzen verwenden World-Controls; bei Türen wird der aktive Raum gesetzt. Strumpf, Päckchen und Grammophon haben eigene Aktionen. Ofen und Werkbank nutzen World-Anker; Altarkerzen schalten den vorhandenen Flammen-Cutout (kein öffentliches Control).
 - **Belege:** npm run typecheck grün; Browserprüfung folgt mit M2-Test.
+
+### 010 · 2026-12-01 02:09 CET · Schneebälle und Treffervertrag
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 022: Gameplay M2
+- **Ergebnis:** Ball- und Spritzerpools sind instanziert. Bewegte NPC-Ziele können sich mit registerSnowballTarget(ctx, id, getPos, radius) anmelden; bis dahin dienen geteilte Außen-NPC-Anker als Fallback, da Interact keine Enumeration anbietet.
+- **Belege:** npm run typecheck grün. Reaktionen liegen beim parallelen NPC-Zweig.

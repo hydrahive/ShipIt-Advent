@@ -3,6 +3,8 @@ import type { HouseId } from '../config/layout';
 import type { Built, Ctx, GameState } from '../core/types';
 import { groundHeight, type buildInteriors } from '../world';
 
+import { createSnowballs } from './snowball';
+
 type Room = keyof Ctx['layout']['INTERIORS'];
 export function createHouses(ctx: Ctx, village: Built, interiors: ReturnType<typeof buildInteriors>, place: (p: Vector3, yaw?: number) => void) {
   const { state, events, layout, collision, interact, hud, audio } = ctx;
@@ -136,5 +138,9 @@ export function createHouses(ctx: Ctx, village: Built, interiors: ReturnType<typ
       });
     }
   }
-  return { anchors, update(dt: number, t: number) { if (ctx.interiorsRoot.visible) interiors.update?.(dt, t); } };
+  const snowballs = createSnowballs(ctx, anchors);
+  return { anchors, update(dt: number, t: number) {
+    if (ctx.interiorsRoot.visible) interiors.update?.(dt, t);
+    snowballs.update(dt);
+  } };
 }
