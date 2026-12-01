@@ -757,3 +757,38 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 053b Schritt 5
 - **Ergebnis:** Bündel aus räumlich ausgerichteten Nadelzweigen, dezentere Lichter und Beeren. Strümpfe mit gerippten Bündchen und Wollrelief, kleine Deko auf dem Sims. Namen der bestehenden Batches und Anker erhalten.
 - **Belege:** src/world/cabin/room.ts
+
+### 104 · 2026-12-01 17:31 CET · Tannen: Dichte, Grün und Schnee neu abstimmen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 057 · Abgestorbene Kronen; Basis dc15160
+- **Ergebnis:** Breite, grünere Sprays mit geschlossenem Kronenkern. Distant 7 und Wald 10 Etagen; weniger Profilsegmente pro Zweig. Schnee heller, nur rund 45 % und mit freien Spitzen. Hero-Pfad unverändert, Stamm und Krone weiterhin zwei Batches.
+- **Belege:** src/world/spruce.ts
+
+### 105 · 2026-12-01 17:31 CET · Tannen: Silhouetten im Wald und Außenhain
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 057 · Silhouette
+- **Ergebnis:** Breite/Höhe ~0,40 im Wald und ~0,39 im Hain. Fenster profitiert vom identischen Distant-Profil ohne Signaturänderung. Keine Änderungen an Instanzanzahl oder Kollidern.
+- **Belege:** src/world/village.ts:234,253
+
+### 106 · 2026-12-01 17:39 CET · Tannen: Schnee auf sichtbare Astpartien rücken
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, Playwright
+- **Prompt/Auftrag:** 057 · Krone isoliert kontrollieren
+- **Ergebnis:** Erste Isolation: geschlossener Kern verdeckte zu viel Schnee. Auflagen leicht erhöhen und nach außen verschieben; unveränderter Hero-Pfad und unveränderte Batchstruktur.
+- **Belege:** _work/tannen/kronen.log; src/world/spruce.ts
+
+### 107 · 2026-12-01 17:43 CET · Tannen: Bildvergleich und Prüfgrenzen dokumentieren
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, Pillow, GPT-4o
+- **Prompt/Auftrag:** 057 · 3143a0f, d6bbb14, 203f6e4
+- **Ergebnis:** GPT-4o bevorzugt finalen Stand in beiden Reihenfolgen. Isolierte Kronen Wald/Hain/Fenster: Grün 32,3→90,6 / 29,4→95,0 / 27,4→96,8 Prozent. Grau/Weiß 18,2→6,4 / 17,1→3,8 / 17,0→2,4. Test-Hero pixelgleich, 9120 Dreiecke und Schmuckpositionen identisch. Feste Kamera-Draw-Calls identisch, Build grün. E2E und Schlitten grün in der sequenziellen Prüfung (E2E vor dem finalen Schneeversatz), FX TypeError bei fxInfo, Gameplay-M2 und GPU wegen Lastgrenzen nicht gestartet. Lead-Port unverändert.
+- **Belege:** _work/tannen/{bewertung.md,farbmessung.log,kronen.log,vorher.log,final.log,build-final.log,e2e.log,fx.log,sleigh.log,gameplay-m2.log,gpu-vorher.log,gpu-nachher.log}; AB-final.png, BA-final.png
+
+### 108 · 2026-12-01 18:01 CET · Tannen: Restprüfung unter Last dokumentieren
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright
+- **Prompt/Auftrag:** Restabnahme zu 057 auf b6a4a06
+- **Ergebnis:** Erster FX-Lauf bei 11,65 komplett grün; zweiter zulässig gestartet, durch äußeres Befehlszeitlimit nach vollständiger Messmatrix abgebrochen, kein fxInfo-Fehler reproduziert. Vergleich mit eingefrorenem main, E2E, Gameplay-M2 und GPU nicht innerhalb der Lastgrenzen. Ursache nicht bewiesen; kein Tannen-Code geändert.
+- **Belege:** _work/tannen-rest/*.log
