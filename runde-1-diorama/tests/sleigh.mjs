@@ -4,6 +4,7 @@ import { mkdir } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { assertPortFree } from './tools/port-guard.mjs';
 
 // npm run build && node tests/sleigh.mjs (oder SHIPIT_URL für einen bestehenden Server).
 const project = fileURLToPath(new URL('../', import.meta.url));
@@ -11,6 +12,7 @@ const gitDir = execFileSync('git', ['rev-parse', '--path-format=absolute', '--gi
 const output = resolve(process.env.SHIPIT_SCREENSHOTS ?? join(dirname(gitDir), '_work', 'gameplay', 'schlitten-maus', 'sleigh'));
 const executablePath = process.env.CHROMIUM_EXECUTABLE ?? join(process.env.HOME, '.cache/ms-playwright/chromium-1248/chrome-linux64/chrome');
 const port = '18264', origin = `http://127.0.0.1:${port}/`;
+if (!process.env.SHIPIT_URL) await assertPortFree(Number(port));
 const url = new URL(process.env.SHIPIT_URL ?? origin);
 url.searchParams.set('debug', '');
 let server, browser, page;

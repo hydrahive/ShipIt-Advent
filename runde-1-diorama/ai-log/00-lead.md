@@ -713,3 +713,28 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Die 8 FPS gelten nur für den Software-Renderer im Test und sagen nichts über echte GPUs. T2 (60 FPS auf „Mittel“) muss trotzdem vor dem Freeze im echten Browser geprüft werden, eventuell mit dem Nutzer.
   - Build-Größe wird in 032b reduziert.
+
+### 041 · 2026-12-01 04:42 CET · Merge Dorf 032b (Licht, Tannen, Sterne), Zweitmeinung gpt-4o, Briefing 032c
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, analyze_image (google/gemini-2.5-flash → 429 rate-limited, deshalb **openai/gpt-4o**), PIL, Playwright
+- **Prompt/Auftrag:** Rückmeldung 373647b3 (realismus 032b): 4 Schritte, Gemini weiter 3/10, R5 ❌
+- **Ergebnis:**
+  - Merge `r1/realismus/dorf-b` → `ae93e00`:
+    - flacher Mond, nachgeführte 2048er Schattenkarte, Kontakt-AO
+    - Normal-Maps WebP q85, Roughness 512²
+    - Zweig-Etagen-Tannen mit Rinden-PBR
+    - Sternenband und Mond auf der Kuppel-Innenseite
+  - Konflikt in `tests/fx.mjs`: Beide Seiten hatten unabhängig dasselbe Limit von 60 s für das Feuerwerk gesetzt, die Lead-Fassung bleibt. CREDITS neu erzeugt (42 Assets).
+  - **dist 16,5 → 9,4 MB**
+  - Zweitmeinung gpt-4o mit fairer Skala („Echtzeit-WebGL, 10 = AAA“): vorher **4/10**, nachher **5/10**. Gemini bewertet mit Foto-Maßstab und bleibt bei 2–3.
+  - Beide Modelle nennen als auffälligsten Fehler „Schnee im Vordergrund glatt/gleichmäßig“. PIL-Messung im Vordergrund-Drittel: Streuung der Helligkeit 19 (Mitte 51).
+  - Ursache im Code: Der Glitzer ist auf 1360/UV gerastert und wird bei Augenhöhe durch `fwidth` ausgeblendet. Es gibt keine Makro-Variation.
+  - Integration auf main:
+    - e2e, npc, gameplay-m2, fx und audio-ingame ✅
+    - sleigh ❌ beim ersten Lauf (Last 17, „Target closed“). Der dabei liegengebliebene Vite auf 18264 wurde per PID beendet. `sleigh.mjs` hat jetzt ebenfalls den Port-Wächter, Wiederholung ✅.
+  - Draw Calls Mittel: Schreibtisch 171, Schneewirbel 178, Dorf 100, Schlitten 119, Finale 122
+  - Briefing **032c** (Schnee-Makrostruktur, sichtbarer Glitzer, Gebrauchsspuren, Detaildichte) an schneekugel-realismus, Auftrag 78f47dc1
+- **Belege:** `_work/qa/m041/run.log`, `sleigh-3.log`, `_work/realismus/dorf-b/`
+- **Entscheidung/Notiz:**
+  - R9 verlangt „Bildanalyse ≥ 7“ ohne festgelegtes Modell oder Skala. Der Lead bewertet ab jetzt mit **beiden** Modellen und legt den Maßstab offen: Foto (Gemini) und Echtzeit-Spielgrafik (gpt-4o). Der Bericht nennt beide Werte ehrlich.
+  - Die Schreibtisch-Station nähert sich mit 171–178 Draw Calls der Grenze von 200, die die Lead-Briefings für Mittel setzen. Bei weiteren Kugel-Effekten im Blick behalten.
