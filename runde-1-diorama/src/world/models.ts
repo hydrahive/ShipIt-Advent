@@ -13,6 +13,7 @@ const specs = {
   baker: { height: 1.75 },
   snowman: { height: 1.85 },
   'deer-doe': { height: 1.12, yaw: -Math.PI / 2, largestComponent: true },
+  'child-sled': { height: 1.0, yaw: -Math.PI / 2 },
   'horse-sleigh': { height: 1.48 },
   'child-b': { height: 1.38 },
   reindeer: { height: 2.46, yaw: -Math.PI / 2, largestComponent: true },
@@ -21,6 +22,7 @@ export type WorldModel = keyof typeof specs;
 // Übergabe für den Weltbau: Alles hier bleibt bis zum expliziten Anheften unsichtbar.
 export const worldLifeModels = {
   'horse-sleigh': null,
+  'child-sled': null,
   'deer-doe': 'quadruped',
 } as const satisfies Partial<Record<WorldModel, 'quadruped' | 'resident' | null>>;
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);

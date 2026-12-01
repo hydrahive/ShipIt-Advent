@@ -556,3 +556,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 047 · Reh im Modellregister, kein Einbau
 - **Ergebnis:** Probe 6/10, Körper und Kopf erkennbar, leichte Artefakte an Beinen. Profil quadruped skaliert Hüft-/Kniezonen und Trab mit Rumpflänge. Profilseite auf die Gegenflanke projiziert, wie beim Rentier.
 - **Belege:** _work/assets-welt/deer-doe-{0,1,2}.png
+
+### 081 · 2026-12-01 13:25 CET · Realismus: Rodelkind aus besserer Profilreferenz
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Google Gemini 3 Pro Image Preview, ComfyUI, GPT-4o
+- **Prompt/Auftrag:** 047 · Prüfungen und höchstens ein Neuversuch je beschädigtem Modell
+- **Ergebnis:** Rodelkind zuerst fragmentiert, neuer Profil-Scan vollständig (9/10). Pferd auch nach dem einzigen Neuversuch verzerrt (4/10), bleibt zurück. Bewohner erst fehlerhaft, laufende Einzel-Neuversuche; max. zwei parallele Aufträge und keine Statusabfrage-Schleife.
+- **Belege:** _work/assets-welt/{child-sled-alt,horse-alt}-0.png; 966e67d1facf4000f1a138fe97fdec2a20e40d159f9ad93063228bcfef823caf  child-sled-alt.jpeg;b68049c4d460d4d841a09fba2098cfa932fda77001c5778a18877e729408eba0  horse-alt.jpeg;a74ca48e165a35e992c18f320529f9cb25832171b859c71dd90ea46b9d30e881  villager-b-alt.jpeg;1319303e6d922747727cb284655a914cbe86d5579b3a916cffc4920a908015fa  villager-c-alt.jpeg;
