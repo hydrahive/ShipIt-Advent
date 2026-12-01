@@ -8,7 +8,7 @@ const facade: Record<HouseSpec['id'], [number, number, number]> = {
   house5: [0xd0948c, 0x724a68, 0x643b48], house6: [0xb09572, 0x3e6460, 0x543a32],
 };
 const snow = 0xe9f3ff;
-const amber = new T.MeshStandardMaterial({ vertexColors: true, emissive: 0xffaa52, emissiveIntensity: 0.65 });
+const amber = new T.MeshStandardMaterial({ vertexColors: true, emissive: 0xffa23f, emissiveIntensity: 1.35 });
 
 export function house(spec: HouseSpec) {
   const g = new T.Group();

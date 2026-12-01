@@ -40,10 +40,25 @@ function room(root: T.Group, q: Quality) {
     const sky = c.createLinearGradient(0, 0, 0, 384);
     sky.addColorStop(0, '#101e3b'); sky.addColorStop(1, '#587b9b');
     c.fillStyle = sky; c.fillRect(0, 0, 512, 384);
-    c.fillStyle = '#d7e6f5'; c.beginPath(); c.arc(331, 72, 23, 0, 2 * Math.PI); c.fill();
+    // Himmelskarte wie gestanztes Papier: warme Sichel und helle Sternkreuze.
+    const mx = 373, my = 97, halo = c.createRadialGradient(mx, my, 17, mx, my, 66);
+    halo.addColorStop(0, '#f0d7b163'); halo.addColorStop(1, '#f0d7b100');
+    c.fillStyle = halo; c.fillRect(mx - 66, my - 66, 132, 132);
+    c.fillStyle = '#ffe4b9'; c.beginPath();
+    c.arc(mx, my, 32, -.98, 1.24, true);
+    c.quadraticCurveTo(mx - 23, my + 6, mx + 32 * Math.cos(-.98), my + 32 * Math.sin(-.98));
+    c.fill();
     const rng = seed(458);
-    for (let i = 0; i < 60; i++) {
-      c.globalAlpha = .26 + rng() * .52; c.fillRect(rng() * 512, rng() * 245, 1 + rng() * 1.4, 1.4);
+    for (let i = 0; i < 53; i++) {
+      const x = rng() * 512, y = 12 + rng() * 210, s = 1.4 + rng() * 3.8;
+      if (Math.hypot(x - mx, y - my) < 41) continue;
+      c.globalAlpha = .38 + rng() * .54;
+      if (i % 7 === 0) {
+        c.beginPath(); c.moveTo(x, y - s * 1.8); c.lineTo(x + s * .23, y - s * .22);
+        c.lineTo(x + s, y); c.lineTo(x + s * .23, y + s * .22); c.lineTo(x, y + s * 1.8);
+        c.lineTo(x - s * .23, y + s * .22); c.lineTo(x - s, y); c.lineTo(x - s * .23, y - s * .22);
+        c.closePath(); c.fill();
+      } else c.fillRect(x, y, s * .65, s * .65);
     }
     c.globalAlpha = 1;
     for (let layer = 0; layer < 2; layer++) {

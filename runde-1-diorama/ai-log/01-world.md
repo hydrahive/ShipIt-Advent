@@ -71,3 +71,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 017 · W3/W5/T5: SHOULD-Räume und Übergabe an Gameplay/NPC
 - **Ergebnis:** Werkbänke, Spielzeug, Zimtbündel, Bankreihen, geometrisch geschnittene Buntglasfenster und Altar. bench:workshop und candle:chapel als präzise Positionen für die vorhandenen Gameplay-Aktivitäten ergänzt; keine Flag-Datei geändert.
 - **Belege:** src/world/interiors.ts; npm run typecheck grün.
+
+### 011 · 2026-12-01 01:57 CET · Dorf und Zimmerfenster poliert
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, Canvas, Vite
+- **Prompt/Auftrag:** 017 · Lead-Sichtprüfung: wärmere Häuser, Watte-Schnee, Mond/Sterne im Zimmerfenster
+- **Ergebnis:** Fenster strahlen über ihr Material statt neue Lichtquellen. Nahtloses prozedurales Bodenrelief ohne geänderte Kollisionshöhe oder zusätzlichen Draw Call. Fenstermond als warme Sichel und sichtbare gestanzte Sternkreuze.
+- **Belege:** src/world/{houses,village,desk}.ts; npm run typecheck und npm run build grün.
