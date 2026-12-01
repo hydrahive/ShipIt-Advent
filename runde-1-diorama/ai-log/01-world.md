@@ -182,3 +182,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 027 · R4 und R9; Vorstufen 7b308df, 8efdeff, 2a5bcb6, 4b5f737
 - **Ergebnis:** 4 GLB-Dateien: Nikolaus, Rentier (viermal im Gespann plus NPC), Werkstattgehilfe und Kind B. R4 nicht vollständig; vier Bewohner-Typen bleiben absichtlich im Fallback. R9 verfehlt: Nikolaus im Spiel 4/10, eigenem World-Render 5/10; Schreibtisch/Kugel/Dorf jeweils 3/10 auf der Auftragsbasis. Positiv: 1.306.275 Byte dist, Unterpfad-Deploy und E2E ok, maximal 153 Calls im finalen E2E (154 beim ersten Lauf). Verträge einschließlich Fehlerfallback und ?models=legacy geprüft. Keine Engine-Datei geändert. CREDITS für den kombinierten Stand aus dem Asset-Register aktualisieren.
 - **Belege:** npm run typecheck && npm run build; _work/realismus/figuren/{vertragsprobe.log,e2e-final.log,unterpfad.log,capture.log,modell-messwerte.json}; E2E OK · 0 Konsolen-, Seiten- und HTTP-Fehler. Vorschau 18231, Lead-Port 18104 nicht übernommen.
+
+### 027 · 2026-12-01 03:19 CET · Realismus/N8: Auftragsstart
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Meshopt
+- **Prompt/Auftrag:** 033, Basis 1bed768 gemäß Folgeauftrag; F5, F1, F4
+- **Ergebnis:** Nikolaus-v2-Mesh vermessen, 1,80 m, Arme bis ±0,58 m. Dossier B gelesen; zunächst nur Grundgerüst. Lokale Abhängigkeiten verlinkt, kein Download.
+- **Belege:** src/world/figure-motion.ts, public/models/santa.glb
+
+### 028 · 2026-12-01 03:19 CET · Realismus/N8: F5 Schulterrotation für Nikolaus v2
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js GLSL
+- **Prompt/Auftrag:** Arme absenken und Gehen, Winken und Übergeben aus gleicher Schulter ableiten
+- **Ergebnis:** Gemessene Schulterzone für v2, weiche Maske; A-Pose vor dem sagittalen Armschwung korrigiert. Gegenphase zu den Beinen. Geschenk bei beidarmiger Übergabe mittig. Analog für Kind und Gehilfen.
+- **Belege:** src/world/figure-motion.ts, src/world/santa.ts

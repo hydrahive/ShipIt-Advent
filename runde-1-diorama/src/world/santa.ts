@@ -124,7 +124,7 @@ export function buildSanta(): Built & { animate(mode: Mode, speed: number, t: nu
     rig.motion.set(t, moving ? T.MathUtils.clamp(speed, .35, 1) : 0, running ? 11.6 : 8.6, 0);
     rig.gesture.set(0, mode === 'jump' ? 1 : 0, mode === 'give' ? 1 : 0, mode === 'wave' ? 1 : 0);
     prop.visible = mode === 'give';
-    if (prop.visible) prop.position.set(.45, .91 + .011 * Math.sin(t * 5), .37);
+    if (prop.visible) prop.position.set(.02, .94 + .011 * Math.sin(t * 5), .37);
   }
   attachWorldModel('santa', root, group => { rig = bindFigureMotion(group, 'santa'); fallback.root.visible = false; animate(...current); });
   return { root, animate };

@@ -28,21 +28,25 @@ vec3 figBend(vec3 p) {
   p.y += abs(w) * effort * .061 + smoothstep(.36, .86, y) * sin(t * 3.0) * .012;
 #else
   float leg = 1.0 - smoothstep(.06, .48, y);
-#if FIGURE_PROFILE == 0
-  float arm = smoothstep(.106, .222, abs(x)) * smoothstep(.41, .56, y);
-  float shoulder = .124;
+  // Erst A-Pose um die Schulter absenken, dann um dieselbe Schulter schwingen.
+  // +z ist vorne; positives Arm-Schwingen im yz-Paar zeigt nach hinten.
+#if FIGURE_PROFILE == 1
+  vec3 shoulder = vec3(.145 * h * side, .735 * h, .016 * h);
+  float arm = smoothstep(.143, .208, abs(x)) * smoothstep(.302, .358, y)
+    * (1.0 - smoothstep(.735, .834, y));
+  float relax = .76;
 #else
-  float arm = smoothstep(.137, .288, abs(x)) * smoothstep(.42, .53, y) * smoothstep(.02, .10, p.z + .08);
-  float shoulder = .145;
+  vec3 shoulder = vec3(.122 * h * side, .755 * h, 0.0);
+  float arm = smoothstep(.127, .213, abs(x)) * smoothstep(.336, .413, y)
+    * (1.0 - smoothstep(.715, .794, y));
+  float relax = .57;
 #endif
-  arm *= 1.0 - smoothstep(.73, .82, y);
-  float armSwing = (-side * w * effort * .45) - figureGesture.y * .57;
-  if (side > 0.0) armSwing -= figureGesture.x * (.32 + .1 * sin(t * 7.1)) + figureGesture.z * .76;
-  vec3 hand = p;
-  hand.yz = vec2(h * .685, .00) + figRotate(p.yz - vec2(h * .685, .00), armSwing);
-  hand.xy = vec2(h * shoulder * side, h * .685) + figRotate(hand.xy - vec2(h * shoulder * side, h * .685),
-    side * (-.44 + figureGesture.y * .24 + (side > 0.0 ? figureGesture.w * (1.20 + .19 * sin(t * 9.0)) : 0.0)));
-  p = mix(p, hand, arm);
+  vec3 hand = p - shoulder;
+  float wave = side > 0.0 ? figureGesture.w : 0.0;
+  hand.xy = figRotate(hand.xy, side * (-relax + wave * (2.26 + .18 * sin(t * 9.0))));
+  hand.yz = figRotate(hand.yz, side * w * effort * .38 - .115
+    - .88 * figureGesture.z - .53 * figureGesture.y - (side > 0.0 ? .29 * figureGesture.x : 0.0));
+  p = mix(p, shoulder + hand, arm);
   p.z += w * side * effort * leg * .18;
   p.y += max(0.0, w * side) * leg * effort * .089;
   float chest = smoothstep(.40, .59, y) * (1.0 - smoothstep(.71, .86, y));
@@ -62,7 +66,7 @@ export function bindFigureMotion(model: T.Group, profile: Profile) {
   const h = new T.Box3().setFromObject(model).getSize(new T.Vector3()).y;
   const motion = new T.Vector4(0, 0, 7, 0), gesture = new T.Vector4(), size = new T.Vector4(h, 0, 0, 0);
   function patch(mat: T.Material, normal: boolean) {
-    mat.customProgramCacheKey = () => `figure-027-${profile}-${normal}`;
+    mat.customProgramCacheKey = () => `figure-n8-${profile}-${normal}`;
     mat.onBeforeCompile = shaderInfo => {
       shaderInfo.uniforms.figureMotion = { value: motion };
       shaderInfo.uniforms.figureGesture = { value: gesture };
