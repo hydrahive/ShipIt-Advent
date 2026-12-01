@@ -140,3 +140,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/069-huette-fenster-baum-maus.md, Punkt 3
 - **Ergebnis:** N30: Sitzkamera mit 0,0028 statt 0,0055 rad/px und Dämpfungsrate 6,5 statt 13 pro Sekunde. Drag-Schwelle und Blickgrenzen bleiben unverändert.
 - **Belege:** src/gameplay/cabin-camera.ts:6,28–29,75
+
+### 021 · 2026-12-01 21:19 CET · fix(r1): Blicksteuerung im Dorf weniger empfindlich machen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/069-huette-fenster-baum-maus.md, Punkt 3
+- **Ergebnis:** N30: Pointer-Lock-Yaw und -Pitch mit 0,0018 statt 0,0025 rad/px. Der Schlitten bleibt bei seiner eigenen Steuerung mit begrenztem Yaw und gedämpftem Pitch; kein optionaler Menüregler.
+- **Belege:** src/gameplay/player.ts; src/gameplay/sleigh.ts:60–73 unverändert
