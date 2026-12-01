@@ -2402,3 +2402,13 @@ Format und Regeln: `ai-log/README.md`.
     - Fix `6e720c4` (npc + fx auf 0,0018); npc danach ✅
   - STATUS.md aktualisiert: `66e025c` (Freigabe, Touch, Nachträge N26–N31, ehrliche Mängel)
 - **Entscheidung/Notiz:** Die Maus-Änderung (#124) hätte diese Testkonstanten gleich mit anpassen müssen; jetzt nachgeholt. Der fx-Lauf bestätigt den angepassten Winkel.
+
+### 127 · 2026-12-02 00:04 CET · Finale Medien → engine (c49388b7)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - CREDITS neu erzeugt: 63 Assets, ohne Änderung
+  - Auftrag c49388b7 → **schneekugel-engine**:
+    - Trailer und drei Standbilder neu, aus main 32b74ab mit Standardflags
+    - media-verify, Einzelbewertung gpt-5 plus PIL
+    - Branch `r1/engine/media`
+- **Entscheidung/Notiz:** Der alte Trailer (01.12. 06:03, alter Look) wird ersetzt statt als `trailer-lang.mp4` behalten. Er zeigt einen überholten Stand und kostet 14 MB im 40-MB-Budget. Er bleibt in der Git-Historie (`f075ed0`).
