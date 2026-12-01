@@ -265,3 +265,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 036b · Vollständige Rekonstruktionen statt beschädigter Erstmodelle ausliefern
 - **Ergebnis:** Bäckerin, Dorfbewohner und Sängerin in den neutral hinterlegten Varianten; Schneemann ALT zeigt erkennbaren Körper und im Dorf keine fliegenden Fragmente, Nahansicht mit unruhiger Oberfläche. Dorfbewohner ist Joris visuelle Variante im bestehenden Chor; keine zusätzliche Figur, kein Eingriff in Dialogverhalten. Karotte folgt separatem starren Pivot und bleibt abschaltbar. Credits neu erzeugt.
 - **Belege:** public/models/{baker,snowman,singer,villager}.glb; _work/realismus/bewohner/
+
+### 039 · 2026-12-01 04:04 CET · Realismus: Bewohnerabnahme 036b
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, analyze_image
+- **Prompt/Auftrag:** 036b · Vier GLBs im Dorf, Bildanalyse und Regression; 8fb8131, 4a0213b, 04dea09
+- **Ergebnis:** Alle vier Modelle im echten Dorf sichtbar; Chor zweimal Sängerin und Jori als Dorfbewohner. Bildanalyse (Figur allein): Bäckerin 6/10, Sängerin 6/10, Schneemann 7/10, Dorfbewohner 7/10. Gesicht/Oberfläche des Schneemanns in sehr nahen Proben unruhig, im Spiel ohne fliegende Fragmente; menschliche Figuren etwas glatter als der Nikolaus. Nase vor Quest unsichtbar und Karottenquest erfolgreich. e2e/npc/fx Exit 0, Startlast 10,94/5,90/8,09; Dorf 40/80/79 Calls; Build 7300489 Byte. Eigener Vite per PID beendet, Port 18254 frei; Lead-Port 18104 unverändert.
+- **Belege:** _work/realismus/bewohner/{Baeckerin,Saengerin,Schneemann,Dorfbewohner}.png und {screenshots,e2e,npc,fx}-final.log; npm run typecheck && npm run build

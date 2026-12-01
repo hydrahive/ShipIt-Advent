@@ -86,4 +86,3 @@ Automatisch erzeugt aus `ai-log/assets.jsonl` (`scripts/credits.py`). Jede Datei
 | `src/audio/scores/kling-gloeckchen.ts` | Web Audio / TypeScript / OpenAI ChatGPT | Public Domain (Melodie), Arrangement eigene Erzeugung | gemeinfrei (Kling, Glöckchen, Volksweise, 19. Jh.) | `ba5ce3006413` |
 | `src/audio/scores/o-tannenbaum.ts` | Web Audio / TypeScript / OpenAI ChatGPT | Public Domain (Melodie), Arrangement eigene Erzeugung | gemeinfrei (O Tannenbaum, Volksweise (Text: Ernst Anschütz), 1824) | `9483c4bbf183` |
 | `src/audio/scores/stille-nacht.ts` | Web Audio / TypeScript / OpenAI ChatGPT | Public Domain (Melodie), Arrangement eigene Erzeugung | gemeinfrei (Stille Nacht, Franz Xaver Gruber, 1818) | `a002ad902555` |
-
