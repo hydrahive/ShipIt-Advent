@@ -1125,3 +1125,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 069, Punkte 1 und 2
 - **Ergebnis:** Alte Far-Grenze 6400 = 8 m schneidet Himmel bei 25 m und entfernte Tannen weg. Durch Blickwinkel kommen seitliche Hanggrenzen hinzu. Hütte erhält 34 m Fernsicht, breiten Hang und durchgehende Himmelskuppel; Lehnziel schaut durch die Öffnung.
 - **Belege:** _work/huette-fenster-baum/vorher.log sowie Diagnosebilder.
+
+### 163 · 2026-12-02 00:59 CET · Realismus: Versenkter Fugenabschluss
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 072b F2
+- **Ergebnis:** Dunkle, unbeleuchtete Abdeckung weiter hinter den Bohlen; Fenster bleibt offen. Der hellere Lehm wird nicht wieder eingeführt.
+- **Belege:** room.ts; GPU-Nachweis folgt.

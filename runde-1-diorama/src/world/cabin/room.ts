@@ -16,7 +16,21 @@ export function cabinRoom(root: T.Group) {
   const timber=()=>[0xc39c73,0xb48c68,0xb79070,0xd0a780][Math.floor(rng()*4)];
   const cutEnds=new Cutouts(), chink=new Cutouts(), marks=new Cutouts();
   const log=(length:number,r:number)=>timberUV(bevel(length,r*1.93,r*2.18,.026),'x',rng()*4);
-  for (const x of [-W,W]) chink.add(box(.14,HEIGHT,FRONT-BACK),0x554435,x,HEIGHT*.5,(FRONT+BACK)*.5);
+  // Dark recessed end of the joint: seal real holes without placing a lit
+  // clay surface at the depth of the rounded log faces.
+  const seal = (x0:number,x1:number,y0:number,y1:number,z0:number,z1:number) =>
+    chink.add(box(x1-x0,y1-y0,z1-z0),0x211810,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2);
+  const lo = -.08, hi = HEIGHT+.08, sealEdge = .10, thickness = .025;
+  seal(-W-sealEdge,-W-sealEdge+thickness,lo,hi,BACK-sealEdge,FRONT+sealEdge);
+  seal(W+sealEdge-thickness,W+sealEdge,lo,hi,BACK-sealEdge,FRONT+sealEdge);
+  seal(-W-sealEdge,W+sealEdge,lo,hi,FRONT+sealEdge-thickness,FRONT+sealEdge);
+  const left=windowPose.x-windowPose.w/2, right=windowPose.x+windowPose.w/2;
+  const bottom=windowPose.y-windowPose.h/2, top=windowPose.y+windowPose.h/2;
+  const back = (x0:number,x1:number,y0:number,y1:number) => seal(x0,x1,y0,y1,BACK-sealEdge,BACK-sealEdge+thickness);
+  back(-W-sealEdge,left,lo,hi); back(right,W+sealEdge,lo,hi);
+  back(left,right,lo,bottom); back(left,right,top,hi);
+  seal(-W-sealEdge,W+sealEdge,lo,lo+thickness,BACK-sealEdge,FRONT+sealEdge);
+  seal(-W-sealEdge,W+sealEdge,hi-thickness,hi,BACK-sealEdge,FRONT+sealEdge);
   for(let k=0;k<16;k++) {
     const y=.074+k*.153, tint=k%4?0x986c49:0x7d613d;
     for (const x of [-W-.086,W+.086]) cutEnds.add(rings(.069).rotateZ(Math.PI/2),tint,x,y,BACK);
@@ -44,7 +58,7 @@ export function cabinRoom(root: T.Group) {
     wood.add(timberUV(box(width-.004,.058,FRONT-BACK),'z',rng()*4),timber(),x,HEIGHT,(FRONT+BACK)*.5);
     edge+=width;
   }
-  chink.finish(root).name='cabin-clay-chinking';
+  chink.finish(root,new T.MeshBasicMaterial({vertexColors:true})).name='cabin-clay-chinking';
   marks.finish(root).name='cabin-timber-splits';
   const endGrain=cabinEndGrain(); cutEnds.finish(root,endGrain).name='cabin-beam-ends';
   for (const z of [-.80,-.12,.62,1.36,2.1,2.68]) wood.add(box(5,.16,.17),0xa67958,0,HEIGHT-.105,z);
