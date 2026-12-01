@@ -206,3 +206,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Vergleich am gleichen geometrischen Punkt, Hin-/Rückflug und p95 erfassen.
 - **Ergebnis:** Zeitbasierter manueller Takt bis zum normierten Radius; Debug liefert Shader-Aktivierung. GPU-Modus misst drei gewärmte Fahrten. E2E akzeptiert beide konfigurierten Dauern; Niedrig prüft weiterhin den DOM-Blitz.
 - **Belege:** tests/tools/{r9-shots,fps-gpu}.mjs; tests/e2e.mjs; Syntax geprüft
+
+### 028 · 2026-12-01 17:47 CET · Vorschau-URL der vorhandenen OFL-Schrift korrigiert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Geerbte Build-Warnung beim Flugtest beseitigen.
+- **Ergebnis:** Keine neue Schrift: relativer Vite-Quellpfad zeigte nicht auf die vorhandene Datei in public/fonts. Public-URL wird mit Vite-base aufgelöst.
+- **Belege:** src/ui/hud.css; voriger Build in _work/uebergang/first.log
