@@ -1932,3 +1932,28 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - realismus ist jetzt frei und bleibt bewusst als **Reserve** unbeschäftigt, damit die Sperre nicht wieder voll läuft
   - Nächste Aufgabe für realismus nach den Merges: Restmängel aus dem Sammellauf
+
+### 101 · 2026-12-01 19:20 CET · D1 → `dorfSchnee`, GLSL-Check; Sammelbranch `r1/dorf-gesamt`; Lead-Sammellauf Dorf
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 982d77bf (schneekugel-fx)
+- **Ergebnis:**
+  - fx:
+    - `5d7a5a7`: D1 an eigenes Flag `dorfSchnee` (aus). Bei aus ist das Terrain identisch mit main, auch mit `dorfLook` an (statischer Vergleich `_work/dorf/d1-glsl/terrain-vergleich.log`).
+    - `de7e5b1`: `check:glsl` als `prebuild`. Schlägt auf `4f84880^` an (`snowRelief.ts:42/51` `patch`), auf dem Kopf 0 Befunde in 98 Dateien.
+  - **Sammelbranch `r1/dorf-gesamt`** (von main, Worktree `_wt/r1-dorf-gesamt`), nacheinander gemergt:
+    1. `dorf-fenster` (`06debbb`): Konflikte mit main gelöst
+       - `fx/index.ts`: `post.update` aus main + `glow`/`addGlow` aus D4
+       - `r9-shots.mjs`: `R9_FLAGS` und `SHIPIT_FLAGS` gelten beide
+    2. `dorf-licht` (`ba355bd`) ohne Konflikt
+    3. `figurenlicht` (`e80265b`) ohne Konflikt
+    4. `kugel-rund` (`0323b57`): Konflikte gelöst
+       - `house()`-Signatur: `instanceId` (D4) + `millShaft` (065B), Aufruf in `outerHouses` angepasst
+       - `features.ts`: `dorfLook` + `dorfSchnee` + `kugelLeben`
+  - typecheck, `check:glsl` und build grün
+  - **Lead-Sammellauf** `_work/lead-tests/101-dorf/`:
+    - `bilder.sh` (geteilt): r9-shots mit `dorfLook:0` bzw. `dorfLook:1,kugelLeben:1`, Hütte `--cabin --cabin-on`
+    - `suiten.sh` (exklusiv): e2e, npc, gameplay-m2, fx, sleigh, audio-ingame, cabin mit Flags an; GPU A/B
+- **Entscheidung/Notiz:**
+  - Ein gemeinsamer Lauf für alle Dorf-Pakete statt fünf einzelner (Lehre aus den Sperr-Timeouts)
+  - Merge nach main nach Auswertung, Flags weiter aus
+  - 065B (Mühlen und Schiff) ist schon im Branch `kugel-rund` (`116cddf`), obwohl der world-Bericht noch aussteht; ich prüfe es im selben Lauf mit
