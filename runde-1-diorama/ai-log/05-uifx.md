@@ -162,3 +162,26 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** PNG-Aufnahme und alle drei Qualitätsstufen prüfen.
 - **Ergebnis:** Schreibtisch-PNG blendet die Karte ein, Canvas-Trailer bleibt absichtlich unverändert (dokumentiert). Die Signatur rückt bis 1000 px etwas vom Bedienmenü ab.
 - **Belege:** tests/tools/{schriftzug,media-capture}.mjs; media/README.md; _work/schriftzug/bildanalyse-gpt-4o.md
+
+### 024 · 2026-12-01 13:37 CET · Kompaktes Kartenlayout nach Messung korrigiert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; GPT-4o
+- **Prompt/Auftrag:** Gruß und Siegel in 1920×1080, 1280×720 und 900×600 prüfen.
+- **Ergebnis:** Gemessene Überlappung mit dem Menü durch kompaktere Position und höheren Fußtext auf kleiner Ansicht korrigiert. Medien-PNG-Probe erfolgreich. Schrift-Bündel bleibt ohne Offline-Paket/Freigabe offen.
+- **Belege:** _work/schriftzug/{final,bildanalyse-gpt-4o.md,media-probe.log}; G6/G7
+
+#### GPT-4o-Bildanalyse (1920×1080, wörtlich)
+
+> Diese Weihnachtskarte hat ein ansprechendes Design. Hier ist eine Bewertung:
+>
+> 1. **Edler Eindruck**: Die Karte hat ein festliches und gemütliches Ambiente durch das Schneekugel-Motiv und die warmen Farben. Der Gesamteindruck ist elegant und weihnachtlich.
+>
+> 2. **Lesbarkeit der Schrift**: Die Schrift ist gut lesbar. Die Farbe hebt sich gut vom Hintergrund ab, obwohl sie in einigen Bereichen wie über dem Schnee etwas verlorengehen könnte.
+>
+> 3. **Goldene Schrift**: Der goldene Effekt der Schrift ist dezent und passend, könnte aber noch glänzender oder reflektierender wirken, um sich stärker abzuheben.
+>
+> 4. **Verbesserungspunkte**:
+>    - Eventuell könnte der goldene Text durch einen leichten Schatten oder Glanz verstärkt werden, um den edlen Look zu unterstreichen.
+>    - Der Text "Till und Hydra" wirkt etwas weniger elegant, eventuell durch die Positionierung oder Schriftwahl.
+>
+> Insgesamt: Note **8/10**. Das Design ist stimmig, es gibt jedoch noch kleine Anpassungen, um es noch edler wirken zu lassen.

@@ -147,8 +147,11 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
   box-shadow: 0 3px 12px #1009147a;
 }
 #desk-menu { z-index: 1; }
-@media (max-width: 1000px) {
-  #card-signature { bottom: max(5.4rem, 14vh); }
+@media (max-width: 1440px) {
+  #desk-menu { left: 1rem; padding-inline: .85rem; }
+}
+@media (max-width: 1120px) {
+  #card-signature { bottom: max(8.6rem, 16vh); }
 }
 @media (max-width: 680px) {
   #card-signature { bottom: max(5.6rem, 19vh); }
