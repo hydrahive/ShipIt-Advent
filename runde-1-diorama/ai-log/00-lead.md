@@ -1957,3 +1957,21 @@ Format und Regeln: `ai-log/README.md`.
   - Ein gemeinsamer Lauf für alle Dorf-Pakete statt fünf einzelner (Lehre aus den Sperr-Timeouts)
   - Merge nach main nach Auswertung, Flags weiter aus
   - 065B (Mühlen und Schiff) ist schon im Branch `kugel-rund` (`116cddf`), obwohl der world-Bericht noch aussteht; ich prüfe es im selben Lauf mit
+
+### 102 · 2026-12-01 19:21 CET · Hütte R3 auf main (Flag aus); Endabnahme-Plan; Trailerlänge festgelegt
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Lead-Lauf 097 ausgewertet; Rückmeldung f0d54c64 (schneekugel-endabnahme)
+- **Ergebnis:**
+  - **Lead 097** (`r1/huette-r3-gesamt` `cb82a23`, exklusive Sperre, Last 2,7–13,9):
+    - e2e OK; erster Frame ohne Hütte **664 ms** (PMREM 78 ms)
+    - cabin OK („Feuer weich ein/aus, Lampe/Kerze, Fensterfahrt, Kugel/Einflug, 0 Fehler“)
+    - fps-gpu mit `cabin:1`: **erster Frame 5 847 ms** (vorher 14 132), Mittel **112,7/131,6/132,4**, Hoch 90/113/114, **0 LINKFAIL, 0 Fehler**
+    - fps-gpu ohne Flag: erster Frame 4 476 ms, Mittel 144/162/158, 0 LINKFAIL
+  - **Gemergt** `9385ad2`: Hütte R3 (Licht, Material, LINKFAIL-Fix, Startzeit-Fixes, Linse/Filmlook-Merge); Build grün, dist 11 MB; `cabin` bleibt **aus** bis Mi 13:00
+  - **Endabnahme-Plan** `docs/konzept/endabnahme-plan.md` (70 Zeilen): Prüfliste K0–K13/G1–G7, Ablauf 13–20 Uhr, Flag-Matrix, Trailer
+    - Abschaltreihenfolge: `kugelLeben` → `dorfLook` → `cabin`
+- **Entscheidung/Notiz:**
+  - **Trailerlänge:** ZIEL widerspricht sich (L3 „60–90 s“ aus AUFTRAG.md Runde 1 gegen K13 „20–30 s“ aus AUFTRAG-R2-LOOK). R2-LOOK ist der jüngere Auftrag und ersetzt den Look-Teil, daher gilt **K13: 20–30 s**. Der alte 60-s-Trailer bleibt als `media/trailer-lang.mp4` erhalten, falls vorhanden, damit L3 nicht verloren geht.
+  - **Kugelschnee bekommt ein Flag** (`kugelSchnee`, Standard **an**), damit er bei einem Problem abschaltbar ist, wie im Plan empfohlen. Auftrag an fx.
+  - **Trailer:** zwei Schnittfolgen (mit und ohne `cabin`) im Skript, Hinweis an engine
+  - Belegordner `_work/endabnahme/` wie vorgeschlagen
