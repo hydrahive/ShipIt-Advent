@@ -390,3 +390,44 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 032c
 - **Ergebnis:** Vordergrund-σL 28,64 (Referenz mit gleicher PIL-Methode), 31,15 nach Schritt 1, 34,15 final gegenüber Ziel 35. Lead-Referenz 19,3 mit eigenem Crop nicht reproduziert. Gemini final 2/10, GPT-4o 6/10; optionaler Schritt 4 offen. Build 9.388.968 Bytes, FX-Spitze 178, Dorf 48/100/100. gameplay-m2, npc und fx Exit 0; E2E erster Lauf Landungs-Timeout, unveränderte sequentielle Wiederholung grün. Nebel-A/B und Serverbereinigung protokolliert.
 - **Belege:** _work/realismus/dorf-c/{bildanalyse.md,streuung.txt,e2e-repeat.log,fx.log,fog-kontrast.txt,server-cleanup.log}.
+### 048 · 2026-12-01 04:09 CET · Realismus: Start 038 und vergleichbare Nahaufnahme
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, analyze_image
+- **Prompt/Auftrag:** 038 · Dossier B Nr. 2–4 auf c2c790a
+- **Ergebnis:** Standardkamera in der Wohnstube statt Totale im Dorf (64°/5 m), keine Änderung an Kamera oder Licht. Basis 4/10, geschätzt 60–65 % Bildhöhe.
+- **Belege:** _work/realismus/figuren-look/Vorher-Nikolaus-nah.png
+
+### 049 · 2026-12-01 04:09 CET · Realismus: Figurenfilter und PBR-Reflexion
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** Dossier B Nr. 2+3
+- **Ergebnis:** Farbrohtexturen sRGB, trilineare Mipmaps, 8× (Hardware-Clamp); Datenmaps unangetastet. Roughness 0,59–0,69, Env-Intensität 0,65–0,80 pro Material; vorhandene Szene-Umgebung, kein neues Licht.
+- **Belege:** src/world/models.ts
+
+### 050 · 2026-12-01 04:11 CET · Realismus: Ein gemeinsamer Kontaktschatten-Batch
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** Dossier B Nr. 4
+- **Ergebnis:** Instanzierte radiale Decals mit depthWrite=false. Folgen sichtbaren GLB-Figuren und allen Rentieren, aus der Luft ausgeblendet. Keine Änderung an Engine oder Dorflicht. Material-Nahaufnahme 4/10, nächster Hebel Stoffrelief.
+- **Belege:** src/world/figure-contact.ts; _work/realismus/figuren-look/{Material,Schatten}-Nikolaus-nah.png
+
+### 051 · 2026-12-01 04:13 CET · Realismus: Wollrelief für den Nikolausmantel
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, GLSL, analyze_image
+- **Prompt/Auftrag:** 038 · Erster Detailversuch bei unverändertem Modell
+- **Ergebnis:** Prozedurales Relief in Ruhekoordinaten, auf rote Stoffzonen begrenzt und mit Tiefpass gegen Flimmern. Im Spiel von 4/10 auf 6/10; Haut weiterhin glatt. Zweiter Ansatz: gerichteter, schwacher Faserreflex.
+- **Belege:** src/world/figure-motion.ts; _work/realismus/figuren-look/Nachher-Nikolaus-nah.png
+
+### 052 · 2026-12-01 04:19 CET · Realismus: Sheen-A/B nicht übernommen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, analyze_image
+- **Prompt/Auftrag:** 038 · Zweiter Detailversuch: schwacher Sheen-Reflex für Wolle und Besatz
+- **Ergebnis:** Sheen erzielte 4/10 statt 6/10 mit reinem Wollrelief. Versuch verworfen; Wollrelief bleibt. Keine dritte Materialvariante und kein neues Modell.
+- **Belege:** _work/realismus/figuren-look/{Sheen,Wollrelief}-Nikolaus-nah.png
+
+### 053 · 2026-12-01 04:34 CET · Realismus: Figuren-Look geprüft, Zielnote bleibt offen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, analyze_image
+- **Prompt/Auftrag:** 038 · Nachweis für R9 (Teil Nikolaus), 901d62f, f5dc4de, 6d49a53, ffe3b4f
+- **Ergebnis:** Nahaufnahme in unveränderter Third-Person-Wohnstube: Basis 4/10, Filter/PBR 4/10, Wollrelief mit Kontaktschatten 6/10, zusätzlicher Sheen 4/10 (verworfen). Keine dritte Variante. Dossier B Nr. 2–4 umgesetzt, Nr. 8 offen. Typcheck/Build grün; NPC Exit 0; E2E Timeout beim Landen, FX Timeout beim Abklingen des Feuerwerks, mehrere Teststarts wegen Last ≥ 12 ausgelassen. FX-Messmatrix Mittel: 162/165/98/23/116/125 Calls; dist 16.517.172 Byte. Eigener Preview-Prozess per PID beendet.
+- **Belege:** _work/realismus/figuren-look/{Vorher,Material,Wollrelief,Sheen,Nachher}-Nikolaus-nah.png; {npc-letzter,e2e-erster-lauf,fx-final,nachher}.log

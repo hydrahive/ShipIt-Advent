@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { registerFigureContact } from './figure-contact';
 import { addReflectedFurUV } from './reindeer-uv';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
@@ -110,12 +111,33 @@ function bake(scene: T.Group, spec: ModelSpec) {
   return flat;
 }
 
+// GLTFLoader kennzeichnet Albedo üblicherweise bereits als sRGB. Die explizite
+// Konvention gilt nur für Farbkarten, nie für Normal/Roughness/AO.
+function prepareMaterial(material: T.Material, id: WorldModel) {
+  if (!(material instanceof T.MeshStandardMaterial)) return;
+  for (const map of [material.map, material.emissiveMap]) {
+    if (!map || map instanceof T.CompressedTexture) continue;
+    map.colorSpace = T.SRGBColorSpace;
+    map.generateMipmaps = true;
+    map.magFilter = T.LinearFilter;
+    map.minFilter = T.LinearMipmapLinearFilter;
+    map.anisotropy = 8; // WebGLRenderer begrenzt auf das Hardwaremaximum.
+    map.needsUpdate = true;
+  }
+  material.roughness = id === 'reindeer' || id === 'snowman' ? .69 : id === 'santa' ? .59 : .65;
+  material.envMapIntensity = id === 'santa' ? .80 : .65;
+}
+
 function load(id: WorldModel): Promise<void> {
   if (legacy) return Promise.resolve();
   const existing = pending.get(id);
   if (existing) return existing;
   const url = `${import.meta.env.BASE_URL}models/${id}.glb`;
-  const job = loader.loadAsync(url).then(asset => { cache.set(id, bake(asset.scene, specs[id])); })
+  const job = loader.loadAsync(url).then(asset => { const model = bake(asset.scene, specs[id]);
+    model.traverse(o => {
+      if (o instanceof T.Mesh) for (const m of Array.isArray(o.material) ? o.material : [o.material]) prepareMaterial(m, id);
+    });
+    cache.set(id, model); })
     .catch((error: unknown) => { console.warn(`Figurenmodell ${id} nicht verfügbar; Ersatzfigur bleibt.`, error); });
   pending.set(id, job);
   return job;
@@ -134,6 +156,19 @@ export function attachWorldModel(id: WorldModel, parent: T.Object3D, ready: (gro
     const clone = source.clone(true);
     clone.name = `model:${id}`;
     ready(clone);
+    clone.traverse(o => {
+      if (!(o instanceof T.Mesh)) return;
+      o.onBeforeRender = (_renderer, scene, _camera, _geometry, material) => {
+        registerFigureContact(scene, parent, id === 'reindeer');
+        if (!(material instanceof T.MeshStandardMaterial)) return;
+        // Dieselbe vorhandene Umgebung pro Material zuweisen: sonst setzt Three
+        // im Renderer die globale scene.environmentIntensity an ihre Stelle.
+        if (material.envMap !== scene.environment) {
+          material.envMap = scene.environment;
+          material.needsUpdate = true;
+        }
+      };
+    });
     parent.add(clone);
   }
   if (cache.has(id)) attach();
