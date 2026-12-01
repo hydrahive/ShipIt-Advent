@@ -2096,3 +2096,24 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Der Kugelschnee ist **jetzt online aktiv** (Flag an, Nutzerwunsch N26). Bei Problemen `?ff=kugelSchnee:0` bzw. das Flag umstellen.
   - Hüttenfeuer: Der sichtbarste Kritikpunkt der Hütte ist damit behoben
+
+### 109 · 2026-12-01 19:58 CET · Figurenlicht: Nacht-PMREM ohne Wirkung → Ursache Material; Lead-Fix; Trailer-Werkzeug auf main
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 2ec8e4a4 (schneekugel-realismus)
+- **Ergebnis:**
+  - realismus:
+    - `37e75c6` Nacht-PMREM für das Außendorf
+    - `54fdbab` breiterer Lichtfall
+    - Figurenlicht weiter **3/10**, Fenster 7 → 5, Film 5 → 4; e2e, npc und gameplay-m2 grün
+  - **Lead-Diagnose** (gpt-5, Ausschnitt Figuren `_work/figuren-aussen/lead-figuren-nachher.png`):
+    - „uniform brightness independent of nearby lamps — Yes“
+    - „baked lighting in texture — No“
+    - „missing ground shadows — No“
+    - **„Dominant cause: (3) excessive metallic/specular response (with strong IBL)“**
+  - Code: Die GLBs haben metallic 0 und roughness 0,8; `models.ts:137` setzt die Rauheit aber auf **0,59–0,69**. Nur santa bekam unter `dorfLook` 0,86. Die Glanzlichter entstehen also durch die eigene Rauheitsvorgabe.
+  - **Lead-Fix** `91959bc` auf `r1/realismus/figuren-aussen`: unter `dorfLook` alle Figuren roughness 0,88 (Schneemann 0,92), metalness 0, clearcoat 0, sheen 0,35; typecheck grün
+  - Lead-Bildlauf `_work/lead-tests/109-figuren/` (geteilt) gestartet
+  - **Trailer-Werkzeug gemergt** `8cb0e87` (nur `tests/tools`, `media/README`)
+- **Entscheidung/Notiz:**
+  - Die Diagnose mit gezielter Frage nach Ursachenklassen war ergiebiger als drei Licht-Runden. **Lehre:** erst Ursache klassifizieren, dann am Licht drehen.
+  - Bei ≥ 5 Figurenlicht und ohne Verschlechterung bei Fenstern und Film wird `figuren-aussen` gemergt. Sonst nur der Material-Fix ohne die Nacht-PMREM, falls die Fenster-Note durch die PMREM sank.
