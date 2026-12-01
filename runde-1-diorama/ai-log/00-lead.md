@@ -1975,3 +1975,26 @@ Format und Regeln: `ai-log/README.md`.
   - **Kugelschnee bekommt ein Flag** (`kugelSchnee`, Standard **an**), damit er bei einem Problem abschaltbar ist, wie im Plan empfohlen. Auftrag an fx.
   - **Trailer:** zwei Schnittfolgen (mit und ohne `cabin`) im Skript, Hinweis an engine
   - Belegordner `_work/endabnahme/` wie vorgeschlagen
+
+### 103 · 2026-12-01 19:24 CET · 065B Mühlen und Kahn: Timeout, Arbeit und Belege vorhanden; Lead-Bewertung, Wasserrad-Fix
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung dd332de0 (schneekugel-world): „Timeout nach 1800s“
+- **Ergebnis:**
+  - Commits (alle im Sammelbranch `r1/dorf-gesamt` enthalten):
+    - `9024c27` Kahn und Mühlen animiert
+    - `3744c70` Kahn an Bachneigung, Mühle an Lichtung
+    - `6a1bb6e` Test und Brückenprobe
+    - `116cddf` gemeinsamer Glaspass
+  - Belege `_work/kugelform/065-n26/`:
+    - Draw Calls: Schreibtisch 215, nah 221, Dorf 148, Hütten-Totale 229 (≤ 240)
+    - GPU A/B `kugelLeben` 0/1: p95 Schreibtisch 7,6 → 7,5, Dorf 7,3 → 7,3, Finale 7,1 → 7,0; **0 LINKFAIL, 0 Fehler**
+    - Physik: Kahn unter der Brücke mit 0,18 Spielraum, Windmühle in einer Lichtung (54, −77)
+  - **Lead-Einzelbewertung gpt-5:**
+    - Wassermühle 6/10: „wheel sits slightly above the stream“
+    - Windmühle 7/10: Flügel etwas klein bzw. leiterartig
+    - Kahn 7/10: „sits correctly on the waterline, clearance under the bridge“, ohne Kielwasser
+    - Schreibtisch nah „alive“ 7/10. Mühlen und Boot sind aus der Entfernung nicht erkennbar, Schnee und Lichter tragen.
+  - **Lead-Fix** `8757e9d` auf `r1/world/kugel-rund`: Wasserrad 0,26 tiefer (`waterWheel.ts:18`), Schaufeln tauchen ein; typecheck grün
+- **Entscheidung/Notiz:**
+  - 065B ist inhaltlich fertig. Der Fix wird nach dem Sammellauf 101 in `r1/dorf-gesamt` übernommen; die Bilder prüft der Trailer-Lauf mit.
+  - Kielwasser bzw. größere Flügel: nur wenn Zeit bleibt, nicht im Plan
