@@ -813,3 +813,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 055a
 - **Ergebnis:** HDR nur im kompakten Feuerkern, Kerzenkern und Leuchtmittel; globales Exposure und Bloom unverändert.
 - **Belege:** fire.ts und lights.ts; Produktionsbuild erfolgreich.
+
+### 118 · 2026-12-01 17:41 CET · Realismus: Sichtnachweise und Fenster-Gegenprobe
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Kameraprobe mit fester Simulationszeit für Feuer und Ausblendung, zusätzlicher Blick vom Sitzplatz. Die Nahkamera zeigt Flammen, der unveränderte Sitzplatz bleibt verdeckt. Beide Bildmodelle widersprechen sich nach dem Seitentausch; kein Fenster-Sieg.
+- **Belege:** _work/huette-r3/licht/{nachher,bewertung.md,messwerte.txt}.

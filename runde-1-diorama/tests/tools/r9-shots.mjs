@@ -55,7 +55,11 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('response', r => { if (r.status() >= 400) errors.push(`HTTP ${r.status()}: ${r.url()}`); });
-  await page.goto(`${url}/?debug${cabinOn ? '&ff=cabin:1' : ''}`);
+  await page.goto(`${url}/?debug${cabinOn ? '&ff=cabin:1' : ''}${cabinShots ? '&manualClock' : ''}`);
+  if (cabinShots) {
+    await page.waitForFunction(() => window.__SHIPIT__?.manualClock);
+    await page.evaluate(() => window.__SHIPIT__.step(.05));
+  }
   await page.waitForFunction(() => window.__SHIPIT__?.info().render.calls > 0);
   await page.selectOption('#quality', 'medium');
   async function setupCamera() {
@@ -76,9 +80,15 @@ try {
     });
   }
   await setupCamera();
+  async function advance(count, draw = true) {
+    await page.evaluate(([n, draw]) => {
+      for (let i=0;i<n;i++) window.__SHIPIT__.step(.05, draw && i===n-1);
+    }, [count, draw]);
+  }
   async function capture(name) {
     await page.evaluate(shot => { window.__R9_SHOT__ = shot; }, shots[name]);
-    await page.evaluate(() => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(ok)))));
+    if (cabinShots) await advance(2);
+    else await page.evaluate(() => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(ok)))));
     const file = join(output, `${name}.png`);
     await page.screenshot({ path: file, scale: 'css' });
     metrics[name] = await page.evaluate(() => window.__SHIPIT__.info().render.calls);
@@ -90,21 +100,24 @@ try {
     for (const name of ['k1-totale','k1-kamin','k1-fenster']) await capture(name);
     if (cabinOn) {
       await page.evaluate(() => { window.__R9_SHOT__ = null; window.__SHIPIT__.aimCabin('fire'); });
-      await page.waitForTimeout(1000);
+      await advance(30);
       await page.screenshot({path:join(output,'k1-sitzplatz-kamin.png')});
       await page.evaluate(() => window.__SHIPIT_CABIN_WORLD__.controls.setFire(false));
-      await page.waitForFunction(() => window.__SHIPIT_CABIN_WORLD__.controls.fireLevel() < .025);
+      await advance(40, false);
+      assert.ok(await page.evaluate(() => window.__SHIPIT_CABIN_WORLD__.controls.fireLevel() < .025));
       await capture('k1-kamin-aus');
       await page.evaluate(() => {
         const c = window.__SHIPIT_CABIN_WORLD__;
         c.controls.setCandle(false); c.controls.setLamp(false);
       });
+      await advance(40, false);
       await page.waitForFunction(() => {
         const c = window.__SHIPIT_CABIN_WORLD__;
         return c.root.getObjectByName('desk-candle-light').intensity < 450;
       });
       await page.evaluate(() => { window.__R9_SHOT__ = null; document.querySelector('#start').click(); });
-      await page.waitForFunction(() => window.__SHIPIT__.state() === 'village');
+      await advance(76);
+      assert.equal(await page.evaluate(() => window.__SHIPIT__.state()), 'village');
       await capture('h5-kuppelblick');
     }
   } else {
