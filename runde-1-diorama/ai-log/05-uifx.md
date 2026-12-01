@@ -347,3 +347,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Höhe und Absetzen belegen, Ruheschnee nicht zur Restwolke zählen.
 - **Ergebnis:** FX prüft die Spitze bei ≥90 %; zeitbasierte Bildfolge und 30-s-Ruhe per --snow, optional Hütte und Vergleichsbuild.
 - **Belege:** tests/fx.mjs; tests/tools/r9-shots.mjs
+
+### 048 · 2026-12-01 19:12 CET · 065 A: Simulationsprobe und Sperrblocker dokumentiert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; TypeScript; Three.js
+- **Prompt/Auftrag:** Vorher-/Nachher-Höhe, Ruheschnee und Absetzen belegen.
+- **Ergebnis:** Build grün. Vereinfachte Node-Probe mit flachem Boden: 25,49→150,28 von 156 Einheiten; nach 30 s 100/1600 Ruheschneeflocken, nach 18 s 10/1600 Restwolke. Browserblock erhielt die gemeinsame Sperre nach 1500 s nicht (Exit 75); keine Browser- oder GPU-Ergebnisse vorgetäuscht.
+- **Belege:** _work/kugel-leben/{build.log,physik-probe.log,run.log,run.sh}
