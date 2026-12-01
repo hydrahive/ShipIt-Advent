@@ -253,3 +253,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 054: Hütten-Technik
 - **Ergebnis:** Ziel bereits durch die Schattendomänen erreicht, kein zusätzliches Geometrie-Batching nötig. Kamerawerkzeug bricht bei mehr als 240 Draw Calls in k1-totale ab.
 - **Belege:** Mittel vorher/nachher: Totale 262/231, Kamin 158/127, Fenster 75/44, Kamin aus 118/118.
+
+### 037 · 2026-12-01 17:18 CET · GPU-Budget an echten Szenen verifiziert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 054: Hütten-Technik
+- **Ergebnis:** Altes Werkzeug versuchte verbotene Zustandswechsel und hielt Stationen fälschlich für Dorf/Finale. Nun kontrollierter Einflug und Rückflug, Zustandsassertion und Finale-FX-Nachweis. FPS_MIN_MEDIUM aktiviert das projektspezifische Budget; Schattenflackern bleibt unverändert.
+- **Belege:** RTX/Vulkan Mittel mit Hütte 119,1/128,9/128,8 FPS, keine Fehler; ohne Flag siehe nach-gpu-aus.log.
