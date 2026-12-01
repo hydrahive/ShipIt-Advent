@@ -194,6 +194,12 @@ Automatisch erzeugt aus `ai-log/assets.jsonl` (`scripts/credits.py`). Jede Datei
 |---|---|---|---|---|
 | `public/textures/innen/stein-roughness.webp` | Pillow / lokale Ableitung | Eigene Erzeugung, keine Fremdaufnahme | KI-generiert; stein-Albedo; roughness; nahtlos via seamless.py | `b68612f51fa8` |
 
+## Wettbewerbs-Infografik
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/brand/shipit-adventure.png` | Pillow: Beschnitt und Alpha-Maske / kein Modell | Wettbewerbslogo des Veranstalters; projektbezogene Verwendung laut Auftrag 046, keine allgemeine Lizenz angegeben | Wettbewerbs-Infografik (docs/wettbewerb-aufgabe1.png) | `3cfacd87b560` |
+
 ## gemeinfrei
 
 | Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |

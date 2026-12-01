@@ -134,3 +134,17 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Abmessungen, Länge, Bildrate, Musikspur und Szene-Reihenfolge prüfen.
 - **Ergebnis:** L3 erfüllt: drei 1080p-PNGs, 60-s-MP4. Finaler Kontaktbogen zeigt alle Szenenblöcke; Finale vollständig sichtbar. Bildnoten 7/6/9. E2E, FX und Build grün. Eigene Ports wieder frei.
 - **Belege:** _work/media/{ffprobe.json,kontakt.png,verify.log,e2e.log,fx.log,audio-pegel.log}
+
+### 020 · 2026-12-01 13:29 CET · 046: Schrift und Logo begonnen
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Freie lokale Schrift und Wettbewerbslogo im Startbildschirm.
+- **Ergebnis:** Great Vibes und Pinyon Script im Offline-Cache nicht vorhanden; kein Download. Kopieren einer Systemschrift verlangt Bestätigung. Browser nutzt zunächst lokal vorhandene Schreibschrift.
+- **Belege:** _work/schriftzug/font-offline.log; Basis 85cb3a1
+
+### 021 · 2026-12-01 13:29 CET · Wettbewerbslogo freigestellt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** Pillow
+- **Prompt/Auftrag:** Original-Logo mit transparenter Umgebung.
+- **Ergebnis:** Crop x48–885/y77–198; Hintergrundfarbe und lose Dekorschneeflocken entfernt. Eiszapfen sind Seitenrahmen der Infografik.
+- **Belege:** public/brand/shipit-adventure.png; CREDITS.md
