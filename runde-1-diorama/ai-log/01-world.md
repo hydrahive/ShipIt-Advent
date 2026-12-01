@@ -612,3 +612,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 045b
 - **Ergebnis:** Elf Außenlaternen teilen die vorhandenen Instanzbatches für Pfosten und emissive Leuchtkörper. Keine neuen Schattenlichter.
 - **Belege:** _work/landschaft/Nachher-{Uebersicht,Bach,Weiler}.png; nachher/g1-frontal.png.
+
+### 089 · 2026-12-01 14:45 CET · Realismus: Abnahme der Landschaft und Gegenprobe
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 045b
+- **Ergebnis:** 14 Häuser, ca. 36.644 m² nominaler Laufradius, echte Brückenquerung bis x=-80; Dorf 112 auf Mittel (+11 zum Briefing), GPU auf Mittel 127,9/139,7/132,6 FPS ohne Fehler. Fünf Suiten grün, FX scheitert zunächst am Feuerwerks-Timeout und beim Retry an der 25-Prozent-Flockengrenze (225/900). Übersicht bevorzugt Nachher in beiden Richtungen, Frontal inkonsistent; MiniMax nicht freigeschaltet. Alle eigenen Ports frei.
+- **Belege:** _work/landschaft/{paarvergleich.md,bridge.log,tests.log,fx.log,fx-repeat.log,gpu.log,server-cleanup.log}.
