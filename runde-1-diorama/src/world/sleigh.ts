@@ -1,7 +1,7 @@
 import * as T from 'three';
 import type { Built } from '../core/types';
 import { ball, box, Cutouts, cylinder, pose } from './craft';
-import { bindFigureMotion, deerHoof, moveDeerHoof } from './figure-motion';
+import { bindFigureMotion, deerBodyLift, deerHoof, moveDeerHoof } from './figure-motion';
 import { attachWorldModel } from './models';
 import { dowel, reindeer } from './reindeer';
 
@@ -65,14 +65,19 @@ export function buildSleigh(): Built & { setRun(speed: number, t: number): void 
   lines.add(dowel([-.85, .66, 1.48], [.85, .66, 1.48], .063), gold, 0, 0, 0);
   lines.finish(root);
   const axis = new T.Vector3(0, 1, 0), to = new T.Vector3(), delta = new T.Vector3();
+  let lastRun: number | undefined, stride = 0;
   function setRun(speed: number, t: number) {
     const amount = T.MathUtils.clamp(speed, 0, 1);
+    const rate = 4.7 + 7.8 * amount;
+    if (lastRun === undefined) stride = t * rate;
+    else stride += T.MathUtils.clamp(t - lastRun, 0, .1) * rate;
+    stride %= 2 * Math.PI; lastRun = t;
     team.forEach(({ deer, hitch, from, rein, trail, hoof, rig, rest, straps }, i) => {
-      deer.run(t * 9 + i * 1.1, amount, Math.sin(t * 2.1 + i));
+      deer.run(stride + i * 1.1, amount, Math.sin(t * 2.1 + i));
       const fitted = rig();
       if (fitted) {
-        fitted.motion.set(t, amount, 9, i * 1.1);
-        straps.position.y = Math.abs(Math.sin(t * 9 + i * 1.1)) * .062 * amount;
+        fitted.motion.set(t, amount, 0, stride + i * 1.1);
+        straps.position.y = deerBodyLift(stride + i * 1.1, amount);
         moveDeerHoof(trail, rest, fitted.motion).add(hitch.position);
       }
       // Lokale Gelenkmatrizen statt Weltkoordinaten, damit auch unter Roll/Yaw stabil.
@@ -82,7 +87,11 @@ export function buildSleigh(): Built & { setRun(speed: number, t: number): void 
       delta.subVectors(to, from);
       rein.position.copy(from).lerp(to, .5); rein.scale.y = delta.length();
       rein.quaternion.setFromUnitVectors(axis, delta.normalize());
-      if (!fitted) trail.set(0, -.88, .035).applyMatrix4(hoof.matrix).applyMatrix4(deer.root.matrix).add(hitch.position);
+      if (!fitted) {
+        const ankle = hoof.children[1]; ankle.updateMatrix();
+        trail.set(0, -.37, .035).applyMatrix4(ankle.matrix).applyMatrix4(hoof.matrix)
+          .applyMatrix4(deer.root.matrix).add(hitch.position);
+      }
     });
   }
   setRun(0, 0);

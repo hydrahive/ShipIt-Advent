@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { addReflectedFurUV } from './reindeer-uv';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
@@ -99,6 +100,7 @@ function bake(scene: T.Group, spec: ModelSpec) {
   const k = spec.height / size.y;
   for (const o of flat.children as T.Mesh[]) {
     o.geometry.translate(-(spec.centerX ?? center.x), -bounds.min.y, -(spec.centerZ ?? center.z)).scale(k, k, k);
+    if (spec.largestComponent) addReflectedFurUV(o.geometry);
     o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere();
   }
   return flat;

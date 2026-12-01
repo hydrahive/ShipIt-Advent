@@ -210,3 +210,37 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** trail:0–3 an das existierende Schlitten-Rig binden, ohne an parallelen World-/Gameplay-Dateien zu arbeiten.
 - **Ergebnis:** Öffentlicher World-Builder merkt Live-Anker per WeakMap; FX konvertiert Rig lokal → Welt → Village lokal, ohne Positions-Fallbacks. Auch auf Niedrig werden alle Hufe reihum bedient.
 - **Belege:** src/world/index.ts, src/fx/ambient.ts; FX-Test prüft die vier Quellen.
+### 027 · 2026-12-01 03:19 CET · Realismus/N8: Auftragsstart
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Meshopt
+- **Prompt/Auftrag:** 033, Basis 1bed768 gemäß Folgeauftrag; F5, F1, F4
+- **Ergebnis:** Nikolaus-v2-Mesh vermessen, 1,80 m, Arme bis ±0,58 m. Dossier B gelesen; zunächst nur Grundgerüst. Lokale Abhängigkeiten verlinkt, kein Download.
+- **Belege:** src/world/figure-motion.ts, public/models/santa.glb
+
+### 028 · 2026-12-01 03:19 CET · Realismus/N8: F5 Schulterrotation für Nikolaus v2
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js GLSL
+- **Prompt/Auftrag:** Arme absenken und Gehen, Winken und Übergeben aus gleicher Schulter ableiten
+- **Ergebnis:** Gemessene Schulterzone für v2, weiche Maske; A-Pose vor dem sagittalen Armschwung korrigiert. Gegenphase zu den Beinen. Geschenk bei beidarmiger Übergabe mittig. Analog für Kind und Gehilfen.
+- **Belege:** src/world/figure-motion.ts, src/world/santa.ts
+
+### 029 · 2026-12-01 03:20 CET · Realismus/N8: F1 Fell auf die Gegenseite projiziert
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js GLSL
+- **Prompt/Auftrag:** Referenzseite im kanonischen Modell −x; Gegenseite soll dieselbe Fellzeichnung erhalten
+- **Ergebnis:** UV-Spiegelprojektion mit Tiefenauswahl statt Mesh-Halbierung: vier rekonstruierte Beine und Geweih bleiben intakt, Übergang an der Körpermitte wird weich überblendet. Keine neue Texturdatei und kein zusätzlicher Draw Call.
+- **Belege:** src/world/reindeer-uv.ts, src/world/models.ts, src/world/figure-motion.ts
+
+### 030 · 2026-12-01 03:21 CET · Realismus/N8: F4 Gelenkketten statt Scherbewegung
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js GLSL
+- **Prompt/Auftrag:** Trab mit diagonalen Paaren und Gang mit Kniebeugung, Hufanker unverändert
+- **Ergebnis:** Schulter/Hüfte und Knie drehen in anatomischen Zonen, Rumpf und Kopf bleiben weitgehend stabil; Tempo steuert die kontinuierliche Trabfrequenz. Hufanker nutzen dieselbe Gelenkkette auf der CPU. Auch Ersatzrentiere und menschliche Ersatzfiguren besitzen Kniegelenke.
+- **Belege:** src/world/{figure-motion,sleigh,character,reindeer}.ts
+
+### 031 · 2026-12-01 03:32 CET · Realismus/N8: Vergleichsbilder und Spieltests
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, Gemini 2.5 Flash (analyze_image)
+- **Prompt/Auftrag:** 033 · F1/F4/F5, R4/W4/W5; 0c81d13, f744d67, a086ab6
+- **Ergebnis:** F1: auf beiden Flanken konsistente Fellzeichnung, keine großen Schmierstellen oder nackte Flächen. F4: Beugung in beiden Gespann- und NPC-Phasen sichtbar, keine auffälligen Defekte. F5: Arme hängen neben den Hüften, wechselnder Armschwung, klar sichtbares Winken. Build/Typcheck grün; E2E, NPC, FX nacheinander bei Startlast 11,76 / 11,17 / 11,45 grün; zusätzlicher E2E mit Strg (Startlast 11,55) grün. 134 Draw Calls maximal im Spiel, 20 in den Figurenproben; alle vier Hufanker verändern sich. R4 bleibt für die vier unveränderten Ersatztypen unvollständig.
+- **Belege:** _work/realismus/figuren-n8/{F1-Profil,F4-Zyklus,F5-Arme}.png, {capture,e2e,e2e-strg,npc,fx}.log; dist 6.248.888 Byte; Vorschau 18248, 18104 belegt und unverändert.
