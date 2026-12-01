@@ -1,10 +1,11 @@
 import { MathUtils, Vector3 } from 'three';
 import type { Object3D } from 'three';
+import type { createCabinCamera } from './cabin-camera';
 import type { Ctx } from '../core/types';
 
 const FLIGHT_SECONDS = 3.5;
 
-export function createDesk(ctx: Ctx, shaking: Object3D, playerPose: (pos: Vector3, aim: Vector3) => void) {
+export function createDesk(ctx: Ctx, shaking: Object3D, playerPose: (pos: Vector3, aim: Vector3) => void, cabin?: ReturnType<typeof createCabinCamera>) {
   const { camera, layout, state, events, input, audio, hud } = ctx;
   const center = new Vector3().copy(layout.GLOBE_CENTER);
   const deskBase = new Vector3().copy(layout.DESK_CAMERA.position);
@@ -27,10 +28,15 @@ export function createDesk(ctx: Ctx, shaking: Object3D, playerPose: (pos: Vector
       elapsed = 0; crossed = false;
       start.copy(camera.position);
       camera.getWorldDirection(startAim).multiplyScalar(5).add(start);
-      if (to === 'flyin') { startAim.copy(deskAim); playerPose(end, endAim); }
+      if (to === 'flyin') {
+        if (!cabin) startAim.copy(deskAim);
+        else camera.getWorldDirection(startAim).multiplyScalar(camera.position.distanceTo(center)).add(start);
+        playerPose(end, endAim);
+      }
       else {
         if (start.y < -40) start.set(0, 3, 17);
-        end.copy(deskBase); endAim.copy(deskAim);
+        if (cabin) cabin.pose(end, endAim);
+        else { end.copy(deskBase); endAim.copy(deskAim); }
       }
     }
     if (to === 'desk') { audio.setLowpass(0); audio.ambience('none'); }
@@ -57,11 +63,14 @@ export function createDesk(ctx: Ctx, shaking: Object3D, playerPose: (pos: Vector
     update(dt: number, t: number) {
       if (state.current === 'flyin' || state.current === 'flyout') { flight(dt); return; }
       if (state.current !== 'desk') return;
-      parallax.x = MathUtils.damp(parallax.x, input.pointer.x, 4, dt);
-      parallax.y = MathUtils.damp(parallax.y, input.pointer.y, 4, dt);
-      const angle = Math.sin(t * .22) * .22 + parallax.x * .12;
-      camera.position.set(deskBase.x + Math.sin(angle) * deskBase.z, deskBase.y + parallax.y * 17 * layout.DESK_UNITS_SCALE, Math.cos(angle) * deskBase.z);
-      camera.lookAt(aim.copy(deskAim).addScaledVector(parallax, 5 * layout.DESK_UNITS_SCALE));
+      if (cabin) cabin.update(dt, t);
+      else {
+        parallax.x = MathUtils.damp(parallax.x, input.pointer.x, 4, dt);
+        parallax.y = MathUtils.damp(parallax.y, input.pointer.y, 4, dt);
+        const angle = Math.sin(t * .22) * .22 + parallax.x * .12;
+        camera.position.set(deskBase.x + Math.sin(angle) * deskBase.z, deskBase.y + parallax.y * 17 * layout.DESK_UNITS_SCALE, Math.cos(angle) * deskBase.z);
+        camera.lookAt(aim.copy(deskAim).addScaledVector(parallax, 5 * layout.DESK_UNITS_SCALE));
+      }
       clips(layout.DESK_NEAR, layout.DESK_FAR, layout.DESK_CAMERA.fov);
       // Federdämpfung (Lead #029): semi-implizit in Teilschritten ≤ 1/120 s. Vorher explizites Euler mit
       // ungedeckeltem realDt → bei < ~15 FPS instabil (Kugel drehte bis 2·10^5 rad, gemessen unter SwiftShader).

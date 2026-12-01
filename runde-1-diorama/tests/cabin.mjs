@@ -1,0 +1,119 @@
+// npm run build && node tests/cabin.mjs
+import assert from 'node:assert/strict';
+import { spawn, execFileSync } from 'node:child_process';
+import { mkdir } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
+import { chromium } from 'playwright-core';
+import { assertPortFree } from './tools/port-guard.mjs';
+
+const common = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { encoding: 'utf8' }).trim();
+const out = resolve(process.env.SHIPIT_SCREENSHOTS ?? join(dirname(common), '_work', 'huette-kamera'));
+const port = Number(process.env.CABIN_PORT ?? 18279);
+const url = new URL(process.env.SHIPIT_URL ?? `http://127.0.0.1:${port}/`);
+url.search = '?debug&manualClock&ff=cabin:1';
+let server, browser;
+try {
+  await mkdir(out, { recursive: true });
+  if (!process.env.SHIPIT_URL) {
+    await assertPortFree(port);
+    await new Promise((ok, fail) => {
+      server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--bypass-lock', '--strictPort', '--port', String(port), '--host', '127.0.0.1'], { detached: true });
+      const limit = setTimeout(() => fail(new Error('Preview startet nicht')), 8000);
+      server.stdout.on('data', chunk => { if (chunk.includes(`127.0.0.1:${port}`)) { clearTimeout(limit); ok(); } });
+      server.on('error', e => { clearTimeout(limit); fail(e); });
+      server.on('exit', code => { clearTimeout(limit); fail(new Error(`Preview beendet (${code})`)); });
+    });
+  }
+  browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_EXECUTABLE ?? join(process.env.HOME, '.cache/ms-playwright/chromium-1248/chrome-linux64/chrome'),
+    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+  });
+  const page = await browser.newPage({ viewport: { width: 1100, height: 620 }, hasTouch: true });
+  const errors = [];
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('response', r => { if (r.status() >= 400) errors.push(`HTTP ${r.status()}: ${r.url()}`); });
+  await page.goto(url.href);
+  await page.waitForFunction(() => window.__SHIPIT__?.cabin);
+  const tick = (n = 1, draw = false) => page.evaluate(([n, draw]) => {
+    for (let i = 0; i < n; i++) window.__SHIPIT__.step(.05, draw && i === n - 1);
+  }, [n, draw]);
+  const snapshot = () => page.evaluate(() => window.__SHIPIT__.snapshot());
+  const cabin = () => page.evaluate(() => window.__SHIPIT__.cabin());
+  const events = (name) => page.evaluate(n => window.__SHIPIT__.events.filter(e => e.name === n), name);
+  const center = [550, 310], hint = page.locator('#cabin-hint');
+  await page.selectOption('#quality', 'low');
+  await tick(1, true);
+  const initial = await snapshot();
+  await tick(19);
+  const breathing = await snapshot();
+  assert.ok(Math.abs(initial.camera[1] - breathing.camera[1]) > 1.5 && Math.abs(initial.camera[1] - breathing.camera[1]) <= 4.8);
+  assert.equal(initial.lock, false);
+  let totalTurn = 0;
+  for (let i = 0; i < 3; i++) {
+    const from = (await cabin()).yaw;
+    await page.mouse.move(90, 310); await page.mouse.down();
+    await page.mouse.move(900, 310, { steps: 6 }); await page.mouse.up();
+    const angle = (to) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
+    assert.equal((await cabin()).yaw, from, 'Mausweg wirkt erst über den gedämpften Tick');
+    await tick(1);
+    const first = angle((await cabin()).yaw);
+    await tick(20);
+    const end = angle((await cabin()).yaw);
+    assert.ok(first < 0 && end > 1.7 && end < 2, `damped yaw ${first} → ${end}`);
+    totalTurn += end - 2 * Math.PI; // die drei gleichgerichteten Drags drehen je etwa −4,46 rad
+  }
+  assert.ok(totalTurn < -2 * Math.PI);
+  assert.equal((await events('shake')).length, 0, 'Drag nie als Klick behandeln');
+  assert.equal((await cabin()).fire, false);
+  await page.mouse.move(420, 100); await page.mouse.down(); await page.mouse.move(420, 485); await page.mouse.up();
+  await tick(22); assert.ok(Math.abs((await snapshot()).pitch - 35 * Math.PI / 180) < .003);
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{x: 730, y: 460}] });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{x: 735, y: 90}] });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await tick(22); assert.ok(Math.abs((await snapshot()).pitch + 55 * Math.PI / 180) < .003);
+  assert.equal((await snapshot()).lock, false);
+  console.log('Sitzkamera: Maus-Drag über 360°, Touch-Drag, Pitch +35°/−55°, Atmung, kein Pointer Lock');
+
+  async function aim(id) {
+    await page.mouse.move(...center);
+    await page.evaluate(id => window.__SHIPIT__.aimCabin(id), id);
+    await tick(24); assert.equal((await cabin()).target, id);
+  }
+  async function click() { await page.mouse.click(...center); await tick(); }
+  async function screenshot(name) { await tick(1, true); await page.screenshot({path: join(out, `${name}.png`)}); }
+  await aim('fire'); assert.match(await hint.textContent(), /Kamin anzünden/);
+  await screenshot('01-hinweis');
+  await click(); await tick(12); assert.ok((await cabin()).fireLevel > .8);
+  await click(); await tick(16); assert.ok((await cabin()).fireLevel < .03);
+  await aim('candle'); await click(); assert.equal((await cabin()).candle, false);
+  await click(); assert.equal((await cabin()).candle, true);
+  await aim('lamp'); await click(); assert.equal((await cabin()).lamp, false);
+  await click(); assert.equal((await cabin()).lamp, true);
+  await aim('window'); const before = await snapshot();
+  await click(); await tick(10); assert.ok((await cabin()).progress > .3 && (await cabin()).progress < .7);
+  await tick(15); assert.equal((await cabin()).progress, 1);
+  assert.ok(Math.hypot(...(await snapshot()).camera.map((v, i) => v - before.camera[i])) > 400);
+  await screenshot('02-fenster-lehnen');
+  await page.keyboard.press('Escape'); await tick(25); assert.equal((await cabin()).progress, 0);
+  await aim('window'); await click(); await tick(24); await click(); await tick(25); assert.equal((await cabin()).progress, 0);
+  await aim('globe'); await click(); assert.equal((await events('shake')).length, 1);
+  assert.match(await hint.textContent(), /Hineinfliegen/);
+  await click(); assert.equal(await page.evaluate(() => window.__SHIPIT__.state()), 'flyin');
+  await tick(72); assert.equal(await page.evaluate(() => window.__SHIPIT__.state()), 'village');
+  await page.evaluate(() => { const d = window.__SHIPIT__; d.go('pause'); d.go('flyout'); });
+  await tick(72); const seat = await snapshot();
+  assert.equal(await page.evaluate(() => window.__SHIPIT__.state()), 'desk');
+  assert.ok(Math.hypot(...seat.camera.map((v, i) => v - initial.camera[i])) < 7);
+  await page.locator('#shake').click(); assert.equal((await events('shake')).length, 2);
+  await page.locator('#start').click(); assert.equal(await page.evaluate(() => window.__SHIPIT__.state()), 'flyin');
+  assert.deepEqual(errors, []);
+  console.log('Hütte OK · Feuer weich ein/aus, Lampe/Kerze, Fensterfahrt 1,2 s und zurück, Kugel schütteln/Einflug und UI-Buttons · 0 Fehler');
+} finally {
+  try { await browser?.close(); } finally {
+    if (server?.pid && server.exitCode === null && server.signalCode === null) {
+      process.kill(-server.pid, 'SIGTERM');
+    }
+  }
+}

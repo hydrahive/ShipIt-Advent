@@ -47,8 +47,9 @@ function room(root: T.Group, q: Quality) {
   const outside = new T.TextureLoader().load(`${import.meta.env.BASE_URL}textures/realismus/window-winter.webp`);
   outside.colorSpace = T.SRGBColorSpace;
   outside.anisotropy = 4;
-  part(root, new T.PlaneGeometry(w + .015, h + .015), new T.MeshBasicMaterial({ map: outside, toneMapped: false }),
+  const window = part(root, new T.PlaneGeometry(w + .015, h + .015), new T.MeshBasicMaterial({ map: outside, toneMapped: false }),
     windowX, windowY, wallZ - .075);
+  window.userData.interact = 'window';
   const rng = seed(729);
   const n = q === 'low' ? 30 : 63;
   const wind = Array.from({ length: n }, () => ({ x: rng(), y: rng(), depth: rng(), size: .45 + rng() * .75 }));
@@ -234,9 +235,10 @@ function props(root: T.Group) {
     shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>',
       '#include <emissivemap_fragment>\n totalEmissiveRadiance *= (1. - .89 * smoothstep(.10, 1.75, vMapUv.y));');
   };
-  part(root, open, shadeMaterial, lampX, TABLE + shade, lampZ);
+  part(root, open, shadeMaterial, lampX, TABLE + shade, lampZ).userData.interact = 'lamp';
   b.add(new T.TorusGeometry(.079, .0034, 6, 24).rotateX(-Math.PI / 2), 0xc29760, lampX, TABLE + shade - .041, lampZ);
   const bulb = part(root, ball(.022), new T.MeshBasicMaterial({ color: 0xffd692 }), lampX, TABLE + shade - .038, lampZ);
+  bulb.userData.cabinLamp = true;
 
   const plate = { x: -.238, z: .092 };
   const plateProfile = [[0, .003], [.052, .003], [.055, .004], [.057, .007], [.069, .009], [.079, .013],
@@ -285,11 +287,14 @@ function props(root: T.Group) {
 
   const flame = part(root, ball(.010), new T.MeshBasicMaterial({ color: 0xffab45 }), candle.x, TABLE + .105, candle.z);
   const core = part(root, ball(.005), new T.MeshBasicMaterial({ color: 0xffeeba }), candle.x, TABLE + .103, candle.z + .002);
+  flame.userData.interact = 'candle';
+  core.userData.cabinCandle = true;
   core.scale.set(.73, 1.8, .70);
   const spark = new T.PointLight(0xffa45d, .035 * DESK_SCALE ** 2, .40 * DESK_SCALE, 2);
   spark.name = 'desk-candle-light';
   spark.position.set(candle.x, TABLE + .119, candle.z); root.add(spark);
   const warm = new T.PointLight(0xffcc92, .21 * DESK_SCALE ** 2, .92 * DESK_SCALE, 2);
+  warm.userData.cabinLamp = true;
   warm.position.set(lampX, TABLE + .193, lampZ); root.add(warm);
 
   const steam = Array.from({ length: 5 }, () => part(root, ball(.01),

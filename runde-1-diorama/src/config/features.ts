@@ -13,7 +13,7 @@ export const FEATURES = {
   questPresents: true,
   music: true,
   // SHOULD
-  cabin: false, // R2-LOOK: erst nach Bild- und Technikabnahme freigeben
+  cabin: false, // R2-LOOK Phase 1 (Hütte, Sitzkamera, Blick und Klick): erst nach Bild- und Technikabnahme freigeben, ?ff=cabin:1
   extraHouses: true,     // Werkstatt + Kapelle begehbar
   extraNpcs: true,
   snowballs: true,

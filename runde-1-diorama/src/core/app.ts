@@ -7,6 +7,9 @@ import { createAudio } from '../audio';
 import { applyFeatureOverrides, FEATURES } from '../config/features';
 import * as layout from '../config/layout';
 import { createFx } from '../fx';
+import { createCabinStub } from '../gameplay/cabin-stub';
+import { createCabinInteraction } from '../gameplay/cabin-interaction';
+import { createCabinCamera } from '../gameplay/cabin-camera';
 import { createDesk } from '../gameplay/desk';
 import { createHouses } from '../gameplay/houses';
 import { createPlayer } from '../gameplay/player';
@@ -75,9 +78,10 @@ export function createApp(parent: HTMLElement) {
     if (!fromKey || audioReady) unlockAudio();
     audio.setMuted(!audio.muted); events.emit('music:toggle', { muted: audio.muted });
   }
+  function startDesk() { unlockAudio(); if (FEATURES.village && state.go('flyin') && !debug) input.lock(); }
+  function shakeDesk() { unlockAudio(); if (FEATURES.shake) events.emit('shake', { strength: 1, source: 'button' }); }
   const ui = createHud(parent, camera, {
-    start() { unlockAudio(); if (FEATURES.village && state.go('flyin') && !debug) input.lock(); },
-    shake() { unlockAudio(); if (FEATURES.shake) events.emit('shake', { strength: 1, source: 'button' }); },
+    start: startDesk, shake: shakeDesk,
     music: () => music(false), quality: quality.set,
     resume() { if (state.current === 'pause' && state.go(state.previous) && !debug) input.lock(); },
     desk() { state.go('flyout'); },
@@ -106,7 +110,13 @@ export function createApp(parent: HTMLElement) {
   villageRoot.add(village.root);
   for (const collider of village.colliders ?? []) collision.add(collider, 'village');
   const walker = createPlayer(ctx);
-  const flight = createDesk(ctx, pivot, walker.cameraPose);
+  const cabinCamera = FEATURES.cabin && FEATURES.desk ? createCabinCamera(ctx, deskRoot, desk.anchors!.globeCenter) : undefined;
+  const flight = createDesk(ctx, pivot, walker.cameraPose, cabinCamera);
+  // Lead #061: echte Hütte (051) bedienen; der Stub bleibt Rückfall, falls die Hütte nicht gebaut wurde.
+  const cabinTarget = cabinCamera && (cabin ?? createCabinStub(desk, layout.DESK_SCALE));
+  const cabinInteraction = cabinTarget && cabinCamera && createCabinInteraction(ctx, cabinTarget, cabinCamera, {
+    start: startDesk, shake: shakeDesk, unlockAudio, hint: ui.setCabinHint,
+  });
   const houses = createHouses(ctx, village, buildInteriors(quality.level), walker.place);
   const sleigh = createSleigh(ctx, village, walker.place);
   const presents = createPresents(ctx, houses.anchors);
@@ -124,6 +134,7 @@ export function createApp(parent: HTMLElement) {
     } : undefined,
   });
   if (debug) Object.assign(Reflect.get(window, '__SHIPIT__'), {
+    ...(cabinInteraction && { cabin: cabinInteraction.snapshot, aimCabin: cabinInteraction.aim }),
     villageLife: life.debug,
     emitSnowballHit(targetId: string) {
       const position = houses.anchors[targetId];
@@ -190,6 +201,8 @@ export function createApp(parent: HTMLElement) {
       else if (playing(state.current)) state.go('pause');
     }
     flight.update(realDt, ms / 1000);
+    if (cabinTarget && cabinTarget !== cabin) (cabinTarget as { update(dt: number): void }).update(dt);
+    cabinInteraction?.update(dt);
     if (state.current === 'flyin' || state.current === 'flyout') {
       const d = camera.position.distanceTo(globeCenter);
       miniDetail(d < layout.GLOBE_RADIUS * 1.6);
