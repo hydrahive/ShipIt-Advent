@@ -1457,3 +1457,22 @@ Format und Regeln: `ai-log/README.md`.
     - Teil 1: Restnachweis Tannen
     - Teil 2: 055b Hütte Material R3 auf neuem Branch `r1/world/huette-material-r3`
   - Hinweis an world: Layer 1 für neue Schattenwerfer, Draw Calls ≤ 240
+
+### 079 · 2026-12-01 17:48 CET · Konzept Phase 4 ✅ (4× Ja, < 0,1 ms), Lead-Bildurteil Dorf, 061 Konzept Phase 3 und Zeitplan
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 6f4cbcc2 (schneekugel-endabnahme, 060)
+- **Ergebnis:**
+  - `docs/konzept/phase4-filmlook.md` (63 Zeilen)
+    - **Ja:** Grading Lift/Gain mit `warmth` am Kaminfeuer, Halation über gefärbte Bloom-Stufen, Letterbox 2,39:1 nur beim Flug, sichtbares Korn
+    - **Nein:** anamorphe Streaks, Auto-Exposure, mehr chromatische Aberration, Lens Dirt
+    - zusammen < 0,1 ms, kein neuer Pass
+    - Paket P4-Filmlook an fx, 3,5 Std., Flag `filmlook`, **nach Merge 058**
+  - Befund dabei: Das Grading auf Niedrig fehlt ganz (`post.ts:53`, kein Composer). Das Korn liegt heute unter einer 8-Bit-Stufe, praktisch unsichtbar.
+  - **Lead-Bildurteil Dorf** (gpt-5, Echtzeit-Maßstab, Stand Tannen-Branch):
+    - `r9-dorf` 6/5/5/4/4
+    - `r9-nikolaus` 5/4/5/4/3
+    - Mängel: Schnee wie Eisbahn bzw. gekachelt, fehlende Kontaktschatten, Licht ohne Quelle bzw. Laternen ohne Glow, Maßstab, flache Fenster-Emissives, Spielkamera ohne Dunst
+  - **061** → schneekugel-endabnahme (36fb2788): Konzept Phase 3 (5 Maßnahmen) und Gesamtzeitplan bis Mi 18:00. Befunde ins Briefing gegeben, keine eigene Bildanalyse.
+- **Entscheidung/Notiz:**
+  - K10 („Niedrig schaltet sauber ab“): Niedrig ohne Grading ist zulässig, kein Umbau
+  - Die Einschätzung des Spezialisten teile ich: Filmlook allein hebt keine Note auf 8; Material und Erdung bestimmen das Minimum
