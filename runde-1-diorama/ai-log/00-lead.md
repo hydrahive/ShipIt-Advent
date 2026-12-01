@@ -1819,3 +1819,24 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - **Dorf-Figuren:** Ursache plausibel und sauber belegt. Bilder entstehen beim Lead-Sammellauf vor dem Merge der Dorf-Pakete (D1/D3, D2, D4, D5 zusammen unter `dorfLook`), kein eigener Sperrlauf für npc.
   - npc ist danach frei für 065 Teil B, falls world es nicht schafft. Sonst als Reserve für die Endabnahme-Vorbereitung (Trailer-Skript).
+
+### 096 · 2026-12-01 19:03 CET · D4 Fenster: Timeout (Sperre 1 263 s), Arbeit und Sammellauf gesichert; Nachrunde Lichtfall und Tiefe
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung b48f5782 (schneekugel-realismus): „Timeout nach 1800s“
+- **Ergebnis:**
+  - Commits:
+    - `6abd098` Fenster mit Vorhang und Variation
+    - `77253f6` Fensterschein unabhängig vom Laternenschalter
+    - `dc41f02` Test
+    - `15109cd` GLSL-Fix aus der Basis
+  - Sammellauf `_work/dorf-fenster/` (eigener Hintergrundlauf):
+    - e2e OK (Last 11,5), gameplay-m2 OK (14,6)
+    - Draw Calls Dorf 151 → 154, Kuppel 138 → 141, Hütte 231
+    - fx und GPU um 19:01 noch offen
+  - **Lead-Einzelbewertung gpt-5:**
+    - `r9-dorf` 0 → 1: Fenster 4 → 4, Schnee 5 → 5, Laternen 7 → 7, Film 2 → 3
+    - `h5-kuppelblick`: Fenster 6 → 6, Film 4 → 5. „flat emissive textures with no interior depth or light spill“
+    - PIL unteres Drittel: mean 130 → 130, std 34 → 25
+- **Entscheidung/Notiz:**
+  - Kleine Nachrunde f814ff79: Lichtfall auf Schnee und Fassade verstärken, Interior-Mapping light, 1 Bild-Sperrlauf, keine Suiten
+  - **Schnee bleibt der Engpass im Dorfbild** (gpt-5 „biggest flaw“ in beiden Bildern): D1 nach Fix `4f84880` mit `std` 25 statt 34, „repetitively tiled, plasticky“. Entscheidung nach dem engine-Ergebnis: Ist D1 nicht ≥ 6, nehme ich D1 aus dem Dorf-Paket (alter Schnee bleibt) und behalte D3, D4, D2 und D5.
