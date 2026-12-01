@@ -210,3 +210,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Trab mit diagonalen Paaren und Gang mit Kniebeugung, Hufanker unverändert
 - **Ergebnis:** Schulter/Hüfte und Knie drehen in anatomischen Zonen, Rumpf und Kopf bleiben weitgehend stabil; Tempo steuert die kontinuierliche Trabfrequenz. Hufanker nutzen dieselbe Gelenkkette auf der CPU. Auch Ersatzrentiere und menschliche Ersatzfiguren besitzen Kniegelenke.
 - **Belege:** src/world/{figure-motion,sleigh,character,reindeer}.ts
+
+### 031 · 2026-12-01 03:32 CET · Realismus/N8: Vergleichsbilder und Spieltests
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, Gemini 2.5 Flash (analyze_image)
+- **Prompt/Auftrag:** 033 · F1/F4/F5, R4/W4/W5; 0c81d13, f744d67, a086ab6
+- **Ergebnis:** F1: auf beiden Flanken konsistente Fellzeichnung, keine großen Schmierstellen oder nackte Flächen. F4: Beugung in beiden Gespann- und NPC-Phasen sichtbar, keine auffälligen Defekte. F5: Arme hängen neben den Hüften, wechselnder Armschwung, klar sichtbares Winken. Build/Typcheck grün; E2E, NPC, FX nacheinander bei Startlast 11,76 / 11,17 / 11,45 grün; zusätzlicher E2E mit Strg (Startlast 11,55) grün. 134 Draw Calls maximal im Spiel, 20 in den Figurenproben; alle vier Hufanker verändern sich. R4 bleibt für die vier unveränderten Ersatztypen unvollständig.
+- **Belege:** _work/realismus/figuren-n8/{F1-Profil,F4-Zyklus,F5-Arme}.png, {capture,e2e,e2e-strg,npc,fx}.log; dist 6.248.888 Byte; Vorschau 18248, 18104 belegt und unverändert.
