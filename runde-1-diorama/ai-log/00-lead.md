@@ -1756,3 +1756,25 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Ergebnisse der eingereihten world-Läufe liegen danach unter `_work/kugel/` bzw. `_work/kugelform/064-nacharbeit/`. Der Lead wertet sie selbst aus, sobald sie durch sind, ohne neuen Agentenauftrag.
   - **Lehre:** Agenten reihen Sperrläufe im Hintergrund ein und beenden ihren Lauf; die Ergebnisse kommen dann ohne Bericht. Künftig im Briefing verlangen: Sperrlauf im Vordergrund mit `timeout`, oder Ergebnisdatei samt Pfad nennen.
+
+### 093 · 2026-12-01 18:53 CET · D5 Nacharbeit: Timeout 1800 s → klein neu geschnitten; Sperren-Warteschlange
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung d228d06a (schneekugel-npc): „Timeout nach 1800s“
+- **Ergebnis:**
+  - Keine neuen Commits (HEAD weiter `f8c263c`)
+  - Ursache:
+    - Der Diagnose-Lauf wartete 993 s in der Sperre
+    - Danach schlug `dorf.mjs` (eigenes Skript) fehl: „RangeError: Ungültiger Capture-Zeitschritt“
+    - Ein zweiter Wartender (PID 3203452) hing noch, vom Lead beendet; keine verwaisten Server
+  - Neu als cbafc074:
+    - zuerst Code-Analyse ohne Browser (Verdacht: IBL-Dämpfung aus 009 greift nur innen)
+    - Fix
+    - höchstens 1 Bild-Sperrlauf mit dem Standardwerkzeug `r9-shots`, im Vordergrund mit `timeout 900`
+    - keine Suiten, keine GPU-Messung (übernimmt der Lead)
+  - **Sperre um 18:53:**
+    - aktiv: world (D2-Bilder); GPU bei 0 %, Last ca. 10
+    - wartend: realismus (Fenster), world (Suiten), engine (Schnee-final), fx (Kugelschnee)
+- **Entscheidung/Notiz:**
+  - Die Sperre löst das Lastproblem (Last 30 → 10), verlängert aber die Wartezeit: 4–6 Läufe zu je 5–15 min
+  - Gegenmaßnahmen: Aufträge kleiner schneiden, Suiten bündeln, Bilder vor Suiten; Suiten für mehrere Branches bündelt der Lead künftig vor dem Merge selbst
+  - **Optimierung für später:** Die Sperre ist global, aber Bilder (r9-shots) und Suiten wären zu zweit parallel tragbar (Last ca. 10 bei einem Lauf). Erwägen: 2 Plätze (Semaphore) statt 1. Vorerst nicht geändert, damit die Messwerte stabil bleiben.
