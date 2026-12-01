@@ -148,3 +148,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Original-Logo mit transparenter Umgebung.
 - **Ergebnis:** Crop x48–885/y77–198; Hintergrundfarbe und lose Dekorschneeflocken entfernt. Eiszapfen sind Seitenrahmen der Infografik.
 - **Belege:** public/brand/shipit-adventure.png; CREDITS.md
+
+### 022 · 2026-12-01 13:30 CET · Goldgruß und Signatur im Schreibtisch-HUD
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Grüße oben/unten, Logo als eigenes Siegel und freie Mitte.
+- **Ergebnis:** Papiermenü auf Titel und Steuerung reduziert, unveränderte Selektoren. Metallverlauf, langsamer Glanz, reduced-motion und Zustandsübergänge rein per DOM/CSS.
+- **Belege:** src/ui/hud.ts; src/ui/hud.css; npm run build

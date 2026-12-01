@@ -43,15 +43,11 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
   width: .43rem; height: .43rem; background: #ad794f; border-radius: 50%;
   box-shadow: inset 0 1px 2px #4f2534;
 }
-#desk-kicker {
-  margin: 0 0 .28rem; text-transform: uppercase; letter-spacing: .16em;
-  font-size: .64rem; font-weight: 750; color: var(--berry);
-}
 #game-title, #pause-title {
   font: italic 800 clamp(1.9rem, 4.4vw, 3.5rem)/1 Georgia, 'Palatino Linotype', serif;
   color: var(--berry); letter-spacing: -.055em; text-shadow: 0 1px #fff9;
 }
-#desk-subtitle { margin: .25rem 0 .6rem; font: italic .94rem Georgia, serif; }
+#game-title { font-size: clamp(1.05rem, 2vw, 1.5rem); letter-spacing: -.025em; }
 .ship-ui button, .ship-ui select {
   border: 1px solid #99684e; border-radius: .3rem .85rem .85rem .3rem;
   color: var(--ink); background: #fff3da; box-shadow: 0 2px #99684e;
@@ -84,4 +80,81 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
 #speech::after {
   content: ''; position: absolute; top: 100%; left: 47%; width: .9rem; height: .68rem;
   background: #eacba5; clip-path: polygon(0 0, 100% 0, 52% 100%);
+}
+
+/* OFL-Handschrift vom System, solange das Projekt keine Offline-Schriftdatei hat. */
+@font-face {
+  font-family: 'Card Hand';
+  src: local('Chilanka Regular'), local('Chilanka');
+  font-style: normal;
+  font-weight: 400;
+}
+#christmas-card {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .32s ease, visibility 0s linear .32s;
+  background: linear-gradient(180deg, #0d111dcc 0%, #0d111d00 19%, #0d111d00 77%, #0d111dcc 100%);
+}
+#christmas-card[data-visible='true'] {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.card-lettering {
+  position: absolute;
+  left: 50%;
+  margin: 0;
+  width: max-content;
+  max-width: 94%;
+  padding: .08em .14em .14em;
+  transform: translateX(-50%) skewX(-10deg);
+  text-align: center;
+  font: 400 clamp(1.7rem, min(4.6vw, 7.3vh), 5.4rem)/1.16 'Card Hand', 'Apple Chancery', 'Segoe Script', cursive;
+  color: #ffe2a0;
+  filter: drop-shadow(0 1px 0 #6c461e) drop-shadow(0 3px 4px #0e080ee8);
+}
+@supports (background-clip: text) {
+  .card-lettering {
+    background-image: linear-gradient(110deg, transparent 40%, #fff8daee 49%, transparent 58%),
+      linear-gradient(180deg, #ba8747 12%, #f5ca75 33%, #fff4bb 47%, #f4c572 60%, #bb8540 90%);
+    background-size: 270% 100%, 100% 100%;
+    background-position: 100% 0, 0 0;
+    background-clip: text;
+    color: transparent;
+    animation: card-sheen 12s ease-in-out infinite;
+  }
+}
+@keyframes card-sheen {
+  0%, 62% { background-position: 100% 0, 0 0; }
+  85%, 100% { background-position: 0% 0, 0 0; }
+}
+#card-greeting { top: clamp(.55rem, 2.4vh, 1.9rem); }
+#card-signature { bottom: clamp(.7rem, 2.4vh, 1.8rem); font-size: clamp(1.55rem, min(4vw, 7.2vh), 4.8rem); }
+#card-brand {
+  position: absolute;
+  right: clamp(.6rem, 3.2vw, 2.8rem);
+  bottom: clamp(.75rem, 3.2vh, 2.25rem);
+  width: clamp(7rem, 14vw, 13rem);
+  height: auto;
+  box-sizing: content-box;
+  padding: .45rem .7rem;
+  border: 1px solid #d5ab73;
+  border-radius: .6rem;
+  background: #fff3ddec;
+  box-shadow: 0 3px 12px #1009147a;
+}
+#desk-menu { z-index: 1; }
+@media (max-width: 680px) {
+  #card-signature { bottom: max(5.6rem, 19vh); }
+  #card-brand { bottom: max(8rem, 25vh); right: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #christmas-card { transition: none; }
+  .card-lettering { animation: none; }
+}
+@media (forced-colors: active) {
+  .card-lettering { color: CanvasText; background: Canvas; animation: none; filter: none; }
 }
