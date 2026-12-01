@@ -1,0 +1,14 @@
+
+# <typ>(<bereich>): <was, auf Deutsch, max. 72 Zeichen>
+#
+# Warum? Was wurde entschieden, was verworfen?
+#
+# Abnahme: <IDs aus docs/ZIEL.md der Runde, z. B. S1 S2>
+# Log: <ai-log-Datei#Eintrag, z. B. runde-1-diorama/ai-log/01-world.md#007>
+#
+# Pflicht-Trailer (der Hook commit-msg prüft sie):
+# Agent: <Name des Agenten / Rolle>
+# Modell: <z. B. Claude (Anthropic) / openai/gpt-5-image / keins>
+#
+# typ:     feat | fix | asset | docs | log | test | perf | refactor | build | chore | release
+# bereich: r1 | r2 | r3 | r4 | repo | workflow

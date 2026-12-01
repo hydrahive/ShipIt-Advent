@@ -1,0 +1,21 @@
+# Abhängigkeiten und Builds
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+# Arbeitsordner (Probeläufe, Roh-Logs, Testseiten-Platzhalter) – Ergebnisse werden in ai-log/ verlinkt
+_work/
+# System/Editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+# Laufzeit-Logs
+*.log
+npm-debug.log*
+# Geheimnisse niemals committen
+.env
+.env.*
+*.pem
+*.key

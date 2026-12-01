@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Prüft jede Commit-Nachricht auf das Format aus docs/workflows/02-git.md
+# Bewusst umgehen nur mit SHIPIT_SKIP_HOOKS=1 (wird im Log vermerkt).
+set -euo pipefail
+msg_file="$1"
+[ "${SHIPIT_SKIP_HOOKS:-0}" = "1" ] && { echo "⚠ commit-msg-Hook übersprungen (SHIPIT_SKIP_HOOKS=1)" >&2; exit 0; }
+body="$(grep -v '^#' "$msg_file")"
+first="$(printf '%s\n' "$body" | sed '/^\s*$/d' | head -1)"
+
+# Merge-/Revert-Commits von git selbst durchlassen, aber Trailer trotzdem verlangen
+re='^(feat|fix|asset|docs|log|test|perf|refactor|build|chore|release)\((r[1-4]|repo|workflow)\): .{3,}$'
+if ! printf '%s' "$first" | grep -Eq "$re" && ! printf '%s' "$first" | grep -Eq '^(Merge|Revert) '; then
+  echo "✗ Betreffzeile entspricht nicht dem Format:  <typ>(<bereich>): <text>" >&2
+  echo "  typ: feat|fix|asset|docs|log|test|perf|refactor|build|chore|release   bereich: r1..r4|repo|workflow" >&2
+  echo "  Gefunden: $first" >&2
+  exit 1
+fi
+if [ "${#first}" -gt 72 ] && ! printf '%s' "$first" | grep -Eq '^Merge '; then
+  echo "✗ Betreffzeile länger als 72 Zeichen (${#first})." >&2; exit 1
+fi
+for t in Agent Modell; do
+  if ! printf '%s\n' "$body" | grep -Eq "^$t: .+"; then
+    echo "✗ Pflicht-Trailer fehlt: '$t: …' (siehe .gitmessage)" >&2; exit 1
+  fi
+done
+exit 0

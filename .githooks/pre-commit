@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Schutz vor typischen Fehlern, bevor etwas in die Historie kommt.
+set -euo pipefail
+[ "${SHIPIT_SKIP_HOOKS:-0}" = "1" ] && { echo "⚠ pre-commit-Hook übersprungen (SHIPIT_SKIP_HOOKS=1)" >&2; exit 0; }
+fail=0
+staged="$(git diff --cached --name-only --diff-filter=ACM)"
+[ -z "$staged" ] && exit 0
+
+# 1) Große Dateien (> 15 MB) blockieren – Build-Budget 40 MB, kein LFS vorhanden
+while IFS= read -r f; do
+  [ -f "$f" ] || continue
+  s=$(stat -c %s "$f")
+  if [ "$s" -gt 15728640 ]; then echo "✗ $f ist $((s/1048576)) MB (> 15 MB). Komprimieren oder nach _work/." >&2; fail=1; fi
+done <<< "$staged"
+
+# 2) Verbotene Pfade
+if printf '%s\n' "$staged" | grep -Eq '(^|/)(node_modules|dist|_work)/'; then
+  echo "✗ node_modules/, dist/ oder _work/ gehören nicht ins Repo." >&2; fail=1
+fi
+
+# 3) Mögliche Geheimnisse im Diff
+if git diff --cached -U0 | grep -Eiq '^\+.*(gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY|api[_-]?key\s*[:=]\s*["'"'"'][^"'"'"']{12,})'; then
+  echo "✗ Möglicher Token/Schlüssel im Diff gefunden. Bitte entfernen." >&2; fail=1
+fi
+
+# 4) Neue Medien-Dateien müssen im Asset-Register stehen (KI-Nachweis / Lizenz)
+while IFS= read -r f; do
+  case "$f" in
+    *.png|*.jpg|*.jpeg|*.webp|*.glb|*.gltf|*.mp3|*.ogg|*.wav|*.mp4|*.ktx2) ;;
+    *) continue ;;
+  esac
+  case "$f" in */docs/*|docs/*) continue ;; esac   # Dokumentations-Anhänge sind in ENTSTEHUNG.md belegt
+  runde="${f%%/*}"
+  reg="$runde/ai-log/assets.jsonl"
+  rel="${f#"$runde"/}"
+  registriert=0
+  if [ -f "$reg" ]; then
+    if grep -Eq "\"file\": ?\"$(printf '%s' "$rel" | sed 's/[.[\*^$/]/\\&/g')\"" "$reg"; then registriert=1; fi
+  fi
+  if [ "$registriert" -eq 0 ]; then
+    echo "✗ $f fehlt im Asset-Register $reg (scripts/ailog.sh asset …)." >&2; fail=1
+  fi
+done <<< "$staged"
+
+# 5) assets.jsonl muss gültiges JSONL bleiben
+while IFS= read -r f; do
+  case "$f" in */assets.jsonl)
+    python3 -c 'import json,sys
+for i,l in enumerate(open(sys.argv[1]),1):
+    l=l.strip()
+    if l: json.loads(l)' "$f" || { echo "✗ $f ist kein gültiges JSONL." >&2; fail=1; } ;;
+  esac
+done <<< "$staged"
+
+exit $fail
