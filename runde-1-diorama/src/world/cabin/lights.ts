@@ -1,3 +1,4 @@
+import { opaqueCabinDepth } from './shadowDepth';
 import { fireVisual } from './fire';
 import * as T from 'three';
 import type { Quality } from '../../core/types';
@@ -81,6 +82,8 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
   for(const name of ['cabin-timber','cabin-masonry','cabin-textiles']) {
     const o=root.getObjectByName(name); if(o) { o.castShadow=true; o.layers.enable(cabinCasters); }
   }
+  const timberCaster = root.getObjectByName('cabin-timber');
+  if (timberCaster instanceof T.Mesh) opaqueCabinDepth(timberCaster);
   root.getObjectByName('walnut-pedestal')?.layers.enable(cabinCasters);
   moon.shadow.normalBias=.00018*DESK_SCALE;
   moon.shadow.bias=-.000065;

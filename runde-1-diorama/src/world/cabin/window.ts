@@ -1,3 +1,4 @@
+import { opaqueCabinDepth } from './shadowDepth';
 import * as T from 'three';
 import { DESK_SCALE } from '../../config/layout';
 import { pose, seed, stamp } from '../craft';
@@ -52,6 +53,7 @@ export function cabinWindow(root:T.Group) {
   });
   const crown=stamp(trees.crown.geometry,trees.crown.material,forest);
   crown.castShadow=true; crown.receiveShadow=true; crown.layers.enable(1);
+  opaqueCabinDepth(crown);
   snow.receiveShadow=true;
   outside.add(crown,stamp(trees.trunk.geometry,trees.trunk.material,forest));
   const sky=new T.Mesh(new T.PlaneGeometry(41,28),new T.ShaderMaterial({
