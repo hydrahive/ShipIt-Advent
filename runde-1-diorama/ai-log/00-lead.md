@@ -166,3 +166,26 @@ Format und Regeln: `ai-log/README.md`.
   - Versionen (`npm view`): three 0.187.0, @types/three 0.187.0, vite 8.4.0, playwright-core 1.65.1; TypeScript 7.0.2 ist aktuell, gewählt wurde **5.9.3** (stabiles tsc-API, Vite-Kompatibilität)
   - erster Build fehlgeschlagen: `TypeError: manualChunks is not a function` (Vite 8/rolldown erwartet eine Funktion) → als Funktion umgeschrieben
   - `npm run build` → `three-*.js 527.90 kB (gzip 130.16 kB)`, `dist` 532 K, tsc ohne Fehler
+
+### 013 · 2026-12-01 01:34 CET · Schnittstellen-Platzhalter, GitHub Pages live, Spezialisten angelegt
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude (Agent selbst), `gh`, `create_specialist`, `configure_specialist`, `write_skill`
+- **Prompt/Auftrag:** M1 vorbereiten, damit Spezialisten parallel arbeiten können
+- **Ergebnis:**
+  - `src/world/index.ts`: Graybox-Platzhalter mit Vertragssignaturen und Pflicht-Ankern (`buildDesk/Globe/Village/Interiors/Santa/Sleigh/Character`)
+  - `src/audio/index.ts`: stummer Platzhalter `createAudio(): Audio`
+  - GitHub Pages aktiviert (`build_type=workflow`). Erster Deploy ist erfolgreich und öffentlich erreichbar.
+  - Projekt-Skill `bereich-schneekugel` (Pflichtregeln für alle Spezialisten: Worktree, Commits, KI-Log, Assets, Tests, Bericht)
+  - Spezialisten (Template `frontend`, Modell laut Plattform `openai-codex/gpt-6.2-sol`):
+    - `schneekugel-engine` (Rolle 02-gameplay + Core)
+    - `schneekugel-world` (01-world, zusätzlich `generate_image` und `image_to_3d`)
+    - `schneekugel-audio` (04-audio, zusätzlich `generate_music`)
+
+    Werkzeuge nachgerüstet, denn das Template brachte nur `fetch_url`/`list_skills`/`load_skill`.
+- **Belege:**
+  - `gh api -X POST …/pages -f build_type=workflow` → `html_url: https://hydrahive.github.io/ShipIt-Advent/`
+  - `gh run list` → `completed success Pages … 42s` (der Push-Run wurde von `concurrency` abgebrochen, das ist gewollt)
+  - Abruf: `200 …/ShipIt-Advent/`, `200 …/runde-1/`, `build.txt` → `Build: 295ed5d 2026-12-01T00:32:53Z`
+  - `tsc --noEmit` grün
+- **Entscheidung/Notiz:** Zunächst nur 3 Spezialisten. NPC und UI/FX übernimmt in M1 die Engine (Graybox-Sprechblasen/HUD), QA prüft der Lead selbst.
+  Weitere Rollen (npc, uifx, qa, media) folgen nach dem Durchstich. So gibt es weniger Schnittstellenkonflikte in der frühen Phase.
