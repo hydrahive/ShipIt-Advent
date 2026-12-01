@@ -134,3 +134,51 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 026 / R1 R2 R5 R9 · vor/nach, Schreibtisch/Kugel/Einflug/Dorf, Renderbudget und E2E
 - **Ergebnis:** Geometrieprobe: gemeinsame Terrain-/Kappenkante ohne Abweichung, Sockeleinlass 13 % des Durchmessers. E2E im relativen Produktiv-Unterpfad grün, auch Hoch-Variante; max. 198 Draw Calls, 2.065.357 B. Vision: Kugel frontal 3→6/10, unten 5/10, Tisch 5→5/10, Dorf 2 (Lead)→3/10, Nikolaus 2/10 ohne Baseline; R9 nicht erreicht. Dossier A @ 96c70c0 nach Veröffentlichung geprüft: 1/3/4/5/6/9 umgesetzt oder angepasst, 2 verworfen zugunsten 3, 7/10 zurückgestellt, 8 parallel FX. Keine fremden Dateien installiert.
 - **Belege:** _work/realismus/kugel/{abnahme.md,capture.log,e2e.log,e2e-high.log,*.png}; Vorschau 18227/kugel/ (18104 bereits belegt).
+### 014 · 2026-12-01 02:24 CET · Realismus: Auftragsstart 027
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, google/gemini-3-pro-image-preview, image_to_3d
+- **Prompt/Auftrag:** Briefing 027, STIL.md; Basis 4cc3c87 gemäß Folgeauftrag statt des älteren Hashes im Briefing
+- **Ergebnis:** Acht Studioreferenzen erzeugt; erster Fünferblock im 3D-Backend in Warteschlange, Rest wegen Queue-Limit nachgelagert. Vorhandene lokale Abhängigkeiten verlinkt; kein Download/keine Installation.
+- **Belege:** Referenz-SHA256: 4a41cf73d0632fd82159de606ec66337be95c08a8a1b1346986dec5da2a073f9  baker.jpeg;bef9785aa48074ed9e7f198b2047d8854e9b4f5aaa68a7e70aecad977b60f0a0  child-b.jpeg;b4b6649f21f4d4131689630f803fcba0d2723d3f9bcc19b993173c9dbcb5fc63  child.jpeg;d941aa10d4feb0471b9cdeffb54b53371abbdcf66daf3d1aa680031e3ee82fb3  elf.jpeg;e1c30536ead650e89922de4ee2a7e6e068c5d20c2faf976ce0bd93227682a359  reindeer.jpeg;3935b6f41c94d24c77a9bdb55f93d34c452addabcbbd0b5703bab02c62d3fb2e  singer.jpeg;5b850a9414718640cbc45e7136995bfd314d13c6d7f7059c307786ca3aaa497c  snowman.jpeg;024bf3224aba94d3277f8b5675ec2622b6c27027ca8584c591f22ce71f4096cd  villager.jpeg;; Probe-SHA256: 82b2329045f35e951379586a910d144113ec9ebb576f946fb3458d35a53bcd22
+
+### 015 · 2026-12-01 02:25 CET · Realismus: Meshopt-Lader und Nikolaus-Probe
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js; ComfyUI (good)
+- **Prompt/Auftrag:** 027 · synchroner Vertrag ohne Engine-Eingriff
+- **Ergebnis:** Objekt und animierbarer Legacy-Ersatz sofort, Meshopt-GLB nach Ladeabschluss im selben Root. Cache pro Datei, optionaler Parallelpreload; ?models=legacy schaltet für den Freeze um. Kanonische Meter und y=0 über Baking. Probe aus Lead-Log #025 unverändert registriert.
+- **Belege:** public/models/santa.glb, 19985 Dreiecke, 189764 Byte, src/world/{models,santa}.ts; tsc grün
+
+### 016 · 2026-12-01 02:27 CET · Realismus: Vierfach-Gespann mit Lederzeug
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, google/gemini-3-pro-image-preview, ComfyUI (good), glb-probe.mjs, analyze_image
+- **Prompt/Auftrag:** 027 · Rentier in Profilansicht, 12000 Ziel-Dreiecke, 2,46 m
+- **Ergebnis:** Profil zeigt vier Beine und Schnauze rechts. -90° Ausrichtung bringt Blick auf +z. Zwei isolierte Bodenfragmente durch Komponentenauswahl entfernt. Vier Instanzen teilen Geometrie/Textur; Holz, dunkle Lederriemen und Metallbeschläge am Schlitten. Sitz und Spur-Anker bleiben.
+- **Belege:** public/models/reindeer.glb, roh 11941 Dreiecke, 168812 Byte; _work/realismus/figuren/reindeer-probe-*.png; tsc grün
+
+### 017 · 2026-12-01 02:33 CET · Realismus: Bewohner-Fabrik und erste taugliche Modelle
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, google/gemini-3-pro-image-preview, ComfyUI (good), glb-probe, analyze_image
+- **Prompt/Auftrag:** 027 · Bewohner sieben Typen, zwei Kinder-Referenzen
+- **Ergebnis:** Werkstattgehilfe und Kind B vollständig rekonstruiert und eingebunden. Erstläufe von Bäckerin, Kind A, Schneemann ergeben unvollständige Netze (962, 436, 901 Dreiecke); Probe-Render bestätigt kaputte Silhouetten. Erneute Referenzen in ¾-Ansicht und stärkerer Trennung zum Hintergrund. Nur geprüfte Assets ausgeliefert; unbrauchbare bleiben in _work.
+- **Belege:** src/world/character.ts, ai-log/prompts/027-figuren-referenzen.txt; _work/realismus/figuren/*-probe-0.png; tsc grün
+
+### 018 · 2026-12-01 02:35 CET · Realismus: Vertex-Bewegung und synchronisierte Hufspuren
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js GLSL, Playwright
+- **Prompt/Auftrag:** 027 · Deformation ohne Skelett, alle vorhandenen Modusnamen
+- **Ergebnis:** Getrennte Profile für Menschen, Nikolaus, Rentier und Schnee; geteilte Geometrie, individuelle Uniforms, deformierte Normalen und Shadow-Map. Originalen Probe-Sack vom Boden getrennt und am Rücken befestigt. Vier Spurpunkte laufen per gleicher Funktion am realen Hinterhuf; Karottennase als separates PBR-Mesh vorbereitet. Dossier B noch nicht vorhanden.
+- **Belege:** src/world/figure-motion.ts, preview-motion.log; tsc und WebGL-Render grün
+
+### 019 · 2026-12-01 02:44 CET · Realismus: Fehlversuche verwerfen statt defekte Bewohner ausliefern
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, google/gemini-3-pro-image-preview, ComfyUI (good), glb-probe, analyze_image, Pillow
+- **Prompt/Auftrag:** 027 · Nachversuche mit ¾-Referenz und lokal freigestellten RGBA-Zuschnitten
+- **Ergebnis:** Bäckerin, Kind A, Schneemann, Sängerin und Dorfbewohner trotz Wiederholungen nicht verwendbar. Beispiel Bäckerin ohne Kopf, Ärmel und Rumpf zerfallen; Sängerin mit aufgerissener Oberfläche; Dorfbewohner fragmentiert. Kein beschädigtes GLB nach public übernommen. Alle Spieltypen bleiben synchron und spielbar. Dossier B bei Sichtung nur Grundgerüst; Profile und synchronisierte Hufpunkte bereits umgesetzt.
+- **Belege:** Geometrie: modell-messwerte.json, *_work/assets/figuren/*.json; Probe-Render in _work/realismus/figuren. SHA256 der Nachversuchsreferenzen: be26f94ca9181eb4e21f2bb5427e72f7e290b81f96aa8b1487862deeed004edc  baker-retry.jpeg;6d713c9b26331f8876ccf6f1fcd32f5cb4c6035809ac21bc64399220a8c64ec2  child-retry.jpeg;186dd16c0b6676b334f5c498dc8cb1905d06f34820be5e9780c84803b54652da  snowman-retry.jpeg;5872ecc30191a422b53ef09d1f5ec9aa493706a136bd3d45470f098671c95619  baker-cutout.png;f34d668d1445f4bffb92c80a068901a88bcd3820317805445c43ec4920f09a6d  child-cutout.png;c61c05b8e020fcf00a92364ca8b87ef70cb3280e97d819fbf34950ef17da841f  singer-cutout.png;7f3b59b3cf2632e6cdb29002f55708b2a2fe5a801eb1173807f5a2892ce672f6  snowman-cutout.png;4c5b10004e8b924fd0ebfb81cd15522858a33dbc68d5ec1eb59f2582e6b41420  villager-cutout.png;
+
+### 020 · 2026-12-01 02:44 CET · Realismus: Abnahme von Ladepfad, Budget und Spielablauf
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Vite, tsc, Playwright, analyze_image (Gemini 2.5 Pro/Flash)
+- **Prompt/Auftrag:** 027 · R4 und R9; Vorstufen 7b308df, 8efdeff, 2a5bcb6, 4b5f737
+- **Ergebnis:** 4 GLB-Dateien: Nikolaus, Rentier (viermal im Gespann plus NPC), Werkstattgehilfe und Kind B. R4 nicht vollständig; vier Bewohner-Typen bleiben absichtlich im Fallback. R9 verfehlt: Nikolaus im Spiel 4/10, eigenem World-Render 5/10; Schreibtisch/Kugel/Dorf jeweils 3/10 auf der Auftragsbasis. Positiv: 1.306.275 Byte dist, Unterpfad-Deploy und E2E ok, maximal 153 Calls im finalen E2E (154 beim ersten Lauf). Verträge einschließlich Fehlerfallback und ?models=legacy geprüft. Keine Engine-Datei geändert. CREDITS für den kombinierten Stand aus dem Asset-Register aktualisieren.
+- **Belege:** npm run typecheck && npm run build; _work/realismus/figuren/{vertragsprobe.log,e2e-final.log,unterpfad.log,capture.log,modell-messwerte.json}; E2E OK · 0 Konsolen-, Seiten- und HTTP-Fehler. Vorschau 18231, Lead-Port 18104 nicht übernommen.
