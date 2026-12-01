@@ -834,3 +834,25 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - R9 wird künftig nicht nur mit Einzelnoten, sondern auch mit Paarvergleich und Gegenprobe belegt.
   - Die Einzelnoten bleiben für die Zielmarke ≥ 7 zugleich ein ehrlicher Hinweis, dass Fotorealismus in WebGL im Browser hier an Grenzen stößt. Der Bericht an den Auftraggeber nennt das offen.
+
+### 046 · 2026-12-01 05:45 CET · Merge Innenräume 041 (R3 Innen ✅), Paarvergleich bestätigt, Bestandsaufnahme der Liefer-Punkte
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, analyze_image (openai/gpt-4o, Paarvergleich und Gegenprobe), Playwright, curl
+- **Prompt/Auftrag:** Rückmeldung 8954e9c6 (world 041): Wohnstube PBR, alle 4 Räume texturiert, gpt-4o 4 → 4, Gemini 3 → 4
+- **Ergebnis:**
+  - Merge `a5bc383`:
+    - 4 Textursätze (Eiche, Putz, Stein, Paneel), `interiorPbr.ts`
+    - Naturstein-Kamin, Nachtfenster, Zweigbaum
+    - Kaminlicht mit Schatten nur auf Hoch
+  - Lead-Paarvergleich gpt-4o: A/B → Endstand besser, vertauscht → Endstand besser. Gegenprobe bestanden: „Kamin und Boden realistischer, weichere Schatten“.
+  - Integration auf main: alle 6 Suiten ✅, `r9-shots` ✅. dist 10,52 MB. Wohnstube 31 Draw Calls auf Mittel. CREDITS 54 Assets.
+  - Pages-Deploy erreichbar (`/runde-1/` 200, `chapel.mp3` 200)
+  - **Bestandsaufnahme der Liefer-Punkte:**
+    - L1: Runden-README fehlt (`runde-1-diorama/README.md`)
+    - L3: `media/` leer (Screenshots, Trailer)
+    - L4: `AI_PROCESS.md` und `media/POST.md` fehlen
+    - `docs/STATUS.md` ist veraltet (Stand 01:56)
+    - Repo-README zeigt noch „M0 fertig“
+    - → Auftrag an schneekugel-fx: Medienpaket
+    - → Lead: Doku
+- **Belege:** `_work/qa/m046/run.log`, `_work/realismus/innen/lead-ab.png`, `lead-ba.png`
