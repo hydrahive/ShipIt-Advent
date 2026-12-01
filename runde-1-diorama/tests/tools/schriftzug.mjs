@@ -24,8 +24,8 @@ try {
     await page.addStyleTag({ content: '#debug-panel { visibility: hidden }' });
     const card = page.locator('#christmas-card');
     assert.equal(await card.getAttribute('aria-hidden'), 'false');
-    assert.equal(await page.locator('#card-greeting').textContent(), 'Wir wünschen eine frohe Weihnachtszeit');
-    assert.equal(await page.locator('#card-signature').textContent(), 'Till und Hydra');
+    assert.equal(await page.locator('#card-greeting').innerText(), 'Wir wünschen dir und deiner Familie\nein frohes Weihnachtsfest');
+    assert.equal(await page.locator('#card-signature').textContent(), 'Till, Bibi und Hydra');
     await page.locator('#card-brand').evaluate(i => i.decode());
     for (const q of ['low', 'medium', 'high']) {
       await page.selectOption('#quality', q);
@@ -34,9 +34,9 @@ try {
         const { left, right, top, bottom } = document.querySelector(id).getBoundingClientRect();
         return { left, right, top, bottom };
       }));
-      for (const box of boxes) assert.ok(box.left >= 0 && box.right <= width && box.top >= 0 && box.bottom <= height);
+      for (const box of boxes) assert.ok(box.left >= 0 && box.right <= width && box.top >= 0 && box.bottom <= height, `${width}x${height} ${q} außerhalb: ${JSON.stringify(boxes)}`);
       const [, sign, logo, menu] = boxes;
-      for (const b of [logo, menu]) assert.ok(sign.right <= b.left || sign.left >= b.right || sign.bottom <= b.top || sign.top >= b.bottom);
+      for (const b of [logo, menu]) assert.ok(sign.right <= b.left || sign.left >= b.right || sign.bottom <= b.top || sign.top >= b.bottom, `${width}x${height} ${q} Überlappung: ${JSON.stringify(boxes)}`);
     }
     await page.selectOption('#quality', 'medium');
     await page.evaluate(() => document.fonts.ready);

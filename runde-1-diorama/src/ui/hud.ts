@@ -27,8 +27,10 @@ export function createHud(parent: HTMLElement, camera: PerspectiveCamera, action
 
   const card = append('div', 'christmas-card');
   card.setAttribute('aria-hidden', 'true');
-  const greeting = append('p', 'card-greeting', card, 'Wir wünschen eine frohe Weihnachtszeit');
-  const signature = append('p', 'card-signature', card, 'Till und Hydra');
+  // Auftraggeber N16: zweizeiliger Gruß, Umbruch nach „Familie“.
+  const greeting = append('p', 'card-greeting', card);
+  greeting.append('Wir wünschen dir und deiner Familie', document.createElement('br'), 'ein frohes Weihnachtsfest');
+  const signature = append('p', 'card-signature', card, 'Till, Bibi und Hydra');
   greeting.className = signature.className = 'card-lettering';
   const logo = append('img', 'card-brand', card);
   logo.src = `${import.meta.env.BASE_URL}brand/shipit-adventure.png`;

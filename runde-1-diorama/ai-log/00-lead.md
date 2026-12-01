@@ -1150,3 +1150,16 @@ Format und Regeln: `ai-log/README.md`.
   - **Kritik-Runde 1** an schneekugel-kritik (fe4865a7) mit 4 neutral benannten Bildern und Vorher-Referenz
 - **Entscheidung/Notiz:**
   - Nachbesserung 1b nach der Mängelliste der Kritik plus Lightmap, physikalische Einheiten und Spot-Schatten für Mittel aus ENTSCHEIDUNG-R2. Wegen Geometriedetails eventuell aufgeteilt auf realismus (Licht) und world (Requisiten).
+
+### 062 · 2026-12-01 16:34 CET · N16: Weihnachtsgruß zweizeilig, Signatur „Till, Bibi und Hydra“
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Code direkt (hud.ts, hud.css), Playwright (`schriftzug.mjs`), analyze_image (openai/gpt-5)
+- **Prompt/Auftrag:** N16 (`docs/GESPRAECH.md`)
+- **Ergebnis:**
+  - `hud.ts`: Gruß mit `<br>` nach „Familie“, Signatur geändert
+  - `hud.css`: Gruß etwas kleiner mit enger Zeilenhöhe (zwei Zeilen). Signatur kleiner und auf 1121–1440 px leicht rechts der Mitte, weil der längere Name bei 1280×720 das Menü überlappte (Name ab x = 427, Menü bis x = 446). Unter 1120 px wieder mittig und höher (bestehende Regel).
+  - `schriftzug.mjs`: neue Texte, Fehlermeldungen mit Boxen
+  - `schriftzug.mjs` grün in 1920, 1280 und 900 px über alle Qualitätsstufen
+  - gpt-5 (1920): „sauber zweizeilig und mittig … keine Überlappung … wirkt wie eine edle Weihnachtskarte“, **9/10**
+  - gpt-5 (1280): „Signatur optisch stimmig“
+- **Belege:** `_work/schriftzug/n16/`

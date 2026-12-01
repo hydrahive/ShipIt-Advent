@@ -132,8 +132,8 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
   0%, 62% { background-position: 100% 0, 0 0; }
   85%, 100% { background-position: 0% 0, 0 0; }
 }
-#card-greeting { top: clamp(.55rem, 2.4vh, 1.9rem); }
-#card-signature { bottom: clamp(.7rem, 2.4vh, 1.8rem); font-size: clamp(1.9rem, min(4.9vw, 8.4vh), 5.8rem); }
+#card-greeting { top: clamp(.35rem, 1.6vh, 1.4rem); font-size: clamp(1.8rem, min(4.4vw, 6.6vh), 5.2rem); line-height: 1.05; }
+#card-signature { bottom: clamp(.7rem, 2.4vh, 1.8rem); font-size: clamp(1.7rem, min(4.1vw, 7.6vh), 5.2rem); }
 #card-brand {
   position: absolute;
   right: clamp(.6rem, 3.2vw, 2.8rem);
@@ -150,9 +150,11 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
 #desk-menu { z-index: 1; }
 @media (max-width: 1440px) {
   #desk-menu { left: 1rem; padding-inline: .85rem; }
+  /* N16: längere Signatur „Till, Bibi und Hydra“ läge sonst auf dem Menü. */
+  #card-signature { left: calc(50% + 4.5vw); }
 }
 @media (max-width: 1120px) {
-  #card-signature { bottom: max(8.6rem, 16vh); }
+  #card-signature { bottom: max(8.6rem, 16vh); left: 50%; }
 }
 @media (max-width: 680px) {
   #card-signature { bottom: max(5.6rem, 19vh); }

@@ -192,3 +192,15 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 
 ### A15 · Lead-Agent
 - Wörtlich gesichert. Plan, Zuständigkeiten und Abnahme-IDs in `docs/ZIEL.md` (Abschnitt R2-LOOK).
+
+## N16 · 2026-12-01 ~17:20 CET · Auftraggeber
+> den text noch ändern, in
+>
+> wir wünschen dir und deiner familie ein frohes weihnachtsfest   < bitte zweizeilig
+>
+> und am ende
+>
+> till, bibi und hydra
+
+### A16 · Lead-Agent
+- Gruß jetzt zweizeilig mit Umbruch nach „Familie“: „Wir wünschen dir und deiner Familie / ein frohes Weihnachtsfest“. Signatur: „Till, Bibi und Hydra“. Großschreibung wie auf einer Karte.
