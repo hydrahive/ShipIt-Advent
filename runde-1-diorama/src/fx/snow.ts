@@ -4,6 +4,7 @@ import type { Ctx } from '../core/types';
 import { seed } from '../world/craft';
 
 const counts = { low: 900, medium: 1600, high: 2100 };
+const liftSeconds = .52;
 const drag = Math.LN2 / 1.65; // exponential current, half-life in seconds
 
 export function createSnow(ctx: Ctx) {
@@ -12,6 +13,7 @@ export function createSnow(ctx: Ctx) {
   const radius = layout.GLOBE_RADIUS - 1;
   const scaleDesk = layout.DESK_UNITS_SCALE;
   const radialLimit = Math.min(radius, layout.GROUND_RADIUS) - 2.25; // enough headroom above the terrain drift at the shell
+  const ceilingAt = (x: number, z: number) => originY + Math.sqrt(Math.max(0, radius ** 2 - x ** 2 - z ** 2));
   // One irregular creased flake, shared by every particle. Opaque so the glass
   // transmission buffer sees the snow, with no transparent sort or depth issue.
   const geometry = new BufferGeometry();
@@ -46,7 +48,7 @@ export function createSnow(ctx: Ctx) {
     const sink = (3.1 + 4.6 * ((size - .19) / .52) ** 2) * scaleDesk;
     return { x, y: i % 5 === 0 ? Math.min(floor + sink * 6, spawnHeight) : floor + .035, z,
       size, sink, vx: 0, vy: 0, vz: 0, phase: random() * tau, rate: (.55 + random() * .9) * tau,
-      yaw: random() * tau, settled: i % 5 !== 0, circulating: i % 7 === 0 };
+      yaw: random() * tau, lift: 0, settled: i % 5 !== 0, circulating: i % 7 === 0 };
   });
   const dummy = new Object3D(), tint = new Color();
   for (let i = 0; i < particles.length; i++) {
@@ -64,13 +66,22 @@ export function createSnow(ctx: Ctx) {
     const impulse = Math.max(.25, Math.min(1.5, strength));
     const handedness = random() < .5 ? -1 : 1;
     age = 0;
-    for (const f of particles) {
+    for (let i = 0; i < particles.length; i++) {
+      const f = particles[i];
       const a = Math.atan2(f.z, f.x), flow = (13 + random() * 9) * handedness * impulse * scaleDesk;
       const radial = (random() - .56) * 9 * impulse * scaleDesk;
       const lift = (5 + random() * (16 + 1.5 * f.sink / scaleDesk)) * impulse;
       f.vx = Math.cos(a) * radial - Math.sin(a) * flow;
       f.vz = Math.sin(a) * radial + Math.cos(a) * flow;
       f.vy = Math.min(36, f.vy * .20 + lift);
+      f.lift = 0;
+      if (impulse >= .8 && i % 5 === 0) {
+        // A fast upward current lifts a fraction of the cloud, then releases it
+        // to gravity. The local ceiling prevents a flat sheet at the apex.
+        const top = ceilingAt(f.x, f.z);
+        f.lift = Math.max(0, top - f.y) * (.58 + .41 * random()) * Math.min(1, impulse);
+        f.vy = 0;
+      }
       f.settled = false;
     }
   });
@@ -81,6 +92,11 @@ export function createSnow(ctx: Ctx) {
       const dt = lastTime === undefined ? 0 : Math.min(.25, Math.max(0, t - lastTime));
       lastTime = t;
       if (!villageRoot.visible || state.current === 'pause') return;
+      const rise = (seconds: number) => {
+        const q = Math.min(1, seconds / liftSeconds);
+        return q * q * (3 - 2 * q);
+      };
+      const loftStep = rise(age + dt) - rise(age);
       age += dt;
       const inside = state.current === 'village' || state.current === 'sleigh' || state.current === 'finale';
       const fade = Math.exp(-dt * drag);
@@ -102,7 +118,7 @@ export function createSnow(ctx: Ctx) {
           f.phase = (f.phase + f.rate * dt) % tau;
           f.x += f.vx * travel + .62 * Math.sin(f.phase) * dt;
           f.z += f.vz * travel + .54 * Math.cos(f.phase) * dt;
-          f.y += f.vy * travel - f.sink * (inside && age >= 6 && f.circulating ? .53 : 1) * (1 + .14 * Math.sin(f.phase)) * dt;
+          f.y += f.lift * loftStep + f.vy * travel - f.sink * (f.lift > 0 && age >= liftSeconds ? 1.35 : inside && age >= 6 && f.circulating ? .53 : 1) * (1 + .14 * Math.sin(f.phase)) * dt;
           f.vx *= fade; f.vy *= fade; f.vz *= fade;
           // Restrict motion to the connected volume above the terrain and inside
           // the inner glass. Cancel the outward flow component at the wall.
@@ -117,8 +133,8 @@ export function createSnow(ctx: Ctx) {
           const floor = collision.groundHeight(f.x, f.z) + .035;
           if (f.y >= ceiling) { f.y = ceiling; f.vy = Math.min(0, f.vy); }
           if (f.y <= floor) {
-            f.y = floor; f.settled = f.vy <= f.sink * 1.12;
-            if (f.settled) f.vx = f.vy = f.vz = 0;
+            f.y = floor; f.settled = age >= liftSeconds || f.lift === 0 ? f.vy <= f.sink * 1.12 : false;
+            if (f.settled) f.vx = f.vy = f.vz = f.lift = 0;
           }
         }
         if (i >= n) continue;

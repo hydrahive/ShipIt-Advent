@@ -326,3 +326,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Schreibtisch-A/B, Tint-Ablation, Flugbalken und Kaminwärme.
 - **Ergebnis:** RTX 5060 Ti p95 7,2→7,6 ms (+0,4); Dorf 8,8→7,7, Finale 7,0→7,0. Alter Filmlook 7,2 und ohne Tints 7,5: historischer +4,2-Ausreißer nicht reproduzierbar, kein Halation-Nachweis. Zusatzkorn entfernt. Balken beidseitig je 0,12808, außerhalb 0; warmth 0,9801→0,2203 bei Feuer aus. Sechs Suiten Exit 0.
 - **Belege:** _work/fx/p4/sperre/{run.log,gpu-0.log,gpu-1.log,diag-original.log,diag-neutral.log,funktion.log}
+
+### 045 · 2026-12-01 18:45 CET · 065 A1: Schneewolke bis zur lokalen Kuppel heben
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** N26: kräftiges Schütteln soll Schnee von ganz oben fallen lassen.
+- **Ergebnis:** Ein Teil der bestehenden Instanzen steigt in einem kurzen weichen Hub; Zielhöhe folgt lokal der Kuppel. Danach sinken gerade die hoch gewirbelten Flocken etwas schneller, damit kein lang stehender Schleier entsteht.
+- **Belege:** src/fx/snow.ts
