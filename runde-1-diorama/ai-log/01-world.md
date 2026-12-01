@@ -584,3 +584,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 045b
 - **Ergebnis:** Acht nicht begehbare Außenhäuser in zwei Materialgruppen-Sektoren (je vier Batches), Schornstein- und Türanker plus Collider; bestehende Quest-Ziele unverändert.
 - **Belege:** src/world/outerHouses.ts; Schritt 2 Typecheck.
+
+### 085 · 2026-12-01 14:25 CET · Realismus: Bach, Eis und Brückenkollision
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 045b
+- **Ergebnis:** Gewundener Westbach mit bewegter Normale und Eisrändern. Brückenplanken in einem Holzbatch, separate Kollisionshöhe und Geländer; Rendering und Bodengeometrie bleiben getrennt.
+- **Belege:** _work/landschaft/Schritt3-Bach.png; Build und Browsercheck.

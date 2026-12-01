@@ -1,4 +1,4 @@
-import { HAMLETS, OVERLOOK } from '../config/layout';
+import { BRIDGE, BROOK, HAMLETS, OVERLOOK } from '../config/layout';
 import { MathUtils as M } from 'three';
 
 // Broad shoulders around the valley; never change the playing core or the glass rim.
@@ -20,4 +20,21 @@ export function outerTerrain(x: number, z: number) {
     if (d < h.size * 8) height = M.lerp(h.height, height, M.smoothstep(d, h.size * 4.7, h.size * 8));
   }
   return height;
+}
+
+export function brookX(z: number) { return BRIDGE.x + 5.2 * Math.sin((z - BRIDGE.z) * .058); }
+export function brookY(z: number) {
+  return outerTerrain(brookX(z), z) - .72;
+}
+export function brookBank(height: number, x: number, z: number) {
+  if (z <= BROOK.fromZ || z >= BROOK.toZ || x > -53 || x < -85) return height;
+  const end = M.smoothstep(z, BROOK.fromZ, BROOK.fromZ + 4) * (1 - M.smoothstep(z, BROOK.toZ - 4, BROOK.toZ));
+  const bank = 1 - M.smoothstep(Math.abs(x - brookX(z)), BROOK.halfWidth + .55, BROOK.halfWidth + 3.5);
+  return height - 1.55 * bank * end;
+}
+export const bridgeY = outerTerrain(BRIDGE.x, BRIDGE.z) + .32;
+export function bridgeGround(height: number, x: number, z: number) {
+  if (Math.abs(z - BRIDGE.z) > BRIDGE.halfWidth || Math.abs(x - BRIDGE.x) > BRIDGE.halfLength) return height;
+  const ramp = M.smoothstep(Math.abs(x - BRIDGE.x), BRIDGE.halfLength - 1.25, BRIDGE.halfLength);
+  return Math.max(height, M.lerp(bridgeY, height, ramp));
 }

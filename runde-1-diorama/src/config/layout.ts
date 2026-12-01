@@ -77,3 +77,5 @@ export const HAMLETS = [
   { id: 'ostkate', name: 'Ostkate', x: 76, z: 21, size: .86, style: 'wood' },
   { id: 'talhaus', name: 'Talhaus', x: 47, z: 63, size: 1.02, style: 'farm' },
 ] as const;
+export const BROOK = { fromZ: -63, toZ: 79, halfWidth: 3.3 } as const;
+export const BRIDGE = { x: -68, z: 8, halfLength: 6.8, halfWidth: 1.65 } as const;
