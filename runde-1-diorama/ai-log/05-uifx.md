@@ -22,3 +22,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Bloom/Vignette und Draw-Call-Zählung.
 - **Ergebnis:** Low rendert direkt; Medium/High mit halber/voller erster Bloom-Mip. Schatten-Map wird mit dem Profil gewechselt; renderer.info umfasst nun den gesamten Frame.
 - **Belege:** src/fx/post.ts; npm run typecheck grün
+
+### 004 · 2026-12-01 02:03 CET · Spuren und kleine Partikeleffekte
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Schlitten, Kakao, Backstube, Herzen, Schneeballtreffer und Fußspuren.
+- **Ergebnis:** Begrenzte VFX-Pools und ein Instancing-Batch für Fußspuren. Schlitten baut seine lokalen Anker intern auf; ohne sichtbare trail-Knoten emittieren die Fallbacks an Kufen und Rentiergespann.
+- **Belege:** src/fx/{ambient,motes,footprints}.ts; npm run typecheck grün
