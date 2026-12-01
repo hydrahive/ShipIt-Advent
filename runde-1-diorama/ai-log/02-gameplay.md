@@ -78,3 +78,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 022: Gameplay M2
 - **Ergebnis:** Auf POND bleibt die horizontale Geschwindigkeit nach Loslassen erhalten und klingt in rund zwei Sekunden ab. Figur schert leicht aus, Klang ist höher; die Eishöhe entspricht der World-Oberfläche. Land bleibt direkt steuerbar.
 - **Belege:** npm run typecheck grün.
+
+### 012 · 2026-12-01 02:10 CET · Dorfplatz und Beben von innen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 022: Gameplay M2
+- **Ergebnis:** Die Glocke schwingt im bestehenden World-Mesh. Jede Laternenposition schaltet bewusst alle acht gemeinsam (geteiltes World-Material). Q sendet das vereinbarte Shake-Event, wackelt nach der Kameraführung und hat drei Sekunden Sperrzeit.
+- **Belege:** npm run typecheck grün; app.ts: eine verdrahtende Zeile.

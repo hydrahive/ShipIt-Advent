@@ -5,6 +5,7 @@ import { groundHeight, type buildInteriors } from '../world';
 
 import { onIce } from './pond';
 import { createSnowballs } from './snowball';
+import { createVillageActions } from './village-actions';
 
 type Room = keyof Ctx['layout']['INTERIORS'];
 export function createHouses(ctx: Ctx, village: Built, interiors: ReturnType<typeof buildInteriors>, place: (p: Vector3, yaw?: number) => void) {
@@ -140,7 +141,8 @@ export function createHouses(ctx: Ctx, village: Built, interiors: ReturnType<typ
     }
   }
   const snowballs = createSnowballs(ctx, anchors);
-  return { anchors, update(dt: number, t: number) {
+  const villageActions = createVillageActions(ctx, village, anchors);
+  return { anchors, lateUpdate: villageActions.update, update(dt: number, t: number) {
     if (ctx.interiorsRoot.visible) interiors.update?.(dt, t);
     snowballs.update(dt);
   } };
