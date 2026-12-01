@@ -406,3 +406,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 071: Starttexturen
 - **Ergebnis:** Vorher wurden in der GPU-Kaltstartprobe 14 von 22 Hüttenmaps als fehlend gezählt. PMREM klonte synchron dieselben noch unvollständigen Materialien. Jetzt sind die Maps der Hütte vor PMREM und erstem Spielbild dekodiert und hochgeladen; kein Warten auf Dorf-GLBs.
 - **Belege:** GPU-Zwischenprobe: 22/22 Maps, erster Frame 5647 ms, keine Konsolenfehler. Vorprobe verlor den WebGL-Kontext; kein gültiger visueller Vorhervergleich.
+
+### 059 · 2026-12-02 00:25 CET · Rückwärtige Blockbohlenecken geschlossen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 071: Starttexturen
+- **Ergebnis:** Hinter den gerundeten, quer aufeinanderstoßenden Blockbohlen sitzen zwei gewebefarbene Fugenstücke im bestehenden Chinking-Batch. Kein zusätzlicher Draw Call, kein Eingriff in die Fensteröffnung.
+- **Belege:** Quelle: room.ts; Build grün. Bildanalyse sah Stamm, aber einen blauen Rand an der Bodenecke.
