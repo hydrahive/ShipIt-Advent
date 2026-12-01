@@ -94,6 +94,14 @@ miteinander und importieren sich nicht gegenseitig.
 World-Builder liefert Bauteile als reine Funktionen in `src/world/index.ts`: `buildDesk`, `buildGlobe`, `buildVillage`, `buildInteriors`,
 `buildSanta`, `buildSleigh`, `buildCharacter`. Die Signaturen und Pflicht-Anker stehen dort als Kommentar (Vertrag).
 Der Lead hat Graybox-Platzhalter vorgelegt, damit Engine und World parallel arbeiten. Audio: `createAudio()` in `src/audio/index.ts`.
+
+**Vertragsergänzung (Lead, Log #021):** Bauteile dürfen ein optionales Feld `controls` zurückgeben:
+- `buildInteriors().controls`: `setFire(on)`, `setTreeLights(on)`, `setActiveRoom(id | null)`
+  - Anker: `npc:baker`, `stocking:livingroom`, `gramophone:livingroom`, `bench:workshop`, `npc:foreman`, `cinnamon:workshop`, `candle:chapel`, `npc:choir`
+- `buildCharacter('snowman').controls.setNose(on)`
+- `buildSleigh().anchors`: `trail:0`–`trail:3` (lokal, mit `root.localToWorld` umrechnen), `seat`
+
+Ersetzt die Graybox-Props der Engine (`gameplay/houses.ts`) in der nächsten Gameplay-Runde.
 `Built = { root: Object3D, colliders: ColliderSpec[], anchors: Record<string, Vector3>, update?(dt, t) }`.
 So kann der Graybox-Platzhalter später ohne Änderung am Gameplay ersetzt werden.
 

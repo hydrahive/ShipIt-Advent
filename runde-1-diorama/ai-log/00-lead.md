@@ -305,3 +305,19 @@ Format und Regeln: `ai-log/README.md`.
   - Ordnergrenzen: npc → `src/npc` + `gameplay/presents.ts`; fx → `src/fx` + `src/ui`; world → `src/world`.
     Einziger gemeinsamer Punkt ist `src/core/app.ts` (je eine Zeile Verdrahtung). Dort sind beim Merge kleine Konflikte zu erwarten, der Lead löst sie.
   - Schneebälle (H2), Teich (H3), Q-Beben-Gameplay und das Finale-Gameplay gehen nach dem Merge dieser drei an `schneekugel-engine`, damit sich die Gameplay-Dateien nicht überschneiden.
+
+### 021 · 2026-12-01 02:05 CET · Rückmeldung World 017 (d5c49212) geprüft und gemergt
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, Vite, Playwright, `analyze_image` (gemini-2.5-flash), Bericht `.hydrahive/reports/01a22f14-56f0-…md`
+- **Prompt/Auftrag:** Prüfung nach Ablauf 05
+- **Ergebnis:** Branch `r1/world/figuren` (`3b49e2e`…`af55e28`, 6 Commits) gemergt (`6a0cce0`). Alle Kern-IDs ✅ (T5 W3 W4 W5).
+  - Inhalt: Schlitten mit 4 Rentieren, 4 möblierte Innenräume, 7 Filzfiguren, Feinschliff Fenster/Schnee/Sternenhimmel
+  - Vertrag in ARCHITEKTUR §5 um das optionale Feld `controls` und die neuen Anker ergänzt.
+- **Belege (selbst nachgeprüft):**
+  - nur `src/world` und `ai-log` geändert. Trailer sind jetzt korrekt (`schneekugel-world / World-Builder`, `openai-codex/gpt-6.2-sol`), der Skill wirkt.
+  - Sichtprüfung: `Wohnstube.png` 9/10 (Kamin, Strumpf, Baum, Grammophon, Sessel, Teppich), `Schlitten-nah.png` 9/10 (eigenes Design, kein Rudolph-Look), `Figurenreihe.png` 9/10 (einheitlich, charmant)
+  - Build grün, `dist` 672 K; `tests/e2e.mjs` auf main → `E2E OK · 0 Fehler`, Draw Calls 10–193 (Schreibtisch 192–193). `_work/qa/m2-world/e2e.log`
+- **Entscheidung/Notiz:**
+  - Draw Calls am Schreibtisch sind von 108 auf 193 gestiegen (Sternenhimmel, Figuren in der Miniatur). Das liegt noch unter 300.
+    Für Bloom (FX 021) muss Reserve bleiben, deshalb wird QA das je Qualitätsstufe messen.
+  - Offen für Gameplay: Graybox-Props in `houses.ts` durch die neuen `controls` ersetzen (Kamin, Baumkerzen, Raum-Sichtbarkeit).
