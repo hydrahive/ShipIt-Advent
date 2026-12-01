@@ -216,7 +216,7 @@ try {
     for (const [seconds, name] of [[.5,'0-5s'], [2,'2s'], [6,'6s'], [18,'18s']]) {
       await advance(Math.round((seconds-last)*50), `schuetteln-${name}`); last = seconds;
     }
-    if (metrics['ruhe-30s'].ambientAirborne !== undefined) {
+    if (await page.evaluate(() => window.__SHIPIT__.flags.kugelSchnee)) {
       const rest = metrics['ruhe-30s'], final = metrics['schuetteln-18s'];
       assert.ok(rest.airborne > 0 && rest.ambientAirborne / rest.total >= .04 && rest.ambientAirborne / rest.total <= .08);
       assert.ok(metrics['schuetteln-0-5s'].highest >= .9 * final.ceiling);

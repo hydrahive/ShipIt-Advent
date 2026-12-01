@@ -361,3 +361,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Main übernehmen und Aufnahme-Konflikt lösen.
 - **Ergebnis:** Start-URL der Hütte behält die manuelle Uhr; der Schnee-Modus nutzt sie ebenso. Beide Flag-Variablen unterstützt, R9_FLAGS hat bei Duplikaten Vorrang. Syntax und Build grün.
 - **Belege:** tests/tools/r9-shots.mjs; npm run build
+
+### 050 · 2026-12-01 19:23 CET · Kugelschnee mit Notbremse ausgeliefert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Standard an, Flag aus mit alter Physik und unverändertem Dorf-Rieseln.
+- **Ergebnis:** Schüttelhub, Außen-Rieseln und veränderte Wiederanlauf-/Sinkregeln sind gemeinsam geschaltet. Test und Aufnahmeskript unterscheiden beide Modi.
+- **Belege:** src/fx/snow.ts; src/config/features.ts; tests/fx.mjs

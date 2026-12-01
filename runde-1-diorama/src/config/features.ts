@@ -5,6 +5,7 @@ export const FEATURES = {
   // MUST
   desk: true,
   shake: true,
+  kugelSchnee: true, // Notbremse für hohen Schüttelhub und Ruheschnee in der Miniatur.
   flyin: true,
   village: true,
   interiors: true,
