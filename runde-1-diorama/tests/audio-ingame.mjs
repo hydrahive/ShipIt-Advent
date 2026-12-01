@@ -5,7 +5,7 @@ import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertPortFree } from './tools/port-guard.mjs';
-import { chromium, errors as playwrightErrors } from 'playwright-core';
+import { chromium } from 'playwright-core';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 const port = Number(process.env.SHIPIT_PORT ?? 18230);
@@ -27,7 +27,8 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   // Messgerät: jede Verbindung zu einem destination wird zusätzlich in einen Analyser geleitet.
   await page.addInitScript(() => {
-    const contexts = [], loads = [], decoded = [], started = [], filters = [];
+    const contexts = [], loads = [], decoded = [], started = [];
+    const sources = new Map(), connections = new WeakMap();
     const urls = new WeakMap(), names = new WeakMap();
     const fetch = window.fetch;
     window.fetch = (...args) => {
@@ -43,7 +44,6 @@ try {
     const Orig = window.AudioContext;
     window.AudioContext = class extends Orig {
       constructor(...a) { super(...a); contexts.push(this); }
-      createBiquadFilter() { const n = super.createBiquadFilter(); filters.push(n); return n; }
       async decodeAudioData(bytes) {
         const audio = await super.decodeAudioData(bytes);
         const name = urls.get(bytes);
@@ -56,7 +56,11 @@ try {
       createBufferSource() {
         const src = super.createBufferSource(), start = src.start.bind(src);
         src.start = (...args) => {
-          if (names.has(src.buffer)) started.push(names.get(src.buffer));
+          if (names.has(src.buffer)) {
+            const name = names.get(src.buffer);
+            started.push(name);
+            sources.set(name, src);
+          }
           start(...args);
         };
         return src;
@@ -64,6 +68,10 @@ try {
     };
     const connect = AudioNode.prototype.connect;
     AudioNode.prototype.connect = function (dest, ...rest) {
+      if (dest instanceof AudioNode) {
+        if (!connections.has(this)) connections.set(this, new Set());
+        connections.get(this).add(dest);
+      }
       if (dest instanceof AudioDestinationNode) {
         const ctx = dest.context;
         if (!ctx.__meter) { ctx.__meter = ctx.createAnalyser(); ctx.__meter.fftSize = 2048; }
@@ -74,7 +82,19 @@ try {
     window.__audioTest = {
       count: () => contexts.length,
       loads, decoded, started,
-      cutoff: () => filters[0]?.frequency.value,
+      // Cutoff auf den tatsächlich verbundenen Pfaden des MP3-Players, nicht der erste Filter im Context.
+      path: (name) => {
+        const paths = [];
+        const walk = (node, cutoff, visited) => {
+          if (visited.has(node)) return;
+          if (node instanceof BiquadFilterNode && node.type === 'lowpass') cutoff = Math.min(cutoff, node.frequency.value);
+          if (node instanceof AudioDestinationNode) paths.push(cutoff);
+          else for (const next of connections.get(node) ?? []) walk(next, cutoff, new Set([...visited, node]));
+        };
+        const start = sources.get(name);
+        if (start) walk(start, Infinity, new Set());
+        return paths.length ? { cutoff: Math.min(...paths), bypass: paths.some(hz => hz === Infinity) } : null;
+      },
       rms: () => {
         const c = contexts[0]; if (!c?.__meter) return 0;
         const buf = new Float32Array(c.__meter.fftSize); c.__meter.getFloatTimeDomainData(buf);
@@ -121,23 +141,26 @@ try {
   console.log(`A1 Musik wieder an: RMS max ${unmutedRms.toFixed(4)}`);
   assert.ok(unmutedRms > 0.003, 'Wieder hörbar');
 
-  await page.evaluate(() => window.__SHIPIT__.go ? window.__SHIPIT__.go('flyin') : null);
+  // AUFTRAG.md:88: „Die Schreibtisch-Musik wird beim Eintauchen per Lowpass dumpf“.
+  // ZIEL.md U2: „Musik wird per Lowpass dumpf, Dorf-Ambiente blendet ein“.
+  // Nur die Außenmusik liegt hinter Glas. Dorfmusik und Kapelle müssen am Filter vorbei.
+  const path = name => page.evaluate(name => window.__audioTest.path(name), name);
+  assert.ok((await path('desk'))?.cutoff >= 15000, 'Außenmusik vor dem Eintauchen offen');
+  assert.equal(await page.evaluate(() => window.__SHIPIT__.go('flyin')), true);
+  const diving = await (await page.waitForFunction(() => {
+    const path = window.__audioTest.path('desk');
+    return window.__SHIPIT__.state() === 'flyin' && path && !path.bypass && path.cutoff < 8000 && path.cutoff;
+  }, null, { timeout: 10000 })).jsonValue();
+  console.log(`A2 Einflug: Außenmusik bei ${diving.toFixed(1)} Hz gefiltert`);
   await page.waitForFunction(() => window.__SHIPIT__.state() === 'village', null, { timeout: 20000 });
   await page.waitForFunction(() => window.__audioTest.started.includes('village'));
-  // Ziel bei .82 Lowpass (desk.ts / graph.ts): ca. 962 Hz. Web Audio gleitet asynchron nach.
-  const targetHz = 962, toleranceHz = 20;
-  const settledCutoff = await page.waitForFunction(([target, tolerance]) => {
-    const hz = window.__audioTest.cutoff();
-    return Math.abs(hz - target) <= tolerance ? hz : false;
-  }, [targetHz, toleranceHz], { timeout: 10000, polling: 100 }).catch(async error => {
-    if (!(error instanceof playwrightErrors.TimeoutError)) throw error;
-    const measured = await page.evaluate(() => window.__audioTest.cutoff());
-    throw new Error(`Lowpass nach Einflug: ${measured} Hz statt ${targetHz} ± ${toleranceHz} Hz nach 10 s`, { cause: error });
-  });
-  const cutoff = await settledCutoff.jsonValue();
-  console.log(`A2 Einflug: Master-Lowpass ${cutoff.toFixed(1)} Hz`);
+  const clearPath = async name => {
+    const result = await path(name);
+    assert.deepEqual(result, { cutoff: Infinity, bypass: true }, `${name}: ungefilterter Pfad zur Ausgabe (Cutoff ≥ 15 kHz)`);
+  };
+  await clearPath('village');
   const villageRms = await peak(2500);
-  console.log(`U2 im Dorf (Lowpass + Ambiente): RMS max ${villageRms.toFixed(4)}`);
+  console.log(`U2 im Dorf: Dorfmusik ohne Tiefpass, RMS max ${villageRms.toFixed(4)}`);
   assert.ok(villageRms > 0.002, 'Dorf hörbar');
 
   const names = ['desk', 'village', 'bakery', 'livingroom', 'workshop', 'chapel', 'sleigh', 'finale'];
@@ -166,7 +189,19 @@ try {
   await page.waitForFunction(() => window.__SHIPIT__.snapshot().nearest === 'door:chapel');
   assert.equal(await page.evaluate(() => window.__SHIPIT__.interactNearest()), true);
   await page.waitForFunction(() => window.__audioTest.started.includes('chapel'));
-  console.log('KAPELLE: eigener MP3-Buffer nach Eintritt gestartet');
+  await clearPath('chapel');
+  console.log('KAPELLE: eigener MP3-Buffer ohne Tiefpass gestartet');
+
+  const deskStarts = await page.evaluate(() => window.__audioTest.started.filter(name => name === 'desk').length);
+  assert.equal(await page.evaluate(() => window.__SHIPIT__.go('pause')), true);
+  assert.equal(await page.evaluate(() => window.__SHIPIT__.go('flyout')), true);
+  await page.waitForFunction(previousStarts => {
+    const path = window.__audioTest.path('desk');
+    return window.__SHIPIT__.state() === 'flyout' && path && !path.bypass && path.cutoff < 8000
+      && window.__audioTest.started.filter(name => name === 'desk').length > previousStarts;
+  }, deskStarts, { timeout: 10000 });
+  await page.waitForFunction(() => window.__SHIPIT__.state() === 'desk' && window.__audioTest.path('desk')?.cutoff >= 15000);
+  console.log('A2 Rückflug: Außenmusik blendet gefiltert ein und öffnet am Schreibtisch');
   assert.deepEqual(errors, [], 'keine Konsolenfehler');
   // Den ersten Renderer freigeben, bevor der Fallback eine frische Seite lädt.
   await page.close();
