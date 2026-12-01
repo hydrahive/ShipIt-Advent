@@ -36,3 +36,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Baum, Feuerwerk, Nordlicht, Glückwunsch, Musik und Debug-Hook nach Questabschluss.
 - **Ergebnis:** Ein Instancing-Batch für die Lichterkette, additive Burst-Points und ein Shader-Band. Figur bleibt steuerbar im Dorf; auf den Finaletrack folgt der bereits synthetisierte Kapellenchor.
 - **Belege:** src/fx/finale.ts; src/core/debug.ts; npm run typecheck grün
+
+### 006 · 2026-12-01 02:05 CET · Papieranhänger und winterliches HUD
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Startscreen, HUD, Toasts und Sprechblasen thematisch gestalten.
+- **Ergebnis:** Systemserif, CSS-Papier, rote Anhänger und barrierearm dekorierte Zähler; keine Mediendateien.
+- **Belege:** src/ui/hud.{ts,css}; npm run build
