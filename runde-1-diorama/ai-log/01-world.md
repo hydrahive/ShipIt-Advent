@@ -806,3 +806,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 064 · 360° Wald statt vier isolierter Haine
 - **Ergebnis:** Gestaffelte Winkel und Mindestabstand, Freihaltung von Bach, Wegen und Höfen. Bestehende instanzierte Kronen-/Stamm-Batches, Kollision nur innerhalb Walk-Radius. Verwehungen folgen dem Waldunterholz. Terrain-Shader unangetastet.
 - **Belege:** src/world/village.ts · scenery
+
+### 117 · 2026-12-01 18:23 CET · Kugelform: Bildvergleich und GPU-Budget prüfen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, NVIDIA ANGLE/Vulkan, GPT-5, Sonnet 4.5
+- **Prompt/Auftrag:** 064 · b8c8f83 und 0252751
+- **Ergebnis:** 198 statt 46 Randbäume. Alle festen Draw Calls unverändert. Nahvergleich und Draufsicht: Modelle wählen jeweils rechts, daher keine bestandene Gegenprobe. GPU A/B direkt hintereinander, Startlast 32,69/28,87, 0 Link-/Konsolenfehler; p95 +0,1/+0,4/+3,7 ms. E2E bei 14,95 scheitert an 4249,8 ms Einflug; übrige Suiten wegen Last nicht gestartet. Shader und D2 unangetastet.
+- **Belege:** _work/kugelform/064/{basis,neu,bewertung.md,gpu-basis.log,gpu-neu.log,e2e.log}
