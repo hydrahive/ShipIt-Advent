@@ -1,11 +1,11 @@
 import { outerHouses } from "./outerHouses";
 import { buildBrook } from './brook';
-import { bridgeGround, brookBank, outerTerrain } from './outerTerrain';
+import { bridgeGround, brookBank, brookX, outerTerrain } from './outerTerrain';
 import { snowTracks } from './snowTracks';
 import { snowRelief } from './snowRelief';
 import * as T from 'three';
 import type { Built, Quality } from '../core/types';
-import { BELL, BIG_TREE, FOREST, GLOBE_CENTER, GLOBE_RADIUS, GROUND_RADIUS, HOUSES,
+import { BELL, BIG_TREE, FOREST, GLOBE_CENTER, GLOBE_RADIUS, GROUND_RADIUS, HAMLETS, HOUSES,
   PLAZA, POND, SLED_HILL, SNOWMAN, STABLE, WALK_RADIUS } from '../config/layout';
 import { FEATURES } from '../config/features';
 import { ball, box, Cutouts, cylinder, felt, part, pose, seed, stamp } from './craft';
@@ -220,6 +220,35 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
     trees.push(pose(x, y, z, a, size));
     colliders.push({ type: 'cylinder', x, z, r: .8 * size, yMin: y, yMax: y + 6.4 * size });
   }
+  const outerTrees: T.Object3D[] = [];
+  for (const [cx, cz, spread, count] of [[-48,-72,17,14], [39,-73,19,16], [65,13,13,11], [-39,78,15,12]]) {
+    for (let i=0;i<count;i++) {
+      const a=i*2.399+cx, r=spread*Math.sqrt((i+.5)/count), x=cx+Math.cos(a)*r, z=cz+Math.sin(a)*r;
+      if (Math.hypot(x,z)>105 || Math.abs(x-brookX(z))<9 || HAMLETS.some(h=>Math.hypot(x-h.x,z-h.z)<8)) continue;
+      const y=groundHeight(x,z), size=.70+rng()*.57;
+      outerTrees.push(pose(x,y,z,a,size));
+      colliders.push({type:'cylinder',x,z,r:.68*size,yMin:y-.12,yMax:y+5.9*size});
+    }
+  }
+  const grove = spruce(6.7,1.98,false,true,true);
+  for (const [name, model] of [['outer-groves',grove.crown],['outer-grove-trunks',grove.trunk]] as const) {
+    const mesh=stamp(model.geometry,model.material,outerTrees);
+    mesh.name=name; mesh.receiveShadow=true; root.add(mesh);
+  }
+  const detail = new Cutouts();
+  for (const [x,z] of [[-80,48],[-72,46],[-58,-48],[63,53],[88,39],[37,62],[-30,-79]]) {
+    const y=groundHeight(x,z), a=rng()*6;
+    detail.add(ball(1).scale(1.6,.83,1.05).rotateY(a),0x6d7787,x,y+.20,z);
+    detail.add(ball(1).scale(1.42,.27,.87).rotateY(a),0xdbe7f3,x,y+.77,z);
+    colliders.push({type:'cylinder',x,z,r:.98,yMin:y-.35,yMax:y+1.02});
+  }
+  for (const h of HAMLETS.filter(h=>h.style==='wood'||h.style==='barn')) {
+    const x=h.x+4.4*h.size,z=h.z-2.6,y=groundHeight(x,z);
+    for (let i=0;i<7;i++) detail.add(cylinder(.16,.19,1.37,7).rotateX(Math.PI/2),i%2?0xa98b6f:0x765a51,
+      x+(i%3)*.31,y+.16+Math.floor(i/3)*.31,z);
+    colliders.push({type:'box',min:[x-.18,y-.15,z-.71],max:[x+.82,y+.93,z+.71]});
+  }
+  detail.finish(root).name='outer-rocks-and-firewood';
   const pine = spruce(6.2, 1.95);
   const forest = stamp(pine.crown.geometry, pine.crown.material, trees);
   const trunks = stamp(pine.trunk.geometry, pine.trunk.material, trees);
@@ -250,6 +279,11 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
       const z = h.z - Math.sin(a) * (i * 2.25 - 4.5) - Math.cos(a) * 4.1;
       fences.push(pose(x, groundHeight(x, z), z, a));
     }
+  }
+  for (const h of HAMLETS) for (let i=0;i<3;i++) {
+    const x=h.x+(i-1)*2.1,z=h.z-4.9*h.size;
+    fences.push(pose(x,groundHeight(x,z),z));
+    colliders.push({type:'box',min:[x-.14,groundHeight(x,z)-.25,z-.15],max:[x+2.25,groundHeight(x,z)+1.55,z+.15]});
   }
   const fenceMesh = stamp(fenceModel.geometry, fenceModel.material, fences);
   fenceMesh.name = 'fence-instances'; root.add(fenceMesh);

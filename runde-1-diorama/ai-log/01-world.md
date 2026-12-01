@@ -591,3 +591,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 045b
 - **Ergebnis:** Gewundener Westbach mit bewegter Normale und Eisrändern. Brückenplanken in einem Holzbatch, separate Kollisionshöhe und Geländer; Rendering und Bodengeometrie bleiben getrennt.
 - **Belege:** _work/landschaft/Schritt3-Bach.png; Build und Browsercheck.
+
+### 086 · 2026-12-01 14:26 CET · Realismus: Vier Haine, Zäune, Fels und Holzstapel
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 045b
+- **Ergebnis:** Vier zusätzliche Waldregionen mit vereinfachter gemeinsamer Instanzgeometrie, zusätzliche Zauninstanzen und ein Naturdetailbatch; Collider an Stämmen, Zäunen, Holz und Fels.
+- **Belege:** src/world/village.ts und spruce.ts; Schritt 4 Typecheck.

@@ -24,15 +24,15 @@ function spray(length: number, width: number, rise: number, snow: boolean) {
 
 const foliage = new T.MeshStandardMaterial({ vertexColors: true, roughness: .88, side: T.DoubleSide });
 let bark: T.MeshStandardMaterial | undefined;
-export function spruce(height: number, width: number, hero = false, snowy = true) {
+export function spruce(height: number, width: number, hero = false, snowy = true, distant = false) {
   const group = new T.Group();
   const rng = seed(hero ? 2017 : 4511), b = new Cutouts();
   const ornaments: T.Vector3[] = [];
-  const levels = hero ? 11 : 8;
+  const levels = hero ? 11 : distant ? 5 : 8;
   for (let i = 0; i < levels; i++) {
     const t = i / levels, y = (.14 + t * .82) * height;
     const length = width * (1 - t) ** .88;
-    const count = (hero ? 13 : 10) - Math.floor(t * 5), phase = i * 2.4;
+    const count = (hero ? 13 : distant ? 7 : 10) - Math.floor(t * (distant ? 3 : 5)), phase = i * 2.4;
     for (let j = 0; j < count; j++) {
       const a = phase + (j + (rng() - .5) * .44) * 2 * Math.PI / count;
       const span = length * (.7 + rng() * .3), w = span * (.19 + rng() * .11);
