@@ -78,6 +78,11 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 ## N6 · 2026-12-01 ~01:27 CET · Auftraggeber
 > ja legen wir mal los
 
-### A6 · Lead-Agent (Zusammenfassung, wird fortgeschrieben)
-- Plan freigegeben → Start M1 (Graybox-Durchstich). Lead legt Projekt-Gerüst und Schnittstellen fest (`runde-1-diorama/docs/ARCHITEKTUR.md`),
-  danach Spezialisten anlegen und parallel beauftragen.
+### A6 · 2026-12-01 ~01:45 CET · Lead-Agent (Zusammenfassung)
+- Plan freigegeben → Start M1 (Graybox-Durchstich).
+- Architektur-Vertrag `runde-1-diorama/docs/ARCHITEKTUR.md`: ein Koordinatensystem, der Schreibtisch ist ein Riese um die Kugel.
+- Projekt-Gerüst (Vite 8 + TS 5.9 + three 0.187) und Schnittstellen-Platzhalter angelegt.
+- GitHub Pages live: https://hydrahive.github.io/ShipIt-Advent/runde-1/
+- Spezialisten angelegt: schneekugel-engine, schneekugel-world, schneekugel-audio. Skill `bereich-schneekugel` mit den Regeln.
+- Aufträge 014–016 parallel vergeben (Briefings wörtlich in `runde-1-diorama/ai-log/prompts/`).
+- Testseite zeigt jetzt den echten Build (`vite preview` auf 18104).
