@@ -1,3 +1,4 @@
+import { nightEnvironment } from '../world/nightEnvironment';
 import { villageContactName } from '../world/villageContact';
 import { cabinEnvironment } from '../world/cabin/environment';
 import { createVillageLife } from '../npc/villageLife';
@@ -95,6 +96,7 @@ export function createApp(parent: HTMLElement) {
   const desk = cabin ?? buildDesk(quality.level), village = buildVillage(quality.level);
   const environmentStart = performance.now();
   const studyEnv = cabin ? cabinEnvironment(renderer, cabin) : studyEnvironment(renderer);
+  const nightEnv = FEATURES.dorfLook ? nightEnvironment(renderer) : undefined;
   if (debug) performance.measure('shipit:pmrem', { start: environmentStart, end: performance.now() });
   if (cabin) {
     events.on('quality:change', ({level}) => cabin.setQuality(level));
@@ -262,6 +264,13 @@ export function createApp(parent: HTMLElement) {
         if (debug) performance.measure('shipit:first-shadow-frame', { start: firstShadowStart, end: performance.now() });
         scene.environment = studyEnv;
         studyReady = true;
+      }
+      if (nightEnv) {
+        const mode = state.current === 'pause' ? state.previous : state.current;
+        const crossing = mode === 'flyin' || mode === 'flyout';
+        const outdoor = mode === 'village' || mode === 'sleigh' || mode === 'finale' ||
+          (crossing && camera.position.distanceToSquared(globeCenter) < layout.GLOBE_RADIUS ** 2);
+        scene.environment = outdoor ? nightEnv.texture : studyEnv;
       }
       fx.render(dt); ui.update(); debugPanel.update(realDt);
     }

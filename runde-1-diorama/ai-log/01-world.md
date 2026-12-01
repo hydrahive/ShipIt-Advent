@@ -1097,3 +1097,24 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Erster Messlauf: Hütte 229→235 Calls, obwohl nur drei Meshes ergänzt
 - **Ergebnis:** Glas rendert die Miniaturszene ein zweites Mal. Darum alle drei Objekte in einem dynamischen Batch zusammenfassen, mit expliziter Emissionsmaske nur für das Laternenglas. A/B-Bildprobe wartet jetzt auf den ersten Frame mit Draw Calls.
 - **Belege:** _work/kugelform/065-n26/erster-stand/{bilder.log,messung.json}
+
+### 159 · 2026-12-01 19:40 CET · Realismus: Figurenlicht ohne Studio-PMREM
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Figurenlicht und Lichtfall im Dorf
+- **Ergebnis:** GLB-JSON geprüft: elf Modelle mit Metallfaktor 0, ohne Metallmap oder Klarlack. Schreibtisch-Umgebung wurde bisher auch im Dorf verwendet und pro Figurmaterial übernommen. Einmalige schwache Nacht-PMREM nur hinter dorfLook; Innenräume und Glasaufnahme behalten ihre alte Umgebung.
+- **Belege:** _work/figuren-aussen/materialien.txt; app.ts, nightEnvironment.ts; Build.
+
+### 160 · 2026-12-01 19:41 CET · Realismus: Auslaufendes Licht unter Fenstern und Laternen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Figurenlicht und Lichtfall im Dorf
+- **Ergebnis:** Fensterschein um 24 % und Laternenradius von 3,65 auf 4,65 m verbreitert; moderate additive Verstärkung, keine neuen Draw Calls oder Lichtquellen.
+- **Belege:** src/fx/index.ts; Bildprobe und Build unter _work/figuren-aussen/.
+
+### 161 · 2026-12-01 19:53 CET · Realismus: Abnahme Figurenlicht
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Figurenlicht und Lichtfall im Dorf
+- **Ergebnis:** Figurenlicht bleibt 3/10; Fenster 7→5, Laternen 5→6, Erdung 6→6, Film 5→4. Kuppel-Lichtfall weiterhin nicht überzeugend. Das lokale IBL-Debuginstrument saß am alternativen Aufnahmepfad und lief nicht; kein separater Debug-Nachweis. Beide Hauptansichten unverändert 157/144 Calls. e2e, npc und gameplay-m2 in exklusiver Sperre Exit 0. Kein weiterer Bildlauf.
+- **Belege:** _work/figuren-aussen/{bewertung.md,bildsperre.log,suitensperre.log,vorher,nachher,e2e.log,npc.log,gameplay-m2.log}.
