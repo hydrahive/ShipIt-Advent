@@ -118,7 +118,7 @@ try {
   await hold(['a'], () => wait(() => window.__SHIPIT__.snapshot().position[0] < -1));
   await hold(['Shift', 'd'], () => wait(() => window.__SHIPIT__.snapshot().position[0] > .3));
   await press('Space'); await wait(() => window.__SHIPIT__.snapshot().position[1] > .35);
-  await wait(() => window.__SHIPIT__.snapshot().position[1] === 0);
+  await wait(() => Math.abs(window.__SHIPIT__.snapshot().position[1] - window.__SHIPIT__.snapshot().ground) < 0.03);
   // Baum (Radius 2,5 m) und Bäckerei (Radius 4 m) blockieren bei gleicher Vorwärtsrichtung.
   for (const [label, x, z, centerZ, minDistance] of [['Baum', 0, 5, 0, 2.85], ['Bäckerei', -18, -1.5, -8, 4.35]]) {
     assert.equal(await teleport(x, z), true);
@@ -166,7 +166,7 @@ try {
   assert.ok(distance > 51 && distance <= 55.05 && fy > 10, `Umlenkung bei d=${distance}`);
   await station('09', 'schlitten-flug', `Umlenkung bei ${distance.toFixed(2)} m`);
   await hold(['s', 'c'], () => wait(() => document.querySelector('#prompt').textContent.includes('Schlitten verlassen'), null, 15000));
-  assert.equal((await snapshot()).position[1], 0);
+  { const s = await snapshot(); assert.ok(Math.abs(s.position[1] - s.ground) < 0.03, `Landung y=${s.position[1]} Boden=${s.ground}`); }
   await station('10', 'schlitten-landung');
   await press('e'); await state('village');
   assert.equal(await eventCount('sleigh:enter'), 1);

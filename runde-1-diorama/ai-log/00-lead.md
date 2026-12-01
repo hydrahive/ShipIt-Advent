@@ -249,3 +249,31 @@ Format und Regeln: `ai-log/README.md`.
 - **Ergebnis:** läuft parallel zur Engine auf Branch `r1/world/figuren` von main @ f45ade4
 - **Belege:** folgt mit der Rückmeldung
 - **Entscheidung/Notiz:** Folgeauftrag geht an denselben Spezialisten (kennt den Stil). Die Ordner bleiben getrennt von der Engine.
+
+### 018 · 2026-12-01 01:55 CET · Engine (17409bd8) gemergt, Integration geprüft und repariert, M1 erreicht
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, Vite, Playwright (Chromium 156, SwiftShader), `analyze_image` (gemini-2.5-flash), Bericht `.hydrahive/reports/01a22f08-0665-…md`
+- **Prompt/Auftrag:** Prüfung nach Ablauf 05, Integration Engine + World + Audio auf main
+- **Ergebnis:**
+  - Branch `r1/gameplay/durchstich` (`67c509b`…`88c3a7f`, 19 Dateien, +1215/−33) per `--no-ff` gemergt (`081181f`). Vertrag, World und Audio sind unberührt.
+  - **Integrationsfehler gefunden und behoben (Lead):**
+    1. `src/gameplay/houses.ts`: `setGroundFn` lieferte außen konstant 0, das Gelände des World-Builders (`groundHeight`, Rodelhügel, Schneewehen) war nicht angebunden → jetzt angebunden.
+    2. Folge im Test: `tests/e2e.mjs:169` erwartete die Landung auf y = 0 exakt, auf echtem Gelände war es y = 0,1417. Der Test prüft jetzt „auf dem Boden“ (|y − ground| < 0,03). Dafür liefert `__SHIPIT__.snapshot()` zusätzlich `ground` (`src/core/debug.ts`). Dasselbe gilt für die Sprung-Landung (`tests/e2e.mjs:121`).
+  - Neu: `tests/audio-ingame.mjs` (`npm run test:audio`) misst den echten Ausgangspegel im Spiel (Analyser per Init-Script, ohne Änderung am Produktivcode).
+- **Belege:**
+  - `node tests/e2e.mjs` auf main nach dem Fix → `E2E OK · 0 Konsolen-, Seiten- und HTTP-Fehler`
+    - erster Frame 1514 ms, Einflug 3533 ms mit Glasblitz, Kuppelumlenkung bei 53,00 m, 5/5 Geschenke, einmal `finale:start`
+    - Draw Calls 9–108 (max. 108 am Schreibtisch, mit echter World-Optik)
+    - Protokolle `_work/qa/m1-integration/e2e{,-2,-3}.log`, `e2e-2.log` = roter Lauf vor dem Test-Fix
+  - `node tests/audio-ingame.mjs`:
+    - vor dem Klick 0 AudioContexts; nach „Schütteln“ 1 Context `running`, RMS 0,1375
+    - Musik aus → RMS 0,00000; wieder an → 0,1010
+    - im Dorf (Lowpass + Ambiente) 0,0872; Taste M → 0,00000
+    - 0 Konsolenfehler
+  - Sichtprüfung `04-dorf-third.png`: Nikolaus steht auf dem Boden, HUD sichtbar, keine Darstellungsfehler. `03-einflug.png`: Kugel, Dorf, Schnee, keine Fehler.
+  - SwiftShader-FPS 13–14 (Software-Rendering, nicht aussagekräftig, siehe Ablauf 06)
+- **Abnahme jetzt ✅ (mit Beleg):** T1 T3 S3 U1 U2 W2 W3 W4 W6 W7 (Engine) · A1 A2 (Audio, im Spiel) · S1 S2 T5 (World) · W1 (Optik + weiche Grenze 53 m)
+  - Offen für M2: W5 (≥3 NPCs mit Charme-Dialog, bisher Platzhalter), S4 (Schütteln mit Schneewirbel), echte Figuren, Innenräume und Schlitten (läuft: Auftrag 017)
+- **Entscheidung/Notiz:**
+  - Die Trailer der Engine lauten wieder `ChatGPT / Gameplay` (Auftrag startete vor der Skill-Präzisierung). Zuordnung: `schneekugel-engine`, `openai-codex/gpt-6.2-sol`.
+  - Vertragswunsch der Engine: Anker `bench:workshop` und `candle:chapel` → kommt mit World-Auftrag 017 (Innenräume).

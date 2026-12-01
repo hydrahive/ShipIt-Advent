@@ -1,6 +1,7 @@
 import { BoxGeometry, Group, Mesh, MeshStandardMaterial, Vector3 } from 'three';
 import type { HouseId } from '../config/layout';
 import type { Built, Ctx, GameState } from '../core/types';
+import { groundHeight } from '../world';
 
 type Room = keyof Ctx['layout']['INTERIORS'];
 const activities: Record<Room, { anchor: string; label: string; message: string; color: number }> = {
@@ -15,9 +16,10 @@ export function createHouses(ctx: Ctx, village: Built, interiors: Built, place: 
   const anchors = { ...village.anchors, ...interiors.anchors };
   const props = new Group(); ctx.interiorsRoot.add(interiors.root, props);
   for (const collider of interiors.colliders ?? []) collision.add(collider, 'interiors');
-  collision.setGroundFn(() => {
+  // Integration (Lead, Log #018): Außen gilt das Gelände des World-Builders (Rodelhügel, Schneewehen am Rand).
+  collision.setGroundFn((x, z) => {
     const mode = state.current === 'pause' ? state.previous : state.current;
-    return mode === 'interior' ? layout.INTERIOR_Y : 0;
+    return mode === 'interior' ? layout.INTERIOR_Y : groundHeight(x, z);
   });
   let busy = false;
   function fadeMove(from: GameState, move: () => void) {

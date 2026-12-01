@@ -32,6 +32,7 @@ export function createDebug(ctx: Ctx, parent: HTMLElement, controls: {
     events: log,
     anchors: () => Object.fromEntries(Object.entries(controls.anchors()).map(([id, p]) => [id, p.toArray()])),
     snapshot: () => ({ data: structuredClone(ctx.state.data), position: ctx.player.position.toArray(), yaw: ctx.player.yaw,
+      ground: ctx.collision.groundHeight(ctx.player.position.x, ctx.player.position.z),
       camera: ctx.camera.position.toArray(), roll: ctx.camera.rotation.z, lock: ctx.input.locked,
       nearest: ctx.interact.nearest()?.id, roots: { desk: ctx.deskRoot.visible, village: ctx.villageRoot.visible, interiors: ctx.interiorsRoot.visible } }),
   } });
