@@ -702,3 +702,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 053a
 - **Ergebnis:** Mond hellt bei unveränderten praktischen Warmlichtern Richtung Fensteröffnung auf, vorhandene Bohlen und Sprossen werfen reale Schatten; kalter Reflex aus der Fensterlaibung plus Restglut/Asche und Rauchimpuls.
 - **Belege:** src/world/cabin/{fire,lights}.ts; Typecheck Schritt 3.
+
+### 102 · 2026-12-01 16:39 CET · Realismus: Glasumgebung, Kerze und Girlande
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 053a
+- **Ergebnis:** Kalte volle Rechteck-Emissionsfläche entfernt; lokale Lichtquellen an Sims und Kerze nachgeführt. Figur nicht ohne Nachweis entfernt.
+- **Belege:** src/world/cabin/{environment,lights}.ts; Typecheck Schritt 4.

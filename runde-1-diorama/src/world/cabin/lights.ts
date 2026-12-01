@@ -33,6 +33,9 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
   moon.shadow.camera.updateProjectionMatrix();
   const string=new T.PointLight(0xffcd85,.018*DESK_SCALE**2,1.25*DESK_SCALE,2);
   string.position.copy(treePose).y=1.04; string.name='cabin-string-bounce'; root.add(string);
+  const mantel = new T.PointLight(0xffc28a,.038*DESK_SCALE**2,.72*DESK_SCALE,2);
+  mantel.name='cabin-garland-bounce'; mantel.position.set(firePose.x,.98,firePose.z+.28);root.add(mantel);
+  fixtures.spark.distance=.37*DESK_SCALE;
   const lamps=[fire,fixtures.spark,fixtures.warm];
   for(const light of lamps){ light.shadow.camera.near=.04*DESK_SCALE; light.shadow.camera.far=light===fire?1.55*DESK_SCALE:.75*DESK_SCALE; }
   for(const light of [moon,spot,...lamps]) {
@@ -77,7 +80,7 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
       shadowTick=Math.floor(t*8);
     }
     bounce.intensity=2.6*DESK_SCALE**2*f*(.65+.35*flicker);
-    hearthBounce.intensity=1.35*DESK_SCALE**2*f*(.80+.20*flicker);
+    hearthBounce.intensity=.93*DESK_SCALE**2*f*(.80+.20*flicker);
     fire.color.setRGB(1,.27+.08*flicker,.075+.025*flicker);
     embers.visible=f>.018;
     for(let i=0;i<n;i++){
@@ -86,7 +89,7 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
       pos[i*3+1]=.24+p*.66;pos[i*3+2]=firePose.z+.18+(z-.5)*.21;
     }
     geo.attributes.position.needsUpdate=true;embers.material.opacity=f*.69;
-    fixtures.spark.intensity*=c;fixtures.flame.visible=fixtures.core.visible=c>.025;
+    fixtures.spark.intensity*=c*1.65;fixtures.flame.visible=fixtures.core.visible=c>.025;
     fixtures.flame.scale.multiplyScalar(.47+.53*c);
     fixtures.warm.intensity=.21*DESK_SCALE**2*l;fixtures.bulb.visible=l>.025;fixtures.shadeMaterial.emissiveIntensity=.20*l;
   }};
