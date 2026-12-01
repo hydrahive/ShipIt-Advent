@@ -785,3 +785,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 055b · Hütte Material R3
 - **Ergebnis:** Dichterer Innenbaum mit feiner prozeduraler Nadel-Normale und zusätzlicher Aststaffelung im bestehenden Kronenbatch. Geknittertes Papier und plastischere Schleifen.
 - **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 114 · 2026-12-01 17:49 CET · R3 Material: Steine, Schamotte und Asche
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Gebrochene Steine mit wechselnden Winkeln und versetzten Stößen, abklingender Ruß, matte Mörtelfugen und Aschesplitter im Steinbatch.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts

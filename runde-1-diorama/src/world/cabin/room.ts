@@ -57,7 +57,7 @@ export function cabinRoom(root: T.Group) {
   wood.add(box(1.31,.069,.29),0xb99163,windowPose.x,.86,BACK+.145);
 
   const fx=firePose.x, fz=-.76;
-  masonry(stone,wood,fx,fz).finish(root).name='cabin-mortar';
+  masonry(stone,wood,fx,fz).finish(root,new T.MeshStandardMaterial({vertexColors:true,roughness:.95,envMapIntensity:.22})).name='cabin-mortar';
   for (let i=0;i<3;i++) {
     const x=fx-.32+i*.29, c=i===1?0x53704d:0x9a3540, y=.68+(i%2)*.012, z=fz+.41;
     upholstery.add(bevel(.106,.214,.046,.023).rotateZ(.071*(i-1)),c,x,y,z);
