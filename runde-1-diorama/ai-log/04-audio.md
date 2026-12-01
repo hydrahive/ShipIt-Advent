@@ -57,3 +57,52 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/016-audio-engine.md
 - **Ergebnis:** A1/A2 im Audiomodul geprüft: Lazy Unlock, M/Button am Signal, 1,5-s-Crossfade, Einflug-Lowpass mit Dorf-Ambiente, Fahrtwind, Panorama und 18 hörbare synthetische SFX. Neun WAVs à 10 s ohne Clipping, höchste Spitze 0,34707. Typecheck/Build grün (532 KiB). Die beauftragte Basis b2289d9 hat keine Audio-Integration in src/main.ts; die Abnahme im Spiel bleibt für A1/A2 offen. Melodien ohne externen Notenabgleich.
 - **Belege:** src/audio/{demo.html,verify.mjs}; _work/audio/{verify.log,build.log,*.wav}; assets.jsonl Zeilen 1–4 (SHA-256 geprüft); Implementierungscommits a4ef39d, 2d18a63, ffad50d, d9d27e0, b3d7e66.
+
+### 009 · 2026-12-01 02:24 CET · Start: Audio-Realismus auf eigener Basis
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/028-audio-realismus.md; aktueller Folgeauftrag
+- **Ergebnis:** Basis gemäß Folgeauftrag 5f24241 statt 4cc3c87 im älteren Briefing. Vorhandene node_modules verlinkt; nichts installiert.
+- **Belege:** Branch r1/audio/realismus; docs/STIL.md §Ton; Audio-Vertrag in src/core/types.ts unverändert.
+
+### 010 · 2026-12-01 02:24 CET · Dateilader und ausfallsichere Wiedergabe
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/028-audio-realismus.md §5
+- **Ergebnis:** Fetch/Decode erst ab Unlock, Schreibtisch zuerst, übrige Titel im Hintergrund. Synthese läuft sofort und bei Dateifehlern weiter. Crossfade nutzt vorhandene Busse. Grammophon nutzt die Datei des zuletzt gewählten Orts, gefiltert und mit Oberflächenrauschen, sonst die bisherige Partitur.
+- **Belege:** src/audio/files.ts; src/audio/index.ts
+
+### 011 · 2026-12-01 02:26 CET · Schreibtisch und Dorf: Lyria-Arrangements
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** generate_music google/lyria-3-clip-preview; transcribe_audio; ffmpeg
+- **Prompt/Auftrag:** Probetext aus prompts/028-audio-probe.txt und wörtliche Prompts in assets.jsonl
+- **Ergebnis:** Desk: Lead-Probe übernommen; Village: Versuch 1. Spracherkennung bei beiden leer (Desk laut Lead), kein zweiter Versuch nötig. MP3 Stereo 44,1 kHz/128 kbps, Zweipass-Loudnorm auf −20 LUFS und kurze Fades statt harter Loop-Naht.
+- **Belege:** assets.jsonl (SHA-256); desk.mp3 30.772245,493234,128228 -20.44 LUFS -8.43 dBTP;village.mp3 30.772245,493234,128228 -20.44 LUFS -8.72 dBTP
+
+### 012 · 2026-12-01 02:27 CET · Weitere Titel: Auswahl und Kapellen-Ersatz
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** generate_music google/lyria-3-clip-preview; transcribe_audio; ffmpeg
+- **Prompt/Auftrag:** Gewählte Prompts wörtlich in assets.jsonl; verworfene unten.
+- **Ergebnis:** Sleigh, Livingroom und Finale Versuch 1; Bakery und Workshop Versuch 2. Alle gewählten Rohdateien: Transkript leer. Die ersten Bakery-/Workshop-Versuche lieferten nichtleere, themenfremde Transkripte (kein Beweis für Stimmen); vorsorglich verworfen. Beide Kapellenversuche brachen ohne Daten ab. Kapelle verwendet das erlaubte Alternativwerk Stille Nacht als gemeinsame Datei mit Desk, ohne eigenes Orgelarrangement.
+- **Belege:** desk.mp3 30.772245,493234,128228 -20.44 LUFS -8.43 dBTP;village.mp3 30.772245,493234,128228 -20.44 LUFS -8.72 dBTP;sleigh.mp3 30.772245,493234,128228 -20.45 LUFS -7.71 dBTP;bakery.mp3 30.772245,493234,128228 -20.45 LUFS -8.36 dBTP;livingroom.mp3 30.772245,493234,128228 -20.44 LUFS -8.35 dBTP;workshop.mp3 30.772245,493234,128228 -20.45 LUFS -8.83 dBTP;finale.mp3 30.772245,493234,128228 -20.43 LUFS -7.99 dBTP
+
+Verworfene bzw. fehlgeschlagene Versuche (Prompts wörtlich):
+
+- Bakery 1 (nichtleeres Transkript): Instrumental, no vocals. Kling Glöckchen, klingelingeling (public-domain German carol, melody attributed to Benedikt Widmann, 19th century, around 1860; text Karl Enslin 1854). Recognizable traditional melody on a delicate mechanical music box accompanied by fingerpicked acoustic guitar, close warm sound in a Christmas bakery or living room. Gentle acoustic pulse and natural cadence. Faithful to the traditional melody, original arrangement.
+- Workshop 1 (nichtleeres Transkript): Instrumental, no vocals. O Tannenbaum (German public-domain traditional folk tune, text by Ernst Anschütz, 1824). Play the recognizable carol tune on airy clarinet and bassoon in a playful acoustic toy workshop, supporting flute, soft pizzicato bass, light buoyant tempo and a natural cadence. Faithful to the traditional melody, original arrangement.
+- Chapel 1 (OpenRouter-Stream ohne `[DONE]`, keine Daten): Instrumental, no vocals, no human voice or choir samples. Es ist ein Ros entsprungen (public-domain traditional German hymn, harmonized by Michael Praetorius in 1609). Present the recognizable original hymn tune on soft chapel pipe organ flute stops, with a small choir-like cushion made only of organ pipes and bowed strings, contemplative snowy chapel, delicate room reverb, natural cadence. Faithful to the traditional melody, original arrangement.
+- Chapel 2 (gleicher Streamfehler): Instrumental, no vocals. Es ist ein Ros entsprungen, traditional German public-domain hymn harmonized by Michael Praetorius, 1609. Clear traditional tune on chapel pipe organ with soft bowed strings, gentle natural reverb, quiet winter evening, no voices. Faithful to the traditional melody, original arrangement.
+
+### 013 · 2026-12-01 02:28 CET · Geräusche: Körpermoden, Kristallbruch, Feuer und Böen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Web Audio
+- **Prompt/Auftrag:** prompts/028-audio-realismus.md §4
+- **Ergebnis:** Foley modelliert statt Musikgenerator für Einzeleffekte: kurze Transienten ohne Fremdaufnahmen und ohne zusätzliche Downloadgröße. Glas/Bronze/Stahl mit Modensätzen und eigener Dämpfung; Schnee als verdichtete Rauschgranulate; Tür als Klinke, Haft-/Gleitimpulse und Rahmenanschlag; Feuer als Glutbett mit Impulsclustern; Wind als gefärbtes Rauschen mit Böen und Tempo-Filter. Loop-Naht im Puffer überblendet.
+- **Belege:** src/audio/{sfx,synth,ambience}.ts
+
+### 014 · 2026-12-01 02:31 CET · Abschluss: Produktionsbuild, Audiomessung und E2E
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; tsc; Vite; Playwright / Chromium; ffmpeg
+- **Prompt/Auftrag:** prompts/028-audio-realismus.md §7, Abnahme A1 A2 R7
+- **Ergebnis:** Typecheck/Build, npm run test:audio, src/audio/verify.mjs und E2E jeweils grün. Sieben Dateien, 3.452.638 Audio-Bytes bzw. 4.125.311 Bytes dist/ (du -sb). Dateidecoder-Peaks 0,3592–0,4062; defektes Desk-MP3 → Partitur. E2E: erster Frame 1783 ms, Einflug 3550 ms, Quest 5/5, keine Fehler. A2: Master-Lowpass ~987 Hz beim Einflug; Offline-Glas RMS 0,02181 → 0,00271; 18 Effekte und 4 Betten signalführend. A1: ohne Eingabe kein Context; Klick/Mute-Pfade grün, aber App entsperrt bereits beim ersten M und zweites M vor Klick ergibt RMS 0,0064 (src/core/app.ts:44–50, 103; nicht im erlaubten Bereich). R7: Kapellen-Orgelarrangement fehlt; Transkriptleerheit ist kein Hör- oder Melodiebeweis. Hörtest offen.
+- **Belege:** shipitgithub/_work/audio-realismus/{build,typecheck,test-audio,verify,e2e,preclick-m,music-metrics}.log; f039bbe, 2a971fd, 6fbad64, 39b86e2. Branch-Preview http://127.0.0.1:18234/ (18104 durch Lead-Preview belegt und unverändert).

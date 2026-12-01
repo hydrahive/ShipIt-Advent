@@ -65,6 +65,7 @@ try {
   assert.equal(await page.evaluate(() => audioProbe.contexts.length), 1);
   console.log('LIVE: vor Klick 0 Contexts, danach genau 1 laufender Context; M → RMS < 1e-5, Button → RMS > 0.012');
 
+  const nextTrackIndex = await page.evaluate(() => audioProbe.tracks.length);
   await page.click('#flyin');
   await page.waitForFunction(() => {
     const freq = audioProbe.filters[0].frequency.value;
@@ -73,14 +74,14 @@ try {
   await page.waitForFunction(() => Math.abs(audioProbe.filters[0].frequency.value - 1035) < 12);
   assert.equal(await page.locator('#lowpass').inputValue(), '0.8');
   await page.waitForFunction(() => audioProbe.gains.some(g => Math.abs(g.gain.value - 0.29) < 0.00001));
-  await page.waitForFunction(() => {
-    const [old, next] = audioProbe.tracks.map(n => n.gain.value);
+  await page.waitForFunction((index) => {
+    const [old, next] = audioProbe.tracks.slice(index - 1, index + 1).map(n => n.gain.value);
     return old > 0.15 && old < 0.85 && next > 0.15 && next < 0.85;
-  });
-  await page.waitForFunction(() => {
-    const [old, next] = audioProbe.tracks.map(n => n.gain.value);
+  }, nextTrackIndex);
+  await page.waitForFunction((index) => {
+    const [old, next] = audioProbe.tracks.slice(index - 1, index + 1).map(n => n.gain.value);
     return old < 0.00001 && next > 0.99999;
-  });
+  }, nextTrackIndex);
   console.log('LIVE: Desk → Village mit überlappenden Gain-Rampen; Endpegel 0 und 1.');
   await page.locator('#wind').focus();
   await page.keyboard.press('End');

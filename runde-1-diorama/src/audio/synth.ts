@@ -66,6 +66,22 @@ export class Synth {
     osc.onended = () => { osc.disconnect(); env.disconnect(); };
   }
 
+  resonance(out: AudioNode, at: number, frequency: number, peak: number, decay: number) {
+    // Freie, exponentiell gedämpfte Schwingung (−60 dB nach ~7 Zeitkonstanten).
+    const osc = this.ctx.createOscillator();
+    osc.frequency.value = frequency;
+    const env = this.ctx.createGain();
+    const attack = at + 0.0015;
+    const end = attack + decay * 7;
+    env.gain.setValueAtTime(0, at);
+    env.gain.linearRampToValueAtTime(peak, attack);
+    env.gain.exponentialRampToValueAtTime(peak * 0.001, end);
+    osc.connect(env).connect(out);
+    osc.start(at);
+    osc.stop(end);
+    osc.onended = () => { osc.disconnect(); env.disconnect(); };
+  }
+
   burst(out: AudioNode, at: number, length: number, peak: number, from: number,
     to = from, q = 0.8, attack = 0.008, type: BiquadFilterType = 'bandpass') {
     const src = this.ctx.createBufferSource();
