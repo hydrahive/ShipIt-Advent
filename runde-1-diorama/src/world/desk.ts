@@ -218,12 +218,17 @@ function props(root: T.Group, cabin=false) {
   // Kerze, kleiner Wachsteller und Pappschirm der Lampe.
   const candle = { x: .211, z: .051 };
   b.add(cabin?lathe([[0,0],[.030,0],[.036,.005],[.037,.010],[.032,.011],[0,.008]]):cylinder(.036, .029, .008), 0x5a766f, candle.x, TABLE+(cabin?0:.005), candle.z);
-  const wax=cabin?lathe([[0,0],[.018,0],[.020,.005],[.018,.072],[.0178,.089],[.015,.091],[.013,.084],[.006,.081],[0,.080]]):cylinder(.0175,.019,.089);
+  const wax=cabin?lathe([[0,0],[.018,0],[.020,.005],[.018,.069],[.0181,.088],[.015,.091],[.013,.083],[.011,.078],[.006,.076],[0,.075]]):cylinder(.0175,.019,.089);
   if(cabin) {
     const a=wax.attributes.position; for(let i=0;i<a.count;i++){const y=a.getY(i),r=Math.atan2(a.getX(i),a.getZ(i));a.setY(i,y+Math.max(0,(y-.075)/.016)*(.0014*Math.sin(r*5)+.0023*Math.cos(r*3)));} wax.computeVertexNormals();
     b.add(ball(.008).scale(.42,2.4,.48),0xe2bb90,candle.x-.014,TABLE+.065,candle.z+.011);
   }
-  b.add(wax,0xf0cdab,candle.x,TABLE+(cabin?.011:.049),candle.z);
+  if(cabin) {
+    const waxBatch=new Cutouts();
+    waxBatch.add(wax,0xf2cda5,candle.x,TABLE+.011,candle.z);
+    const mesh=waxBatch.finish(root,new T.MeshPhysicalMaterial({vertexColors:true,roughness:.79,sheen:.21,sheenColor:new T.Color(0xeeb687)}));
+    mesh.name='cabin-candle-wax'; mesh.castShadow=true; mesh.layers.enable(1);
+  } else b.add(wax,0xf0cdab,candle.x,TABLE+.049,candle.z);
   b.add(ball(.009).scale(.35, 1.25, .48), 0xffe6c6, candle.x + .017, TABLE + .073, candle.z + .003);
   b.add(cylinder(.0016, .002, .008, 6), 0x332333, candle.x, TABLE + .096, candle.z);
   const lampX = -.267, lampZ = -.133;
@@ -272,10 +277,25 @@ function props(root: T.Group, cabin=false) {
   const cocoa = new T.Vector3(.283, TABLE + .100, .154);
   const mugProfile = [[.001, 0], [.027, 0], [.042, .008], [.044, .017], [.047, .092], [.045, .096], [.041, .095], [.039, .017], [.001, .015]];
   const glaze = new T.MeshPhysicalMaterial({ color: 0x92292e, roughness: .33, clearcoat: .64, clearcoatRoughness: .15 });
-  part(root, new T.LatheGeometry(mugProfile.map(([x, y]) => new T.Vector2(x, y)), 48), glaze, cocoa.x, TABLE, cocoa.z);
-  part(root, new T.TorusGeometry(.026, .007, 12, 32), glaze, cocoa.x + .047, TABLE + .054, cocoa.z);
+  if(cabin) {
+    const cup=new Cutouts();
+    const profile=[[0,0],[.029,0],[.031,.003],[.031,.009],[.034,.010],[.038,.017],[.040,.033],[.043,.063],[.048,.091],[.048,.096],[.045,.098],[.042,.095],[.040,.086],[.035,.029],[.031,.019],[0,.018]];
+    const shape=lathe(profile,52), m=shape.attributes.position;
+    for(let i=0;i<m.count;i++) {
+      const x=m.getX(i),z=m.getZ(i),a=Math.atan2(x,z), f=1+.025*Math.cos(3*a)+.014*Math.sin(5*a);
+      m.setXYZ(i,x*f,m.getY(i)+.001*Math.sin(a*3)*(m.getY(i)/.098)**3,z*f);
+    }
+    shape.computeVertexNormals();cup.add(shape,0xa44942,cocoa.x,TABLE,cocoa.z);
+    const grip=new T.CatmullRomCurve3([[.041,.079,0],[.066,.084,.002],[.078,.068,.001],[.075,.046,0],[.055,.03,-.001],[.039,.030,0]].map(([x,y,z])=>new T.Vector3(x,y,z)));
+    cup.add(new T.TubeGeometry(grip,24,.0058,9,false),0x914939,cocoa.x,TABLE,cocoa.z);
+    const mug=cup.finish(root,new T.MeshPhysicalMaterial({vertexColors:true,roughness:.35,clearcoat:.46,clearcoatRoughness:.23}));
+    mug.name='cabin-glazed-mug'; mug.castShadow=true;mug.receiveShadow=true;mug.layers.enable(1);
+  } else {
+    part(root, new T.LatheGeometry(mugProfile.map(([x, y]) => new T.Vector2(x, y)), 48), glaze, cocoa.x, TABLE, cocoa.z);
+    part(root, new T.TorusGeometry(.026, .007, 12, 32), glaze, cocoa.x + .047, TABLE + .054, cocoa.z);
+  }
   b.add(cylinder(.0405, .04, .002, 26), 0x613a31, cocoa.x, TABLE + .083, cocoa.z);
-  b.add(new T.TorusGeometry(.045, .0022, 6, 26).rotateX(-Math.PI / 2), 0xf3ddc2, cocoa.x, TABLE + .094, cocoa.z);
+  if (!cabin) b.add(new T.TorusGeometry(.045, .0022, 6, 26).rotateX(-Math.PI / 2), 0xf3ddc2, cocoa.x, TABLE + .094, cocoa.z);
   for (let i = 0; i < 3; i++) b.add(box(.009, .004, .008).rotateY(i), 0xefdbcd,
     cocoa.x + (i - 1) * .015, TABLE + .085, cocoa.z + Math.sin(i * 2.4) * .02);
 

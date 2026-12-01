@@ -771,3 +771,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 055b · Hütte Material R3
 - **Ergebnis:** Weiche dunkle Bodenkontakte im vorhandenen Decal-Bündel, Tisch inklusive Mappe. Glanzfilm auf der Hüttenplatte durch matte Oberfläche ersetzt.
 - **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 112 · 2026-12-01 17:48 CET · R3 Material: Keramik und Wachs
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Tassenfuß, Töpferspur, Lippe und geschwungener Bogenhenkel in einem Keramik-Batch. Wachskrater mit rauem Sheen; getrennter Layer-1-Schattenwerfer, bei insgesamt gleicher Zahl Tischbatches.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts
