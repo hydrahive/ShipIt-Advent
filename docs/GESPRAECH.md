@@ -249,3 +249,13 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 
 ### A23 · Lead-Agent
 - Der laufende Kurzauftrag 056a läuft weiter, kein Neustart. Folgeaufträge an schneekugel-endabnahme dürfen größer sein: Phase 4 Filmlook und Endabnahme-Plan in einem Lauf (Lead #075).
+
+## N24 · 2026-12-01 ~18:03 CET · Auftraggeber
+> bitte prüfe nochmal die optik der schneekugel und des inhaltes irgendwie schaut es ein wenig so aus als häzze man ein viereck in die kugel gequetscht, ist der gruhndlayer eventuell viereckig und wir innerhalb der kugelb durch die optik physik verschoben ?
+
+## N25 · 2026-12-01 ~18:03 CET · Auftraggeber
+> villeicht könnte man das auch mit viel mehr wald beheben das es nur scho ausschautz durch die högel
+
+### A24/A25 · Lead-Agent
+- Boden und Glas sind rund, die Optik verschiebt nichts. Ursache: 4 Haine und 4 Hügel auf den Diagonalen, kahle Ränder bei 12, 3, 6 und 9 Uhr, die das Auge zum Quadrat verbindet.
+- Vorschlag des Auftraggebers übernommen: Waldring und Randhügel rundum (Briefing 064, Lead #083)

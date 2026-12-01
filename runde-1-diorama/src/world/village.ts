@@ -231,7 +231,7 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
       colliders.push({type:'cylinder',x,z,r:.68*size,yMin:y-.12,yMax:y+5.9*size});
     }
   }
-  const grove = spruce(6.7,1.98,false,true,true);
+  const grove = spruce(6.7,2.60,false,true,true);
   for (const [name, model] of [['outer-groves',grove.crown],['outer-grove-trunks',grove.trunk]] as const) {
     const mesh=stamp(model.geometry,model.material,outerTrees);
     mesh.name=name; mesh.receiveShadow=true; root.add(mesh);
@@ -250,7 +250,7 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
     colliders.push({type:'box',min:[x-.18,y-.15,z-.71],max:[x+.82,y+.93,z+.71]});
   }
   detail.finish(root).name='outer-rocks-and-firewood';
-  const pine = spruce(6.2, 1.95);
+  const pine = spruce(6.2, 2.48);
   const forest = stamp(pine.crown.geometry, pine.crown.material, trees);
   const trunks = stamp(pine.trunk.geometry, pine.trunk.material, trees);
   forest.name = 'forest-instances'; trunks.name = 'forest-trunks';

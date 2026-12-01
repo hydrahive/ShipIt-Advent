@@ -1408,3 +1408,207 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Die erhöhten Limits betreffen offenbar Laufzeit bzw. Iterationen, das Ausgabelimit pro Antwort steht weiter bei 16 384
   - Regel für schneekugel-endabnahme: Dateien immer in Stücken von höchstens 25–40 Zeilen schreiben lassen
+
+### 077 · 2026-12-01 17:42 CET · Konzept Phase 2 ✅ → 058 (fx, Linse), 059 (audio, Dorf dumpf), 060 (Konzept Phase 4)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung f985e425 (schneekugel-endabnahme, 056b): erster erfolgreicher Lauf in Stücken
+- **Ergebnis:**
+  - Konzept `docs/konzept/phase2-uebergang.md` (65 Zeilen, aus `_work` übernommen)
+    - Empfehlung: Variante A „Linse“, Schärfezug und Glaswölbung mit Farbsaum im bestehenden `finish.pass`, ca. 0,3–0,5 ms nur beim Flug, neues Flag `transition`
+    - Verworfen: B (echte DOF, der Composer hat keine Tiefe) und C (Schneeschleier wirkt wie ein Schnitt)
+  - **Befund Ton, vom Lead im Code bestätigt:**
+    - Lowpass auf dem Master (`graph.ts:10–11`); `desk.ts:57` → im Dorf bleibt alles bei 962 Hz
+    - `audio-ingame.mjs:127` prüft diesen Wert sogar als Soll
+    - Widerspricht `AUFTRAG.md:88` („die Schreibtisch-Musik wird dumpf“). Ein seit M2 unentdeckter Fehler: die ganze Dorf-Akustik dumpf
+  - Aufträge:
+    - **058** → schneekugel-fx (e420444a), Branch `r1/fx/uebergang-linse`
+    - **059** → schneekugel-audio (ea3c9567), Branch `r1/audio/dorf-klar`
+    - **060** → schneekugel-endabnahme (6f4cbcc2): Konzept Phase 4 Filmlook, 4 Stücke, nur 2 Dateien
+- **Entscheidung/Notiz:**
+  - Modell laut Spezialist: „Claude, Version von innen nicht feststellbar“. Seine Läufe enden bei 600 s bzw. 16k, das passt zu kreativultra.
+  - Phase 2 startet parallel zu Phase 1, Runde 3: keine Datei-Überschneidung (fx: `finish.ts`/`desk.ts`; realismus: `cabin/*`; audio: `src/audio/*`)
+  - Flag `transition` geht nur bei grüner Abnahme auf an
+  - Last ca. 28, deshalb in allen Briefings zuerst Code, Tests später
+
+### 078 · 2026-12-01 17:45 CET · 057 Tannen optisch ✅, Technik offen → Restnachweis + 055b Material R3
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 9df0778c (schneekugel-world)
+- **Ergebnis:**
+  - Commits:
+    - `3143a0f` dichter und grüner
+    - `d6bbb14` Breite/Höhe ca. 0,40
+    - `203f6e4` Schneepolster sichtbar
+    - `b6a4a06` Nachweis
+  - Kronen grün:
+    - Wald 32 → **91 %**
+    - Hain 29 → **95 %**
+    - Fenster 27 → **97 %**
+  - Grau/Weiß 17–18 → 2–6 %
+  - Dreiecke halbiert, da breitere Zweige weniger Segmente brauchen; Draw Calls auf allen Kameras gleich
+  - Hero-Baum pixelgleich
+  - Paarvergleich gpt-4o mit Gegenprobe: beide Male neu besser („lebendiger, fülliger“)
+  - **Lead-Bildcheck** (gpt-4o, `final/wald-nah.png`, `final/r9-dorf.png`): „dense and green, visible snow, no artifacts“, Schnee also nicht verloren
+  - Offen:
+    - `fx.mjs` Exit 1 (`__SHIPIT__` undefined bei `fxInfo`, Zeile 130), vermutlich Reload unter Last 29
+    - gameplay-m2 und fps-gpu wegen Last nicht gelaufen
+- **Entscheidung/Notiz:**
+  - Noch kein Merge, erst Restnachweis
+  - Folgeauftrag 8e55cdca an denselben Spezialisten:
+    - Teil 1: Restnachweis Tannen
+    - Teil 2: 055b Hütte Material R3 auf neuem Branch `r1/world/huette-material-r3`
+  - Hinweis an world: Layer 1 für neue Schattenwerfer, Draw Calls ≤ 240
+
+### 079 · 2026-12-01 17:48 CET · Konzept Phase 4 ✅ (4× Ja, < 0,1 ms), Lead-Bildurteil Dorf, 061 Konzept Phase 3 und Zeitplan
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 6f4cbcc2 (schneekugel-endabnahme, 060)
+- **Ergebnis:**
+  - `docs/konzept/phase4-filmlook.md` (63 Zeilen)
+    - **Ja:** Grading Lift/Gain mit `warmth` am Kaminfeuer, Halation über gefärbte Bloom-Stufen, Letterbox 2,39:1 nur beim Flug, sichtbares Korn
+    - **Nein:** anamorphe Streaks, Auto-Exposure, mehr chromatische Aberration, Lens Dirt
+    - zusammen < 0,1 ms, kein neuer Pass
+    - Paket P4-Filmlook an fx, 3,5 Std., Flag `filmlook`, **nach Merge 058**
+  - Befund dabei: Das Grading auf Niedrig fehlt ganz (`post.ts:53`, kein Composer). Das Korn liegt heute unter einer 8-Bit-Stufe, praktisch unsichtbar.
+  - **Lead-Bildurteil Dorf** (gpt-5, Echtzeit-Maßstab, Stand Tannen-Branch):
+    - `r9-dorf` 6/5/5/4/4
+    - `r9-nikolaus` 5/4/5/4/3
+    - Mängel: Schnee wie Eisbahn bzw. gekachelt, fehlende Kontaktschatten, Licht ohne Quelle bzw. Laternen ohne Glow, Maßstab, flache Fenster-Emissives, Spielkamera ohne Dunst
+  - **061** → schneekugel-endabnahme (36fb2788): Konzept Phase 3 (5 Maßnahmen) und Gesamtzeitplan bis Mi 18:00. Befunde ins Briefing gegeben, keine eigene Bildanalyse.
+- **Entscheidung/Notiz:**
+  - K10 („Niedrig schaltet sauber ab“): Niedrig ohne Grading ist zulässig, kein Umbau
+  - Die Einschätzung des Spezialisten teile ich: Filmlook allein hebt keine Note auf 8; Material und Erdung bestimmen das Minimum
+
+### 080 · 2026-12-01 17:53 CET · Hütte Licht R3: optisch angenommen, Rest (Technik, Fensterkreuz, Tiefen) nachgefordert
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 644ea4c9 (schneekugel-realismus, 055a)
+- **Ergebnis:**
+  - 8 Punkte committet (`3ecf157` … `1461715`, Nachweis `e80e509`/`a35bff9`)
+  - PIL R2 → R3:
+    - Kamin aus, Blau 13 → **38 %**, Schwarz 26 → 43 %
+    - Totale, Schwarz 12 → 18 %
+  - Draw Calls Totale **237**
+  - cabin und fx grün, e2e mit `page.goto`-Timeout, fps-gpu wegen Last nicht gelaufen
+  - Der Paarvergleich des Spezialisten zum Fenster ist nicht eindeutig (gpt-4o und Sonnet widersprechen sich)
+  - **Lead-Gegenprobe** (gpt-5, Seiten vertauscht, Bilder `_work/huette-r3/lead/`):
+    - **Totale:** R3 beide Male besser. „cool light clearly rakes in from the window“; Glanzstreifen und kalte Rechtecke nur noch in R2 gesehen; R3 „not too dark“.
+    - **Kamin aus:** R3 beide Male besser, aber „no visible hard window-cross shadow in either“ und „crush to black under the table“.
+    - **Sitzplatz:** Flammen nicht sichtbar, „blocked by tall orange seat on the right“.
+- **Entscheidung/Notiz:**
+  - Stand optisch angenommen
+  - Folgeauftrag b5376eb9 (gleicher Spezialist): Technik (e2e, fps-gpu), Fensterkreuz eingrenzen, Tiefen bei Kamin aus +0,3 Blenden ohne Ambient
+  - **Sessel verdeckt Kamin** → Aufgabe von world (055b Punkt 1 erlaubt schon das Versetzen). Wird nach dem laufenden Auftrag 8e55cdca nachgefordert, falls dort nicht gelöst.
+
+### 081 · 2026-12-01 17:54 CET · 058 Linse umgesetzt, Teilabnahme → Farbsaum, Restabnahme, danach P4-Filmlook
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung e420444a (schneekugel-fx)
+- **Ergebnis:**
+  - Commits:
+    - `ff1d285` Fahrkurve und Flag `transition`
+    - `b635c39` Finish-Shader
+    - `cb39f97` Aufnahmen
+    - `cee4f84`
+    - `0506a7c` Teilabnahme
+  - Build und `r9-shots --flight-only` mit `transition:1` grün; Hin- und Rückflug je 1× whoosh, Uniforms zurückgesetzt
+  - Draw Calls Anflug 249, Glas 195, Dorf 194
+  - Vorher-Bilder, `cabin:1`, Niedrig, Paarvergleich, Suiten und GPU fehlen (Last > 12)
+  - **Lead-Bildcheck gpt-5:**
+    - Anflug: „convincing focus pull … true lens DOF with bokeh, not a cheap box blur“
+    - Glas: „cinematic pass-through“, aber „heavy rainbow CA/striping … could be read as a glitch“, leichtes Banding
+  - **Lastursache** (`ps`): 24 Kerne, Spitzen kommen vom Chrome-GPU-Prozess der parallelen Playwright- bzw. r9-Läufe (realismus, audio). Die Last bleibt deshalb dauerhaft bei 15–28, solange 3–4 Spezialisten testen.
+- **Entscheidung/Notiz:**
+  - Folgeauftrag 670c3c2f: Farbsaum auf einen Randring maskieren; Restabnahme mit Lastregel „höchstens 2× 5 min warten, sonst Suiten bei < 16 mit Last-Angabe; GPU A/B direkt hintereinander unter gleicher Last“
+  - Danach P4-Filmlook auf `r1/fx/filmlook`, gestapelt auf die Linse
+  - **Lastregel gelockert:** Mit 4 parallel testenden Spezialisten wird < 12 bzw. < 8 nicht mehr erreicht. Vergleichsmessungen (A/B unmittelbar hintereinander) bleiben unter gleicher Last aussagekräftig. Absolute FPS-Werte melde ich nur mit Last-Angabe und bestätige sie vor der Endabnahme in einem ruhigen Fenster.
+  - Flag `transition` bleibt aus, bis die Restabnahme vorliegt
+
+### 082 · 2026-12-01 17:56 CET · Konzept Phase 3 ✅ + Zeitplan; Flag dorfLook; 062 D1/D3 an engine; 063 D5 wartet
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 36fb2788 (schneekugel-endabnahme, 061)
+- **Ergebnis:**
+  - `docs/konzept/phase3-dorf.md`: 5 Maßnahmen, ca. 0,2–0,4 ms und +3 Draw Calls
+    1. Schnee matt, ohne Kachelung
+    2. Kontaktschatten (InstancedMesh)
+    3. Laternen-Lichtfleck und Kegel (additiv instanziert, keine PointLights)
+    4. Fenster variieren
+    5. Bodendunst und Maßstab
+  - 5 Pakete D1–D5, 9,5 Std.
+  - Zeitplan bis Mi 18:00: Inhaltsstopp Mi 13:00, Trailer und Screenshots 13–16, Endabnahme 16–18
+  - Risiken: Last, Kritik 8 unrealistisch, Nachtbetrieb, Draw Calls Hütte, Datei-Überschneidungen, Trailer-Skript auf 60 s gebaut
+  - Flag **`dorfLook`** in `features.ts` angelegt (Standard aus), tsc grün
+  - Briefings 062 (D1 Schnee und Dunst, D3 Laternen) und 063 (D5 Figurenlicht)
+  - **062 → schneekugel-engine** (c60e134c), Branch `r1/engine/dorf-licht`
+  - **063 → schneekugel-npc: abgelehnt**, „Schon 5 Hintergrund-Aufträge laufen“. Branch `r1/npc/figurenlicht` ist angelegt, Vergabe sobald ein Platz frei ist.
+- **Entscheidung/Notiz:**
+  - Abweichend vom Konzept geht D1 an **engine** statt realismus (realismus ist mit dem Hütten-Rest belegt) und D3 ebenfalls an engine (fx ist mit Linse und Filmlook belegt). Beide auf einem Branch, weil D3 auf D1 aufbaut und `village.ts` sonst doppelt berührt wird.
+  - D2 (Kontaktschatten und Maßstab) und D4 (Fenster) gehen an world nach der Hütte, D5 an npc
+  - Ab jetzt höchstens 5 gleichzeitige Aufträge (Systemgrenze), entsprechend priorisieren
+  - Wir arbeiten über Nacht weiter, Merges macht der Lead ohne Rückfrage (Arbeitsweise ohne Nutzer)
+  - Die realistische Kritiknote steht in STATUS offen
+
+### 083 · 2026-12-01 18:03 CET · N24/N25: Kugelinhalt wirkt eckig → Ursache Layout, Briefing 064 Waldring
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - Code: Bodenscheibe rund (`GROUND_RADIUS` 114, Ring-Geometrie), Glas 120. Der Innenblick ist ein Cube-Capture, verschiebt aber nicht den Inhalt.
+  - gpt-5 zu `r9-kugel-nah`: „circular rim, no straight edges, not shifted“
+  - Draufsicht `_work/kugelform/draufsicht.png` (aus `outerTerrain.shape`, Hainen und Verwehungen nachgerechnet): 4 Haine und 4 Hügel auf den Diagonalen. gpt-5: „rough four-corner/square layout“, kahle Sektoren bei 12, 3, 6 und 9 Uhr.
+  - Briefing `064-kugel-rund.md`: Randwulst rundum plus Waldring mit ca. 180–260 instanzierten Tannen
+- **Entscheidung/Notiz:**
+  - Der Vorschlag des Nutzers (mehr Wald, Hügel) ist die richtige Lösung, kein Optik-Fix am Glas nötig
+  - **Vergabe nach dem Merge der Tannen** (Basis `spruce`), an world bzw. den ersten freien Spezialisten. Zurzeit laufen 5 von 5 Aufträgen.
+  - Priorität vor D5 (Figurenlicht): Die Kugel ist der erste Eindruck und betrifft Schreibtisch, Hütte und Dorf
+
+### 084 · 2026-12-01 18:10 CET · Merges Audio 059 und Tannen 057; Hütte R3 gesamt; 064 Kugel rund, 063 D5, Hütten-Technik vergeben
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldungen ea3c9567 (audio), b5376eb9 (realismus), 8e55cdca (world)
+- **Ergebnis:**
+  - **Audio 059 ✅:**
+    - Befund per Offline-Render bestätigt: Im Dorf lagen Musik, SFX und Ambiente bei −25 dB bei 4 kHz, jetzt 0 dB. Nur die Außenmusik bleibt bei 962 Hz.
+    - Neuer `whoosh` als Druckstoß
+    - audio-ingame, e2e und gameplay-m2 grün
+    - **Gemergt** `20370cc`
+  - **Tannen 057 ✅:**
+    - fx grün, der `fxInfo`-Fehler kam nicht wieder (Lastartefakt)
+    - **Gemergt** `9315991`
+    - Lead-Lauf auf main bei Last ca. 20: **e2e OK, gameplay-m2 OK, sleigh OK**, jeweils 0 Fehler (`_work/lead-tests/*-084.log`)
+    - Build grün
+  - **Hütte Licht-Nachtrag:**
+    - `bc1f50c` Mond 2048, `84cc69d` kalter Bodenreflex
+    - Kamin aus: Blau 44 %, Schwarz 41 %
+    - Fensterkreuz weiter nicht eindeutig
+    - **2 LINKFAIL** (Ordinal 107/108, Muster wie 054), e2e mit `cabin:1` im Timeout (erster Frame 9,6 s)
+  - **Hütte Material R3:**
+    - 8 Commits (`b75323c` … `e6d646a`), Totale 233, cabin grün
+    - gpt-4o bevorzugt R3 beide Male, Sonnet wählt beide Male links (Positionsbias, ohne Aussage)
+  - `r1/huette-r3-gesamt` = Licht R3 + Material R3 + main, konfliktfrei (`336c1a4`)
+  - Vergeben:
+    - **064 Kugel rund** → world (80f2f0ec)
+    - **063 D5 Figurenlicht** → npc (b05a80fb)
+    - **Hütten-Technik** (LINKFAIL, e2e mit Flag) → realismus auf `r1/huette-r3-gesamt` (2712a711)
+- **Entscheidung/Notiz:**
+  - Das Fensterkreuz schließe ich für Phase 1 ab, keine weitere Optikrunde. Die Technik hat Vorrang.
+  - Kritik Hütte R3 erst nach grüner Technik, auf dem Gesamtstand
+  - Worktrees von Tannen und Audio entfernt
+
+### 085 · 2026-12-01 18:19 CET · Linse und Filmlook: Einzelbewertung statt Paarvergleich; gemeinsame Testsperre
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 670c3c2f (schneekugel-fx)
+- **Ergebnis:**
+  - Linse:
+    - `60a3a21` Farbsaum als Randring und Dither, `92fb2fb` Sichtfeld am Ort
+    - Hütten-Totale 231
+    - GPU A/B Hütte p95 11,4 → 12,1 ms (+0,7) bei Last ca. 16, 0 LINKFAIL
+    - e2e rot: `flightMs` 4 533 bei Flag aus, Soll 3 500 ± 500
+  - Filmlook (`539c624` … `d65545d`):
+    - p95 Schreibtisch **+4,2 ms**, Dorf und Finale +0,3
+    - Korn auch verstärkt kaum sichtbar
+    - gpt-4o „Gleich“
+  - **Lead-Prüfung Linse:**
+    - Paarvergleich gpt-5: in beiden Reihenfolgen „B“, also Positionsbias, ohne Aussage
+    - **Einzelbewertung** (gleiche Frage, je Bild): Glasdurchtritt ohne Linse **3/10** („cheap wipe“), mit Linse **8/10** („purposeful pass through glass“); Anflug 6/6 („village inside the globe a bit soft“)
+  - Lead-e2e auf dem Linsen-Branch bei Last 31: `page.goto`-Timeout nach 10 s, schon vor dem Flug
+  - **Ursachenvermutung `flightMs`:** `app.ts:197` begrenzt `dt` auf 0,05 s. Unter Last läuft die Spielzeit langsamer als die Wanduhr, also kein Codefehler bei Flag aus (der Code-Pfad ist `LEGACY_SECONDS = 3.5`).
+- **Entscheidung/Notiz:**
+  - **Gemeinsame Testsperre** `tests/tools/mit-sperre.sh` (`flock` auf `/tmp/shipit-browser-test.lock`, `480cb53`) und Skill **`shipit-testlauf`**: Alle Browser- und GPU-Läufe laufen nacheinander, A/B in derselben Sperre, keine feste Lastgrenze mehr
+  - Ursache der Dauerlast 20–35: 4–5 Spezialisten mit gleichzeitigen Chromium-GPU-Läufen
+  - Die laufenden Aufträge (engine, world, npc, realismus) kennen die Sperre noch nicht; ab ihren nächsten Aufträgen Pflicht
+  - Folgeauftrag 85187667 an fx: Schärfe innen, Suiten und GPU unter Sperre; Filmlook-Kosten am Schreibtisch eingrenzen, Korn notfalls streichen
+  - **Regel für Bildurteile:** Wählt ein Modell bei vertauschten Seiten beide Male dieselbe Seite, gilt die Einzelbewertung
