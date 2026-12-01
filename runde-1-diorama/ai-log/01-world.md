@@ -120,3 +120,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 027 · Bewohner sieben Typen, zwei Kinder-Referenzen
 - **Ergebnis:** Werkstattgehilfe und Kind B vollständig rekonstruiert und eingebunden. Erstläufe von Bäckerin, Kind A, Schneemann ergeben unvollständige Netze (962, 436, 901 Dreiecke); Probe-Render bestätigt kaputte Silhouetten. Erneute Referenzen in ¾-Ansicht und stärkerer Trennung zum Hintergrund. Nur geprüfte Assets ausgeliefert; unbrauchbare bleiben in _work.
 - **Belege:** src/world/character.ts, ai-log/prompts/027-figuren-referenzen.txt; _work/realismus/figuren/*-probe-0.png; tsc grün
+
+### 018 · 2026-12-01 02:35 CET · Realismus: Vertex-Bewegung und synchronisierte Hufspuren
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js GLSL, Playwright
+- **Prompt/Auftrag:** 027 · Deformation ohne Skelett, alle vorhandenen Modusnamen
+- **Ergebnis:** Getrennte Profile für Menschen, Nikolaus, Rentier und Schnee; geteilte Geometrie, individuelle Uniforms, deformierte Normalen und Shadow-Map. Originalen Probe-Sack vom Boden getrennt und am Rücken befestigt. Vier Spurpunkte laufen per gleicher Funktion am realen Hinterhuf; Karottennase als separates PBR-Mesh vorbereitet. Dossier B noch nicht vorhanden.
+- **Belege:** src/world/figure-motion.ts, preview-motion.log; tsc und WebGL-Render grün

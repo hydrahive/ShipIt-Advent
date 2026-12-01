@@ -2,9 +2,9 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
-type ModelSpec = { height: number; yaw?: number; centerX?: number; largestComponent?: boolean };
+type ModelSpec = { height: number; yaw?: number; centerX?: number; centerZ?: number; separateSantaSack?: boolean; largestComponent?: boolean };
 const specs = {
-  santa: { height: 1.8 },
+  santa: { height: 1.8, centerZ: .19, separateSantaSack: true },
   elf: { height: 1.62 },
   'child-b': { height: 1.38 },
   reindeer: { height: 2.46, yaw: -Math.PI / 2, largestComponent: true },
@@ -34,12 +34,20 @@ function retainLargest(source: T.BufferGeometry) {
   for (let i = 0; i < index.count; i += 3) { const a = find(index.getX(i)); sizes.set(a, (sizes.get(a) ?? 0) + 1); }
   if (sizes.size < 2) return source;
   const largest = [...sizes].sort((a, b) => b[1] - a[1])[0][0];
+  return selectTriangles(source, a => find(a) === largest);
+}
+
+function selectTriangles(source: T.BufferGeometry, keep: (i: number) => boolean, all = true) {
+  const index = source.getIndex();
+  if (!index) return source;
   const remap = new Map<number, number>(), kept: number[] = [];
-  for (let i = 0; i < index.count; i++) {
-    const a = index.getX(i);
-    if (find(a) !== largest) continue;
-    if (!remap.has(a)) remap.set(a, remap.size);
-    kept.push(remap.get(a)!);
+  for (let i = 0; i < index.count; i += 3) {
+    const a = index.getX(i), b = index.getX(i + 1), c = index.getX(i + 2);
+    if (all ? !keep(a) || !keep(b) || !keep(c) : !keep(a) && !keep(b) && !keep(c)) continue;
+    for (const j of [a, b, c]) {
+      if (!remap.has(j)) remap.set(j, remap.size);
+      kept.push(remap.get(j)!);
+    }
   }
   const result = new T.BufferGeometry().setIndex(kept);
   for (const [name, attr] of Object.entries(source.attributes)) {
@@ -70,6 +78,18 @@ function bake(scene: T.Group, spec: ModelSpec) {
       const clean = retainLargest(geometry);
       if (clean !== geometry) { geometry.dispose(); geometry = clean; }
     }
+    if (spec.separateSantaSack) {
+      const p = geometry.getAttribute('position');
+      // Die Probe hat zwei Körper, verbunden nur durch einen dünnen Rest des Studiobodens.
+      // Das originale Sackgewebe an die Schulter versetzen; keine schwebende Bodenrequisite.
+      const sackPart = (i: number) => p.getX(i) > .115 && p.getY(i) < .68 && p.getZ(i) < .132;
+      const bag = selectTriangles(geometry, sackPart);
+      const body = selectTriangles(geometry, i => !sackPart(i));
+      geometry.dispose(); geometry = body;
+      bag.translate(-.39, .59, -.19).scale(.77, .77, .77).translate(.13, .29, -.10);
+      const pack = new T.Mesh(bag, o.material); pack.name = 'model-santa-sack'; pack.castShadow = true;
+      flat.add(pack);
+    }
     const m = new T.Mesh(geometry, o.material);
     m.castShadow = m.receiveShadow = true;
     flat.add(m);
@@ -78,7 +98,7 @@ function bake(scene: T.Group, spec: ModelSpec) {
   if (bounds.isEmpty() || size.y <= 0) throw new Error('Modell enthält keine nutzbare Geometrie');
   const k = spec.height / size.y;
   for (const o of flat.children as T.Mesh[]) {
-    o.geometry.translate(-(spec.centerX ?? center.x), -bounds.min.y, -center.z).scale(k, k, k);
+    o.geometry.translate(-(spec.centerX ?? center.x), -bounds.min.y, -(spec.centerZ ?? center.z)).scale(k, k, k);
     o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere();
   }
   return flat;

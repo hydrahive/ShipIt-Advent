@@ -1,6 +1,7 @@
 import * as T from 'three';
 import type { Built } from '../core/types';
 import { ball, box, Cutouts, cylinder, pose } from './craft';
+import { bindFigureMotion, deerHoof, moveDeerHoof } from './figure-motion';
 import { attachWorldModel } from './models';
 import { dowel, reindeer } from './reindeer';
 
@@ -39,7 +40,8 @@ export function buildSleigh(): Built & { setRun(speed: number, t: number): void 
     const x = i % 2 ? .92 : -.92, z = 3.63 + Math.floor(i / 2) * 2.72;
     const hitch = pose(x, 0, z); hitch.name = `sleigh-reindeer:${i}`; root.add(hitch);
     const deer = reindeer(true); hitch.add(deer.root);
-    let model: T.Group | undefined;
+    let rig: ReturnType<typeof bindFigureMotion> | undefined;
+    const rest = new T.Vector3();
     const harness = new Cutouts();
     harness.add(new T.TorusGeometry(.35, .033, 6, 18).scale(.77, 1, 1), leather, 0, 1.21, .29);
     harness.add(new T.TorusGeometry(.34, .028, 6, 18).scale(.79, 1, 1), leather, 0, 1.24, -.25);
@@ -47,31 +49,39 @@ export function buildSleigh(): Built & { setRun(speed: number, t: number): void 
     harness.add(cylinder(.045, .078, .094, 10), gold, 0, .88, .29);
     harness.add(ball(.027), steel, 0, .827, .29);
     const straps = harness.finish(hitch); straps.visible = false;
-    attachWorldModel('reindeer', hitch, group => { model = group; deer.root.visible = false; straps.visible = true; });
+    attachWorldModel('reindeer', hitch, group => {
+      rig = bindFigureMotion(group, 'deer'); rest.copy(deerHoof(group, Math.sign(x)));
+      deer.root.visible = false; straps.visible = true;
+    });
     lines.add(ribbon([[x * .74, .82, 1.45], [x * 1.5, .66, 2.3], [x * 1.54, .72, z - .62], [x * 1.38, 1.02, z + .26]], .026), leather, 0, 0, 0);
     const rein = new T.Mesh(cylinder(.028, .028, 1, 6), new T.MeshStandardMaterial({ color: leather, roughness: .8 }));
     hitch.add(rein);
     const from = new T.Vector3(x * .38, 1.02, .26);
     const trail = anchors[`trail:${i}`] = new T.Vector3();
     const hoof = deer.legs[i % 2 + 2];
-    return { deer, hitch, from, rein, trail, hoof, straps, model: () => model };
+    return { deer, hitch, from, rein, trail, hoof, straps, rest, rig: () => rig };
   });
   lines.add(dowel([-.85, .66, 1.48], [.85, .66, 1.48], .063), gold, 0, 0, 0);
   lines.finish(root);
   const axis = new T.Vector3(0, 1, 0), to = new T.Vector3(), delta = new T.Vector3();
   function setRun(speed: number, t: number) {
     const amount = T.MathUtils.clamp(speed, 0, 1);
-    team.forEach(({ deer, hitch, from, rein, trail, hoof, model, straps }, i) => {
+    team.forEach(({ deer, hitch, from, rein, trail, hoof, rig, rest, straps }, i) => {
       deer.run(t * 9 + i * 1.1, amount, Math.sin(t * 2.1 + i));
-      const fitted = model();
-      if (fitted) fitted.position.y = straps.position.y = deer.root.position.y;
+      const fitted = rig();
+      if (fitted) {
+        fitted.motion.set(t, amount, 9, i * 1.1);
+        straps.position.y = Math.abs(Math.sin(t * 9 + i * 1.1)) * .062 * amount;
+        moveDeerHoof(trail, rest, fitted.motion).add(hitch.position);
+      }
       // Lokale Gelenkmatrizen statt Weltkoordinaten, damit auch unter Roll/Yaw stabil.
       deer.head.updateMatrix(); deer.root.updateMatrix(); hoof.updateMatrix();
-      to.set(i % 2 ? .18 : -.18, .54, .58).applyMatrix4(deer.head.matrix).applyMatrix4(deer.root.matrix);
+      if (fitted) to.set(i % 2 ? .25 : -.25, 1.25 + straps.position.y, .29);
+      else to.set(i % 2 ? .18 : -.18, .54, .58).applyMatrix4(deer.head.matrix).applyMatrix4(deer.root.matrix);
       delta.subVectors(to, from);
       rein.position.copy(from).lerp(to, .5); rein.scale.y = delta.length();
       rein.quaternion.setFromUnitVectors(axis, delta.normalize());
-      trail.set(0, -.88, .035).applyMatrix4(hoof.matrix).applyMatrix4(deer.root.matrix).add(hitch.position);
+      if (!fitted) trail.set(0, -.88, .035).applyMatrix4(hoof.matrix).applyMatrix4(deer.root.matrix).add(hitch.position);
     });
   }
   setRun(0, 0);
