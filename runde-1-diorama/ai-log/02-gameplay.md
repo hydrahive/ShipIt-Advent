@@ -274,3 +274,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 062: Dorf D1 und D3
 - **Ergebnis:** Dunkle blaue Spuren und raue Texturproben ersetzten bei Flag an die alten spiegelnden Rillen: hochrauer Schnee, zwei nicht periodische Rauschskalen, unregelmäßig auslaufende Spuren, seltene Glitzerpunkte. Bodendunst setzt in der Tiefe und unter drei Metern zu. Pflaster und Flag-aus-Pfad bleiben erhalten.
 - **Belege:** Build inkl. Typprüfung; A/B und Suiten separat.
+
+### 040 · 2026-12-01 17:59 CET · D3: Instanzierte warme Laternenhöfe
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 062: Dorf D1 und D3
+- **Ergebnis:** Zwei additive Instanzbatches ohne Punktlichter, Geländegefälle wird pro Fleck berücksichtigt. Der Laternen-Schalter und der Spielzustand steuern Sichtbarkeit. addGlow nimmt Dorfposition, Farbe und Radius für D4 an.
+- **Belege:** npm run build grün; Bilder und GPU-Regression folgen.
