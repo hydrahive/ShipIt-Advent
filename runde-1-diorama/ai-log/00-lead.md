@@ -1109,3 +1109,24 @@ Format und Regeln: `ai-log/README.md`.
   - Phase 1 startet parallel zur Recherche, weil sie die höchste Priorität hat (erster Eindruck) und die Zeit bis zum Freeze knapp ist (~28 h).
   - Die Dossiers fließen in die Nachbesserungsrunden von Phase 1 und in die Phasen 2–4 ein.
   - Alles hinter dem Flag `cabin`: Ist es Mi 20:00 nicht abnahmefähig, bleibt das heutige Zimmer.
+
+### 060 · 2026-12-01 15:44 CET · Phase 0 abgeschlossen: Dossiers C–F gemergt, Lead-Entscheidung schriftlich (K0 ✅)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldungen 5ef9b9a6 (recherche C+D, pausiert nach beiden Commits) und 0e7edf11/591f59d0 (recherche-2 E+F)
+- **Ergebnis:**
+  - Merges `41e91f4` (C 138 Zeilen, D 148 Zeilen) und `3640fc0` (E 164 Zeilen, F 155 Zeilen)
+  - Lead-Kontrolle von C+D (der Spezialist pausierte vor der Abschlussprüfung): Worktree sauber, nur docs und ai-log geändert
+  - **`docs/recherche/ENTSCHEIDUNG-R2.md`** je Dossier: bauen, nur Hoch oder nicht, mit Phase und Begründung. Kernpunkte:
+    - **Bauen:**
+      - LUT-Grading, Mini-DoF auf Mittel bzw. Bokeh auf Hoch
+      - Lightmap für die Hütte, Feuerlicht ~1900 K
+      - Eisblumen, Fensterparallaxe
+      - Laternen-Lichtkegel, Bodennebel, Impostor-Waldrand, Schneelast
+      - Wind, eigene Kollision erweitern
+    - **Nur Hoch:** GTAO, Punktlicht-Cubemap-Schatten
+    - **Nicht:** FilmPass (doppeltes Korn), SSAO, verformbarer Schnee, Rapier (nicht in package.json, Addon lädt per CDN), three-mesh-bvh (fehlt)
+  - Zusatzbudget pro Phase auf Mittel: ≤ 2 ms über dem heutigen Stand
+- **Belege:** `docs/recherche/C–F`, `ENTSCHEIDUNG-R2.md`
+- **Entscheidung/Notiz:**
+  - Websuche der Spezialisten oft blockiert (Yandex-Fallback). Die Dossiers stützen sich offen gekennzeichnet stärker auf lokale three-Quellen und Fachwissen.
+  - Für den Abnahmezweck reicht das, weil jede Technik ohnehin per Messung und Kritik geprüft wird.
