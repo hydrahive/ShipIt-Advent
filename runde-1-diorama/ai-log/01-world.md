@@ -1104,3 +1104,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Figurenlicht und Lichtfall im Dorf
 - **Ergebnis:** GLB-JSON geprüft: elf Modelle mit Metallfaktor 0, ohne Metallmap oder Klarlack. Schreibtisch-Umgebung wurde bisher auch im Dorf verwendet und pro Figurmaterial übernommen. Einmalige schwache Nacht-PMREM nur hinter dorfLook; Innenräume und Glasaufnahme behalten ihre alte Umgebung.
 - **Belege:** _work/figuren-aussen/materialien.txt; app.ts, nightEnvironment.ts; Build.
+
+### 160 · 2026-12-01 19:41 CET · Realismus: Auslaufendes Licht unter Fenstern und Laternen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Figurenlicht und Lichtfall im Dorf
+- **Ergebnis:** Fensterschein um 24 % und Laternenradius von 3,65 auf 4,65 m verbreitert; moderate additive Verstärkung, keine neuen Draw Calls oder Lichtquellen.
+- **Belege:** src/fx/index.ts; Bildprobe und Build unter _work/figuren-aussen/.

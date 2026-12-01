@@ -5,7 +5,7 @@ import { createAmbientFx } from './ambient';
 // Fußspuren: zuständig ist gameplay/footprints.ts (Lead-Merge #028, Doppelung entfernt). fx/footprints.ts bleibt als Referenz ungenutzt.
 import { createFinale } from './finale';
 import { createLanternGlow } from './lanternGlow';
-import { InstancedMesh, Points, Vector3 } from 'three';
+import { Color, InstancedMesh, Points, Vector3 } from 'three';
 import { createPost } from './post';
 
 export function createFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, anchors: Record<string, Vector3>): System & { render(dt: number): void; info(): unknown; addGlow?: ReturnType<typeof createLanternGlow>['addGlow'] } {
@@ -14,7 +14,7 @@ export function createFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, anchors
   const finale = createFinale(ctx, anchors);
   const glow = ctx.features.dorfLook ? createLanternGlow(ctx) : undefined;
   if (glow) for (const [id, at] of Object.entries(anchors)) {
-    if (id.startsWith('lantern:')) glow.addGlow(at.clone().add(new Vector3(0, 2.71, 0)), 0xffbd72, 3.65);
+    if (id.startsWith('lantern:')) glow.addGlow(at.clone().add(new Vector3(0, 2.71, 0)), new Color(0xffbd72).multiplyScalar(1.38), 4.65);
   }
   if (glow) {
     const point = new Vector3(), outwardWorld = new Vector3();
@@ -27,7 +27,7 @@ export function createFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, anchors
         ctx.villageRoot.worldToLocal(point);
         object.localToWorld(outwardWorld.copy(position).add(outward));
         ctx.villageRoot.worldToLocal(outwardWorld);
-        glow.addGlow(point, tint, radius, 'window', outwardWorld.sub(point));
+        glow.addGlow(point, tint.clone().multiplyScalar(1.48), radius * 1.24, 'window', outwardWorld.sub(point));
       }
     });
   }
