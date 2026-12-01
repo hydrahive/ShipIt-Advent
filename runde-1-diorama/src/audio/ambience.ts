@@ -19,19 +19,19 @@ function bed(synth: Synth, out: AudioNode, frequency: number, speed: number, dep
   const { ctx } = synth;
   const src = ctx.createBufferSource();
   src.loop = true;
-  src.buffer = synth.noise;
+  let buffer = synth.noise;
   if (crackle) {
     // Unregelmäßige Impulse im Kaminbett; der Loop beginnt und endet rasch auf Null.
     const data = synth.noise.getChannelData(0);
-    const buffer = ctx.createBuffer(1, ctx.sampleRate * 7, ctx.sampleRate);
+    buffer = ctx.createBuffer(1, ctx.sampleRate * 7, ctx.sampleRate);
     const wet = buffer.getChannelData(0);
     for (let i = 0; i < wet.length; i++) {
       const x = data[i % data.length];
       wet[i] = (x * 0.045 + (Math.abs(x) > 0.987 ? x * 0.8 : 0))
         * Math.min(1, i / 512, (wet.length - 1 - i) / 512);
     }
-    src.buffer = buffer;
   }
+  src.buffer = buffer;
   src.playbackRate.value = speed;
   const band = filter(ctx, 'bandpass', frequency, 0.66);
   const motion = ctx.createGain();

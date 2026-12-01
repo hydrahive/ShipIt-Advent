@@ -43,3 +43,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/016-audio-engine.md
 - **Ergebnis:** Überlieferte Volksweise aus dem 19. Jh., gemeinfrei; handgesetzt nach Erinnerung, ohne moderne Vorlage. Zwei Spieluhr-Varianten mit gezupfter bzw. warmer flächiger Begleitung.
 - **Belege:** src/audio/scores/kling-gloeckchen.ts; assets.jsonl Zeile 4; Typecheck grün.
+
+### 007 · 2026-12-01 01:45 CET · Erster Browserlauf: Startfehler korrigiert
+- **Agent/Rolle:** ChatGPT / Audio
+- **Modell/Tool:** OpenAI ChatGPT, playwright-core / Chromium
+- **Prompt/Auftrag:** prompts/016-audio-engine.md
+- **Ergebnis:** 18200 bereits belegt, deshalb eigener Dev-Server 18216. Erster Live-Test blieb stumm: Chromium verbietet erneutes Zuweisen eines nichtleeren AudioBuffer; Kaminquelle bekommt den fertigen Puffer jetzt genau einmal.
+- **Belege:** _work/audio/vite-18200-failed.log; Browserstatus InvalidStateError; src/audio/ambience.ts; erfolgreicher Wiederholungslauf in _work/audio/verify.log.
+
+### 008 · 2026-12-01 01:46 CET · Abschluss: Audiomodul in Chromium geprüft
+- **Agent/Rolle:** ChatGPT / Audio
+- **Modell/Tool:** OpenAI ChatGPT, playwright-core / Chromium, tsc, Vite
+- **Prompt/Auftrag:** prompts/016-audio-engine.md
+- **Ergebnis:** A1/A2 im Audiomodul geprüft: Lazy Unlock, M/Button am Signal, 1,5-s-Crossfade, Einflug-Lowpass mit Dorf-Ambiente, Fahrtwind, Panorama und 18 hörbare synthetische SFX. Neun WAVs à 10 s ohne Clipping, höchste Spitze 0,34707. Typecheck/Build grün (532 KiB). Die beauftragte Basis b2289d9 hat keine Audio-Integration in src/main.ts; die Abnahme im Spiel bleibt für A1/A2 offen. Melodien ohne externen Notenabgleich.
+- **Belege:** src/audio/{demo.html,verify.mjs}; _work/audio/{verify.log,build.log,*.wav}; assets.jsonl Zeilen 1–4 (SHA-256 geprüft); Implementierungscommits a4ef39d, 2d18a63, ffad50d, d9d27e0, b3d7e66.
