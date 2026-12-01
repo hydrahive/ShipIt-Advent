@@ -577,3 +577,34 @@ Format und Regeln: `ai-log/README.md`.
   - Lehre: Spezialisten hinterlassen Server. Vor jedem Abnahmelauf prüft der Lead die Ports, der Wächter macht das jetzt automatisch.
   - Regel im Skill ergänzen: eigene Server beim Auftragsende beenden.
   - Kuppel-Blick (H5) und Kugel-Nachweis ≥ 7 → neues Briefing 035 an schneekugel-realismus, ohne DOF und mit Schleifen-Bremse.
+
+### 035 · 2026-12-01 03:47 CET · Merge N8-Feedback F1/F2/F4/F5, Folgeaufträge R4 und R8
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, Playwright (6 Suiten)
+- **Prompt/Auftrag:** Rückmeldungen
+  - 884c30cf (engine, fertig, W4 ✅)
+  - 8edbc3c2 (world, W4/W5 ✅, R4 ❌)
+  - 08ff0b0d (recherche, R8 ❌ Teil 1/2)
+- **Ergebnis:**
+  - Merge `r1/gameplay/schlitten-maus` → `d7caefe` (**N8 F2**):
+    - Maus-Y steuert den Pitch, gedämpft bis ±35°
+    - W hebt ab, S bremst
+    - Landehilfe unter 2,5 m und unter 7 m/s, setzt weich auf, E zum Aussteigen
+    - neuer `tests/sleigh.mjs`
+  - Merge `r1/realismus/figuren-n8` → `e9315f4` (**N8 F1/F4/F5**):
+    - Rentierfell auf beiden Flanken projiziert
+    - Gelenkbeugung bei Trab und Gang
+    - Nikolaus-Arme hängen und schwingen gegenläufig
+  - Integration auf main, nacheinander:
+    - build, e2e, sleigh, gameplay-m2, npc, fx und audio-ingame, **alle Exit 0**, 0 Konsolenfehler
+    - Draw Calls (low/medium/high): Schreibtisch 55/128/128, Dorf 76/111/111, Schlitten 87/121/120, Finale 99/134/134. Alle unter 300.
+    - `dist` 6,67 MB
+  - Damit ist das N8-Feedback F1–F5 vollständig auf main. F3 (Nebel) ist seit `2277d0d` erledigt.
+  - Offen und neu vergeben:
+    - 036 → schneekugel-world: Bewohner (Bäckerin, Schneemann, Sängerin, Dorfbewohner) als Bild→3D, schließt R4
+    - 037 → schneekugel-recherche: Dossier B Teil 2, schließt R8, höchstens 120 Zeilen pro Aufruf
+    - 035 (Kuppel-Blick H5, Kugel R9) läuft noch
+- **Belege:** `_work/qa/n8-merge/run.log`, `fx.log`, Spezialistenberichte `.hydrahive/reports/01a22f64-*`
+- **Entscheidung/Notiz:**
+  - Der Hook lehnt den Typ `merge(...)` und Betreffzeilen über 72 Zeichen ab. Merge-Commits laufen deshalb als `feat(r1): …` mit kurzem Betreff.
+  - Die Maus-Invertierung bleibt eine Konstante (`INVERT_MOUSE_Y`), kein Menüschalter. Das reicht für die Abgabe.
