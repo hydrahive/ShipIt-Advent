@@ -395,3 +395,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** FX-Suite und deterministische Einzelaufnahme auf jeweils passende Aussage prüfen.
 - **Ergebnis:** Einzelhub 39,48→149,92 von 156; 30-s-Ruhe 0→100; nach 18 s 9 Restwolke und 91 Ruheschnee. Höhe bleibt im festen Takt verpflichtend, FX prüft wiederholten Impuls und Absetzen statt die Höhe einer schon seitlich verteilten Wolke.
 - **Belege:** _work/kugel-leben/abschluss/final/{bild-0.log,bild-1.log,fx.log}; tests/fx.mjs
+
+### 055 · 2026-12-01 20:54 CET · Vulkan-Finale: NaN vor Bloom isoliert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright
+- **Prompt/Auftrag:** Flag-Ablation und Half-Float-Readback nach Szenenpass.
+- **Ergebnis:** 981/978/978/978 NaN-RGB-Kanäle bei a/b/c/d, jeweils ohne Inf. Ohne Kuppel weiterhin NaNs. Ohne Composer-MSAA keine NaNs und kein Block; Bloom-Abschaltung lässt NaNs im Szenenpuffer, verhindert aber die Flächenausbreitung.
+- **Belege:** _work/trailer-nan/vorher.log und vorher/
