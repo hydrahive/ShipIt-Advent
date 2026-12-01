@@ -260,3 +260,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 054: Hütten-Technik
 - **Ergebnis:** Altes Werkzeug versuchte verbotene Zustandswechsel und hielt Stationen fälschlich für Dorf/Finale. Nun kontrollierter Einflug und Rückflug, Zustandsassertion und Finale-FX-Nachweis. FPS_MIN_MEDIUM aktiviert das projektspezifische Budget; Schattenflackern bleibt unverändert.
 - **Belege:** RTX/Vulkan Mittel mit Hütte 119,1/128,9/128,8 FPS, keine Fehler; ohne Flag siehe nach-gpu-aus.log.
+
+### 038 · 2026-12-01 17:20 CET · Startzeit ohne Hütten-Flag gemessen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 054: Hütten-Technik
+- **Ergebnis:** E2E meldet 5721 ms bis zum ersten Frame ohne Flag bei Startlast 1,35. Die Hütte und ihr PMREM werden ohne Flag nicht erzeugt; kein Eingriff in den Standardstart nötig. SHIPIT_FIRST_FRAME_MS ermöglicht strengere Abnahme ohne Änderung des bisherigen Standards.
+- **Belege:** e2e.log: erster Frame 5721 ms. Paarvergleich (zwei Modelle, Gegenprobe) 4× Gleich, vollständiger Wortlaut unter _work/huette-technik/bewertung.md.

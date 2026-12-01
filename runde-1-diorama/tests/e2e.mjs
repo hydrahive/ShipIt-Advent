@@ -74,7 +74,7 @@ try {
   await page.goto(url.href, { timeout: 10000 });
   await wait(() => window.__SHIPIT__?.state() === 'desk' && window.__SHIPIT__.info().render.calls > 0);
   const loadMs = performance.now() - navigationStart;
-  assert.ok(loadMs < 10000, `Ladezeit ${Math.round(loadMs)} ms`);
+  assert.ok(loadMs < Number(process.env.SHIPIT_FIRST_FRAME_MS ?? 10000), `Ladezeit ${Math.round(loadMs)} ms`);
   assert.equal(await evaluate(() => window.__SHIPIT__.go('sleigh')), false, 'Ungültiger Zustandswechsel');
   await station('01', 'schreibtisch', `erster Frame ${Math.round(loadMs)} ms`);
   const initialCamera = (await snapshot()).camera;
