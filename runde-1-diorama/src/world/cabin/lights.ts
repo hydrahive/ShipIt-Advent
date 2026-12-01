@@ -50,6 +50,10 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
     color.needsUpdate=true;
   }
   fixtures.spark.distance=.37*DESK_SCALE;
+  const lampPool=new T.SpotLight(0xffcc92,0,.68*DESK_SCALE,.82,.59,2);
+  lampPool.position.copy(fixtures.warm.position);
+  lampPool.target.position.copy(fixtures.warm.position).setY(.765).add(new T.Vector3(.05,0,.028));
+  lampPool.name='cabin-lamp-downlight';root.add(lampPool,lampPool.target);
   const lamps=[fire,fixtures.spark,fixtures.warm];
   for(const light of lamps){ light.shadow.camera.near=.04*DESK_SCALE; light.shadow.camera.far=light===fire?1.55*DESK_SCALE:.75*DESK_SCALE; }
   // Cabin fixtures illuminate room blockers, not the playable miniature
@@ -125,6 +129,6 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
     geo.attributes.position.needsUpdate=true;embers.material.opacity=f*.69;
     fixtures.spark.intensity*=c*1.65;fixtures.flame.visible=fixtures.core.visible=c>.025;
     fixtures.flame.scale.multiplyScalar(.47+.53*c);
-    fixtures.warm.intensity=.21*DESK_SCALE**2*l;fixtures.bulb.visible=l>.025;fixtures.shadeMaterial.emissiveIntensity=.20*l;
+    fixtures.warm.intensity=.058*DESK_SCALE**2*l;lampPool.intensity=.112*DESK_SCALE**2*l;fixtures.bulb.visible=l>.025;fixtures.shadeMaterial.emissiveIntensity=.20*l;
   }};
 }

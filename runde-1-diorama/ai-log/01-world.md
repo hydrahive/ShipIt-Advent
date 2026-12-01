@@ -799,3 +799,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 055a
 - **Ergebnis:** Periodisches Sinus-Produkt durch gedrehtes gefiltertes Rauschen ersetzt; echte Fichtenkronen als Schattenwerfer auf Layer 1, weniger Frost, kleinere Flocken und begrenzte Mondscheibe.
 - **Belege:** window.ts; ein zusätzlicher instanzierter Schattenwerfer.
+
+### 116 · 2026-12-01 17:35 CET · Realismus: Lampenfleck statt flächigem Warmlicht
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Vorhandenes Lampenpunktlicht abgeschwächt, Spot ohne Schattenpass aus demselben Schirm zum Tisch.
+- **Belege:** lights.ts; kein neuer Draw-Pass.
