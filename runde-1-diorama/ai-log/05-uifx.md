@@ -285,3 +285,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Schreibtischkosten isolieren und nicht sichtbares Korn streichen.
 - **Ergebnis:** Zweiter Hash pro Pixel entfernt; Basiskorn und Linsen-Dither unverändert. Halation ändert nur Uniform-Tints. FPS_DIST und FPS_STATION erlauben A/B mit instrumentierten Builds.
 - **Belege:** _work/fx/p4/sperre; src/fx/{finish,post}.ts
+
+### 039 · 2026-12-01 18:22 CET · P4: Funktionsprüfung für Letterbox und Kamin
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Balkenhöhe 2,39:1 bei Hin- und Rückflug, Wärme bei Kamin an/aus messen.
+- **Ergebnis:** Prüfung im manuellen Takt; Kamerazustände und Shader-Werte werden als JSON ausgegeben.
+- **Belege:** tests/tools/r9-shots.mjs --film-check

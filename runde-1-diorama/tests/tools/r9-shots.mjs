@@ -156,8 +156,37 @@ try {
       await setupCamera();
     }
   }
+  const filmCheck = process.argv.includes('--film-check');
+  if (filmCheck) {
+    const manual = new URL(pageUrl); manual.searchParams.set('manualClock', '');
+    await page.goto(manual.href, { waitUntil: 'networkidle' });
+    const result = await page.evaluate(() => {
+      const d = window.__SHIPIT__, cabin = window.__SHIPIT_CABIN_WORLD__;
+      if (!d.flags.filmlook || !cabin) throw new Error('Filmlook und Hütte erforderlich');
+      const march = n => { for (let i=0; i<n; i++) d.step(.04, false); };
+      const post = () => d.fxInfo().post;
+      march(32); d.step(.04);
+      const on = post().warmth, desk = post().bars;
+      cabin.controls.setFire(false); march(75); d.step(.04);
+      const off = post().warmth;
+      d.go('flyin'); march(25); d.step(.04);
+      const into = post().bars;
+      march(100); d.step(.04);
+      const village = post().bars, landed = d.state();
+      d.go('pause'); d.go('flyout'); march(25); d.step(.04);
+      const out = post().bars;
+      march(100); d.step(.04);
+      return {on,off,desk,into,village,out,returned:d.state(),end:post().bars,landed,aspect:innerWidth/innerHeight};
+    });
+    console.log('Film-Funktionsprüfung', JSON.stringify(result));
+    assert.ok(result.on - result.off > .5, 'Kamin muss die Farbtemperatur ändern');
+    assert.deepEqual([result.desk,result.village,result.end,result.landed,result.returned],[0,0,0,'village','desk']);
+    const expected = .5 * (1-result.aspect/2.39);
+    assert.ok(Math.abs(result.into-expected)<.001 && Math.abs(result.out-expected)<.001);
+    metrics.film = result;
+  }
   if (flightShots || flightOnly) await captureFlight();
-  if (flightOnly) { /* Nur die drei Vergleichsaufnahmen. */ }
+  if (flightOnly || filmCheck) { /* Nur die angeforderte Prüfung. */ }
   else if (filmOnly) {
     await page.evaluate(() => { const d = window.__SHIPIT__; d.go('flyin'); d.skipFlyin(); });
     await page.waitForFunction(() => window.__SHIPIT__.state() === 'village');
