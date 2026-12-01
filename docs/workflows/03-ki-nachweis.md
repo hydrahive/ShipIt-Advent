@@ -58,3 +58,11 @@ Verworfene Assets bleiben im Register mit `"status":"verworfen"` und werden nich
 - `AI_PROCESS.md` (2–3 Absätze): welche Tools und Modelle, wie vorgegangen, wie viele Agenten.
   Das schreibt der Lead, mit Verweis auf die Logs.
 - `docs/ENTSTEHUNG.md` (Repo-Wurzel) wird um die Runden-Chronik ergänzt.
+
+## Screenshots des Auftraggebers
+Der Auftraggeber legt Screenshots in `shipitgithub/Screenshots/` ab (Freigabe zur Veröffentlichung: 01.12.2026, GESPRAECH N7). Der Lead
+1. prüft sie per `analyze_image` auf sichtbare Geheimnisse (Tokens, Passwörter, unmaskierte IPs),
+2. benennt sie nach `JJJJ-MM-TT_HHMM_<inhalt>.png` (Zeit = Dateizeit) und verschiebt sie nach `runde-N-*/docs/ki-nachweis/`,
+3. ergänzt die Tabelle in `ki-nachweis/README.md` (Inhalt, sha256) und committet als `docs(rN): …`.
+
+Den Ordner `Screenshots/` selbst **nie** per `git add -A` mitnehmen. Vor jedem Commit `git status -s` prüfen.
