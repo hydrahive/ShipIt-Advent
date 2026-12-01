@@ -34,6 +34,9 @@ export function createMoteBatch(ctx: Ctx, parent: Object3D, name: string, capaci
           shape = 1.0 - smoothstep(.61,.71,length(p));
         } else if (look.y > 2.5 && look.y < 3.5) {
           color = vec3(1.0,.70,.30);
+        } else if (look.y > 5.5) {
+          color = vec3(.52,.59,.65);
+          shape *= shape;
         } else if (look.y > 4.5) {
           color = vec3(1.5,.87,.40);
           shape *= shape;
@@ -63,7 +66,7 @@ export function createMoteBatch(ctx: Ctx, parent: Object3D, name: string, capaci
         m.v.y -= m.gravity * dt; m.p.addScaledVector(m.v, dt);
         m.p.toArray(positions, n * 3);
         const fade = m.life / m.ttl;
-        styles.set([m.size * (m.kind === 0 || m.kind === 3 ? 1 + .85 * (1 - fade) : 1),
+        styles.set([m.size * (m.kind === 0 || m.kind === 3 || m.kind === 6 ? 1 + .85 * (1 - fade) : 1),
           m.opacity * Math.min(fade * 2.1, 1, (1 - fade) * 12), m.kind, m.tint], n++ * 4);
       }
       points.visible = n > 0; geometry.setDrawRange(0, n);

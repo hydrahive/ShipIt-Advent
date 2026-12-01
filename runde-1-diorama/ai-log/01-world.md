@@ -577,3 +577,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 048 auf 0a00ce3; unterwegs ohne neue GLBs
 - **Ergebnis:** 8 Spaziergänger, 3 Rehe, 2 Zugrentiere und 3 Rodelkinder plus Wagen; keine Interaktables oder Questanker. Dekorative Wege im Kern und Waldrand.
 - **Belege:** src/npc/villageLife.ts; src/config/layout.ts
+
+### 084 · 2026-12-01 14:22 CET · Realismus: Rauch aus registrierten Schornsteinen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 048 Schritt 2, ein Points-Batch für alle chimney:-Anker
+- **Ergebnis:** Sanft driftender graublauer Rauch, bereits am Schreibtisch aktiv. Erweiterungsring braucht nur weitere chimney:-Anker, keine separate Emitter-Logik.
+- **Belege:** src/fx/{ambient,motes}.ts

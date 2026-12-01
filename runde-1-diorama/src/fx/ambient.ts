@@ -9,7 +9,11 @@ export function createAmbientFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, 
   const scent = createMoteBatch(ctx, interiorsRoot, 'fx-bakery-scent', 36);
   const sparks = createMoteBatch(ctx, villageRoot, 'fx-sleigh-sparks', 192, true);
   const bursts = createMoteBatch(ctx, villageRoot, 'fx-interaction-particles', 160);
-  const all = [steam, scent, sparks, bursts];
+  const smoke = createMoteBatch(ctx, villageRoot, 'fx-chimney-smoke', 384);
+  const all = [steam, scent, sparks, bursts, smoke];
+  // Die Registry wird nach dem Platzieren von Häusern übergeben, inklusive Erweiterungsring.
+  const chimneys = Object.entries(anchors).filter(([id]) => id.startsWith('chimney:'))
+    .map(([id, mouth], i) => ({ id, mouth, next: .083 * (i % 7) }));
   const pos = new Vector3(), last = new Vector3();
   const cocoa = deskAnchors.cocoa ?? new Vector3(.283, .875, .154);
   const oven = anchors['oven:bakery'] ?? new Vector3(layout.INTERIORS.bakery.x, layout.INTERIOR_Y, layout.INTERIORS.bakery.z - 3);
@@ -51,6 +55,14 @@ export function createAmbientFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, 
         ovenClock -= .12;
         pos.set(oven.x + rand(1.15), oven.y + 1.15, oven.z + rand(.55));
         scent.spawn(pos, rand(.55), .66 + rand(.27), .45 + rand(.38), 2.4, .26, .47, 3);
+      }
+      if (villageRoot.visible) for (const pipe of chimneys) {
+        pipe.next -= dt;
+        if (pipe.next > 0) continue;
+        pipe.next += .29 + Math.random() * .15;
+        pos.copy(pipe.mouth); pos.x += rand(.21); pos.y += .12; pos.z += rand(.21);
+        smoke.spawn(pos, .36 + rand(.29), .73 + rand(.28), -.15 + rand(.24),
+          4.4 + rand(.6), .86 + Math.random() * .47, .39, 6);
       }
       if (state.current === 'sleigh') {
         flightAge += dt; trailClock += dt;
