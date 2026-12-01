@@ -1016,3 +1016,26 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Die Herkunft des Logos ist die Wettbewerbs-Infografik, eine Lizenz ist nicht angegeben. Die Verwendung im eigenen Wettbewerbsbeitrag hat der Auftraggeber gewünscht (N12). Das ist im Asset-Register vermerkt.
   - Startmenü: „Eine Weihnachtsminiatur“ und der Untertitel sind entfernt, damit es nicht überladen wirkt (Entscheidung von fx).
+
+### 055 · 2026-12-01 14:18 CET · 045a Timeout → Stand gesichert, geprüft, gemergt (G1 ✅); zweite Welle 045b und 048
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, Playwright, PIL, analyze_image (openai/gpt-4o), plugin__minimax-creator__vision
+- **Prompt/Auftrag:** Rückmeldung 54169575 (engine 045a): Timeout nach 1800 s
+- **Ergebnis:**
+  - Branch hatte 3 Commits (Maße, Renderwelt und Einflug, Testrahmen) plus uncommittete Änderungen (Schütteln-Impuls ohne doppelte Skalierung, gameplay-m2-Landung 60 s, r9-shots mit `g1-frontal`). Vom Lead als `2575f53` gesichert, verwaiste Server beendet.
+  - G1-Rechnung (Spezialist): Kugelboden y = −84, Boden bei **35 %** (vorher 62 %), Fläche **40 828 m²** (3,86×), Innenräume y = −116 (Decke −108 < Kugelboden −84 > Tisch −140)
+  - gpt-4o auf `g1-frontal`: „Boden etwa bei 30–40 % … Luftraum 60–70 % … wirkt ziemlich luftig … keine Lücken, nichts schwebt“
+  - **Glanz:** Messung im Kugelbereich 1,47 % → 0,56 %, weil die Glasdicke mitskaliert wurde und das Glas dadurch diffuser wirkt. Paarvergleich mit vertauschten Seiten:
+    - gpt-4o 2/2 → **neu besser**, „Glanzlichter weicher und natürlicher“
+    - MiniMax-Vision 2/2 → **neu besser**, „Glanzlichter zahlreicher und heller“
+    - Die Messung allein täuscht, also kein Rückschritt.
+  - Die Messung des Spezialisten (Mittel ca. 103 FPS) lief unter Last. Lead-Messung unbelastet: **Mittel 174/169/171 FPS**, 0 LINKFAIL.
+  - Merge `204978d`. Integration auf main: 6 Suiten ✅ (Last < 8), Schriftzug-Test und fps-gpu siehe `_work/qa/m055-main/`. dist 11,1 MB.
+  - Draw Calls Mittel: Schreibtisch 172, Dorf 101, Finale 126
+  - **Gemini 2.5 Flash und Pro sowie claude-3-5-sonnet** sind auf OpenRouter nicht mehr verfügbar (404). Als zweites Bildmodell dient jetzt `plugin__minimax-creator__vision`.
+  - Zweite Welle parallel, ohne Datei-Überschneidung:
+    - **045b** → schneekugel-realismus: Landschaft, ≥ 8 Häuser, Bach mit Brücke, Wald, Wege, Laternen (G2)
+    - **048** → schneekugel-world: ≥ 15 bewegte Figuren und Tiere, Rauch, Leben schon am Schreibtisch per LOD-Proxy (G3, G4)
+- **Entscheidung/Notiz:**
+  - Glanz-Messwert nicht als Abnahmekriterium für Maßstabs-Änderungen; der Paarvergleich mit zwei Modellen zählt.
+  - Skill `realismus-bewertung` wird auf das zweite Modell umgestellt.
