@@ -1732,3 +1732,27 @@ Format und Regeln: `ai-log/README.md`.
   - Flags bleiben bis zur Endabnahme aus, Freischaltung als Paket beim Inhaltsstopp Mi 13:00 nach Gesamtbild
   - **Vorläufige Lead-Empfehlung:** `transition` an (Gewinn 3 → 8 belegt); `filmlook` an, wenn die Kritik ihn nicht als schlechter sieht
   - Mein Suitenlauf 088 (Kugel rund) wartet noch in der Sperre, aktuell hält engine sie für den Dorfschnee
+
+### 092 · 2026-12-01 18:50 CET · 064-Nacharbeit + D2 umgesetzt, Abnahme hängt in der Sperren-Warteschlange
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 29309d7b (schneekugel-world)
+- **Ergebnis:**
+  - Commits:
+    - `a0c5152`, `f48b595`, `f0fe179`, `182a810`
+    - Protokoll `08b3f4e`
+  - Waldring:
+    - 166 Randbäume, unregelmäßig mit Lichtungen
+    - 58 Fernkronen mit 568 statt 1 208 Dreiecken
+  - D2 hinter `dorfLook`:
+    - 1 Kontaktschatten-Batch (124 Kontakte)
+    - Laternen auf 70 %, Christbaumkugeln auf 40 %
+  - typecheck und build grün
+  - Bilder, GPU und Suiten: in der Sperre eingereiht, Agentenlauf vorher beendet
+  - Warteschlange um 18:50: 8 Sperrläufe
+    - engine: Dorfschnee, hält die Sperre seit 18:42, bisher e2e/fx/sleigh Exit 1
+    - world: Ring-GPU, D2-Bilder, Suiten
+    - fx: Kugelschnee, Lead 088, weitere
+  - **Lead 088 abgebrochen** (PID 3188895): Der Stand ist durch die Nacharbeit überholt, die Läufe von world prüfen den neuen Stand
+- **Entscheidung/Notiz:**
+  - Ergebnisse der eingereihten world-Läufe liegen danach unter `_work/kugel/` bzw. `_work/kugelform/064-nacharbeit/`. Der Lead wertet sie selbst aus, sobald sie durch sind, ohne neuen Agentenauftrag.
+  - **Lehre:** Agenten reihen Sperrläufe im Hintergrund ein und beenden ihren Lauf; die Ergebnisse kommen dann ohne Bericht. Künftig im Briefing verlangen: Sperrlauf im Vordergrund mit `timeout`, oder Ergebnisdatei samt Pfad nennen.
