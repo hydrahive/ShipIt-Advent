@@ -229,3 +229,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Lead-Sichtprüfung: Regenbogenstreifen im Schnee und Banding reduzieren.
 - **Ergebnis:** Farbversatz von .005 auf .00135 reduziert, schmaler peripherer Ring mit Ausblendung in weißen Lichtern. Neutrales Dither nur im Blur-Zweig; Brechung unverändert.
 - **Belege:** src/fx/finish.ts
+
+### 031 · 2026-12-01 18:01 CET · Optik und Sichtfeld wieder an den Flugort gebunden
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Hütten-Anflug überschritt im ersten Vergleich den 300er-Grenzwert.
+- **Ergebnis:** Near/Far/FOV und Zielblende folgen derselben Ortskurve wie im Altflug. In der Hütte keine zusätzliche Zielverschiebung für die Sitzkamera. Diagnose gibt auch bei fehlgeschlagenem Draw-Budget den konkreten Messwert aus.
+- **Belege:** _work/uebergang/nach-feedback/cabin-1-transition-1.log; desk.ts

@@ -72,11 +72,15 @@ export function createDesk(ctx: Ctx, shaking: Object3D, playerPose: (pos: Vector
     const travel = ctx.features.transition ? (entering ? lensDistance(p, wall) : 1 - lensDistance(1 - p, wall))
       : entering ? distance(p) : 1 - distance(1 - p);
     camera.position.lerpVectors(start, end, travel);
-    const nearVillage = entering ? p : 1 - p;
-    const aimMix = MathUtils.smoothstep(p, .25, 1);
+    const spatialProgress = entering ? travel : 1 - travel;
+    // Optik wie beim Altflug an den Ort binden, nicht an die neue, langsamere Uhr.
+    const nearVillage = ctx.features.transition
+      ? -Math.log1p(-spatialProgress * (1 - Math.exp(-3.3))) / 3.3
+      : entering ? p : 1 - p;
+    const aimMix = MathUtils.smoothstep(entering ? nearVillage : 1 - nearVillage, .25, 1);
     aim.lerpVectors(startAim, endAim, aimMix);
-    if (ctx.features.transition) {
-      const into = entering ? p : 1 - p;
+    if (ctx.features.transition && !cabin) {
+      const into = nearVillage;
       const reframe = MathUtils.smoothstep(into, 0, .35) * (1 - MathUtils.smoothstep(into, .63, .93));
       aim.lerp(center, reframe);
     }

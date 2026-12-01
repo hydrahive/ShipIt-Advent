@@ -127,8 +127,8 @@ try {
       const name = `einflug-${index + 1}`;
       await page.screenshot({path: join(output, `${name}.png`)});
       metrics[name] = sample;
-      assert.ok(sample.calls > 0 && sample.calls < 300);
       console.log(name, JSON.stringify(sample));
+      assert.ok(sample.calls > 0 && sample.calls < 300, `${name}: ${sample.calls} Draw Calls`);
     }
     const trip = await page.evaluate(({ t, duration }) => {
       const d = window.__SHIPIT__;
