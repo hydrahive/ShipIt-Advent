@@ -26,3 +26,11 @@ Photorealistic full-length museum studio photograph of one elderly Alpine villag
 
 [baker-retry.jpeg] 768×1024
 One photorealistic full length Alpine bakery woman for 3D reconstruction, adult, classic simple linen cap, plum-scarlet fitted coat, pale cream apron knee length, dark trousers and tall black boots, no skirts that cover the legs, no flour on ground, no objects. Completely isolated subject, bright plain neutral light gray seamless background, minimally 6% empty margin around head, boots and both hands. Arms 22 degrees away, open space between arms and torso; boots separated. Slight 20-degree three-quarter angle to see the nose and feet shape, eyes facing ahead. Realistic studio portrait photograph, sharp clean boundaries, natural wool and linen, soft even light, no cast shadows, only one person, no logos or text.
+
+[snowman-retry.jpeg] 768×1024 angefragt
+Single photorealistic handcrafted snowman sculpture photographed for image-to-3D, three compact rounded white snowballs with distinct soft contours, dark wool top hat, dark crimson tiny scarf, two big coal pebble eyes, small black pebble mouth, entirely plain white NO NOSE, short thick twisted twig arms firmly attached. Seamless medium charcoal gray background strongly contrasts pure white snow, no ground shadow, NO floor plane, studio softbox, very crisp subject boundaries, slightly angled 15 degrees for a hint of depth, whole figure centered with at least 8 percent margin, no other things or words.
+
+[child-retry.jpeg] 768×1024 angefragt
+Photorealistic full length photograph of a single nine-year-old Alpine child in a buttoned pine-green thick wool winter coat above knees, mustard knit earflap beanie, charcoal trousers, brown mittens and black winter boots; ordinary real kid proportions, soft studio photography. For 3D reconstruction, slight 15-degree three-quarter angle, legs visibly separated, both arms symmetrically out 25 degrees with clear gaps from body, entire silhouette head to boot soles visible, near-solid light-gray seamless backdrop without a shadow or floor line, no props, logos or words.
+
+Cutout-Läufe: lokal aus den Referenzen per Kanten-Floodfill und zentriertem RGBA-Zuschnitt abgeleitet. Keine neue Bilderzeugung, Dateien verbleiben in _work.

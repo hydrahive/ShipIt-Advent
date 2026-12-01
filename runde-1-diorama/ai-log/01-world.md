@@ -127,3 +127,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 027 · Deformation ohne Skelett, alle vorhandenen Modusnamen
 - **Ergebnis:** Getrennte Profile für Menschen, Nikolaus, Rentier und Schnee; geteilte Geometrie, individuelle Uniforms, deformierte Normalen und Shadow-Map. Originalen Probe-Sack vom Boden getrennt und am Rücken befestigt. Vier Spurpunkte laufen per gleicher Funktion am realen Hinterhuf; Karottennase als separates PBR-Mesh vorbereitet. Dossier B noch nicht vorhanden.
 - **Belege:** src/world/figure-motion.ts, preview-motion.log; tsc und WebGL-Render grün
+
+### 019 · 2026-12-01 02:44 CET · Realismus: Fehlversuche verwerfen statt defekte Bewohner ausliefern
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, google/gemini-3-pro-image-preview, ComfyUI (good), glb-probe, analyze_image, Pillow
+- **Prompt/Auftrag:** 027 · Nachversuche mit ¾-Referenz und lokal freigestellten RGBA-Zuschnitten
+- **Ergebnis:** Bäckerin, Kind A, Schneemann, Sängerin und Dorfbewohner trotz Wiederholungen nicht verwendbar. Beispiel Bäckerin ohne Kopf, Ärmel und Rumpf zerfallen; Sängerin mit aufgerissener Oberfläche; Dorfbewohner fragmentiert. Kein beschädigtes GLB nach public übernommen. Alle Spieltypen bleiben synchron und spielbar. Dossier B bei Sichtung nur Grundgerüst; Profile und synchronisierte Hufpunkte bereits umgesetzt.
+- **Belege:** Geometrie: modell-messwerte.json, *_work/assets/figuren/*.json; Probe-Render in _work/realismus/figuren. SHA256 der Nachversuchsreferenzen: be26f94ca9181eb4e21f2bb5427e72f7e290b81f96aa8b1487862deeed004edc  baker-retry.jpeg;6d713c9b26331f8876ccf6f1fcd32f5cb4c6035809ac21bc64399220a8c64ec2  child-retry.jpeg;186dd16c0b6676b334f5c498dc8cb1905d06f34820be5e9780c84803b54652da  snowman-retry.jpeg;5872ecc30191a422b53ef09d1f5ec9aa493706a136bd3d45470f098671c95619  baker-cutout.png;f34d668d1445f4bffb92c80a068901a88bcd3820317805445c43ec4920f09a6d  child-cutout.png;c61c05b8e020fcf00a92364ca8b87ef70cb3280e97d819fbf34950ef17da841f  singer-cutout.png;7f3b59b3cf2632e6cdb29002f55708b2a2fe5a801eb1173807f5a2892ce672f6  snowman-cutout.png;4c5b10004e8b924fd0ebfb81cd15522858a33dbc68d5ec1eb59f2582e6b41420  villager-cutout.png;
+
+### 020 · 2026-12-01 02:44 CET · Realismus: Abnahme von Ladepfad, Budget und Spielablauf
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Vite, tsc, Playwright, analyze_image (Gemini 2.5 Pro/Flash)
+- **Prompt/Auftrag:** 027 · R4 und R9; Vorstufen 7b308df, 8efdeff, 2a5bcb6, 4b5f737
+- **Ergebnis:** 4 GLB-Dateien: Nikolaus, Rentier (viermal im Gespann plus NPC), Werkstattgehilfe und Kind B. R4 nicht vollständig; vier Bewohner-Typen bleiben absichtlich im Fallback. R9 verfehlt: Nikolaus im Spiel 4/10, eigenem World-Render 5/10; Schreibtisch/Kugel/Dorf jeweils 3/10 auf der Auftragsbasis. Positiv: 1.306.275 Byte dist, Unterpfad-Deploy und E2E ok, maximal 153 Calls im finalen E2E (154 beim ersten Lauf). Verträge einschließlich Fehlerfallback und ?models=legacy geprüft. Keine Engine-Datei geändert. CREDITS für den kombinierten Stand aus dem Asset-Register aktualisieren.
+- **Belege:** npm run typecheck && npm run build; _work/realismus/figuren/{vertragsprobe.log,e2e-final.log,unterpfad.log,capture.log,modell-messwerte.json}; E2E OK · 0 Konsolen-, Seiten- und HTTP-Fehler. Vorschau 18231, Lead-Port 18104 nicht übernommen.

@@ -191,9 +191,8 @@ const figureModels: Partial<Record<Kind, WorldModel>> = { child: 'child-b', elf:
 
 /** Füße bei y=0, Gesicht +z. Ohne geladenes Modell bleibt die Ersatzfigur aktiv. */
 export function buildCharacter(kind: 'snowman'): Character & { controls: NoseControl };
-export function buildCharacter(kind: 'child', variant?: 'a' | 'b'): Character;
 export function buildCharacter(kind: Kind): Character;
-export function buildCharacter(kind: Kind, _variant?: 'a' | 'b'): Character {
+export function buildCharacter(kind: Kind): Character {
   const fallback = buildLegacyCharacter(kind);
   const root = new T.Group(); root.name = `character:${kind}`;
   fallback.root.name = `fallback:${kind}`; root.add(fallback.root);

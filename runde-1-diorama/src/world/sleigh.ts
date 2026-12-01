@@ -42,6 +42,7 @@ export function buildSleigh(): Built & { setRun(speed: number, t: number): void 
     const deer = reindeer(true); hitch.add(deer.root);
     let rig: ReturnType<typeof bindFigureMotion> | undefined;
     const rest = new T.Vector3();
+    const trail = anchors[`trail:${i}`] = new T.Vector3();
     const harness = new Cutouts();
     harness.add(new T.TorusGeometry(.35, .033, 6, 18).scale(.77, 1, 1), leather, 0, 1.21, .29);
     harness.add(new T.TorusGeometry(.34, .028, 6, 18).scale(.79, 1, 1), leather, 0, 1.24, -.25);
@@ -51,13 +52,13 @@ export function buildSleigh(): Built & { setRun(speed: number, t: number): void 
     const straps = harness.finish(hitch); straps.visible = false;
     attachWorldModel('reindeer', hitch, group => {
       rig = bindFigureMotion(group, 'deer'); rest.copy(deerHoof(group, Math.sign(x)));
+      trail.copy(rest).add(hitch.position);
       deer.root.visible = false; straps.visible = true;
     });
     lines.add(ribbon([[x * .74, .82, 1.45], [x * 1.5, .66, 2.3], [x * 1.54, .72, z - .62], [x * 1.38, 1.02, z + .26]], .026), leather, 0, 0, 0);
     const rein = new T.Mesh(cylinder(.028, .028, 1, 6), new T.MeshStandardMaterial({ color: leather, roughness: .8 }));
     hitch.add(rein);
     const from = new T.Vector3(x * .38, 1.02, .26);
-    const trail = anchors[`trail:${i}`] = new T.Vector3();
     const hoof = deer.legs[i % 2 + 2];
     return { deer, hitch, from, rein, trail, hoof, straps, rest, rig: () => rig };
   });
