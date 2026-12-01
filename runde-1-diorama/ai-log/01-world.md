@@ -757,3 +757,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 053b Schritt 5
 - **Ergebnis:** Bündel aus räumlich ausgerichteten Nadelzweigen, dezentere Lichter und Beeren. Strümpfe mit gerippten Bündchen und Wollrelief, kleine Deko auf dem Sims. Namen der bestehenden Batches und Anker erhalten.
 - **Belege:** src/world/cabin/room.ts
+
+### 110 · 2026-12-01 17:34 CET · Realismus: Feuerform und Sichtachsen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Flammen näher an die Öffnung, farbige Ränder und begrenzte additive Überstrahlung durch deckungsbasiertes Mischen. Kamin-Nahkamera rechts am Tisch vorbei; separater Sitzplatznachweis ergänzt.
+- **Belege:** fire.ts und r9-shots.mjs.

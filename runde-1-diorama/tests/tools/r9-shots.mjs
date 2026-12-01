@@ -23,8 +23,8 @@ const cabinShot = (position,target,fov) => ({position:local(position),target:loc
 const onlyDesk = process.argv.includes('--desk-only');
 const shots = {
   'k1-totale': cabinShot([.10,1.31,1.68],[.07,1.02,-.35],55),
-  'k1-kamin': cabinShot([.52,1.13,.97],[.83,.56,-.56],45),
-  'k1-kamin-aus': cabinShot([.52,1.13,.97],[.83,.56,-.56],45),
+  'k1-kamin': cabinShot([.94,1.12,.66],[.82,.48,-.55],49),
+  'k1-kamin-aus': cabinShot([.94,1.12,.66],[.82,.48,-.55],49),
   'k1-fenster': cabinShot([-.44,1.39,-.19],[-.65,1.41,-1.13],58),
   'r9-schreibtisch': deskShot([0,70,260], [0,0,0], 35),
   'r9-kugel-nah': deskShot([0,10,205], [0,-19,0], 47),
@@ -89,6 +89,9 @@ try {
   if (cabinShots) {
     for (const name of ['k1-totale','k1-kamin','k1-fenster']) await capture(name);
     if (cabinOn) {
+      await page.evaluate(() => { window.__R9_SHOT__ = null; window.__SHIPIT__.aimCabin('fire'); });
+      await page.waitForTimeout(1000);
+      await page.screenshot({path:join(output,'k1-sitzplatz-kamin.png')});
       await page.evaluate(() => window.__SHIPIT_CABIN_WORLD__.controls.setFire(false));
       await page.waitForFunction(() => window.__SHIPIT_CABIN_WORLD__.controls.fireLevel() < .025);
       await capture('k1-kamin-aus');
