@@ -6,6 +6,7 @@ import { FEATURES } from '../config/features';
 import { ball, box, Cutouts, cylinder, felt, part, pose, seed, stamp } from './craft';
 import { house } from './houses';
 import { foundation } from './foundation';
+import { overlay, surface } from './dorfPbr';
 import { villageAtmosphere } from './villageAtmosphere';
 
 // State-dependent fog belongs to the engine: a global Scene.fog would swallow the desk.
@@ -25,7 +26,7 @@ function terrain(root: T.Group) {
   const positions = [0, 0, 0], indices: number[] = [];
   const colors: number[] = [], uv = [0, 0];
   const rng = seed(77);
-  const color = () => colors.push(...new T.Color(0xe4eeff).multiplyScalar(0.94 + rng() * 0.06).toArray());
+  const color = () => colors.push(...new T.Color(0xf1f6ff).multiplyScalar(.92 + rng() * .08).toArray());
   color();
   for (let k = 1; k <= rings; k++) for (let i = 0; i < slices; i++) {
     const a = i / slices * Math.PI * 2;
@@ -36,8 +37,19 @@ function terrain(root: T.Group) {
       r = Math.sqrt(GLOBE_RADIUS ** 2 - dy ** 2);
     }
     const x = r * Math.cos(a), z = r * Math.sin(a);
-    positions.push(x, groundHeight(x, z), z);
-    uv.push(x / 4.7, z / 4.7);
+    // Low drifts bank against house walls without changing collision or the rim.
+    let bank = 0;
+    for (const house of HOUSES) {
+      const a = house.rotY ?? Math.atan2(-house.x, -house.z);
+      const dx = x - house.x, dz = z - house.z;
+      const u = Math.abs(dx * Math.cos(a) - dz * Math.sin(a));
+      const v = dx * Math.sin(a) + dz * Math.cos(a);
+      const wall = Math.max(u, Math.abs(v));
+      const door = v > 0 ? T.MathUtils.smoothstep(u, .7, 1.4) : 1;
+      bank = Math.max(bank, .18 * Math.exp(-((wall - 3.05) ** 2) / .64) * door);
+    }
+    positions.push(x, groundHeight(x, z) + (k === rings ? 0 : bank), z);
+    uv.push(x / 3.6, -z / 3.6);
     color();
     const p = 1 + (k - 1) * slices + i, q = 1 + (k - 1) * slices + (i + 1) % slices;
     if (k === 1) indices.push(0, q, p);
@@ -48,18 +60,27 @@ function terrain(root: T.Group) {
   tile.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
   tile.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
   tile.setIndex(indices); tile.computeVertexNormals();
-  // Nahtloses Watte-Relief, rein optisch: der Gameplay-Boden behält seine Höhe.
-  const size = 64, heights = new Uint8Array(size * size);
-  for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) {
-    const u = i * Math.PI * 2 / size, v = j * Math.PI * 2 / size;
-    heights[j * size + i] = 128 + 19 * Math.sin(2 * u + 3 * v) + 10 * Math.cos(7 * u - 5 * v)
-      + 15 * Math.sin(4 * u - 2 * v) + 8 * Math.cos(12 * u + 9 * v);
-  }
-  const fluff = new T.DataTexture(heights, size, size, T.RedFormat);
-  fluff.wrapS = fluff.wrapT = T.RepeatWrapping;
-  fluff.magFilter = T.LinearFilter; fluff.minFilter = T.LinearMipmapLinearFilter;
-  fluff.generateMipmaps = true; fluff.needsUpdate = true;
-  part(root, tile, new T.MeshStandardMaterial({ vertexColors: true, roughness: .97, bumpMap: fluff, bumpScale: .16 })).receiveShadow = true;
+  const finish = overlay(surface('schnee', 1.23), 'kopfstein-schnee', `
+    float paving(vec2 uv) {
+      vec2 p = uv * 3.6 - vec2(${PLAZA.x.toFixed(2)}, ${(-PLAZA.z).toFixed(2)});
+      float broken = .56 * sin(p.x * 2.7 + p.y * 1.4) + .29 * cos(p.y * 4.1 - p.x * 2.9);
+      float snowPatch = .14 * sin(p.x * 3.7) * cos(p.y * 3.1);
+      return (1. - smoothstep(${(PLAZA.radius - 1.4).toFixed(2)}, ${(PLAZA.radius + .9).toFixed(2)}, length(p) + broken)) * (.84 + snowPatch);
+    }
+  `, 'paving(vMapUv)');
+  const blend = finish.onBeforeCompile;
+  finish.onBeforeCompile = function (shader, renderer) {
+    blend.call(this, shader, renderer);
+    shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', `
+      vec2 grain = vMapUv * 1360.;
+      float crystal = step(.989, fract(sin(dot(mod(floor(grain), 289.), vec2(127.1, 311.7))) * 43758.5453));
+      crystal *= (1. - dorfMix) * (1. - smoothstep(.5, 1.5, max(fwidth(grain.x), fwidth(grain.y))));
+      roughnessFactor = mix(roughnessFactor, .21, crystal * .83);
+      #include <normal_fragment_begin>
+    `);
+  };
+  const ground = part(root, tile, finish);
+  ground.name = 'dorf-snow-and-paving'; ground.receiveShadow = true;
   root.add(foundation(positions.slice(-slices * 3)));
 }
 
@@ -67,15 +88,7 @@ function plaza(root: T.Group) {
   const g = new T.Group();
   g.position.set(PLAZA.x, 0, PLAZA.z);
   root.add(g);
-  const path = new Cutouts();
   const rng = seed(412);
-  for (let row = -6; row <= 6; row++) for (let col = -6; col <= 6; col++) {
-    const x = (col + (row % 2) * .5) * 1.48, z = row * 1.43;
-    if (Math.hypot(x, z) > PLAZA.radius - .7) continue;
-    path.add(box(1.38, .08, 1.34).rotateY((rng() - .5) * .16),
-      rng() < .5 ? 0xb9c9df : 0xc6d4e5, x, 0, z);
-  }
-  path.finish(g).receiveShadow = true;
   const tree = new Cutouts();
   tree.add(cylinder(.8, 1.05, 2), 0x6a483d, BIG_TREE.x, 1, BIG_TREE.z);
   const height = BIG_TREE.height;

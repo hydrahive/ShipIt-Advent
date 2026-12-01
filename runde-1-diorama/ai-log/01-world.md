@@ -265,3 +265,38 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 035 prüfen: Kamera-Blick von innen, Produktfoto, Draw Calls und Regressionssuiten.
 - **Ergebnis:** H5 anhand Ego- und Verfolgeraufnahme belegt. Frontal 7/10, Schreibtisch 6/10, Dorf/Nikolaus je 2/10; vollständiges R9 offen. E2E und FX sequentiell unter Last 12 gestartet, Exit 0; Dorf 68/103/102, Spitze 133, Build 6.670.864 Bytes. Preview-PID beendet, Port frei.
 - **Belege:** Feature 4b71317; _work/realismus/kugel-1c/{bildanalyse.md,e2e.log,fx.log,server-cleanup.log}.
+
+### 039 · 2026-12-01 03:53 CET · Realismus: Dorfkarten übernehmen und ableiten
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + PIL
+- **Prompt/Auftrag:** 032a Schritte 1–4; Schritt 1:, fünf lokale Lead-Albedos registrieren und periodische Sobel-/Roughness-Karten ableiten.
+- **Ergebnis:** 15 WebP-Dateien inklusive der noch nicht eingebundenen Rinde aus 032b; keine Downloads oder neuen Pakete.
+- **Belege:** scripts/dorf-pbr.py; public/textures/dorf/; ai-log/assets.jsonl; CREDITS.md.
+
+### 040 · 2026-12-01 03:55 CET · Realismus: Fachwerk, Schindeln, Steinsockel und Holz im Spiel
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 032a Schritt 2: vier Haus-Batches und Texturen im metrischen Maßstab.
+- **Ergebnis:** Drei PBR-Batches plus Fenster; Steinsockel wechselt die drei Karten im Wandmaterial. Ein WebGL-Fehler durch falsch angenommenen Vertex-Color-Typ behoben, Mischung befindet sich jetzt direkt beim Texturlesen.
+- **Belege:** _work/realismus/dorf/Schritt-2-*.png; schritt-2.log: je 4 Meshes, keine Fehler.
+
+### 041 · 2026-12-01 03:57 CET · Realismus: Fenster, Türen und Schneetraufen modellieren
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + Gemini 2.5 Flash
+- **Prompt/Auftrag:** 032a Schritt 3: Sprossen, Läden, warmes Glas und Schneekanten bei vier Batches.
+- **Ergebnis:** Schritt 2 erhielt 2/10; Texturgewinn allein genügt im weiten Bild nicht. Jetzt Fensterrahmen und Sprossen, Glasgradient, geschichtete Läden, Holzbretter, Schneewülste und Eiszapfen in den bestehenden Materialbatches.
+- **Belege:** _work/realismus/dorf/Schritt-3-Haus.png; schritt-3.log: vier Meshes je Haus, Browser ohne Fehler.
+
+### 042 · 2026-12-01 03:58 CET · Realismus: Schnee, Kristalle und Kopfstein auf dem Dorfplatz
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 032a Schritt 4: Gelände mit Schnee-PBR, Glitzer, Verwehungen und unregelmäßigem Kopfstein-Übergang.
+- **Ergebnis:** Alle drei Karten mit einer gemeinsamen Maske gemischt. Der Platz nutzt keine separaten Quader mehr. Optische Schneewehen ohne Änderungen an der Kollision oder der Rim-Geometrie. Reservierten GLSL-Bezeichner vor Commit korrigiert.
+- **Belege:** _work/realismus/dorf/Nachher-*.png; capture.log; src/world/village.ts.
+
+### 043 · 2026-12-01 04:02 CET · Realismus: Dorf Etappe A geprüft
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + Gemini 2.5 Flash
+- **Prompt/Auftrag:** 032a Abnahme von Häusern, Schneeboden, Kopfstein und Draw Calls.
+- **Ergebnis:** Dorf auf Augenhöhe 3/10 statt 2/10, Ziel 6 verfehlt. Haus und Platz bestätigen erkennbare Materialien. Dorf 81/128/127, Finale 108/155/155, FX-Spitze 167. Build 15.886.047 Bytes; e2e, gameplay-m2, npc und fx nacheinander Exit 0. Eigene Preview per PID beendet, Port frei. R3 für Häuser/Boden belegt; vollständiges R3 und R5 offen, Bäume/Licht wie vereinbart nicht geändert.
+- **Belege:** 2c1ba3f, 11f4551, ab56616, 1ad1fe9; _work/realismus/dorf/{bildanalyse.md,capture.log,e2e.log,gameplay-m2.log,npc.log,fx.log,texturen.txt,server-cleanup.log}.

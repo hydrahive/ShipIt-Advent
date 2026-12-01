@@ -1,6 +1,8 @@
 import * as T from 'three';
 import type { HouseSpec } from '../config/layout';
 import { ball, box, Cutouts, cylinder } from './craft';
+import { overlay, surface } from './dorfPbr';
+import { walnut } from './walnut';
 
 const facade: Record<HouseSpec['id'], [number, number, number]> = {
   bakery: [0xd68d55, 0x923f4a, 0x4c766d], livingroom: [0x82a8b2, 0x425478, 0x305b65],
@@ -8,40 +10,124 @@ const facade: Record<HouseSpec['id'], [number, number, number]> = {
   house5: [0xd0948c, 0x724a68, 0x643b48], house6: [0xb09572, 0x3e6460, 0x543a32],
 };
 const snow = 0xe9f3ff;
+const snowPart = 0xe8f1ff; // vertex marker consumed by metric() for the roof's snow surface
+const timber = 0xa08a76;
 const amber = new T.MeshStandardMaterial({ vertexColors: true, emissive: 0xffa23f, emissiveIntensity: 1.35 });
+
+amber.onBeforeCompile = shader => {
+  shader.vertexShader = 'varying vec2 paneUV;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n paneUV = uv;');
+  shader.fragmentShader = 'varying vec2 paneUV;\n' + shader.fragmentShader.replace('#include <emissivemap_fragment>', `
+    float vignette = smoothstep(0., .24, min(paneUV.x, 1. - paneUV.x));
+    float curtain = smoothstep(.08, .27, abs(paneUV.x - .5 + .032 * sin(paneUV.y * 8.)));
+    float grad = max(0., 1. - length((paneUV - vec2(.52, .31)) * vec2(1.1, .83)));
+    totalEmissiveRadiance *= vColor.rgb * (.35 + .7 * grad * vignette) * (1. - .32 * curtain);
+  `);
+};
+
+let materials: ReturnType<typeof houseMaterials> | undefined;
+function houseMaterials() {
+  const oak = walnut(1, 1, false); oak.vertexColors = true; oak.normalScale.set(.7, .7);
+  return { wall: overlay(surface('fachwerk', .84), 'kopfstein-schnee', '', 'float(vMapUv.y < .23)'),
+    roof: overlay(surface('schindeldach-schnee', 1.04), 'schnee', '', 'float(vMapUv.y > 32.)'), oak };
+}
+
+// A metric projection in house space: no per-piece UV stretch. Roof planes use
+// their actual sloped cross-section; opposite faces flip the tangent direction.
+function metric(mesh: T.Mesh<T.BufferGeometry>, tile: number, roof = false) {
+  const { position: p, normal: n, uv, color } = mesh.geometry.attributes;
+  const marker = new T.Color(snowPart);
+  const side = roof ? 1 : 0;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const nx = n.getX(i), ny = n.getY(i), nz = n.getZ(i);
+    let u, v;
+    if (side && Math.abs(ny) > .5) {
+      u = z; v = x * ny - y * nx;
+    } else if (Math.abs(ny) > .6) { u = x; v = -z * Math.sign(ny); }
+    else if (Math.abs(nx) > Math.abs(nz)) { u = -z * Math.sign(nx); v = y; }
+    else { u = x * Math.sign(nz); v = y; }
+    uv.setXY(i, u / tile, v / tile + (roof && Math.abs(color.getX(i) - marker.r) < 1e-5 ? 64 : 0));
+  }
+  return mesh;
+}
+
+/** Unregelmäßige Schneewulst mit geschlossenen Enden, eine Fläche statt Einzelkugeln. */
+function snowLip(length: number, depth: number, height: number, phase: number) {
+  const segments = 28, sides = 10, vertices: number[] = [], indices: number[] = [];
+  for (let j = 0; j <= segments; j++) {
+    const t = j / segments, z = (t - .5) * length;
+    const taper = Math.max(.02, Math.min(1, Math.min(j, segments - j) / 2));
+    for (let i = 0; i < sides; i++) {
+      const a = i * 2 * Math.PI / sides;
+      vertices.push(Math.cos(a) * depth * taper + .035 * Math.sin(z * 4 + phase),
+        Math.sin(a) * height * taper * (.83 + .14 * Math.sin(z * 2.7 + phase) + .09 * Math.cos(z * 7.7)), z);
+      if (j) {
+        const p = (j - 1) * sides + i, q = (j - 1) * sides + ((i + 1) % sides);
+        indices.push(p, q, p + sides, q, q + sides, p + sides);
+      }
+    }
+  }
+  const result = new T.BufferGeometry();
+  result.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
+  result.setIndex(indices); result.computeVertexNormals();
+  return result;
+}
 
 export function house(spec: HouseSpec) {
   const g = new T.Group();
   const [wall, roof, accent] = facade[spec.id];
   const h = spec.id === 'chapel' ? 4.7 : spec.id === 'house6' ? 3.65 : 4.2;
   const rise = 2.45;
-  const p = new Cutouts(), lit = new Cutouts();
-  p.add(box(5.85, h, 5.85), wall, 0, h / 2, 0);
-  // Giebel aus Pappe: dreieckiger Kern + zwei überstehende, geschichtete Dachplatten.
+  const p = new Cutouts(), lit = new Cutouts(), masonry = new Cutouts(), roofing = new Cutouts();
+  materials ??= houseMaterials();
+  const wallTint = new T.Color(wall).lerp(new T.Color(0xffffff), .67).getHex();
+  const roofTint = new T.Color(roof).lerp(new T.Color(0xffffff), .78).getHex();
+  masonry.add(box(5.85, h - .64, 5.85), wallTint, 0, (h + .64) / 2, 0);
+  masonry.add(box(5.94, .64, 5.94), 0xbfc4c7, 0, .32, 0);
+  // Geschlossener Fachwerkgiebel mit überstehendem Satteldach.
   const profile = new T.Shape().moveTo(-3, 0).lineTo(3, 0).lineTo(0, rise).closePath();
-  p.add(new T.ExtrudeGeometry(profile, { depth: 5.85, bevelEnabled: false }), wall, 0, h, -2.925);
+  masonry.add(new T.ExtrudeGeometry(profile, { depth: 5.85, bevelEnabled: false }), wallTint, 0, h, -2.925);
   const slope = Math.atan2(rise, 3), length = 4.25;
   for (const s of [-1, 1]) {
-    p.add(box(length, 0.32, 6.55).rotateZ(-s * slope), roof, s * 1.56, h + 1.22, 0);
-    p.add(box(length - 0.08, 0.23, 6.42).rotateZ(-s * slope), snow, s * 1.50, h + 1.46, 0);
-    for (let i = 0; i < 7; i++) {
-      p.add(ball(1).scale(0.39, 0.16 + (i % 3) * 0.06, 0.55), snow, s * 3.14, h + 0.21, (i - 3) * 0.9);
+    roofing.add(box(length, 0.32, 6.55).rotateZ(-s * slope), roofTint, s * 1.56, h + 1.22, 0);
+    roofing.add(snowLip(6.46, .22, .21, s * 1.8), snowPart, s * 3.14, h + .25, 0);
+    p.add(box(.15, .16, 6.40), timber, s * 3.17, h + .06, 0);
+    for (let i = 0; i < 5; i++) {
+      const length = [.18, .34, .23, .42, .16][i];
+      roofing.add(cylinder(.045, .008, length, 5), snowPart, s * 3.26, h + .12 - length / 2, -2.35 + i * 1.11 + s * .16);
     }
     p.add(box(.2, h, .19), accent, s * 2.8, h / 2, 2.96);
-    p.add(box(1.38, 1.65, .15), accent, s * 1.87, 2.25, 2.99);
-    for (const dx of [-.29, .29]) for (const dy of [-.34, .34]) {
-      lit.add(box(.49, .58, .08), 0xffd285, s * 1.87 + dx, 2.25 + dy, 3.08);
+    window(s * 1.78, 2.25, 3.01, 0);
+    window(s * 3.01, 2.19, -.35, s * Math.PI / 2);
+    window(s * 1.54, 2.32, -3.01, Math.PI);
+  }
+  roofing.add(snowLip(6.47, .24, .12, 4), snowPart, 0, h + 2.66, 0);
+
+  function window(x: number, y: number, z: number, angle: number) {
+    const c = Math.cos(angle), s = Math.sin(angle);
+    const piece = (batch: Cutouts, color: number, w: number, h: number, d: number, u: number, v: number, depth: number) =>
+      batch.add(box(w, h, d).rotateY(angle), color, x + c * u + s * depth, y + v, z - s * u + c * depth);
+    piece(lit, 0xffc270, 1.09, 1.35, .038, 0, 0, .04);
+    for (const sign of [-1, 1]) {
+      piece(p, timber, .12, 1.55, .17, sign * .58, 0, .10);
+      piece(p, timber, 1.25, .12, .17, 0, sign * .71, .10);
+      for (let i = 0; i < 3; i++) piece(p, accent, .112, 1.42, .115, sign * (.71 + i * .12), 0, .091);
+      for (const rail of [-.47, .47]) piece(p, timber, .34, .072, .035, sign * .83, rail, .17);
     }
-    p.add(box(1.57, .17, .35), snow, s * 1.87, 1.46, 3.09);
-    p.add(box(.13, 1.5, 1.3), accent, s * 2.96, 2.18, -.35);
-    for (const dz of [-.27, .27]) lit.add(box(.08, 1.26, .44), 0xffc991, s * 3.045, 2.18, -.35 + dz);
+    piece(p, timber, .067, 1.36, .12, 0, 0, .116);
+    piece(p, timber, 1.09, .084, .12, 0, -.10, .116);
+    piece(p, timber, 1.32, .14, .29, 0, -.78, .12);
+    piece(roofing, snowPart, 1.23, .05, .24, 0, -.70, .12);
   }
   for (const z of [-2.95, 2.95]) {
     p.add(box(5.85, .19, .13), accent, 0, .39, z);
     p.add(box(5.85, .19, .13), accent, 0, h - .12, z);
   }
   p.add(box(1.62, 2.62, .18), accent, 0, 1.31, 2.99);
-  p.add(box(1.25, 2.35, .12), 0x53332d, 0, 1.18, 3.09);
+  for (let plank = -2; plank <= 2; plank++) {
+    p.add(box(.242, 2.35, .12), plank % 2 ? 0x977260 : 0xa37e6b, plank * .25, 1.18, 3.09);
+  }
+  for (const y of [.48, 1.87]) p.add(box(1.17, .12, .052), timber, 0, y, 3.17);
   p.add(box(1.86, .23, .62), 0xb9c7d7, 0, .13, 3.19);
   p.add(ball(.09), 0xe9b860, .43, 1.14, 3.2);
   // Kaminöffnung bleibt genau am alten Gameplay-Anker (0, 7, 0).
@@ -57,8 +143,8 @@ export function house(spec: HouseSpec) {
     }
     for (let i = 0; i < 5; i++) p.add(box(.07, .035, .035), snow, (i - 2) * .17, 3.51 + .034 * (i % 2), 3.36);
   } else if (spec.id === 'chapel') {
-    p.add(box(1.75, 4.7, 1.85), wall, 0, 6.22, 2.33);
-    p.add(cylinder(0, 1.57, 2.7, 4).rotateY(Math.PI / 4), roof, 0, 9.75, 2.33);
+    masonry.add(box(1.75, 4.7, 1.85), wallTint, 0, 6.22, 2.33);
+    roofing.add(cylinder(0, 1.57, 2.7, 4).rotateY(Math.PI / 4), roofTint, 0, 9.75, 2.33);
     p.add(ball(.22), 0xf6c566, 0, 11.19, 2.33);
     p.add(new T.TorusGeometry(.57, .12, 6, 12), accent, 0, 6.9, 3.3);
     lit.add(cylinder(.49, .49, .12).rotateX(Math.PI / 2), 0xffc778, 0, 6.9, 3.32);
@@ -68,8 +154,10 @@ export function house(spec: HouseSpec) {
     p.add(box(1.35, .95, .17), accent, 0, h + .70, 2.99);
     for (const x of [-.28, .28]) lit.add(box(.46, .71, .1), 0xffca7d, x, h + .70, 3.09);
   }
-  const shell = p.finish(g);
-  shell.castShadow = shell.receiveShadow = true;
+  for (const batch of [metric(masonry.finish(g, materials.wall), 3),
+    metric(roofing.finish(g, materials.roof), 2.8, true), metric(p.finish(g, materials.oak), 1.6)]) {
+    batch.castShadow = batch.receiveShadow = true;
+  }
   lit.finish(g, amber);
   return g;
 }
