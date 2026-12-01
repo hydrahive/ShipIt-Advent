@@ -3,6 +3,7 @@
 // Nutzung: npm run build && node tests/tools/fps-gpu.mjs   (Port: FPS_PORT, Standard 18291)
 // Hinweis: Headless-Chromium begrenzt rAF ggf. auf 60 Hz; „60“ heißt also „Ziel erreicht“, nicht „Obergrenze der GPU“.
 import { spawn } from 'node:child_process';
+import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
@@ -23,23 +24,35 @@ try {
     args: ['--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan', '--disable-vulkan-surface', '--ignore-gpu-blocklist', '--disable-frame-rate-limit=false'],
   });
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
-  // Diagnose: Bei Link-Fehlern Ursache (Info-Log, Shader-Logs, Profil) ausgeben – SwiftShader zeigt diese Fehler nicht.
-  await page.addInitScript(() => {
+  const trace = process.env.FPS_TRACE === '1';
+  const output = process.env.FPS_SCREENSHOTS;
+  if (output) await mkdir(output, { recursive: true });
+  // Diagnose: Bei Link-Fehlern verursachenden Draw, Programme und Shader ausgeben.
+  await page.addInitScript(({ trace, native }) => {
+    if (trace) window.__SHIPIT_GPU_TRACE__ = { native };
+    if (native) return;
     const orig = WebGL2RenderingContext.prototype.linkProgram;
     WebGL2RenderingContext.prototype.linkProgram = function (prog) {
       orig.call(this, prog);
-      if (this.getProgramParameter(prog, this.LINK_STATUS)) return;
-      const sh = this.getAttachedShaders(prog);
-      const logs = sh.map(s => (this.getShaderParameter(s, this.SHADER_TYPE) === this.VERTEX_SHADER ? 'V' : 'F') + ':' + this.getShaderParameter(s, this.COMPILE_STATUS) + ':' + (this.getShaderInfoLog(s) || '').slice(0, 400)).join(' | ');
+      if (this.getProgramParameter(prog, this.LINK_STATUS) === true) return;
+      const sh = this.getAttachedShaders(prog) ?? [];
       const src = sh.map(s => this.getShaderSource(s)).join('\n');
-      console.error('LINKFAIL ' + JSON.stringify({ err: this.getError(), info: this.getProgramInfoLog(prog), logs, profile: src.match(/#define FIGURE_PROFILE \d/)?.[0] ?? null, dorf: /dorfAlbedo/.test(src), depth: /DEPTH_PACKING/.test(src), lost: this.isContextLost(), defines: (src.match(/#define [A-Z_]+[^\n]*/g) || []).filter(d => !/PI|EPSILON|RECIPROCAL|LOG2|saturate|whiteComplement|SHADER_TYPE|SHADER_NAME|HIGH_PRECISION|NUM_|PHYSICAL|STANDARD|LEGACY|GAMMA/.test(d)).slice(0, 40), len: src.length, head: src.slice(0, 160) }));
+      const logs = sh.map(s => ({ type: this.getShaderParameter(s, this.SHADER_TYPE), compiled: this.getShaderParameter(s, this.COMPILE_STATUS),
+        log: this.getShaderInfoLog(s) }));
+      const trace = window.__SHIPIT_GPU_TRACE__;
+      console.error('LINKFAIL ' + JSON.stringify({ draw: trace?.draw, programs: trace?.programs?.(), info: this.getProgramInfoLog(prog), logs,
+        profile: src.match(/#define FIGURE_PROFILE \d/)?.[0] ?? null, dorf: /dorfAlbedo/.test(src), lost: this.isContextLost(),
+        defines: [...new Set(src.match(/^#define (?:DOUBLE_SIDED|USE_\w+|SHADOWMAP_TYPE_\w+|DEPTH_PACKING)\b[^\n]*/gm))] }));
     };
-  });
+  }, { trace, native: process.env.FPS_NATIVE === '1' });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
-  page.on('console', m => { if (m.type() === 'error') { errors.push(m.text()); if (m.text().startsWith('LINKFAIL')) console.log('  ↳ Shader-Linkfehler hier'); } });
-  await page.goto(`http://127.0.0.1:${port}/?debug`, { timeout: 20000 });
+  page.on('console', m => { if (m.type() === 'error') { errors.push(m.text()); if (m.text().startsWith('LINKFAIL')) console.log(m.text()); } });
+  const started = performance.now();
+  await page.goto(`http://127.0.0.1:${port}/?debug${process.env.FPS_FLAGS ? `&ff=${process.env.FPS_FLAGS}` : ''}`, { timeout: 20000 });
   await page.waitForFunction(() => window.__SHIPIT__?.state?.() === 'desk', null, { timeout: 30000 });
+  await page.waitForFunction(() => window.__SHIPIT__.info().render.calls > 0);
+  console.log('Erster gerenderter Frame:', Math.round(performance.now() - started), 'ms');
   const gl = await page.evaluate(() => {
     const c = document.createElement('canvas').getContext('webgl2');
     const ext = c?.getExtension('WEBGL_debug_renderer_info');
@@ -66,16 +79,18 @@ try {
       await page.evaluate(() => { const d = window.__SHIPIT__; d.teleport(0, 21); d.finale?.(); });
     }],
   ];
-  for (const level of ['low', 'medium', 'high']) {
+  for (const level of (process.env.FPS_LEVELS ?? 'low,medium,high').split(',')) {
     await page.evaluate(l => { const s = document.getElementById('quality'); if (s) { s.value = l; s.dispatchEvent(new Event('change', { bubbles: true })); } }, level);
     for (const [name, go] of stations) {
       await go(); await sleep(2500);
+      if (output && name === 'Dorf') await page.screenshot({ path: join(output, `dorf-${level}.png`) });
       const r = await fps();
       rows.push({ level, name, fps: +r.fps.toFixed(1), p95ms: +r.p95.toFixed(1) });
       console.log(`${name.padEnd(13)} ${level.padEnd(6)} ${r.fps.toFixed(1)} FPS · p95 ${r.p95.toFixed(1)} ms`);
     }
   }
-  if (errors.length) console.log('Fehler:', errors);
+  console.log('Konsolen-/Seitenfehler:', errors.length);
+  if (errors.length) { console.log('Fehler:', errors); process.exitCode = 1; }
   console.log('JSON', JSON.stringify({ gpu: gl, rows }));
 } finally {
   await browser?.close();
