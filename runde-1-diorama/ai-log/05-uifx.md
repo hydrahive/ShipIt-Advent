@@ -29,3 +29,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Schlitten, Kakao, Backstube, Herzen, Schneeballtreffer und Fußspuren.
 - **Ergebnis:** Begrenzte VFX-Pools und ein Instancing-Batch für Fußspuren. Schlitten baut seine lokalen Anker intern auf; ohne sichtbare trail-Knoten emittieren die Fallbacks an Kufen und Rentiergespann.
 - **Belege:** src/fx/{ambient,motes,footprints}.ts; npm run typecheck grün
+
+### 005 · 2026-12-01 02:04 CET · Finale als Spiel-Effekt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Baum, Feuerwerk, Nordlicht, Glückwunsch, Musik und Debug-Hook nach Questabschluss.
+- **Ergebnis:** Ein Instancing-Batch für die Lichterkette, additive Burst-Points und ein Shader-Band. Figur bleibt steuerbar im Dorf; auf den Finaletrack folgt der bereits synthetisierte Kapellenchor.
+- **Belege:** src/fx/finale.ts; src/core/debug.ts; npm run typecheck grün

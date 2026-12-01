@@ -28,6 +28,10 @@ export function createDebug(ctx: Ctx, parent: HTMLElement, controls: {
     interactNearest: () => ctx.interact.trigger(),
     look: controls.look,
     skipFlyin: controls.skipFlyin,
+    finale() {
+      if (!ctx.features.finale || ctx.state.current !== 'village') return false;
+      ctx.events.emit('finale:start', {}); return true;
+    },
     flags: ctx.features,
     events: log,
     anchors: () => Object.fromEntries(Object.entries(controls.anchors()).map(([id, p]) => [id, p.toArray()])),
