@@ -780,3 +780,28 @@ Format und Regeln: `ai-log/README.md`.
 - **Belege:** `_work/qa/m043/run.log`, Report 01a22fbb
 - **Entscheidung/Notiz:**
   - Für R9 „Nikolaus“ zählt jetzt Gemini 7/10 (Foto-Maßstab) als ✅. gpt-4o (Echtzeit-Maßstab) bleibt bei 4, Grund ist die Umgebung, nicht die Figur. Im Bericht werden beide Werte offen genannt.
+
+### 044 · 2026-12-01 05:15 CET · Merge R9-Messskript und Schreibtisch 039, erste einheitliche R9-Tabelle, MSAA-Befund, Briefing 042
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, Code-Lesen (three/addons EffectComposer)
+- **Prompt/Auftrag:** Rückmeldung daab1da0 (realismus 039): Schreibtisch Gemini 6 → 7, gpt-4o 6
+- **Ergebnis:**
+  - Merge `7a24c1f`:
+    - `tests/tools/r9-shots.mjs` mit 4 festen Kameras, beiden Modellen, festem Wortlaut
+    - Kerzenkaustik (Dossier A Nr. 7 ✅ für den Tisch)
+    - Holzporen, Vorhangfalten, Kerzenreflex im Glas, Staub
+  - Tests des Spezialisten: e2e und fx grün (fx erst bei der Wiederholung). Draw Calls höchstens 178 auf Mittel.
+  - **Erste einheitliche R9-Tabelle** (`_work/r9/039-final/`), Gemini (Foto) / gpt-4o (Echtzeit):
+    - Schreibtisch 7/6
+    - Kugel nah 5/6
+    - Dorf 3/5
+    - Nikolaus 4/4
+  - Die früheren Einzelnoten (Kugel 7, Nikolaus 7) lassen sich mit den festen Kameras nicht reproduzieren. Ab jetzt gilt nur diese Tabelle.
+  - **Lead-Befund:**
+    - `antialias: true` (`app.ts:30`) wirkt nicht, weil Mittel und Hoch über EffectComposer rendern und dessen Render-Target ohne `samples` ist (`EffectComposer.js:69`) → keine Kantenglättung
+    - Der Post-Stack hat keine Farbkorrektur, kein Korn und keine optischen Fehler. Das passt zu den Begründungen „wirkt wie CGI“ und „digital“ in allen 4 Bildern.
+  - Briefing **042** an schneekugel-fx (MSAA, fotografischer Finish-Pass, Bloom-Schwelle), Ziel +1 je Bild
+- **Belege:** Report 01a22fba, `src/fx/post.ts:53`
+- **Entscheidung/Notiz:**
+  - Ein globaler Hebel (Post) wirkt auf alle 4 R9-Bilder gleichzeitig und ist günstiger als weitere Einzel-Etappen.
+  - 041 (Innenräume) läuft parallel ohne Datei-Überschneidung.
