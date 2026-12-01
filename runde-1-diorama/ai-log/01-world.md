@@ -459,3 +459,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 040 Schritt 3, Dossier B Nr. 8
 - **Ergebnis:** Gedämpftes Kopf-Look-At in Modellkoordinaten, 6 m Ausblendbereich, Clamp ±50°/±20°, Körper bleibt bei stehenden Figuren ausgerichtet. Schneemann-Kopf dreht samt separat schaltbarer Nase. Laufweg und Dialoglogik bleiben erhalten.
 - **Belege:** src/npc/behavior.ts, src/world/{character,figure-motion}.ts
+
+### 067 · 2026-12-01 05:04 CET · Realismus: Nahaufnahme und Kopfbewegung geprüft
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, GPT-4o, Gemini
+- **Prompt/Auftrag:** 040 · 250d1d5, a7d1086, e757a7c
+- **Ergebnis:** GPT-4o Echtzeitmaßstab 4→4, Gemini Fotomaßstab 6→7; R9-Ziel nach GPT-4o offen. Bäckerin am echten Renderpfad Kopf-Yaw 0,223 rad bei Körper-Yaw 0; außerhalb 6 m gegen null gedämpft. Nach grünem e2e/npc/fx-Lauf nur Fallback-Guard ergänzt, erneut Build, Typprüfung und Blickprobe grün. Mittel 174/178/101/23/121/123 Calls, dist 9397562 Byte. Preview per PID beendet, Port 18257 frei, Lead-Port 18104 unverändert.
+- **Belege:** _work/realismus/nikolaus-fein/{Vorher-Nikolaus-nah,Final-Nikolaus-nah,Baeckerin-Look-At}.png, bildanalyse.txt, {look,e2e,npc,fx}.log

@@ -261,7 +261,7 @@ export function buildCharacter(kind: Kind, appearance?: 'villager'): Character {
     rig.look.copy(look);
     fallback.root.visible = false; animate(...latest);
   });
-  return { root, controls, animate, lookAtPlayer: kind === 'reindeer' ? undefined : lookAtPlayer };
+  return { root, controls, animate, get lookAtPlayer() { return rig && kind !== 'reindeer' ? lookAtPlayer : undefined; } };
 }
 
 function carrot() {
