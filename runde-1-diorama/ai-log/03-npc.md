@@ -57,3 +57,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Hütte R3: Flammen und Sitzsicht
 - **Ergebnis:** Drei fast deckende, gekreuzte Karten mit HDR-Weiß bis 12 verwischen im Bloom; der flache Glow liegt unter den Flammen, nicht als Deckel davor. Eine Karte zeichnet vier schmale, separat flackernde Flammenzungen. Kleine, getrennte Glutstücke liegen vor den Scheiten; der restliche Glow liegt tiefer und weiter hinten.
 - **Belege:** Basis fire.ts:20–33,55; post.ts:20–26; _work/huette-feuer/debug-r3-kamin-ausschnitt.png (Ausschnitt aus Kritikbild); npm run typecheck
+
+### 009 · 2026-12-01 19:13 CET · fix(r1): Sitzblick am Tisch vorbei zum Kamin führen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Hütte R3: Flammen und Sitzsicht
+- **Ergebnis:** Die alte Sitzachse zum Glutbett schneidet die Tischplatte. Das Sitzauge wandert an die rechte Tischkante, der Sessel weiter nach rechts/hinten, die Strümpfe seitlich und höher. Blick, Rückflug und Raycast nutzen unverändert den gemeinsamen Sitz- bzw. Feueranker.
+- **Belege:** desk.ts:126–135; cabin-camera.ts:13–20; cabin/room.ts:59–77; npm run typecheck und npm run build

@@ -8,7 +8,9 @@ const TURN = .0055, DRAG_THRESHOLD = 5;
 export function createCabinCamera(ctx: Ctx, frame: Object3D, globeCenter: Vector3) {
   const { camera, renderer, state, events } = ctx;
   const canvas = renderer.domElement;
-  const localEye = new Vector3(globeCenter.x, 1.15, globeCenter.z + .55);
+  // Pass the hearth sightline around the +x edge of the 1.60 m tabletop.
+  // pose(), aiming and the return from the globe must use one and the same eye.
+  const localEye = new Vector3(globeCenter.x + .99, 1.17, globeCenter.z + .62);
   const delta = globeCenter.clone().sub(localEye);
   const restYaw = Math.atan2(-delta.x, -delta.z), restPitch = Math.atan2(delta.y, Math.hypot(delta.x, delta.z));
   const euler = new Euler(0, 0, 0, 'YXZ');

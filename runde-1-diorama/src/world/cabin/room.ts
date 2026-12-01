@@ -59,7 +59,8 @@ export function cabinRoom(root: T.Group) {
   const fx=firePose.x, fz=-.76;
   masonry(stone,wood,fx,fz).finish(root,new T.MeshStandardMaterial({vertexColors:true,roughness:.95,envMapIntensity:.22})).name='cabin-mortar';
   for (let i=0;i<3;i++) {
-    const x=fx-.32+i*.29, c=i===1?0x53704d:0x9a3540, y=.68+(i%2)*.012, z=fz+.41;
+    // Hang from the lip of the mantel, outside the silhouette of the firebox.
+    const x=fx+[-.485,.458,.625][i], c=i===1?0x53704d:0x9a3540, y=.785+(i%2)*.009, z=fz+.403;
     upholstery.add(bevel(.106,.214,.046,.023).rotateZ(.071*(i-1)),c,x,y,z);
     upholstery.add(ball(1).scale(.074,.042,.030).rotateZ(-.14),c,x+.031,y-.112,z+.006);
     upholstery.add(bevel(.126,.047,.058,.013),0xd6c6af,x,y+.095,z+.002);
@@ -71,7 +72,7 @@ export function cabinRoom(root: T.Group) {
     decor.add(cylinder(.008,.010,.030,6),0x6a4830,x,1.016,fz+.21);
   }
 
-  const ax=1.64,az=.19;
+  const ax=1.76,az=.52;
   armchair(upholstery,wood,ax,az);
   floorContact(root,'cabin-floor-contact',[[ax,.006,az,.56,.52], ...([-1,1] as const).flatMap(s=>[-.30,.31].map(d=>[ax+s*.37,.007,az+d,.113,.113] as const)),[treePose.x,.006,treePose.z,.52,.49],[-1.88,.006,BACK+.21,.38,.29],[fx,.006,fz+.30,.71,.56],[-.7,.006,.325,.16,.15],[.7,.006,.325,.16,.15],[-.7,.006,-.325,.16,.15],[.7,.006,-.325,.16,.15]]);
   upholstery.add(ball(1).scale(.90,.023,.70),0x774038,.92,.014,.83);
@@ -155,7 +156,7 @@ export function cabinRoom(root: T.Group) {
   const trim=decor.finish(root); trim.name='cabin-books-and-garland';
   bulbs.finish(root,new T.MeshBasicMaterial({vertexColors:true})).name='cabin-string-lights';
   const ember=new Cutouts();
-  for(let i=0;i<8;i++) ember.add(cylinder(.046,.060,.30,9).rotateZ(Math.PI/2).rotateY(rng()*Math.PI),0x503026,fx+(rng()-.5)*.32,.15+i%3*.034,fz+.19+(rng()-.5)*.18);
+  for(let i=0;i<8;i++) ember.add(cylinder(.046,.060,.30,9).rotateZ(Math.PI/2).rotateY(rng()*Math.PI),i%3===0?0x4f2c20:0x291e1a,fx+(rng()-.5)*.32,.15+i%3*.034,fz+.19+(rng()-.5)*.18);
   ember.finish(root).name='cabin-firewood';
   for(const mesh of [woodMesh,stoneMesh,clothMesh]) mesh.receiveShadow=true;
   const hearth=part(root,new T.PlaneGeometry(.69,.61),new T.MeshBasicMaterial({color:0x221817}),fx,.425,fz-.047);

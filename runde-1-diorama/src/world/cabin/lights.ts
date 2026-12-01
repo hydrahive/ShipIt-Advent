@@ -55,8 +55,8 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
   if (textile instanceof T.Mesh) {
     const {position,color}=textile.geometry.attributes;
     for(let i=0;i<position.count;i++) {
-      if(Math.abs(position.getX(i)-firePose.x)<.45 && position.getY(i)>.73 &&
-        position.getY(i)<.82 && position.getZ(i)<-.26 && position.getZ(i)>-.43) {
+      if(Math.abs(position.getX(i)-firePose.x)<.70 && position.getY(i)>.85 &&
+        position.getY(i)<.91 && position.getZ(i)<-.26 && position.getZ(i)>-.43) {
         color.setXYZ(i,color.getX(i)*.67,color.getY(i)*.48,color.getZ(i)*.34);
       }
     }
