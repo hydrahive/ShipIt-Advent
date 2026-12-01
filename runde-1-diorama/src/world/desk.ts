@@ -1,3 +1,4 @@
+import { candleFlame } from './candleFlame';
 import { floorContact, lathe, steamRibbon } from './cabin/propsFinish';
 import { bevel, timberUV } from './cabin/propsWood';
 import * as T from 'three';
@@ -324,11 +325,13 @@ function props(root: T.Group, cabin=false) {
   letter.name = 'desk-wish-letter';
   part(letter, new T.PlaneGeometry(.128, .163).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: paper }));
 
-  const flame = part(root, ball(.010), new T.MeshBasicMaterial({ color: 0xffab45 }), candle.x, TABLE + .105, candle.z);
-  const core = part(root, ball(.005), new T.MeshBasicMaterial({ color: 0xffeeba }), candle.x, TABLE + .103, candle.z + .002);
+  const flame = candleFlame();
+  flame.name = 'desk-candle-flame';
+  flame.position.set(candle.x, TABLE + .099, candle.z); root.add(flame);
+  const core = part(root, ball(.0014), new T.MeshBasicMaterial({ color: 0xfa701c }), candle.x, TABLE + .100, candle.z);
   flame.userData.interact = 'candle';
   core.userData.cabinCandle = true;
-  core.scale.set(.73, 1.8, .70);
+  core.scale.set(.73, 1.1, .73);
   const spark = new T.PointLight(0xffa45d, .035 * DESK_SCALE ** 2, .40 * DESK_SCALE, 2);
   spark.name = 'desk-candle-light';
   spark.position.set(candle.x, TABLE + .119, candle.z); root.add(spark);
@@ -340,11 +343,17 @@ function props(root: T.Group, cabin=false) {
   if(cabin) floorContact(root,'cabin-table-contact',[[0,TABLE+.004,0,.158,.155],[lampX,TABLE+.003,lampZ,.086,.084],[candle.x,TABLE+.004,candle.z,.052,.049],[cocoa.x,TABLE+.004,cocoa.z,.060,.058],[plate.x,TABLE+.003,plate.z,.09,.09],[.097,TABLE+.0045,.211,.098,.101]]);
   const steam = Array.from({ length: cabin?0:5 }, () => part(root, ball(.01),
     new T.MeshBasicMaterial({ color: 0xdedff0, opacity: .12, transparent: true, depthWrite: false })));
+  const flameSeed = seed(7619);
+  const flickerKeys = Array.from({ length: 64 }, () => flameSeed() * 2 - 1);
+  const flickerAt = (t: number) => {
+    const i = Math.floor(t), f = t - i;
+    return T.MathUtils.lerp(flickerKeys[i % 64], flickerKeys[(i + 1) % 64], f * f * (3 - 2 * f));
+  };
   return { cocoa, flame, core, bulb, spark, warm, shadeMaterial, lampAnchor: new T.Vector3(lampX, TABLE + shade, lampZ), update: (t: number) => {
-    const flutter = Math.sin(t * 11.4) * .54 + Math.sin(t * 17.3) * .25;
+    const flutter = flickerAt(t * 3.1) * .69 + flickerAt(t * 7.2 + 11) * .31;
     spark.intensity = (.035 + flutter * .009) * DESK_SCALE ** 2;
-    flame.scale.set(.63 - flutter * .16, 1.49 + flutter * .23, .63);
-    flame.rotation.z = .24 * flutter;
+    flame.scale.set(1 - flutter * .075, 1 + flutter * .12, 1);
+    flame.material.uniforms.lean.value = .12 + .31 * flutter;
     ribbon?.(t);
     steam.forEach((v, i) => {
       const p = (t * .39 + i / steam.length) % 1;

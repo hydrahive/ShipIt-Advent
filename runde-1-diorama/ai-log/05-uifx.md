@@ -465,3 +465,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Lead-Abnahme der Schriftrolle nachtragen.
 - **Ergebnis:** Laut Lead: Teständerung a0ee67f übernommen, Gruß des Auftraggebers „Der goldene Stern“ eingesetzt, Cabin/Touch/E2E grün und Einzelnoten Desktop/Handy je 9/10. Auf main und online mit 143a1ae.
 - **Belege:** Commits a0ee67f, 143a1ae; Lead-Rückmeldung
+
+### 065 · 2026-12-02 00:56 CET · 076: Tropfenflamme aus einem Shaderstreifen
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** N33: weiche, lebendige Kerzenflamme mit Docht und erhaltenem Fade.
+- **Ergebnis:** Kameragewandte Karte mit begrenzten HDR-Farben, blauem Fuß und weißem Kern; bestehender Kern wurde zur glühenden Dochtspitze. Seed-Noise statt Sinus, Fade multipliziert Höhe und Transparenz. Interaktions-ID und Hütten-Hitbox unverändert.
+- **Belege:** src/world/{candleFlame,desk}.ts; src/world/cabin/lights.ts
