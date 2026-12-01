@@ -32,9 +32,16 @@ function room(root: T.Group, q: Quality) {
   for (const x of [left, windowX, right]) b.add(box(.033, h + .038, .046), 0x966e60, x, windowY, wallZ + .045);
   for (const y of [bottom, windowY, top]) b.add(box(w, .031, .046), 0x966e60, windowX, y, wallZ + .045);
   b.add(box(w + .085, .032, .10), 0xa28473, windowX, bottom - .022, wallZ + .084);
-  for (const s of [-1, 1]) for (let i = 0; i < 6; i++) {
-    b.add(box(.029, h + .115, .022 + (i % 3) * .014), i % 2 ? 0x744456 : 0x8c4f60,
-      windowX + s * (w * .47 + i * .027), windowY, wallZ + .081);
+  for (const side of [-1, 1]) {
+    // Smooth fabric folds with a thicker hem; still in the existing room batch.
+    const drape = new T.PlaneGeometry(.196, h + .13, 48, 16), pos = drape.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i);
+      pos.setXYZ(i, x + side * (.018 * Math.sin(y * 6.7) - .019 * y), y,
+        .026 * Math.sin(x * 165 + .44 * Math.sin(y * 7.)) + .014 * Math.cos(x * 57));
+    }
+    drape.computeVertexNormals();
+    b.add(drape, 0x783c50, windowX + side * (w * .50 + .064), windowY, wallZ + .108);
   }
   b.finish(root);
   const outside = new T.TextureLoader().load(`${import.meta.env.BASE_URL}textures/realismus/window-winter.webp`);
@@ -60,7 +67,7 @@ function room(root: T.Group, q: Quality) {
 }
 
 // A small analytic ambient contact footprint stays in the opaque transmission pass.
-function contact(material: T.MeshStandardMaterial, clock: { value: number }) {
+function contact(material: T.MeshStandardMaterial, clock: { value: number }, timber = false) {
   material.onBeforeCompile = (shader) => {
     shader.uniforms.deskClock = clock;
     shader.vertexShader = 'varying vec2 deskXZ; varying float deskHeight;\n' + shader.vertexShader.replace('#include <begin_vertex>',
@@ -95,7 +102,21 @@ function contact(material: T.MeshStandardMaterial, clock: { value: number }) {
       float caustic = (ridge + echo * .25) * receiver * smoothstep(.13,.96,causticUv.y);
       totalEmissiveRadiance += vec3(.34,.16,.047) * caustic * (.83 + .17 * sin(deskClock * 11.4));
     `);
+    if (timber) {
+      shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_maps>', `
+        #include <normal_fragment_maps>
+        // Fine open pores follow the longitudinal walnut grain. Filter out
+        // striations that fall below a pixel as the tabletop recedes.
+        float phase = deskXZ.y * 1530. + 2. * sin(deskXZ.x * 23. + deskXZ.y * 48.);
+        float poreFilter = 1. - smoothstep(.5, 2.7, fwidth(phase));
+        float pore = sin(phase) * poreFilter * smoothstep(.65,.756,deskHeight);
+        #ifdef USE_NORMALMAP_TANGENTSPACE
+          normal = normalize(normal + tbn[1] * (.085 * pore));
+        #endif
+      `);
+    }
   };
+  material.customProgramCacheKey = () => `desk-receiver-${timber}`;
   return material;
 }
 
@@ -108,8 +129,8 @@ function table(root: T.Group, clock: { value: number }) {
   }
   wood.add(box(1.57, .07, .037), 0xead8ca, 0, .701, .365);
   for (const x of [-.70, .70]) for (const z of [-.325, .325]) wood.add(box(.064, .72, .065), 0xffe6d3, x, .36, z);
-  const finish = walnut(1.15, 1, false); finish.vertexColors = true; finish.normalScale.set(.35,.35);
-  wood.finish(root, contact(finish, clock)).receiveShadow = true;
+  const finish = walnut(1.15, 1, false); finish.vertexColors = true; finish.normalScale.set(.62,.54);
+  wood.finish(root, contact(finish, clock, true)).receiveShadow = true;
   const linen = new Cutouts();
   linen.add(box(.43, .003, .63), 0x694052, -.012, TABLE + .0015, .058);
   for (const x of [-.207, .183]) {
@@ -191,8 +212,28 @@ function props(root: T.Group) {
   b.add(cylinder(.008, .012, .244), 0xa87a4a, lampX, TABLE + .129, lampZ);
   b.add(cylinder(.018, .013, .020), 0xc29658, lampX, TABLE + .251, lampZ);
   const shade = .24;
-  const open = new T.CylinderGeometry(.040, .080, .083, 18, 1, true);
-  part(root, open, new T.MeshStandardMaterial({ color: 0x367d76, side: T.DoubleSide, roughness: .8 }), lampX, TABLE + shade, lampZ);
+  const open = new T.CylinderGeometry(.040, .080, .083, 64, 1, true);
+  const paperWeave = ink(128, 128, c => {
+    const rng = seed(47);
+    const pixels = c.createImageData(128, 128);
+    for (let i = 0; i < 128 * 128; i++) {
+      const x = i % 128, y = Math.floor(i / 128);
+      const fiber = Math.sin(x * Math.PI / 2) * Math.cos(y * Math.PI * .375);
+      const value = 206 + 19 * fiber + 17 * rng();
+      pixels.data.set([value, value, value, 255], i * 4);
+    }
+    c.putImageData(pixels, 0, 0);
+  });
+  paperWeave.wrapS = paperWeave.wrapT = T.RepeatWrapping;
+  paperWeave.repeat.set(8, 2);
+  const shadeMaterial = new T.MeshStandardMaterial({ color: 0x83a795, side: T.DoubleSide,
+    roughness: .86, map: paperWeave, bumpMap: paperWeave, bumpScale: .0018,
+    emissive: 0xffc97c, emissiveIntensity: .16 });
+  shadeMaterial.onBeforeCompile = shader => {
+    shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>',
+      '#include <emissivemap_fragment>\n totalEmissiveRadiance *= (1. - .89 * smoothstep(.10, 1.75, vMapUv.y));');
+  };
+  part(root, open, shadeMaterial, lampX, TABLE + shade, lampZ);
   b.add(new T.TorusGeometry(.079, .0034, 6, 24).rotateX(-Math.PI / 2), 0xc29760, lampX, TABLE + shade - .041, lampZ);
   part(root, ball(.022), new T.MeshBasicMaterial({ color: 0xffd692 }), lampX, TABLE + shade - .038, lampZ);
 

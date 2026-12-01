@@ -445,3 +445,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 039
 - **Ergebnis:** Kaustik als gerichtete gebrochene Lichtbögen auf Holz/Leinen; keine Zusatzgeometrie. Schrittaufnahme 174 Calls, Gemini 6, GPT-4o 6.
 - **Belege:** _work/r9/039-schritt1-kaustik/; Dossier A Nr. 7.
+
+### 065 · 2026-12-01 04:56 CET · Realismus: Materialstruktur auf vorhandenen Flächen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 039
+- **Ergebnis:** Walnuss-Normalen und gefilterte Poren, glattere Vorhangfalten und prozeduraler Lampenschirm. Reservierten GLSL-Bezeichner im Browser gefunden und korrigiert. 174 Calls, Gemini 5, GPT-4o 6.
+- **Belege:** _work/r9/039-schritt2-material/.
