@@ -487,3 +487,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 041 Schritt 3
 - **Ergebnis:** Kamin-Punktlicht mit Schatten nur auf Hoch; auf Mittel/Niedrig flackernder Lichtfleck, über Qualitäts-Event umschaltbar. Vertex-AO an Wand- und Bodenkanten. Naturstein, Nacht, Zweige und Kaminlicht in der Sichtprüfung erkennbar, mehrere Gegenstände bleiben stilisiert. Licht-Nahaufnahme GPT-4o 4/10, Gemini 3/10; keine bessere Note belegt.
 - **Belege:** _work/realismus/innen/{Licht-Nikolaus-nah,Licht-Wohnstube}.png; src/world/interiorPbr.ts und interiors.ts
+
+### 071 · 2026-12-01 05:21 CET · Realismus: PBR-Raumschale für drei weitere Räume
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 041 Schritt 4
+- **Ergebnis:** Bäckerei, Werkstatt und Kapelle nutzen dieselben Holz-, Putz- und Paneel-Sätze mit eigenen Tönungen. Möbel und Interaktionsgeometrie unverändert.
+- **Belege:** src/world/interiors.ts

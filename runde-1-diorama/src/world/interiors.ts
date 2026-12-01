@@ -22,9 +22,9 @@ function roomShell(id: RoomId, wall: number, trim: number, colliders: NonNullabl
   const root = new T.Group(); root.name = `room:${id}`; root.position.set(x, INTERIOR_Y, z);
   const solid = new Cutouts();
   const planks = new Cutouts(), plaster = new Cutouts(), panels = new Cutouts();
-  const real = id === 'livingroom';
+  const detailed = id === 'livingroom';
   const surfaceBox = (c: number, x: number, y: number, z: number, w: number, h: number, d: number, batch: Cutouts) =>
-    (real ? batch : solid).add(real ? new T.BoxGeometry(w,h,d,Math.ceil(w/.42),Math.ceil(h/.42),Math.ceil(d/.42)) : box(w,h,d),c,x,y,z);
+    batch.add(detailed ? new T.BoxGeometry(w,h,d,Math.ceil(w/.42),Math.ceil(h/.42),Math.ceil(d/.42)) : box(w,h,d),c,x,y,z);
   const put = (c: number, px: number, y: number, pz: number, sx: number, sy: number, sz: number) =>
     solid.add(box(sx, sy, sz), c, px, y, pz);
   const block = (px: number, py: number, pz: number, sx: number, sy: number, sz: number) => colliders.push({ type: 'box',
@@ -34,27 +34,18 @@ function roomShell(id: RoomId, wall: number, trim: number, colliders: NonNullabl
   const anchor = (key: string, px: number, pz: number) => { anchors[key.startsWith('npc:') ? key : `${key}:${id}`] = new T.Vector3(x + px, INTERIOR_Y, z + pz); };
   anchor('inside', 0, hd - 1.5); anchor('exit', 0, hd - .5);
   for (const sign of [-1, 1]) {
-    surfaceBox(real ? 0xf6e6cb : wall, sign * (hw + .15), h / 2, 0, .3, h, d + .3, plaster);
-    surfaceBox(real ? 0xf3e7d8 : trim, sign * (hw - .028), .48, 0, .055, .96, d, panels);
+    surfaceBox(new T.Color(wall).lerp(new T.Color(0xf6e6cb), .73).getHex(), sign * (hw + .15), h / 2, 0, .3, h, d + .3, plaster);
+    surfaceBox(new T.Color(trim).lerp(new T.Color(0xf3e7d8), .62).getHex(), sign * (hw - .028), .48, 0, .055, .96, d, panels);
     block(sign * (hw + .5), h / 2, 0, 1, h, d + 2);
-    surfaceBox(real ? 0xf6e6cb : wall, 0, h / 2, sign * (hd + .15), w, h, .3, plaster);
-    surfaceBox(real ? 0xf3e7d8 : trim, 0, .48, sign * (hd - .028), w, .96, .055, panels);
+    surfaceBox(new T.Color(wall).lerp(new T.Color(0xf6e6cb), .73).getHex(), 0, h / 2, sign * (hd + .15), w, h, .3, plaster);
+    surfaceBox(new T.Color(trim).lerp(new T.Color(0xf3e7d8), .62).getHex(), 0, .48, sign * (hd - .028), w, .96, .055, panels);
     block(0, h / 2, sign * (hd + .5), w + 2, h, 1);
     for (const y of [.96, h - .18]) {
       put(wood, sign * (hw - .06), y, 0, .12, .13, d);
       put(wood, 0, y, sign * (hd - .06), w, .13, .12);
     }
   }
-  const rng = seed(37), rows = id === 'chapel' ? 16 : 12;
-  if (real) surfaceBox(0xf2e5d6, 0, -.085, 0, w, .17, d, planks);
-  else for (let i = 0; i < rows; i++) {
-    const pz = -hd + (i + .5) * d / rows, split = (i % 3 - 1) * w * .17;
-    for (const [a, b] of [[-hw, split], [split, hw]]) {
-      const color = [0xad7857, 0xb48461, 0xbd8b67, 0xa97759][Math.floor(rng() * 4)];
-      put(color, (a + b) / 2, -.09, pz, b - a - .019, .18, d / rows - .021);
-      put(0xbd8b67, (a + b) / 2, .002, pz + .11, (b - a) * .54, .004, .011);
-    }
-  }
+  surfaceBox(id === 'chapel' ? 0xcac0b9 : 0xf2e5d6, 0, -.085, 0, w, .17, d, planks);
   put(0x664a42, 0, -.15, 0, w, .16, d);
   put(0xd7b18b, 0, h + .1, 0, w + .3, .2, d + .3);
   for (let pz = -hd + .8; pz < hd; pz += 2.4) put(wood, 0, h - .12, pz, w, .26, .23);
@@ -70,7 +61,7 @@ function roomShell(id: RoomId, wall: number, trim: number, colliders: NonNullabl
   const point = new T.PointLight(0xffbf89, id === 'chapel' ? 48 : id === 'livingroom' ? 12 : 34, 15, 2);
   point.position.set(0, lightY - .26, .15); root.add(point);
   glow.finish(root, new T.MeshBasicMaterial({ vertexColors: true }));
-  if (real) {
+  {
     finishInteriorSurface(planks, root, 'eiche', 2, 3.3, {hw,hd,h});
     finishInteriorSurface(plaster, root, 'putz', 1.7, 1.7, {hw,hd,h});
     finishInteriorSurface(panels, root, 'paneel', 1.66, 1.7, {hw,hd,h});
