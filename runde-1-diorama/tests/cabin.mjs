@@ -106,6 +106,46 @@ try {
   await screenshot('02-fenster-lehnen');
   await page.keyboard.press('Escape'); await tick(25); assert.equal((await cabin()).progress, 0);
   await aim('window'); await click(); await tick(24); await click(); await tick(25); assert.equal((await cabin()).progress, 0);
+  await aim('cocoa'); assert.match(await hint.textContent(), /Marshmallow anstupsen/);
+  const mallows = async () => (await cabin()).marshmallow;
+  assert.deepEqual(await mallows(), { floating: 5, sinking: false, sunk: 0 });
+  // Render the same close-up at three stages; restore the real seat for pointer picking.
+  async function cocoaShot(name) {
+    await page.evaluate(() => {
+      const renderer = window.__SHIPIT_TUNE__.renderer, render = renderer.render;
+      const scene = window.__SHIPIT_SCENE__, root = window.__SHIPIT_CABIN_WORLD__.root;
+      const at = root.getObjectByName('cabin-hit:cocoa').getWorldPosition(root.position.clone());
+      renderer.render = function (s, camera) {
+        if (s !== scene) return render.call(this, s, camera);
+        const pos = camera.position.clone(), rot = camera.quaternion.clone(), fov = camera.fov;
+        camera.position.copy(at).add({ x: 95, y: 120, z: 128 });
+        camera.lookAt(at.x, at.y + 48, at.z); camera.fov = 38; camera.updateProjectionMatrix();
+        try { return render.call(this, s, camera); }
+        finally { camera.position.copy(pos); camera.quaternion.copy(rot); camera.fov = fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); }
+      };
+      document.querySelector('.ship-ui').style.visibility = 'hidden';
+      try { window.__SHIPIT__.step(.05); }
+      finally { renderer.render = render; }
+    });
+    await page.screenshot({path:join(out, `${name}.png`)});
+    await page.evaluate(() => { document.querySelector('.ship-ui').style.visibility = ''; });
+  }
+  await cocoaShot('03-kakao-vorher');
+  await click();
+  assert.deepEqual(await mallows(), { floating: 4, sinking: true, sunk: 0 });
+  await tick(7); await cocoaShot('04-kakao-sinkt');
+  await click(); // Doppelklick während des Sinkens startet kein zweites Stück.
+  assert.deepEqual(await mallows(), { floating: 4, sinking: true, sunk: 0 });
+  await tick(24); await cocoaShot('05-kakao-nachher');
+  assert.deepEqual(await mallows(), { floating: 4, sinking: false, sunk: 1 });
+  for (let n = 2; n <= 5; n++) {
+    await page.touchscreen.tap(...center); await tick(26);
+    assert.deepEqual(await mallows(), { floating: 5 - n, sinking: false, sunk: n });
+  }
+  assert.match(await hint.textContent(), /Alle Marshmallows versunken/);
+  await click();
+  assert.deepEqual(await mallows(), { floating: 5, sinking: false, sunk: 0 });
+  console.log('Kakao OK · Mausklick, Touch, Sinkphase, Doppelklickschutz, leere Tasse und Nachfüllen');
   await aim('globe'); await click(); assert.equal((await events('shake')).length, 1);
   assert.match(await hint.textContent(), /Hineinfliegen/);
   await click(); assert.equal(await page.evaluate(() => window.__SHIPIT__.state()), 'flyin');

@@ -17,10 +17,10 @@ export function createCabinStub(desk: Built, units: number): CabinApi & { update
     if (o.userData.cabinLamp) lampParts.push(o);
   });
   const targets = new MeshBasicMaterial({ visible: false });
-  const sizes: Record<CabinTarget, [number, number, number]> = {
+  const sizes = {
     fire: [.39, .42, .20], window: [.83, .61, .02], candle: [.09, .16, .08], lamp: [.19, .23, .19], globe: [.28, .32, .26],
-  };
-  const interactables = (Object.keys(sizes) as CabinTarget[]).map(id => {
+  } satisfies Partial<Record<CabinTarget, [number, number, number]>>;
+  const interactables = (Object.keys(sizes) as (keyof typeof sizes)[]).map(id => {
     const object = new Mesh(new BoxGeometry(...sizes[id]), targets);
     object.position.copy(id === 'fire' ? anchors.fireplace : anchors[id]);
     if (id === 'candle') object.position.y -= .035;

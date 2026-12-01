@@ -182,3 +182,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/069-huette-fenster-baum-maus.md, Punkt 3
 - **Ergebnis:** Auf main 8169a52 mit Standardflags prüfen cabin, Gameplay M2 und Schlitten erfolgreich. Der Sitzblick-Fix beseitigt die Blickabhängigkeit, aber E2E misst unter SwiftShader noch 6316,5 ms; Glasblitz erkannt und Dorf erreicht. Die Ursache der Wanduhrabweichung bleibt offen; weder identischer Wandparameter noch identische 91 Simulationsschritte erklären sie.
 - **Belege:** _work/npc/maus-einflug/{startblick-vorher,startblick-nachher,suiten,e2e,cabin,gameplay-m2,sleigh}.log; Sperrlast 10.07; zuerst Werkzeug-Timeout beim Sperrwarten.
+
+### 027 · 2026-12-02 00:13 CET · feat(r1): Marshmallows im Kabinenkakao anstupsen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/074-marshmallow.md
+- **Ergebnis:** Fünf gerundete Stücke schwimmen als Instanzen; Mausklick und Tippen lösen ein Stück mit kleinem Wellenring und vorhandenem Plopp aus. Während des Sinkens bleibt der nächste Klick wirkungslos; die leere Tasse meldet den Zustand und füllt sich erst bewusst beim nächsten Klick.
+- **Belege:** npm run typecheck und npm run build; tests/cabin.mjs ergänzt.

@@ -16,6 +16,8 @@ export function createCabinInteraction(ctx: Ctx, cabin: CabinApi, seat: ReturnTy
   let lean = false, progress = 0;
   const labels = () => ({ fire: fire ? 'Kamin löschen' : 'Kamin anzünden', window: 'Aus dem Fenster schauen',
     candle: candle ? 'Kerze auspusten' : 'Kerze anzünden', lamp: lamp ? 'Lampe ausschalten' : 'Lampe einschalten',
+    cocoa: cabin.controls.marshmallow?.status().sinking ? 'Marshmallow sinkt …'
+      : cabin.controls.marshmallow?.status().floating ? 'Marshmallow anstupsen' : 'Alle Marshmallows versunken · erneut auftauchen lassen',
     globe: hasShaken ? 'Erneut klicken: Hineinfliegen' : 'Klicken: Kugel schütteln · erneut klicken: Hineinfliegen' });
   canvas.addEventListener('pointermove', e => {
     if (e.pointerType === 'mouse') hover = pointer.set(e.clientX, e.clientY);
@@ -52,6 +54,7 @@ export function createCabinInteraction(ctx: Ctx, cabin: CabinApi, seat: ReturnTy
     }
     if (id === 'lamp') { lamp = !lamp; cabin.controls.setLamp(lamp); audio.sfx('click'); }
     if (id === 'candle') { candle = !candle; cabin.controls.setCandle(candle); audio.sfx(candle ? 'fire' : 'whoosh'); }
+    if (id === 'cocoa' && cabin.controls.marshmallow?.tap()) audio.sfx('pop', { volume: .21, pitch: 1.12 });
     if (id === 'globe') {
       if (hasShaken || !ctx.features.shake) actions.start();
       else actions.shake();
@@ -65,14 +68,18 @@ export function createCabinInteraction(ctx: Ctx, cabin: CabinApi, seat: ReturnTy
     lean = false; progress = 0; hasShaken = false; hover = null; target = null; actions.hint(null);
     if (to === 'desk' && fire) audio.ambience('fire', .55);
   });
-  const anchorKeys = { fire: 'fireplace', window: 'window', candle: 'candle', lamp: 'lamp', globe: 'globe' } as const;
+  const anchorKeys = { fire: 'fireplace', window: 'window', candle: 'candle', lamp: 'lamp', globe: 'globe', cocoa: 'cocoa' } as const;
   return {
     aim(id: CabinTarget) {
       if (state.current !== 'desk' || !Object.hasOwn(anchorKeys, id)) return;
-      seat.aimAt(cabin.root.localToWorld(cabin.anchors[anchorKeys[id]].clone()));
+      const anchor = cabin.anchors[anchorKeys[id]];
+      if (anchor) seat.aimAt(cabin.root.localToWorld(anchor.clone()));
     },
-    snapshot: () => ({ yaw: seat.yaw, target, lean, progress, fire, fireLevel: cabin.controls.fireLevel(), lamp, candle, hasShaken,
-      anchors: Object.fromEntries(Object.entries(anchorKeys).map(([id, key]) => [id, cabin.root.localToWorld(cabin.anchors[key].clone()).toArray()])) }),
+    snapshot: () => ({ marshmallow: cabin.controls.marshmallow?.status(), yaw: seat.yaw, target, lean, progress, fire, fireLevel: cabin.controls.fireLevel(), lamp, candle, hasShaken,
+      anchors: Object.fromEntries(Object.entries(anchorKeys).flatMap(([id, key]) => {
+        const anchor = cabin.anchors[key];
+        return anchor ? [[id, cabin.root.localToWorld(anchor.clone()).toArray()]] : [];
+      })) }),
     update(dt: number) {
       if (state.current !== 'desk') return;
       progress = MathUtils.clamp(progress + (lean ? 1 : -1) * dt / 1.2, 0, 1);
@@ -92,7 +99,9 @@ export function createCabinInteraction(ctx: Ctx, cabin: CabinApi, seat: ReturnTy
       }
       target = seat.dragging ? null : pick(hover);
       if (!target) { actions.hint(null); return; }
-      cabin.root.localToWorld(position.copy(cabin.anchors[anchorKeys[target]])).project(camera);
+      const anchor = cabin.anchors[anchorKeys[target]];
+      if (!anchor) return;
+      cabin.root.localToWorld(position.copy(anchor)).project(camera);
       glint.set(position.x, position.y); actions.hint(labels()[target], glint);
     },
   };
