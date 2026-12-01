@@ -996,3 +996,23 @@ Format und Regeln: `ai-log/README.md`.
     - Bewohnervielfalt über die vorhandenen GLBs (baker, singer, villager, elf, child-b) mit Tönung der Kleidung, Größe ±8 % und Props (Korb, Holzbündel als einfache Geometrie)
     - Pferdeschlitten wird von 2 **Rentieren** gezogen (vorhandenes Modell), das passt zur Weihnachtswelt
   - Geht in Briefing 048 (Leben), sobald 045a (Maßstab) gemergt ist.
+
+### 054 · 2026-12-01 13:51 CET · Merge Schriftzug und Logo (G6 ✅, G7 ✅), Schrift vom Lead gebündelt
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, npm pack (Cache `/tmp/npmcache`), analyze_image (openai/gpt-4o), Playwright
+- **Prompt/Auftrag:** Rückmeldung d624658c (fx 046): G6 ✅, G7 ❌, weil die Schrift nur per `local('Chilanka')` vom System kam
+- **Ergebnis:**
+  - Der Spezialist erhielt `ENOTCACHED` und durfte nichts herunterladen. Der Lead hat per `npm pack @fontsource/great-vibes@5.3.0` die WOFF2-Datei (latin, 42,8 KB) und die OFL-Lizenz nach `public/fonts/` gebündelt, `assets.jsonl` und CREDITS ergänzt (63 Assets).
+  - CSS angepasst:
+    - `@font-face` auf die WOFF2-Datei mit `font-display: swap`
+    - Skew entfernt (Great Vibes ist schon kursiv), etwas größer
+    - Goldverlauf kontrastreicher, Glanz-Sweep 7 s, feiner Glüh-Halo
+  - Build: `url(../fonts/…)` löst in `dist/assets` korrekt auf
+  - Branch auf main rebased (die Basis lag vor 047), `schriftzug.mjs` grün in 1920, 1280 und 900 px über alle Qualitätsstufen
+  - gpt-4o wörtlich (1920×1080): „wirkt wie eine edle Weihnachtskarte … elegante Schreibschrift und gut lesbar … goldene Ton wirkt glänzend … **9/10**“
+  - gpt-4o (900×600): „Beide Texte sind vollständig lesbar, nichts ist abgeschnitten oder überlappt … **10**“
+  - Merge `93379e2`. Integration: 6 Suiten ✅, fps-gpu siehe `_work/qa/m054/`.
+  - Logo `public/brand/shipit-adventure.png` (29,9 KB) als Siegel unten rechts
+- **Entscheidung/Notiz:**
+  - Die Herkunft des Logos ist die Wettbewerbs-Infografik, eine Lizenz ist nicht angegeben. Die Verwendung im eigenen Wettbewerbsbeitrag hat der Auftraggeber gewünscht (N12). Das ist im Asset-Register vermerkt.
+  - Startmenü: „Eine Weihnachtsminiatur“ und der Untertitel sind entfernt, damit es nicht überladen wirkt (Entscheidung von fx).
