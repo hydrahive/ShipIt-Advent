@@ -26,7 +26,10 @@ export function groundHeight(x: number, z: number) {
 }
 
 function terrain(root: T.Group) {
-  const rings = Math.ceil(GROUND_RADIUS / 1.22), slices = 144;
+  // Preserve the village-core tessellation; the empty apron does not need it.
+  const coreRadius = Math.min(GROUND_RADIUS, 55), coreRings = Math.ceil(coreRadius / 1.22);
+  const edgeRings = Math.ceil((GROUND_RADIUS - coreRadius) / 4);
+  const rings = coreRings + edgeRings, slices = 96;
   const positions = [0, 0, 0], indices: number[] = [];
   const colors: number[] = [], uv = [0, 0];
   const rng = seed(77);
@@ -38,7 +41,8 @@ function terrain(root: T.Group) {
   color(.63);
   for (let k = 1; k <= rings; k++) for (let i = 0; i < slices; i++) {
     const a = i / slices * Math.PI * 2;
-    let r = k * GROUND_RADIUS / rings;
+    let r = k <= coreRings ? k * coreRadius / coreRings
+      : coreRadius + (k - coreRings) * (GROUND_RADIUS - coreRadius) / edgeRings;
     // Last ring follows the sphere at the actual drift height, not a nominal flat disk.
     if (k === rings) for (let pass = 0; pass < 4; pass++) {
       const dy = groundHeight(r * Math.cos(a), r * Math.sin(a)) - GLOBE_CENTER.y;

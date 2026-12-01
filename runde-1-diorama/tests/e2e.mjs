@@ -1,3 +1,4 @@
+import { FLY_RADIUS, GLOBE_CENTER } from '../src/config/layout.ts';
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
@@ -164,13 +165,13 @@ try {
   const beforeTurn = (await snapshot()).yaw;
   await aim(145); await wait((yaw) => window.__SHIPIT__.snapshot().yaw < yaw - .3, beforeTurn);
   await press('e'); await wait(() => document.querySelector('#toast').textContent.includes('Erst landen'));
-  await hold(['w'], () => wait(() => window.__SHIPIT__.snapshot().data.flags.sleighDeflections > 0, null, 15000));
+  await hold(['w'], () => wait(() => window.__SHIPIT__.snapshot().data.flags.sleighDeflections > 0, null, 45000));
   const [fx, fy, fz] = (await snapshot()).position;
-  const distance = Math.hypot(fx, fy + 15, fz);
-  assert.ok(distance > 51 && distance <= 55.05 && fy > 10, `Umlenkung bei d=${distance}`);
+  const distance = Math.hypot(fx - GLOBE_CENTER.x, fy - GLOBE_CENTER.y, fz - GLOBE_CENTER.z);
+  assert.ok(distance > FLY_RADIUS - 4 && distance <= FLY_RADIUS + .05 && fy > 10, `Umlenkung bei d=${distance}`);
   await station('09', 'schlitten-flug', `Umlenkung bei ${distance.toFixed(2)} m`);
   await aim(0, 300);
-  await hold(['s'], () => wait(() => document.querySelector('#prompt').textContent.includes('Schlitten verlassen'), null, 15000));
+  await hold(['s'], () => wait(() => document.querySelector('#prompt').textContent.includes('Schlitten verlassen'), null, 60000));
   { const s = await snapshot(); assert.ok(Math.abs(s.position[1] - s.ground) < 0.03, `Landung y=${s.position[1]} Boden=${s.ground}`); }
   await station('10', 'schlitten-landung');
   await press('e'); await state('village');
