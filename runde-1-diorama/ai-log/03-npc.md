@@ -64,3 +64,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/063-dorf-d5-figurenlicht.md
 - **Ergebnis:** Flag aus behält den Bestand. Flag an dämpft die Figuren-IBL, entfernt den Blick-Rim und nutzt draußen den existierenden Mond, drinnen die vorhandene lokale Kaminquelle mit sichtbarer Restglut. Kein zusätzlicher Laternen- oder Schattenpass.
 - **Belege:** npm run typecheck; src/world/{figure-motion,models,interiors}.ts
+
+### 010 · 2026-12-01 18:14 CET · feat(r1): Mantel, Pelz und Bart matter zeichnen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/063-dorf-d5-figurenlicht.md
+- **Ergebnis:** Nikolaus erhält höhere Rauheit ohne Klarlack und getrennte, in Ruhekoordinaten verankerte Faser-Normalen für Mantel, Pelz und Bart. Die bestehende Detailfilterung verhindert Flimmern in der Totale; keine neue Textur und kein weiterer Pass.
+- **Belege:** npm run typecheck; src/world/figure-motion.ts und models.ts
