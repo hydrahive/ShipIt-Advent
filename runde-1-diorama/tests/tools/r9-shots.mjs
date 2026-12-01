@@ -21,6 +21,7 @@ const cabinOn = process.argv.includes('--cabin-on');
 const flightShots = process.argv.includes('--flight');
 const flightOnly = process.argv.includes('--flight-only');
 const filmOnly = process.argv.includes('--film');
+const snowOnly = process.argv.includes('--snow');
 // Lead #101: R9_FLAGS (main) und SHIPIT_FLAGS (Dorf-Branches) gelten beide.
 const flags = [cabinOn ? 'cabin:1' : '', process.env.R9_FLAGS ?? '', process.env.SHIPIT_FLAGS ?? ''].filter(Boolean).join(',');
 const pageUrl = new URL('/?debug', url);
@@ -45,7 +46,8 @@ await assertPortFree(port);
 await mkdir(output, { recursive: true });
 let server, browser;
 try {
-  server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(port), '--host', '127.0.0.1', '--strictPort', '--bypass-lock', ...(process.env.SHIPIT_DIST ? ['--outDir', process.env.SHIPIT_DIST] : [])],
+  const dist = process.env.SHIPIT_DIST ?? process.env.R9_DIST; // Lead #108: beide Namen gelten
+  server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(port), '--host', '127.0.0.1', '--strictPort', '--bypass-lock', ...(dist ? ['--outDir', dist] : [])],
     { cwd: project, detached: true });
   await writeFile(join(output, 'preview.pid'), `${server.pid}\n`);
   await new Promise((ok, fail) => {
@@ -67,15 +69,12 @@ try {
     let seed = 0x348e;
     Math.random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
   });
-  // Lead #094: Hütten-Aufnahmen mit manueller Uhr (Hütte R3) + Flag-URL aus main (Linse/Filmlook).
   const startUrl = new URL(pageUrl);
-  if (cabinShots) startUrl.searchParams.set('manualClock', '');
+  if (cabinShots || snowOnly) startUrl.searchParams.set('manualClock', '');
   await page.goto(startUrl.href);
-  if (cabinShots) {
-    await page.waitForFunction(() => window.__SHIPIT__?.manualClock);
-    await page.evaluate(() => window.__SHIPIT__.step(.05));
-  }
-  await page.waitForFunction(() => window.__SHIPIT__?.info().render.calls > 0);
+  if (cabinShots || snowOnly) await page.waitForFunction(() => window.__SHIPIT__?.manualClock);
+  if (cabinShots && !snowOnly) await page.evaluate(() => window.__SHIPIT__.step(.05));
+  if (!snowOnly) await page.waitForFunction(() => window.__SHIPIT__?.info().render.calls > 0);
   await page.selectOption('#quality', 'medium');
   async function setupCamera() {
     await page.addStyleTag({ content: '.ship-ui, #christmas-card { visibility:hidden!important }' });
@@ -199,8 +198,35 @@ try {
     assert.ok(Math.abs(result.into-expected)<.001 && Math.abs(result.out-expected)<.001);
     metrics.film = result;
   }
+  if (snowOnly) {
+    await page.waitForLoadState('networkidle');
+    const advance = async (target, name) => {
+      const sample = await page.evaluate(({ target, shot }) => {
+        const d = window.__SHIPIT__;
+        window.__R9_SHOT__ = shot;
+        for (let i=1; i<=target; i++) d.step(.02, i === target);
+        return { ...d.fxInfo().liquidSnow, calls: d.info().render.calls };
+      }, { target, shot: cabinOn ? shots['k1-totale'] : shots['r9-kugel-nah'] });
+      await page.screenshot({path:join(output, `${name}.png`)});
+      metrics[name] = sample;
+      console.log(name, JSON.stringify(sample));
+      assert.equal(sample.outside, 0);
+    };
+    await advance(1500, 'ruhe-30s');
+    await page.evaluate(() => document.getElementById('shake').click());
+    let last = 0;
+    for (const [seconds, name] of [[.5,'0-5s'], [2,'2s'], [6,'6s'], [18,'18s']]) {
+      await advance(Math.round((seconds-last)*50), `schuetteln-${name}`); last = seconds;
+    }
+    if (await page.evaluate(() => window.__SHIPIT__.flags.kugelSchnee)) {
+      const rest = metrics['ruhe-30s'], final = metrics['schuetteln-18s'];
+      assert.ok(rest.airborne > 0 && rest.ambientAirborne / rest.total >= .04 && rest.ambientAirborne / rest.total <= .08);
+      assert.ok(metrics['schuetteln-0-5s'].highest >= .9 * final.ceiling);
+      assert.ok(final.awake < .25 * final.total);
+    }
+  }
   if (flightShots || flightOnly) await captureFlight();
-  if (flightOnly || filmCheck) { /* Nur die angeforderte Prüfung. */ }
+  if (flightOnly || filmCheck || snowOnly) { /* Nur die angeforderte Prüfung. */ }
   else if (filmOnly) {
     await page.evaluate(() => { const d = window.__SHIPIT__; d.go('flyin'); d.skipFlyin(); });
     await page.waitForFunction(() => window.__SHIPIT__.state() === 'village');

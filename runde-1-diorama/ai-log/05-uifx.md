@@ -339,3 +339,59 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Reservierte Bezeichner in eingebetteten Shadern mit Dateiposition melden.
 - **Ergebnis:** Der Check findet auf 4f84880^ zweimal patch (42:11 und 51:11; Exit 1); auf dem Kopf 98 Dateien ohne Treffer. Fixture deckt Funktionen, Parameter, Mehrfachdeklarationen, Kommentare und verschachtelte Templates ab. Prebuild und Build grün; kein Browserlauf.
 - **Belege:** _work/dorf/d1-glsl/{check-alt.log,check-neu.log,check-fixtures.log,build.log,terrain-vergleich.log}
+
+### 045 · 2026-12-01 18:45 CET · 065 A1: Schneewolke bis zur lokalen Kuppel heben
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** N26: kräftiges Schütteln soll Schnee von ganz oben fallen lassen.
+- **Ergebnis:** Ein Teil der bestehenden Instanzen steigt in einem kurzen weichen Hub; Zielhöhe folgt lokal der Kuppel. Danach sinken gerade die hoch gewirbelten Flocken etwas schneller, damit kein lang stehender Schleier entsteht.
+- **Belege:** src/fx/snow.ts
+
+### 046 · 2026-12-01 18:46 CET · 065 A2: Leises Rieseln in der Miniatur
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Ruheschnee auch am Schreibtisch, in der Hütte und beim Flug.
+- **Ergebnis:** Auf den vorhandenen Instanzbatches außen 1/16, innen weiterhin 1/7. Versetzte Startphase, danach Neustart unter der lokalen Decke. Rieseln und Rest der Schüttelwolke separat gezählt.
+- **Belege:** src/fx/snow.ts
+
+### 047 · 2026-12-01 18:46 CET · 065 A3: Schüttelhöhe und Ruheschnee getrennt messen
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright
+- **Prompt/Auftrag:** Höhe und Absetzen belegen, Ruheschnee nicht zur Restwolke zählen.
+- **Ergebnis:** FX prüft die Spitze bei ≥90 %; zeitbasierte Bildfolge und 30-s-Ruhe per --snow, optional Hütte und Vergleichsbuild.
+- **Belege:** tests/fx.mjs; tests/tools/r9-shots.mjs
+
+### 048 · 2026-12-01 19:12 CET · 065 A: Simulationsprobe und Sperrblocker dokumentiert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; TypeScript; Three.js
+- **Prompt/Auftrag:** Vorher-/Nachher-Höhe, Ruheschnee und Absetzen belegen.
+- **Ergebnis:** Build grün. Vereinfachte Node-Probe mit flachem Boden: 25,49→150,28 von 156 Einheiten; nach 30 s 100/1600 Ruheschneeflocken, nach 18 s 10/1600 Restwolke. Browserblock erhielt die gemeinsame Sperre nach 1500 s nicht (Exit 75); keine Browser- oder GPU-Ergebnisse vorgetäuscht.
+- **Belege:** _work/kugel-leben/{build.log,physik-probe.log,run.log,run.sh}
+
+### 049 · 2026-12-01 19:23 CET · Kugelschnee mit Hütte R3 integriert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Main übernehmen und Aufnahme-Konflikt lösen.
+- **Ergebnis:** Start-URL der Hütte behält die manuelle Uhr; der Schnee-Modus nutzt sie ebenso. Beide Flag-Variablen unterstützt, R9_FLAGS hat bei Duplikaten Vorrang. Syntax und Build grün.
+- **Belege:** tests/tools/r9-shots.mjs; npm run build
+
+### 050 · 2026-12-01 19:23 CET · Kugelschnee mit Notbremse ausgeliefert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Standard an, Flag aus mit alter Physik und unverändertem Dorf-Rieseln.
+- **Ergebnis:** Schüttelhub, Außen-Rieseln und veränderte Wiederanlauf-/Sinkregeln sind gemeinsam geschaltet. Test und Aufnahmeskript unterscheiden beide Modi.
+- **Belege:** src/fx/snow.ts; src/config/features.ts; tests/fx.mjs
+
+### 051 · 2026-12-01 19:35 CET · Schüttelspitze auch auf Niedrig stabilisiert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** FX-Höhenprüfung nach wiederholtem Schütteln auf Niedrig.
+- **Ergebnis:** Der erste Browserlauf erreichte die Höhenassertion nicht. Wenige Flocken nahe der Achse nehmen nun den maximalen lokalen Hub unabhängig vom Zufallswert; übrige Verteilung und Aus-Pfad unverändert.
+- **Belege:** _work/kugel-leben/abschluss/fx.log; src/fx/snow.ts
+
+### 052 · 2026-12-01 19:44 CET · Schnee-Abnahme: Einzelhub und Wiederholungsfolge getrennt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; GPT-5
+- **Prompt/Auftrag:** FX-Suite und deterministische Einzelaufnahme auf jeweils passende Aussage prüfen.
+- **Ergebnis:** Einzelhub 39,48→149,92 von 156; 30-s-Ruhe 0→100; nach 18 s 9 Restwolke und 91 Ruheschnee. Höhe bleibt im festen Takt verpflichtend, FX prüft wiederholten Impuls und Absetzen statt die Höhe einer schon seitlich verteilten Wolke.
+- **Belege:** _work/kugel-leben/abschluss/final/{bild-0.log,bild-1.log,fx.log}; tests/fx.mjs

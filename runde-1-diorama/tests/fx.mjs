@@ -124,12 +124,16 @@ try {
   await quality('low', true);
   // Re-impulse after quality switch to test settling independent of GPU warmup.
   await page.click('#shake');
-  await wait(() => window.__SHIPIT__.fxInfo().liquidSnow.highest > 12);
+  // The dome-height assertion belongs to the single, fixed-tick shake in
+  // r9-shots --snow. These rapid repeated shakes start with redistributed flakes.
+  await wait(() => window.__SHIPIT__.fxInfo().liquidSnow.awake > 0);
   // Lead #057: Seit 045a ist die Luftsäule über dem Boden ~3,5× so hoch (Boden 35 % statt 62 % der Kugel), Sinken nur ×2 skaliert.
   // Längeres Treiben ist gewollt (N10 „nicht so voll“); geprüft wird das Absetzen nach 18 s Spielzeit statt 9,5 s.
   await page.waitForFunction(() => window.__SHIPIT__.fxInfo().liquidSnow.age >= 18, null, { timeout: 90000 });
   const snow = (await fx()).liquidSnow;
-  assert.ok(snow.airborne < snow.total * .25 && snow.outside === 0, JSON.stringify(snow));
+  const enhancedSnow = await page.evaluate(() => window.__SHIPIT__.flags.kugelSchnee);
+  assert.ok(snow.outside === 0 && (enhancedSnow
+    ? snow.awake < snow.total * .25 && snow.ambientAirborne > 0 : snow.airborne < snow.total * .25), JSON.stringify(snow));
   await wait(() => window.__SHIPIT__.fxInfo().swirl === 0 && Math.abs(window.__SHIPIT__.fxInfo().deskTilt) < .002);
   console.log('Flocken nach 18 s:', JSON.stringify(snow));
   await shot('03-schnee-gesetzt');
