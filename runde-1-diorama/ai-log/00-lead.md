@@ -148,3 +148,21 @@ Format und Regeln: `ai-log/README.md`.
   - nur Branch `main`, nur Tag `r1-m0` (auch auf GitHub), kein Stash; einziger nicht versionierter Inhalt war `_work/`
   - `diff -r shipitadvent/_work shipitgithub/_work` → identisch (inkl. Sicherungs-Bundle von `schneekugel`)
   - alter Testseiten-Server per PID beendet (`kill 2367984`, nicht `pkill -f`), neu gestartet → `Testseite HTTP 200`
+
+### 012 · 2026-12-01 01:32 CET · M1 gestartet: Architektur-Vertrag, Projekt-Gerüst, Pages-Workflow
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude (Agent selbst), npm 10 (lokal), Vite 8.4, tsc 5.9
+- **Prompt/Auftrag:** Auftraggeber: „ja legen wir mal los“ (Freigabe des Plans)
+- **Ergebnis:**
+  - `docs/ARCHITEKTUR.md`: verbindlicher Vertrag für alle Spezialisten.
+    **Kernentscheidung:** ein einziges Koordinatensystem. Der Schreibtisch ist ein Riese (`deskRoot.scale = 400`), das Dorf liegt im Maßstab 1:1 in der Kugel (r = 60).
+    Der Einflug ist eine echte Kamerafahrt mit logarithmischem Abstand: kein Szenenwechsel, kein Ladebildschirm, und der Kuppel-Blick nach außen kommt gratis.
+    *Verworfen:* zwei Szenen mit Render-Target-Miniatur (Bruch beim Übergang, doppelte Draw Calls) und eine skalierte Dorf-Gruppe (Physik und Schatten in winzigen Maßstäben instabil).
+  - Verträge: `src/config/layout.ts` (alle Positionen), `features.ts` (Flags, per `?ff=` überschreibbar), `controls.ts` (Tasten + Hilfe),
+    `src/core/types.ts` (Zustände, Events, Input, Kollision, Interaktion, Audio, HUD, Built, Ctx)
+  - Gerüst: `package.json`, `tsconfig.json`, `vite.config.ts` (base './'), `index.html`, Platzhalter `src/main.ts`
+  - `.github/workflows/pages.yml` + `.github/pages-index.html`: Deploy nach `hydrahive.github.io/ShipIt-Advent/runde-1/`
+- **Belege:**
+  - Versionen (`npm view`): three 0.187.0, @types/three 0.187.0, vite 8.4.0, playwright-core 1.65.1; TypeScript 7.0.2 ist aktuell, gewählt wurde **5.9.3** (stabiles tsc-API, Vite-Kompatibilität)
+  - erster Build fehlgeschlagen: `TypeError: manualChunks is not a function` (Vite 8/rolldown erwartet eine Funktion) → als Funktion umgeschrieben
+  - `npm run build` → `three-*.js 527.90 kB (gzip 130.16 kB)`, `dist` 532 K, tsc ohne Fehler

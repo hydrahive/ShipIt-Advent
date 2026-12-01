@@ -72,3 +72,12 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 ### A5 · 2026-12-01 01:24 CET · Lead-Agent (Zusammenfassung)
 - Vor dem Löschen geprüft: Der alte Stand ist in `shipitgithub` enthalten, `_work/` ist identisch, keine weiteren Branches, Tags oder Stashes.
 - Testseite auf `shipitgithub/_work/r1-preview` umgestellt (HTTP 200), danach `shipitadvent/` gelöscht.
+
+---
+
+## N6 · 2026-12-01 ~01:27 CET · Auftraggeber
+> ja legen wir mal los
+
+### A6 · Lead-Agent (Zusammenfassung, wird fortgeschrieben)
+- Plan freigegeben → Start M1 (Graybox-Durchstich). Lead legt Projekt-Gerüst und Schnittstellen fest (`runde-1-diorama/docs/ARCHITEKTUR.md`),
+  danach Spezialisten anlegen und parallel beauftragen.

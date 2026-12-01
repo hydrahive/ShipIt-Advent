@@ -1,0 +1,56 @@
+# Baut alle Runden und veröffentlicht sie auf GitHub Pages:
+#   https://hydrahive.github.io/ShipIt-Advent/            → Übersicht
+#   https://hydrahive.github.io/ShipIt-Advent/runde-1/    → Die Schneekugel
+# Siehe docs/workflows/07-release-und-abgabe.md
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: runde-1-diorama/package-lock.json
+      - name: Runde 1 bauen
+        working-directory: runde-1-diorama
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Seite zusammenstellen
+        run: |
+          mkdir -p site/runde-1
+          cp -r runde-1-diorama/dist/. site/runde-1/
+          cp .github/pages-index.html site/index.html
+          echo "Build: ${GITHUB_SHA::7} $(date -u +%FT%TZ)" > site/runde-1/build.txt
+          du -sh site/runde-1
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

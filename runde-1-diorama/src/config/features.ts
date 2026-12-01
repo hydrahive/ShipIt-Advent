@@ -1,0 +1,42 @@
+// Feature-Flags (ARCHITEKTUR §8). Zum Freeze wird Unfertiges hier abgeschaltet, nicht gelöscht.
+// Per URL überschreibbar: ?ff=snowballs:0,finale:1
+
+export const FEATURES = {
+  // MUST
+  desk: true,
+  shake: true,
+  flyin: true,
+  village: true,
+  interiors: true,
+  sleigh: true,
+  npcs: true,
+  questPresents: true,
+  music: true,
+  // SHOULD
+  extraHouses: true,     // Werkstatt + Kapelle begehbar
+  extraNpcs: true,
+  snowballs: true,
+  pond: true,
+  finale: true,
+  domeView: true,
+  postfx: true,
+  footprints: true,
+  quakeQ: true,
+  // COULD
+  sledding: false,
+  sleighRings: false,
+  touch: false,
+  outro: false,
+  stars: false,
+};
+
+export type FeatureName = keyof typeof FEATURES;
+
+export function applyFeatureOverrides(search = typeof location !== 'undefined' ? location.search : ''): void {
+  const ff = new URLSearchParams(search).get('ff');
+  if (!ff) return;
+  for (const part of ff.split(',')) {
+    const [k, v] = part.split(':');
+    if (k in FEATURES) (FEATURES as Record<string, boolean>)[k] = v !== '0';
+  }
+}

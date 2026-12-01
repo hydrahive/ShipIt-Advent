@@ -1,0 +1,58 @@
+// Verbindliches Layout (siehe docs/ARCHITEKTUR.md §1–2). Nur der Lead ändert diese Datei.
+// Einheiten: Dorf-Meter. y zeigt nach oben. Ursprung = Mitte Dorfplatz auf Bodenhöhe.
+
+export const DESK_SCALE = 400;          // echte Meter (Schreibtisch/Zimmer) → Dorf-Meter
+export const GLOBE_CENTER = { x: 0, y: -15, z: 0 } as const;
+export const GLOBE_RADIUS = 60;         // Innenradius Glas
+export const GROUND_RADIUS = 58;        // Rand der Bodenscheibe (y = 0)
+export const WALK_RADIUS = 53;          // weiche Grenze zu Fuß (horizontal ab Ursprung)
+export const FLY_RADIUS = 55;           // weiche Grenze Schlitten (Abstand zu GLOBE_CENTER)
+
+export interface Spot { x: number; z: number; rotY?: number; }
+
+export const PLAZA = { x: 0, z: 0, radius: 10 } as const;
+export const BIG_TREE = { x: 0, z: 0, height: 14 } as const;
+export const BELL = { x: 5, z: -3 } as const;
+export const PLAYER_START: Spot = { x: 0, z: 12, rotY: 0 }; // Blick Richtung −z
+
+export type HouseId = 'bakery' | 'livingroom' | 'workshop' | 'chapel' | 'house5' | 'house6';
+
+export interface HouseSpec extends Spot {
+  id: HouseId;
+  name: string;           // Anzeigename (Deutsch)
+  walkable: boolean;      // hat Innenraum
+  priority: 'must' | 'should';
+  presentTarget: boolean; // Ziel der Geschenk-Quest
+}
+
+// rotY: Tür zeigt Richtung Dorfplatz (wird von World/Gameplay aus x,z berechnet, falls nicht gesetzt)
+export const HOUSES: HouseSpec[] = [
+  { id: 'bakery',     name: 'Bäckerei',        x: -18, z: -8, walkable: true,  priority: 'must',   presentTarget: true },
+  { id: 'livingroom', name: 'Wohnstube',       x:  18, z: -8, walkable: true,  priority: 'must',   presentTarget: true },
+  { id: 'workshop',   name: 'Elfenwerkstatt',  x: -14, z: 18, walkable: true,  priority: 'should', presentTarget: false },
+  { id: 'chapel',     name: 'Kapelle',         x:   0, z: -28, walkable: true, priority: 'should', presentTarget: true },
+  { id: 'house5',     name: 'Haus am Hang',    x:  16, z: 18, walkable: false, priority: 'must',   presentTarget: true },
+  { id: 'house6',     name: 'Försterhaus',     x: -32, z: 4,  walkable: false, priority: 'must',   presentTarget: true },
+];
+
+export const STABLE = { x: 34, z: 12, rotY: -Math.PI / 2 } as const;
+export const POND = { x: -28, z: 30, radius: 8 } as const;
+export const FOREST = { x: 30, z: -30, radius: 14, count: 40 } as const;
+export const SLED_HILL = { x: -34, z: -24, radius: 16, height: 8 } as const;
+export const SNOWMAN = { x: 8, z: 9 } as const;
+
+// Innenräume liegen in derselben Szene unterhalb des Dorfes (ARCHITEKTUR §2).
+export const INTERIOR_Y = -100;
+export const INTERIORS: Record<'bakery' | 'livingroom' | 'workshop' | 'chapel', { x: number; z: number; w: number; d: number; h: number }> = {
+  bakery:     { x: -60, z: 0,  w: 10, d: 8,  h: 4 },
+  livingroom: { x: -20, z: 0,  w: 10, d: 8,  h: 4 },
+  workshop:   { x:  20, z: 0,  w: 12, d: 10, h: 5 },
+  chapel:     { x:  60, z: 0,  w: 10, d: 16, h: 8 },
+};
+
+// Startscreen-Kamera (Dorf-Meter, d. h. Zimmer ist ×400 groß)
+export const DESK_CAMERA = {
+  position: { x: 0, y: 70, z: 260 },
+  target: { x: 0, y: 0, z: 0 },
+  fov: 35,
+} as const;
