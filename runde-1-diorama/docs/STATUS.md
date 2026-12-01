@@ -54,8 +54,8 @@ Build 10,5 MB, höchstens 178 Draw Calls auf Mittel (Grenze 300). Beleg: `_work/
 | F2 | Spalten zwischen den Wandbalken | realismus (072b) | 🔄 erneut: erster Fix machte es schlimmer (N34), zurückgenommen; Messung jetzt auf echter GPU |
 | X1 | Ship-It-Papierschiff auf dem Bach | world (073) | 🔄 Modell gebaut (9ae1681), e2e grün; GPU-Bildbeleg folgt |
 | X2 | Kakao: Marshmallow anstupsen, geht unter | npc (074, 074b) | 🔄 Funktion fertig, Tests grün; Versinken auf GPU noch deutlicher zeigen |
-| X3 | Wunschzettel → Schriftrolle mit Gruß (Text folgt) | fx (075) | 🔄 beauftragt |
-| X4 | Kerzenflamme schöner | fx (076, nach X3) | ⏳ geplant |
+| X3 | Wunschzettel → Schriftrolle mit Gruß „Der goldene Stern“ | fx (075) | ✅ online `143a1ae` (Desktop und Handy 9/10) |
+| X4 | Kerzenflamme schöner | fx (076) | 🔄 beauftragt |
 
 ## R2-LOOK (Auftrag N15) – Stand 02.12. 00:15
 Alle Pakete sind auf `main` **und online** (`7ca9743`: Flags an). Rückfall je Paket über `src/config/features.ts`.

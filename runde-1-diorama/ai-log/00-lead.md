@@ -2503,3 +2503,24 @@ Format und Regeln: `ai-log/README.md`.
   - Die Bildaufnahme `bilder.mjs` lief unter SwiftShader. Der Lead-Versuch mit Vulkan (`bilder-gpu.mjs`) scheiterte: `kugel` calls 0, state desk.
   - Rest-Auftrag 39dba7f8 → world: nur GPU-Bildbeleg, Bewertung, Draw Calls; kein Umbau
 - **Entscheidung/Notiz:** Nicht neu beauftragt, sondern nur den Rest (Lehre: abgebrochene Aufträge zuerst auf Ergebnisse prüfen).
+
+### 135 · 2026-12-02 00:54 CET · X3 Schriftrolle mit Grußtext online; X4 Kerze an fx
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung f22f8372 (schneekugel-fx): Timeout 1800 s
+- **Ergebnis:**
+  - Vorhandenes geprüft:
+    - `ec7fd07`: Dialog `wish-scroll.ts` und `.css`, Klickziel `wish`, Text aus `src/config/wunschzettel.ts`
+    - offene Teständerung `cabin.mjs`: Klick, Tap, Esc, Knopf, Tippen daneben, Handy hochkant
+    - Letzter fx-Lauf: cabin ✅, touch ✅, e2e ❌. Ursache: Seite beim Schlittentest geschlossen (`e2e.mjs:194`, Last 14,7)
+  - Lead:
+    - `a0ee67f` committet die Teständerung (Trailer: fx, vom Lead committet)
+    - `2eaf6bf` setzt den Text aus N35 wörtlich ein (diff gegen `_work/n33/wunschzettel-text.txt` = identisch), Test angepasst
+  - Lead-Lauf `_work/schriftrolle/lead/`: cabin ✅, touch ✅, e2e ✅ (Last 3,9–6,5)
+  - Einzelbewertung gpt-5:
+    - Handy hochkant **9/10** („fully readable and all inside the screen; no scrolling needed“)
+    - Desktop **9/10**
+  - Gemergt `143a1ae`, Build grün, gepusht, Testseite neu
+  - X4: Briefing `076`, Auftrag 200ac9f8 → fx (kleiner Zuschnitt, früh committen)
+- **Entscheidung/Notiz:**
+  - **Titel „Der goldene Stern“** vom Lead gewählt (Kernbild des Textes). Der Platzhalter „Lieber Weihnachtsmann …“ passte nicht zur Erzählung. Der Dialog braucht einen Titel für die Barrierefreiheit (aria-labelledby). Leicht änderbar in `wunschzettel.ts`.
+  - Die Zeile „Ein Gruß aus der Schneekugel“ über dem Titel bleibt (fx-Entwurf).
