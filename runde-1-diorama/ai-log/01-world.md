@@ -452,3 +452,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 040 Schritt 2
 - **Ergebnis:** Schwacher Fresnel-Saum, kühl im Dorf und warm innen. Vorhandenes state:change aus dem Spieler-System speist das Uniform; keine weiteren Lampen oder Draw Calls.
 - **Belege:** src/world/{figure-motion,models}.ts, src/gameplay/player.ts
+
+### 066 · 2026-12-01 04:55 CET · Realismus: NPC-Kopf folgt dem Spieler
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js GLSL
+- **Prompt/Auftrag:** 040 Schritt 3, Dossier B Nr. 8
+- **Ergebnis:** Gedämpftes Kopf-Look-At in Modellkoordinaten, 6 m Ausblendbereich, Clamp ±50°/±20°, Körper bleibt bei stehenden Figuren ausgerichtet. Schneemann-Kopf dreht samt separat schaltbarer Nase. Laufweg und Dialoglogik bleiben erhalten.
+- **Belege:** src/npc/behavior.ts, src/world/{character,figure-motion}.ts

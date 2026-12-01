@@ -5,6 +5,7 @@ const shader = /* glsl */`
 uniform vec4 figureMotion;
 uniform vec4 figureGesture;
 uniform vec4 figureSize;
+uniform vec2 figureLook;
 vec2 figRotate(vec2 p, float a) {
   float c = cos(a), s = sin(a);
   return mat2(c, s, -s, c) * p;
@@ -83,6 +84,20 @@ vec3 figBend(vec3 p) {
 #if FIGURE_PROFILE == 4
   p.xy = figRotate(p.xy, sin(t * 2.85) * figureGesture.y * .024);
 #endif
+#if FIGURE_PROFILE != 1 && FIGURE_PROFILE != 2
+#if FIGURE_PROFILE == 3
+  float neckY = .61 * h;
+  float lookWeight = smoothstep(.57, .645, y);
+#else
+  float neckY = .785 * h;
+  float lookWeight = smoothstep(.748, .82, y);
+#endif
+  vec3 pivot = vec3(0., neckY, 0.);
+  vec3 headPos = p - pivot;
+  headPos.yz = figRotate(headPos.yz, figureLook.y * lookWeight);
+  headPos.xz = figRotate(headPos.xz, -figureLook.x * lookWeight);
+  p = pivot + headPos;
+#endif
   return p;
 }
 `;
@@ -92,6 +107,7 @@ const profiles: Record<Profile, number> = { human: 0, santa: 1, deer: 2, snow: 3
 export function bindFigureMotion(model: T.Group, profile: Profile) {
   const h = new T.Box3().setFromObject(model).getSize(new T.Vector3()).y;
   const motion = new T.Vector4(0, 0, 7, 0), gesture = new T.Vector4(), size = new T.Vector4(h, 0, 0, 0);
+  const look = new T.Vector2();
   const rim = new T.Vector3(.088,.13,.205);
   function patch(mat: T.Material, normal: boolean, fur = false) {
     mat.customProgramCacheKey = () => `figure-look-${profile}-${normal}-${fur}`;
@@ -99,6 +115,7 @@ export function bindFigureMotion(model: T.Group, profile: Profile) {
       shaderInfo.uniforms.figureMotion = { value: motion };
       shaderInfo.uniforms.figureGesture = { value: gesture };
       shaderInfo.uniforms.figureSize = { value: size };
+      shaderInfo.uniforms.figureLook = { value: look };
       shaderInfo.vertexShader = `#define FIGURE_PROFILE ${profiles[profile]}\n${shader}\n${shaderInfo.vertexShader}`
         .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed = figBend(transformed);');
       if (fur) {
@@ -200,7 +217,7 @@ objectNormal = normalize(cross(figBend(position + .006 * tangent1) - bendOrigin,
     const depth = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking });
     patch(depth, false); o.customDepthMaterial = depth;
   });
-  return { motion, gesture };
+  return { motion, gesture, look };
 }
 
 /** CPU-Gegenstück der Gelenkkette (Shader-Profil deer), inklusive Rumpfhub. */

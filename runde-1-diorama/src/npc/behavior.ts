@@ -10,7 +10,7 @@ export function createBehavior(character: Character, spot: Vector3, waypoints: V
   let rest = 2;
   let reactUntil = 0;
   let running = false;
-  const direction = new Vector3();
+  const direction = new Vector3(), gaze = new Vector3();
   return {
     position: root.position,
     react(t: number, run: boolean) { reactUntil = t + (run ? 1.65 : 1.05); running = run; },
@@ -28,7 +28,10 @@ export function createBehavior(character: Character, spot: Vector3, waypoints: V
           if (distance > .08) root.position.addScaledVector(direction, Math.min(1, dt * 2.8 / distance));
           else direction.set(0, 0, 0);
         } else direction.set(0, 0, 0);
-      } else if (nearby || (player && talking)) direction.copy(player).sub(root.position);
+      } else if (nearby || (player && talking)) {
+        if (character.lookAtPlayer) direction.set(0, 0, 0);
+        else direction.copy(player).sub(root.position);
+      }
       else if (target && !talking && !singing && (rest -= dt) <= 0) {
         direction.copy(target).sub(root.position);
         const distance = direction.length();
@@ -43,6 +46,10 @@ export function createBehavior(character: Character, spot: Vector3, waypoints: V
       // Auch die M0-Figuren, deren animate() noch alle Modi gleich behandelt, wippen sichtbar.
       root.rotation.z = mode === 'sing' ? Math.sin(t * 5 + spot.x) * .09
         : mode === 'laugh' ? Math.sin(t * 15) * .065 : 0;
+      if (character.lookAtPlayer) {
+        if (player) { gaze.copy(player); gaze.y += 1.65; }
+        character.lookAtPlayer(player ? gaze : null, dt);
+      }
       character.animate(mode, t);
       character.update?.(dt, t);
     },

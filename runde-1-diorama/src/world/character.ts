@@ -8,7 +8,7 @@ import { dowel, reindeer } from './reindeer';
 type Kind = 'child' | 'baker' | 'elf' | 'snowman' | 'singer' | 'reindeer' | 'villager';
 type Mode = 'idle' | 'walk' | 'talk' | 'laugh' | 'run' | 'sing';
 type NoseControl = { setNose(on: boolean): void };
-type Character = Built & { animate(mode: Mode, t: number): void; controls?: NoseControl };
+type Character = Built & { lookAtPlayer?(position: T.Vector3 | null, dt: number): void; animate(mode: Mode, t: number): void; controls?: NoseControl };
 const costumes = {
   child:    { size: .73, coat: 0x508197, trim: 0xffc265, hat: 0xedb34f, skin: 0xbb785a },
   baker:    { size: 1.02, coat: 0xa45552, trim: 0xf0dcbc, hat: 0xf8e8d0, skin: 0xd39473 },
@@ -205,6 +205,26 @@ export function buildCharacter(kind: Kind, appearance?: 'villager'): Character {
   let rig: ReturnType<typeof bindFigureMotion> | undefined;
   let nose: T.Mesh | undefined, noseOn = true;
   let snowBody: T.Group | undefined;
+  const look = new T.Vector2(), local = new T.Vector3();
+  const eyeHeight = kind === 'snowman' ? 1.24 : kind === 'child' ? 1.17 : kind === 'elf' ? 1.37 : 1.51;
+  const headPivot = new T.Vector3(0, .61 * 1.85, 0);
+  const noseRest = new T.Vector3();
+  const verticalScreen = new T.Vector3(0, 0, 1), noseLean = new T.Quaternion();
+  const neckRotation = new T.Euler(0, 0, 0, 'YXZ');
+  function lookAtPlayer(target: T.Vector3 | null, dt: number) {
+    let yaw = 0, pitch = 0;
+    if (target) {
+      root.worldToLocal(local.copy(target));
+      const range = Math.hypot(local.x, local.z);
+      if (range > .1 && range < 6) {
+        const fade = 1 - T.MathUtils.smoothstep(range, 4.8, 6);
+        yaw = T.MathUtils.clamp(Math.atan2(local.x, local.z), -.873, .873) * fade;
+        pitch = T.MathUtils.clamp(-Math.atan2(local.y - eyeHeight, range), -.349, .349) * fade;
+      }
+    }
+    look.set(T.MathUtils.damp(look.x, yaw, 7, dt), T.MathUtils.damp(look.y, pitch, 7, dt));
+    rig?.look.copy(look);
+  }
   let latest: [Mode, number] = ['idle', 0];
   const controls = kind === 'snowman' ? { setNose(on: boolean) {
     noseOn = on; fallback.controls?.setNose(on); if (nose) nose.visible = on;
@@ -214,7 +234,15 @@ export function buildCharacter(kind: Kind, appearance?: 'villager'): Character {
     if (!rig) { fallback.animate(mode, t); return; }
     rig.motion.set(t, mode === 'run' ? 1 : mode === 'walk' ? .58 : 0, mode === 'run' ? 11 : 7.3, 0);
     rig.gesture.set(mode === 'sing' ? .74 : mode === 'laugh' ? .63 : mode === 'talk' ? .5 : 0, mode === 'sing' ? 1 : 0, 0, 0);
-    if (snowBody) snowBody.rotation.z = Math.sin(t * 2.4) * (.012 + .008 * rig.gesture.x);
+    if (snowBody && nose) {
+      const lean = Math.sin(t * 2.4) * (.012 + .008 * rig.gesture.x);
+      // Gleicher Pivot, gleiche Rotationsreihenfolge und Halsmaske wie im Schnee-Shader.
+      const weight = T.MathUtils.smoothstep(noseRest.y / 1.85, .57, .645);
+      neckRotation.set(look.y * weight, look.x * weight, 0, 'YXZ');
+      nose.position.copy(noseRest).applyAxisAngle(verticalScreen, lean).sub(headPivot)
+        .applyEuler(neckRotation).add(headPivot);
+      nose.quaternion.setFromEuler(neckRotation).multiply(noseLean.setFromAxisAngle(verticalScreen, lean));
+    }
   }
   if (id) attachWorldModel(id, root, group => {
     rig = bindFigureMotion(group, kind === 'reindeer' ? 'deer' : kind === 'snowman' ? 'snow' : kind === 'baker' || kind === 'singer' || kind === 'villager' ? 'resident' : 'human');
@@ -228,11 +256,12 @@ export function buildCharacter(kind: Kind, appearance?: 'villager'): Character {
       // Beim Cache-Treffer wie beim späten Einhängen ist group noch unparented.
       const ray = new T.Raycaster(new T.Vector3(0, muzzleY, 2), new T.Vector3(0, 0, -1));
       const hit = ray.intersectObject(group, true)[0];
-      nose.position.set(0, muzzleY, (hit?.point.z ?? .22) + .079);
+      noseRest.set(0, muzzleY, (hit?.point.z ?? .22) + .079);
     }
+    rig.look.copy(look);
     fallback.root.visible = false; animate(...latest);
   });
-  return { root, controls, animate };
+  return { root, controls, animate, lookAtPlayer: kind === 'reindeer' ? undefined : lookAtPlayer };
 }
 
 function carrot() {
