@@ -321,6 +321,7 @@ function props(root: T.Group, cabin=false) {
     c.fillStyle = '#aa5055'; c.font = '48px Georgia'; c.fillText('♥', 161, 423);
   });
   const letter = new T.Group(); letter.position.set(.097, TABLE + .006, .211); letter.rotation.y = -.39; root.add(letter);
+  letter.name = 'desk-wish-letter';
   part(letter, new T.PlaneGeometry(.128, .163).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: paper }));
 
   const flame = part(root, ball(.010), new T.MeshBasicMaterial({ color: 0xffab45 }), candle.x, TABLE + .105, candle.z);

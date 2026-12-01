@@ -2,19 +2,22 @@ import { MathUtils, Raycaster, Vector2, Vector3 } from 'three';
 import type { CabinApi, CabinTarget, Ctx } from '../core/types';
 import type { createCabinCamera } from './cabin-camera';
 
+type Target = CabinTarget | 'wish';
 type Hint = (message: string | null, point?: Vector2) => void;
 export function createCabinInteraction(ctx: Ctx, cabin: CabinApi, seat: ReturnType<typeof createCabinCamera>, actions: {
-  start(): void; shake(): void; unlockAudio(): void; hint: Hint;
+  start(): void; shake(): void; unlockAudio(): void; wish(): void; hint: Hint;
 }) {
   const { camera, state, renderer, audio, events } = ctx;
   const canvas = renderer.domElement;
   const ray = new Raycaster(), ndc = new Vector2(), pointer = new Vector2();
   const glint = new Vector2(), view = new Vector3(), position = new Vector3();
   const rest = new Vector3(), outside = new Vector3(), approach = new Vector3(), outward = new Vector3();
-  let hover: Vector2 | null = null, target: CabinTarget | null = null, hasShaken = false;
+  let hover: Vector2 | null = null, target: Target | null = null, hasShaken = false;
   let lamp = true, candle = true, fire = cabin.controls.fireLevel() > .5;
   let lean = false, progress = 0;
-  const labels = () => ({ fire: fire ? 'Kamin löschen' : 'Kamin anzünden', window: 'Aus dem Fenster schauen',
+  const wish = cabin.root.getObjectByName('desk-wish-letter');
+  const interactables = wish ? [...cabin.interactables, wish] : cabin.interactables;
+  const labels = () => ({ wish: 'Wunschzettel lesen', fire: fire ? 'Kamin löschen' : 'Kamin anzünden', window: 'Aus dem Fenster schauen',
     candle: candle ? 'Kerze auspusten' : 'Kerze anzünden', lamp: lamp ? 'Lampe ausschalten' : 'Lampe einschalten',
     globe: hasShaken ? 'Erneut klicken: Hineinfliegen' : 'Klicken: Kugel schütteln · erneut klicken: Hineinfliegen' });
   canvas.addEventListener('pointermove', e => {
@@ -27,11 +30,12 @@ export function createCabinInteraction(ctx: Ctx, cabin: CabinApi, seat: ReturnTy
     else ndc.set(0, 0);
     if (Math.abs(ndc.x) > 1 || Math.abs(ndc.y) > 1) return null;
     camera.updateMatrixWorld();
-    for (const object of cabin.interactables) object.updateWorldMatrix(true, true);
+    for (const object of interactables) object.updateWorldMatrix(true, true);
     ray.setFromCamera(ndc, camera);
-    const hits = ray.intersectObjects(cabin.interactables, true);
+    const hits = ray.intersectObjects(interactables, true);
     for (const { object } of hits) {
       for (let node: typeof object | null = object; node; node = node.parent) {
+        if (node === wish) return 'wish';
         const id = node.userData.interact as CabinTarget;
         if (Object.hasOwn(anchorKeys, id)) return id;
       }
@@ -44,6 +48,7 @@ export function createCabinInteraction(ctx: Ctx, cabin: CabinApi, seat: ReturnTy
     const id = pick(tap.set(x, y));
     if (!id) return;
     actions.unlockAudio();
+    if (id === 'wish') actions.wish();
     if (id === 'window') lean = true;
     if (id === 'fire') {
       fire = !fire; cabin.controls.setFire(fire);
@@ -67,7 +72,11 @@ export function createCabinInteraction(ctx: Ctx, cabin: CabinApi, seat: ReturnTy
   });
   const anchorKeys = { fire: 'fireplace', window: 'window', candle: 'candle', lamp: 'lamp', globe: 'globe' } as const;
   return {
-    aim(id: CabinTarget) {
+    aim(id: Target) {
+      if (id === 'wish') {
+        if (state.current === 'desk' && wish) seat.aimAt(wish.getWorldPosition(position));
+        return;
+      }
       if (state.current !== 'desk' || !Object.hasOwn(anchorKeys, id)) return;
       seat.aimAt(cabin.root.localToWorld(cabin.anchors[anchorKeys[id]].clone()));
     },
@@ -92,7 +101,9 @@ export function createCabinInteraction(ctx: Ctx, cabin: CabinApi, seat: ReturnTy
       }
       target = seat.dragging ? null : pick(hover);
       if (!target) { actions.hint(null); return; }
-      cabin.root.localToWorld(position.copy(cabin.anchors[anchorKeys[target]])).project(camera);
+      if (target === 'wish') wish!.getWorldPosition(position);
+      else cabin.root.localToWorld(position.copy(cabin.anchors[anchorKeys[target]]));
+      position.project(camera);
       glint.set(position.x, position.y); actions.hint(labels()[target], glint);
     },
   };

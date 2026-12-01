@@ -451,3 +451,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Audio-Rückflug nach Touch und Fensterfix prüfen.
 - **Ergebnis:** Der Diagnosebuild startet desk synchron in flyout; gemeinsamer Außenfilter, kein neuer Filter. Ziel 976,7 Hz und effektive 976,7 Hz vor der nächsten Rampe trotz Frame-Lücken bis 0,89 s. Test speichert effektive Min-Frequenz im Browser während flyout statt nur per rAF zu pollen. Kein Spielcode geändert. Audio (980,2 Hz) und NPC grün bei Last 12,03/12,40; nach Ablauf des Aufruflimits e2e/cabin exklusiv grün bei Last 15,13/14,79.
 - **Belege:** _work/audio-rueckflug/{diagnose,run,nachlauf,audio-ingame,npc,e2e-nachlauf,cabin-nachlauf}.log
+
+### 063 · 2026-12-02 00:13 CET · 075: Wunschzettel und Pergamentdialog
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** N33: Klick auf den Wunschzettel öffnet eine lesbare alte Schriftrolle.
+- **Ergebnis:** Vorhandenes Papier-Mesh als Raycast-Ziel; lokale Target-Erweiterung statt Konflikt an CabinTarget. Nativer Dialog blockiert Hintergrund-Eingaben, nicht die Spieluhr. CSS-Pergament ohne neue Assets; Gruß als N33-Platzhalter.
+- **Belege:** src/ui/wish-scroll.ts; src/config/wunschzettel.ts; npm run build
