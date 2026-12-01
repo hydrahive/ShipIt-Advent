@@ -84,3 +84,16 @@ vorliegt (Datei:Zeile, Befehl + Ausgabe, Screenshot-Pfad).
 - **L3** `media/`: 3 Screenshots (1920×1080) + Trailer MP4 1080p, 60–90 s, Reihenfolge laut Auftrag.
 - **L4** `ai-log/*.md` je Rolle vollständig; `AI_PROCESS.md` (2–3 Absätze); Discord-Post-Text in `media/POST.md`.
 - **L5** End-to-End-Durchlauf Start → Schütteln → Einflug → Haus → NPC → Schlitten → Quest ohne Bug (Playwright-Skript + Protokoll).
+
+### Auftraggeber-Wünsche N10–N12 (01.12. mittags, vor dem Freeze)
+Vorlage: 4 Inspirationsbilder in `_work/inspiration/insp-1…4.png`. Bei allen: Boden auf 20–35 % der Kugelhöhe, viel Luft darüber,
+hügelige Landschaft mit Terrassen, 8–10 kleine beleuchtete Häuser, Wege, Brücke über einen Bach, Tannen, Figuren, Pferdeschlitten,
+großer Mond, warmes Fensterlicht gegen kühles Blau.
+- **G1** Horizont tiefer: Der Dorfboden liegt bei ≤ 35 % der Kugelhöhe (heute 62 %). Belegt durch Rechnung aus `layout.ts` und Screenshot frontal.
+- **G2** Welt viel größer: Begehbare Fläche ≥ 3× heute (heute ≈ 10 600 m²), ≥ 12 Häuser, Hügel und Terrassen, Bach mit Brücke, Wald, Wege. Kollision und Grenzen passen.
+- **G3** Belebt: ≥ 15 sichtbar laufende oder arbeitende Figuren bzw. Tiere im Dorf (Bewohner, Kinder, Rehe, Pferdeschlitten), Rauch aus allen Schornsteinen, warme Fenster.
+- **G4** Leben schon am Schreibtisch: In der Schreibtisch-Ansicht sieht man durch das Glas Figuren laufen (animiert), ohne T5 zu reißen (< 300 Draw Calls, Ziel ≤ 220 auf Mittel).
+- **G5** Ambiente: Gesamteindruck „wie eine richtig coole Open-Source-Map“. Belegt per Paarvergleich vorher/nachher (Skill `realismus-bewertung`) mit gpt-4o-Begründung.
+- **G6** Ship-It-Logo eingebunden (Startbildschirm und/oder Sockel-Plakette); Quelle: Wettbewerbs-Infografik (`docs/wettbewerb-aufgabe1.png`).
+- **G7** Weihnachtskarten-Schriftzug in der Schreibtisch-Ansicht: oben „Wir wünschen eine frohe Weihnachtszeit“, unten „Till und Hydra“, goldglänzende Schreibschrift (freie Schrift, OFL), lesbar in allen drei Qualitätsstufen.
+- Leitplanken bleiben: T2 (≥ 60 FPS Mittel auf der GPU, `fps-gpu.mjs`), T5, 0 Konsolenfehler (auch auf der GPU), alle 6 Suiten grün, Build < 40 MB.
