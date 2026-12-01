@@ -32,6 +32,7 @@ for name, relief, base, spread in (
         data[off] = round(127.5 + x * inv)
         data[off + 1] = round(127.5 + y * inv)
         data[off + 2] = round(127.5 + inv)
-    Image.frombytes('RGB', (w, h), bytes(data)).save(root / f'{name}-normal.webp', lossless=True, method=4)
+    Image.frombytes('RGB', (w, h), bytes(data)).save(root / f'{name}-normal.webp', quality=85, method=6)
     rough = image.point(lambda value: max(75, min(249, round(base + (value / 255 - .5) * spread))))
-    rough.convert('RGB').save(root / f'{name}-roughness.webp', lossless=True, method=4)
+    rough.resize((512, 512), Image.Resampling.LANCZOS).convert('RGB').save(
+        root / f'{name}-roughness.webp', quality=89, method=6)

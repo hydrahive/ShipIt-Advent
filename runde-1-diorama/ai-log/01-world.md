@@ -307,3 +307,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 032b
 - **Ergebnis:** Unsichtbaren globalen Gegenfüller im Dorf ausgeblendet; enger, texelgerasterter 2048er Mondschatten und dezente Kontakt-AO. Licht-Aufnahme 2/10; gerichtete blaugraue Schatten und kein flächiger Schleier, aber Modelle und Hintergrund weiterhin stilisiert.
 - **Belege:** _work/realismus/dorf-b/Licht-Augenhoehe.png; Schritt 1 nach Bildanalyse abgeschlossen.
+
+### 045 · 2026-12-01 04:06 CET · Realismus: Texturbudget und Herkunft
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 032b
+- **Ergebnis:** Normalkarten WebP q85, Roughness 512² q89; Hashes und Credits aktualisiert. Rindenkarten bleiben für den folgenden Baum-Commit.
+- **Belege:** _work/realismus/dorf-b/build.log; scripts/dorf-pbr.py.
