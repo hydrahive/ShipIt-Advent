@@ -9,6 +9,7 @@ export function createDebug(ctx: Ctx, parent: HTMLElement, controls: {
   skipFlyin(): void;
   anchors(): Record<string, Vector3>;
   fxInfo(): unknown;
+  step?(dt: number): void;
 }) {
   if (!ctx.debug) return { update(_dt: number) {} };
   const log: { name: EventName; payload: unknown }[] = [];
@@ -22,6 +23,7 @@ export function createDebug(ctx: Ctx, parent: HTMLElement, controls: {
     state: () => ctx.state.current,
     go: (next: GameState) => ctx.state.go(next),
     info,
+    ...(controls.step && { manualClock: true, step: controls.step }),
     object: (name: string) => { const object = ctx.scene.getObjectByName(name) as (import('three').InstancedMesh & import('three').Mesh<import('three').BufferGeometry, import('three').MeshStandardMaterial>) | undefined; return object && { visible: object.visible, count: object.count, xyz: object.instanceMatrix?.array.slice(12, 15).join(','), vertexVersion: (object.geometry?.attributes.position as import('three').BufferAttribute | undefined)?.version, glow: object.material?.emissiveIntensity }; },
     fxInfo: controls.fxInfo,
     teleport(x: number, z: number) {

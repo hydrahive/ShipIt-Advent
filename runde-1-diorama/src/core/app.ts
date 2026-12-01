@@ -100,7 +100,16 @@ export function createApp(parent: HTMLElement) {
   const presents = createPresents(ctx, houses.anchors);
   const npcs = createNpcs(ctx, houses.anchors);
   const fx = createFx(ctx, desk.anchors ?? {}, houses.anchors);
-  const debugPanel = createDebug(ctx, parent, { ...controls, place: walker.place, skipFlyin: flight.skipFlyin, anchors: () => houses.anchors, fxInfo: fx.info });
+  const manualClock = debug && new URLSearchParams(location.search).has('manualClock');
+  let virtualMs = 0;
+  const debugPanel = createDebug(ctx, parent, { ...controls, place: walker.place, skipFlyin: flight.skipFlyin,
+    anchors: () => houses.anchors, fxInfo: fx.info,
+    step: manualClock ? (dt: number) => {
+      if (!Number.isFinite(dt) || dt <= 0 || dt > .05) throw new RangeError('Ungültiger Capture-Zeitschritt');
+      virtualMs += dt * 1000;
+      tick(dt, virtualMs);
+    } : undefined,
+  });
   if (debug) Object.assign(Reflect.get(window, '__SHIPIT__'), {
     emitSnowballHit(targetId: string) {
       const position = houses.anchors[targetId];
@@ -150,10 +159,8 @@ export function createApp(parent: HTMLElement) {
   }
   addEventListener('resize', resize); resize();
   state.go('desk');
-  let last: number | undefined;
-  renderer.setAnimationLoop((ms) => {
-    const realDt = last === undefined ? 1 / 60 : (ms - last) / 1000;
-    const dt = Math.min(Math.max(realDt, 0), .05); last = ms;
+  function tick(realDt: number, ms: number) {
+    const dt = Math.min(Math.max(realDt, 0), .05);
     if (input.pressed('music')) music(true);
     if (input.pressed('pause')) {
       if (state.current === 'pause') state.go(state.previous);
@@ -188,6 +195,14 @@ export function createApp(parent: HTMLElement) {
     fx.update(dt, ms / 1000);
     fx.render(dt);
     ui.update(); debugPanel.update(realDt); input.endFrame();
-  });
+  }
+  if (!manualClock) {
+    let last: number | undefined;
+    renderer.setAnimationLoop(ms => {
+      const dt = last === undefined ? 1 / 60 : (ms - last) / 1000;
+      last = ms;
+      tick(dt, ms);
+    });
+  }
   return ctx;
 }

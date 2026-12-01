@@ -85,3 +85,17 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Bloom-Schwelle anpassen, ohne diffuse Flächen aufzuhellen.
 - **Ergebnis:** HDR-Schwelle 1,02 statt 0,91; weichere Kante, kleinere Streuung und Gewicht für warme Lichtkerne. Keine zusätzliche Shader-Stufe. FX-Test prüft 0/2/4 MSAA-Samples.
 - **Belege:** src/fx/post.ts; tests/fx.mjs; _work/r9/042-nachher/
+
+### 013 · 2026-12-01 05:46 CET · 043: Medienpaket aufgesetzt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Drei Spiel-Screenshots und reproduzierbarer 60-s-Trailer.
+- **Ergebnis:** Bestehenden Worktree auf ef17369 gebracht. Werkzeuge und Musik liegen lokal vor. Trailer-Ziel zusätzlich auf 15 MiB durch Git-Hook begrenzt.
+- **Belege:** _wt/r1-media-v1; Briefing 043
+
+### 014 · 2026-12-01 05:46 CET · Manueller Render-Takt für Capture
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Zeitschritt und Draw genau einmal pro Capture-Aufruf.
+- **Ergebnis:** Nur ?debug&manualClock deaktiviert die rAF-Spielschleife. step akzeptiert 0 < dt ≤ 50 ms; normale Spielseite unverändert.
+- **Belege:** src/core/{app,debug}.ts; npm run typecheck; npm run build
