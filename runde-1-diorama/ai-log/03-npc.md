@@ -50,3 +50,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** 020: W5/H1 nachweisen und Branch ohne Merge/Push übergeben
 - **Ergebnis:** W5: 10 verschiedene Figuren mit deutschsprachigen Sprechblasen. H1: vier betretene Häuser samt Inneninteraktion, beide Nebenquests 2/2, Chor und beide Stallrentiere geprüft. Unverändertes E2E komplett grün; World-Figuren und FX-Herzen bleiben getrennte Integrationen.
 - **Belege:** 8c0d891, b4a054a, 5c93c08, 3cc2c95 sowie der Testcommit mit diesem Eintrag; _work/npc/{npc.log,e2e.log}; npm run typecheck && npm run build
+
+### 008 · 2026-12-01 18:13 CET · log(r1): Frontallicht an Figuren isolieren
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/063-dorf-d5-figurenlicht.md
+- **Ergebnis:** Nikolaus-IBL 0,80 umgeht die globale 0,30. Kamera-Gegenprobe: nur die warme Deckenlampe (12) ist als direktes Licht aktiv, das Entfernen der Figuren-IBL lässt den Mantel deutlich einbrechen. Der blickabhängige Shader-Rim ist eine zusätzliche, nicht ortsgebundene Quelle; der Kamin ist vor Interaktion unsichtbar.
+- **Belege:** _work/dorf/d5/diagnose.log und diagnose-*.png; models.ts:136–137,173–179; figure-motion.ts:149–155,227–228; interiors.ts:56–62,196,377; app.ts:164
