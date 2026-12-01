@@ -127,3 +127,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 034: Schlitten-Maussteuerung
 - **Ergebnis:** Unter 2,5 m und 7 m/s stellt der Schlitten ohne Steigbefehl den Pitch waagerecht. Die auf Bodenabstand begrenzte Sinkrate fängt auch steile Anflüge ab. Am Boden gleiten die Kufen aus; E bleibt bis Tempo ≤2,5 gesperrt. W startet mit mindestens 14° Steigwinkel.
 - **Belege:** src/gameplay/sleigh.ts; Browserbelege folgen.
+
+### 019 · 2026-12-01 03:19 CET · Steuerungshinweise für Schlittenfahrt
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 034: Schlitten-Maussteuerung
+- **Ergebnis:** Kurzer Einstiegstoast und situationsabhängiger Ausstiegs-Prompt erklären die Maussteuerung. CONTROLS_HELP ergänzt den Schlitten-Eintrag wie ausdrücklich erlaubt; Tastenbelegung unverändert.
+- **Belege:** src/gameplay/sleigh.ts und src/config/controls.ts.

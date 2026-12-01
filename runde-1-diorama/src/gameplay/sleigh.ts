@@ -35,10 +35,11 @@ export function createSleigh(ctx: Ctx, village: Built, place: (p: Vector3, yaw?:
       if (state.go('sleigh')) {
         events.emit('sleigh:enter', {}); events.emit('location:change', { location: 'sleigh' });
         audio.sfx('sleighbells');
+        hud.toast('Maus: lenken & steigen/sinken · W/S: Tempo · tief & langsam: landen · E: aussteigen', 5500);
       }
     } });
   interact.register({ id: 'sleigh:exit', position: () => player.position, radius: 1,
-    label: () => canExit() ? 'Schlitten verlassen' : 'Zum Aussteigen landen (C/Strg) und bremsen (S)',
+    label: () => canExit() ? 'Schlitten verlassen' : 'Tief & langsam landen: Maus senken und mit S bremsen',
     enabled: () => state.current === 'sleigh', onInteract() {
       if (!canExit()) { hud.toast('Erst landen und abbremsen.'); return; }
       speed = vy = roll = 0;
