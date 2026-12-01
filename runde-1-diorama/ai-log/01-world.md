@@ -1125,3 +1125,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 069, Punkte 1 und 2
 - **Ergebnis:** Alte Far-Grenze 6400 = 8 m schneidet Himmel bei 25 m und entfernte Tannen weg. Durch Blickwinkel kommen seitliche Hanggrenzen hinzu. Hütte erhält 34 m Fernsicht, breiten Hang und durchgehende Himmelskuppel; Lehnziel schaut durch die Öffnung.
 - **Belege:** _work/huette-fenster-baum/vorher.log sowie Diagnosebilder.
+
+### 163 · 2026-12-02 00:12 CET · Realismus: Balkenspalten ohne Sicht nach draußen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 072 F2
+- **Ergebnis:** Gerundete Bohlen bei Raster .153 m und Mindesthöhe .14668 m waren nicht durchgehend geschlossen; vorhandene Hinterfüllung saß nur seitlich. Bestehenden Batch als geschlossene Lehmhülle mit Fensteröffnung und Überdeckung an den normalen Wandkanten ausgeführt; Balkenpositionen, Fenster und Lichtquellen unverändert.
+- **Belege:** room.ts; npm run build.
