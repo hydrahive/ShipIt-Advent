@@ -199,3 +199,25 @@ Format und Regeln: `ai-log/README.md`.
   `prompts/016-audio-engine.md` → schneekugel-audio
 - **Ergebnis:** drei unabhängige Branches (`r1/gameplay/durchstich`, `r1/world/optik`, `r1/audio/engine`) mit getrennten Ordnern (`core+gameplay+ui` / `world` / `audio`)
 - **Belege:** Briefing-Dateien in diesem Commit, Rückmeldungen folgen als Einträge 015 ff.
+
+### 015 · 2026-12-01 01:47 CET · Rückmeldung Audio (343a2c80) geprüft und gemergt
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, tsc, Vite, Bericht `.hydrahive/reports/01a22f08-…md`
+- **Prompt/Auftrag:** Prüfung nach `docs/workflows/05-agenten-auftraege.md`
+- **Ergebnis:** Branch `r1/audio/engine` (6 Commits `a4ef39d`…`022df51`) per `--no-ff` in main gemergt (`a5c4869`).
+  - Inhalt: 9 Tracks aus 4 gemeinfreien Melodien, 18 SFX, Ambience/Wind, Lowpass, Mute
+  - Melodien und Herkunft:
+    - Stille Nacht: Gruber, 1818
+    - O Tannenbaum: Volksweise, Text Anschütz, 1824
+    - Jingle Bells: Pierpont, 1857
+    - Kling Glöckchen: Volksweise, 19. Jh.
+  - Status „unvollständig“ (A1/A2 ❌) ist **erwartet**: Das Modul ist fertig, die Einbindung ins Spiel kommt mit dem Engine-Durchstich (Auftrag 014). A1/A2 bleiben offen, bis der e2e-Test sie im Spiel belegt.
+- **Belege (selbst nachgeprüft):**
+  - `git diff --name-only b2289d9..r1/audio/engine` → nur `src/audio/*` und `ai-log/*` (Ordner-Besitz eingehalten)
+  - `tsc --noEmit` grün; `npm run build` nach Merge grün
+  - `assets.jsonl`: 4 Partituren mit `gemeinfrei (…)` und sha256
+  - Offline-WAVs `_work/audio/*.wav` (9 × 10 s): Peak 0,17–0,35, kein Clipping; Melodie Jingle Bells in `scores/jingle-bells.ts` stichprobenartig gelesen und plausibel
+- **Entscheidung/Notiz:**
+  - Commit-Trailer des Spezialisten lauten `Agent: ChatGPT / Audio` und `Modell: OpenAI ChatGPT`. Laut Plattform ist es `schneekugel-audio` mit Modell `openai-codex/gpt-6.2-sol`. Die Historie bleibt unverändert (kein Umschreiben), die Zuordnung gilt hiermit. Der Skill `bereich-schneekugel` schreibt die genauen Werte jetzt vor.
+  - Offen: Melodien „aus dem Gedächtnis“ gesetzt, Hörprüfung durch einen Menschen steht aus (Frage an den Auftraggeber).
+  - Neuer, vom Nutzer `hh` angelegter Ordner `Screenshots/` (2 HydraHive-Screenshots, vermutlich KI-Nachweis) nur lokal von Git ausgenommen (`.git/info/exclude`), **nicht** gelöscht. Veröffentlichung im öffentlichen Repo entscheidet der Auftraggeber: Sichtbar sind ein teilmaskierter Admin-IP-Hinweis und eine fremde Projekt-Task.
