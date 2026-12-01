@@ -264,3 +264,65 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Technikabnahme nach Main-Merge und Einzelbild des neuen Anflugs.
 - **Ergebnis:** Sechs Suiten Exit 0; E2E Flag aus 3550 ms. Der Flug erhält realDt, nicht den gekappten dt. RTX 5060 Ti: 10,5→9,3 ms p95, Startlast 16,94→10,26, 0 LINKFAIL. Hüttenflug hat Überlappung von Zimmer, Dorf, Schatten und Glastranmission; 356→357 ist ein Szenenmaximum, kein zusätzlicher Finish-Pass. GPT-5: „6/10. Die Miniatur trennt sich dank starkem Bokeh gut vom Hintergrund, aber ihre eigenen Details wirken weich und leicht verwaschen statt knackscharf.“
 - **Belege:** _work/uebergang/sperre/{run.log,e2e.log,gpu-0.log,gpu-1.log,anflug/einflug-1.png}
+### 032 · 2026-12-01 18:03 CET · P4: Lift/Gain und Kamin-Weißabgleich
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Dezentes Grading hinter filmlook, Standard aus.
+- **Ergebnis:** Getönter Lift unter .001 linear, Gain nur auf Lichtern. Hütte wärmer bei höherer lokaler Feuerintensität, ohne Hütte bleibt der bisherige Warmwert. Keine Änderung an der Hütte.
+- **Belege:** src/fx/finish.ts; src/config/features.ts
+
+### 033 · 2026-12-01 18:03 CET · P4: Mittenkorn und Flugbalken ergänzt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Sichtbares CSS-skaliertes Korn, 2,39:1 nur während der Fahrt.
+- **Ergebnis:** Korn nach dem Grading; Balken ganz zuletzt, ohne Körnung. Rampen auf Ein-/Rückflug beschränkt und nach Zustandswechsel zurückgesetzt; Debug liefert Stärken.
+- **Belege:** src/fx/{finish,post}.ts
+
+### 034 · 2026-12-01 18:03 CET · P4: Halation in äußeren Bloom-Mips
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Sparsamen warmen Lichthof ergänzen.
+- **Ergebnis:** Die äußeren Bloom-Mips werden abgestuft rotwarm, ohne neue Texturzugriffe/Renderpasses; Filmlook aus lässt alle Tints unberührt.
+- **Belege:** src/fx/post.ts
+
+### 035 · 2026-12-01 18:04 CET · P4: Aufnahmepunkte und Uhr abgesichert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Dorf, Kuppelblick und Finale für A/B aufnehmen; Letterbox im manuellen Takt korrekt fortschreiben.
+- **Ergebnis:** Shader-Zeit folgt jetzt auch Schritten ohne GPU-Draw; kein zusätzlicher Pass. R9-Option --film liefert drei Vergleichsansichten und prüft das Verschwinden der Balken.
+- **Belege:** tests/tools/r9-shots.mjs; src/fx/{index,post,finish}.ts
+
+### 036 · 2026-12-01 18:06 CET · P4: Korn nach 200-%-Sichtprüfung moderat verstärkt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; GPT-4o
+- **Prompt/Auftrag:** Das initiale Korn im vergrößerten Ausschnitt beurteilen.
+- **Ergebnis:** GPT-4o: „In beiden Bildern sind keine klaren Anzeichen für ein feines Filmkorn oder eine Punktstruktur zu erkennen, die über die Textur der Spielwelt hinausgeht.“ Danach 2,15 CSS-Pixel und linear .036/.042 statt .021/.027; Schwarz weiterhin ausgenommen.
+- **Belege:** _work/fx/p4/korn-200prozent.png; src/fx/finish.ts
+
+### 037 · 2026-12-01 18:11 CET · P4: Bilder und p95 mit Gegenprobe
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; GPT-4o
+- **Prompt/Auftrag:** Filmlook an/aus gegenüberstellen, angehobenes Schwarz und Kosten messen.
+- **Ergebnis:** Dorf/Kuppel/Finale: p2 unverändert 16/20/21; 152/139/153 Draw Calls unverändert. A/B und BA jeweils Gleich; Korn auch verstärkt im 200-%-Bild nicht sicher erkennbar. p95 Schreibtisch 11,1→15,3, Dorf 9,7→10,0, Finale 10,1→10,4 ms; Startlast 13,53/14,79, 0 Linkfehler. Filmlook bleibt aus.
+- **Belege:** _work/fx/p4/{bewertung.md,korn-final-200prozent.png,film-0,film-final,gpu-ab.log}
+
+### 038 · 2026-12-01 18:22 CET · P4: Nicht nachweisbares Zusatzkorn entfernt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Schreibtischkosten isolieren und nicht sichtbares Korn streichen.
+- **Ergebnis:** Zweiter Hash pro Pixel entfernt; Basiskorn und Linsen-Dither unverändert. Halation ändert nur Uniform-Tints. FPS_DIST und FPS_STATION erlauben A/B mit instrumentierten Builds.
+- **Belege:** _work/fx/p4/sperre; src/fx/{finish,post}.ts
+
+### 039 · 2026-12-01 18:22 CET · P4: Funktionsprüfung für Letterbox und Kamin
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Balkenhöhe 2,39:1 bei Hin- und Rückflug, Wärme bei Kamin an/aus messen.
+- **Ergebnis:** Prüfung im manuellen Takt; Kamerazustände und Shader-Werte werden als JSON ausgegeben.
+- **Belege:** tests/tools/r9-shots.mjs --film-check
+
+### 040 · 2026-12-01 18:42 CET · P4: Leistungsfix und Funktionen unter Sperre belegt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright
+- **Prompt/Auftrag:** Schreibtisch-A/B, Tint-Ablation, Flugbalken und Kaminwärme.
+- **Ergebnis:** RTX 5060 Ti p95 7,2→7,6 ms (+0,4); Dorf 8,8→7,7, Finale 7,0→7,0. Alter Filmlook 7,2 und ohne Tints 7,5: historischer +4,2-Ausreißer nicht reproduzierbar, kein Halation-Nachweis. Zusatzkorn entfernt. Balken beidseitig je 0,12808, außerhalb 0; warmth 0,9801→0,2203 bei Feuer aus. Sechs Suiten Exit 0.
+- **Belege:** _work/fx/p4/sperre/{run.log,gpu-0.log,gpu-1.log,diag-original.log,diag-neutral.log,funktion.log}

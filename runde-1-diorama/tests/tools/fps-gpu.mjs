@@ -12,7 +12,7 @@ import { assertPortFree } from './port-guard.mjs';
 const project = fileURLToPath(new URL('../../', import.meta.url));
 const port = Number(process.env.FPS_PORT ?? 18291);
 await assertPortFree(port);
-const server = spawn(process.execPath, [join(project, 'node_modules/vite/bin/vite.js'), 'preview', '--port', String(port), '--strictPort', '--bypass-lock', '--host', '127.0.0.1'],
+const server = spawn(process.execPath, [join(project, 'node_modules/vite/bin/vite.js'), 'preview', '--port', String(port), '--strictPort', '--bypass-lock', '--host', '127.0.0.1', ...(process.env.FPS_DIST ? ['--outDir', process.env.FPS_DIST] : [])],
   { cwd: project, stdio: 'ignore', detached: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let browser;
@@ -173,6 +173,7 @@ try {
   for (const level of (process.env.FPS_LEVELS ?? 'low,medium,high').split(',')) {
     await page.evaluate(l => { const s = document.getElementById('quality'); if (s) { s.value = l; s.dispatchEvent(new Event('change', { bubbles: true })); } }, level);
     for (const [name, expected, go] of stations) {
+      if (process.env.FPS_STATION && process.env.FPS_STATION !== name) continue;
       await go();
       await page.waitForFunction(expected => window.__SHIPIT__.state() === expected, expected);
       if (name === 'Finale') await page.waitForFunction(() => window.__SHIPIT__.fxInfo().finale);

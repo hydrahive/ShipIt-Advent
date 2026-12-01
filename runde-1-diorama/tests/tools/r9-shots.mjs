@@ -20,6 +20,7 @@ const cabinShots = process.argv.includes('--cabin');
 const cabinOn = process.argv.includes('--cabin-on');
 const flightShots = process.argv.includes('--flight');
 const flightOnly = process.argv.includes('--flight-only');
+const filmOnly = process.argv.includes('--film');
 const flags = [cabinOn ? 'cabin:1' : '', process.env.R9_FLAGS ?? ''].filter(Boolean).join(',');
 const pageUrl = new URL('/?debug', url);
 if (flags) pageUrl.searchParams.set('ff', flags);
@@ -33,6 +34,7 @@ const shots = {
   'k1-fenster': cabinShot([-.44,1.39,-.19],[-.65,1.41,-1.13],58),
   'r9-schreibtisch': deskShot([0,70,260], [0,0,0], 35),
   'r9-kugel-nah': deskShot([0,10,205], [0,-19,0], 47),
+  'p4-finale': { position: [1,3.8,24], target: [0,10,-16], fov: 63 },
   'r9-dorf': { position: [11,1.72,14], target: [-9,2.1,-13], fov: 65 },
   'r9-nikolaus': roomShot([-20,-98.68,1.3], [-20,-98.98,-1.48], 57),
   'g1-frontal': { position: [0,GLOBE_CENTER.y,3.8 * GLOBE_RADIUS], target: [0,GLOBE_CENTER.y,0], fov: 37 },
@@ -60,6 +62,10 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('response', r => { if (r.status() >= 400) errors.push(`HTTP ${r.status()}: ${r.url()}`); });
+  if (filmOnly) await page.addInitScript(() => {
+    let seed = 0x348e;
+    Math.random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+  });
   await page.goto(pageUrl.href);
   await page.waitForFunction(() => window.__SHIPIT__?.info().render.calls > 0);
   await page.selectOption('#quality', 'medium');
@@ -141,6 +147,7 @@ try {
       return { landed, returned: d.state(), crossedIn, crossedOut: window.__SHIPIT_AUDIO__['sfx:whoosh'], post: d.fxInfo().post };
     }, { t, duration: lens ? 4.5 : 3.5 });
     assert.deepEqual([trip.landed, trip.returned, trip.crossedIn, trip.crossedOut], ['village', 'desk', 1, 2]);
+    if (trip.post.bars !== undefined) assert.equal(trip.post.bars, 0);
     assert.equal(trip.post.focus, 0); assert.equal(trip.post.cross, 0);
     console.log('Hin- und Rückflug OK:', JSON.stringify(trip));
     if (!flightOnly) {
@@ -149,8 +156,48 @@ try {
       await setupCamera();
     }
   }
+  const filmCheck = process.argv.includes('--film-check');
+  if (filmCheck) {
+    const manual = new URL(pageUrl); manual.searchParams.set('manualClock', '');
+    await page.goto(manual.href, { waitUntil: 'networkidle' });
+    const result = await page.evaluate(() => {
+      const d = window.__SHIPIT__, cabin = window.__SHIPIT_CABIN_WORLD__;
+      if (!d.flags.filmlook || !cabin) throw new Error('Filmlook und Hütte erforderlich');
+      const march = n => { for (let i=0; i<n; i++) d.step(.04, false); };
+      const post = () => d.fxInfo().post;
+      march(32); d.step(.04);
+      const on = post().warmth, desk = post().bars;
+      cabin.controls.setFire(false); march(75); d.step(.04);
+      const off = post().warmth;
+      d.go('flyin'); march(25); d.step(.04);
+      const into = post().bars;
+      march(100); d.step(.04);
+      const village = post().bars, landed = d.state();
+      d.go('pause'); d.go('flyout'); march(25); d.step(.04);
+      const out = post().bars;
+      march(100); d.step(.04);
+      return {on,off,desk,into,village,out,returned:d.state(),end:post().bars,landed,aspect:innerWidth/innerHeight};
+    });
+    console.log('Film-Funktionsprüfung', JSON.stringify(result));
+    assert.ok(result.on - result.off > .5, 'Kamin muss die Farbtemperatur ändern');
+    assert.deepEqual([result.desk,result.village,result.end,result.landed,result.returned],[0,0,0,'village','desk']);
+    const expected = .5 * (1-result.aspect/2.39);
+    assert.ok(Math.abs(result.into-expected)<.001 && Math.abs(result.out-expected)<.001);
+    metrics.film = result;
+  }
   if (flightShots || flightOnly) await captureFlight();
-  if (flightOnly) { /* Nur die drei Vergleichsaufnahmen. */ }
+  if (flightOnly || filmCheck) { /* Nur die angeforderte Prüfung. */ }
+  else if (filmOnly) {
+    await page.evaluate(() => { const d = window.__SHIPIT__; d.go('flyin'); d.skipFlyin(); });
+    await page.waitForFunction(() => window.__SHIPIT__.state() === 'village');
+    assert.equal(await page.evaluate(() => window.__SHIPIT__.fxInfo().post.bars), 0);
+    await capture('r9-dorf');
+    await capture('h5-kuppelblick');
+    assert.equal(await page.evaluate(() => window.__SHIPIT__.finale()), true);
+    await page.waitForFunction(() => window.__SHIPIT__.fxInfo().fireworks > 0);
+    await capture('p4-finale');
+    console.log('Filmlook:', JSON.stringify(await page.evaluate(() => window.__SHIPIT__.fxInfo().post)));
+  }
   else if (cabinShots) {
     for (const name of ['k1-totale','k1-kamin','k1-fenster']) await capture(name);
     if (cabinOn) {
