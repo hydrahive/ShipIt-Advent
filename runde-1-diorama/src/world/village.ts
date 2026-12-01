@@ -39,7 +39,7 @@ function terrain(root: T.Group) {
   const positions = [0, 0, 0], indices: number[] = [];
   const colors: number[] = [], uv = [0, 0];
   const rng = seed(77);
-  const white = new T.Color(FEATURES.dorfLook ? 0xf8faff : 0xf1f6ff);
+  const white = new T.Color(FEATURES.dorfSchnee ? 0xf8faff : 0xf1f6ff);
   const color = (ao = 1) => {
     const shade = ao * (.92 + rng() * .08);
     colors.push(white.r * shade, white.g * shade, white.b * shade);
@@ -82,7 +82,7 @@ function terrain(root: T.Group) {
   tile.setIndex(indices); tile.computeVertexNormals();
   const finish = overlay(surface('schnee', 1.23), 'kopfstein-schnee', `
     ${snowRelief}
-    ${FEATURES.dorfLook ? powderRelief : ''}
+    ${FEATURES.dorfSchnee ? powderRelief : ''}
     ${snowTracks}
     float paving(vec2 uv) {
       vec2 p = uv * 3.6 - vec2(${PLAZA.x.toFixed(2)}, ${(-PLAZA.z).toFixed(2)});
@@ -136,7 +136,7 @@ function terrain(root: T.Group) {
     shader.uniforms.snowMoonDir = { value: moonDirection };
     shader.fragmentShader = 'uniform vec3 snowMoonDir;\n' + shader.fragmentShader;
   };
-  if (FEATURES.dorfLook) {
+  if (FEATURES.dorfSchnee) {
     // Keep paving unchanged; replace only the snow contribution to each channel.
     const legacy = finish.onBeforeCompile;
     finish.onBeforeCompile = function (shader, renderer) {
@@ -152,7 +152,7 @@ function terrain(root: T.Group) {
         .replace('step(.74, snowHash(cell + 95.))', '.35 * step(.975, snowHash(cell + 95.))');
     };
     const key = finish.customProgramCacheKey();
-    finish.customProgramCacheKey = () => `${key}/dorfLook-snow`;
+    finish.customProgramCacheKey = () => `${key}/dorfSchnee`;
   }
   const ground = part(root, tile, finish);
   ground.name = 'dorf-snow-and-paving'; ground.receiveShadow = true;

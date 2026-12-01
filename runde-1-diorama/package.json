@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "test:e2e": "node tests/e2e.mjs",
-    "test:audio": "node tests/audio-ingame.mjs"
+    "test:audio": "node tests/audio-ingame.mjs",
+    "check:glsl": "node tests/tools/glsl-reserved.mjs",
+    "prebuild": "npm run check:glsl"
   },
   "dependencies": {
     "three": "^0.187.0"

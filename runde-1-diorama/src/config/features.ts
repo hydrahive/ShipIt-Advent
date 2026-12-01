@@ -14,7 +14,8 @@ export const FEATURES = {
   music: true,
   // SHOULD
   cabin: false, // R2-LOOK Phase 1 (Hütte, Sitzkamera, Blick und Klick): erst nach Bild- und Technikabnahme freigeben, ?ff=cabin:1
-  dorfLook: false, // R2-LOOK Phase 3 (Schnee, Kontaktschatten, Laternen, Fenster, Figurenlicht): erst nach Abnahme, ?ff=dorfLook:1
+  dorfLook: false, // Dorflook: Laternen und Bodendunst.
+  dorfSchnee: false, // Experimentelles D1-Schneerelief, unabhängig vom Dorflook.
   extraHouses: true,     // Werkstatt + Kapelle begehbar
   extraNpcs: true,
   snowballs: true,
