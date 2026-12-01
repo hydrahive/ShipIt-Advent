@@ -16,8 +16,16 @@ const timestamp = new Date().toISOString().replaceAll(':', '-');
 const output = resolve(process.env.SHIPIT_SCREENSHOTS ?? join(dirname(gitDir), '_work', 'r9', timestamp));
 const port = Number(process.env.PROBE_PORT ?? 18289);
 const url = `http://127.0.0.1:${port}`;
+const cabinShots = process.argv.includes('--cabin');
+const cabinOn = process.argv.includes('--cabin-on');
+const local = ([x,y,z]) => [x * 800, GLOBE_CENTER.y + (y-.995) * 800, z * 800];
+const cabinShot = (position,target,fov) => ({position:local(position),target:local(target),fov});
 const onlyDesk = process.argv.includes('--desk-only');
 const shots = {
+  'k1-totale': cabinShot([.10,1.31,1.68],[.07,1.02,-.35],55),
+  'k1-kamin': cabinShot([.52,1.13,.97],[.83,.56,-.56],45),
+  'k1-kamin-aus': cabinShot([.52,1.13,.97],[.83,.56,-.56],45),
+  'k1-fenster': cabinShot([-.44,1.39,-.19],[-.65,1.41,-1.13],58),
   'r9-schreibtisch': deskShot([0,70,260], [0,0,0], 35),
   'r9-kugel-nah': deskShot([0,10,205], [0,-19,0], 47),
   'r9-dorf': { position: [11,1.72,14], target: [-9,2.1,-13], fov: 65 },
@@ -47,11 +55,11 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('response', r => { if (r.status() >= 400) errors.push(`HTTP ${r.status()}: ${r.url()}`); });
-  await page.goto(`${url}/?debug`);
+  await page.goto(`${url}/?debug${cabinOn ? '&ff=cabin:1' : ''}`);
   await page.waitForFunction(() => window.__SHIPIT__?.info().render.calls > 0);
   await page.selectOption('#quality', 'medium');
   async function setupCamera() {
-    await page.addStyleTag({ content: '.ship-ui { visibility:hidden!important }' });
+    await page.addStyleTag({ content: '.ship-ui, #christmas-card { visibility:hidden!important }' });
     await page.evaluate(() => {
       const renderer = window.__SHIPIT_TUNE__.renderer;
       const render = renderer.render;
@@ -77,6 +85,25 @@ try {
     assert.ok(metrics[name] > 0 && metrics[name] < 300);
     console.log(`${file}: ${metrics[name]} Draw Calls`);
   }
+  if (cabinShots) {
+    for (const name of ['k1-totale','k1-kamin','k1-fenster']) await capture(name);
+    if (cabinOn) {
+      await page.evaluate(() => window.__SHIPIT_CABIN_WORLD__.controls.setFire(false));
+      await page.waitForFunction(() => window.__SHIPIT_CABIN_WORLD__.controls.fireLevel() < .025);
+      await capture('k1-kamin-aus');
+      await page.evaluate(() => {
+        const c = window.__SHIPIT_CABIN_WORLD__;
+        c.controls.setCandle(false); c.controls.setLamp(false);
+      });
+      await page.waitForFunction(() => {
+        const c = window.__SHIPIT_CABIN_WORLD__;
+        return c.root.getObjectByName('desk-candle-light').intensity < 450;
+      });
+      await page.evaluate(() => { window.__R9_SHOT__ = null; document.querySelector('#start').click(); });
+      await page.waitForFunction(() => window.__SHIPIT__.state() === 'village');
+      await capture('h5-kuppelblick');
+    }
+  } else {
   await capture('r9-schreibtisch');
   await capture('r9-kugel-nah');
   await capture('g1-frontal');
@@ -84,7 +111,7 @@ try {
     if (process.argv.includes('--flight')) {
       await page.goto(`${url}/?debug&manualClock`);
       await page.waitForFunction(() => window.__SHIPIT__?.manualClock);
-      await page.addStyleTag({ content: '.ship-ui { visibility:hidden!important }' });
+      await page.addStyleTag({ content: '.ship-ui, #christmas-card { visibility:hidden!important }' });
       await page.evaluate(() => { const d = window.__SHIPIT__; d.step(.05); document.querySelector('#start').click(); });
       const distances = [];
       for (const [index, steps] of [7, 24, 26].entries()) {
@@ -127,6 +154,7 @@ try {
       await page.evaluate(() => window.__SHIPIT__.go('pause'));
     } finally { await page.keyboard.up('s'); }
     await capture('r9-nikolaus');
+  }
   }
   assert.deepEqual(errors, []);
   await writeFile(join(output, 'messung.json'), JSON.stringify({ width: 1280, height: 720, quality: 'medium', shots, metrics }, null, 2) + '\n');

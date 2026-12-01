@@ -4,7 +4,6 @@
 export const FEATURES = {
   // MUST
   desk: true,
-  cabin: false, // Phase 1: Sitzkamera und Interaktion, aktivierbar mit ?ff=cabin:1
   shake: true,
   flyin: true,
   village: true,
@@ -14,6 +13,7 @@ export const FEATURES = {
   questPresents: true,
   music: true,
   // SHOULD
+  cabin: false, // R2-LOOK Phase 1 (Hütte, Sitzkamera, Blick und Klick): erst nach Bild- und Technikabnahme freigeben, ?ff=cabin:1
   extraHouses: true,     // Werkstatt + Kapelle begehbar
   extraNpcs: true,
   snowballs: true,

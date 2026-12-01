@@ -646,3 +646,38 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 048 · 0c562cf, 4e05e43, 3e047be
 - **Ergebnis:** Debug über 3 s: 17 bewegte Entitäten, davon 16 Personen/Tiere; in der Hierarchie sichtbar. 6 chimney:-Anker, ein Rauchbatch mit 72 Partikeln in der Probe, Fenster in der Bildanalyse bestätigt. Schreibtisch 8 bewegte Proxy-Instanzen, 171–179 Calls; GPT-4o erkennt die Figuren im Zoom nicht, G4 bleibt offen. GPU Mittel 126,3/135,7/146 FPS, keine Link-/Konsolenfehler. E2E, NPC, Gameplay-M2, Schlitten und Audio grün; FX zweimal Timeout beim Abklingen des Feuerwerks nach vollständiger Messmatrix. Build und Typcheck grün, dist 11.149.996 Byte; keine neuen GLBs. Preview 18260 per PID beendet; Prüfports frei.
 - **Belege:** _work/leben/{proof,detail,gpu,fx-erster,fx-letzter,e2e,npc,gameplay-m2,sleigh-letzter,audio-final}.log; bildanalyse.txt, Dorf.png, Pferdeschlitten-nah.png, Schreibtisch-Kugel-Vergleich.png
+
+### 094 · 2026-12-01 15:38 CET · Realismus: Almhütte: Raum und verbindlicher Schnittstellenrahmen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 051
+- **Ergebnis:** Raum mit Bohlen, Dielen, Balken, Kamin, Sessel, Textilien, Büchern, Bäumchen, Girlande, Lichtschmuck und fünf Raycast-Targets in lokalen Metern; Schaltfunktion folgt im Lichtschritt.
+- **Belege:** src/world/cabin/{index,room}.ts; Typecheck.
+
+### 095 · 2026-12-01 15:39 CET · Realismus: Holz-PBR, Wollfasern, Stein und Schreibtisch
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 051
+- **Ergebnis:** Registriertes Walnuss-PBR für Bohlen, prozedurale Stein- und Wollreliefs ohne neue Dateien, Originalsockel, Kakao, Kerze und Lampe. Analytische Tischschatten und Kaustik werden in der Hütte nicht übernommen.
+- **Belege:** src/world/cabin/materials.ts, src/world/desk.ts; Typecheck.
+
+### 096 · 2026-12-01 15:40 CET · Realismus: Licht: Feuer, Mond und praktische Lichtquellen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 051
+- **Ergebnis:** Flammen, Glut, Funken, flackerndes 1900-K-nahes Licht; echte, statisch wiederverwendete Schatten und weich auslaufende Schaltung für Feuer, Kerze und Lampe. Prüfungsstand Typecheck.
+- **Belege:** src/world/cabin/lights.ts.
+
+### 097 · 2026-12-01 15:40 CET · Realismus: Fenster: räumliche Tiefe und Eisblumen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 051
+- **Ergebnis:** Schneehang, 28 instanzierte Fichten, Schneepartikel, Mond/Halo und prozedurale Eisblumen-Alpha als separate Scheibenebene.
+- **Belege:** src/world/cabin/window.ts; Typecheck.
+
+### 098 · 2026-12-01 15:46 CET · Realismus: Feature-Flag, Umgebung und K1-Kameras
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 051
+- **Ergebnis:** Flag cabin aus; per ff=cabin:1 realer Aufbau, Debug-Controls erreichbar. Hütte liefert eigene PMREM-Szene; #050-Schattenreihenfolge bleibt. Unbenutzter Dorf-Mondschatten am Hütten-Schreibtisch aus, K1-Totale 208 Calls. K1 vorher/nachher und Kamin aus erfasst.
+- **Belege:** _work/almhuette/{vorher,nachher}/; src/core/app.ts; tests/tools/r9-shots.mjs.

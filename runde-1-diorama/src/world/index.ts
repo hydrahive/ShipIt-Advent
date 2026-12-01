@@ -20,3 +20,5 @@ export function sleighTrailAnchors(root: Object3D) { return rigAnchors.get(root)
 export { buildCharacter } from './character';
 export { preloadWorldModels } from './models';
 export { villageFogScale } from './villageAtmosphere';
+
+export { buildCabin, type CabinBuilt, type CabinControls, type CabinAction } from './cabin';
