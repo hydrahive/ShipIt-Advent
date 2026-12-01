@@ -7,13 +7,14 @@ export function cutoff(amount: number) {
 export function createGraph(ctx: BaseAudioContext, muted = false, lowpass = 0) {
   const master = ctx.createGain();
   master.gain.value = muted ? 0 : 0.78;
-  const low = filter(ctx, 'lowpass', cutoff(lowpass), 0.15);
-  master.connect(low).connect(ctx.destination);
-  function bus(gain: number) {
+  master.connect(ctx.destination);
+  const outsideLowpass = filter(ctx, 'lowpass', cutoff(lowpass), 0.15);
+  outsideLowpass.connect(master);
+  function bus(gain: number, out: AudioNode = master) {
     const node = ctx.createGain();
     node.gain.value = gain;
-    node.connect(master);
+    node.connect(out);
     return node;
   }
-  return { master, low, music: bus(0.82), sfx: bus(0.74), ambience: bus(0.78), synth: new Synth(ctx) };
+  return { master, outsideLowpass, outsideMusic: bus(0.82, outsideLowpass), music: bus(0.82), sfx: bus(0.74), ambience: bus(0.78), synth: new Synth(ctx) };
 }
