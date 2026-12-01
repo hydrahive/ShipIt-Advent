@@ -2390,3 +2390,15 @@ Format und Regeln: `ai-log/README.md`.
   - Der echte Merge folgt jetzt als `191eb28` (no-ff), Build grün, gepusht → **jetzt online**
   - Branch und Worktree `r1/lead/maus2` entfernt
 - **Entscheidung/Notiz:** Lehre: Nach `--ff-only` den Rückgabewert prüfen, bevor das Log geschrieben wird
+
+### 126 · 2026-12-02 00:04 CET · Rückflug-Musik online; Sammellauf über acht Suiten grün
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 3c955c83 (schneekugel-fx)
+- **Ergebnis:**
+  - fx `1b166f7`: Der Filter war vorhanden (gemessen 980 Hz im Flug, über 15 kHz bei der Landung). Der Test verpasste nur das kurze Fenster, weil rAF bis zu 0,89 s auseinanderlag; jetzt wird im Browser gemessen. Spielcode unverändert.
+  - Merge `r1/lead/suiten` → main: `5fcc20a` (Rückflug-Musik-Fix `0dca19a`, npc-Testfix, Filtermessung). Konfliktfrei.
+  - Sammellauf `_work/lead-tests/126-final` auf main + Merge: audio-ingame ✅, e2e ✅, cabin ✅, gameplay-m2 ✅, sleigh ✅, fx ✅, touch ✅
+    - npc 2× rot (Timeout beim Drehen zu Frostbert, `npc.mjs:55`). Ursache: Test rechnete noch mit der alten Maus 0,0025.
+    - Fix `6e720c4` (npc + fx auf 0,0018); npc danach ✅
+  - STATUS.md aktualisiert: `66e025c` (Freigabe, Touch, Nachträge N26–N31, ehrliche Mängel)
+- **Entscheidung/Notiz:** Die Maus-Änderung (#124) hätte diese Testkonstanten gleich mit anpassen müssen; jetzt nachgeholt. Der fx-Lauf bestätigt den angepassten Winkel.
