@@ -36,3 +36,17 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** 020: Chor und zwei Stallrentiere; Schneeball-Event
 - **Ergebnis:** Chor nutzt den vorhandenen Musikpfad per location:change; Herzen sind ein interact-Signal. Treffer lösen Flucht/Lachen oder Frostberts Kommentar aus; ein gezielter Debug-Hook sendet das echte Event.
 - **Belege:** npm run typecheck und npm run build grün; src/npc/{index,behavior,dialogs}.ts; src/core/app.ts
+
+### 006 · 2026-12-01 02:07 CET · Browserprüfung und Testkorrektur
+- **Agent/Rolle:** schneekugel-npc / NPC-Narrative
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Playwright
+- **Prompt/Auftrag:** 020: jeden NPC, beide Besorgungen, Treffer und E2E prüfen
+- **Ergebnis:** Der erste Probelauf las beim zweiten E noch die alte Chor-Sprechblase. Der Test wartet jetzt auf den neuen Text statt nur auf Sichtbarkeit; erneuter Lauf grün.
+- **Belege:** node tests/npc.mjs: NPC OK, 0 Konsolen-, Seiten- und HTTP-Fehler; _work/npc/{npc.log,01-karottennase.png,02-zimt.png,03-chor.png,04-rentiere.png,05-schneeball.png}
+
+### 007 · 2026-12-01 02:07 CET · Abschluss W5 und H1
+- **Agent/Rolle:** schneekugel-npc / NPC-Narrative
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Playwright
+- **Prompt/Auftrag:** 020: W5/H1 nachweisen und Branch ohne Merge/Push übergeben
+- **Ergebnis:** W5: 10 verschiedene Figuren mit deutschsprachigen Sprechblasen. H1: vier betretene Häuser samt Inneninteraktion, beide Nebenquests 2/2, Chor und beide Stallrentiere geprüft. Unverändertes E2E komplett grün; World-Figuren und FX-Herzen bleiben getrennte Integrationen.
+- **Belege:** 8c0d891, b4a054a, 5c93c08, 3cc2c95 sowie der Testcommit mit diesem Eintrag; _work/npc/{npc.log,e2e.log}; npm run typecheck && npm run build
