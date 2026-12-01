@@ -19,10 +19,15 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
   spot.name='cabin-fire-spot';spot.position.copy(fire.position);
   spot.target.position.set(.03,.94,1.07);root.add(spot,spot.target);
   spot.shadow.camera.near=.10*DESK_SCALE;spot.shadow.camera.far=3.8*DESK_SCALE;
-  const moon = new T.DirectionalLight(0x9ec9ff,1.18);
-  moon.name='cabin-window-moon'; moon.position.set(windowPose.x-.43,2.15,windowPose.z-2.1);
-  moon.target.position.set(windowPose.x+.29,.87,windowPose.z+1.32);
+  const moon = new T.DirectionalLight(0x8dbdff,3.8);
+  moon.name='cabin-window-moon'; moon.position.set(windowPose.x-.67,2.03,windowPose.z-2.36);
+  moon.target.position.set(windowPose.x+.36,.87,windowPose.z+1.24);
   root.add(moon, moon.target);
+  // Diffuse bounce from the lit wooden reveal and floor. Direct moon still
+  // traverses the actual aperture and its opaque timber cross.
+  const moonBounce = new T.PointLight(0x9fc6ff,1.12*DESK_SCALE**2,4.4*DESK_SCALE,2);
+  moonBounce.position.set(windowPose.x+.24,1.62,windowPose.z+.34);
+  root.add(moonBounce);
   Object.assign(moon.shadow.camera,{ left:-1.55*DESK_SCALE,right:1.55*DESK_SCALE,
     top:1.4*DESK_SCALE,bottom:-1.4*DESK_SCALE,near:.1*DESK_SCALE,far:4.7*DESK_SCALE });
   moon.shadow.camera.updateProjectionMatrix();
@@ -48,18 +53,19 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
   }
   setQuality(quality);
   const updateFire=fireVisual(root);
-  let shadowTick=-1;
+  let shadowTick=-1, lastOff=-100;
   const rng=seed(9102), n=24, pos=new Float32Array(n*3);
   const seeds=Array.from({length:n},()=>[rng(),rng(),rng()]);
   const geo=new T.BufferGeometry(); geo.setAttribute('position',new T.BufferAttribute(pos,3).setUsage(T.DynamicDrawUsage));
   const embers=new T.Points(geo,new T.PointsMaterial({color:0xff9f50,size:.008*DESK_SCALE,transparent:true,opacity:.73,depthWrite:false}));
   embers.frustumCulled=false; embers.name='cabin-fire-embers';root.add(embers);
+  let time=0;
   let fireGoal=1,candleGoal=1,lampGoal=1, f=1,c=1,l=1;
   const step=(v:number,target:number,dt:number)=>T.MathUtils.lerp(v,target,1-Math.exp(-dt*2.7));
-  return { setQuality, controls:{setFire(on:boolean){fireGoal=Number(on);},setCandle(on:boolean){candleGoal=Number(on);},
+  return { setQuality, controls:{setFire(on:boolean){if(!on && fireGoal) lastOff = time; fireGoal=Number(on);},setCandle(on:boolean){candleGoal=Number(on);},
     setLamp(on:boolean){lampGoal=Number(on);},fireLevel:()=>f}, update(dt:number,t:number){
-    f=step(f,fireGoal,dt);c=step(c,candleGoal,dt);l=step(l,lampGoal,dt);
-    updateFire(f,t);
+    time=t; f=step(f,fireGoal,dt);c=step(c,candleGoal,dt);l=step(l,lampGoal,dt);
+    updateFire(f,t,t-lastOff);
     const flicker=1+.09*Math.sin(t*7.1)+.07*Math.sin(t*13.9)+.035*Math.sin(t*22.2);
     fire.intensity=2.15*DESK_SCALE**2*f*flicker;
     spot.intensity=1.47*DESK_SCALE**2*f*flicker;

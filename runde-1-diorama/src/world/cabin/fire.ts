@@ -39,9 +39,21 @@ export function fireVisual(root:T.Group) {
   }
   const char=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,emissive:0xff5414,emissiveIntensity:1});
   const coal=coals.finish(root,char);coal.name='cabin-coal-cracks';
-  return (f:number,t:number)=>{
+  const ash = new T.MeshBasicMaterial({color:0x715351,side:T.DoubleSide,transparent:true,opacity:0,depthWrite:false,forceSinglePass:true});
+  const smoke = part(root,new T.PlaneGeometry(.14,.46),ash,firePose.x,.52,firePose.z+.21);
+  const smokeClock={value:0};
+  ash.onBeforeCompile=shader=>{
+    shader.uniforms.smokeAge=smokeClock;
+    shader.vertexShader='varying vec2 smokeUv;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nsmokeUv=uv;');
+    shader.fragmentShader='varying vec2 smokeUv; uniform float smokeAge;\n'+shader.fragmentShader.replace('#include <alphamap_fragment>',`#include <alphamap_fragment>
+      float plume = smokeUv.x-.5-.21*sin(smokeUv.y*7.5-smokeAge*2.7);
+      diffuseColor.a *= exp(-plume*plume*73.)*smoothstep(.0,.18,smokeUv.y)*(1.-smoothstep(.45,1.,smokeUv.y));`);
+  };
+  return (f:number,t:number,sinceOff:number)=>{
     clock.value=t;intensity.value=f;flames.visible=f>.017;
     flames.scale.y=.94+.09*Math.sin(t*5.7);
-    glow.visible=f>.013;glowMat.opacity=.82*f;char.emissiveIntensity=3.25*f;
+    glow.visible=f>.013;glowMat.opacity=.82*f;char.emissiveIntensity=3.25*f + (sinceOff<9 ? .34*Math.exp(-sinceOff*.8):0);
+    smoke.visible=sinceOff<5 && f<.58;
+    ash.opacity=smoke.visible?.21*Math.exp(-sinceOff*.37):0;smokeClock.value=sinceOff;
   };
 }

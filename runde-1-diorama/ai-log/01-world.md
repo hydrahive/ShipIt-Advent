@@ -695,3 +695,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 053a
 - **Ergebnis:** Drei gekreuzte HDR-Flammenkarten mit Noise, Glutbett und unregelmäßige Glutkanten. Wärmeres Feuer mit größerer Reichweite, Spot-Schatten auf Mittel/Hoch mit gedrosselter Bewegung, Cube-Schatten nur Hoch.
 - **Belege:** src/world/cabin/{fire,lights}.ts; Typecheck Schritt 2.
+
+### 101 · 2026-12-01 16:38 CET · Realismus: Mond, Fensterkreuz und Feuer-Ausklang
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 053a
+- **Ergebnis:** Mond hellt bei unveränderten praktischen Warmlichtern Richtung Fensteröffnung auf, vorhandene Bohlen und Sprossen werfen reale Schatten; kalter Reflex aus der Fensterlaibung plus Restglut/Asche und Rauchimpuls.
+- **Belege:** src/world/cabin/{fire,lights}.ts; Typecheck Schritt 3.
