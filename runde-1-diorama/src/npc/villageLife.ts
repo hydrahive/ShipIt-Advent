@@ -83,12 +83,19 @@ export function createVillageLife(ctx: Ctx) {
       };
     },detail,true);
     for(let i=0;i<2;i++) actor('reindeer',0x8c6b53,node=>{
-      node.position.set(i===0?-.64:.64,0,2.24); node.scale.setScalar(.65);
+      node.position.set(i===0?-.67:.67,0,2.46); node.scale.setScalar(.65);
       const move=model('reindeer',node,'deer');
       return (_dt,t)=>move(t,.67,8,i*1.1);
     },carriage.root,true);
     const traces=new Cutouts();
-    for(const x of [-.64,.64]) traces.add(box(.026,.028,1.75).rotateX(-.19),0x593e32,x,.67,1.33);
+    for (const sign of [-1, 1]) {
+      const hitch = new T.Vector3(sign * .40, .46, .88);
+      const harness = new T.Vector3(sign * .67, .79, 2.37);
+      const span = harness.clone().sub(hitch);
+      const orientation = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), span.clone().normalize());
+      const mid = hitch.clone().lerp(harness, .5);
+      traces.add(box(.026,.028,span.length()).applyQuaternion(orientation),0x593e32,mid.x,mid.y,mid.z);
+    }
     traces.finish(carriage.root);
     for(let i=0;i<3;i++) actor('sledder', [0xba5237,0x536cab,0x7d8c51][i], node=>{
       const goingDown=new T.Group(); node.add(goingDown);

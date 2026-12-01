@@ -85,3 +85,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/063-dorf-d5-figurenlicht.md
 - **Ergebnis:** 009 dämpft IBL in beiden Räumen, ersetzt aber nicht die Schreibtisch-PMREM (helle Fenster und frontseitige Bounce-Fläche); das Hemi bei 0,31 hellt Mondschatten zusätzlich auf. Weder Kameralicht noch der unter dorfLook kompilierte-out Rim erklären es. Außen dämpft der Fix nur indirektes Licht anhand der festen Mondrichtung; direktes Licht, D3 und die bereits angenommene Innenbeleuchtung bleiben unverändert.
 - **Belege:** models.ts:142,181–186; app.ts:95,164,241; studyEnvironment.ts:17–27,41–46; village.ts:356–357; moon.ts:24–29; npm run typecheck und npm run build
+
+### 013 · 2026-12-01 19:54 CET · fix(r1): Gespann entlang der Fahrtrichtung ausrichten
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/067-gespann-arm-ausweichen.md
+- **Ergebnis:** Die Kutsche kommt auf der X-Längsachse aus dem GLB und wird wie die Rentiere auf +Z gedreht. Die Zugtiere bleiben als Kinder in +Z vor dem Aufbau, zwei Stränge laufen von den vorderen Einspannpunkten bis zum Geschirr.
+- **Belege:** src/world/models.ts:18,90; src/npc/villageLife.ts:75–100; _work/npc/gespann/geometrie.log; Typecheck grün.
