@@ -1519,3 +1519,39 @@ Format und Regeln: `ai-log/README.md`.
   - Danach P4-Filmlook auf `r1/fx/filmlook`, gestapelt auf die Linse
   - **Lastregel gelockert:** Mit 4 parallel testenden Spezialisten wird < 12 bzw. < 8 nicht mehr erreicht. Vergleichsmessungen (A/B unmittelbar hintereinander) bleiben unter gleicher Last aussagekräftig. Absolute FPS-Werte melde ich nur mit Last-Angabe und bestätige sie vor der Endabnahme in einem ruhigen Fenster.
   - Flag `transition` bleibt aus, bis die Restabnahme vorliegt
+
+### 082 · 2026-12-01 17:56 CET · Konzept Phase 3 ✅ + Zeitplan; Flag dorfLook; 062 D1/D3 an engine; 063 D5 wartet
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 36fb2788 (schneekugel-endabnahme, 061)
+- **Ergebnis:**
+  - `docs/konzept/phase3-dorf.md`: 5 Maßnahmen, ca. 0,2–0,4 ms und +3 Draw Calls
+    1. Schnee matt, ohne Kachelung
+    2. Kontaktschatten (InstancedMesh)
+    3. Laternen-Lichtfleck und Kegel (additiv instanziert, keine PointLights)
+    4. Fenster variieren
+    5. Bodendunst und Maßstab
+  - 5 Pakete D1–D5, 9,5 Std.
+  - Zeitplan bis Mi 18:00: Inhaltsstopp Mi 13:00, Trailer und Screenshots 13–16, Endabnahme 16–18
+  - Risiken: Last, Kritik 8 unrealistisch, Nachtbetrieb, Draw Calls Hütte, Datei-Überschneidungen, Trailer-Skript auf 60 s gebaut
+  - Flag **`dorfLook`** in `features.ts` angelegt (Standard aus), tsc grün
+  - Briefings 062 (D1 Schnee und Dunst, D3 Laternen) und 063 (D5 Figurenlicht)
+  - **062 → schneekugel-engine** (c60e134c), Branch `r1/engine/dorf-licht`
+  - **063 → schneekugel-npc: abgelehnt**, „Schon 5 Hintergrund-Aufträge laufen“. Branch `r1/npc/figurenlicht` ist angelegt, Vergabe sobald ein Platz frei ist.
+- **Entscheidung/Notiz:**
+  - Abweichend vom Konzept geht D1 an **engine** statt realismus (realismus ist mit dem Hütten-Rest belegt) und D3 ebenfalls an engine (fx ist mit Linse und Filmlook belegt). Beide auf einem Branch, weil D3 auf D1 aufbaut und `village.ts` sonst doppelt berührt wird.
+  - D2 (Kontaktschatten und Maßstab) und D4 (Fenster) gehen an world nach der Hütte, D5 an npc
+  - Ab jetzt höchstens 5 gleichzeitige Aufträge (Systemgrenze), entsprechend priorisieren
+  - Wir arbeiten über Nacht weiter, Merges macht der Lead ohne Rückfrage (Arbeitsweise ohne Nutzer)
+  - Die realistische Kritiknote steht in STATUS offen
+
+### 083 · 2026-12-01 18:03 CET · N24/N25: Kugelinhalt wirkt eckig → Ursache Layout, Briefing 064 Waldring
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - Code: Bodenscheibe rund (`GROUND_RADIUS` 114, Ring-Geometrie), Glas 120. Der Innenblick ist ein Cube-Capture, verschiebt aber nicht den Inhalt.
+  - gpt-5 zu `r9-kugel-nah`: „circular rim, no straight edges, not shifted“
+  - Draufsicht `_work/kugelform/draufsicht.png` (aus `outerTerrain.shape`, Hainen und Verwehungen nachgerechnet): 4 Haine und 4 Hügel auf den Diagonalen. gpt-5: „rough four-corner/square layout“, kahle Sektoren bei 12, 3, 6 und 9 Uhr.
+  - Briefing `064-kugel-rund.md`: Randwulst rundum plus Waldring mit ca. 180–260 instanzierten Tannen
+- **Entscheidung/Notiz:**
+  - Der Vorschlag des Nutzers (mehr Wald, Hügel) ist die richtige Lösung, kein Optik-Fix am Glas nötig
+  - **Vergabe nach dem Merge der Tannen** (Basis `spruce`), an world bzw. den ersten freien Spezialisten. Zurzeit laufen 5 von 5 Aufträgen.
+  - Priorität vor D5 (Figurenlicht): Die Kugel ist der erste Eindruck und betrifft Schreibtisch, Hütte und Dorf

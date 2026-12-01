@@ -43,7 +43,13 @@ export const effects: Record<SfxName, (v: Voice) => void> = {
     for (let j = 0; j < 3; j++) v.strike(t + (j * j + j) * .006,
       1640 + j * 290 + (i % 3) * 49, .19 / (1 + j * .45), steel);
   }),
-  whoosh: v => v.noise(0, 0.57, 0.66, 420, 2300, 0.14),
+  whoosh: v => {
+    // Druckstoß am Durchtritt: tiefer Impuls, fallendes Luftrauschen und ein kurzes Glasnachschwingen.
+    v.tone(0, .24, .24, 136, 50);
+    v.noise(0, .36, .51, 1350, 260, .018);
+    v.strike(.033, 1742, .19, glassModes);
+    v.strike(.071, 1307, .085, glassModes);
+  },
   pop: v => v.tone(0, 0.095, 0.31, 460, 110, 'triangle'),
   snowball_throw: v => v.noise(0, 0.23, 0.47, 650, 3100, 0.045),
   snowball_hit: v => { v.noise(0, 0.21, 0.52, 2000, 300); v.tone(0, 0.10, 0.20, 160, 62); },
