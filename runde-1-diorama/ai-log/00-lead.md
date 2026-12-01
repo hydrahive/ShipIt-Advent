@@ -2478,3 +2478,19 @@ Format und Regeln: `ai-log/README.md`.
   - Die Bilder stammen aus `cabin.mjs:29` unter SwiftShader und genügen nach #130 nicht als Bildbeleg.
   - Folgeauftrag 890f4070 (074b) → npc: GPU-Bildstreifen über die Sinkphase, ggf. deutlichere Animation, Ziel ≥ 7
 - **Entscheidung/Notiz:** Leere Tasse bis zum nächsten Klick, dann Nachfüllen: Wahl von npc, übernommen (der Spieler sieht, dass er alle versenkt hat).
+
+### 133 · 2026-12-02 00:39 CET · F1: Vorabladen gut, Fensterbäume beim Start weiter weiß → 071b
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung f455fb8f (schneekugel-engine)
+- **Ergebnis:**
+  - engine `3ee06a9`:
+    - Hüttenmaps vor dem PMREM-Bake laden und hochladen; 22/22 Maps beim ersten Bild, 5,6 s
+    - Fenster-Mittelabweichung 6,0/255 (Budget 8)
+    - Test `e2e11bb` mit Vulkan (`start-texturen.mjs:14`)
+  - **Lead-Gegenprobe** der engine-GPU-Bilder (gestapelt `_work/n33/fenster-oben-start-unten-rueck.png`), gpt-5: „TOP: trees … white/gray and untextured … BOTTOM: green/dark-green with visible texture“. Differenz > 40 im Bereich (335,116)–(1061,693).
+  - → Der Nutzerfehler besteht weiter. Der Mittelwert über das ganze Bild hat ihn verdeckt.
+  - Code: Die Fensterbäume (`window.ts:49`) nutzen das gemeinsame Material `foliage` (`spruce.ts:24`, vertexColors, ohne Map). Texturen sind also nicht die Ursache; Verdacht auf Programm- bzw. Material-Umbau beim ersten Dorfbesuch.
+  - Folgeauftrag f1ff92f8 (071b) → engine: Ursache, Fix, Kachel-Pixeltest, GPU-Gegenprobe; `7ba2106` (room.ts) zurücknehmen
+- **Entscheidung/Notiz:**
+  - `7ba2106` (Eckfugen in room.ts) wird nicht mitgenommen: room.ts gehört gerade realismus (072b, GPU), und Fugen-Fixes ohne GPU-Abnahme hatten N34 verursacht.
+  - Bildtests vergleichen künftig per Kachel-Maximum, nicht per Mittelwert über das ganze Bild.
