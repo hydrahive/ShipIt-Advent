@@ -416,3 +416,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Wandernde schwarze Trailerframes diagnostizieren und acht Shots erneut prüfen.
 - **Ergebnis:** Nach HDR-Fix noch schwarze Shots. Direktprobe meldet CONTEXT_LOST_WEBGL (37442) bereits beim Szenen-Readback; weder persistenter Canvas noch explizites Ausgabetarget beseitigte den Fehler. Aufnahme beginnt erst nach gültigem Vulkan-Farbpuffer und bricht bei Kontextverlust während eines Shots ab. Erneuter 25-s-Lauf: 0/750 schwarze Frames. FX, E2E und Cabin vor der reinen Capture-Änderung grün.
 - **Belege:** _work/trailer-nan/{probe/probe.log,warm/schwarzwerte.log,warm/trailer.mp4,nachher/spiel-finale-a.png,lauf.log}
+
+### 058 · 2026-12-01 21:11 CET · Nordlicht als eigentliche NaN-Quelle bestätigt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright
+- **Prompt/Auftrag:** Einzeländerung am Nordlicht gegen unveränderten HDR-Pfad isolieren.
+- **Ergebnis:** Nur abgesichertes pow in finale.ts:48, unveränderte Post-/Finish-Kette von 6991b1b: alle Flag-Varianten 0 NaNs und 0 Inf bei 4× MSAA. Korrektur zum vorherigen Log: MSAA wird nicht deaktiviert; die MSAA-Ablation war eine Diagnose, nicht Teil des Produktcodes. Die negative Basis kann durch Interpolation am Bandrand auftreten; Bloom verbreitete die NaNs.
+- **Belege:** _work/trailer-nan/nur-pow.log; src/fx/finale.ts:48
