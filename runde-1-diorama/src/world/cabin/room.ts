@@ -16,23 +16,7 @@ export function cabinRoom(root: T.Group) {
   const timber=()=>[0xc39c73,0xb48c68,0xb79070,0xd0a780][Math.floor(rng()*4)];
   const cutEnds=new Cutouts(), chink=new Cutouts(), marks=new Cutouts();
   const log=(length:number,r:number)=>timberUV(bevel(length,r*1.93,r*2.18,.026),'x',rng()*4);
-  // Opaque clay backing in the existing chinking batch. Recessed behind the
-  // rounded log faces, it keeps their relief but closes the line of sight.
-  const lo = -.034, hi = HEIGHT + .025, depth = .035, tint = 0x554435;
-  const midY = (lo + hi) / 2;
-  for (const side of [-1,1]) chink.add(box(depth,hi-lo,FRONT-BACK+.18),tint,
-    side*(W+.047),midY,(FRONT+BACK)/2);
-  chink.add(box(2*W+.18,hi-lo,depth),tint,0,midY,FRONT+.047);
-  // Leave the glazing free. Backing edges overlap the solid jambs/sill/header.
-  const left=windowPose.x-windowPose.w/2, right=windowPose.x+windowPose.w/2;
-  const bottom=windowPose.y-windowPose.h/2, top=windowPose.y+windowPose.h/2;
-  const wall=(x0:number,x1:number,y0:number,y1:number)=>chink.add(box(x1-x0,y1-y0,depth),tint,
-    (x0+x1)/2,(y0+y1)/2,BACK-.047);
-  wall(-W-.09,left,lo,hi); wall(right,W+.09,lo,hi);
-  wall(left,right,lo,bottom); wall(left,right,top,hi);
-  // Terminate floor and ceiling grooves into the same opaque shell.
-  for (const y of [-.055,HEIGHT+.037]) chink.add(box(2*W+.18,.027,FRONT-BACK+.18),tint,
-    0,y,(FRONT+BACK)/2);
+  for (const x of [-W,W]) chink.add(box(.14,HEIGHT,FRONT-BACK),0x554435,x,HEIGHT*.5,(FRONT+BACK)*.5);
   for(let k=0;k<16;k++) {
     const y=.074+k*.153, tint=k%4?0x986c49:0x7d613d;
     for (const x of [-W-.086,W+.086]) cutEnds.add(rings(.069).rotateZ(Math.PI/2),tint,x,y,BACK);
@@ -60,7 +44,7 @@ export function cabinRoom(root: T.Group) {
     wood.add(timberUV(box(width-.004,.058,FRONT-BACK),'z',rng()*4),timber(),x,HEIGHT,(FRONT+BACK)*.5);
     edge+=width;
   }
-  const backing=chink.finish(root); backing.name='cabin-clay-chinking'; backing.receiveShadow=true;
+  chink.finish(root).name='cabin-clay-chinking';
   marks.finish(root).name='cabin-timber-splits';
   const endGrain=cabinEndGrain(); cutEnds.finish(root,endGrain).name='cabin-beam-ends';
   for (const z of [-.80,-.12,.62,1.36,2.1,2.68]) wood.add(box(5,.16,.17),0xa67958,0,HEIGHT-.105,z);
