@@ -764,3 +764,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** D4 Dorffenster
 - **Ergebnis:** Deterministische Farbe und Leuchtdichte je Fenster, rund ein Fünftel dunkel, prozedurale Sprossen, Vorhänge und Verlauf in bestehendem Batch; lokale Scheinpositionen bleiben bei der Weiler-Zusammenführung erhalten.
 - **Belege:** houses.ts und outerHouses.ts; Typecheck.
+
+### 111 · 2026-12-01 18:33 CET · Realismus: Fensterschein über D3-Instanzen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** D4 Dorffenster
+- **Ergebnis:** Optionale Gruppe window hat nur einen Bodenbatch, keinen Halo. Schalter wirkt weiterhin ausschließlich auf Laternen. Scheinpunkte aus Haus- und Weilertransforms; am Schreibtisch und in der Hütte ausgeblendet.
+- **Belege:** src/fx/{index,lanternGlow}.ts; Build.

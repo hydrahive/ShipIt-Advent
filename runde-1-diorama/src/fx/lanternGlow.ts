@@ -9,7 +9,8 @@ export function createLanternGlow(ctx: Ctx) {
   const { state, villageRoot, collision } = ctx;
   const lanterns = new Group(); lanterns.name = 'fx-lantern-glow';
   villageRoot.add(lanterns);
-  function batch(ground: boolean) {
+  const windows = new Group(); windows.name = 'fx-window-glow'; villageRoot.add(windows);
+  function batch(ground: boolean, parent = lanterns) {
     const geometry = new PlaneGeometry(2, 2);
     if (ground) geometry.rotateX(-Math.PI / 2);
     const material = new ShaderMaterial({
@@ -35,23 +36,25 @@ export function createLanternGlow(ctx: Ctx) {
     mesh.count = 0;
     // Halo expansion is in view space, not included in Three's bounds.
     mesh.frustumCulled = false;
-    lanterns.add(mesh);
+    parent.add(mesh);
     return mesh;
   }
   const pools = batch(true), halos = batch(false);
+  const windowPools = batch(true, windows); windowPools.name = 'fx-window-pools';
   const matrix = new Matrix4(), color = new Color();
-  function addGlow(pos: Vector3, tint: ColorRepresentation, radius: number): boolean {
-    if (pools.count >= capacity || !Number.isFinite(radius) || radius <= 0) return false;
-    const i = pools.count;
+  function addGlow(pos: Vector3, tint: ColorRepresentation, radius: number, group: 'lantern' | 'window' = 'lantern'): boolean {
+    const pool = group === 'window' ? windowPools : pools;
+    if (pool.count >= capacity || !Number.isFinite(radius) || radius <= 0) return false;
+    const i = pool.count;
     color.set(tint);
     const floor = collision.groundHeight(pos.x, pos.z);
     const dx = (collision.groundHeight(pos.x + .7, pos.z) - collision.groundHeight(pos.x - .7, pos.z)) / 1.4;
     const dz = (collision.groundHeight(pos.x, pos.z + .7) - collision.groundHeight(pos.x, pos.z - .7)) / 1.4;
     matrix.set(radius,0,0,pos.x, radius*dx,1,radius*dz,floor+.075, 0,0,radius,pos.z, 0,0,0,1);
-    pools.setMatrixAt(i, matrix); pools.setColorAt(i, color);
+    pool.setMatrixAt(i, matrix); pool.setColorAt(i, color);
     matrix.makeScale(radius * .34, radius * .49, 1).setPosition(pos);
-    halos.setMatrixAt(i, matrix); halos.setColorAt(i, color);
-    for (const mesh of [pools, halos]) {
+    if (group === 'lantern') { halos.setMatrixAt(i, matrix); halos.setColorAt(i, color); }
+    for (const mesh of (group === 'lantern' ? [pools, halos] : [pool])) {
       mesh.count++; mesh.instanceMatrix.needsUpdate = true;
       mesh.instanceColor!.needsUpdate = true;
     }
@@ -61,11 +64,12 @@ export function createLanternGlow(ctx: Ctx) {
     addGlow,
     update() {
       const mode = state.current === 'pause' ? state.previous : state.current;
-      lanterns.visible = (mode === 'village' || mode === 'sleigh' || mode === 'finale') && state.data.flags.lanterns !== false;
+      windows.visible = mode === 'village' || mode === 'sleigh' || mode === 'finale';
+      lanterns.visible = windows.visible && state.data.flags.lanterns !== false;
     },
     dispose() {
-      lanterns.removeFromParent();
-      for (const mesh of [pools, halos]) { mesh.dispose(); mesh.geometry.dispose(); mesh.material.dispose(); }
+      lanterns.removeFromParent(); windows.removeFromParent();
+      for (const mesh of [pools, halos, windowPools]) { mesh.dispose(); mesh.geometry.dispose(); mesh.material.dispose(); }
     },
   };
 }
