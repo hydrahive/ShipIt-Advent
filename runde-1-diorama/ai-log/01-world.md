@@ -570,3 +570,52 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 047 · Abschluss; c577126, d80ebd7, 96f5bb4, 42c7a8d
 - **Ergebnis:** Drei GLBs ausgeliefert (Schlitten 5/10, Reh 6/10, Rodelkind 9/10). Pferd (4/10), Korbfrau (3/10) und Holzsammler (4/10) auch nach einzigem Neuversuch sichtbar fragmentiert; keine Roh-Rekonstruktion veröffentlicht. Maximal zwei gleichzeitige Jobs, keine Statusabfragen. Loaderprobe für alle ausgelieferten GLBs: Boden y=0, je ein Draw Call; Reh mit Fell-UV und aktivem Trabprofil. Typcheck/Build grün, dist 11.064.102 Byte. Kein Einbau; G3 nicht abgenommen. Eigener Vite per PID und Probe-Server sauber beendet.
 - **Belege:** _work/assets-welt/{runtime.log,horse-sleigh-0.png,deer-doe-0.png,child-sled-alt-0.png,horse-alt-0.png,villager-b-alt-0.png,villager-c-alt-0.png}; modelLife-Übergabe in models.ts (worldLifeModels)
+
+### 083 · 2026-12-01 14:21 CET · Realismus: Hügel, Terrassen und Aussicht
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 045b
+- **Ergebnis:** Gelände steigt außerhalb des Kerns in Stufen zu Aussicht, Nordschulter und Osthang an, fällt vor der Glaswand ab; Grundhöhe und Kollisionsmodell bleiben gekoppelt.
+- **Belege:** src/world/outerTerrain.ts; Schritt 1 Typecheck.
+
+### 084 · 2026-12-01 14:23 CET · Realismus: Weiler, Höfe und Mühle
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 045b
+- **Ergebnis:** Acht nicht begehbare Außenhäuser in zwei Materialgruppen-Sektoren (je vier Batches), Schornstein- und Türanker plus Collider; bestehende Quest-Ziele unverändert.
+- **Belege:** src/world/outerHouses.ts; Schritt 2 Typecheck.
+
+### 085 · 2026-12-01 14:25 CET · Realismus: Bach, Eis und Brückenkollision
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 045b
+- **Ergebnis:** Gewundener Westbach mit bewegter Normale und Eisrändern. Brückenplanken in einem Holzbatch, separate Kollisionshöhe und Geländer; Rendering und Bodengeometrie bleiben getrennt.
+- **Belege:** _work/landschaft/Schritt3-Bach.png; Build und Browsercheck.
+
+### 086 · 2026-12-01 14:26 CET · Realismus: Vier Haine, Zäune, Fels und Holzstapel
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 045b
+- **Ergebnis:** Vier zusätzliche Waldregionen mit vereinfachter gemeinsamer Instanzgeometrie, zusätzliche Zauninstanzen und ein Naturdetailbatch; Collider an Stämmen, Zäunen, Holz und Fels.
+- **Belege:** src/world/village.ts und spruce.ts; Schritt 4 Typecheck.
+
+### 087 · 2026-12-01 14:26 CET · Realismus: Wege, Verzweigungen und Aussichtspfad
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 045b
+- **Ergebnis:** Wege zum Westweiler über Brücke, zur Mühle, zum Aussichtspunkt und zu Ost- und Talhäusern; Schnee-Shader statt separater Meshes.
+- **Belege:** src/world/outerPaths.ts und snowTracks.ts.
+
+### 088 · 2026-12-01 14:27 CET · Realismus: Laternen ohne neue Licht- oder Draw-Pässe
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 045b
+- **Ergebnis:** Elf Außenlaternen teilen die vorhandenen Instanzbatches für Pfosten und emissive Leuchtkörper. Keine neuen Schattenlichter.
+- **Belege:** _work/landschaft/Nachher-{Uebersicht,Bach,Weiler}.png; nachher/g1-frontal.png.
+
+### 089 · 2026-12-01 14:45 CET · Realismus: Abnahme der Landschaft und Gegenprobe
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 045b
+- **Ergebnis:** 14 Häuser, ca. 36.644 m² nominaler Laufradius, echte Brückenquerung bis x=-80; Dorf 112 auf Mittel (+11 zum Briefing), GPU auf Mittel 127,9/139,7/132,6 FPS ohne Fehler. Fünf Suiten grün, FX scheitert zunächst am Feuerwerks-Timeout und beim Retry an der 25-Prozent-Flockengrenze (225/900). Übersicht bevorzugt Nachher in beiden Richtungen, Frontal inkonsistent; MiniMax nicht freigeschaltet. Alle eigenen Ports frei.
+- **Belege:** _work/landschaft/{paarvergleich.md,bridge.log,tests.log,fx.log,fx-repeat.log,gpu.log,server-cleanup.log}.

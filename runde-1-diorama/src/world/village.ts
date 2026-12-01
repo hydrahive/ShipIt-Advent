@@ -1,8 +1,12 @@
+import { outerLanterns } from './outerPaths';
+import { outerHouses } from "./outerHouses";
+import { buildBrook } from './brook';
+import { bridgeGround, brookBank, brookX, outerTerrain } from './outerTerrain';
 import { snowTracks } from './snowTracks';
 import { snowRelief } from './snowRelief';
 import * as T from 'three';
 import type { Built, Quality } from '../core/types';
-import { BELL, BIG_TREE, FOREST, GLOBE_CENTER, GLOBE_RADIUS, GROUND_RADIUS, HOUSES,
+import { BELL, BIG_TREE, FOREST, GLOBE_CENTER, GLOBE_RADIUS, GROUND_RADIUS, HAMLETS, HOUSES,
   PLAZA, POND, SLED_HILL, SNOWMAN, STABLE, WALK_RADIUS } from '../config/layout';
 import { FEATURES } from '../config/features';
 import { ball, box, Cutouts, cylinder, felt, part, pose, seed, stamp } from './craft';
@@ -17,18 +21,20 @@ import { villageAtmosphere } from './villageAtmosphere';
 export const villageFog = { color: 0x899fbe, near: 24, far: 167 } as const;
 
 /** Boden in Dorfmetern. Spielpunkte in der Mitte bleiben exakt auf der Nullebene. */
-export function groundHeight(x: number, z: number) {
+function terrainHeight(x: number, z: number) {
   const r = Math.hypot(x, z);
   const d = Math.hypot(x - SLED_HILL.x, z - SLED_HILL.z) / SLED_HILL.radius;
   const hill = Math.max(0, 1 - d * d) ** 2 * SLED_HILL.height;
   const drift = Math.min(1, Math.max(0, (r - (WALK_RADIUS - 6)) / 5)) * (0.25 + 0.19 * Math.sin(x * 0.3 + z * 0.25));
-  return hill + drift;
+  return brookBank(hill + drift + outerTerrain(x, z), x, z);
 }
 
+export function groundHeight(x: number, z: number) { return bridgeGround(terrainHeight(x,z), x,z); }
+
 function terrain(root: T.Group) {
-  // Preserve the village-core tessellation; the empty apron does not need it.
+  // Denser outer rings follow terraces and stream banks without changing the core.
   const coreRadius = Math.min(GROUND_RADIUS, 55), coreRings = Math.ceil(coreRadius / 1.22);
-  const edgeRings = Math.ceil((GROUND_RADIUS - coreRadius) / 4);
+  const edgeRings = Math.ceil((GROUND_RADIUS - coreRadius) / 1.55);
   const rings = coreRings + edgeRings, slices = 96;
   const positions = [0, 0, 0], indices: number[] = [];
   const colors: number[] = [], uv = [0, 0];
@@ -45,7 +51,7 @@ function terrain(root: T.Group) {
       : coreRadius + (k - coreRings) * (GROUND_RADIUS - coreRadius) / edgeRings;
     // Last ring follows the sphere at the actual drift height, not a nominal flat disk.
     if (k === rings) for (let pass = 0; pass < 4; pass++) {
-      const dy = groundHeight(r * Math.cos(a), r * Math.sin(a)) - GLOBE_CENTER.y;
+      const dy = terrainHeight(r * Math.cos(a), r * Math.sin(a)) - GLOBE_CENTER.y;
       r = Math.sqrt(GLOBE_RADIUS ** 2 - dy ** 2);
     }
     const x = r * Math.cos(a), z = r * Math.sin(a);
@@ -62,7 +68,7 @@ function terrain(root: T.Group) {
       contact = Math.max(contact, .28 * (1 - T.MathUtils.smoothstep(2.8, 4.65, wall)));
       bank = Math.max(bank, .18 * Math.exp(-((wall - 3.05) ** 2) / .64) * door);
     }
-    positions.push(x, groundHeight(x, z) + (k === rings ? 0 : bank), z);
+    positions.push(x, terrainHeight(x, z) + (k === rings ? 0 : bank), z);
     uv.push(x / 3.6, -z / 3.6);
     color(1 - contact);
     const p = 1 + (k - 1) * slices + i, q = 1 + (k - 1) * slices + (i + 1) % slices;
@@ -215,6 +221,35 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
     trees.push(pose(x, y, z, a, size));
     colliders.push({ type: 'cylinder', x, z, r: .8 * size, yMin: y, yMax: y + 6.4 * size });
   }
+  const outerTrees: T.Object3D[] = [];
+  for (const [cx, cz, spread, count] of [[-48,-72,17,14], [39,-73,19,16], [65,13,13,11], [-39,78,15,12]]) {
+    for (let i=0;i<count;i++) {
+      const a=i*2.399+cx, r=spread*Math.sqrt((i+.5)/count), x=cx+Math.cos(a)*r, z=cz+Math.sin(a)*r;
+      if (Math.hypot(x,z)>105 || Math.abs(x-brookX(z))<9 || HAMLETS.some(h=>Math.hypot(x-h.x,z-h.z)<8)) continue;
+      const y=groundHeight(x,z), size=.70+rng()*.57;
+      outerTrees.push(pose(x,y,z,a,size));
+      colliders.push({type:'cylinder',x,z,r:.68*size,yMin:y-.12,yMax:y+5.9*size});
+    }
+  }
+  const grove = spruce(6.7,1.98,false,true,true);
+  for (const [name, model] of [['outer-groves',grove.crown],['outer-grove-trunks',grove.trunk]] as const) {
+    const mesh=stamp(model.geometry,model.material,outerTrees);
+    mesh.name=name; mesh.receiveShadow=true; root.add(mesh);
+  }
+  const detail = new Cutouts();
+  for (const [x,z] of [[-80,48],[-72,46],[-58,-48],[63,53],[88,39],[37,62],[-30,-79]]) {
+    const y=groundHeight(x,z), a=rng()*6;
+    detail.add(ball(1).scale(1.6,.83,1.05).rotateY(a),0x6d7787,x,y+.20,z);
+    detail.add(ball(1).scale(1.42,.27,.87).rotateY(a),0xdbe7f3,x,y+.77,z);
+    colliders.push({type:'cylinder',x,z,r:.98,yMin:y-.35,yMax:y+1.02});
+  }
+  for (const h of HAMLETS.filter(h=>h.style==='wood'||h.style==='barn')) {
+    const x=h.x+4.4*h.size,z=h.z-2.6,y=groundHeight(x,z);
+    for (let i=0;i<7;i++) detail.add(cylinder(.16,.19,1.37,7).rotateX(Math.PI/2),i%2?0xa98b6f:0x765a51,
+      x+(i%3)*.31,y+.16+Math.floor(i/3)*.31,z);
+    colliders.push({type:'box',min:[x-.18,y-.15,z-.71],max:[x+.82,y+.93,z+.71]});
+  }
+  detail.finish(root).name='outer-rocks-and-firewood';
   const pine = spruce(6.2, 1.95);
   const forest = stamp(pine.crown.geometry, pine.crown.material, trees);
   const trunks = stamp(pine.trunk.geometry, pine.trunk.material, trees);
@@ -246,6 +281,11 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
       fences.push(pose(x, groundHeight(x, z), z, a));
     }
   }
+  for (const h of HAMLETS) for (let i=0;i<3;i++) {
+    const x=h.x+(i-1)*2.1,z=h.z-4.9*h.size;
+    fences.push(pose(x,groundHeight(x,z),z));
+    colliders.push({type:'box',min:[x-.14,groundHeight(x,z)-.25,z-.15],max:[x+2.25,groundHeight(x,z)+1.55,z+.15]});
+  }
   const fenceMesh = stamp(fenceModel.geometry, fenceModel.material, fences);
   fenceMesh.name = 'fence-instances'; root.add(fenceMesh);
 
@@ -253,12 +293,14 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
     const a = (i + .5) * Math.PI / 4;
     return pose(PLAZA.x + PLAZA.radius * Math.cos(a), 0, PLAZA.z + PLAZA.radius * Math.sin(a), a);
   });
+  for (const [x,z] of outerLanterns) lanterns.push(pose(x, groundHeight(x,z), z));
   const lamp = new Cutouts();
   lamp.add(cylinder(.065, .18, 2.55, 8), 0x526271, 0, 1.275, 0);
   lamp.add(box(.48, .11, .48), 0x514657, 0, 2.44, 0);
   lamp.add(cylinder(0, .42, .32, 4).rotateY(Math.PI / 4), 0xd9e8f4, 0, 3.01, 0);
   const lampModel = lamp.finish(new T.Group());
-  root.add(stamp(lampModel.geometry, lampModel.material, lanterns));
+  const lampPosts = stamp(lampModel.geometry, lampModel.material, lanterns);
+  lampPosts.name = 'village-lamp-posts'; root.add(lampPosts);
   root.add(stamp(box(.36, .44, .36).translate(0, 2.71, 0),
     new T.MeshStandardMaterial({ color: 0xffd49d, emissive: 0xff992f, emissiveIntensity: 1.1 }), lanterns));
 }
@@ -307,10 +349,12 @@ export function buildVillage(q: Quality): Built {
     anchors[`chimney:${h.id}`] = new T.Vector3(h.x, 7, h.z);
     colliders.push({ type: 'cylinder', x: h.x, z: h.z, r: 4, yMin: 0, yMax: h.id === 'chapel' ? 11.4 : 7 });
   }
+  outerHouses(root, anchors, colliders);
+  const updateBrook = buildBrook(root, colliders, terrainHeight);
   scenery(root, colliders);
   villageAtmosphere(root);
   const moon = villageMoon();
   root.add(moon, moon.target, new T.HemisphereLight(0xa6c6ff, 0x726678, .31));
   const snow = snowfall(root, q); snow(0);
-  return { root, anchors, colliders, update: (_dt, t) => snow(t) };
+  return { root, anchors, colliders, update: (_dt, t) => { snow(t); updateBrook(t); } };
 }
