@@ -39,7 +39,7 @@ function terrain(root: T.Group) {
   const positions = [0, 0, 0], indices: number[] = [];
   const colors: number[] = [], uv = [0, 0];
   const rng = seed(77);
-  const white = new T.Color(0xf1f6ff);
+  const white = new T.Color(FEATURES.dorfLook ? 0xf6f5f2 : 0xf1f6ff);
   const color = (ao = 1) => {
     const shade = ao * (.92 + rng() * .08);
     colors.push(white.r * shade, white.g * shade, white.b * shade);
@@ -135,6 +135,26 @@ function terrain(root: T.Group) {
     shader.uniforms.snowMoonDir = { value: moonDirection };
     shader.fragmentShader = 'uniform vec3 snowMoonDir;\n' + shader.fragmentShader;
   };
+  if (FEATURES.dorfLook) {
+    // Keep paving unchanged; replace only the snow contribution to each channel.
+    const legacy = finish.onBeforeCompile;
+    finish.onBeforeCompile = function (shader, renderer) {
+      legacy.call(this, shader, renderer);
+      shader.fragmentShader = shader.fragmentShader
+        .replace('texture2D(map, vMapUv)', `vec4(vec3(.81 + .065 * snowNoise(vMapUv * .67)
+          + .055 * snowNoise(mat2(.8,.6,-.6,.8) * vMapUv * 7.31 + 9.)), 1.)`)
+        .replace('snowNormalSample(normalMap, vNormalMapUv, 1. - dorfMix)', `vec3(.5 + .045 * (snowNoise(vNormalMapUv * 9.17) - .5),
+          .5 + .035 * (snowNoise(vNormalMapUv.yx * 3.71 + 13.) - .5), 1.)`)
+        .replace('return vec3(compact, runner, berm);', 'return vec3(compact, runner, berm) * smoothstep(.22,.65,snowNoise(p * .41 + 24.));')
+        .replace('vec3(.34,.43,.57)', 'vec3(.72,.74,.76)')
+        .replace('1. + trails.z * .37', '1. + trails.z * .12')
+        .replace('roughnessFactor = mix(roughnessFactor, .41, packedSnow * .72);', 'roughnessFactor = mix(.96, roughnessFactor, dorfMix);')
+        .replace('step(.74, snowHash(cell + 95.))', '.35 * step(.975, snowHash(cell + 95.))')
+        .replace('float reliefHeight = snowHeight(vMapUv * 3.6);', 'float reliefHeight = .23 * snowNoise(vMapUv * .53);');
+    };
+    const key = finish.customProgramCacheKey();
+    finish.customProgramCacheKey = () => `${key}/dorfLook-snow`;
+  }
   const ground = part(root, tile, finish);
   ground.name = 'dorf-snow-and-paving'; ground.receiveShadow = true;
   root.add(foundation(positions.slice(-slices * 3)));
