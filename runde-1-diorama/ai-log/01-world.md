@@ -883,3 +883,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Boot soll dem Wasserspiegel folgen; Wald nur lokal ändern
 - **Ergebnis:** Der Kahn neigt sich entsprechend der Bachhöhe. Die Lichtung filtert fertige Instanzen, damit die Setzfolge des übrigen Walds unverändert bleibt. Der Rotor markiert nur Feldbereiche seiner nicht interleavten Attribute für den Upload.
 - **Belege:** src/world/{ambientMotion,village,windmill}.ts
+
+### 128 · 2026-12-01 19:05 CET · N26: Abnahmelauf und Brückenfreiheit
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Vite SSR, Playwright, NVIDIA ANGLE/Vulkan
+- **Prompt/Auftrag:** 065 B4 · Bewegungs- und Budgetnachweis
+- **Ergebnis:** Build und Geometrieprobe grün: zwei Brückendurchfahrten über einen Fahrzyklus, mindestens 0,182 Dorfmeter Luft im 0,05-s-Raster. Der erste Vordergrundlauf kam vor dem Werkzeugtimeout (600 s) nicht an die Sperre; keine Bild- oder Laufzeitwerte aus diesem Versuch.
+- **Belege:** _work/kugelform/065-n26/{sperrlauf,build,physik}.log; tests/tools/n26-*
