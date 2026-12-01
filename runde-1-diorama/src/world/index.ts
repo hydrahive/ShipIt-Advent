@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import type { Built, Quality } from '../core/types';
 import {
-  BIG_TREE, GROUND_RADIUS, HOUSES, INTERIORS, INTERIOR_Y, GLOBE_RADIUS, STABLE, POND, FOREST, SNOWMAN,
+  INTERIORS, INTERIOR_Y, GLOBE_RADIUS,
 } from '../config/layout';
 
 const mat = (color: number, emissive = 0) => new THREE.MeshStandardMaterial({ color, emissive, roughness: 0.9 });
@@ -43,69 +43,8 @@ export function buildGlobe(_q: Quality): Built {
   return { root: glass };
 }
 
-/** Außenwelt des Dorfes (Boden y=0 bis GROUND_RADIUS, Häuser, Baum, Stall, Teich, Wald).
- *  Pflicht-Anker: 'door:<houseId>' (vor der Tür, außen), 'chimney:<houseId>', 'stable', 'sleigh', 'npc:<id>', 'bell', 'tree'. */
-export function buildVillage(_q: Quality): Built {
-  const root = new THREE.Group();
-  root.name = 'village';
-  const anchors: Record<string, THREE.Vector3> = {};
-  const colliders: Built['colliders'] = [];
-
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(GROUND_RADIUS, 64), mat(0xf2f6ff));
-  ground.rotation.x = -Math.PI / 2;
-  root.add(ground);
-
-  const tree = new THREE.Mesh(new THREE.ConeGeometry(4, BIG_TREE.height, 8), mat(0x1f5b33));
-  tree.position.set(BIG_TREE.x, BIG_TREE.height / 2, BIG_TREE.z);
-  root.add(tree);
-  colliders.push({ type: 'cylinder', x: BIG_TREE.x, z: BIG_TREE.z, r: 2.5, yMin: 0, yMax: BIG_TREE.height });
-  anchors.tree = new THREE.Vector3(BIG_TREE.x, 0, BIG_TREE.z);
-
-  for (const h of HOUSES) {
-    const rot = h.rotY ?? Math.atan2(-h.x, -h.z); // Tür (+z lokal) zeigt zum Platz
-    const g = new THREE.Group();
-    g.position.set(h.x, 0, h.z);
-    g.rotation.y = rot;
-    const body = new THREE.Mesh(new THREE.BoxGeometry(6, 4, 6), mat(h.walkable ? 0xc98b5b : 0xa77a5a, 0x110800));
-    body.position.y = 2;
-    const roof = new THREE.Mesh(new THREE.ConeGeometry(5, 3, 4), mat(0xffffff));
-    roof.position.y = 5.5; roof.rotation.y = Math.PI / 4;
-    const door = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2, 0.1), mat(0x5a2d12));
-    door.position.set(0, 1, 3.05);
-    g.add(body, roof, door);
-    root.add(g);
-    const fwd = new THREE.Vector3(Math.sin(rot), 0, Math.cos(rot));
-    anchors[`door:${h.id}`] = new THREE.Vector3(h.x, 0, h.z).addScaledVector(fwd, 4.2);
-    anchors[`chimney:${h.id}`] = new THREE.Vector3(h.x, 7, h.z);
-    colliders.push({ type: 'cylinder', x: h.x, z: h.z, r: 4, yMin: 0, yMax: 7 });
-  }
-
-  const stable = new THREE.Mesh(new THREE.BoxGeometry(8, 4, 6), mat(0x7a4b2a));
-  stable.position.set(STABLE.x, 2, STABLE.z);
-  root.add(stable);
-  anchors.stable = new THREE.Vector3(STABLE.x - 6, 0, STABLE.z);
-  anchors.sleigh = new THREE.Vector3(STABLE.x - 8, 0, STABLE.z + 4);
-  colliders.push({ type: 'box', min: [STABLE.x - 4, 0, STABLE.z - 3], max: [STABLE.x + 4, 4, STABLE.z + 3] });
-
-  const pond = new THREE.Mesh(new THREE.CircleGeometry(POND.radius, 32), mat(0xbfe3ff));
-  pond.rotation.x = -Math.PI / 2; pond.position.set(POND.x, 0.02, POND.z);
-  root.add(pond);
-
-  const treeGeo = new THREE.ConeGeometry(1.5, 5, 6);
-  const forest = new THREE.InstancedMesh(treeGeo, mat(0x24553a), FOREST.count);
-  const m = new THREE.Matrix4();
-  for (let i = 0; i < FOREST.count; i++) {
-    const a = i * 2.399, r = Math.sqrt((i + 0.5) / FOREST.count) * FOREST.radius;
-    const x = FOREST.x + Math.cos(a) * r, z = FOREST.z + Math.sin(a) * r;
-    m.makeTranslation(x, 2.5, z); forest.setMatrixAt(i, m);
-    colliders.push({ type: 'cylinder', x, z, r: 0.8, yMin: 0, yMax: 5 });
-  }
-  root.add(forest);
-
-  anchors['npc:snowman'] = new THREE.Vector3(SNOWMAN.x, 0, SNOWMAN.z);
-  anchors.bell = new THREE.Vector3(5, 0, -3);
-  return { root, anchors, colliders };
-}
+// Außenwelt: Pflicht-Anker und Bodensampling, siehe village.ts.
+export { buildVillage, groundHeight } from './village';
 
 /** Innenräume (gleiche Szene, y = INTERIOR_Y). Pflicht-Anker je Raum: 'inside:<id>' (Spawn hinter der Tür),
  *  'exit:<id>' (Tür innen), plus Interaktionspunkte z. B. 'fireplace:livingroom', 'tree:livingroom', 'oven:bakery'. */
