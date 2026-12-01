@@ -348,3 +348,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Dossier B Nr. 4
 - **Ergebnis:** Instanzierte radiale Decals mit depthWrite=false. Folgen sichtbaren GLB-Figuren und allen Rentieren, aus der Luft ausgeblendet. Keine Änderung an Engine oder Dorflicht. Material-Nahaufnahme 4/10, nächster Hebel Stoffrelief.
 - **Belege:** src/world/figure-contact.ts; _work/realismus/figuren-look/{Material,Schatten}-Nikolaus-nah.png
+
+### 051 · 2026-12-01 04:13 CET · Realismus: Wollrelief für den Nikolausmantel
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, GLSL, analyze_image
+- **Prompt/Auftrag:** 038 · Erster Detailversuch bei unverändertem Modell
+- **Ergebnis:** Prozedurales Relief in Ruhekoordinaten, auf rote Stoffzonen begrenzt und mit Tiefpass gegen Flimmern. Im Spiel von 4/10 auf 6/10; Haut weiterhin glatt. Zweiter Ansatz: gerichteter, schwacher Faserreflex.
+- **Belege:** src/world/figure-motion.ts; _work/realismus/figuren-look/Nachher-Nikolaus-nah.png

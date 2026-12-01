@@ -93,7 +93,7 @@ export function bindFigureMotion(model: T.Group, profile: Profile) {
   const h = new T.Box3().setFromObject(model).getSize(new T.Vector3()).y;
   const motion = new T.Vector4(0, 0, 7, 0), gesture = new T.Vector4(), size = new T.Vector4(h, 0, 0, 0);
   function patch(mat: T.Material, normal: boolean, fur = false) {
-    mat.customProgramCacheKey = () => `figure-n8-${profile}-${normal}-${fur}`;
+    mat.customProgramCacheKey = () => `figure-look-${profile}-${normal}-${fur}`;
     mat.onBeforeCompile = shaderInfo => {
       shaderInfo.uniforms.figureMotion = { value: motion };
       shaderInfo.uniforms.figureGesture = { value: gesture };
@@ -111,6 +111,32 @@ export function bindFigureMotion(model: T.Group, profile: Profile) {
           .replace('#include <map_fragment>', `
             diffuseColor *= mix(texture2D(map, vMapUv), texture2D(map, vFurUV), vFurMix);
           `);
+      }
+      if (normal && profile === 'santa') {
+        // Project cloth in rest space so the grain follows the animated coat.
+        shaderInfo.vertexShader = `varying vec3 vClothRest;\n${shaderInfo.vertexShader}`
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\nvClothRest = position;');
+        shaderInfo.fragmentShader = `varying vec3 vClothRest;
+          float clothHeight(vec3 v) {
+            vec3 q = v * 590.0;
+            return .39 * sin(q.x + q.z + .7 * sin(q.y * .37)) * cos(q.y + .6 * sin(q.z))
+              + .24 * sin(dot(v, vec3(137., 98., 111.))) * cos(dot(v, vec3(-34., 161., 88.)))
+              + .15 * cos(dot(v, vec3(258., -70., 231.)));
+          }\n${shaderInfo.fragmentShader}`.replace('#include <normal_fragment_maps>', `
+          #include <normal_fragment_maps>
+          // Warm red textile only: preserve the sculpted face, beard and boots.
+          float wool = smoothstep(.058, .23, diffuseColor.r - 1.65 * diffuseColor.g)
+            * (1.0 - smoothstep(.14, .23, diffuseColor.g));
+          float height = clothHeight(vClothRest);
+          float footprint = max(length(dFdx(vClothRest)), length(dFdy(vClothRest)));
+          float bandLimit = 1.0 - smoothstep(.003, .012, footprint);
+          vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition);
+          vec3 tangentX = cross(dy, normal), tangentY = cross(normal, dx);
+          float determinant = dot(dx, tangentX);
+          vec3 relief = sign(determinant) * (dFdx(height) * tangentX + dFdy(height) * tangentY);
+          normal = normalize(max(abs(determinant), 1e-8) * normal - relief * (.0011 * bandLimit * wool));
+          diffuseColor.rgb *= 1.0 + wool * bandLimit * height * .16;
+        `);
       }
       if (normal) shaderInfo.vertexShader = shaderInfo.vertexShader.replace('#include <beginnormal_vertex>', /* glsl */`
 #include <beginnormal_vertex>
