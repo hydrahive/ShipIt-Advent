@@ -444,3 +444,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Beide betroffenen Suiten gegen aktuellen Main-Stand mit Fixes laufen lassen.
 - **Ergebnis:** Build und Suiten grün. Exklusive Sperre nach 48 s, Startlast 10,90, Audio Exit 0 und NPC Exit 0. Audio filtert beim Rückflug und öffnet am Schreibtisch; Gespann hält vor NPC, 1,46 m Abstand, und fährt nach Freigabe weiter. Der erste Versuch endete schon beim Warten auf die Sperre.
 - **Belege:** _work/suiten-npc-audio/{build,run,audio,npc}.log
+
+### 062 · 2026-12-01 23:42 CET · Rückflug-Filter unabhängig vom Playwright-Abtastfenster prüfen
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright
+- **Prompt/Auftrag:** Audio-Rückflug nach Touch und Fensterfix prüfen.
+- **Ergebnis:** Der Diagnosebuild startet desk synchron in flyout; gemeinsamer Außenfilter, kein neuer Filter. Ziel 976,7 Hz und effektive 976,7 Hz vor der nächsten Rampe trotz Frame-Lücken bis 0,89 s. Test speichert effektive Min-Frequenz im Browser während flyout statt nur per rAF zu pollen. Kein Spielcode geändert. Audio (980,2 Hz) und NPC grün bei Last 12,03/12,40; nach Ablauf des Aufruflimits e2e/cabin exklusiv grün bei Last 15,13/14,79.
+- **Belege:** _work/audio-rueckflug/{diagnose,run,nachlauf,audio-ingame,npc,e2e-nachlauf,cabin-nachlauf}.log
