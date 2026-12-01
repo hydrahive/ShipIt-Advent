@@ -123,7 +123,7 @@ auf eigenem Branch, eigenem Worktree und mit eigenem Ordner:
 Die Briefings stehen wörtlich in `runde-1-diorama/ai-log/prompts/`.
 Gleichzeitig ging GitHub Pages live.
 
-Nach etwa 30 Minuten waren alle drei zurück. Jeder meldete „unvollständig“, aber aus einem guten Grund: Jeder konnte nur
+Innerhalb von etwa 30 Minuten waren alle drei zurück. Jeder meldete „unvollständig“, aber aus einem guten Grund: Jeder konnte nur
 seinen Teil beweisen, die Abnahme *im Spiel* brauchte die anderen. Der Lead prüfte jede Lieferung an den Belegen, sah sich die
 Screenshots mit einem Bildmodell an (Schreibtisch 8,5/10, Dorf 9/10) und führte die drei Teile zusammen.
 
@@ -134,7 +134,7 @@ eine Landung auf exakt y = 0 erwartete. Auch das war korrigiert und geloggt (der
 Ein zusätzlicher Test misst seitdem den **echten Ton im Spiel**: Vor dem ersten Klick gibt es keinen AudioContext. Nach dem Klick
 spielt Musik, Musik-Button und Taste M schalten stumm.
 
-Ergebnis um ~02:25: **Der komplette Ablauf ist durchspielbar** (Tag `r1-m1`), deutlich vor dem geplanten Termin „Dienstagabend“.
+Ergebnis um 01:55 (Commit `41fb0e3`): **Der komplette Ablauf ist durchspielbar** (Tag `r1-m1`), deutlich vor dem geplanten Termin „Dienstagabend“.
 
 ### Nächster Schritt
 M2: echte Innenräume, Schlitten mit Rentieren, NPC-Figuren (läuft), Dialoge mit Charme, Schneewirbel beim Schütteln,
