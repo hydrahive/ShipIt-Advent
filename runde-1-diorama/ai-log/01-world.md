@@ -792,3 +792,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 055a
 - **Ergebnis:** PMREM speichert kein starkes Feuer mehr im abgeschalteten Zustand, praktische Raumreflexe bleiben gedämpft. Emissive Dorfobjekte nicht außerhalb des erlaubten Dateibereichs geändert.
 - **Belege:** environment.ts; Punkt 5 betrifft die Lichtumgebung, nicht die Miniaturmaterialien.
+
+### 115 · 2026-12-01 17:35 CET · Realismus: Fenster: Nacht und materialisierte Tiefe
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Periodisches Sinus-Produkt durch gedrehtes gefiltertes Rauschen ersetzt; echte Fichtenkronen als Schattenwerfer auf Layer 1, weniger Frost, kleinere Flocken und begrenzte Mondscheibe.
+- **Belege:** window.ts; ein zusätzlicher instanzierter Schattenwerfer.
