@@ -1,25 +1,27 @@
-# Die Schneekugel – Medienpaket v1
+# Die Schneekugel – Medienpaket R2-LOOK
 
-Aufnahme aus dem Spiel (ohne Debug- und HUD-Einblendungen), Qualität **Hoch**.
+Die Tools rendern 20–30 Sekunden und drei saubere PNGs bei 1920×1080. Die eingecheckten v1-Medien bleiben bis zum neuen Lead-Render unverändert.
 
 ```sh
 npm run build
-MEDIA_GPU=vulkan node tests/tools/media-capture.mjs
+S=/absoluter/Workspace-Pfad/shipitgithub/runde-1-diorama/tests/tools/mit-sperre.sh
+# S muss auf das Sperrskript im Hauptrepo zeigen (absoluter Pfad).
+MEDIA_GPU=vulkan timeout 1500 bash "$S" node tests/tools/media-capture.mjs \
+  --dauer 25 --flags cabin:1,transition:1,filmlook:1,dorfLook:1,kugelLeben:1
 node tests/tools/media-verify.mjs
 ```
 
-`MEDIA_GPU=vulkan` nutzt die lokal vorhandene Vulkan-GPU für die Einzelbildsequenz. Das Finale wird auf diesem Backend wegen eines sichtbaren Renderfehlers in einer separaten SwiftShader-Aufnahme (720p, 10 native Bilder/s; auf 1080p und 30 fps gebracht) ersetzt. Ohne die Variable läuft auch der Trailer über SwiftShader; falls nötig sind `MEDIA_WIDTH=1280 MEDIA_FPS=24` möglich. Standbilder bleiben bei 1920×1080. `--stills` und `--trailer` führen die Schritte getrennt aus. `SHIPIT_SCREENSHOTS` legt das Arbeitsverzeichnis für Rohframes, Protokolle und Prüfung fest (Standard: `_work/media/`), `MEDIA_OUT` kann die Ausgabe aus `media/` umlenken. Port: `PROBE_PORT`, standardmäßig `18286`.
+Für einen Worktree `S` direkt auf `<Workspace>/shipitgithub/runde-1-diorama/tests/tools/mit-sperre.sh` setzen. `--nur-screenshots` nutzt keine Videokodierung und darf unter `SHIPIT_LOCK_SHARED=1` laufen. `--trailer` rendert nur das Video. `MEDIA_OUT` ändert die Ausgabe (`media/` ist Standard), `SHIPIT_SCREENSHOTS` das Arbeitsverzeichnis für Rohframes und Logs (`_work/media/`), `PROBE_PORT` den Testport. Die Ausgabe heißt `trailer.mp4` und `screenshot-{1,2,3}.png` (Totale, Glasübertritt, Dorfplatz). Unbekannte Feature-Flags werden ignoriert. Ohne Vulkan läuft das Video über SwiftShader; falls nötig sind `MEDIA_WIDTH=1280 MEDIA_FPS=24` möglich. Standbilder bleiben bei 1920×1080.
 
-| Zeit | Szene |
+| Zeit (25 s, mit Linse) | Einstellung |
 |---|---|
-| 00:00 | Schreibtisch und Titel |
-| 00:08 | Schütteln |
-| 00:14 | Einflug durch die Kugel |
-| 00:18 | Dorfgang und Dorfplatz |
-| 00:26 | Haustür und Wohnstube |
-| 00:36 | Schlittenflug |
-| 00:49 | Finale und Abspann |
+| 0–3 s | Hütten-Totale, langsamer Schwenk |
+| 3–6 s | Kaminfeuer |
+| 6–8 s | Fensterblick mit Schnee |
+| 8–10 s | Kugel schütteln |
+| 10–14,5 s | Einflug durchs Glas |
+| 14,5–18 s | Dorfplatz bei Nacht |
+| 18–21 s | Schlittenflug |
+| 21–25 s | Finale mit Wettbewerbssiegel |
 
-Musik: die vier bereits registrierten Lyria-Spieltracks `desk`, `village`, `sleigh` und `finale` (siehe `CREDITS.md`).
-
-Die Schreibtisch-PNG enthält den Weihnachtsgruß und das Wettbewerbssiegel, aber nicht die Startmenü-Steuerung. Die Trailer-Rohframes lesen absichtlich nur den WebGL-Canvas; der Trailer behält seinen separaten FFmpeg-Titel und Abspann. Die kommittierten Medien bleiben die v1-Vorschau.
+Der Bildtakt ist an `manualClock` gebunden. Ohne Linse dauert der Einflug 3,5 s; die übrigen Shots passen sich der Gesamtdauer an. Die vorhandenen Musikstücke `desk`, `village`, `sleigh`, `finale` (siehe `CREDITS.md`) werden an den Schnitten weich überblendet.

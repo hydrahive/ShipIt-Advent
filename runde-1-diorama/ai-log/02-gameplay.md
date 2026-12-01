@@ -302,3 +302,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Trailer R2-LOOK
 - **Ergebnis:** Vier vorhandene Lyria-Tracks am Wechsel Dorf/Schlitten/Finale mit 0,65 s Überblendung, Schlussfade und Audio auf Framezahl getrimmt. Schlussbild nutzt das vorhandene Wettbewerbssiegel; kein neues Asset.
 - **Belege:** node --check grün; vollständigen Trailer rendert der Lead.
+
+### 044 · 2026-12-01 19:09 CET · Medienprüfung auf R2-LOOK umgestellt
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Trailer R2-LOOK
+- **Ergebnis:** Verifier prüft 20–30 s, H.264 in 1080p, AAC, Synchronität und Größenbudget. Standbildprüfung kann ohne Video laufen. Die Anleitung dokumentiert Schnitt, Sperre und Ausgabepfade.
+- **Belege:** node --check grün.
