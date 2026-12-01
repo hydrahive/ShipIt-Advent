@@ -420,3 +420,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 071: Starttexturen
 - **Ergebnis:** Playwright verzögert lokale Hüttenmaps und prüft beim ersten Frame tatsächliche Bereitschaft, GPU-Backend, Startzeit und Draw Calls. PIL vergleicht dieselben drei Perspektiven gegen den Stand nach einem Rundflug.
 - **Belege:** Erster Fixstand: 5647 ms, 0 fehlende Maps und Pixeldifferenzen 1,95 / 6,00 / 2,93. cabin und e2e grün; finale Eck-Geometrie separat prüfen.
+
+### 061 · 2026-12-02 00:40 CET · 071b: Eckfugen an World zurückgegeben
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 071: Starttexturen
+- **Ergebnis:** Revert von 7ba2106; die Wand-Boden-Fuge bleibt bei Auftrag 072b.
+- **Belege:** Bläulicher Saum: _work/start-texturen/final/start-texturen/start-baum.png.

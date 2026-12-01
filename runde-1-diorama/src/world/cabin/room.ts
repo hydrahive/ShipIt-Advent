@@ -17,11 +17,6 @@ export function cabinRoom(root: T.Group) {
   const cutEnds=new Cutouts(), chink=new Cutouts(), marks=new Cutouts();
   const log=(length:number,r:number)=>timberUV(bevel(length,r*1.93,r*2.18,.026),'x',rng()*4);
   for (const x of [-W,W]) chink.add(box(.14,HEIGHT,FRONT-BACK),0x554435,x,HEIGHT*.5,(FRONT+BACK)*.5);
-  // The rounded log ends meet at the back corners but do not form a seal.
-  // Close the seams behind the logs without covering the real window opening.
-  for (const x of [-W, W]) {
-    chink.add(box(.25, HEIGHT, .16), 0x554435, x, HEIGHT * .5, BACK);
-  }
   for(let k=0;k<16;k++) {
     const y=.074+k*.153, tint=k%4?0x986c49:0x7d613d;
     for (const x of [-W-.086,W+.086]) cutEnds.add(rings(.069).rotateZ(Math.PI/2),tint,x,y,BACK);
