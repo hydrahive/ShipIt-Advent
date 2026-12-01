@@ -281,3 +281,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Hütten-Technik: Startzeit R3
 - **Ergebnis:** Der erste Kaltstart erzeugte Schatten und einen kompletten Farb-/Transmissions-/Post-FX-Pass ohne PMREM und danach erneut mit PMREM. Hütten-Warmup rendert für die Schatten in ein temporäres 1×1-Ziel mit einfacher Materialüberschreibung nur für den Farbdurchlauf. Tiefenmaterialien, Schattenauflösung, Beleuchtungswechsel und normaler Startpfad bleiben erhalten.
 - **Belege:** Typecheck und Build grün. GPU- und Browserabnahme separat unter Sperre.
+
+### 041 · 2026-12-01 19:06 CET · Trailerparameter und Ausgabegrenzen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Trailer R2-LOOK
+- **Ergebnis:** CLI validiert Dauer und Flags; unbekannte Flags werden ignoriert. Screenshots können separat ausgegeben werden, Rohframes erhalten je Lauf ein eigenes Verzeichnis. Renderpfad und Medienprüfung folgen in den nächsten Teilstücken.
+- **Belege:** node --check tests/tools/media-capture.mjs.

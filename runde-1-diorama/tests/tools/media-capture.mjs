@@ -1,9 +1,12 @@
-import { deskShot, roomShot } from './layout-camera.mjs';
-// npm run build && node tests/tools/media-capture.mjs [--stills|--trailer]
+import { parseArgs } from 'node:util';
+import { FEATURES } from '../../src/config/features.ts';
+import { GLOBE_CENTER, GLOBE_RADIUS, DESK_SCALE } from '../../src/config/layout.ts';
+import { deskShot } from './layout-camera.mjs';
+// npm run build && node tests/tools/media-capture.mjs --dauer 25 --flags cabin:1,transition:1
 // PROBE_PORT, SHIPIT_SCREENSHOTS, MEDIA_GPU=vulkan, MEDIA_WIDTH=1280, MEDIA_FPS=24.
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
-import { access, appendFile, mkdir, writeFile } from 'node:fs/promises';
+import { access, appendFile, mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
@@ -13,23 +16,32 @@ const project = fileURLToPath(new URL('../../', import.meta.url));
 const gitDir = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { cwd: project, encoding: 'utf8' }).trim();
 const work = resolve(process.env.SHIPIT_SCREENSHOTS ?? join(dirname(gitDir), '_work', 'media'));
 const media = resolve(process.env.MEDIA_OUT ?? join(project, 'media'));
-const frames = join(work, 'frames');
+const { values } = parseArgs({ options: {
+  dauer: { type: 'string', default: '25' }, flags: { type: 'string', default: '' },
+  'nur-screenshots': { type: 'boolean' }, stills: { type: 'boolean' }, trailer: { type: 'boolean' },
+} });
+const duration = Number(values.dauer);
+const flags = values.flags.split(',').filter(Boolean).filter(entry => {
+  const match = /^(\w+):([01])$/.exec(entry);
+  assert.ok(match, `Ungültiges Flag: ${entry}`);
+  return Object.hasOwn(FEATURES, match[1]);
+}).join(',');
 const port = Number(process.env.PROBE_PORT ?? 18286);
 const url = `http://127.0.0.1:${port}`;
 const fps = Number(process.env.MEDIA_FPS ?? 30);
 const width = Number(process.env.MEDIA_WIDTH ?? 1920);
 const height = width * 9 / 16;
-const frameCount = 60 * fps;
-const repair = process.argv.includes('--repair-finale');
+const frameCount = Math.round(duration * fps);
 const useGpu = process.env.MEDIA_GPU === 'vulkan';
-const stills = !repair && !process.argv.includes('--trailer');
-const trailer = !process.argv.includes('--stills');
-assert.ok([24, 30].includes(fps) && [1280, 1920].includes(width) && port >= 18200);
+const repair = false;
+const trailer = !values['nur-screenshots'] && !values.stills;
+const stills = !values.trailer;
+assert.ok(duration >= 20 && duration <= 30, '--dauer muss zwischen 20 und 30 s liegen');
+assert.ok([24, 30].includes(fps) && [1280, 1920].includes(width) && port >= 18200 && port !== 18104);
 assert.ok(stills || trailer);
-if (trailer && (repair || useGpu)) assert.ok(fps === 30 && width === 1920, 'Hybrid-Aufnahme benötigt 1080p/30 fps');
 await assertPortFree(port);
 await mkdir(work, { recursive: true }); await mkdir(media, { recursive: true });
-if (trailer) await mkdir(frames, { recursive: true });
+const frames = trailer ? await mkdtemp(join(work, 'frames-')) : undefined;
 const log = async text => { console.log(text); await appendFile(join(work, 'progress.log'), `${new Date().toISOString()} ${text}\n`); };
 const errors = [];
 let server, browser, page;
@@ -62,12 +74,11 @@ async function open(w, h) {
     let seed = 0x5ca1e;
     Math.random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
   });
-  await page.goto(`${url}/?debug&manualClock`, { waitUntil: 'networkidle' });
+  await page.goto(`${url}/?debug&manualClock&ff=${encodeURIComponent(flags)}`, { waitUntil: 'networkidle' });
   assert.equal(await page.evaluate(() => window.__SHIPIT__.manualClock), true);
   const select = page.locator('#quality');
   await select.selectOption('high');
-  await page.addStyleTag({ content: `.ship-ui > :not(#christmas-card) { visibility: hidden !important }
-    #christmas-card, .card-lettering { transition: none; animation: none }` });
+  await page.addStyleTag({ content: `.ship-ui > :not(#flash), #christmas-card { visibility: hidden !important }` });
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => {
     const { renderer } = window.__SHIPIT_TUNE__;
@@ -82,7 +93,8 @@ async function open(w, h) {
       render(scene, camera);
     };
   });
-  await page.waitForFunction(() => window.__SHIPIT_SCENE__.getObjectByName('model:santa'));
+  await page.waitForFunction(() => !window.__SHIPIT__.flags.npcs || window.__SHIPIT_SCENE__.getObjectByName('model:santa'));
+  await log(`Flags aktiv: ${JSON.stringify(await page.evaluate(() => window.__SHIPIT__.flags))}`);
 }
 async function advance(n, camera = null) {
   await page.evaluate(({ n, dt, camera }) => {
