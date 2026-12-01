@@ -1,0 +1,4 @@
+# generate_music · model google/lyria-3-clip-preview · 01.12.2026 02:21 · Lead-Probe
+Instrumental arrangement of the public-domain carol "Silent Night" (Stille Nacht, melody by Franz Xaver Gruber, 1818). Warm, intimate, cozy Christmas evening by candlelight: solo felt piano carrying the original melody, soft celesta and music-box accents, gentle string pad, very subtle crackling fireplace ambience. Slow 6/8, about 60 bpm, no vocals, no drums, seamless loopable ending. Faithful to the traditional melody, original arrangement.
+
+# Ergebnis: _work/assets/audio-probe/stille-nacht-lyria-clip.mp3 · 30,77 s · MP3 44,1 kHz stereo 194 kbps · mean −14,3 dB, max −0,0 dB · transcribe_audio: kein Gesang erkannt

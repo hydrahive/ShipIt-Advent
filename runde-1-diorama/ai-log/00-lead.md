@@ -390,3 +390,16 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** wörtlich in `prompts/027-realismus-figuren.md`
 - **Ergebnis:** alle Figuren per Bild → 3D, prozedurale Vertex-Animation
 - **Entscheidung/Notiz:** an `schneekugel-world` (kennt die Figuren-Schnittstellen). Die Datei-Grenze zu `schneekugel-realismus` (Kugel und Schreibtisch) ist im Briefing festgelegt.
+
+### 027 · 2026-12-01 02:21 CET · Machbarkeitsprobe Musik (Lyria) und Auftrag 028 an schneekugel-audio
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** `generate_music` (google/lyria-3-clip-preview), ffmpeg/ffprobe, `transcribe_audio`, `ask_agent`
+- **Prompt/Auftrag:** Probe-Prompt wörtlich in `prompts/028-audio-probe.txt`, Briefing `prompts/028-audio-realismus.md`
+- **Ergebnis:**
+  - Probe „Stille Nacht“: 30,77 s, MP3 44,1 kHz Stereo, 746 KB, mean −14,3 dB / max −0,0 dB
+  - `transcribe_audio` → „Transkript leer“, also kein Gesang (gewollt: instrumental)
+  - Auftrag 028: alle Musik-Tracks als Lyria-Arrangements gemeinfreier Melodien, realistische SFX, Engine lädt Dateien mit Synthese-Fallback
+- **Entscheidung/Notiz:**
+  - Ob die Melodie im Lyria-Arrangement wirklich die gemeinfreie Melodie ist, kann keine Maschine verlässlich prüfen.
+    Deshalb: Prompt nennt die Melodie ausdrücklich, Herkunft im Register, **Hörprüfung durch den Auftraggeber** vor dem Freeze.
+  - Format MP3 128 kbps (läuft in allen Zielbrowsern inkl. Safari), Musik-Budget ≤ 12 MB.
