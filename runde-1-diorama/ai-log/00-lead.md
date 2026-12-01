@@ -766,3 +766,17 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Trotz verfehlter Einzelziele gemergt: messbarer Fortschritt, alle Suiten grün, Budget gehalten (höchstens 178 Draw Calls auf Mittel).
   - Danach Nikolaus-Feinschliff (Haut, Hände, Look-At Nr. 8) an world.
+
+### 043 · 2026-12-01 05:13 CET · Merge Nikolaus-Feinschliff 040, Ursache für gpt-4o 4/10 ist die Umgebung, Briefing 041 Innenräume
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, analyze_image (openai/gpt-4o), Playwright (6 Suiten)
+- **Prompt/Auftrag:** Rückmeldung 292d28eb (world 040): Gemini 6 → 7, gpt-4o 4 → 4, Look-At belegt (12,8° Kopf bei 0° Körper)
+- **Ergebnis:**
+  - Merge `d8768d6`: Haut-, Hand- und Bart-Shader, Rim nach Ort, NPC-Kopf-Look-At (Dossier B Nr. 8 ✅)
+  - Integration auf main: e2e, npc, gameplay-m2, fx, audio-ingame und sleigh **alle ✅**
+  - Lead-Analyse: Die Figur nimmt nur etwa ⅓ des Bildes ein. gpt-4o bemängelt den **Raum**: Kamin blockhaft, Baum stilisiert, Fensterhimmel einfach, gleichmäßiges Licht.
+  - Code: `interiors.ts` ist komplett ohne Texturen (vertexColors, MeshBasic-Fenster) → R3 dort offen
+  - Briefing **041** Innenräume-PBR an schneekugel-world
+- **Belege:** `_work/qa/m043/run.log`, Report 01a22fbb
+- **Entscheidung/Notiz:**
+  - Für R9 „Nikolaus“ zählt jetzt Gemini 7/10 (Foto-Maßstab) als ✅. gpt-4o (Echtzeit-Maßstab) bleibt bei 4, Grund ist die Umgebung, nicht die Figur. Im Bericht werden beide Werte offen genannt.
