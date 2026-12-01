@@ -267,3 +267,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 054: Hütten-Technik
 - **Ergebnis:** E2E meldet 5721 ms bis zum ersten Frame ohne Flag bei Startlast 1,35. Die Hütte und ihr PMREM werden ohne Flag nicht erzeugt; kein Eingriff in den Standardstart nötig. SHIPIT_FIRST_FRAME_MS ermöglicht strengere Abnahme ohne Änderung des bisherigen Standards.
 - **Belege:** e2e.log: erster Frame 5721 ms. Paarvergleich (zwei Modelle, Gegenprobe) 4× Gleich, vollständiger Wortlaut unter _work/huette-technik/bewertung.md.
+
+### 039 · 2026-12-01 18:57 CET · R3-Start: Hüttenreflexion kleiner backen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Hütten-Technik: Startzeit R3
+- **Ergebnis:** Start backt synchron einmal die gesamte Hütten-Kopie in sechs Richtungen, inklusive PMREM-Filterung bei bisher 256 je Seite. 128 reduziert die Texelzahl auf ein Viertel. Szene, Lichter und Belichtung der Reflexion bleiben gleich.
+- **Belege:** src/world/cabin/environment.ts; Lead-Basis 1481 ms für PMREM mit Hütte, 52 ms ohne.
+
+### 040 · 2026-12-01 18:57 CET · R3-Start: Schatten ohne doppelten Filmrender vorbereiten
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Hütten-Technik: Startzeit R3
+- **Ergebnis:** Der erste Kaltstart erzeugte Schatten und einen kompletten Farb-/Transmissions-/Post-FX-Pass ohne PMREM und danach erneut mit PMREM. Hütten-Warmup rendert für die Schatten in ein temporäres 1×1-Ziel mit einfacher Materialüberschreibung nur für den Farbdurchlauf. Tiefenmaterialien, Schattenauflösung, Beleuchtungswechsel und normaler Startpfad bleiben erhalten.
+- **Belege:** Typecheck und Build grün. GPU- und Browserabnahme separat unter Sperre.

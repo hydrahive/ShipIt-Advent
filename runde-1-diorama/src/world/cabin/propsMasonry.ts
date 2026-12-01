@@ -10,9 +10,10 @@ export function masonry(stone: Cutouts, timber: Cutouts, x: number, z: number) {
     points.forEach(([a,b],i)=>{const xx=w*(a+(rng()-.5)*.10), yy=h*(b+(rng()-.5)*.13);if(i)outline.lineTo(xx,yy);else outline.moveTo(xx,yy);});
     outline.closePath();
     const g=new T.ExtrudeGeometry(outline,{depth:d,bevelEnabled:true,bevelSize:.006,bevelThickness:.008,bevelSegments:1,steps:1});
+    g.rotateZ((rng()-.5)*.22);
     const uv=g.attributes.uv, pos=g.attributes.position, u0=rng(),v0=rng();
     for(let i=0;i<uv.count;i++) uv.setXY(i,u0+(pos.getX(i)+.38*pos.getZ(i))*2.2,v0+pos.getY(i)*2.1);
-    const color=new T.Color().setRGB(.72+rng()*.24,.67+rng()*.21,.61+rng()*.19).multiplyScalar(1-soot*.57);
+    const color=new T.Color().setRGB(.72+rng()*.24,.67+rng()*.21,.61+rng()*.19).multiplyScalar(1-soot*.78);
     stone.add(g,color.getHex(),px,y,pz);
   };
   const row=(a:number,b:number,y:number,h:number,depth:number,soot=0)=>{
@@ -28,11 +29,17 @@ export function masonry(stone: Cutouts, timber: Cutouts, x: number, z: number) {
     const y=.16+i*.106;
     row(x-.59,x-.35,y,.105,.28,.09);row(x+.35,x+.59,y,.105,.28,.12);
     for(const s of [-1,1]) {
-      const brick=box(.055,.078,.33);stone.add(brick, i>2?0x56443a:0xaa8268,x+s*.342,y,z-.11);
+      const split=i%2?.052:.12;
+      rock(x+s*.345,y-.011,z-.108,.057,.091,split,.46+i*.05);
+      rock(x+s*.345,y+.012,z-.108+split+.012,.060,.086,.2-split,.35+i*.06);
     }
   }
-  row(x-.59,x+.59,.748,.153,.29,.43);
-  for(let y=.97;y<2.39;){const h=.098+rng()*.084;const w=.47-(y-.96)*.083;row(x-w,x+w,y,h,.105,y<1.17?.20:0);y+=h+.014;}
+  row(x-.59,x+.59,.748,.153,.29,.72);
+  for(let i=0;i<32;i++) {
+    const a=(rng()-.5)*.58,b=rng()*.23;
+    rock(x+a,.117+rng()*.009,z+.075+b,.014+rng()*.041,.007+rng()*.009,.009+rng()*.022,.72);
+  }
+  for(let y=.97;y<2.39;){const h=.098+rng()*.084;const w=.47-(y-.96)*.083, shift=(rng()-.5)*.063;row(x-w+shift,x+w+shift,y,h,.105,.64*Math.exp(-(y-.97)*4.7));y+=h+.014;}
   for(let i=0;i<5;i++) rock(x-.47+i*.235,.108,z+.25,.223,.060,.254,.19);
   timber.add(box(1.27,.14,.40),0x9b6946,x,.861,z+.166);
   return grout;

@@ -71,18 +71,32 @@ try {
   }
 
   const navigationStart = performance.now();
-  await page.goto(url.href, { timeout: 10000 });
+  await page.goto(url.href, { waitUntil: 'commit', timeout: 10000 });
   await wait(() => window.__SHIPIT__?.state() === 'desk' && window.__SHIPIT__.info().render.calls > 0);
   const loadMs = performance.now() - navigationStart;
+  const startInfo = await evaluate(() => ({ cabin: Boolean(window.__SHIPIT__.cabin),
+    timings: performance.getEntriesByType('measure').filter(entry => entry.name.startsWith('shipit:'))
+      .map(entry => [entry.name, Math.round(entry.duration)]) }));
+  console.log('Startmessung', Math.round(loadMs), 'ms', JSON.stringify(startInfo));
   assert.ok(loadMs < Number(process.env.SHIPIT_FIRST_FRAME_MS ?? 10000), `Ladezeit ${Math.round(loadMs)} ms`);
   assert.equal(await evaluate(() => window.__SHIPIT__.go('sleigh')), false, 'Ungültiger Zustandswechsel');
   await station('01', 'schreibtisch', `erster Frame ${Math.round(loadMs)} ms`);
-  const initialCamera = (await snapshot()).camera;
-  await page.mouse.move(900, 20);
-  await wait((start) => {
-    const pos = window.__SHIPIT__.snapshot().camera;
-    return Math.abs(pos[0] - start[0]) > 6 && Math.abs(pos[1] - start[1]) > 3;
-  }, initialCamera);
+  const initial = await snapshot();
+  if (startInfo.cabin) {
+    // The cabin has a fixed eye position and turns only on a drag, not hover.
+    const canvas = await page.locator('canvas').boundingBox();
+    assert.ok(canvas);
+    const x = canvas.x + canvas.width * .49, y = canvas.y + canvas.height * .45;
+    await page.mouse.move(x, y); await page.mouse.down();
+    await page.mouse.move(x + 115, y - 25, { steps: 4 }); await page.mouse.up();
+    await wait(() => Math.abs(window.__SHIPIT__.cabin().yaw) > .3);
+  } else {
+    await page.mouse.move(900, 20);
+    await wait(start => {
+      const pos = window.__SHIPIT__.snapshot().camera;
+      return Math.abs(pos[0] - start[0]) > 6 && Math.abs(pos[1] - start[1]) > 3;
+    }, initial.camera);
+  }
   await page.click('#shake');
   assert.equal(await eventCount('shake'), 1);
   await station('02', 'schuetteln', 'Federwackeln ausgelöst');

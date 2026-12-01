@@ -29,8 +29,8 @@ const cabinShot = (position,target,fov) => ({position:local(position),target:loc
 const onlyDesk = process.argv.includes('--desk-only');
 const shots = {
   'k1-totale': cabinShot([.10,1.31,1.68],[.07,1.02,-.35],55),
-  'k1-kamin': cabinShot([.52,1.13,.97],[.83,.56,-.56],45),
-  'k1-kamin-aus': cabinShot([.52,1.13,.97],[.83,.56,-.56],45),
+  'k1-kamin': cabinShot([.94,1.12,.66],[.82,.48,-.55],49),
+  'k1-kamin-aus': cabinShot([.94,1.12,.66],[.82,.48,-.55],49),
   'k1-fenster': cabinShot([-.44,1.39,-.19],[-.65,1.41,-1.13],58),
   'r9-schreibtisch': deskShot([0,70,260], [0,0,0], 35),
   'r9-kugel-nah': deskShot([0,10,205], [0,-19,0], 47),
@@ -66,7 +66,14 @@ try {
     let seed = 0x348e;
     Math.random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
   });
-  await page.goto(pageUrl.href);
+  // Lead #094: Hütten-Aufnahmen mit manueller Uhr (Hütte R3) + Flag-URL aus main (Linse/Filmlook).
+  const startUrl = new URL(pageUrl);
+  if (cabinShots) startUrl.searchParams.set('manualClock', '');
+  await page.goto(startUrl.href);
+  if (cabinShots) {
+    await page.waitForFunction(() => window.__SHIPIT__?.manualClock);
+    await page.evaluate(() => window.__SHIPIT__.step(.05));
+  }
   await page.waitForFunction(() => window.__SHIPIT__?.info().render.calls > 0);
   await page.selectOption('#quality', 'medium');
   async function setupCamera() {
@@ -87,9 +94,15 @@ try {
     });
   }
   await setupCamera();
+  async function advance(count, draw = true) {
+    await page.evaluate(([n, draw]) => {
+      for (let i=0;i<n;i++) window.__SHIPIT__.step(.05, draw && i===n-1);
+    }, [count, draw]);
+  }
   async function capture(name) {
     await page.evaluate(shot => { window.__R9_SHOT__ = shot; }, shots[name]);
-    await page.evaluate(() => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(ok)))));
+    if (cabinShots) await advance(2);
+    else await page.evaluate(() => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(ok)))));
     const file = join(output, `${name}.png`);
     await page.screenshot({ path: file, scale: 'css' });
     metrics[name] = await page.evaluate(() => window.__SHIPIT__.info().render.calls);
@@ -201,19 +214,25 @@ try {
   else if (cabinShots) {
     for (const name of ['k1-totale','k1-kamin','k1-fenster']) await capture(name);
     if (cabinOn) {
+      await page.evaluate(() => { window.__R9_SHOT__ = null; window.__SHIPIT__.aimCabin('fire'); });
+      await advance(30);
+      await page.screenshot({path:join(output,'k1-sitzplatz-kamin.png')});
       await page.evaluate(() => window.__SHIPIT_CABIN_WORLD__.controls.setFire(false));
-      await page.waitForFunction(() => window.__SHIPIT_CABIN_WORLD__.controls.fireLevel() < .025);
+      await advance(40, false);
+      assert.ok(await page.evaluate(() => window.__SHIPIT_CABIN_WORLD__.controls.fireLevel() < .025));
       await capture('k1-kamin-aus');
       await page.evaluate(() => {
         const c = window.__SHIPIT_CABIN_WORLD__;
         c.controls.setCandle(false); c.controls.setLamp(false);
       });
+      await advance(40, false);
       await page.waitForFunction(() => {
         const c = window.__SHIPIT_CABIN_WORLD__;
         return c.root.getObjectByName('desk-candle-light').intensity < 450;
       });
       await page.evaluate(() => { window.__R9_SHOT__ = null; document.querySelector('#start').click(); });
-      await page.waitForFunction(() => window.__SHIPIT__.state() === 'village');
+      await advance(76);
+      assert.equal(await page.evaluate(() => window.__SHIPIT__.state()), 'village');
       await capture('h5-kuppelblick');
     }
   } else {
