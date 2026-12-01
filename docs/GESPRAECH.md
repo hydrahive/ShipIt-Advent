@@ -86,3 +86,20 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 - Spezialisten angelegt: schneekugel-engine, schneekugel-world, schneekugel-audio. Skill `bereich-schneekugel` mit den Regeln.
 - Aufträge 014–016 parallel vergeben (Briefings wörtlich in `runde-1-diorama/ai-log/prompts/`).
 - Testseite zeigt jetzt den echten Build (`vite preview` auf 18104).
+
+---
+
+## N7 · 2026-12-01 ~02:08 CET · Auftraggeber
+> ja screenshots ins repo, bitte umbenennen
+> derzeigiger stand funktionale alpha, grafisch und ton eher noch davor, wir haben media modelle die wir einsetzen können.
+> glaskugel ist unten leer und es schwebt die flache erde drinnen, bitte schneekugel design auf das maximum anheben auch die fuguren können viel realer aussehen.
+> bitte in richtung photo realismuss.
+> zur not recherche vorgänge starten um physik design und verhalten zu verbessern.
+
+### A7 · Lead-Agent (Zusammenfassung, wird fortgeschrieben)
+- Screenshots umbenannt und nach `runde-1-diorama/docs/ki-nachweis/` übernommen (mit README, Aufnahmezeit, sha256).
+- **Kurswechsel:** Die Bastel-Optik wird durch eine **fotorealistische Richtung** ersetzt.
+  - Erste Bewertung: Der Stand ist eine funktionale Alpha, Grafik und Ton liegen noch davor.
+  - Die Glaskugel ist unten leer, das Dorf schwebt als flache Scheibe darin.
+  - Ziel: Schneekugel-Design auf Maximum, realistische Figuren.
+- Medien-Modelle (Bild, 3D, Musik) werden jetzt gezielt eingesetzt. Recherche zu Physik, Design und Verhalten wird gestartet.
