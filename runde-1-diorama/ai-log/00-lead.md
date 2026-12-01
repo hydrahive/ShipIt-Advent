@@ -2269,3 +2269,29 @@ Format und Regeln: `ai-log/README.md`.
   - Flag `touch` wird automatisch je Gerät aktiv; am Desktop ändert sich nichts
   - Berührt `input.ts`, parallel zum Maus-Auftrag 069 (npc: `cabin-camera.ts`, `player.ts`, `sleigh.ts`), also ohne Dateiüberschneidung
   - Performance auf Mobil (Qualitätsstufe Niedrig automatisch?) prüfe ich nach dem Touch-Ergebnis
+
+### 119 · 2026-12-01 21:52 CET · N32: „öffentlich schalten“ → Kandidaten-Flags auf main vorbereitet, zwei Testerwartungen angepasst
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Nutzer N32: „die aktuelle version kann eigentlich öffentlich geschaltet werden die ist schon gut, die 2 3 macken schaffen wir noch“
+- **Ergebnis:**
+  - `features.ts` (lokal auf main, noch nicht gepusht): `cabin`, `transition`, `filmlook`, `dorfLook`, `kugelLeben` = true (`kugelSchnee` war schon true, `dorfSchnee` false, `touch` false); Build grün, 11 MB
+  - Absicherungslauf `_work/lead-tests/119-live/` mit den neuen Standardwerten:
+    - **gameplay-m2 OK**
+    - **cabin rot:** `'flyin' !== 'village'` nach 72 Ticks
+    - **e2e rot:** Timeout „Schlitten über 15 m“ (`e2e.mjs:177`); bei Last 0,5 reproduziert
+  - **Ursache cabin:** Testerwartung. 72 × 0,05 s = 3,6 s, die Linse fliegt aber 4,5 s (`desk.ts:7`) → `tick(100)`
+  - **Ursache e2e:** Lead-Messung (`schlitten.mjs`), Höhe über 8 s:
+
+    | Umgebung | Flags | Höhe nach 8 s |
+    |---|---|---|
+    | SwiftShader | alle an | 1,0 m |
+    | SwiftShader | `cabin:0` | 5,1 m |
+    | echte GPU (Vulkan) | alle an | 2,5 → **103,5 m**, 60 FPS |
+    | echte GPU (Vulkan) | `cabin:0` | identisch |
+
+    → **kein Spielfehler**: Mit Hütte rendert SwiftShader langsamer, und die Spielzeit (dt-Deckel 0,05) läuft entsprechend langsamer. Wartezeit im Test 10 → 45 s, Begründung im Kommentar.
+  - Lauf 3 (cabin, e2e, sleigh, npc, fx, audio-ingame) mit den angepassten Tests gestartet (PID 3379431)
+- **Entscheidung/Notiz:**
+  - Der Auftraggeber gibt den Stand frei. **Push der Flags erst nach grünem Lauf 3**, weil Pages bei jedem Push live geht
+  - Touch, Maus und Fenster bzw. Baum laufen weiter und kommen danach als Fixes nach (Nutzer: „die 2 3 macken schaffen wir noch“)
+  - Der Inhaltsstopp Mi 13:00 entfällt damit für die Flags; die Endabnahme 16:00 bleibt
