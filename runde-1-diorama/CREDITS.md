@@ -31,6 +31,30 @@ Automatisch erzeugt aus `ai-log/assets.jsonl` (`scripts/credits.py`). Jede Datei
 | `public/textures/dorf/schnee-roughness.webp` | generate_image / scripts/dorf-pbr.py (PIL) / google/gemini-3-pro-image | eigene Erzeugung (KI) | KI-generiert (aus schnee-albedo.webp; roughness abgeleitet) | `23c0454ee560` |
 | `public/textures/realismus/window-winter.webp` | generate_image / ffmpeg / google/gemini-3-pro-image-preview | eigene Erzeugung (KI, Gemini 3 Pro Image) | KI-generiert | `cf07f6475b84` |
 
+## KI-generiert; Google Gemini 3 Pro Image Preview; baker.png, lokal auf neutralen Grund gesetzt als baker-alt.jpg; Job 4f5a78f1-11df-4cff-8b7f-b313cb4587b3
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/models/baker.glb` | image_to_3d / ComfyUI (good) | Eigene Erzeugung (KI), keine Fremdaufnahme | KI-generiert; Google Gemini 3 Pro Image Preview; baker.png, lokal auf neutralen Grund gesetzt als baker-alt.jpg; Job 4f5a78f1-11df-4cff-8b7f-b313cb4587b3 | `7bf582215eff` |
+
+## KI-generiert; Google Gemini 3 Pro Image Preview; singer.png, lokal auf neutralen Grund gesetzt als singer-alt.jpg; Job d9a79aaf-bc45-46fe-9ab5-eb19cc67836b
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/models/singer.glb` | image_to_3d / ComfyUI (good) | Eigene Erzeugung (KI), keine Fremdaufnahme | KI-generiert; Google Gemini 3 Pro Image Preview; singer.png, lokal auf neutralen Grund gesetzt als singer-alt.jpg; Job d9a79aaf-bc45-46fe-9ab5-eb19cc67836b | `0accf393e228` |
+
+## KI-generiert; Google Gemini 3 Pro Image Preview; snowman.png, lokal auf neutralen Grund gesetzt als snowman-alt.jpg; Job 8bab65d1-8cc6-4ef7-b672-c6008d0c7b22
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/models/snowman.glb` | image_to_3d / ComfyUI (good) | Eigene Erzeugung (KI), keine Fremdaufnahme | KI-generiert; Google Gemini 3 Pro Image Preview; snowman.png, lokal auf neutralen Grund gesetzt als snowman-alt.jpg; Job 8bab65d1-8cc6-4ef7-b672-c6008d0c7b22 | `1302d74978aa` |
+
+## KI-generiert; Google Gemini 3 Pro Image Preview; villager.png, lokal auf neutralen Grund gesetzt als villager-alt.jpg; Job b7b9cd99-201e-489a-b909-0e2f12e2a6d0
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/models/villager.glb` | image_to_3d / ComfyUI (good) | Eigene Erzeugung (KI), keine Fremdaufnahme | KI-generiert; Google Gemini 3 Pro Image Preview; villager.png, lokal auf neutralen Grund gesetzt als villager-alt.jpg; Job b7b9cd99-201e-489a-b909-0e2f12e2a6d0 | `32dafe825901` |
+
 ## KI-generiert; Lead-Probe ac002d41-779e-4b30-b182-4e2215cf57f3; Referenz google/gemini-3-pro-image, ai-log/prompts/023-probe-nikolaus.txt
 
 | Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |

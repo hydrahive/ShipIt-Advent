@@ -300,3 +300,30 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 032a Abnahme von Häusern, Schneeboden, Kopfstein und Draw Calls.
 - **Ergebnis:** Dorf auf Augenhöhe 3/10 statt 2/10, Ziel 6 verfehlt. Haus und Platz bestätigen erkennbare Materialien. Dorf 81/128/127, Finale 108/155/155, FX-Spitze 167. Build 15.886.047 Bytes; e2e, gameplay-m2, npc und fx nacheinander Exit 0. Eigene Preview per PID beendet, Port frei. R3 für Häuser/Boden belegt; vollständiges R3 und R5 offen, Bäume/Licht wie vereinbart nicht geändert.
 - **Belege:** 2c1ba3f, 11f4551, ab56616, 1ad1fe9; _work/realismus/dorf/{bildanalyse.md,capture.log,e2e.log,gameplay-m2.log,npc.log,fx.log,texturen.txt,server-cleanup.log}.
+### 036 · 2026-12-01 03:46 CET · Realismus: Start Auftrag 036
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, google/gemini-3-pro-image-preview, image_to_3d
+- **Prompt/Auftrag:** 036 · Vier fehlende Bewohner aus freigestellten Frontbildern rekonstruieren
+- **Ergebnis:** Basis e9315f4. Vier RGBA-Referenzen und Jobs mit 18000 Zieldreiecken. Alte eigene Ports 18248/18249 per PID beendet. Tatsächlicher NPC-Cast enthält noch keinen Dorfbewohner; soll sichtbar eingebunden werden.
+- **Belege:** e774913ef55476fd9c35990479b442ec8b3bb00fcd768ef8a86645d48741b6cf  baker.png;2e1bc0c87c4eeb4f26cd93c2524d23966a359bf5258dbae0eaaf01b073e740cf  singer.png;668d443a9487c34c3148ec71072ccc36b1a07d65f49ac109bab73c6640802187  snowman.png;0b8059c14f1fd5884cbfe4ac35f1727dee7de649be4beadaadc29295cdde747d  villager.png;
+
+### 037 · 2026-12-01 03:56 CET · Realismus: Fortsetzung 036b und Chor-GLB
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, ComfyUI, analyze_image
+- **Prompt/Auftrag:** 036b · WIP sichern, Originalmodelle sichten und brauchbare einbinden
+- **Ergebnis:** Sängerin ALT im Probe-Render vollständig; Standardoutput (858 Dreiecke) fragmentiert. Bäckerin und Dorfbewohner sichtbar fragmentiert; je ein erlaubter Alt-Neuversuch auf neutralem Grund. Schneemann ALT weiterhin fraglich, trotz intakter Silhouette. Kein zusätzlicher Chor-Job.
+- **Belege:** _work/realismus/bewohner/*probe*.png; singer.glb 163808 Byte / 19908 Dreiecke
+
+### 038 · 2026-12-01 03:58 CET · Realismus: Vier Bewohner-GLBs und abnehmbare Nase
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, ComfyUI (good), Three.js, analyze_image
+- **Prompt/Auftrag:** 036b · Vollständige Rekonstruktionen statt beschädigter Erstmodelle ausliefern
+- **Ergebnis:** Bäckerin, Dorfbewohner und Sängerin in den neutral hinterlegten Varianten; Schneemann ALT zeigt erkennbaren Körper und im Dorf keine fliegenden Fragmente, Nahansicht mit unruhiger Oberfläche. Dorfbewohner ist Joris visuelle Variante im bestehenden Chor; keine zusätzliche Figur, kein Eingriff in Dialogverhalten. Karotte folgt separatem starren Pivot und bleibt abschaltbar. Credits neu erzeugt.
+- **Belege:** public/models/{baker,snowman,singer,villager}.glb; _work/realismus/bewohner/
+
+### 039 · 2026-12-01 04:04 CET · Realismus: Bewohnerabnahme 036b
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, analyze_image
+- **Prompt/Auftrag:** 036b · Vier GLBs im Dorf, Bildanalyse und Regression; 8fb8131, 4a0213b, 04dea09
+- **Ergebnis:** Alle vier Modelle im echten Dorf sichtbar; Chor zweimal Sängerin und Jori als Dorfbewohner. Bildanalyse (Figur allein): Bäckerin 6/10, Sängerin 6/10, Schneemann 7/10, Dorfbewohner 7/10. Gesicht/Oberfläche des Schneemanns in sehr nahen Proben unruhig, im Spiel ohne fliegende Fragmente; menschliche Figuren etwas glatter als der Nikolaus. Nase vor Quest unsichtbar und Karottenquest erfolgreich. e2e/npc/fx Exit 0, Startlast 10,94/5,90/8,09; Dorf 40/80/79 Calls; Build 7300489 Byte. Eigener Vite per PID beendet, Port 18254 frei; Lead-Port 18104 unverändert.
+- **Belege:** _work/realismus/bewohner/{Baeckerin,Saengerin,Schneemann,Dorfbewohner}.png und {screenshots,e2e,npc,fx}-final.log; npm run typecheck && npm run build

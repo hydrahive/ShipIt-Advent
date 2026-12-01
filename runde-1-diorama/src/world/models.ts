@@ -7,6 +7,10 @@ type ModelSpec = { height: number; yaw?: number; centerX?: number; centerZ?: num
 const specs = {
   santa: { height: 1.8 }, // Lead #032: Modell v2 (nikolaus-front, 29 774 Dreiecke, ohne Sack); Sack-Abtrennung galt nur für v1
   elf: { height: 1.62 },
+  singer: { height: 1.77 },
+  villager: { height: 1.79 },
+  baker: { height: 1.75 },
+  snowman: { height: 1.85 },
   'child-b': { height: 1.38 },
   reindeer: { height: 2.46, yaw: -Math.PI / 2, largestComponent: true },
 } satisfies Record<string, ModelSpec>;
