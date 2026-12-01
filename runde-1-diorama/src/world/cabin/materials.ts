@@ -22,6 +22,14 @@ function grain(wool:boolean) {
   return map;
 }
 
-export function cabinStone() { return new T.MeshStandardMaterial({vertexColors:true,roughness:.92,bumpMap:grain(false),bumpScale:.044}); }
+export function cabinStone() {
+  const loader=new T.TextureLoader();
+  const get=(name:string,space:T.ColorSpace=T.NoColorSpace)=>{
+    const t=loader.load(`${import.meta.env.BASE_URL}textures/innen/stein-${name}.webp`);
+    t.colorSpace=space;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t;
+  };
+  return new T.MeshStandardMaterial({vertexColors:true,map:get('albedo',T.SRGBColorSpace),normalMap:get('normal'),
+    roughnessMap:get('roughness'),roughness:1,normalScale:new T.Vector2(.80,.80)});
+}
 export function cabinWool() { return new T.MeshPhysicalMaterial({vertexColors:true,side:T.DoubleSide,roughness:.96,
   sheen:.58,sheenRoughness:.84,sheenColor:new T.Color(0xad7763),bumpMap:grain(true),bumpScale:.012}); }

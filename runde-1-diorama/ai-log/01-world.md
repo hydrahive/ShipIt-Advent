@@ -681,3 +681,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 051
 - **Ergebnis:** Flag cabin aus; per ff=cabin:1 realer Aufbau, Debug-Controls erreichbar. Hütte liefert eigene PMREM-Szene; #050-Schattenreihenfolge bleibt. Unbenutzter Dorf-Mondschatten am Hütten-Schreibtisch aus, K1-Totale 208 Calls. K1 vorher/nachher und Kamin aus erfasst.
 - **Belege:** _work/almhuette/{vorher,nachher}/; src/core/app.ts; tests/tools/r9-shots.mjs.
+
+### 099 · 2026-12-01 16:38 CET · R2-LOOK: Gebrochenes Natursteinmauerwerk
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 053b Schritt 1; Basis 511075c und unabhängige Kritik Runde 1
+- **Ergebnis:** Unregelmäßige polygonale Steine mit Fase, eigener UV-Streuung, tiefen Mörtelfugen, Feuerraumseiten aus Schamotte, Rußfarben und schwerem Sims. Vorhandener registrierter Stein-PBR-Satz statt neuer Medien. firePose und Trefferobjekte bleiben.
+- **Belege:** src/world/cabin/{propsMasonry,room,materials}.ts

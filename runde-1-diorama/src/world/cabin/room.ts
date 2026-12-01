@@ -1,6 +1,7 @@
 import { cabinTimber, cabinStone, cabinWool } from './materials';
 import * as T from 'three';
 import { ball, box, Cutouts, cylinder, part, seed } from '../craft';
+import { masonry } from './propsMasonry';
 import { spruce } from '../spruce';
 
 export const windowPose = { x: -.65, y: 1.32, z: -1.02, w: 1.06, h: .83 };
@@ -37,18 +38,7 @@ export function cabinRoom(root: T.Group) {
   wood.add(box(1.31,.069,.29),0xb99163,windowPose.x,.86,BACK+.145);
 
   const fx=firePose.x, fz=-.76;
-  stone.add(box(1.16,.11,.73),0x716966,fx,.057,fz+.19);
-  stone.add(box(.80,.64,.14),0x2d2726,fx,.38,fz-.13);
-  for(let row=0;row<14;row++) {
-    const y=.18+row*.151;
-    for(let i=0;i<5;i++) {
-      if(row<4 && i>0 && i<4) continue;
-      const x=fx+(i-2)*(.19-row*.004)+(row%2-.5)*.045;
-      stone.add(ball(1).scale(.126-row*.002,.092,.13).rotateY(rng()*2),[0x989087,0x7d7772,0xa69a8b,0x6a6865][(row+i)%4],x,y,fz+(row<4?.17:.018));
-    }
-  }
-  for (const side of [-1,1]) for(let row=0;row<4;row++) stone.add(ball(1).scale(.12,.096,.258),0x77706a,fx+side*.366,.20+row*.149,fz+.025);
-  wood.add(box(1.15,.095,.34),0xa16f47,fx,.85,fz+.13);
+  masonry(stone,wood,fx,fz).finish(root).name='cabin-mortar';
   for (let i=0;i<3;i++) {
     const x=fx-.32+i*.29, c=i===1?0x5c6649:0x9a3540;
     upholstery.add(ball(1).scale(.064,.151,.031),c,x,.669,fz+.31);
