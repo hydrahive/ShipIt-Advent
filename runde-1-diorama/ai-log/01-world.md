@@ -688,3 +688,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 053b Schritt 1; Basis 511075c und unabhängige Kritik Runde 1
 - **Ergebnis:** Unregelmäßige polygonale Steine mit Fase, eigener UV-Streuung, tiefen Mörtelfugen, Feuerraumseiten aus Schamotte, Rußfarben und schwerem Sims. Vorhandener registrierter Stein-PBR-Satz statt neuer Medien. firePose und Trefferobjekte bleiben.
 - **Belege:** src/world/cabin/{propsMasonry,room,materials}.ts
+
+### 100 · 2026-12-01 16:39 CET · R2-LOOK: Bohlen, Dielen und Tischholz
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 053b Schritt 2
+- **Ergebnis:** Gefaste Blockbohlen mit Lehmhinterleger, Rissen und Stirnholz. Dielen gestaffelt und im Laufbereich heller abgenutzt. Tisch im Hüttenpfad mit gefasten Längsplanken und feinen Gebrauchsspuren.
+- **Belege:** src/world/cabin/{propsWood,room,materials}.ts; src/world/desk.ts

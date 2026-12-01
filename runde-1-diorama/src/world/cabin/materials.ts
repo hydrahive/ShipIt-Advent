@@ -33,3 +33,15 @@ export function cabinStone() {
 }
 export function cabinWool() { return new T.MeshPhysicalMaterial({vertexColors:true,side:T.DoubleSide,roughness:.96,
   sheen:.58,sheenRoughness:.84,sheenColor:new T.Color(0xad7763),bumpMap:grain(true),bumpScale:.012}); }
+
+// Actual end sections have radial growth rings instead of longitudinal UVs.
+export function cabinEndGrain() {
+  const n=96, pixels=new Uint8Array(n*n);
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++) {
+    const a=(x-n*.46)/n,b=(y-n*.53)/n,r=Math.hypot(a,b), angle=Math.atan2(b,a);
+    pixels[y*n+x]=Math.round(174+22*Math.sin(240*r+Math.sin(angle*5)*.9+Math.sin(r*57)*.83));
+  }
+  const bump=new T.DataTexture(pixels,n,n,T.RedFormat);
+  bump.magFilter=T.LinearFilter;bump.minFilter=T.LinearMipmapLinearFilter;bump.generateMipmaps=true;bump.needsUpdate=true;
+  return new T.MeshStandardMaterial({vertexColors:true,bumpMap:bump,bumpScale:.0018,roughness:.82});
+}

@@ -1,6 +1,7 @@
-import { cabinTimber, cabinStone, cabinWool } from './materials';
+import { cabinTimber, cabinStone, cabinWool, cabinEndGrain } from './materials';
 import * as T from 'three';
 import { ball, box, Cutouts, cylinder, part, seed } from '../craft';
+import { bevel, rings, timberUV } from './propsWood';
 import { masonry } from './propsMasonry';
 import { spruce } from '../spruce';
 
@@ -12,7 +13,15 @@ const W=2.5, FRONT=2.75, BACK=windowPose.z, HEIGHT=2.43;
 export function cabinRoom(root: T.Group) {
   const rng=seed(512), wood=new Cutouts(), stone=new Cutouts(), upholstery=new Cutouts(), decor=new Cutouts();
   const timber=()=>[0xc39c73,0xb48c68,0xb79070,0xd0a780][Math.floor(rng()*4)];
-  const log=(length:number,r:number)=>cylinder(r*.99,r,length,9).rotateZ(Math.PI/2);
+  const cutEnds=new Cutouts(), chink=new Cutouts(), marks=new Cutouts();
+  const log=(length:number,r:number)=>timberUV(bevel(length,r*1.93,r*2.18,.026),'x',rng()*4);
+  for (const x of [-W,W]) chink.add(box(.14,HEIGHT,FRONT-BACK),0x554435,x,HEIGHT*.5,(FRONT+BACK)*.5);
+  for(let k=0;k<16;k++) {
+    const y=.074+k*.153, tint=k%4?0x986c49:0x7d613d;
+    for (const x of [-W-.086,W+.086]) cutEnds.add(rings(.069).rotateZ(Math.PI/2),tint,x,y,BACK);
+    const x=-2.34+rng()*4.7;
+    for(let i=0;i<2;i++) marks.add(box(.065+rng()*.16,.004,.002).rotateZ((rng()-.5)*.09),0x39271f,x+i*.122,y+.026,BACK+.09);
+  }
   for(let i=0;i<16;i++) {
     const y=.074+i*.153, r=.076+rng()*.012;
     if (y>windowPose.y-windowPose.h/2-.05 && y<windowPose.y+windowPose.h/2+.05) {
@@ -23,11 +32,20 @@ export function cabinRoom(root: T.Group) {
     wood.add(log(5.15,r),timber(),0,y,FRONT);
     for (const x of [-W,W]) wood.add(log(FRONT-BACK+.22,r).rotateY(Math.PI/2),timber(),x,y,(FRONT+BACK)/2);
   }
-  for(let j=0;j<21;j++) {
-    const x=(j-10)*.24;
-    wood.add(box(.238,.045,FRONT-BACK),timber(),x,-.024,(FRONT+BACK)/2);
-    wood.add(box(.238,.058,FRONT-BACK),timber(),x,HEIGHT,(FRONT+BACK)/2);
+  let edge=-W;
+  while (edge<W-.04) {
+    const width=Math.min(W-edge,.17+rng()*.16), x=edge+width*.5;
+    const split=BACK+.76+rng()*2.2;
+    for(const [a,b] of [[BACK,split],[split,FRONT]]) {
+      const color=Math.abs(x-.30)<.52?[0xc3a17e,0xb99772][Math.floor(rng()*2)]:timber();
+      wood.add(timberUV(bevel(width-.004,.045,b-a-.007,.006),'z',rng()*4),color,x,-.024,(a+b)*.5);
+    }
+    wood.add(timberUV(box(width-.004,.058,FRONT-BACK),'z',rng()*4),timber(),x,HEIGHT,(FRONT+BACK)*.5);
+    edge+=width;
   }
+  chink.finish(root).name='cabin-clay-chinking';
+  marks.finish(root).name='cabin-timber-splits';
+  const endGrain=cabinEndGrain(); cutEnds.finish(root,endGrain).name='cabin-beam-ends';
   for (const z of [-.80,-.12,.62,1.36,2.1,2.68]) wood.add(box(5,.16,.17),0xa67958,0,HEIGHT-.105,z);
   for (const x of [-1.23,-.08]) {
     wood.add(box(.092,.99,.14),0x926a48,x,windowPose.y,BACK+.076);
@@ -81,9 +99,6 @@ export function cabinRoom(root: T.Group) {
     if(i%3===0) bulbs.add(ball(.012),0xffcf84,x,.896,fz+.29);
   }
   const woodMesh=wood.finish(root,cabinTimber()); woodMesh.name='cabin-timber';
-  const { position, uv } = woodMesh.geometry.attributes;
-  for (let i=0;i<uv.count;i++) uv.setXY(i, uv.getX(i) + Math.floor(position.getY(i)*6.54)*.391,
-    uv.getY(i) + Math.floor(position.getX(i)*4.17)*.283);
   const stoneMesh=stone.finish(root,cabinStone()); stoneMesh.name='cabin-masonry';
   const clothMesh=upholstery.finish(root,cabinWool()); clothMesh.name='cabin-textiles';
   const trim=decor.finish(root); trim.name='cabin-books-and-garland';

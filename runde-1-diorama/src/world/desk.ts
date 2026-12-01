@@ -1,3 +1,4 @@
+import { bevel, timberUV } from './cabin/propsWood';
 import * as T from 'three';
 import { DESK_SCALE, GLOBE_RADIUS } from '../config/layout';
 import type { Built, Quality } from '../core/types';
@@ -124,14 +125,23 @@ function contact(material: T.MeshStandardMaterial, clock: { value: number }, tim
 function table(root: T.Group, clock: { value: number }, physical = false) {
   const wood = new Cutouts();
   for (let i = 0; i < 7; i++) {
-    const plank = box(1.6, .05, .1135), uv = plank.attributes.uv;
-    for (let j = 0; j < uv.count; j++) uv.setY(j, uv.getY(j) * .17 + i * .30);
+    const plank = physical ? timberUV(bevel(1.6,.05,.1134,.006),'x',i*.43) : box(1.6,.05,.1135);
+    const uv = plank.attributes.uv;
+    if (!physical) for (let j = 0; j < uv.count; j++) uv.setY(j, uv.getY(j) * .17 + i * .30);
     wood.add(plank, [0xffffff, 0xf1dfd1, 0xfff0e2][i % 3], 0, TABLE - .025, (i - 3) * .114);
   }
   wood.add(box(1.57, .07, .037), 0xead8ca, 0, .701, .365);
   for (const x of [-.70, .70]) for (const z of [-.325, .325]) wood.add(box(.064, .72, .065), 0xffe6d3, x, .36, z);
   const finish = walnut(1.15, 1, false); finish.vertexColors = true; finish.normalScale.set(.62,.54);
   wood.finish(root, physical ? finish : contact(finish, clock, true)).receiveShadow = true;
+  if (physical) {
+    const wear=new Cutouts(), rng=seed(456);
+    for(let j=0;j<26;j++) {
+      const x=-.74+rng()*1.48,z=.30+rng()*.06;
+      wear.add(box(.012+rng()*.057,.00035,.00068).rotateY((rng()-.5)*.49),[0x956447,0xa77b54,0x684732][j%3],x,TABLE+.0007,z);
+    }
+    wear.finish(root).name='cabin-table-wear';
+  }
   const linen = new Cutouts();
   linen.add(box(.43, .003, .63), 0x694052, -.012, TABLE + .0015, .058);
   for (const x of [-.207, .183]) {
