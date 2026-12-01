@@ -113,3 +113,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 026 / R1 R2 · Nussholz-PBR, sphärischer Sitz, gravierte Titelplakette
 - **Ergebnis:** LatheGeometry mit gerundetem Lackprofil und negativer Kugelmulde, Messingkante und gebogener Plakette mit Canvas-Albedo/Bump. KI-Albedo gedreht, Normal/Roughness aus lokaler Luminanz abgeleitet; drei WebP-Maps registriert.
 - **Belege:** src/world/{desk,walnut}.ts; public/textures/realismus/walnut-*.webp; ai-log/assets.jsonl; Rohbild _work/assets/realismus/walnut.jpeg.
+
+### 017 · 2026-12-01 02:18 CET · Realismus: Flüssigkeitsglas und HDR-Reflexionen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js PMREM
+- **Prompt/Auftrag:** 026 / R2 R5 · klare Flüssigkeit, Fresnel, Reflexe, AgX
+- **Ergebnis:** Ein transmissives Material mit Glas-Fresnel (IOR 1,5), effektiver kurzer Brechungsstrecke und schwacher blaugrüner Absorption statt zwei verschachtelter transmissiver Meshes (Three.js sähe die innere Schicht im Transmission-Target nicht). HDR-Studie mit Fensterscheiben, Lampe, Kerze und weichem Bounce; keine Fremdaufnahme. Low und Innenkamera fahren ohne Transmissionspass.
+- **Belege:** src/world/{globe,studyEnvironment}.ts; src/core/app.ts Renderer/Umgebung; npm run typecheck.

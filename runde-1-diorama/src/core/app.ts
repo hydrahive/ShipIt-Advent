@@ -1,4 +1,5 @@
-import { Color, DirectionalLight, Group, HemisphereLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
+import { studyEnvironment } from '../world/studyEnvironment';
+import { AgXToneMapping, SRGBColorSpace, Color, DirectionalLight, Group, HemisphereLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
 import { createAudio } from '../audio';
 import { applyFeatureOverrides, FEATURES } from '../config/features';
 import * as layout from '../config/layout';
@@ -24,8 +25,13 @@ export function createApp(parent: HTMLElement) {
   applyFeatureOverrides();
   const events = createEvents(), state = createState(events);
   const renderer = new WebGLRenderer({ antialias: true });
+  renderer.toneMapping = AgXToneMapping;
+  renderer.toneMappingExposure = .92;
+  renderer.outputColorSpace = SRGBColorSpace;
   parent.append(renderer.domElement);
   const scene = new Scene(); scene.background = new Color(0x0b1424);
+  scene.environment = studyEnvironment(renderer);
+  scene.environmentIntensity = .66;
   const camera = new PerspectiveCamera(layout.DESK_CAMERA.fov, innerWidth / innerHeight, 1.3, 3200);
   camera.position.copy(layout.DESK_CAMERA.position);
   const deskRoot = new Group(), villageRoot = new Group(), interiorsRoot = new Group();
