@@ -2117,3 +2117,23 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Die Diagnose mit gezielter Frage nach Ursachenklassen war ergiebiger als drei Licht-Runden. **Lehre:** erst Ursache klassifizieren, dann am Licht drehen.
   - Bei ≥ 5 Figurenlicht und ohne Verschlechterung bei Fenstern und Film wird `figuren-aussen` gemergt. Sonst nur der Material-Fix ohne die Nacht-PMREM, falls die Fenster-Note durch die PMREM sank.
+
+### 110 · 2026-12-01 20:10 CET · N27 Gespann, Arm und Ausweichen ✅ gemergt; Figurenlicht 3 → 5 gemergt
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 255f4d44 (schneekugel-npc); Lead-Bildlauf 109
+- **Ergebnis:**
+  - **Gespann, Arm, Ausweichen (067):**
+    - `2c3af7a`: Kutsche −90° (`models.ts:18`, GLB entlang X), Rentiere und Stränge vorn (`villageLife.ts:143–170`)
+    - `750d2c1`: Arme beim Gehen in Ruhepose (`figure-motion.ts:58–107`). Ursache: Die breite Schultermaske verformte angewinkelte Arme.
+    - `8b279b4`: Korridor ±35°, 2,5 m; das Gespann hält 1,46 m vor Frostbert und fährt danach weiter
+    - gpt-5: Gespann seitlich **10**, vorn **9**; gehende NPCs 2/10 („arms stiff, little swing“), aber **kein gehobener Arm mehr**
+    - npc, gameplay-m2 und e2e grün
+    - **Gemergt** `9b78b19` — wirkt **ohne Flag**, also sofort online
+  - **Figurenlicht** (`r1/realismus/figuren-aussen` + Lead-Fix `91959bc`), Lead 109, Bilder mit `dorfLook:1`:
+    - `r9-dorf`: Fenster **7**, Laternen 6, **Figuren 5** (vorher 3), Erdung **7**, Film 5. Vergleich zu realismus nachher: 5/6/3/6/4
+    - `r9-nikolaus`: Licht 8, Stoff 6 („warm back/rim light from the fireplace well motivated“)
+    - **Gemergt** `af61684`, Build grün, `dorfLook` weiter aus
+  - Worktrees gespann, figuren-aussen, dorf-gesamt entfernt; Testseite auf main
+- **Entscheidung/Notiz:**
+  - **`dorfLook` vorläufig AN** für Mi 13:00: Figuren 3 → 5, Fenster 7, Erdung 7, Laternen 6, keine Kosten; alle Gründe aus #105 sind ausgeräumt
+  - Armschwung (2/10) bleibt bekannt: steife, aber neutrale Haltung ist besser als ein gehobener Arm. Kein weiterer Auftrag, die Zeit geht an die Figuren-Texturen (068).
