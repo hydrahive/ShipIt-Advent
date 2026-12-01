@@ -70,7 +70,9 @@ try {
   await page.click('#start'); await evalPage(() => window.__SHIPIT__.skipFlyin()); await state('village');
   assert.match(await page.locator('#counters').textContent(), /Sterne 0\/12/);
 
-  await teleport(0, 27); await aim(0, -65);
+  // Erhalte die bisherigen Wurfwinkel trotz geringerer Dorf-Empfindlichkeit.
+  const playerTurn = .0018, previousPlayerTurn = .0025;
+  await teleport(0, 27); await aim(0, -65 * previousPlayerTurn / playerTurn);
   // Capture the arc and the short-lived spray on animation frames, independently of screenshot latency.
   await evalPage(() => {
     window.__snowCheck = { heights: [], spray: 0 };
@@ -94,7 +96,7 @@ try {
   await teleport(elf[0] * (1 - offset), elf[2] * (1 - offset));
   const { position: [throwX, , throwZ], yaw } = await snapshot();
   const targetYaw = Math.atan2(throwX - elf[0], throwZ - elf[2]);
-  await aim((yaw - targetYaw) / .0025, 45);
+  await aim((yaw - targetYaw) / playerTurn, 45 * previousPlayerTurn / playerTurn);
   await press('f'); await waitEvents('snowball:hit', 2);
   assert.equal((await events('snowball:hit'))[1].targetId, 'npc:elf');
   if (process.env.SHIPIT_NPC_REACTION === '1') {
@@ -105,7 +107,7 @@ try {
 
   async function coast(x, z) {
     await teleport(x, z);
-    await aim((await snapshot()).yaw / .0025);
+    await aim((await snapshot()).yaw / playerTurn);
     await page.keyboard.down('w');
     try { await wait((z) => window.__SHIPIT__.snapshot().position[2] < z - 2, z); }
     finally { await page.keyboard.up('w'); }

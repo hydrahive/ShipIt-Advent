@@ -147,3 +147,17 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/069-huette-fenster-baum-maus.md, Punkt 3
 - **Ergebnis:** N30: Pointer-Lock-Yaw und -Pitch mit 0,0018 statt 0,0025 rad/px. Der Schlitten bleibt bei seiner eigenen Steuerung mit begrenztem Yaw und gedämpftem Pitch; kein optionaler Menüregler.
 - **Belege:** src/gameplay/player.ts; src/gameplay/sleigh.ts:60–73 unverändert
+
+### 022 · 2026-12-01 21:20 CET · test(r1): Neue Drehwinkel und Sitzdämpfung prüfen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/069-huette-fenster-baum-maus.md, Punkt 3
+- **Ergebnis:** Sitztests prüfen Winkel und Nachführung pro Tick. E2E prüft die reduzierten Winkel; M2 erhält seine Wurf- und Fahrtwinkel mit der neuen Umrechnung. Schlittenerwartungen bleiben unverändert.
+- **Belege:** tests/{cabin,e2e,gameplay-m2,sleigh}.mjs; npm run typecheck und npm run build
+
+### 023 · 2026-12-01 21:34 CET · N30: Vier Browserprüfungen grün
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Playwright
+- **Prompt/Auftrag:** 069 Punkt 3, ruhigeres Drehen
+- **Ergebnis:** Die E2E-Sitzprüfung misst relativ zur tatsächlichen Ruherichtung. Danach benötigte SwiftShader im Hüttenlauf mehr Wanduhrzeit für denselben Steigflug; nur das Wartebudget wurde erhöht. Nachprüfungen einzeln unter Sperre; keine Änderung an der Schlittensteuerung.
+- **Belege:** _work/npc/maus/{suiten,e2e,cabin,gameplay-m2,sleigh,build}.log; Startlast 0.29/13.75/5.56/11.06

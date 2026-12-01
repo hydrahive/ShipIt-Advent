@@ -50,6 +50,7 @@ try {
   assert.ok(Math.abs(initial.camera[1] - breathing.camera[1]) > 1.5 && Math.abs(initial.camera[1] - breathing.camera[1]) <= 4.8);
   assert.equal(initial.lock, false);
   let totalTurn = 0;
+  // 810 px × 0,0028 ergeben −2,268 rad; drei Drags bleiben ein Vollkreis-Test.
   for (let i = 0; i < 3; i++) {
     const from = (await cabin()).yaw;
     await page.mouse.move(90, 310); await page.mouse.down();
@@ -58,29 +59,34 @@ try {
     assert.equal((await cabin()).yaw, from, 'Mausweg wirkt erst über den gedämpften Tick');
     await tick(1);
     const first = angle((await cabin()).yaw);
-    await tick(20);
+    await tick(23);
     const end = angle((await cabin()).yaw);
-    assert.ok(first < 0 && end > 1.7 && end < 2, `damped yaw ${first} → ${end}`);
-    totalTurn += end - 2 * Math.PI; // die drei gleichgerichteten Drags drehen je etwa −4,46 rad
+    // Mit λ=6,5 und dt=50 ms sind nach einem Tick ~28 % der Drehung erreicht.
+    assert.ok(first > -.66 && first < -.60 && Math.abs(end + 2.268) < .003, `damped yaw ${first} → ${end}`);
+    totalTurn += end;
   }
   assert.ok(totalTurn < -2 * Math.PI);
   assert.equal((await events('shake')).length, 0, 'Drag nie als Klick behandeln');
   // Lead #061: Die echte Hütte (051) startet mit brennendem Kamin (erster Eindruck); der Stub startete aus.
   assert.equal((await cabin()).fire, true);
   await page.mouse.move(420, 100); await page.mouse.down(); await page.mouse.move(420, 485); await page.mouse.up();
-  await tick(22); assert.ok(Math.abs((await snapshot()).pitch - 35 * Math.PI / 180) < .003);
+  await tick(24); assert.ok(Math.abs((await snapshot()).pitch - 35 * Math.PI / 180) < .003);
   const cdp = await page.context().newCDPSession(page);
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{x: 730, y: 460}] });
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{x: 735, y: 90}] });
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  await tick(22); assert.ok(Math.abs((await snapshot()).pitch + 55 * Math.PI / 180) < .003);
+  // Bei 0,0028 rad/px braucht der Weg von +35° auf −55° mindestens 562 px.
+  for (let i = 0; i < 2; i++) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{x: 730, y: 460}] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{x: 735, y: 90}] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  }
+  await tick(24); assert.ok(Math.abs((await snapshot()).pitch + 55 * Math.PI / 180) < .003);
   assert.equal((await snapshot()).lock, false);
   console.log('Sitzkamera: Maus-Drag über 360°, Touch-Drag, Pitch +35°/−55°, Atmung, kein Pointer Lock');
 
   async function aim(id) {
     await page.mouse.move(...center);
     await page.evaluate(id => window.__SHIPIT__.aimCabin(id), id);
-    await tick(24); assert.equal((await cabin()).target, id);
+    // Das langsamere Nachführen braucht Zeit, bevor der Strahl kleine Ziele trifft.
+    await tick(32); assert.equal((await cabin()).target, id);
   }
   async function click() { await page.mouse.click(...center); await tick(); }
   async function screenshot(name) { await tick(1, true); await page.screenshot({path: join(out, `${name}.png`)}); }
