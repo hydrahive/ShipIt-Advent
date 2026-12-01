@@ -1,0 +1,60 @@
+import * as T from 'three';
+import { ball, box, Cutouts, seed } from '../craft';
+import { bevel } from './propsWood';
+
+export const lathe=(profile:number[][], segments=32)=>new T.LatheGeometry(profile.map(([r,y])=>new T.Vector2(r,y)),segments);
+
+export function steamRibbon(root:T.Group,x:number,y:number,z:number) {
+  const b=new Cutouts();
+  for(const a of [0,Math.PI/2]) b.add(new T.PlaneGeometry(.12,.19,4,14).translate(0,.095,0).rotateY(a),0xffffff,0,0,0);
+  const t={value:0};
+  const mat=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{t},
+    vertexShader:`uniform float t; varying vec2 v; void main(){v=uv; vec3 p=position; p.x+=sin(v.y*7.-t*1.6)*.021*v.y; p.z+=cos(v.y*8.-t*1.4)*.014*v.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+    fragmentShader:`uniform float t; varying vec2 v; void main(){float n=sin(v.y*24.-t*2.7+v.x*3.)*.28+sin(v.y*51.-t*4.2-v.x*9.)*.19;float x=(v.x-.5-.14*sin(v.y*7.-t*1.3));float a=exp(-x*x/(.009+.037*v.y))*smoothstep(0.,.11,v.y)*(1.-smoothstep(.31,1.,v.y));gl_FragColor=vec4(.71,.76,.81,a*(.55+n)*.20);}`});
+  const m=b.finish(root,mat);m.name='cabin-cocoa-steam';m.position.set(x,y,z);
+  return (time:number)=>{t.value=time;};
+}
+
+export function floorContact(root:T.Group,id:string,spots:readonly (readonly [number,number,number,number,number])[]) {
+  const cut=new Cutouts();
+  for(const [x,y,z,rx,rz] of spots)cut.add(new T.PlaneGeometry(rx*2,rz*2).rotateX(-Math.PI/2),0xffffff,x,y,z);
+  cut.finish(root,new T.ShaderMaterial({transparent:true,depthWrite:false,
+    vertexShader:`varying vec2 v;void main(){v=2.*uv-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying vec2 v;void main(){gl_FragColor=vec4(.07,.043,.028,.33*(1.-smoothstep(.10,1.,length(v))));}`})).name=id;
+}
+
+export function armchair(cloth:Cutouts,wood:Cutouts,x:number,z:number) {
+  cloth.add(bevel(.92,.24,.84,.075),0x6a3b36,x,.345,z);
+  cloth.add(bevel(.69,.17,.72,.07),0x8c5148,x,.487,z+.039);
+  cloth.add(bevel(.76,.78,.228,.105).rotateX(-.11),0x79463f,x,.84,z-.35);
+  for(const s of [-1,1]){
+    cloth.add(bevel(.22,.37,.31,.072).rotateY(-s*.27).rotateZ(-s*.13),0x885149,x+s*.387,1.07,z-.263);
+    cloth.add(bevel(.17,.18,.76,.069).rotateX(.072),0x94574e,x+s*.415,.64,z+.071);
+    for(const d of [-.30,.31]) wood.add(bevel(.067,.234,.067,.012).rotateZ(-s*.10),0x876144,x+s*.37,.12,z+d);
+  }
+  for(let i=0;i<5;i++)cloth.add(ball(.018).scale(1,1,.42),0x553535,x+(i-2)*.116,.864+(i%2)*.092,z-.224);
+  const blanket = new T.PlaneGeometry(.47,.85,28,30), p=blanket.attributes.position, uv=blanket.attributes.uv;
+  for(let i=0;i<p.count;i++) {
+    const u=p.getX(i),v=uv.getY(i), fold=.013*Math.sin(u*48+v*5)+.011*Math.cos(u*29-v*8);
+    p.setXYZ(i,x-.11+u,.543+.66*Math.pow(Math.max(0,1-v*1.63),1.25)+fold,z-.44+v*.78+fold);
+    uv.setXY(i,uv.getX(i)*1.8,v*2.6);
+  }
+  blanket.computeVertexNormals();cloth.add(blanket,0xc0a482,0,0,0);
+}
+
+export function books(batch:Cutouts,back:number) {
+  const rng=seed(812);
+  const colors=[0x65443f,0x59644e,0x87523f,0x7f6a4e,0x38545c,0x806553];
+  for(let shelf=0;shelf<3;shelf++) {
+    let x=-2.15;
+    for(let i=0;i<8;i++){
+      const w=.029+rng()*.041,h=.115+rng()*.112;if(x+w> -1.60)break;
+      const turn=(rng()-.5)*.24, y=.538+shelf*.30+h/2,z=back+.21+rng()*.027;
+      batch.add(bevel(w,h,.132,.003).rotateZ(turn),colors[(i+shelf*3)%colors.length],x+w/2,y,z);
+      batch.add(box(w*.68,.003,.121).rotateZ(turn),0xb9a382,x+w/2,y+h*.47,z+.005);
+      for(const s of [-1,1])batch.add(box(w*.75,.003,.003).rotateZ(turn),0x9b7850,x+w*.52,y+s*h*.29,z+.067);
+      x+=w+.006;
+    }
+    if(shelf!==1)for(let i=0;i<2;i++)batch.add(bevel(.114,.022,.119,.003).rotateY(-.13+i*.31),colors[(shelf+i)%6],-1.64,.558+shelf*.30+i*.023,back+.20);
+  }
+}
