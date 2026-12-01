@@ -1,3 +1,5 @@
+import { snowTracks } from './snowTracks';
+import { snowRelief } from './snowRelief';
 import * as T from 'three';
 import type { Built, Quality } from '../core/types';
 import { BELL, BIG_TREE, FOREST, GLOBE_CENTER, GLOBE_RADIUS, GROUND_RADIUS, HOUSES,
@@ -6,7 +8,7 @@ import { FEATURES } from '../config/features';
 import { ball, box, Cutouts, cylinder, felt, part, pose, seed, stamp } from './craft';
 import { house } from './houses';
 import { spruce } from './spruce';
-import { villageMoon } from './moon';
+import { moonDirection, villageMoon } from './moon';
 import { foundation } from './foundation';
 import { overlay, surface } from './dorfPbr';
 import { villageAtmosphere } from './villageAtmosphere';
@@ -69,6 +71,8 @@ function terrain(root: T.Group) {
   tile.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
   tile.setIndex(indices); tile.computeVertexNormals();
   const finish = overlay(surface('schnee', 1.23), 'kopfstein-schnee', `
+    ${snowRelief}
+    ${snowTracks}
     float paving(vec2 uv) {
       vec2 p = uv * 3.6 - vec2(${PLAZA.x.toFixed(2)}, ${(-PLAZA.z).toFixed(2)});
       float broken = .56 * sin(p.x * 2.7 + p.y * 1.4) + .29 * cos(p.y * 4.1 - p.x * 2.9);
@@ -79,13 +83,47 @@ function terrain(root: T.Group) {
   const blend = finish.onBeforeCompile;
   finish.onBeforeCompile = function (shader, renderer) {
     blend.call(this, shader, renderer);
-    shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', `
-      vec2 grain = vMapUv * 1360.;
-      float crystal = step(.989, fract(sin(dot(mod(floor(grain), 289.), vec2(127.1, 311.7))) * 43758.5453));
-      crystal *= (1. - dorfMix) * (1. - smoothstep(.5, 1.5, max(fwidth(grain.x), fwidth(grain.y))));
-      roughnessFactor = mix(roughnessFactor, .21, crystal * .83);
-      #include <normal_fragment_begin>
-    `);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('texture2D(normalMap, vNormalMapUv).xyz', 'mix(snowNormalSample(normalMap, vNormalMapUv, 1. - dorfMix), vec3(.5,.5,1.), packedSnow * .67)')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        vec3 trails = snowTrail(vMapUv * 3.6) * (1. - dorfMix);
+        float packedSnow = max(trails.x, trails.y * .83);
+        diffuseColor.rgb *= mix(vec3(1.), vec3(.34,.43,.57), packedSnow);
+        diffuseColor.rgb *= 1. + trails.z * .37;
+        float snowTone = snowNoise(vMapUv * .36 + 8.9) * 2. - 1.;
+        diffuseColor.rgb *= 1. + (1. - dorfMix) * snowTone * vec3(.06,.046,.032);
+      `).replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
+        roughnessFactor = mix(roughnessFactor, .41, packedSnow * .72);
+      `).replace('#include <aomap_fragment>', `#include <aomap_fragment>
+        // Self-occlusion of wind-carved troughs that the unchanged mesh cannot cast.
+        float reliefHeight = snowHeight(vMapUv * 3.6);
+        float leeOcclusion = (1. - smoothstep(-.17,.23,reliefHeight)) * (1. - dorfMix);
+        reflectedLight.indirectDiffuse *= 1. - .48 * leeOcclusion;
+        reflectedLight.directDiffuse *= 1. - .52 * leeOcclusion;
+      `).replace('#include <opaque_fragment>', `
+        // Stable world-space flakes. Fade before subpixel cells can alias, but
+        // keep near-camera glints legible under the actual projection.
+        vec2 cells = vMapUv * 56.;
+        vec2 cell = floor(cells);
+        vec2 jitter = vec2(snowHash(cell + 17.), snowHash(cell - 29.));
+        float footprint = max(length(dFdx(cells)), length(dFdy(cells)));
+        float dotRadius = .105 + .11 * jitter.x;
+        float spark = 1. - smoothstep(dotRadius, dotRadius + max(.04, footprint * .68),
+          length(fract(cells) - (.24 + .52 * jitter)));
+        vec3 viewToEye = normalize(vViewPosition);
+        vec3 moonV = mat3(viewMatrix) * snowMoonDir;
+        vec3 halfMoon = normalize(viewToEye + moonV);
+        vec3 crystalWorld = normalize(vec3((jitter.x - .5) * 2.8, .68, (jitter.y - .5) * 2.8));
+        vec3 crystal = mat3(viewMatrix) * crystalWorld;
+        float alignment = smoothstep(.958, .998, dot(crystal, halfMoon));
+        float range = (1. - smoothstep(9., 15., length(vViewPosition))) * (1. - smoothstep(.58, 1.45, footprint));
+        float crystalLight = smoothstep(.1, .49, length(reflectedLight.directDiffuse));
+        float shine = spark * alignment * range * crystalLight * step(.74, snowHash(cell + 95.)) * (1. - dorfMix) * (1. - packedSnow * .72);
+        outgoingLight += vec3(.55,.75,1.0) * shine;
+        #include <opaque_fragment>
+      `);
+    shader.uniforms.snowMoonDir = { value: moonDirection };
+    shader.fragmentShader = 'uniform vec3 snowMoonDir;\n' + shader.fragmentShader;
   };
   const ground = part(root, tile, finish);
   ground.name = 'dorf-snow-and-paving'; ground.receiveShadow = true;
