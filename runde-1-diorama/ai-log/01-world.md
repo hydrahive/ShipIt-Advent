@@ -535,3 +535,38 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 041 · 52f4f31, 6ef2dbe, 2e86216, 82d6c8e
 - **Ergebnis:** R3 Innenräume vollständig im Spiel nachgewiesen. GPT-4o im Bildvergleich 4→4, Gemini 3→4; GPT-4o-Ziel offen. Typcheck/Build grün, e2e/npc/fx und später gameplay-m2 unter Lastgrenze mit Exit 0. Wohnstube 16/31/37, Bäckerei Mittel 26, dist 10511021 Byte. Kamin und Baum über das Gameplay aktiviert, Lichtpfade durch Qualitätswechsel geprüft. Server 18258 per PID beendet; Port frei, Lead-Port 18104 unberührt.
 - **Belege:** _work/realismus/innen/{raum,e2e,npc,fx,gameplay-m2-final}.log, bildanalyse.txt, {Vorher,Endstand}-Nikolaus-nah.png, Endstand-Wohnstube.png
+
+### 078 · 2026-12-01 13:13 CET · Realismus: Referenzen für die größere Welt
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Google Gemini 3 Pro Image Preview
+- **Prompt/Auftrag:** 047 · sechs freistehende Motive, keine Platzierung
+- **Ergebnis:** Vorlagen als Rohdateien abgelegt; zwei gleichzeitige Rekonstruktionen maximal. Bestehende Weltdateien und Gameplay bleiben unangetastet.
+- **Belege:** 6c413f463ee46c29623425efe4338fd19b628e114a4e250aa7fcfb9ca6550975  child-sled.jpeg;94b51e2d8db339b73c0823793a46d1df18ce253b9f2909f941906181dda3f1e4  deer-doe.jpeg;5d6985a5c9958b696d22668d58aec13993f512924af75aa92ae60cec4f0d8871  horse.jpeg;4c2f45469f7d984ea0fba853846a16224b161aa359794466c212ff55f4d26865  horse-sleigh.jpeg;2d555f95d4b0b1a60e033a11ad93d7f4ebf713041986d37f9579c67b929ed8cc  villager-b.jpeg;bb8e86176785d2f04ac1eae383cac43339f00c4cbdf32e06c0214dd12134ac20  villager-c.jpeg;
+
+### 079 · 2026-12-01 13:18 CET · Realismus: Pferdeschlitten geprüft
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, ComfyUI, GPT-4o
+- **Prompt/Auftrag:** 047 · Erstes Paar
+- **Ergebnis:** Pferdeschlitten vollständig, GPT-4o 5/10. Pferd mit 779 Dreiecken stark verzerrt; anderer Profilbildansatz für den einzigen Neuversuch vorgemerkt. Nur brauchbare GLBs registriert.
+- **Belege:** _work/assets-welt/{horse,horse-sleigh}-0.png
+
+### 080 · 2026-12-01 13:21 CET · Realismus: Reh und proportionale Trabzonen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, GPT-4o
+- **Prompt/Auftrag:** 047 · Reh im Modellregister, kein Einbau
+- **Ergebnis:** Probe 6/10, Körper und Kopf erkennbar, leichte Artefakte an Beinen. Profil quadruped skaliert Hüft-/Kniezonen und Trab mit Rumpflänge. Profilseite auf die Gegenflanke projiziert, wie beim Rentier.
+- **Belege:** _work/assets-welt/deer-doe-{0,1,2}.png
+
+### 081 · 2026-12-01 13:25 CET · Realismus: Rodelkind aus besserer Profilreferenz
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Google Gemini 3 Pro Image Preview, ComfyUI, GPT-4o
+- **Prompt/Auftrag:** 047 · Prüfungen und höchstens ein Neuversuch je beschädigtem Modell
+- **Ergebnis:** Rodelkind zuerst fragmentiert, neuer Profil-Scan vollständig (9/10). Pferd auch nach dem einzigen Neuversuch verzerrt (4/10), bleibt zurück. Bewohner erst fehlerhaft, laufende Einzel-Neuversuche; max. zwei parallele Aufträge und keine Statusabfrage-Schleife.
+- **Belege:** _work/assets-welt/{child-sled-alt,horse-alt}-0.png; 966e67d1facf4000f1a138fe97fdec2a20e40d159f9ad93063228bcfef823caf  child-sled-alt.jpeg;b68049c4d460d4d841a09fba2098cfa932fda77001c5778a18877e729408eba0  horse-alt.jpeg;a74ca48e165a35e992c18f320529f9cb25832171b859c71dd90ea46b9d30e881  villager-b-alt.jpeg;1319303e6d922747727cb284655a914cbe86d5579b3a916cffc4920a908015fa  villager-c-alt.jpeg;
+
+### 082 · 2026-12-01 13:27 CET · Realismus: Weltmodelle im Browser geprüft
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, GPT-4o
+- **Prompt/Auftrag:** 047 · Abschluss; c577126, d80ebd7, 96f5bb4, 42c7a8d
+- **Ergebnis:** Drei GLBs ausgeliefert (Schlitten 5/10, Reh 6/10, Rodelkind 9/10). Pferd (4/10), Korbfrau (3/10) und Holzsammler (4/10) auch nach einzigem Neuversuch sichtbar fragmentiert; keine Roh-Rekonstruktion veröffentlicht. Maximal zwei gleichzeitige Jobs, keine Statusabfragen. Loaderprobe für alle ausgelieferten GLBs: Boden y=0, je ein Draw Call; Reh mit Fell-UV und aktivem Trabprofil. Typcheck/Build grün, dist 11.064.102 Byte. Kein Einbau; G3 nicht abgenommen. Eigener Vite per PID und Probe-Server sauber beendet.
+- **Belege:** _work/assets-welt/{runtime.log,horse-sleigh-0.png,deer-doe-0.png,child-sled-alt-0.png,horse-alt-0.png,villager-b-alt-0.png,villager-c-alt-0.png}; modelLife-Übergabe in models.ts (worldLifeModels)

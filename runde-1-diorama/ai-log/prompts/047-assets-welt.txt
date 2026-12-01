@@ -1,0 +1,37 @@
+Google Gemini 3 Pro Image Preview · 1024×1024 · neutraler Hintergrund
+
+horse
+Photoreal studio 3D reconstruction reference of one sturdy chestnut Austrian Noriker draft horse, navy wool winter back blanket and simple leather breast collar, all four strong legs and hooves visible, very slight three-quarter side profile facing right, neutral standing posture, entire horse centered with generous margin; plain mid gray seamless background, no floor shadow, photographs of real anatomy, no tack dangling, no text.
+horse-sleigh
+Photoreal studio product photograph, one antique two-seat Alpine wooden horse sleigh carriage WITHOUT horse or people, curved dark steel runners, chestnut wood body, burgundy upholstered seat and high back, two short wood shafts, authentic nineteenth century, isolated three-quarter side view full silhouette with generous margin, plain neutral gray studio background with no floor shadow, no text.
+deer-doe
+Photoreal wildlife 3D reconstruction reference, single antlerless female European roe deer in gray-brown winter fur, side view facing right with slight three-quarter angle, four separate visible hooves, natural ears and white rump, whole body isolated centered on plain middle-gray seamless backdrop, no floor shadow, diffuse clear studio lighting, realistic animal proportions, no labels.
+child-sled
+Photoreal full-body studio 3D scan reference: a child in Alpine winter clothes sitting on a traditional small wooden Davos toboggan, muted green wool coat, cream hat, dark winter boots, gripping sled sides, single coherent seated object, three-quarter view from front, feet and both runners visible, entirely centered with solid middle gray seamless background, no shadow or words.
+villager-b
+Photoreal full body single Alpine village woman circa 1900, burgundy and muted navy thick wool clothing and knitted bonnet, small tightly knit wicker basket held low at one hip, other arm hanging slightly away as a relaxed A-pose, both boots separated and visible. Centered straight front studio photograph, entire subject isolated against plain middle gray seamless background, neutral light without cast shadows, no words.
+villager-c
+Photoreal full body single Alpine village wood gatherer man circa 1900 with sheepskin jacket, pine-green scarf, charcoal trousers, dark boots, wearing a tied small bundle of split logs strapped tightly to his back and visible above one shoulder. Relaxed frontal A-pose, arms hang freely slightly away from torso, entire figure including boots centered on plain mid gray seamless background, diffuse light no floor shadow, no words.
+
+horse-alt
+Square orthographic full-animal photoreal reference for 3D scan, sturdy dark chestnut Alpine draft horse facing directly RIGHT in perfect side profile, deep blue wool blanket over its back, anatomical head and four spaced dark hooves plainly visible. Exactly one isolated horse against completely flat single-color gray #777777, no contact shadow or floor, no cropping, realistic fine fur, clear compact silhouette, broad soft studio lighting, no text.
+
+image_to_3d · good · 18000 Zieldreiecke
+Full-body chestnut Alpine draft horse in winter blanket, four legs and separated hooves, facing right.
+Antique wooden two-seat Alpine horse-drawn sleigh with paired metal runners and short shafts, without horse or people.
+Antlerless European roe doe in winter fur, one whole animal with four separate legs, facing right.
+Alpine child seated on a complete small Davos wooden toboggan, two runners, one coherent object.
+Full-body Alpine village woman with wicker basket held low at one hip, original winter clothing, intact human anatomy.
+Full-body Alpine villager in winter clothing with a bundle of split logs on his back, standing on both boots.
+Intact chestnut Noriker draft horse, navy winter blanket, full exact right-facing profile, keep four hooves.
+Intact child seated on an Alpine wooden sled with two runners, complete right-facing side profile.
+Intact full-length Alpine woman carrying a wicker basket against her left hip, front-facing.
+Intact full-length Alpine wood gatherer with a compact strapped firewood bundle, frontal standing posture, both boots.
+
+Weitere Bild-Neuversuche · Google Gemini 3 Pro Image Preview
+child-sled-alt
+Square photoreal product photo for a 3D scan, a single child seated securely on a complete handmade wooden Davos snow sled, in a blue winter coat, red hat and separated black boots; side profile showing the child and entire wooden sled with two runners and joined rails. One isolated coherent silhouette centered on completely flat middle-gray background, no cast shadows, no floor, no snow particles, no marks or lettering.
+villager-b-alt
+Square orthographic photoreal scan reference, single Alpine woman in dark blue winter coat and burgundy bonnet, a compact wicker basket pressed closely by left hip, standing front with separated boots and both hands visible. Entire figure occupies 82% height. Uniform flat medium-gray seamless background, no ground, no shadow, no typography. Strong clean silhouette, even illumination.
+villager-c-alt
+Square orthographic 3D scan reference, photoreal standing Alpine wood gatherer facing directly forward, heavy winter coat, gray-green knitted scarf, dark boots separated by clear air; compact tied firewood bundle visible just above right shoulder. Adult with arms relaxed against sides, entire body centered with clear margins on perfectly flat medium-gray background, no ground shadow, diffuse light, no typography.

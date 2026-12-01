@@ -1,6 +1,6 @@
 import * as T from 'three';
 
-type Profile = 'human' | 'santa' | 'deer' | 'snow' | 'resident';
+type Profile = 'human' | 'santa' | 'deer' | 'snow' | 'resident' | 'quadruped';
 const shader = /* glsl */`
 uniform vec4 figureMotion;
 uniform vec4 figureGesture;
@@ -31,6 +31,20 @@ vec3 figBend(vec3 p) {
   p.y += neck * (.037 * sin(t * rate * 1.8 + phase) * effort + .023 * sin(t * 2.45 + phase));
   p.x += neck * figureGesture.x * .059 * sin(t * 3.6);
   p.y += abs(w) * .046 * effort;
+#elif FIGURE_PROFILE == 5
+  // Bei kleinerem Wild und größerem Pferd sind die Gelenke proportional
+  // zur Rumpflänge statt in absoluten Rentiermetern positioniert.
+  float front = p.z >= 0.0 ? 1.0 : -1.0;
+  float cycle = t * rate + phase + (side * front > 0.0 ? 0.0 : 3.14159265);
+  float l = figureSize.y;
+  vec2 hip = vec2(h*.53, front*l*.25);
+  vec2 knee = vec2(h*.255, front*l*.25);
+  float lower = 1.0-smoothstep(knee.x-h*.035,knee.x+h*.035,p.y);
+  vec2 hoof = knee + figRotate(p.yz-knee, lower*max(0.0,cos(cycle))*effort*(front > 0.0 ? .66 : -.60));
+  hoof = hip + figRotate(hoof-hip, -sin(cycle)*effort*.30);
+  p.yz = mix(p.yz,hoof,1.0-smoothstep(.31,.53,y));
+  p.y = max(0.0,p.y) + abs(w)*h*.016*effort;
+  p.y += h*.014*smoothstep(.15,.43,p.z/max(l,.01))*smoothstep(.59,.82,y)*sin(t*rate*1.65+phase)*effort;
 #elif FIGURE_PROFILE == 3
   // Der Schnee bleibt starr. Nur der Schwerpunkt kippt leicht über dem Standfuß.
   p.xy = figRotate(p.xy, sin(t * 2.4) * (.012 + .008 * figureGesture.x));
@@ -84,7 +98,7 @@ vec3 figBend(vec3 p) {
 #if FIGURE_PROFILE == 4
   p.xy = figRotate(p.xy, sin(t * 2.85) * figureGesture.y * .024);
 #endif
-#if FIGURE_PROFILE != 1 && FIGURE_PROFILE != 2
+#if FIGURE_PROFILE != 1 && FIGURE_PROFILE != 2 && FIGURE_PROFILE != 5
 #if FIGURE_PROFILE == 3
   float neckY = .61 * h;
   float lookWeight = smoothstep(.57, .645, y);
@@ -101,12 +115,13 @@ vec3 figBend(vec3 p) {
   return p;
 }
 `;
-const profiles: Record<Profile, number> = { human: 0, santa: 1, deer: 2, snow: 3, resident: 4 };
+const profiles: Record<Profile, number> = { human: 0, santa: 1, deer: 2, snow: 3, resident: 4, quadruped: 5 };
 
 /** Ein Uniform-Satz pro Klon, gleicher Shader-Cache-Key pro Anatomie. Die Shadow-Map benutzt dieselbe Pose. */
 export function bindFigureMotion(model: T.Group, profile: Profile) {
-  const h = new T.Box3().setFromObject(model).getSize(new T.Vector3()).y;
-  const motion = new T.Vector4(0, 0, 7, 0), gesture = new T.Vector4(), size = new T.Vector4(h, 0, 0, 0);
+  const bounds = new T.Box3().setFromObject(model).getSize(new T.Vector3());
+  const h = bounds.y;
+  const motion = new T.Vector4(0, 0, 7, 0), gesture = new T.Vector4(), size = new T.Vector4(h, bounds.z, 0, 0);
   const look = new T.Vector2();
   const rim = new T.Vector3(.088,.13,.205);
   function patch(mat: T.Material, normal: boolean, fur = false) {
