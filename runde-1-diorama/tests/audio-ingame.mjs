@@ -12,21 +12,54 @@ const port = Number(process.env.SHIPIT_PORT ?? 18230);
 const server = spawn(process.execPath, [join(project, 'node_modules/vite/bin/vite.js'), 'preview', '--port', String(port), '--strictPort', '--bypass-lock'],
   { cwd: project, stdio: 'ignore', detached: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_EXECUTABLE ?? join(process.env.HOME, '.cache/ms-playwright/chromium-1248/chrome-linux64/chrome'),
-  args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'],
-});
+let browser;
 const errors = [];
 try {
+  browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_EXECUTABLE ?? join(process.env.HOME, '.cache/ms-playwright/chromium-1248/chrome-linux64/chrome'),
+    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=user-gesture-required'],
+  });
   await sleep(1500);
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   // Messgerät: jede Verbindung zu einem destination wird zusätzlich in einen Analyser geleitet.
   await page.addInitScript(() => {
-    const contexts = [];
+    const contexts = [], loads = [], decoded = [], started = [], filters = [];
+    const urls = new WeakMap(), names = new WeakMap();
+    const fetch = window.fetch;
+    window.fetch = (...args) => {
+      const name = String(args[0]).match(/\/audio\/music\/([^/?]+)\.mp3$/)?.[1];
+      if (!name) return fetch(...args);
+      loads.push(name);
+      return fetch(...args).then(response => {
+        const read = response.arrayBuffer.bind(response);
+        response.arrayBuffer = () => read().then(bytes => { urls.set(bytes, name); return bytes; });
+        return response;
+      });
+    };
     const Orig = window.AudioContext;
-    window.AudioContext = class extends Orig { constructor(...a) { super(...a); contexts.push(this); } };
+    window.AudioContext = class extends Orig {
+      constructor(...a) { super(...a); contexts.push(this); }
+      createBiquadFilter() { const n = super.createBiquadFilter(); filters.push(n); return n; }
+      async decodeAudioData(bytes) {
+        const audio = await super.decodeAudioData(bytes);
+        const name = urls.get(bytes);
+        let peak = 0;
+        for (const x of audio.getChannelData(0)) peak = Math.max(peak, Math.abs(x));
+        decoded.push({ name, duration: audio.duration, peak });
+        names.set(audio, name);
+        return audio;
+      }
+      createBufferSource() {
+        const src = super.createBufferSource(), start = src.start.bind(src);
+        src.start = (...args) => {
+          if (names.has(src.buffer)) started.push(names.get(src.buffer));
+          start(...args);
+        };
+        return src;
+      }
+    };
     const connect = AudioNode.prototype.connect;
     AudioNode.prototype.connect = function (dest, ...rest) {
       if (dest instanceof AudioDestinationNode) {
@@ -38,6 +71,8 @@ try {
     };
     window.__audioTest = {
       count: () => contexts.length,
+      loads, decoded, started,
+      cutoff: () => filters[0]?.frequency.value,
       rms: () => {
         const c = contexts[0]; if (!c?.__meter) return 0;
         const buf = new Float32Array(c.__meter.fftSize); c.__meter.getFloatTimeDomainData(buf);
@@ -52,10 +87,12 @@ try {
 
   const before = await page.evaluate(() => window.__audioTest.count());
   await sleep(1000);
+  assert.deepEqual(await page.evaluate(() => window.__audioTest.loads), [], 'kein Datei-Fetch vor Klick');
   assert.equal(before, 0, 'AudioContext vor dem ersten Klick');
   console.log('A1 vor Klick: 0 AudioContexts ✓');
 
   await page.click('[data-action="shake"], button:has-text("Schütteln")');
+  await page.waitForFunction(() => window.__audioTest.started.includes('desk'));
   const deskRms = await peak(2500);
   console.log(`A1 nach Klick „Schütteln“: ${await page.evaluate(() => window.__audioTest.count())} Context, Zustand ${await page.evaluate(() => window.__audioTest.state())}, RMS max ${deskRms.toFixed(4)}`);
   assert.ok(deskRms > 0.003, 'Musik/SFX hörbar nach Klick');
@@ -73,6 +110,10 @@ try {
 
   await page.evaluate(() => window.__SHIPIT__.go ? window.__SHIPIT__.go('flyin') : null);
   await page.waitForFunction(() => window.__SHIPIT__.state() === 'village', null, { timeout: 20000 });
+  await page.waitForFunction(() => window.__audioTest.started.includes('village'));
+  const cutoff = await page.evaluate(() => window.__audioTest.cutoff());
+  assert.ok(cutoff < 1200 && cutoff > 850, `Lowpass nach Einflug: ${cutoff} Hz`);
+  console.log(`A2 Einflug: Master-Lowpass ${cutoff.toFixed(1)} Hz`);
   const villageRms = await peak(2500);
   console.log(`U2 im Dorf (Lowpass + Ambiente): RMS max ${villageRms.toFixed(4)}`);
   assert.ok(villageRms > 0.002, 'Dorf hörbar');
@@ -82,9 +123,45 @@ try {
   console.log(`A1 Taste M im Dorf: RMS max ${mKey.toFixed(5)}`);
   assert.ok(mKey < villageRms * 0.15, 'M schaltet stumm');
 
+  const names = ['desk', 'village', 'bakery', 'livingroom', 'workshop', 'sleigh', 'finale'];
+  await page.waitForFunction(count => window.__audioTest.decoded.length >= count, names.length);
+  const { loads, decoded } = await page.evaluate(() => window.__audioTest);
+  assert.equal(loads[0], 'desk');
+  assert.deepEqual([...loads].sort(), [...names].sort(), 'jede Musikdatei genau einmal angefragt');
+  for (const { name, duration, peak } of decoded) {
+    assert.ok(names.includes(name) && duration > 29 && duration < 32 && peak > 0.02 && peak < 1);
+    console.log(`DATEI ${name}: decodiert, ${duration.toFixed(2)} s, Peak ${peak.toFixed(4)}`);
+  }
   assert.deepEqual(errors, [], 'keine Konsolenfehler');
+
+  // Simuliert eine beschädigte MP3 / HTML-Antwort eines statischen Fallback-Hosts.
+  const fallback = await browser.newPage();
+  const fallbackErrors = [];
+  fallback.on('pageerror', e => fallbackErrors.push(String(e)));
+  await fallback.route('**/audio/music/desk.mp3', route => route.fulfill({ contentType: 'audio/mpeg', body: 'invalid mp3' }));
+  await fallback.addInitScript(() => {
+    const original = window.AudioContext;
+    window.failedDecode = false;
+    window.fallbackVoices = 0;
+    window.AudioContext = class extends original {
+      decodeAudioData(bytes) {
+        return super.decodeAudioData(bytes).catch(error => { window.failedDecode = true; throw error; });
+      }
+      createOscillator() {
+        if (window.failedDecode) window.fallbackVoices++;
+        return super.createOscillator();
+      }
+    };
+  });
+  await fallback.goto(`http://127.0.0.1:${port}/?debug`);
+  await fallback.waitForFunction(() => window.__SHIPIT__?.state() === 'desk');
+  // Klick auf den Canvas statt Schütteln: keine SFX-Oszillatoren als Fehlmessung.
+  await fallback.locator('canvas').click();
+  await fallback.waitForFunction(() => window.failedDecode && window.fallbackVoices > 3);
+  assert.deepEqual(fallbackErrors, [], 'Dateifehler darf keinen Seitenfehler auslösen');
+  console.log('FALLBACK: defekte Desk-Datei abgefangen, Partitur sequenziert weiter');
   console.log('AUDIO IM SPIEL OK · 0 Konsolenfehler');
 } finally {
-  await browser.close();
+  await browser?.close();
   try { process.kill(-server.pid, 'SIGTERM'); } catch { server.kill(); }
 }

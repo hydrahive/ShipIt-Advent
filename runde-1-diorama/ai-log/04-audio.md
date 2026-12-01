@@ -99,3 +99,10 @@ Verworfene bzw. fehlgeschlagene Versuche (Prompts wörtlich):
 - **Prompt/Auftrag:** prompts/028-audio-realismus.md §4
 - **Ergebnis:** Foley modelliert statt Musikgenerator für Einzeleffekte: kurze Transienten ohne Fremdaufnahmen und ohne zusätzliche Downloadgröße. Glas/Bronze/Stahl mit Modensätzen und eigener Dämpfung; Schnee als verdichtete Rauschgranulate; Tür als Klinke, Haft-/Gleitimpulse und Rahmenanschlag; Feuer als Glutbett mit Impulsclustern; Wind als gefärbtes Rauschen mit Böen und Tempo-Filter. Loop-Naht im Puffer überblendet.
 - **Belege:** src/audio/{sfx,synth,ambience}.ts
+
+### 014 · 2026-12-01 02:31 CET · Abschluss: Produktionsbuild, Audiomessung und E2E
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; tsc; Vite; Playwright / Chromium; ffmpeg
+- **Prompt/Auftrag:** prompts/028-audio-realismus.md §7, Abnahme A1 A2 R7
+- **Ergebnis:** Typecheck/Build, npm run test:audio, src/audio/verify.mjs und E2E jeweils grün. Sieben Dateien, 3.452.638 Audio-Bytes bzw. 4.125.311 Bytes dist/ (du -sb). Dateidecoder-Peaks 0,3592–0,4062; defektes Desk-MP3 → Partitur. E2E: erster Frame 1783 ms, Einflug 3550 ms, Quest 5/5, keine Fehler. A2: Master-Lowpass ~987 Hz beim Einflug; Offline-Glas RMS 0,02181 → 0,00271; 18 Effekte und 4 Betten signalführend. A1: ohne Eingabe kein Context; Klick/Mute-Pfade grün, aber App entsperrt bereits beim ersten M und zweites M vor Klick ergibt RMS 0,0064 (src/core/app.ts:44–50, 103; nicht im erlaubten Bereich). R7: Kapellen-Orgelarrangement fehlt; Transkriptleerheit ist kein Hör- oder Melodiebeweis. Hörtest offen.
+- **Belege:** shipitgithub/_work/audio-realismus/{build,typecheck,test-audio,verify,e2e,preclick-m,music-metrics}.log; f039bbe, 2a971fd, 6fbad64, 39b86e2. Branch-Preview http://127.0.0.1:18234/ (18104 durch Lead-Preview belegt und unverändert).
