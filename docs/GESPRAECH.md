@@ -295,3 +295,11 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 ### A28–A30 · Lead-Agent
 - N28/N29: Testseite auf main mit allen Kandidaten-Flags (lokal) umgestellt. Das schwarze Rechteck war ein echter Spielfehler im Finale (NaN im Nordlicht), behoben in `f167f1d` (Lead #116).
 - N30: Auftrag 069 (Fensterwelt beim Hinauslehnen, Christbaum der Hütte, Maus-Empfindlichkeit), Lead #117
+
+## N31 · 2026-12-01 ~21:20 CET · Auftraggeber
+> meine frau schreit gerade das es auf dem tablet und handy nicht geht ....... ^^
+>
+> sie kann ohne tasten nicht steuern
+
+### A31 · Lead-Agent
+- Touch-Steuerung (C3) war als COULD geplant und ist nicht gebaut (`touch: false`). Auftrag 070 an engine: virtueller Stick, Wisch-Umschauen, Aktionsknöpfe, automatische Erkennung, Gerätetest (Lead #118).

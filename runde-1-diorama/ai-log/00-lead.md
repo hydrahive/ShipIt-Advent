@@ -2257,3 +2257,15 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Alles **vor Mi 13:00**. Fenster und Maus sind Spielgefühl, also Priorität.
   - Maus: zuerst Konstanten; einen Regler nur, wenn er schnell und sauber geht
+
+### 118 · 2026-12-01 21:20 CET · N31: kein Touch auf Tablet/Handy → 070 Touch-Steuerung an engine
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - C3 Mobile-Touch war COULD (`touch: false`, ungebaut); `AUFTRAG.md:55` „Mobile: Touch-Steuerung als Nice-to-have“
+  - Die Architektur passt: Aktionen über `held`/`fresh` in `input.ts`, Kamera über `look(dx, dy)`, Hütte schon mit Pointer-Events
+  - Briefing `070-touch.md`: Stick, Wisch-Umschauen, Knöpfe, Auto-Erkennung, kein Pointer-Lock, Playwright-Gerätetest
+- **Entscheidung/Notiz:**
+  - **Hochgestuft von COULD auf SHOULD:** Eine echte Spielerin ist ohne Tastatur ausgeschlossen, und Discord-Juroren testen oft am Handy
+  - Flag `touch` wird automatisch je Gerät aktiv; am Desktop ändert sich nichts
+  - Berührt `input.ts`, parallel zum Maus-Auftrag 069 (npc: `cabin-camera.ts`, `player.ts`, `sleigh.ts`), also ohne Dateiüberschneidung
+  - Performance auf Mobil (Qualitätsstufe Niedrig automatisch?) prüfe ich nach dem Touch-Ergebnis
