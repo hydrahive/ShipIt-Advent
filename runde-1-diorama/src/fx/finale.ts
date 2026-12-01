@@ -45,7 +45,7 @@ export function createFinale(ctx: Ctx, anchors: Record<string, Vector3>) {
       void main() {
         float rays = .68 + .18 * sin(band.x * 263.0 + time) + .13 * sin(band.x * 139.0 - time * 1.4);
         float edges = smoothstep(0.0,.13,band.x) * (1.0-smoothstep(.86,1.0,band.x));
-        float vertical = smoothstep(0.0,.14,band.y) * pow(1.0-band.y,1.8);
+        float vertical = smoothstep(0.0,.14,band.y) * pow(max(0.0, 1.0 - band.y), 1.8);
         vec3 c = mix(vec3(.05,1.1,.62),vec3(.46,.19,1.0),smoothstep(.15,.83,band.y));
         gl_FragColor = vec4(c, rays * vertical * edges * gain * .74);
         #include <colorspace_fragment>

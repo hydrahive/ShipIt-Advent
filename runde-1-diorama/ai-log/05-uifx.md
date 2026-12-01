@@ -395,3 +395,31 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** FX-Suite und deterministische Einzelaufnahme auf jeweils passende Aussage prüfen.
 - **Ergebnis:** Einzelhub 39,48→149,92 von 156; 30-s-Ruhe 0→100; nach 18 s 9 Restwolke und 91 Ruheschnee. Höhe bleibt im festen Takt verpflichtend, FX prüft wiederholten Impuls und Absetzen statt die Höhe einer schon seitlich verteilten Wolke.
 - **Belege:** _work/kugel-leben/abschluss/final/{bild-0.log,bild-1.log,fx.log}; tests/fx.mjs
+
+### 055 · 2026-12-01 20:54 CET · Vulkan-Finale: NaN vor Bloom isoliert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright
+- **Prompt/Auftrag:** Flag-Ablation und Half-Float-Readback nach Szenenpass.
+- **Ergebnis:** 981/978/978/978 NaN-RGB-Kanäle bei a/b/c/d, jeweils ohne Inf. Ohne Kuppel weiterhin NaNs. Ohne Composer-MSAA keine NaNs und kein Block; Bloom-Abschaltung lässt NaNs im Szenenpuffer, verhindert aber die Flächenausbreitung.
+- **Belege:** _work/trailer-nan/vorher.log und vorher/
+
+### 056 · 2026-12-01 20:54 CET · HDR-Szenenpuffer auf Vulkan stabilisiert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Nachgewiesenen NVIDIA-Vulkan-MSAA-Pfad umgehen und Filter absichern.
+- **Ergebnis:** Nur NVIDIA/Vulkan verwendet den einschichtigen HDR-Puffer; SwiftShader- und übrige MSAA-Profile bleiben. Bloom und Finish begrenzen ungültige und extreme HDR-Werte; Finale-pow erhält gültige Basis.
+- **Belege:** src/fx/{post,finish,finale}.ts; npm run build
+
+### 057 · 2026-12-01 21:09 CET · Vulkan-Trailer gegen Kontextverlust abgesichert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; FFmpeg; Pillow
+- **Prompt/Auftrag:** Wandernde schwarze Trailerframes diagnostizieren und acht Shots erneut prüfen.
+- **Ergebnis:** Nach HDR-Fix noch schwarze Shots. Direktprobe meldet CONTEXT_LOST_WEBGL (37442) bereits beim Szenen-Readback; weder persistenter Canvas noch explizites Ausgabetarget beseitigte den Fehler. Aufnahme beginnt erst nach gültigem Vulkan-Farbpuffer und bricht bei Kontextverlust während eines Shots ab. Erneuter 25-s-Lauf: 0/750 schwarze Frames. FX, E2E und Cabin vor der reinen Capture-Änderung grün.
+- **Belege:** _work/trailer-nan/{probe/probe.log,warm/schwarzwerte.log,warm/trailer.mp4,nachher/spiel-finale-a.png,lauf.log}
+
+### 058 · 2026-12-01 21:11 CET · Nordlicht als eigentliche NaN-Quelle bestätigt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright
+- **Prompt/Auftrag:** Einzeländerung am Nordlicht gegen unveränderten HDR-Pfad isolieren.
+- **Ergebnis:** Nur abgesichertes pow in finale.ts:48, unveränderte Post-/Finish-Kette von 6991b1b: alle Flag-Varianten 0 NaNs und 0 Inf bei 4× MSAA. Korrektur zum vorherigen Log: MSAA wird nicht deaktiviert; die MSAA-Ablation war eine Diagnose, nicht Teil des Produktcodes. Die negative Basis kann durch Interpolation am Bandrand auftreten; Bloom verbreitete die NaNs.
+- **Belege:** _work/trailer-nan/nur-pow.log; src/fx/finale.ts:48

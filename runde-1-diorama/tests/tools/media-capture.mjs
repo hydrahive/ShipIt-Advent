@@ -181,6 +181,7 @@ async function clip(label, count, makePose, options = {}) {
         capture.chase = options.steer;
         capture.shot = poses[k];
         d.step(dt);
+        if (renderer.getContext().isContextLost()) throw new Error(`WebGL-Kontextverlust in ${label}, Frame ${from + k + 1}`);
         const flash = document.querySelector('#flash');
         if (label === 'Einflug') {
           const animation = flash?.getAnimations()[0];
@@ -255,6 +256,30 @@ const shots = [
 let timeline;
 async function captureTrailer() {
   await open(width, height);
+  if (useGpu) {
+    // ANGLE/Vulkan can lose the context while allocating the initial HDR,
+    // shadow and transmission buffers. Do not start the timeline until a
+    // real color frame has survived the warm-up and any restoration.
+    const deadline = Date.now() + 30_000;
+    let ready = false, lost = 0;
+    while (!ready && Date.now() < deadline) {
+      const state = await page.evaluate(({ shot, dt }) => {
+        const { renderer } = window.__SHIPIT_TUNE__, gl = renderer.getContext();
+        if (gl.isContextLost()) return 'lost';
+        window.capture.shot = shot;
+        window.__SHIPIT__.step(dt);
+        if (gl.isContextLost()) return 'lost';
+        const rgb = new Uint8Array(4);
+        gl.readPixels(gl.drawingBufferWidth >> 1, gl.drawingBufferHeight >> 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, rgb);
+        return rgb[0] + rgb[1] + rgb[2] > 0 ? 'ready' : 'empty';
+      }, { shot: totalPose(0), dt });
+      ready = state === 'ready';
+      lost += Number(state === 'lost');
+      if (!ready) await new Promise(resolve => setTimeout(resolve, 150));
+    }
+    assert.ok(ready, 'Vulkan lieferte nach dem Warm-up kein gültiges Farbbild');
+    await log(`Vulkan-Farbpuffer bereit; Kontextverlust bei ${lost} Warm-up-Proben`);
+  }
   const flight = liveFlags.transition ? 4.5 : 3.5;
   const scale = (frameCount / fps - flight) / shots.filter(s => !s.flight).reduce((sum, s) => sum + s.sec, 0);
   let end = 0, start = 0;

@@ -26,7 +26,7 @@ export function createFinish(ctx: Ctx) {
       }
       void main() {
         vec2 v = uvScreen * 2.0 - 1.0;
-        vec2 offset = normalize(v + vec2(1e-6)) * texel * min(1.0, dot(v,v)) * (.42 * strength);
+        vec2 offset = (v * inversesqrt(max(dot(v,v), 1e-10))) * texel * min(1.0, dot(v,v)) * (.42 * strength);
         vec2 uv = uvScreen;
         vec2 aspect = vec2(texel.y / texel.x, 1.0);
         vec2 delta = uvScreen - globeCenter;
@@ -48,7 +48,7 @@ export function createFinish(ctx: Ctx) {
         c.b = texture2D(tDiffuse, uv - offset).b;
         float blur = 0.0;
         if (focus > 0.0 && radius > globeRadius) {
-          blur = focus * smoothstep(1.0, 1.20, radius / globeRadius);
+          blur = focus * smoothstep(1.0, 1.20, radius / max(.001, globeRadius));
           vec2 b = texel * (11.0 * focus);
           vec3 soft = texture2D(tDiffuse, uv + b * vec2(.93,.31)).rgb
             + texture2D(tDiffuse, uv + b * vec2(-.81,-.43)).rgb
@@ -81,7 +81,8 @@ export function createFinish(ctx: Ctx) {
         if (blur > 0.0) c.rgb += grain * (.0034 * blur) * sqrt(clamp(c.rgb, 0.0, 1.0));
         c.rgb *= 1.0 - amount * smoothstep(.19,1.65,dot(v,v));
         if (bars > 0.0) c.rgb *= smoothstep(bars - texel.y, bars + texel.y, min(uvScreen.y, 1.0 - uvScreen.y));
-        gl_FragColor = vec4(c.rgb, c.a);
+        if (any(isnan(c.rgb)) || any(isinf(c.rgb))) c.rgb = vec3(0.0);
+        gl_FragColor = vec4(clamp(c.rgb, 0.0, 64.0), c.a);
       }`,
   });
   const center = new Vector3().copy(ctx.layout.GLOBE_CENTER);
