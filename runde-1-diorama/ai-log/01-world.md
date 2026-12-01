@@ -148,3 +148,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Knackige PMREM-Reflexe und gerichteter Schatten ohne zusätzlichen Shadow-Pass.
 - **Ergebnis:** Fenstersprossen, Vorhänge, Lampenschirm und Flamme als lineare HDR-Geometrie; Glas geglättet, Strahl verlängert, weicher analytischer Schlagschatten gegen die Fensterseite.
 - **Belege:** _work/realismus/kugel-1b/optik-frontal.png; 126 Calls bei Hoch.
+
+### 022 · 2026-12-01 03:10 CET · Realismus: Sinkende Flocken statt Points-Wirbel
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** R6: Instanzplättchen mit Sinkrate, Auslaufen des Flüssigkeitswirbels und Ablagerung.
+- **Ergebnis:** Ein Flüssigkeitssystem aus Mattschnee und Folie ersetzt FX-Points und blendet die alte Dorf-Schneefallinstanz aus. Stokes-Näherung, Kugelgrenze, Bodenabfrage und fortlaufender feiner Innen-Schnee.
+- **Belege:** src/fx/snow.ts; tests/fx.mjs misst Instanzen, Hüllgrenze und Absetzen.

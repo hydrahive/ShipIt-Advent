@@ -112,13 +112,21 @@ try {
   await page.click('#shake');
   await wait(() => (window.__SHIPIT_AUDIO__?.['sfx:glass'] ?? 0) > 0 && (window.__SHIPIT_AUDIO__?.['sfx:chime'] ?? 0) > 0);
   console.log('Audio: glass + chime angefordert (__SHIPIT_AUDIO__, Lead #029)');
-  for (const [q, count] of [['low', 420], ['medium', 900], ['high', 1550]]) {
+  for (const [q, count] of [['low', 900], ['medium', 1600], ['high', 2100]]) {
     await quality(q, true);
-    await wait(n => window.__SHIPIT__.fxInfo().swirl === n, count);
+    await wait(n => window.__SHIPIT__.fxInfo().liquidSnow.total === n, count);
+    assert.equal((await fx()).liquidSnow.outside, 0);
     await sample('Schneewirbel', q);
   }
   await quality('low', true);
+  // Re-impulse after quality switch to test settling independent of GPU warmup.
+  await page.click('#shake');
+  await wait(() => window.__SHIPIT__.fxInfo().liquidSnow.highest > 12);
+  await wait(() => window.__SHIPIT__.fxInfo().liquidSnow.age >= 9.5);
+  const snow = (await fx()).liquidSnow;
+  assert.ok(snow.airborne < snow.total * .25 && snow.outside === 0, JSON.stringify(snow));
   await wait(() => window.__SHIPIT__.fxInfo().swirl === 0 && Math.abs(window.__SHIPIT__.fxInfo().deskTilt) < .002);
+  console.log('Flocken nach 9,5 s:', JSON.stringify(snow));
   await shot('03-schnee-gesetzt');
   await page.click('#start');
   await state('flyin'); await sample('Einflug', 'low');
