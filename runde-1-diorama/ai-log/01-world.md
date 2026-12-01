@@ -251,3 +251,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 036 · Vier fehlende Bewohner aus freigestellten Frontbildern rekonstruieren
 - **Ergebnis:** Basis e9315f4. Vier RGBA-Referenzen und Jobs mit 18000 Zieldreiecken. Alte eigene Ports 18248/18249 per PID beendet. Tatsächlicher NPC-Cast enthält noch keinen Dorfbewohner; soll sichtbar eingebunden werden.
 - **Belege:** e774913ef55476fd9c35990479b442ec8b3bb00fcd768ef8a86645d48741b6cf  baker.png;2e1bc0c87c4eeb4f26cd93c2524d23966a359bf5258dbae0eaaf01b073e740cf  singer.png;668d443a9487c34c3148ec71072ccc36b1a07d65f49ac109bab73c6640802187  snowman.png;0b8059c14f1fd5884cbfe4ac35f1727dee7de649be4beadaadc29295cdde747d  villager.png;
+
+### 037 · 2026-12-01 03:56 CET · Realismus: Fortsetzung 036b und Chor-GLB
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, ComfyUI, analyze_image
+- **Prompt/Auftrag:** 036b · WIP sichern, Originalmodelle sichten und brauchbare einbinden
+- **Ergebnis:** Sängerin ALT im Probe-Render vollständig; Standardoutput (858 Dreiecke) fragmentiert. Bäckerin und Dorfbewohner sichtbar fragmentiert; je ein erlaubter Alt-Neuversuch auf neutralem Grund. Schneemann ALT weiterhin fraglich, trotz intakter Silhouette. Kein zusätzlicher Chor-Job.
+- **Belege:** _work/realismus/bewohner/*probe*.png; singer.glb 163808 Byte / 19908 Dreiecke

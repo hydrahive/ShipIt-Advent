@@ -192,7 +192,7 @@ function buildLegacyCharacter(kind: Kind): Character {
   return { root, animate };
 }
 
-const figureModels: Partial<Record<Kind, WorldModel>> = { child: 'child-b', elf: 'elf', reindeer: 'reindeer' };
+const figureModels: Partial<Record<Kind, WorldModel>> = { child: 'child-b', singer: 'singer', elf: 'elf', reindeer: 'reindeer' };
 
 /** Füße bei y=0, Gesicht +z. Ohne geladenes Modell bleibt die Ersatzfigur aktiv. */
 export function buildCharacter(kind: 'snowman'): Character & { controls: NoseControl };
@@ -225,6 +225,7 @@ export function buildCharacter(kind: Kind): Character {
       nose = carrot(); nose.visible = noseOn; snowBody.add(nose);
       const muzzleY = 1.41;
       group.updateMatrixWorld(true);
+      // Beim Cache-Treffer wie beim späten Einhängen ist group noch unparented.
       const ray = new T.Raycaster(new T.Vector3(0, muzzleY, 2), new T.Vector3(0, 0, -1));
       const hit = ray.intersectObject(group, true)[0];
       nose.position.set(0, muzzleY, (hit?.point.z ?? .22) + .079);
