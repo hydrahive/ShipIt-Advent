@@ -1,6 +1,7 @@
+import { FEATURES } from '../config/features';
 import * as T from 'three';
 import type { HouseSpec } from '../config/layout';
-import { ball, box, Cutouts, cylinder } from './craft';
+import { ball, box, Cutouts, cylinder, seed } from './craft';
 import { overlay, surface } from './dorfPbr';
 import { walnut } from './walnut';
 
@@ -23,6 +24,29 @@ amber.onBeforeCompile = shader => {
     totalEmissiveRadiance *= vColor.rgb * (.35 + .7 * grad * vignette) * (1. - .32 * curtain);
   `);
 };
+
+// Brightness and color share the existing vertex-color channel; no extra batch.
+const windowLight = new T.MeshStandardMaterial({ vertexColors: true, emissive: 0xffffff, emissiveIntensity: 1 });
+windowLight.onBeforeCompile = shader => {
+  shader.vertexShader = 'varying vec2 paneUV;\n' + shader.vertexShader.replace('#include <begin_vertex>',
+    '#include <begin_vertex>\n paneUV = uv;');
+  shader.fragmentShader = 'varying vec2 paneUV;\n' + shader.fragmentShader
+    .replace('#include <color_fragment>', `#include <color_fragment>
+      diffuseColor.rgb = vec3(.022, .027, .031);`)
+    .replace('#include <emissivemap_fragment>', `
+      vec2 p = paneUV;
+      float cross = smoothstep(.024, .044, abs(p.x-.5)) * smoothstep(.029,.053,abs(p.y-.426));
+      float hem = .164 + .155*p.y + .027*sin(p.y*8.);
+      float open = smoothstep(hem-.016, hem+.022, min(p.x,1.-p.x));
+      float folds = .22 + .115*sin(p.x*66.) + .06*sin(p.x*101.);
+      float reveal = mix(folds,1.,open);
+      float room = mix(.96,.24,smoothstep(.04,.96,p.y));
+      float warmSpot = exp(-8.*dot(p-vec2(.57,.24),p-vec2(.57,.24)));
+      totalEmissiveRadiance *= vColor.rgb * cross * reveal * (room + .30*warmSpot);
+    `);
+};
+
+export interface WindowPool { position: T.Vector3; tint: T.Color; radius: number }
 
 let materials: ReturnType<typeof houseMaterials> | undefined;
 function houseMaterials() {
@@ -73,8 +97,20 @@ function snowLip(length: number, depth: number, height: number, phase: number) {
   return result;
 }
 
-export function house(spec: Pick<HouseSpec, 'id'>, outside?: 'mill' | 'wood' | 'farm' | 'barn') {
+export function house(spec: Pick<HouseSpec, 'id'>, outside?: 'mill' | 'wood' | 'farm' | 'barn', instanceId: string = spec.id) {
   const g = new T.Group();
+  const d4 = FEATURES.dorfLook;
+  const random = seed([...instanceId].reduce((n,c) => Math.imul(n,31)+c.charCodeAt(0),16));
+  const pools: WindowPool[] = [];
+  if (d4) g.userData.windowPools = pools;
+  function pane(legacy: number, spill?: T.Vector3) {
+    if (!d4) return legacy;
+    const t = random(), brightness = random() < .20 ? 0 : .46 + .50 * random();
+    // sRGB endpoints approximate 2200 and 3200 K before linearization.
+    const tint = new T.Color().setRGB(1, .58+.14*t, .23+.24*t, T.SRGBColorSpace);
+    if (spill && brightness > 0) pools.push({position:spill,tint:tint.clone().multiplyScalar(.53*brightness),radius:2.05});
+    return tint.multiplyScalar(brightness).getHex();
+  }
   const [wall, roof, accent] = outside === 'barn' ? [0xa76c57,0x714431,0x995443] : outside === 'mill' ? [0xabb9c5,0x4f6c83,0x526d61] : facade[spec.id];
   const h = spec.id === 'chapel' ? 4.7 : spec.id === 'house6' ? 3.65 : 4.2;
   const rise = 2.45;
@@ -108,7 +144,7 @@ export function house(spec: Pick<HouseSpec, 'id'>, outside?: 'mill' | 'wood' | '
     const c = Math.cos(angle), s = Math.sin(angle);
     const piece = (batch: Cutouts, color: number, w: number, h: number, d: number, u: number, v: number, depth: number) =>
       batch.add(box(w, h, d).rotateY(angle), color, x + c * u + s * depth, y + v, z - s * u + c * depth);
-    piece(lit, 0xffc270, 1.09, 1.35, .038, 0, 0, .04);
+    piece(lit, pane(0xffc270, new T.Vector3(x+s*1.03,y,z+c*1.03)), 1.09, 1.35, .038, 0, 0, .04);
     for (const sign of [-1, 1]) {
       piece(p, timber, .12, 1.55, .17, sign * .58, 0, .10);
       piece(p, timber, 1.25, .12, .17, 0, sign * .71, .10);
@@ -148,12 +184,13 @@ export function house(spec: Pick<HouseSpec, 'id'>, outside?: 'mill' | 'wood' | '
     roofing.add(cylinder(0, 1.57, 2.7, 4).rotateY(Math.PI / 4), roofTint, 0, 9.75, 2.33);
     p.add(ball(.22), 0xf6c566, 0, 11.19, 2.33);
     p.add(new T.TorusGeometry(.57, .12, 6, 12), accent, 0, 6.9, 3.3);
-    lit.add(cylinder(.49, .49, .12).rotateX(Math.PI / 2), 0xffc778, 0, 6.9, 3.32);
+    lit.add(cylinder(.49, .49, .12).rotateX(Math.PI / 2), pane(0xffc778), 0, 6.9, 3.32);
     p.add(box(.12, .95, .19), roof, 0, 6.9, 3.4);
     p.add(box(.95, .12, .19), roof, 0, 6.9, 3.4);
   } else {
     p.add(box(1.35, .95, .17), accent, 0, h + .70, 2.99);
-    for (const x of [-.28, .28]) lit.add(box(.46, .71, .1), 0xffca7d, x, h + .70, 3.09);
+    if (d4) lit.add(box(1.05, .71, .1), pane(0xffca7d), 0, h + .70, 3.09);
+    else for (const x of [-.28, .28]) lit.add(box(.46, .71, .1), 0xffca7d, x, h + .70, 3.09);
   }
   if (outside === 'mill') {
     const x = 3.17, y = 1.90;
@@ -169,6 +206,6 @@ export function house(spec: Pick<HouseSpec, 'id'>, outside?: 'mill' | 'wood' | '
     metric(roofing.finish(g, materials.roof), 2.8, true), metric(p.finish(g, materials.oak), 1.6)]) {
     batch.castShadow = batch.receiveShadow = true;
   }
-  lit.finish(g, amber);
+  lit.finish(g, d4 ? windowLight : amber);
   return g;
 }

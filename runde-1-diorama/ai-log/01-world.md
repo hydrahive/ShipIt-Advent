@@ -757,3 +757,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 053b Schritt 5
 - **Ergebnis:** Bündel aus räumlich ausgerichteten Nadelzweigen, dezentere Lichter und Beeren. Strümpfe mit gerippten Bündchen und Wollrelief, kleine Deko auf dem Sims. Namen der bestehenden Batches und Anker erhalten.
 - **Belege:** src/world/cabin/room.ts
+
+### 110 · 2026-12-01 18:32 CET · Realismus: Variierte Fenster hinter dorfLook
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** D4 Dorffenster
+- **Ergebnis:** Deterministische Farbe und Leuchtdichte je Fenster, rund ein Fünftel dunkel, prozedurale Sprossen, Vorhänge und Verlauf in bestehendem Batch; lokale Scheinpositionen bleiben bei der Weiler-Zusammenführung erhalten.
+- **Belege:** houses.ts und outerHouses.ts; Typecheck.
