@@ -1,3 +1,4 @@
+import { createVillageLife } from '../npc/villageLife';
 import { followMoon } from '../world/moon';
 import { studyEnvironment } from '../world/studyEnvironment';
 import { NeutralToneMapping, SRGBColorSpace, Color, DirectionalLight, Group, HemisphereLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
@@ -103,6 +104,7 @@ export function createApp(parent: HTMLElement) {
   const sleigh = createSleigh(ctx, village, walker.place);
   const presents = createPresents(ctx, houses.anchors);
   const npcs = createNpcs(ctx, houses.anchors);
+  const life = createVillageLife(ctx);
   const fx = createFx(ctx, desk.anchors ?? {}, houses.anchors);
   const manualClock = debug && new URLSearchParams(location.search).has('manualClock');
   let virtualMs = 0;
@@ -115,6 +117,7 @@ export function createApp(parent: HTMLElement) {
     } : undefined,
   });
   if (debug) Object.assign(Reflect.get(window, '__SHIPIT__'), {
+    villageLife: life.debug,
     emitSnowballHit(targetId: string) {
       const position = houses.anchors[targetId];
       if (!targetId.startsWith('npc:') || !position) return false;
@@ -184,6 +187,7 @@ export function createApp(parent: HTMLElement) {
     sleigh.update(dt, ms / 1000);
     presents.update(dt, ms / 1000);
     npcs.update(dt, ms / 1000);
+    life.update(dt, ms / 1000);
     if (input.pressed('interact')) interact.trigger();
     houses.lateUpdate(dt, ms / 1000);
     const nearest = interact.nearest();

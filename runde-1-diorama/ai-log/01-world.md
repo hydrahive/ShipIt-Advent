@@ -570,3 +570,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 047 · Abschluss; c577126, d80ebd7, 96f5bb4, 42c7a8d
 - **Ergebnis:** Drei GLBs ausgeliefert (Schlitten 5/10, Reh 6/10, Rodelkind 9/10). Pferd (4/10), Korbfrau (3/10) und Holzsammler (4/10) auch nach einzigem Neuversuch sichtbar fragmentiert; keine Roh-Rekonstruktion veröffentlicht. Maximal zwei gleichzeitige Jobs, keine Statusabfragen. Loaderprobe für alle ausgelieferten GLBs: Boden y=0, je ein Draw Call; Reh mit Fell-UV und aktivem Trabprofil. Typcheck/Build grün, dist 11.064.102 Byte. Kein Einbau; G3 nicht abgenommen. Eigener Vite per PID und Probe-Server sauber beendet.
 - **Belege:** _work/assets-welt/{runtime.log,horse-sleigh-0.png,deer-doe-0.png,child-sled-alt-0.png,horse-alt-0.png,villager-b-alt-0.png,villager-c-alt-0.png}; modelLife-Übergabe in models.ts (worldLifeModels)
+
+### 083 · 2026-12-01 14:22 CET · Realismus: Dorf erhält dekorative Laufwege
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 048 auf 0a00ce3; unterwegs ohne neue GLBs
+- **Ergebnis:** 8 Spaziergänger, 3 Rehe, 2 Zugrentiere und 3 Rodelkinder plus Wagen; keine Interaktables oder Questanker. Dekorative Wege im Kern und Waldrand.
+- **Belege:** src/npc/villageLife.ts; src/config/layout.ts
