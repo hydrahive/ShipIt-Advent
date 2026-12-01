@@ -1,3 +1,4 @@
+import { snowTracks } from './snowTracks';
 import { snowRelief } from './snowRelief';
 import * as T from 'three';
 import type { Built, Quality } from '../core/types';
@@ -71,6 +72,7 @@ function terrain(root: T.Group) {
   tile.setIndex(indices); tile.computeVertexNormals();
   const finish = overlay(surface('schnee', 1.23), 'kopfstein-schnee', `
     ${snowRelief}
+    ${snowTracks}
     float paving(vec2 uv) {
       vec2 p = uv * 3.6 - vec2(${PLAZA.x.toFixed(2)}, ${(-PLAZA.z).toFixed(2)});
       float broken = .56 * sin(p.x * 2.7 + p.y * 1.4) + .29 * cos(p.y * 4.1 - p.x * 2.9);
@@ -82,10 +84,16 @@ function terrain(root: T.Group) {
   finish.onBeforeCompile = function (shader, renderer) {
     blend.call(this, shader, renderer);
     shader.fragmentShader = shader.fragmentShader
-      .replace('texture2D(normalMap, vNormalMapUv).xyz', 'snowNormalSample(normalMap, vNormalMapUv, 1. - dorfMix)')
+      .replace('texture2D(normalMap, vNormalMapUv).xyz', 'mix(snowNormalSample(normalMap, vNormalMapUv, 1. - dorfMix), vec3(.5,.5,1.), packedSnow * .67)')
       .replace('#include <color_fragment>', `#include <color_fragment>
+        vec3 trails = snowTrail(vMapUv * 3.6) * (1. - dorfMix);
+        float packedSnow = max(trails.x, trails.y * .83);
+        diffuseColor.rgb *= mix(vec3(1.), vec3(.34,.43,.57), packedSnow);
+        diffuseColor.rgb *= 1. + trails.z * .37;
         float snowTone = snowNoise(vMapUv * .36 + 8.9) * 2. - 1.;
         diffuseColor.rgb *= 1. + (1. - dorfMix) * snowTone * vec3(.06,.046,.032);
+      `).replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
+        roughnessFactor = mix(roughnessFactor, .41, packedSnow * .72);
       `).replace('#include <aomap_fragment>', `#include <aomap_fragment>
         // Self-occlusion of wind-carved troughs that the unchanged mesh cannot cast.
         float reliefHeight = snowHeight(vMapUv * 3.6);
@@ -110,7 +118,7 @@ function terrain(root: T.Group) {
         float alignment = smoothstep(.958, .998, dot(crystal, halfMoon));
         float range = (1. - smoothstep(9., 15., length(vViewPosition))) * (1. - smoothstep(.58, 1.45, footprint));
         float crystalLight = smoothstep(.1, .49, length(reflectedLight.directDiffuse));
-        float shine = spark * alignment * range * crystalLight * step(.74, snowHash(cell + 95.)) * (1. - dorfMix);
+        float shine = spark * alignment * range * crystalLight * step(.74, snowHash(cell + 95.)) * (1. - dorfMix) * (1. - packedSnow * .72);
         outgoingLight += vec3(.55,.75,1.0) * shine;
         #include <opaque_fragment>
       `);

@@ -376,3 +376,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 032c
 - **Ergebnis:** Kristalle in etwa 6 cm großen Weltzellen mit Abstands-/Pixel-LOD, Mond-Halbvektor und Begrenzung auf beleuchteten Schnee; keine zusätzlichen Draw Calls.
 - **Belege:** _work/realismus/dorf-c/Glitzer-{Augenhoehe,Platz}.png; glitzer.log.
+
+### 055 · 2026-12-01 04:30 CET · Realismus: Gebrauchsspuren im Schneematerial
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 032c
+- **Ergebnis:** Wege aus vorhandenen Türpositionen abgeleitet, parallele Kufenspuren zum Stall, rauere lockere Ränder und glatterer, optisch verdichteter Schnee; keine zusätzliche Geometrie.
+- **Belege:** _work/realismus/dorf-c/Final-{Augenhoehe,Platz,Haus}.png.
