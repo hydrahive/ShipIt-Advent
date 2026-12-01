@@ -106,3 +106,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 027 · synchroner Vertrag ohne Engine-Eingriff
 - **Ergebnis:** Objekt und animierbarer Legacy-Ersatz sofort, Meshopt-GLB nach Ladeabschluss im selben Root. Cache pro Datei, optionaler Parallelpreload; ?models=legacy schaltet für den Freeze um. Kanonische Meter und y=0 über Baking. Probe aus Lead-Log #025 unverändert registriert.
 - **Belege:** public/models/santa.glb, 19985 Dreiecke, 189764 Byte, src/world/{models,santa}.ts; tsc grün
+
+### 016 · 2026-12-01 02:27 CET · Realismus: Vierfach-Gespann mit Lederzeug
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, google/gemini-3-pro-image-preview, ComfyUI (good), glb-probe.mjs, analyze_image
+- **Prompt/Auftrag:** 027 · Rentier in Profilansicht, 12000 Ziel-Dreiecke, 2,46 m
+- **Ergebnis:** Profil zeigt vier Beine und Schnauze rechts. -90° Ausrichtung bringt Blick auf +z. Zwei isolierte Bodenfragmente durch Komponentenauswahl entfernt. Vier Instanzen teilen Geometrie/Textur; Holz, dunkle Lederriemen und Metallbeschläge am Schlitten. Sitz und Spur-Anker bleiben.
+- **Belege:** public/models/reindeer.glb, roh 11941 Dreiecke, 168812 Byte; _work/realismus/figuren/reindeer-probe-*.png; tsc grün

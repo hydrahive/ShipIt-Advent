@@ -2,15 +2,51 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
-type ModelSpec = { height: number; yaw?: number; centerX?: number };
+type ModelSpec = { height: number; yaw?: number; centerX?: number; largestComponent?: boolean };
 const specs = {
   santa: { height: 1.8 },
+  reindeer: { height: 2.46, yaw: -Math.PI / 2, largestComponent: true },
 } satisfies Record<string, ModelSpec>;
 export type WorldModel = keyof typeof specs;
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const cache = new Map<WorldModel, T.Group>();
 const pending = new Map<WorldModel, Promise<void>>();
 const legacy = typeof location !== 'undefined' && new URLSearchParams(location.search).get('models') === 'legacy';
+
+// Das Rentier hat isolierte Rekonstruktionsinseln aus dem Studioboden.
+// UV-Nähte vor der Komponentensuche positionsgleich verbinden, aber UVs erhalten.
+function retainLargest(source: T.BufferGeometry) {
+  const p = source.getAttribute('position'), index = source.getIndex();
+  if (!index) return source;
+  const roots = Int32Array.from({ length: p.count }, (_, i) => i);
+  function find(i: number) { while (roots[i] !== i) { roots[i] = roots[roots[i]]; i = roots[i]; } return i; }
+  function union(a: number, b: number) { roots[find(a)] = find(b); }
+  const cells = new Map<string, number>(), grid = (x: number) => Math.round(x * 1e5);
+  for (let i = 0; i < p.count; i++) {
+    const k = `${grid(p.getX(i))}:${grid(p.getY(i))}:${grid(p.getZ(i))}`;
+    const prev = cells.get(k);
+    if (prev === undefined) cells.set(k, i); else union(prev, i);
+  }
+  for (let i = 0; i < index.count; i += 3) { const a = index.getX(i); union(a, index.getX(i + 1)); union(a, index.getX(i + 2)); }
+  const sizes = new Map<number, number>();
+  for (let i = 0; i < index.count; i += 3) { const a = find(index.getX(i)); sizes.set(a, (sizes.get(a) ?? 0) + 1); }
+  if (sizes.size < 2) return source;
+  const largest = [...sizes].sort((a, b) => b[1] - a[1])[0][0];
+  const remap = new Map<number, number>(), kept: number[] = [];
+  for (let i = 0; i < index.count; i++) {
+    const a = index.getX(i);
+    if (find(a) !== largest) continue;
+    if (!remap.has(a)) remap.set(a, remap.size);
+    kept.push(remap.get(a)!);
+  }
+  const result = new T.BufferGeometry().setIndex(kept);
+  for (const [name, attr] of Object.entries(source.attributes)) {
+    const values = new Float32Array(remap.size * attr.itemSize);
+    remap.forEach((b, a) => { for (let i = 0; i < attr.itemSize; i++) values[b * attr.itemSize + i] = attr.getComponent(a, i); });
+    result.setAttribute(name, new T.BufferAttribute(values, attr.itemSize));
+  }
+  return result;
+}
 
 // Meshopt liefert hier quantisierte Attribute. Vor Baking und Shader-Arbeit in Meter umwandeln.
 function bake(scene: T.Group, spec: ModelSpec) {
@@ -19,7 +55,7 @@ function bake(scene: T.Group, spec: ModelSpec) {
   const flat = new T.Group();
   scene.traverse(o => {
     if (!(o instanceof T.Mesh)) return;
-    const geometry: T.BufferGeometry = o.geometry.clone();
+    let geometry: T.BufferGeometry = o.geometry.clone();
     for (const name of ['position', 'normal']) {
       const a = geometry.getAttribute(name);
       if (!a) continue;
@@ -28,6 +64,10 @@ function bake(scene: T.Group, spec: ModelSpec) {
       geometry.setAttribute(name, new T.BufferAttribute(f, 3));
     }
     geometry.applyMatrix4(yaw.clone().multiply(o.matrixWorld));
+    if (spec.largestComponent) {
+      const clean = retainLargest(geometry);
+      if (clean !== geometry) { geometry.dispose(); geometry = clean; }
+    }
     const m = new T.Mesh(geometry, o.material);
     m.castShadow = m.receiveShadow = true;
     flat.add(m);
