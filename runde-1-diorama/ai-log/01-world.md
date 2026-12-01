@@ -549,3 +549,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 047 · Erstes Paar
 - **Ergebnis:** Pferdeschlitten vollständig, GPT-4o 5/10. Pferd mit 779 Dreiecken stark verzerrt; anderer Profilbildansatz für den einzigen Neuversuch vorgemerkt. Nur brauchbare GLBs registriert.
 - **Belege:** _work/assets-welt/{horse,horse-sleigh}-0.png
+
+### 080 · 2026-12-01 13:21 CET · Realismus: Reh und proportionale Trabzonen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, GPT-4o
+- **Prompt/Auftrag:** 047 · Reh im Modellregister, kein Einbau
+- **Ergebnis:** Probe 6/10, Körper und Kopf erkennbar, leichte Artefakte an Beinen. Profil quadruped skaliert Hüft-/Kniezonen und Trab mit Rumpflänge. Profilseite auf die Gegenflanke projiziert, wie beim Rentier.
+- **Belege:** _work/assets-welt/deer-doe-{0,1,2}.png
