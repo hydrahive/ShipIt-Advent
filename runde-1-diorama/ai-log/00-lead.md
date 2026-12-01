@@ -805,3 +805,32 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Ein globaler Hebel (Post) wirkt auf alle 4 R9-Bilder gleichzeitig und ist günstiger als weitere Einzel-Etappen.
   - 041 (Innenräume) läuft parallel ohne Datei-Überschneidung.
+
+### 045 · 2026-12-01 05:35 CET · fx-Lauf 042 in Schleife abgebrochen, Commits vollständig → Lead prüft mit Paarvergleich und merged
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, analyze_image (openai/gpt-4o, google/gemini-2.5-flash), PIL
+- **Prompt/Auftrag:** Rückmeldung 59219b0e (fx): „Loop erkannt“
+- **Ergebnis:**
+  - Der Branch hatte alle 4 Schritte committet:
+    - `e2c8b56` MSAA im Composer
+    - `e7e61ba` Finish-Pass (`src/fx/finish.ts`)
+    - `f983434` Stärke halbiert
+    - `59dff17` Bloom-Schwelle 0,91 → 1,02
+  - Die Schleife entstand in der Bewertungsphase: Für 042-nachher fehlte `bewertung.md`.
+  - **Befund zur Messmethode:** Der Vorher-Lauf 042 auf praktisch identischem Stand (039-final; Bilddifferenz 0,37 Graustufen) ergab Gemini 4/3/3/4 statt 7/5/3/4, gpt-4o 6/6/4/3 statt 6/6/5/4. **Einzelnoten schwanken um bis zu ±3**, als Ziel für ±1-Schritte taugen sie nicht.
+  - Neue Lead-Methode: **Paarvergleich** (A links, B rechts, „Welche wirkt fotografischer?“) mit Gegenprobe bei vertauschten Seiten:
+    - gpt-4o: 4/4 Bilder → nachher besser
+    - vertauscht (Dorf, gpt-4o) → nachher besser
+    - Gemini vertauscht (Schreibtisch) → nachher besser
+    - Begründungen jedes Mal: „glattere Kanten, natürlicher Kontrast, Lichtschimmer subtiler“
+  - Objektiv: Anteil harter Pixelsprünge (Laplace > 60) sinkt um 20–40 %, Treppchen durch MSAA weg:
+    - Schreibtisch 0,98 → 0,59 %
+    - Kugel 1,12 → 0,69 %
+    - Nikolaus 0,96 → 0,59 %
+    - Dorf 1,94 → 1,54 %
+  - Merge → `a3fbe0e`. Integration: e2e, npc, gameplay-m2, fx, audio-ingame und sleigh **alle ✅**. Draw Calls unverändert (höchstens 178 auf Mittel), dist 9,40 MB.
+  - Liegengebliebene Preview-PIDs aus `_work/r9/042-*` geprüft, alle schon beendet. Worktree entfernt.
+- **Belege:** `_work/r9/042-lead/ab-*.png`, `ba-*.png`, `_work/qa/m045/run.log`
+- **Entscheidung/Notiz:**
+  - R9 wird künftig nicht nur mit Einzelnoten, sondern auch mit Paarvergleich und Gegenprobe belegt.
+  - Die Einzelnoten bleiben für die Zielmarke ≥ 7 zugleich ein ehrlicher Hinweis, dass Fotorealismus in WebGL im Browser hier an Grenzen stößt. Der Bericht an den Auftraggeber nennt das offen.
