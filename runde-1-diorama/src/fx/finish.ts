@@ -45,8 +45,8 @@ export function createFinish(ctx: Ctx) {
         c.r = texture2D(tDiffuse, uv + offset).r;
         c.b = texture2D(tDiffuse, uv - offset).b;
         float blur = 0.0;
-        if (focus > 0.0 && radius > globeRadius * .90) {
-          blur = focus * smoothstep(.90, 1.16, radius / globeRadius);
+        if (focus > 0.0 && radius > globeRadius) {
+          blur = focus * smoothstep(1.0, 1.20, radius / globeRadius);
           vec2 b = texel * (11.0 * focus);
           vec3 soft = texture2D(tDiffuse, uv + b * vec2(.93,.31)).rgb
             + texture2D(tDiffuse, uv + b * vec2(-.81,-.43)).rgb
@@ -94,6 +94,7 @@ export function createFinish(ctx: Ctx) {
           ctx.camera.updateMatrixWorld();
           projected.copy(center).applyMatrix4(ctx.camera.matrixWorldInverse);
           const depth = -projected.z;
+          const offAxis = Math.hypot(projected.x, projected.y) / Math.max(1, depth);
           if (depth <= 0) u.focus.value = u.cross.value = 0;
           else {
             projected.applyMatrix4(ctx.camera.projectionMatrix);
@@ -103,7 +104,7 @@ export function createFinish(ctx: Ctx) {
             // außerhalb des Bilds; stattdessen läuft die Brechungswelle nach außen.
             u.globeRadius.value = u.cross.value > 0 && radial <= 1.13 && u.focus.value === 0
               ? MathUtils.lerp(.26, .76, 1 - MathUtils.smoothstep(radial, .90, 1.10))
-              : MathUtils.clamp(focal * radius / Math.sqrt(Math.max(1, depth * depth - radius * radius)), .02, 2);
+              : MathUtils.clamp(focal * radius * (1.04 + offAxis) / Math.sqrt(Math.max(1, depth * depth - radius * radius)), .02, 3);
           }
         }
       }

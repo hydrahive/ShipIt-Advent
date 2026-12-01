@@ -250,3 +250,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Regressionssuiten bei Startlast unter 16 nachholen.
 - **Ergebnis:** Sleigh Exit 0 bei Startlast 13,74 (Ende 33,40); E2E Exit 1 bei Startlast 13,82 (Ende 20,88), Blitz vorhanden aber rAF-Flugdauer 4533 ms bei Flag aus. Rest nicht gestartet, Last über 16. Kein Freigabebeleg.
 - **Belege:** _work/uebergang/nach-feedback/final/{suiten.log,suiten-retry.log,e2e.log,retry-sleigh.log}
+
+### 034 · 2026-12-01 18:20 CET · Miniatur im Linsen-Anflug scharf halten
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Schärfezug nur außerhalb der projizierten Kugel.
+- **Ergebnis:** Blur weich erst jenseits der konservativ gepolsterten Silhouette, einschließlich seitlich versetzter Kameras.
+- **Belege:** src/fx/finish.ts
