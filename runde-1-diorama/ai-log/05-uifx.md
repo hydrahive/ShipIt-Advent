@@ -155,3 +155,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Grüße oben/unten, Logo als eigenes Siegel und freie Mitte.
 - **Ergebnis:** Papiermenü auf Titel und Steuerung reduziert, unveränderte Selektoren. Metallverlauf, langsamer Glanz, reduced-motion und Zustandsübergänge rein per DOM/CSS.
 - **Belege:** src/ui/hud.ts; src/ui/hud.css; npm run build
+
+### 023 · 2026-12-01 13:33 CET · Aufnahmepfad und kompakte Auflösung angepasst
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; GPT-4o
+- **Prompt/Auftrag:** PNG-Aufnahme und alle drei Qualitätsstufen prüfen.
+- **Ergebnis:** Schreibtisch-PNG blendet die Karte ein, Canvas-Trailer bleibt absichtlich unverändert (dokumentiert). Die Signatur rückt bis 1000 px etwas vom Bedienmenü ab.
+- **Belege:** tests/tools/{schriftzug,media-capture}.mjs; media/README.md; _work/schriftzug/bildanalyse-gpt-4o.md

@@ -65,7 +65,9 @@ async function open(w, h) {
   assert.equal(await page.evaluate(() => window.__SHIPIT__.manualClock), true);
   const select = page.locator('#quality');
   await select.selectOption('high');
-  await page.addStyleTag({ content: '.ship-ui > * { visibility: hidden !important }' });
+  await page.addStyleTag({ content: `.ship-ui > :not(#christmas-card) { visibility: hidden !important }
+    #christmas-card, .card-lettering { transition: none; animation: none }` });
+  await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => {
     const { renderer } = window.__SHIPIT_TUNE__;
     window.capture = { shot: null, keys: (code, down) => window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code })) };
