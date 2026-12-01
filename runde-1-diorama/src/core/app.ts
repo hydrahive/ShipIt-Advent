@@ -2,7 +2,7 @@ import { cabinEnvironment } from '../world/cabin/environment';
 import { createVillageLife } from '../npc/villageLife';
 import { followMoon } from '../world/moon';
 import { studyEnvironment } from '../world/studyEnvironment';
-import { NeutralToneMapping, SRGBColorSpace, Color, DirectionalLight, Group, HemisphereLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
+import { NeutralToneMapping, SRGBColorSpace, Color, DirectionalLight, Group, HemisphereLight, MeshBasicMaterial, PerspectiveCamera, Scene, Vector3, WebGLRenderer, WebGLRenderTarget } from 'three';
 import { createAudio } from '../audio';
 import { applyFeatureOverrides, FEATURES } from '../config/features';
 import * as layout from '../config/layout';
@@ -240,7 +240,22 @@ export function createApp(parent: HTMLElement) {
         // sonst scheitern zwei Depth-Programme der Tannenkronen beim Linken (Auftrag 044/044b, Lead #050).
         // Beides läuft im selben Tick, vor dem ersten sichtbaren Frame.
         const firstShadowStart = performance.now();
-        fx.render(dt);
+        if (cabin && renderer.shadowMap.enabled) {
+          // Warm only the depth variants with the original shadow casters. The
+          // color pass and transmission must not compile twice at startup.
+          const target = new WebGLRenderTarget(1, 1);
+          const material = new MeshBasicMaterial({ colorWrite: false });
+          const previousTarget = renderer.getRenderTarget();
+          const previousMaterial = scene.overrideMaterial;
+          scene.overrideMaterial = material;
+          renderer.setRenderTarget(target);
+          try { renderer.render(scene, camera); }
+          finally {
+            renderer.setRenderTarget(previousTarget);
+            scene.overrideMaterial = previousMaterial;
+            material.dispose(); target.dispose();
+          }
+        } else fx.render(dt);
         if (debug) performance.measure('shipit:first-shadow-frame', { start: firstShadowStart, end: performance.now() });
         scene.environment = studyEnv;
         studyReady = true;

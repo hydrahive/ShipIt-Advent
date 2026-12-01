@@ -274,3 +274,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Hütten-Technik: Startzeit R3
 - **Ergebnis:** Start backt synchron einmal die gesamte Hütten-Kopie in sechs Richtungen, inklusive PMREM-Filterung bei bisher 256 je Seite. 128 reduziert die Texelzahl auf ein Viertel. Szene, Lichter und Belichtung der Reflexion bleiben gleich.
 - **Belege:** src/world/cabin/environment.ts; Lead-Basis 1481 ms für PMREM mit Hütte, 52 ms ohne.
+
+### 040 · 2026-12-01 18:57 CET · R3-Start: Schatten ohne doppelten Filmrender vorbereiten
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Hütten-Technik: Startzeit R3
+- **Ergebnis:** Der erste Kaltstart erzeugte Schatten und einen kompletten Farb-/Transmissions-/Post-FX-Pass ohne PMREM und danach erneut mit PMREM. Hütten-Warmup rendert für die Schatten in ein temporäres 1×1-Ziel mit einfacher Materialüberschreibung nur für den Farbdurchlauf. Tiefenmaterialien, Schattenauflösung, Beleuchtungswechsel und normaler Startpfad bleiben erhalten.
+- **Belege:** Typecheck und Build grün. GPU- und Browserabnahme separat unter Sperre.
