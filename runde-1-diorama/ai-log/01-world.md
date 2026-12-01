@@ -778,3 +778,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** D4 Dorffenster
 - **Ergebnis:** Gameplay-Test prüft Fensterschein bei ausgeschalteten Laternen.
 - **Belege:** tests/gameplay-m2.mjs.
+
+### 113 · 2026-12-01 19:05 CET · Realismus: Dorffenster: prozeduraler Raum und gerichteter Schein
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** D4 Dorffenster
+- **Ergebnis:** Blickabhängige Schnittpunkte mit Rückwand, Boden und Seiten des Pseudoraums; warme Laibungskante im Fensterbatch. Bodenlicht weiter vor der Fassade, stärker und entlang der Fensternormalen gestreckt. Kein zusätzlicher Draw Call, Änderungen hinter dorfLook.
+- **Belege:** houses.ts, fx/index.ts und fx/lanternGlow.ts; Produktionsbuild; Bildlauf unter _work/dorf-fenster/runde2/.

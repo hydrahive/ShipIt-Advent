@@ -17,15 +17,17 @@ export function createFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, anchors
     if (id.startsWith('lantern:')) glow.addGlow(at.clone().add(new Vector3(0, 2.71, 0)), 0xffbd72, 3.65);
   }
   if (glow) {
-    const point = new Vector3();
+    const point = new Vector3(), outwardWorld = new Vector3();
     ctx.villageRoot.updateWorldMatrix(true, true);
     ctx.villageRoot.traverse(object => {
       const windows = object.userData.windowPools as WindowPool[] | undefined;
       if (!windows) return;
-      for (const { position, tint, radius } of windows) {
+      for (const { position, tint, radius, outward } of windows) {
         object.localToWorld(point.copy(position));
         ctx.villageRoot.worldToLocal(point);
-        glow.addGlow(point, tint, radius, 'window');
+        object.localToWorld(outwardWorld.copy(position).add(outward));
+        ctx.villageRoot.worldToLocal(outwardWorld);
+        glow.addGlow(point, tint, radius, 'window', outwardWorld.sub(point));
       }
     });
   }

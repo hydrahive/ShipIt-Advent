@@ -36,17 +36,35 @@ windowLight.onBeforeCompile = shader => {
     .replace('#include <emissivemap_fragment>', `
       vec2 p = paneUV;
       float cross = smoothstep(.024, .044, abs(p.x-.5)) * smoothstep(.029,.053,abs(p.y-.426));
-      float hem = .164 + .155*p.y + .027*sin(p.y*8.);
+      float hem = .18 + .16*p.y + .025*sin(p.y*8.);
       float open = smoothstep(hem-.016, hem+.022, min(p.x,1.-p.x));
-      float folds = .22 + .115*sin(p.x*66.) + .06*sin(p.x*101.);
-      float reveal = mix(folds,1.,open);
-      float room = mix(.96,.24,smoothstep(.04,.96,p.y));
-      float warmSpot = exp(-8.*dot(p-vec2(.57,.24),p-vec2(.57,.24)));
-      totalEmissiveRadiance *= vColor.rgb * cross * reveal * (room + .30*warmSpot);
+      float folds = .17 + .08*sin(p.x*66.) + .045*sin(p.x*101.);
+      // Trace into a shallow room in pane space. Derivatives recover the UV
+      // basis even on rotated panes and houses merged in world coordinates.
+      vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition);
+      vec2 ux = dFdx(p), uy = dFdy(p);
+      float det = ux.x*uy.y-ux.y*uy.x;
+      float signUV = det < 0. ? -1. : 1.;
+      vec3 tx = normalize(signUV*(dx*uy.y-dy*ux.y)+vec3(1e-10));
+      vec3 ty = normalize(signUV*(dy*ux.x-dx*uy.x)+vec3(1e-10));
+      vec3 view = normalize(vViewPosition);
+      vec2 ray = clamp(-vec2(dot(view,tx),dot(view,ty))/max(.30,abs(dot(view,normal))),-2.,2.);
+      vec2 bounds = mix(vec2(-.21,-.19),vec2(1.21,1.08),step(vec2(0.),ray));
+      vec2 hit = (bounds-p)/mix(vec2(-1.),vec2(1.),step(vec2(0.),ray))/max(abs(ray),vec2(.001));
+      float depth = min(.67,min(hit.x,hit.y));
+      vec2 roomUV = p+depth*ray;
+      float floorLit = 1.-smoothstep(-.19,.25,roomUV.y);
+      float lamp = exp(-12.*dot(roomUV-vec2(.60,.16),roomUV-vec2(.60,.16)));
+      float room = .16+.56*floorLit+.60*lamp;
+      // A low shelf or sill in the recess, and warm grazing light on the reveal.
+      room *= 1.-.52*(1.-smoothstep(.017,.041,abs(roomUV.y-.11)));
+      float rim = 1.-smoothstep(.014,.083,min(min(p.x,1.-p.x), p.y));
+      totalEmissiveRadiance *= vColor.rgb * (cross * mix(folds,room,open) + .18*rim);
+
     `);
 };
 
-export interface WindowPool { position: T.Vector3; tint: T.Color; radius: number }
+export interface WindowPool { position: T.Vector3; tint: T.Color; radius: number; outward: T.Vector3 }
 
 let materials: ReturnType<typeof houseMaterials> | undefined;
 function houseMaterials() {
@@ -103,12 +121,12 @@ export function house(spec: Pick<HouseSpec, 'id'>, outside?: 'mill' | 'wood' | '
   const random = seed([...instanceId].reduce((n,c) => Math.imul(n,31)+c.charCodeAt(0),16));
   const pools: WindowPool[] = [];
   if (d4) g.userData.windowPools = pools;
-  function pane(legacy: number, spill?: T.Vector3) {
+  function pane(legacy: number, spill?: T.Vector3, outward?: T.Vector3) {
     if (!d4) return legacy;
     const t = random(), brightness = random() < .20 ? 0 : .46 + .50 * random();
     // sRGB endpoints approximate 2200 and 3200 K before linearization.
     const tint = new T.Color().setRGB(1, .58+.14*t, .23+.24*t, T.SRGBColorSpace);
-    if (spill && brightness > 0) pools.push({position:spill,tint:tint.clone().multiplyScalar(.53*brightness),radius:2.05});
+    if (spill && outward && brightness > 0) pools.push({position:spill,tint:tint.clone().multiplyScalar(.40+.72*brightness),radius:2.58,outward});
     return tint.multiplyScalar(brightness).getHex();
   }
   const [wall, roof, accent] = outside === 'barn' ? [0xa76c57,0x714431,0x995443] : outside === 'mill' ? [0xabb9c5,0x4f6c83,0x526d61] : facade[spec.id];
@@ -144,7 +162,7 @@ export function house(spec: Pick<HouseSpec, 'id'>, outside?: 'mill' | 'wood' | '
     const c = Math.cos(angle), s = Math.sin(angle);
     const piece = (batch: Cutouts, color: number, w: number, h: number, d: number, u: number, v: number, depth: number) =>
       batch.add(box(w, h, d).rotateY(angle), color, x + c * u + s * depth, y + v, z - s * u + c * depth);
-    piece(lit, pane(0xffc270, new T.Vector3(x+s*1.03,y,z+c*1.03)), 1.09, 1.35, .038, 0, 0, .04);
+    piece(lit, pane(0xffc270, new T.Vector3(x+s*1.62,y,z+c*1.62), new T.Vector3(s,0,c)), 1.09, 1.35, .038, 0, 0, .04);
     for (const sign of [-1, 1]) {
       piece(p, timber, .12, 1.55, .17, sign * .58, 0, .10);
       piece(p, timber, 1.25, .12, .17, 0, sign * .71, .10);

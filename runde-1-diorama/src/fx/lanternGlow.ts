@@ -11,6 +11,7 @@ export function createLanternGlow(ctx: Ctx) {
   villageRoot.add(lanterns);
   const windows = new Group(); windows.name = 'fx-window-glow'; villageRoot.add(windows);
   function batch(ground: boolean, parent = lanterns) {
+    const window = parent === windows;
     const geometry = new PlaneGeometry(2, 2);
     if (ground) geometry.rotateX(-Math.PI / 2);
     const material = new ShaderMaterial({
@@ -27,7 +28,7 @@ export function createLanternGlow(ctx: Ctx) {
       fragmentShader: `varying vec2 v; varying vec3 tint;
         void main() {
           float r = dot(v,v);
-          float falloff = ${ground ? 'pow(max(0., 1. - r), 2.4) * .28' : 'pow(max(0., 1. - r), 4.) * .16'};
+          float falloff = ${window ? 'pow(max(0., 1. - r), 2.) * .49' : ground ? 'pow(max(0., 1. - r), 2.4) * .28' : 'pow(max(0., 1. - r), 4.) * .16'};
           gl_FragColor = vec4(tint, falloff);
         }`,
     });
@@ -42,7 +43,7 @@ export function createLanternGlow(ctx: Ctx) {
   const pools = batch(true), halos = batch(false);
   const windowPools = batch(true, windows); windowPools.name = 'fx-window-pools';
   const matrix = new Matrix4(), color = new Color();
-  function addGlow(pos: Vector3, tint: ColorRepresentation, radius: number, group: 'lantern' | 'window' = 'lantern'): boolean {
+  function addGlow(pos: Vector3, tint: ColorRepresentation, radius: number, group: 'lantern' | 'window' = 'lantern', outward?: Vector3): boolean {
     const pool = group === 'window' ? windowPools : pools;
     if (pool.count >= capacity || !Number.isFinite(radius) || radius <= 0) return false;
     const i = pool.count;
@@ -50,7 +51,11 @@ export function createLanternGlow(ctx: Ctx) {
     const floor = collision.groundHeight(pos.x, pos.z);
     const dx = (collision.groundHeight(pos.x + .7, pos.z) - collision.groundHeight(pos.x - .7, pos.z)) / 1.4;
     const dz = (collision.groundHeight(pos.x, pos.z + .7) - collision.groundHeight(pos.x, pos.z - .7)) / 1.4;
-    matrix.set(radius,0,0,pos.x, radius*dx,1,radius*dz,floor+.075, 0,0,radius,pos.z, 0,0,0,1);
+    const heading = group === 'window' && outward ? Math.atan2(outward.x,outward.z) : 0;
+    const s = Math.sin(heading), c = Math.cos(heading);
+    const width = radius * (group === 'window' ? .64 : 1), length = radius * (group === 'window' ? 1.30 : 1);
+    matrix.set(width*c,0,length*s,pos.x, width*(dx*c-dz*s),1,length*(dx*s+dz*c),floor+.075,
+      -width*s,0,length*c,pos.z, 0,0,0,1);
     pool.setMatrixAt(i, matrix); pool.setColorAt(i, color);
     matrix.makeScale(radius * .34, radius * .49, 1).setPosition(pos);
     if (group === 'lantern') { halos.setMatrixAt(i, matrix); halos.setColorAt(i, color); }
