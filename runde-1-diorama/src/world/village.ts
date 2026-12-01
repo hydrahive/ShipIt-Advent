@@ -21,7 +21,7 @@ export function groundHeight(x: number, z: number) {
 function terrain(root: T.Group) {
   const rings = 48, slices = 96;
   const positions = [0, 0, 0], indices: number[] = [];
-  const colors: number[] = [];
+  const colors: number[] = [], uv = [0, 0];
   const rng = seed(77);
   const color = () => colors.push(...new T.Color(0xe4eeff).multiplyScalar(0.94 + rng() * 0.06).toArray());
   color();
@@ -29,6 +29,7 @@ function terrain(root: T.Group) {
     const a = i / slices * Math.PI * 2, r = k * GROUND_RADIUS / rings;
     const x = r * Math.cos(a), z = r * Math.sin(a);
     positions.push(x, groundHeight(x, z), z);
+    uv.push(x / 4.7, z / 4.7);
     color();
     const p = 1 + (k - 1) * slices + i, q = 1 + (k - 1) * slices + (i + 1) % slices;
     if (k === 1) indices.push(0, q, p);
@@ -37,8 +38,20 @@ function terrain(root: T.Group) {
   const tile = new T.BufferGeometry();
   tile.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
   tile.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
+  tile.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
   tile.setIndex(indices); tile.computeVertexNormals();
-  part(root, tile, new T.MeshStandardMaterial({ vertexColors: true, roughness: .97 })).receiveShadow = true;
+  // Nahtloses Watte-Relief, rein optisch: der Gameplay-Boden behält seine Höhe.
+  const size = 64, heights = new Uint8Array(size * size);
+  for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) {
+    const u = i * Math.PI * 2 / size, v = j * Math.PI * 2 / size;
+    heights[j * size + i] = 128 + 19 * Math.sin(2 * u + 3 * v) + 10 * Math.cos(7 * u - 5 * v)
+      + 15 * Math.sin(4 * u - 2 * v) + 8 * Math.cos(12 * u + 9 * v);
+  }
+  const fluff = new T.DataTexture(heights, size, size, T.RedFormat);
+  fluff.wrapS = fluff.wrapT = T.RepeatWrapping;
+  fluff.magFilter = T.LinearFilter; fluff.minFilter = T.LinearMipmapLinearFilter;
+  fluff.generateMipmaps = true; fluff.needsUpdate = true;
+  part(root, tile, new T.MeshStandardMaterial({ vertexColors: true, roughness: .97, bumpMap: fluff, bumpScale: .16 })).receiveShadow = true;
   const edge = cylinder(GROUND_RADIUS, GROUND_RADIUS * .97, 2, slices);
   // Only keep the side: the top would overlap the snow disk at y=0.
   const side = edge.groups[0];

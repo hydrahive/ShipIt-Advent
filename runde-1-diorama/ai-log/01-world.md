@@ -36,3 +36,59 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 015 · Abnahme T5, S1, S2, W1; Dorf 77a8b87, Tisch/Kugel 7064cf8, Nikolaus in diesem Commit
 - **Ergebnis:** T5/S1/S2 in der gebauten Szene geprüft. W1 visuell geprüft, weiche Spielgrenze im M0-Branch nicht integriert; vorhandener Schlitten nur als Graybox ergänzt. World-Nebel in der Dorfvorschau angewandt; Engine kann villageFog für den zustandsabhängigen Nebel nutzen und groundHeight an die Kollision geben. Startseite unverändert M0; Dargestelltes über separate Vorschau geprüft. Keine Asset-Dateien, kein Download, keine Installation.
 - **Belege:** npm run typecheck und npm run build erfolgreich. node _work/world/capture.mjs: 18 Browserfälle ohne Fehler, maximal 125 Calls, 210824 Dreiecke, 2 Punktlichter, 1 Shadow-Map. Erste Messung hatte einen 404 fürs Favicon der Testseite, behoben per Data-URL. Screenshots, capture.log und renderer-info.json in shipitgithub/_work/world/.
+
+### 006 · 2026-12-01 01:51 CET · Auftragsbeginn 017
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Shell
+- **Prompt/Auftrag:** Briefing 017, Bastel-Optik für W3/W4/W5 und T5
+- **Ergebnis:** Basis 626fe6d laut Folgeauftrag, vor dem älteren Hash im Briefing. Vorhandene lokale Abhängigkeiten verlinkt; kein Download und keine Installation. Gameplay-Worktree nur gelesen.
+- **Belege:** r1/world/figuren, ARCHITEKTUR §1–2 und §5–6, src/world/index.ts
+
+### 007 · 2026-12-01 01:51 CET · Schlitten und Vierergespann
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, tsc
+- **Prompt/Auftrag:** 017 · W4/T5: geschnitzte Kufen, Geschirr, vier Rentiere und Spurpunkte
+- **Ergebnis:** Verleimtes Holz, Jute, Filz und Pappgeweih aus gebündelten Werkstücken. Je Rentier ein bewegter Spurpunkt am äußeren Hinterhuf; Zügel folgen dem Kopf. seat unverändert.
+- **Belege:** src/world/{sleigh,reindeer}.ts; npm run typecheck grün
+
+### 008 · 2026-12-01 01:54 CET · Bäckerei und Wohnstube
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, tsc
+- **Prompt/Auftrag:** 017 · W3/T5: MUST-Innenräume im 1:1-Maßstab
+- **Ergebnis:** Brot- und Plätzchenregal, Theke, Backofen, Strumpf, Weihnachtsbaum, Sessel, Grammophon. Pro Raum eine Leuchte, Wände und Möbel mit Kollidern. Pflichtanker inklusive Koordinaten unverändert; Feuer und Baumkerzen starten aus und sind separat schaltbar. NPC-Anker ohne doppelte Figuren; Gameplay platziert Figuren.
+- **Belege:** src/world/interiors.ts; anfänglich zu enger Materialtyp im Geometriebatch per Überladung behoben; npm run typecheck grün.
+
+### 009 · 2026-12-01 01:56 CET · Sieben NPC-Figuren aus Filz
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, tsc
+- **Prompt/Auftrag:** 017 · W5/T5: unterscheidbare Silhouetten und sechs Animationsmodi
+- **Ergebnis:** Kind, Bäckerin, Elf, Schneemann, Sänger, Rentier und Dorfbewohner. Genähte Kanten, rollengerechte Kleidung, klappbare Gliedmaßen und sichtbare Sprech-/Singbewegung; Karottennase getrennt schaltbar. Kein Dialogtext oder Platzierungslogik in World.
+- **Belege:** src/world/character.ts; npm run typecheck grün.
+
+### 010 · 2026-12-01 01:57 CET · Werkstatt und Kapelle
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, tsc
+- **Prompt/Auftrag:** 017 · W3/W5/T5: SHOULD-Räume und Übergabe an Gameplay/NPC
+- **Ergebnis:** Werkbänke, Spielzeug, Zimtbündel, Bankreihen, geometrisch geschnittene Buntglasfenster und Altar. bench:workshop und candle:chapel als präzise Positionen für die vorhandenen Gameplay-Aktivitäten ergänzt; keine Flag-Datei geändert.
+- **Belege:** src/world/interiors.ts; npm run typecheck grün.
+
+### 011 · 2026-12-01 01:57 CET · Dorf und Zimmerfenster poliert
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, Canvas, Vite
+- **Prompt/Auftrag:** 017 · Lead-Sichtprüfung: wärmere Häuser, Watte-Schnee, Mond/Sterne im Zimmerfenster
+- **Ergebnis:** Fenster strahlen über ihr Material statt neue Lichtquellen. Nahtloses prozedurales Bodenrelief ohne geänderte Kollisionshöhe oder zusätzlichen Draw Call. Fenstermond als warme Sichel und sichtbare gestanzte Sternkreuze.
+- **Belege:** src/world/{houses,village,desk}.ts; npm run typecheck und npm run build grün.
+
+### 012 · 2026-12-01 02:03 CET · Sichtprüfung: lesbarer Backofen und Figuren
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, analyze_image
+- **Prompt/Auftrag:** 017 · Sichtprüfung der vier Räume, des Gespanns und der NPC-Reihe
+- **Ergebnis:** Erste Sichtprüfung: Bäckerin von Theke verdeckt, Backkammer wirkte wie Kamin, Sessel und Grammophon außerhalb des Bilds. Bäckerin an freie Thekenseite verschoben, Backkammer mit Gussrahmen und Broten versehen, Zimtsterne geformt; Weitwinkel der Wohnstube erweitert. Nachsichtprüfung bestätigt Lesbarkeit; keine neue Lichtquelle.
+- **Belege:** src/world/interiors.ts; _work/world/017/{Baeckerei,Wohnstube,Werkstatt,Kapelle,Schlitten-nah,Figurenreihe}.png
+
+### 013 · 2026-12-01 02:03 CET · Abschluss: Renderbudget und Integrationsprobe
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Vite, tsc, Playwright/Chromium
+- **Prompt/Auftrag:** 017 · T5 W3 W4 W5; Etappen 3b49e2e, 6ebc7a5, db0f1a4, a262d59, 7ee2e8d; Sichtkorrektur in diesem Commit
+- **Ergebnis:** Branch-Build grün; 45 World-Ansichten bei drei Qualitätsstufen, maximal 270 Draw Calls (Low 130), max. vier Punktlichter in der Szene bzw. eins je Raum. Nur für die Integrationsprobe Main 3e71a45 in ignorierten Arbeitsordner exportiert und World-Dateien darüber kopiert: unveränderter E2E und Variante mit Werkstatt, Kapelle und Strg erfolgreich. Gameplay-Snapshot verwendet bei Aktivitäten weiterhin Graybox-Props und platziert drei sprechende Figuren draußen. setFire/setTreeLights/setActiveRoom, Prop-Wechsel und Innen-NPC-Hooks bleiben zur Übergabe. Die Lead-Testseite 18104 wurde nicht verändert; eigene Vorschau auf 18207. Keine fremden Assets.
+- **Belege:** npm run typecheck && npm run build; _work/world/017/{renderer-info.json,capture.log,integration-build.log,integration-e2e.log,integration-extra.log}; http://127.0.0.1:18207/_work/world/ansichten.html
