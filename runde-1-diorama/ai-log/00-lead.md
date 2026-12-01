@@ -2307,3 +2307,35 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Freigabe durch den Auftraggeber (N32). Die zwei roten Suiten sind Regressionen der letzten Merges, unabhängig von den Flags → Auftrag an fx (frei)
   - Rückfall: `git revert 7ca9743` schaltet alle Flags in < 1 min zurück
+
+### 121 · 2026-12-01 22:56 CET · N30/N31: Touch und Fensterwelt online; Maus bremst Einflug (Test rot) → zurück an npc; Baum nicht übernommen
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldungen 01b0a54b (npc, Maus), 88fcb301 (engine, Touch), 9aad44f8 (realismus, Fenster und Baum)
+- **Ergebnis:**
+  - **Touch** (`40e8b04` … `d812cab`):
+    - `virtual(action, down)`, Stick, Wischfläche, Kontextknöpfe, Auto-Erkennung (`features.ts:43`, `pointer: coarse` bzw. `ontouchstart`), kein Pointer-Lock
+    - `touch.mjs` in 3 Geräteprofilen grün
+    - gpt-5 Handy quer: „controls clearly visible, thumb-friendly, scene center clear“
+  - **Fenster** (`16afab3`):
+    - Kamera-Ferne in der Hütte 8 m → 34 m (`desk.ts:120`), Himmelskuppel statt Ebene, Lehnblick ausgerichtet
+    - gpt-5 Lehnpose: „continuous, no black voids“ 7/10
+  - **Baum** (`c5d78e7`): Note 6 → **5**, also **nicht übernommen**
+  - **Maus** (`613acd5`, `7f4527b`, `2573fe4`):
+    - Sitzkamera .0055 → .0028, Dämpfung 13 → 6,5; Spieler .0025 → .0018
+    - Lead-Sammellauf 121: **e2e rot**, Einflug `flightMs` 6 050–6 750 ms statt 4 500 ± 500
+  - **A/B-Eingrenzung** (exklusive Sperre):
+
+    | Stand | Ergebnis |
+    |---|---|
+    | main | e2e ✅ 4 750 ms |
+    | main + Touch | e2e ✅ 4 800 ms |
+    | main + Touch + Fenster | e2e ✅ 4 917 ms, cabin ✅, touch ✅ |
+    | main + Maus (mit Lead-Testkorrektur) | e2e ❌ 6 366 ms, cabin ❌ (`flyin` statt `village` nach 100 Ticks) |
+    | main + Maus, Dämpfung wieder 13 | e2e ❌ 5 300 ms |
+
+    Die npc-Branch allein (Flags noch aus, also ohne Hütte) war grün (3 783 ms). **Die Verlangsamung entsteht erst mit `cabin` und der Maus-Änderung zusammen.**
+  - **Gemergt** (fast-forward) `a034efe`: Touch + Fenster; Build grün; gepusht → online
+  - Worktrees der Lead-Proben entfernt
+- **Entscheidung/Notiz:**
+  - Maus zurück an npc mit den A/B-Messwerten. Verdacht: Der Einflug startet aus der Sitzpose; die träge Kamera (bzw. `aimAt globe` aus `cabin-interaction`) verschiebt Start bzw. `findWall` oder der Einflug wartet auf die Drehung zur Kugel.
+  - Baum: Die Kritik gibt mit 5 schlechter als die bisherige 6 → bleibt wie er ist; ggf. eine kleinere Nachrunde, falls Zeit bleibt
