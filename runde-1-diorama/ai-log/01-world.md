@@ -646,3 +646,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 048 · 0c562cf, 4e05e43, 3e047be
 - **Ergebnis:** Debug über 3 s: 17 bewegte Entitäten, davon 16 Personen/Tiere; in der Hierarchie sichtbar. 6 chimney:-Anker, ein Rauchbatch mit 72 Partikeln in der Probe, Fenster in der Bildanalyse bestätigt. Schreibtisch 8 bewegte Proxy-Instanzen, 171–179 Calls; GPT-4o erkennt die Figuren im Zoom nicht, G4 bleibt offen. GPU Mittel 126,3/135,7/146 FPS, keine Link-/Konsolenfehler. E2E, NPC, Gameplay-M2, Schlitten und Audio grün; FX zweimal Timeout beim Abklingen des Feuerwerks nach vollständiger Messmatrix. Build und Typcheck grün, dist 11.149.996 Byte; keine neuen GLBs. Preview 18260 per PID beendet; Prüfports frei.
 - **Belege:** _work/leben/{proof,detail,gpu,fx-erster,fx-letzter,e2e,npc,gameplay-m2,sleigh-letzter,audio-final}.log; bildanalyse.txt, Dorf.png, Pferdeschlitten-nah.png, Schreibtisch-Kugel-Vergleich.png
+
+### 094 · 2026-12-01 15:38 CET · Realismus: Almhütte: Raum und verbindlicher Schnittstellenrahmen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 051
+- **Ergebnis:** Raum mit Bohlen, Dielen, Balken, Kamin, Sessel, Textilien, Büchern, Bäumchen, Girlande, Lichtschmuck und fünf Raycast-Targets in lokalen Metern; Schaltfunktion folgt im Lichtschritt.
+- **Belege:** src/world/cabin/{index,room}.ts; Typecheck.
