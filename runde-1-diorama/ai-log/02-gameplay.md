@@ -162,3 +162,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 044: Verifikation und Übergabe.
 - **Ergebnis:** Einmaliges Synchronisieren der GPU nach dem Upload der beiden Kronen-Geometrien vor dem ersten Schatten-Draw beseitigt die Linkfehler nicht. Experiment zurückgenommen. Keine Änderung der Weltoptik oder der Schattenparameter im Branch. Eigene Preview-Prozesse beendet; kein Merge/Push.
 - **Belege:** RTX: erster Frame 3313 ms, 2 LINKFAIL + 2 Three-Konsolenfehler. Fixkandidat: ebenso 2 LINKFAIL, Mittel 175,7/173,5/166,4 FPS. Auf dem Diagnose-Branch Build und e2e, npc, gameplay-m2, fx, audio-ingame und sleigh grün; Logs und Screenshots unter _work/qa/fps-gpu/044/. T3 im NVIDIA-Pfad nicht erfüllt.
+
+### 024 · 2026-12-01 06:42 CET · 044b: vollständige GPU-Shader gesichert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Briefing 044b gelesen; GLSL und Positionsarrays am ursprünglichen Fehler sichern.
+- **Ergebnis:** Hook speichert Shader-Typ und Quelle bereits bei WebGL-Einreichung. Der Treiber liefert nach dem Fehlschlag keinen gültigen Typ. Beide Quellenpaare vollständig; Positionsarrays beider Kronen exportiert.
+- **Belege:** 044b/vorher.log: 45/46 LINKFAIL, 3287 ms, 166,5/165,6/166,4 FPS Mittel. fail-{45,46}-{v,f}.glsl und crowns.json in _work/qa/fps-gpu/044b/.

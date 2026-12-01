@@ -3,7 +3,7 @@
 // Nutzung: npm run build && node tests/tools/fps-gpu.mjs   (Port: FPS_PORT, Standard 18291)
 // Hinweis: Headless-Chromium begrenzt rAF ggf. auf 60 Hz; „60“ heißt also „Ziel erreicht“, nicht „Obergrenze der GPU“.
 import { spawn } from 'node:child_process';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
@@ -27,24 +27,68 @@ try {
   const trace = process.env.FPS_TRACE === '1';
   const output = process.env.FPS_SCREENSHOTS;
   if (output) await mkdir(output, { recursive: true });
+  const capture = process.env.FPS_CAPTURE;
+  if (capture) {
+    await mkdir(capture, { recursive: true });
+    await page.exposeFunction('saveFailedProgram', async ({ ordinal, vertex, fragment }) => {
+      await Promise.all([writeFile(join(capture, `fail-${ordinal}-v.glsl`), vertex),
+        writeFile(join(capture, `fail-${ordinal}-f.glsl`), fragment)]);
+    });
+  }
   // Diagnose: Bei Link-Fehlern verursachenden Draw, Programme und Shader ausgeben.
-  await page.addInitScript(({ trace, native }) => {
+  await page.addInitScript(({ trace, native, capture }) => {
     if (trace) window.__SHIPIT_GPU_TRACE__ = { native };
     if (native) return;
-    const orig = WebGL2RenderingContext.prototype.linkProgram;
+    // WebGL sometimes returns no valid shader type after a failed link. Record
+    // source and type at submission, before consulting the driver.
+    const proto = WebGL2RenderingContext.prototype;
+    const shaderTypes = new WeakMap(), sources = new WeakMap(), attached = new WeakMap();
+    if (capture) {
+      const { createShader, shaderSource, attachShader, detachShader } = proto;
+      proto.createShader = function (type) {
+        const shader = createShader.call(this, type);
+        if (shader) shaderTypes.set(shader, type);
+        return shader;
+      };
+      proto.shaderSource = function (shader, source) {
+        sources.set(shader, source);
+        return shaderSource.call(this, shader, source);
+      };
+      proto.attachShader = function (program, shader) {
+        if (!attached.has(program)) attached.set(program, new Set());
+        attached.get(program).add(shader);
+        return attachShader.call(this, program, shader);
+      };
+      proto.detachShader = function (program, shader) {
+        attached.get(program)?.delete(shader);
+        return detachShader.call(this, program, shader);
+      };
+    }
+    window.__gpuCapturePending = [];
+    let links = 0;
+    const orig = proto.linkProgram;
     WebGL2RenderingContext.prototype.linkProgram = function (prog) {
+      const ordinal = ++links;
       orig.call(this, prog);
       if (this.getProgramParameter(prog, this.LINK_STATUS) === true) return;
       const sh = this.getAttachedShaders(prog) ?? [];
       const src = sh.map(s => this.getShaderSource(s)).join('\n');
       const logs = sh.map(s => ({ type: this.getShaderParameter(s, this.SHADER_TYPE), compiled: this.getShaderParameter(s, this.COMPILE_STATUS),
         log: this.getShaderInfoLog(s) }));
+      if (capture) {
+        const shaders = [...(attached.get(prog) ?? [])];
+        const source = type => sources.get(shaders.find(s => shaderTypes.get(s) === type)) ?? '';
+        window.__gpuCapturePending.push(window.saveFailedProgram({ ordinal,
+          vertex: source(this.VERTEX_SHADER), fragment: source(this.FRAGMENT_SHADER) }));
+      }
       const trace = window.__SHIPIT_GPU_TRACE__;
-      console.error('LINKFAIL ' + JSON.stringify({ draw: trace?.draw, programs: trace?.programs?.(), info: this.getProgramInfoLog(prog), logs,
+      console.error('LINKFAIL ' + JSON.stringify({ ordinal, draw: trace?.draw, programs: trace?.programs?.(), info: this.getProgramInfoLog(prog), logs,
         profile: src.match(/#define FIGURE_PROFILE \d/)?.[0] ?? null, dorf: /dorfAlbedo/.test(src), lost: this.isContextLost(),
         defines: [...new Set(src.match(/^#define (?:DOUBLE_SIDED|USE_\w+|SHADOWMAP_TYPE_\w+|DEPTH_PACKING)\b[^\n]*/gm))] }));
     };
-  }, { trace, native: process.env.FPS_NATIVE === '1' });
+  }, { trace, native: !capture && process.env.FPS_NATIVE === '1', capture: Boolean(capture) });
+  if (capture) await page.exposeFunction('saveCrownPositions', (positions) =>
+    writeFile(join(capture, 'crowns.json'), JSON.stringify(positions)));
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') { errors.push(m.text()); if (m.text().startsWith('LINKFAIL')) console.log(m.text()); } });
@@ -53,6 +97,15 @@ try {
   await page.waitForFunction(() => window.__SHIPIT__?.state?.() === 'desk', null, { timeout: 30000 });
   await page.waitForFunction(() => window.__SHIPIT__.info().render.calls > 0);
   console.log('Erster gerenderter Frame:', Math.round(performance.now() - started), 'ms');
+  if (capture) {
+    await page.evaluate(async () => {
+      const scene = window.__SHIPIT_SCENE__;
+      const tree = scene.getObjectByName('village-tree').children.find(o => o.material?.side === 2);
+      const forest = scene.getObjectByName('forest-instances');
+      await window.saveCrownPositions({ tree: Array.from(tree.geometry.attributes.position.array),
+        forest: Array.from(forest.geometry.attributes.position.array), instances: forest.count });
+    });
+  }
   const gl = await page.evaluate(() => {
     const c = document.createElement('canvas').getContext('webgl2');
     const ext = c?.getExtension('WEBGL_debug_renderer_info');
@@ -89,6 +142,7 @@ try {
       console.log(`${name.padEnd(13)} ${level.padEnd(6)} ${r.fps.toFixed(1)} FPS · p95 ${r.p95.toFixed(1)} ms`);
     }
   }
+  if (capture) await page.evaluate(() => Promise.all(window.__gpuCapturePending));
   console.log('Konsolen-/Seitenfehler:', errors.length);
   if (errors.length) { console.log('Fehler:', errors); process.exitCode = 1; }
   console.log('JSON', JSON.stringify({ gpu: gl, rows }));
