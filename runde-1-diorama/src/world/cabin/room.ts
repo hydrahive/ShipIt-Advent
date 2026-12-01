@@ -59,10 +59,16 @@ export function cabinRoom(root: T.Group) {
   const fx=firePose.x, fz=-.76;
   masonry(stone,wood,fx,fz).finish(root).name='cabin-mortar';
   for (let i=0;i<3;i++) {
-    const x=fx-.32+i*.29, c=i===1?0x5c6649:0x9a3540;
-    upholstery.add(ball(1).scale(.064,.151,.031),c,x,.669,fz+.31);
-    upholstery.add(ball(1).scale(.105,.046,.039).rotateZ(.23),c,x+.031,.556,fz+.32);
-    upholstery.add(ball(1).scale(.071,.030,.037),0xe2d6c6,x,.789,fz+.31);
+    const x=fx-.32+i*.29, c=i===1?0x53704d:0x9a3540, y=.68+(i%2)*.012, z=fz+.41;
+    upholstery.add(bevel(.106,.214,.046,.023).rotateZ(.071*(i-1)),c,x,y,z);
+    upholstery.add(ball(1).scale(.074,.042,.030).rotateZ(-.14),c,x+.031,y-.112,z+.006);
+    upholstery.add(bevel(.126,.047,.058,.013),0xd6c6af,x,y+.095,z+.002);
+    for (let j=0;j<4;j++) upholstery.add(box(.086,.004,.004),j%2?0xb7a58d:0xd9c7aa,x,y+.075+j*.011,z+.032);
+  }
+  for(const x of [fx-.48,fx+.44]) {
+    decor.add(cylinder(.028,.039,.030,10),0x89724d,x,.943,fz+.21);
+    decor.add(ball(.029).scale(.81,1.19,.81),0xa74c38,x,.981,fz+.21);
+    decor.add(cylinder(.008,.010,.030,6),0x6a4830,x,1.016,fz+.21);
   }
 
   const ax=1.48,az=.20;
@@ -95,11 +101,18 @@ export function cabinRoom(root: T.Group) {
   }
   ornaments.finish(root,new T.MeshPhysicalMaterial({vertexColors:true,metalness:.61,roughness:.245,clearcoat:.65,clearcoatRoughness:.22})).name='cabin-tree-baubles';
   gifts.finish(root,new T.MeshStandardMaterial({vertexColors:true,roughness:.68})).name='cabin-tree-gifts';
-  for(let i=0;i<30;i++) {
-    const x=fx-.50+i/29;
-    decor.add(ball(1).scale(.079,.028,.034).rotateZ((rng()-.5)*2),i%2?0x385944:0x284d3b,x,.905-.04*Math.sin(i/29*Math.PI),fz+.25);
-    if(i%3===0) bulbs.add(ball(.012),0xffcf84,x,.896,fz+.29);
+  // Branchlets sweep in two directions over a curved cord; a second layer hangs over the lip.
+  const needles=new Cutouts();
+  for(let i=0;i<29;i++) {
+    const u=i/28,x=fx-.52+u*1.04,y=.928-.065*Math.sin(u*Math.PI), z=fz+.32+.043*Math.sin(u*Math.PI);
+    for (const side of [-1,1]) for(let j=0;j<4;j++) {
+      const a=side*(.35+j*.21), span=.023+rng()*.033, v=y+.012+(rng()-.5)*.032;
+      needles.add(cylinder(0,.0036,span*2,4).rotateZ(a+side*.77).rotateX(j*.43),[0x31543d,0x49634b,0x223f30,0x55715a][(i+j)%4],x+side*j*.008,v,z+side*.018+j*.008);
+    }
+    if(i%3===0) bulbs.add(ball(.006),i%2?0xffd69a:0xe6a66f,x+.01,y+.012,z+.034);
+    if(i%5===0) decor.add(ball(.013),0x893b37,x,y+.008,z+.028);
   }
+  needles.finish(root).name='cabin-mantel-fir';
   const woodMesh=wood.finish(root,cabinTimber()); woodMesh.name='cabin-timber';
   const stoneMesh=stone.finish(root,cabinStone()); stoneMesh.name='cabin-masonry';
   const clothMesh=upholstery.finish(root,cabinWool()); clothMesh.name='cabin-textiles';
