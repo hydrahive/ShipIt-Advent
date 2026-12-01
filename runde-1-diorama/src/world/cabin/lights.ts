@@ -8,6 +8,12 @@ import { firePose, treePose, windowPose } from './room';
 export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabinDesk>, quality: Quality) {
   const fire = new T.PointLight(0xff8c42,0,2.25*DESK_SCALE,2);
   fire.name='cabin-fire-light'; fire.position.copy(firePose).add(new T.Vector3(0,.035,.15)); root.add(fire);
+  // Approximate the diffuse reflection of the visible fire at the hearth and
+  // ceiling. No unmotivated ambient boost or more shadow maps on Mittel.
+  const bounce = new T.PointLight(0xffbb83,0,5.1*DESK_SCALE,2);
+  bounce.name='cabin-fire-ceiling-bounce'; bounce.position.set(.66,1.94,.04); root.add(bounce);
+  const hearthBounce = new T.PointLight(0xffb57e,0,4.0*DESK_SCALE,2);
+  hearthBounce.name='cabin-fire-floor-bounce'; hearthBounce.position.set(.83,.27,-.28); root.add(hearthBounce);
   const moon = new T.DirectionalLight(0x9ec9ff,1.18);
   moon.name='cabin-window-moon'; moon.position.set(windowPose.x-.43,2.15,windowPose.z-2.1);
   moon.target.position.set(windowPose.x+.29,.87,windowPose.z+1.32);
@@ -68,6 +74,8 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
     clock.value=t; intensity.value=f;
     const flicker=1+.09*Math.sin(t*7.1)+.07*Math.sin(t*13.9)+.035*Math.sin(t*22.2);
     fire.intensity=.93*DESK_SCALE**2*f*flicker;
+    bounce.intensity=2.6*DESK_SCALE**2*f*(.65+.35*flicker);
+    hearthBounce.intensity=1.35*DESK_SCALE**2*f*(.80+.20*flicker);
     fire.color.setRGB(1,.27+.08*flicker,.075+.025*flicker);
     flame.visible=glow.visible=embers.visible=f>.018;glowMat.opacity=.82*f;
     for(let i=0;i<n;i++){

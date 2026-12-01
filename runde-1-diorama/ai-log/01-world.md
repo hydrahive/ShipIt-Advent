@@ -681,3 +681,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 051
 - **Ergebnis:** Flag cabin aus; per ff=cabin:1 realer Aufbau, Debug-Controls erreichbar. Hütte liefert eigene PMREM-Szene; #050-Schattenreihenfolge bleibt. Unbenutzter Dorf-Mondschatten am Hütten-Schreibtisch aus, K1-Totale 208 Calls. K1 vorher/nachher und Kamin aus erfasst.
 - **Belege:** _work/almhuette/{vorher,nachher}/; src/core/app.ts; tests/tools/r9-shots.mjs.
+
+### 099 · 2026-12-01 16:37 CET · Realismus: Belichtung ohne Exposure-Eingriff
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 053a
+- **Ergebnis:** Zwei schwach gekoppelt flackernde Bounce-Quellen an Decke und Herdstatt als im Briefing erlaubte Alternative zur Lade-Lightmap; keine neuen Schattenpässe. Neutral und Exposure unangetastet.
+- **Belege:** src/world/cabin/lights.ts; Typecheck Schritt 1.
