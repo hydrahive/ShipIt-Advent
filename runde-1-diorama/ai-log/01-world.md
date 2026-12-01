@@ -702,3 +702,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 053b Schritt 3
 - **Ergebnis:** Schneefreie Hero-Zweigtechnik, separate glänzende physikalische Kugeln, warme Lichter zwischen Zweigen und fünf Geschenke aus einem Batch. Sockel und treePose unverändert im Raum.
 - **Belege:** src/world/cabin/room.ts
+
+### 102 · 2026-12-01 16:41 CET · R2-LOOK: Drehprofile, Stoff und Dampf
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js GLSL
+- **Prompt/Auftrag:** 053b Schritt 4
+- **Ergebnis:** Lathe-Kerze mit unregelmäßiger Schmelzkante, Lampenfuß und Stoffschirm; vorhandene glasierte Lathe-Tasse bleibt. Zwei gewundene Flächen in einem Dampf-Draw statt fünf Kugeln. Ohrensessel, Deckenwellen und geprägte Buchrücken; je ein weicher Kontaktbatch für Tisch und Boden.
+- **Belege:** src/world/cabin/propsFinish.ts, src/world/desk.ts; npm run typecheck grün

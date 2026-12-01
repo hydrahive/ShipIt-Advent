@@ -1,3 +1,4 @@
+import { floorContact, lathe, steamRibbon } from './cabin/propsFinish';
 import { bevel, timberUV } from './cabin/propsWood';
 import * as T from 'three';
 import { DESK_SCALE, GLOBE_RADIUS } from '../config/layout';
@@ -211,20 +212,25 @@ function pedestal(root: T.Group) {
   title.name = 'engraved-title';
 }
 
-function props(root: T.Group) {
+function props(root: T.Group, cabin=false) {
   const b = new Cutouts(), rng = seed(119);
   // Kerze, kleiner Wachsteller und Pappschirm der Lampe.
   const candle = { x: .211, z: .051 };
-  b.add(cylinder(.036, .029, .008), 0x5a766f, candle.x, TABLE + .005, candle.z);
-  b.add(cylinder(.0175, .019, .089), 0xf0cdab, candle.x, TABLE + .049, candle.z);
+  b.add(cabin?lathe([[0,0],[.030,0],[.036,.005],[.037,.010],[.032,.011],[0,.008]]):cylinder(.036, .029, .008), 0x5a766f, candle.x, TABLE+(cabin?0:.005), candle.z);
+  const wax=cabin?lathe([[0,0],[.018,0],[.020,.005],[.018,.072],[.0178,.089],[.015,.091],[.013,.084],[.006,.081],[0,.080]]):cylinder(.0175,.019,.089);
+  if(cabin) {
+    const a=wax.attributes.position; for(let i=0;i<a.count;i++){const y=a.getY(i),r=Math.atan2(a.getX(i),a.getZ(i));a.setY(i,y+Math.max(0,(y-.075)/.016)*(.0014*Math.sin(r*5)+.0023*Math.cos(r*3)));} wax.computeVertexNormals();
+    b.add(ball(.008).scale(.42,2.4,.48),0xe2bb90,candle.x-.014,TABLE+.065,candle.z+.011);
+  }
+  b.add(wax,0xf0cdab,candle.x,TABLE+(cabin?.011:.049),candle.z);
   b.add(ball(.009).scale(.35, 1.25, .48), 0xffe6c6, candle.x + .017, TABLE + .073, candle.z + .003);
   b.add(cylinder(.0016, .002, .008, 6), 0x332333, candle.x, TABLE + .096, candle.z);
   const lampX = -.267, lampZ = -.133;
-  b.add(cylinder(.062, .069, .015, 20), 0x26716d, lampX, TABLE + .008, lampZ);
+  b.add(cabin?lathe([[0,0],[.064,0],[.068,.004],[.065,.009],[.057,.015],[.035,.021],[.010,.018],[0,.018]]):cylinder(.062,.069,.015,20),0x26716d,lampX,TABLE+(cabin?0:.008),lampZ);
   b.add(cylinder(.008, .012, .244), 0xa87a4a, lampX, TABLE + .129, lampZ);
   b.add(cylinder(.018, .013, .020), 0xc29658, lampX, TABLE + .251, lampZ);
   const shade = .24;
-  const open = new T.CylinderGeometry(.040, .080, .083, 64, 1, true);
+  const open = cabin?lathe([[.083,-.042],[.080,-.035],[.068,-.011],[.055,.019],[.043,.038],[.042,.044]],48):new T.CylinderGeometry(.040,.080,.083,64,1,true);
   const paperWeave = ink(128, 128, c => {
     const rng = seed(47);
     const pixels = c.createImageData(128, 128);
@@ -307,13 +313,16 @@ function props(root: T.Group) {
   warm.userData.cabinLamp = true;
   warm.position.set(lampX, TABLE + .193, lampZ); root.add(warm);
 
-  const steam = Array.from({ length: 5 }, () => part(root, ball(.01),
+  const ribbon=cabin ? steamRibbon(root,cocoa.x,cocoa.y-.003,cocoa.z) : undefined;
+  if(cabin) floorContact(root,'cabin-table-contact',[[0,TABLE+.004,0,.158,.155],[lampX,TABLE+.003,lampZ,.086,.084],[candle.x,TABLE+.004,candle.z,.052,.049],[cocoa.x,TABLE+.004,cocoa.z,.060,.058],[plate.x,TABLE+.003,plate.z,.09,.09]]);
+  const steam = Array.from({ length: cabin?0:5 }, () => part(root, ball(.01),
     new T.MeshBasicMaterial({ color: 0xdedff0, opacity: .12, transparent: true, depthWrite: false })));
   return { cocoa, flame, core, bulb, spark, warm, shadeMaterial, update: (t: number) => {
     const flutter = Math.sin(t * 11.4) * .54 + Math.sin(t * 17.3) * .25;
     spark.intensity = (.035 + flutter * .009) * DESK_SCALE ** 2;
     flame.scale.set(.63 - flutter * .16, 1.49 + flutter * .23, .63);
     flame.rotation.z = .24 * flutter;
+    ribbon?.(t);
     steam.forEach((v, i) => {
       const p = (t * .39 + i / steam.length) % 1;
       v.position.set(cocoa.x + Math.sin(p * 4.8 + i) * .017 * p, cocoa.y + .012 + .102 * p,
@@ -328,7 +337,7 @@ function props(root: T.Group) {
 export function buildCabinDesk(root: T.Group) {
   const desk = new T.Group(); desk.name = 'cabin-desk'; root.add(desk);
   table(desk, { value: 0 }, true);
-  const fixtures = props(desk);
+  const fixtures = props(desk,true);
   for (const mesh of desk.children) if (mesh instanceof T.Mesh && mesh.material instanceof T.MeshStandardMaterial) {
     mesh.receiveShadow = true;
     if (mesh.name === 'walnut-pedestal') mesh.castShadow = true;

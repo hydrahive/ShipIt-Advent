@@ -2,6 +2,7 @@ import { cabinTimber, cabinStone, cabinWool, cabinEndGrain } from './materials';
 import * as T from 'three';
 import { ball, box, Cutouts, cylinder, part, seed } from '../craft';
 import { bevel, rings, timberUV } from './propsWood';
+import { armchair, books, floorContact } from './propsFinish';
 import { masonry } from './propsMasonry';
 import { spruce } from '../spruce';
 
@@ -65,24 +66,11 @@ export function cabinRoom(root: T.Group) {
   }
 
   const ax=1.48,az=.20;
-  upholstery.add(ball(1).scale(.48,.16,.45),0x6e3e39,ax,.44,az);
-  upholstery.add(ball(1).scale(.45,.59,.19).rotateX(-.12),0x743f37,ax,.82,az-.33);
-  for (const x of [ax-.44,ax+.44]) {
-    upholstery.add(ball(1).scale(.12,.18,.46),0x764944,x,.62,az);
-    for(const z of [az-.28,az+.29]) wood.add(cylinder(.036,.024,.33,9),0x824e35,x,.16,z);
-  }
-  const cloth=new T.PlaneGeometry(.53,.87,22,32), p=cloth.attributes.position;
-  for(let i=0;i<p.count;i++) {
-    const u=p.getX(i),v=(p.getY(i)+.435)/.87;
-    p.setXYZ(i,ax-.15+u,.47+.51*Math.max(0,1-v*1.52)+.022*Math.sin(u*48+v*5),az-.41+v*.78);
-  }
-  cloth.computeVertexNormals(); upholstery.add(cloth,0xcca178,0,0,0);
+  armchair(upholstery,wood,ax,az);
+  floorContact(root,'cabin-floor-contact',[[ax,.006,az,.60,.59],[treePose.x,.006,treePose.z,.52,.49],[-1.88,.006,BACK+.21,.38,.29],[fx,.006,fz+.30,.71,.56],[-.7,.006,.325,.16,.15],[.7,.006,.325,.16,.15],[-.7,.006,-.325,.16,.15],[.7,.006,-.325,.16,.15]]);
   upholstery.add(ball(1).scale(.90,.023,.70),0x774038,.92,.014,.83);
   upholstery.add(ball(1).scale(.81,.021,.61),0x985e46,.92,.020,.83);
-  for(let i=0;i<21;i++) {
-    const x=-2.08+(i%7)*.069,y=.63+Math.floor(i/7)*.30,z=BACK+.20;
-    decor.add(box(.050,.15+rng()*.067,.14).rotateZ((rng()-.5)*.17),[0x733c35,0x41625a,0x665342,0x846b51][i%4],x,y,z);
-  }
+  books(decor,BACK);
   for(let i=0;i<4;i++) wood.add(box(.61,.043,.23),0x8e694e,-1.88,.51+i*.30,BACK+.20);
   for(const x of [-2.197,-1.56]) wood.add(box(.045,1.54,.25),0x906749,x,.78,BACK+.20);
 
