@@ -85,3 +85,52 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Bloom-Schwelle anpassen, ohne diffuse Flächen aufzuhellen.
 - **Ergebnis:** HDR-Schwelle 1,02 statt 0,91; weichere Kante, kleinere Streuung und Gewicht für warme Lichtkerne. Keine zusätzliche Shader-Stufe. FX-Test prüft 0/2/4 MSAA-Samples.
 - **Belege:** src/fx/post.ts; tests/fx.mjs; _work/r9/042-nachher/
+
+### 013 · 2026-12-01 05:46 CET · 043: Medienpaket aufgesetzt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Drei Spiel-Screenshots und reproduzierbarer 60-s-Trailer.
+- **Ergebnis:** Bestehenden Worktree auf ef17369 gebracht. Werkzeuge und Musik liegen lokal vor. Trailer-Ziel zusätzlich auf 15 MiB durch Git-Hook begrenzt.
+- **Belege:** _wt/r1-media-v1; Briefing 043
+
+### 014 · 2026-12-01 05:46 CET · Manueller Render-Takt für Capture
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Zeitschritt und Draw genau einmal pro Capture-Aufruf.
+- **Ergebnis:** Nur ?debug&manualClock deaktiviert die rAF-Spielschleife. step akzeptiert 0 < dt ≤ 50 ms; normale Spielseite unverändert.
+- **Belege:** src/core/{app,debug}.ts; npm run typecheck; npm run build
+
+### 015 · 2026-12-01 05:56 CET · Aufnahme-Backend und Regression geprüft
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; FFmpeg
+- **Prompt/Auftrag:** Medien unter SwiftShader aufnehmen; falls zu langsam lokales Grafik-Backend verwenden.
+- **Ergebnis:** Softwarelauf nach zwei zeitversetzten Checks beendet. NVIDIA Vulkan ist lokal verfügbar; native 1920×1080 bei 30 fps. Backbuffer nur im manuellen Debug-Modus erhalten, damit Standbilder nicht leer ausfallen. E2E und FX nach dem manuellen Takt grün.
+- **Belege:** _work/media/{slow-720,e2e.log,fx.log}; src/core/app.ts
+
+### 016 · 2026-12-01 05:59 CET · Drei native Wettbewerbs-Standbilder
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; Gemini 2.5 Flash
+- **Prompt/Auftrag:** Schreibtisch, Dorf und Finale mit Qualität Hoch aufnehmen und optisch prüfen.
+- **Ergebnis:** 1920×1080, 1,84/2,15/2,04 MB. Vorbesichtigung: Schreibtisch 8/10 (Reflexionskante), Dorf 7/10 (Randbeschnitt und Figuren), Finale 9/10 (kleine Figuren, Partikel eher Glitzer). Warmup rendert nur den letzten Simulationsschritt.
+- **Belege:** media/screenshot-{1-schreibtisch,2-dorf,3-finale}.png; _work/media/stand-final/capture.log
+
+### 017 · 2026-12-01 06:00 CET · Sichtprüfung: Vulkan-Finale separat ersetzt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Gemini 2.5 Flash
+- **Prompt/Auftrag:** Finale auf Sichtfehler im kodierten Trailer prüfen.
+- **Ergebnis:** Der Kontaktbogen des ersten GPU-Masters zeigte eine Verdeckung im Finale. Die geprüften letzten PNGs erhalten 7/6/9; die ersten beiden Vorbesichtigungen ergaben 8/7. Nur die letzten 11 Sekunden separat über SwiftShader aufgenommen.
+- **Belege:** _work/media/{native,repair,stand-final}; media/README.md
+
+### 018 · 2026-12-01 06:02 CET · 60-Sekunden-Trailer kodiert und registriert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; FFmpeg; Playwright
+- **Prompt/Auftrag:** Motivfolge aus Auftrag 043 mit vier eigenen Musikstücken schneiden.
+- **Ergebnis:** H.264, 1920×1080, 30 fps, 1800 Frames, AAC Stereo, 14.462.255 Byte. Vulkan für die ersten 49 s, separates SwiftShader-Finale. Mit Titel, Repo-Link und HydraHive-Abspann.
+- **Belege:** media/trailer.mp4; media/README.md; _work/media/{native,repair}/capture.log
+
+### 019 · 2026-12-01 06:02 CET · Medienpaket technisch und visuell abgenommen
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; ffprobe; Gemini 2.5 Flash
+- **Prompt/Auftrag:** Abmessungen, Länge, Bildrate, Musikspur und Szene-Reihenfolge prüfen.
+- **Ergebnis:** L3 erfüllt: drei 1080p-PNGs, 60-s-MP4. Finaler Kontaktbogen zeigt alle Szenenblöcke; Finale vollständig sichtbar. Bildnoten 7/6/9. E2E, FX und Build grün. Eigene Ports wieder frei.
+- **Belege:** _work/media/{ffprobe.json,kontakt.png,verify.log,e2e.log,fx.log,audio-pegel.log}

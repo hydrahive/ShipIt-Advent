@@ -1,6 +1,6 @@
 # Status „Die Schneekugel“
 
-Stand: 2026-12-01 06:00 CET · Phase: **M2 inhaltlich erreicht**, Realismus-Feinschliff und Medienpaket laufen
+Stand: 2026-12-01 06:00 CET · Phase: **M2 inhaltlich erreicht**, Medienpaket v1 liegt vor
 
 | Meilenstein | Termin | Status |
 |---|---|---|
@@ -41,7 +41,7 @@ Build 10,5 MB, höchstens 178 Draw Calls auf Mittel (Grenze 300). Beleg: `_work/
 | C1–C4 | ⛔ abgeschaltet | Flags `sledding`, `sleighRings`, `touch`, `outro` = false |
 | L1 README, CREDITS | ✅ | `README.md`, `CREDITS.md` (54 Assets) |
 | L2 Deploy-Link | ✅ | GitHub Pages |
-| L3 Screenshots und Trailer | ⏳ | Auftrag 043 läuft (v1), finaler Schnitt nach dem Freeze |
+| L3 Screenshots und Trailer | ✅ v1 | `media/`: 3 Screenshots 1920×1080, `trailer.mp4` 60 s 1080p/30 fps mit Musik (14,5 MB); Neuaufnahme nach dem Freeze mit `tests/tools/media-capture.mjs` |
 | L4 KI-Nachweis | 🟡 | `ai-log/*.md`, `AI_PROCESS.md` ✅, `media/POST.md` folgt mit L3 |
 | L5 End-to-End | ✅ | `tests/e2e.mjs` + Protokolle |
 
@@ -72,5 +72,5 @@ Jede Etappe ist zusätzlich mit einem **Paarvergleich mit vertauschten Seiten** 
 ## Offene Punkte
 - **60 FPS auf „Mittel“** lassen sich headless (SwiftShader, ca. 8 FPS) nicht messen. Bitte auf echter Hardware prüfen
   (Testseite oder Pages-Link, Chrome und Firefox). Wenn es ruckelt, ist der erste Hebel ein Wechsel auf Niedrig oder MSAA aus.
-- Medienpaket L3 (läuft), Discord-Post `media/POST.md`.
+- Discord-Post `media/POST.md`. Trailer v1: Das Finale (11 s) ist aus 720p/10 Bildern pro Sekunde hochskaliert (Vulkan-Renderfehler), beim Neuschnitt verbessern.
 - Frage an den Auftraggeber: Dürfen die Screenshots aus `Screenshots/` veröffentlicht werden? (teilmaskierte Admin-IP)
