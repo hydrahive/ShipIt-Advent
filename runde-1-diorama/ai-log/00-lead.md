@@ -137,3 +137,14 @@ Format und Regeln: `ai-log/README.md`.
   - zweiter Versuch mit `-c credential.helper='!gh auth git-credential'` → `* [new branch] main -> main`, `* [new tag] r1-m0 -> r1-m0`
   - `git ls-remote origin` → `refs/heads/main 3581b7c…`, `refs/tags/r1-m0^{} 6d3a8d8…`
   - `gh repo view` → `isEmpty: false`, Standard-Branch `main`, README erkannt
+
+### 011 · 2026-12-01 01:24 CET · Alte Arbeitskopie `shipitadvent/` gelöscht
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, bash
+- **Prompt/Auftrag:** Auftraggeber: „ja bitte löschen“
+- **Ergebnis:** `shipitadvent/` ist entfernt. Testseite läuft jetzt aus `shipitgithub/_work/r1-preview`. Im Workspace gibt es nur noch `shipitgithub/`.
+- **Belege (vor dem Löschen):**
+  - `git merge-base --is-ancestor 6d3a8d8 shipitgithub/HEAD` → ja (alter Stand vollständig enthalten)
+  - nur Branch `main`, nur Tag `r1-m0` (auch auf GitHub), kein Stash; einziger nicht versionierter Inhalt war `_work/`
+  - `diff -r shipitadvent/_work shipitgithub/_work` → identisch (inkl. Sicherungs-Bundle von `schneekugel`)
+  - alter Testseiten-Server per PID beendet (`kill 2367984`, nicht `pkill -f`), neu gestartet → `Testseite HTTP 200`

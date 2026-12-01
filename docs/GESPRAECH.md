@@ -63,3 +63,12 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 - Vorlagen von `.gitea/` nach `.github/` verschoben, Remote- und Pages-Regeln in den Abläufen 02 und 07 ergänzt.
 - Vor dem Push geprüft, ob Interna im öffentlichen Repo landen. Siehe Lead-Log 009.
 - `main` und Tags nach GitHub gepusht.
+
+---
+
+## N5 · 2026-12-01 ~01:23 CET · Auftraggeber
+> ja bitte löschen
+
+### A5 · 2026-12-01 01:24 CET · Lead-Agent (Zusammenfassung)
+- Vor dem Löschen geprüft: Der alte Stand ist in `shipitgithub` enthalten, `_work/` ist identisch, keine weiteren Branches, Tags oder Stashes.
+- Testseite auf `shipitgithub/_work/r1-preview` umgestellt (HTTP 200), danach `shipitadvent/` gelöscht.

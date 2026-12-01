@@ -100,6 +100,9 @@ GitHub gepusht. Vorher wurde die Historie nach Interna durchsucht (interne Adres
 ab jetzt öffentlich. Gefunden wurden nur unkritische Angaben (Hardware-Typ, lokaler Gitea-Hinweis ohne Zugangsdaten).
 Sie bleiben stehen, weil Umschreiben der Historie dem Grundsatz „nur anhängen“ widerspräche.
 
+Um ~01:23 gibt der Auftraggeber das Löschen der alten Kopie `shipitadvent/` frei. Nach der Prüfung (siehe Lead-Log 011) wird sie
+entfernt. Seitdem gibt es nur noch eine Arbeitskopie: `shipitgithub/` → GitHub.
+
 ### Nächster Schritt
 Warten auf Freigabe des Plans, dann M1: Graybox-Durchstich (Vite-Projekt, Zustandsautomat Schreibtisch → Einflug → Dorf,
 Platzhalter für Häuser, Schlitten und NPCs) und Anlegen der Spezialisten.

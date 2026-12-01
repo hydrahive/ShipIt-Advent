@@ -1,6 +1,6 @@
 # Status „Die Schneekugel“
 
-Stand: 2026-12-01 01:20 CET · Phase: **M0 abgeschlossen** (Tag `r1-m0`) · Restzeit bis Abgabe: ~46,5 h (bis MVP: ~36,5 h)
+Stand: 2026-12-01 01:24 CET · Phase: **M0 abgeschlossen** (Tag `r1-m0`) · Restzeit bis Abgabe: ~46,5 h (bis MVP: ~36,5 h)
 
 | Meilenstein | Termin | Status |
 |---|---|---|
@@ -17,4 +17,4 @@ Stand: 2026-12-01 01:20 CET · Phase: **M0 abgeschlossen** (Tag `r1-m0`) · Rest
 ## Offene Fragen an den Auftraggeber
 - Freigabe des Plans → Start M1 (Graybox-Durchstich) und Anlegen der Spezialisten.
 - ~~Gitea-Push?~~ → erledigt durch GitHub-Repo `hydrahive/ShipIt-Advent`.
-- Die alte lokale Kopie `shipitadvent/` ist jetzt doppelt (identischer Stand). Darf sie gelöscht werden?
+- ~~Alte Kopie `shipitadvent/` löschen?~~ → erledigt 01:24.
