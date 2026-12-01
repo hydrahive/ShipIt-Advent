@@ -868,3 +868,28 @@ Format und Regeln: `ai-log/README.md`.
   - Repo-README: Runden-Status aktualisiert
   - Briefing **043** Medienpaket v1 (Screenshots, Trailer per Skript und ffmpeg) an schneekugel-fx, Auftrag a6d100d9
 - **Belege:** Testseite 18104 liefert den aktuellen Build (`index-gW9ThN05.js` = dist); e2e erster Frame 3421 ms
+
+### 048 · 2026-12-01 06:15 CET · Merge Medienpaket v1 (L3 ✅), FPS auf echter GPU gemessen (T2 ✅), GPU-Shaderfehler gefunden
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, ffprobe, analyze_image (openai/gpt-4o), Playwright mit ANGLE/Vulkan auf NVIDIA RTX 5060 Ti
+- **Prompt/Auftrag:** Rückmeldung a6d100d9 (fx 043): L3 ✅
+- **Ergebnis:**
+  - Merge `c918db2`:
+    - 3 Screenshots 1920×1080 (Noten 7/6/9)
+    - `trailer.mp4`: H.264 1920×1080, 30 fps, 60,0 s, AAC, 14,5 MB
+    - `media-capture.mjs` mit manuellem Takt nur bei `?debug&manualClock`. Den Diff an `app.ts` hat der Lead geprüft: Der normale Loop ist unverändert.
+  - Lead-Kontaktbogen (gpt-4o): Szenenfolge stimmig, keine leeren oder fehlerhaften Bilder
+  - STATUS: L3 auf ✅ v1. Beim Mergen blieb die Lead-Fassung von `STATUS.md` bestehen.
+  - **Neu: `tests/tools/fps-gpu.mjs`.** Der Spezialist hatte eine lokale NVIDIA-GPU per ANGLE/Vulkan entdeckt, damit ist das 60-FPS-Kriterium jetzt messbar:
+    - Niedrig ca. 208
+    - **Mittel ca. 166–172 FPS** (p95 6,4–6,9 ms)
+    - Hoch ca. 150
+    - jeweils Schreibtisch, Dorf und Finale bei 1920×1080 → **T2 ✅ auf dieser GPU**
+  - **Neuer Fehler, nur auf der GPU:** 2× `Shader Error VALIDATE_STATUS false, MeshDepthMaterial` in der Konsole
+    - Diagnose-Hook: Depth-Programme mit DOUBLE_SIDED, PCF, RGBADepthPacking, eines davon instanziert, nicht die Figuren
+    - SwiftShader verschluckt das, deshalb sind die Suiten grün
+    - → Briefing **044** an schneekugel-engine (eingrenzen per Werkzeug, gezielter Fix)
+- **Belege:** `_work/qa/fps-gpu/fps-final.log`, `fps3.log`, `_work/media/kontakt.png`, `ffprobe.json`
+- **Entscheidung/Notiz:**
+  - Ab jetzt läuft `fps-gpu.mjs` im Abnahmelauf vor jedem Merge mit, damit GPU-only-Fehler auffallen.
+  - Lehre: Headless-SwiftShader reicht für „keine Konsolenfehler“ nicht.
