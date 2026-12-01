@@ -834,3 +834,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Phase 3 Maßnahme 5, nur Maßstab
 - **Ergebnis:** Laterne 70 Prozent, Christbaumkugeln 40 Prozent; Koordinaten, Stern und Hero-Krone unverändert.
 - **Belege:** src/world/village.ts
+
+### 121 · 2026-12-01 18:35 CET · D2: Kontakte an Weilerformen ausrichten
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Formabgleich mit outerHouses
+- **Ergebnis:** Ecken berücksichtigen Mühlendrehung und längere Scheunen. Keine Änderung an Hausmeshes.
+- **Belege:** src/world/village.ts

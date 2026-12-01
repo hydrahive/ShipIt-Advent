@@ -347,9 +347,11 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
       ...lanterns.map(({position:p}): Contact=>[p.x,p.z,.75,.70,.70]),
       ...fences.map(({position:p}): Contact=>[p.x,p.z,.43,.39,.61])];
     for (const h of [...HOUSES,...HAMLETS]) {
-      const a = ('rotY' in h ? h.rotY : undefined) ?? Math.atan2(-h.x,-h.z);
+      const a = 'style' in h && h.style === 'mill' ? Math.PI
+        : ('rotY' in h ? h.rotY : undefined) ?? Math.atan2(-h.x,-h.z);
       const size = 'size' in h ? h.size : 1;
-      for (const x of [-2.84,2.84]) for (const z of [-2.84,2.84]) feet.push([
+      const depth = 'style' in h && h.style === 'barn' ? 3.55 : 2.84;
+      for (const x of [-2.84,2.84]) for (const z of [-depth,depth]) feet.push([
         h.x+size*(x*Math.cos(a)+z*Math.sin(a)), h.z+size*(-x*Math.sin(a)+z*Math.cos(a)),
         1.15*size,.96*size,.61,
       ]);
