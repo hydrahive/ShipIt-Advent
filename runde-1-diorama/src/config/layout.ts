@@ -1,12 +1,12 @@
 // Verbindliches Layout (siehe docs/ARCHITEKTUR.md §1–2). Nur der Lead ändert diese Datei.
 // Einheiten: Dorf-Meter. y zeigt nach oben. Ursprung = Mitte Dorfplatz auf Bodenhöhe.
 
-export const DESK_SCALE = 400;          // echte Meter (Schreibtisch/Zimmer) → Dorf-Meter
-export const GLOBE_CENTER = { x: 0, y: -15, z: 0 } as const;
-export const GLOBE_RADIUS = 60;         // Innenradius Glas
-export const GROUND_RADIUS = 58;        // Rand der Bodenscheibe (y = 0)
-export const WALK_RADIUS = 53;          // weiche Grenze zu Fuß (horizontal ab Ursprung)
-export const FLY_RADIUS = 55;           // weiche Grenze Schlitten (Abstand zu GLOBE_CENTER)
+export const DESK_SCALE = 800;          // echte Meter (Schreibtisch/Zimmer) → Dorf-Meter
+export const GLOBE_CENTER = { x: 0, y: 36, z: 0 } as const;
+export const GLOBE_RADIUS = 120;         // Innenradius Glas
+export const GROUND_RADIUS = 114;        // Rand der Bodenscheibe (y = 0)
+export const WALK_RADIUS = 108;          // weiche Grenze zu Fuß (horizontal ab Ursprung)
+export const FLY_RADIUS = 112;           // weiche Grenze Schlitten (Abstand zu GLOBE_CENTER)
 
 export interface Spot { x: number; z: number; rotY?: number; }
 
@@ -42,7 +42,7 @@ export const SLED_HILL = { x: -34, z: -24, radius: 16, height: 8 } as const;
 export const SNOWMAN = { x: 8, z: 9 } as const;
 
 // Innenräume liegen in derselben Szene unterhalb des Dorfes (ARCHITEKTUR §2).
-export const INTERIOR_Y = -100;
+export const INTERIOR_Y = -116;
 export const INTERIORS: Record<'bakery' | 'livingroom' | 'workshop' | 'chapel', { x: number; z: number; w: number; d: number; h: number }> = {
   bakery:     { x: -60, z: 0,  w: 10, d: 8,  h: 4 },
   livingroom: { x: -20, z: 0,  w: 10, d: 8,  h: 4 },
@@ -50,9 +50,17 @@ export const INTERIORS: Record<'bakery' | 'livingroom' | 'workshop' | 'chapel', 
   chapel:     { x:  60, z: 0,  w: 10, d: 16, h: 8 },
 };
 
-// Startscreen-Kamera (Dorf-Meter, d. h. Zimmer ist ×400 groß)
+// Virtuelle Schreibtisch-Meter wurden von ×400 auf ×800 umgestellt.
+export const DESK_UNITS_SCALE = DESK_SCALE / 400;
+// Die alte Kamera war 15 m oberhalb des Kugelzentrums eingerahmt. Die
+// Präsentationskoordinaten behalten diesen skalierten Bezug zum Glas.
+export const DESK_FRAME_OFFSET_Y = GLOBE_CENTER.y + 15 * DESK_UNITS_SCALE;
+export const DESK_NEAR = 1.3 * DESK_UNITS_SCALE;
+export const DESK_FAR = 3200 * DESK_UNITS_SCALE;
+export const VILLAGE_FAR = 1800 * DESK_UNITS_SCALE;
+// Startscreen-Kamera im Präsentationsrahmen (Dorf-Meter).
 export const DESK_CAMERA = {
-  position: { x: 0, y: 70, z: 260 },
+  position: { x: 0, y: 140, z: 520 },
   target: { x: 0, y: 0, z: 0 },
   fov: 35,
 } as const;
