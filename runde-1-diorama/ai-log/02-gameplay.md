@@ -295,3 +295,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 062: Schnee, Dunst und Laternen vergleichen.
 - **Ergebnis:** D1 trifft materialtechnische Ziele, aber beide Bildmodelle bevorzugen den Ausgangsschnee; D3 gewinnt mit Gegenprobe. D1/D3 bleiben standardmäßig aus. Flag-aus rendert unveränderte Shader und keine Glow-Daten; Pixelidentität animierter Aufnahmen nicht behauptet.
 - **Belege:** 4435472, cfc149d, ed118b6. RTX ohne Link-/Konsolenfehler; Lastsprünge verhindern belastbare p95-Abnahme. Dorf 151/151/153, Hütten-Totale 231. Fog p2 16/16. Gameplay M2 und NPC grün, E2E 10693 ms, FX unvollständig, Sleigh wegen Last nicht gestartet. _work/dorf/.
+
+### 043 · 2026-12-01 18:26 CET · D1 Nacharbeit: Pulverstruktur und Helligkeit
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 062: Dorf D1 und D3
+- **Ergebnis:** Originales Windrelief und Normaltextur bleiben erhalten. Helle, leicht kühle Albedo und rotierter, nichtperiodisch gewichteter Detailmaßstab brechen Wiederholung. Rauheit bleibt 0,96, D3 unverändert.
+- **Belege:** npm run build grün; Abnahme über die gemeinsame Testsperre.

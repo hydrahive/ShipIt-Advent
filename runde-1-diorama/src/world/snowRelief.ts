@@ -32,3 +32,28 @@ export const snowRelief = /* glsl */`
     return vec3(mix(fine.xy, detail - slope * lod, snowCover), fine.z) * .5 + .5;
   }
 `;
+
+/** Disrupt the repeat with rotated detail, retaining the textured normals and relief. */
+export const powderRelief = /* glsl */`
+  const mat2 powderTurn = mat2(.64, .768, -.768, .64);
+  vec4 powderAlbedo(sampler2D tex, vec2 uv) {
+    vec3 base = texture2D(tex, uv).rgb;
+    vec3 detail = texture2D(tex, powderTurn * uv * 2.71 + vec2(.37,.69)).rgb;
+    float patch = .18 + .44 * snowNoise(uv * .53 + 7.);
+    vec3 grains = mix(base, detail, patch);
+    float luma = dot(grains, vec3(.2126,.7152,.0722));
+    // Keep fine pattern contrast; lift the powder without lifting its occlusion.
+    return vec4(min(vec3(1.), mix(vec3(luma), grains, .48) * 1.13), 1.);
+  }
+  vec3 powderNormalSample(sampler2D tex, vec2 uv, float snowCover) {
+    vec3 fine = texture2D(tex, uv).xyz * 2. - 1.;
+    vec3 other = texture2D(tex, powderTurn * uv * 3.27 + vec2(.37,.69)).xyz * 2. - 1.;
+    float patch = snowNoise(uv * .58 + 7.);
+    vec2 detail = fine.xy * mix(.88,.47,patch) + transpose(powderTurn) * other.xy * mix(.32,.68,patch);
+    vec2 p = uv * 3.6;
+    vec2 slope = vec2(snowHeight(p + vec2(.055,0.)) - snowHeight(p - vec2(.055,0.)),
+                      snowHeight(p + vec2(0.,.055)) - snowHeight(p - vec2(0.,.055))) / .11;
+    float lod = 1. - smoothstep(.16, .65, max(length(dFdx(p)), length(dFdy(p))));
+    return vec3(mix(fine.xy, detail - slope * lod, snowCover), fine.z) * .5 + .5;
+  }
+`;

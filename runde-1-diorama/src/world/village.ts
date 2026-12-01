@@ -3,7 +3,7 @@ import { outerHouses } from "./outerHouses";
 import { buildBrook } from './brook';
 import { bridgeGround, brookBank, brookX, outerTerrain } from './outerTerrain';
 import { snowTracks } from './snowTracks';
-import { snowRelief } from './snowRelief';
+import { powderRelief, snowRelief } from './snowRelief';
 import * as T from 'three';
 import type { Built, Quality } from '../core/types';
 import { BELL, BIG_TREE, FOREST, GLOBE_CENTER, GLOBE_RADIUS, GROUND_RADIUS, HAMLETS, HOUSES,
@@ -39,7 +39,7 @@ function terrain(root: T.Group) {
   const positions = [0, 0, 0], indices: number[] = [];
   const colors: number[] = [], uv = [0, 0];
   const rng = seed(77);
-  const white = new T.Color(FEATURES.dorfLook ? 0xf6f5f2 : 0xf1f6ff);
+  const white = new T.Color(FEATURES.dorfLook ? 0xf8faff : 0xf1f6ff);
   const color = (ao = 1) => {
     const shade = ao * (.92 + rng() * .08);
     colors.push(white.r * shade, white.g * shade, white.b * shade);
@@ -82,6 +82,7 @@ function terrain(root: T.Group) {
   tile.setIndex(indices); tile.computeVertexNormals();
   const finish = overlay(surface('schnee', 1.23), 'kopfstein-schnee', `
     ${snowRelief}
+    ${FEATURES.dorfLook ? powderRelief : ''}
     ${snowTracks}
     float paving(vec2 uv) {
       vec2 p = uv * 3.6 - vec2(${PLAZA.x.toFixed(2)}, ${(-PLAZA.z).toFixed(2)});
@@ -141,16 +142,14 @@ function terrain(root: T.Group) {
     finish.onBeforeCompile = function (shader, renderer) {
       legacy.call(this, shader, renderer);
       shader.fragmentShader = shader.fragmentShader
-        .replace('texture2D(map, vMapUv)', `vec4(vec3(.81 + .065 * snowNoise(vMapUv * .67)
-          + .055 * snowNoise(mat2(.8,.6,-.6,.8) * vMapUv * 7.31 + 9.)), 1.)`)
-        .replace('snowNormalSample(normalMap, vNormalMapUv, 1. - dorfMix)', `vec3(.5 + .045 * (snowNoise(vNormalMapUv * 9.17) - .5),
-          .5 + .035 * (snowNoise(vNormalMapUv.yx * 3.71 + 13.) - .5), 1.)`)
+        .replace('texture2D(map, vMapUv)', 'powderAlbedo(map, vMapUv)')
+        .replace('snowNormalSample(normalMap, vNormalMapUv, 1. - dorfMix)',
+          'powderNormalSample(normalMap, vNormalMapUv, 1. - dorfMix)')
         .replace('return vec3(compact, runner, berm);', 'return vec3(compact, runner, berm) * smoothstep(.22,.65,snowNoise(p * .41 + 24.));')
-        .replace('vec3(.34,.43,.57)', 'vec3(.72,.74,.76)')
-        .replace('1. + trails.z * .37', '1. + trails.z * .12')
+        .replace('vec3(.34,.43,.57)', 'vec3(.62,.65,.67)')
+        .replace('1. + trails.z * .37', '1. + trails.z * .27')
         .replace('roughnessFactor = mix(roughnessFactor, .41, packedSnow * .72);', 'roughnessFactor = mix(.96, roughnessFactor, dorfMix);')
-        .replace('step(.74, snowHash(cell + 95.))', '.35 * step(.975, snowHash(cell + 95.))')
-        .replace('float reliefHeight = snowHeight(vMapUv * 3.6);', 'float reliefHeight = .23 * snowNoise(vMapUv * .53);');
+        .replace('step(.74, snowHash(cell + 95.))', '.35 * step(.975, snowHash(cell + 95.))');
     };
     const key = finish.customProgramCacheKey();
     finish.customProgramCacheKey = () => `${key}/dorfLook-snow`;
