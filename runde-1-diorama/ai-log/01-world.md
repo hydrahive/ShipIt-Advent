@@ -92,3 +92,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 017 · T5 W3 W4 W5; Etappen 3b49e2e, 6ebc7a5, db0f1a4, a262d59, 7ee2e8d; Sichtkorrektur in diesem Commit
 - **Ergebnis:** Branch-Build grün; 45 World-Ansichten bei drei Qualitätsstufen, maximal 270 Draw Calls (Low 130), max. vier Punktlichter in der Szene bzw. eins je Raum. Nur für die Integrationsprobe Main 3e71a45 in ignorierten Arbeitsordner exportiert und World-Dateien darüber kopiert: unveränderter E2E und Variante mit Werkstatt, Kapelle und Strg erfolgreich. Gameplay-Snapshot verwendet bei Aktivitäten weiterhin Graybox-Props und platziert drei sprechende Figuren draußen. setFire/setTreeLights/setActiveRoom, Prop-Wechsel und Innen-NPC-Hooks bleiben zur Übergabe. Die Lead-Testseite 18104 wurde nicht verändert; eigene Vorschau auf 18207. Keine fremden Assets.
 - **Belege:** npm run typecheck && npm run build; _work/world/017/{renderer-info.json,capture.log,integration-build.log,integration-e2e.log,integration-extra.log}; http://127.0.0.1:18207/_work/world/ansichten.html
+
+### 014 · 2026-12-01 02:15 CET · Realismus: Auftragsbeginn und Geometrievertrag
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 026: Fotorealistische Schneekugel, R1/R2/R5/R9
+- **Ergebnis:** Stil-Bibel und Architektur geprüft. Expliziter Auftrag main @ e2daf6f hat Vorrang vor c11e9d9 im älteren Briefing. Keine Installation; vorhandene node_modules nur verlinkt. Recherche-Dossier beim Start noch nicht vorhanden.
+- **Belege:** Worktree _wt/r1-realismus-kugel; git worktree list.
+
+### 015 · 2026-12-01 02:16 CET · Realismus: Tragendes Kugelsegment
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 026 / R1 · geschlossene Kugelkappe bis an die Schneeverwehungen
+- **Ergebnis:** Terrain-Rand aus Kugelradius und Drift-Höhe berechnet und als gemeinsame Kante mit dem geschlossenen Kugelsegment verbunden. Ein Mesh mit dreidimensionalen Schnee-, Erd- und Felsbändern ersetzt die dünne Zylinderkante. Spiel- und Layout-Koordinaten unverändert.
+- **Belege:** src/world/foundation.ts; src/world/village.ts:29–63; npm run typecheck.

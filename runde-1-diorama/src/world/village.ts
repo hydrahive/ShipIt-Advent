@@ -5,6 +5,7 @@ import { BELL, BIG_TREE, FOREST, GLOBE_CENTER, GLOBE_RADIUS, GROUND_RADIUS, HOUS
 import { FEATURES } from '../config/features';
 import { ball, box, Cutouts, cylinder, felt, part, pose, seed, stamp } from './craft';
 import { house } from './houses';
+import { foundation } from './foundation';
 
 // State-dependent fog belongs to the engine: a global Scene.fog would swallow the desk.
 export const villageFog = { color: 0x899fbe, near: 24, far: 167 } as const;
@@ -26,7 +27,13 @@ function terrain(root: T.Group) {
   const color = () => colors.push(...new T.Color(0xe4eeff).multiplyScalar(0.94 + rng() * 0.06).toArray());
   color();
   for (let k = 1; k <= rings; k++) for (let i = 0; i < slices; i++) {
-    const a = i / slices * Math.PI * 2, r = k * GROUND_RADIUS / rings;
+    const a = i / slices * Math.PI * 2;
+    let r = k * GROUND_RADIUS / rings;
+    // Last ring follows the sphere at the actual drift height, not a nominal flat disk.
+    if (k === rings) for (let pass = 0; pass < 4; pass++) {
+      const dy = groundHeight(r * Math.cos(a), r * Math.sin(a)) - GLOBE_CENTER.y;
+      r = Math.sqrt(GLOBE_RADIUS ** 2 - dy ** 2);
+    }
     const x = r * Math.cos(a), z = r * Math.sin(a);
     positions.push(x, groundHeight(x, z), z);
     uv.push(x / 4.7, z / 4.7);
@@ -52,11 +59,7 @@ function terrain(root: T.Group) {
   fluff.magFilter = T.LinearFilter; fluff.minFilter = T.LinearMipmapLinearFilter;
   fluff.generateMipmaps = true; fluff.needsUpdate = true;
   part(root, tile, new T.MeshStandardMaterial({ vertexColors: true, roughness: .97, bumpMap: fluff, bumpScale: .16 })).receiveShadow = true;
-  const edge = cylinder(GROUND_RADIUS, GROUND_RADIUS * .97, 2, slices);
-  // Only keep the side: the top would overlap the snow disk at y=0.
-  const side = edge.groups[0];
-  edge.setDrawRange(side.start, side.count);
-  part(root, edge, felt(0xc0d3e2), 0, -1, 0);
+  root.add(foundation(positions.slice(-slices * 3)));
 }
 
 function plaza(root: T.Group) {
