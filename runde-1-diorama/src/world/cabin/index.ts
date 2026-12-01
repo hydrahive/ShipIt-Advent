@@ -1,3 +1,4 @@
+import { cabinLights } from './lights';
 import * as T from 'three';
 import type { Built, Quality } from '../../core/types';
 import { buildCabinDesk } from '../desk';
@@ -15,6 +16,7 @@ export interface CabinBuilt extends Built {
   anchors: Record<'globeCenter' | 'fireplace' | 'window' | 'candle' | 'lamp' | 'globe' | 'cocoa', T.Vector3>;
   interactables: T.Object3D[];
   controls: CabinControls;
+  setQuality(q: Quality): void;
 }
 
 /** Echte Meter relativ zu root; Trefferobjekte bleiben unabhängig vom LOD. */
@@ -34,7 +36,7 @@ export function buildCabin(_q: Quality): CabinBuilt {
     const mesh=new T.Mesh(new T.BoxGeometry(...size),invisible);
     mesh.position.copy(at); mesh.name=`cabin-hit:${action}`; mesh.userData.interact=action; root.add(mesh); return mesh;
   });
-  let fire=1;
-  const controls: CabinControls = {setFire(on){fire=Number(on);},setCandle(){},setLamp(){},fireLevel:()=>fire};
-  return {root,anchors,interactables,controls,update(_dt,t){fixtures.update(t);}};
+  const lighting=cabinLights(root,fixtures,_q);
+  return {root,anchors,interactables,controls:lighting.controls,setQuality:lighting.setQuality,
+    update(dt,t){fixtures.update(t);lighting.update(dt,t);}};
 }

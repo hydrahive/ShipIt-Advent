@@ -660,3 +660,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 051
 - **Ergebnis:** Registriertes Walnuss-PBR für Bohlen, prozedurale Stein- und Wollreliefs ohne neue Dateien, Originalsockel, Kakao, Kerze und Lampe. Analytische Tischschatten und Kaustik werden in der Hütte nicht übernommen.
 - **Belege:** src/world/cabin/materials.ts, src/world/desk.ts; Typecheck.
+
+### 096 · 2026-12-01 15:40 CET · Realismus: Licht: Feuer, Mond und praktische Lichtquellen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 051
+- **Ergebnis:** Flammen, Glut, Funken, flackerndes 1900-K-nahes Licht; echte, statisch wiederverwendete Schatten und weich auslaufende Schaltung für Feuer, Kerze und Lampe. Prüfungsstand Typecheck.
+- **Belege:** src/world/cabin/lights.ts.
