@@ -979,3 +979,20 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Erst Maßstab, dann Inhalt: Häuser und Landschaft auf alter Größe zu bauen und danach zu skalieren hieße doppelte Arbeit.
   - Assets und UI laufen unabhängig parallel.
+
+### 053 · 2026-12-01 13:28 CET · Merge Weltmodelle 047 (3 von 6), Ersatzplan für die fehlenden
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 0f0c4120 (world 047)
+- **Ergebnis:**
+  - Merge `73cc69f`:
+    - `horse-sleigh.glb` (199 kB, gpt-4o 5/10)
+    - `deer-doe.glb` (179 kB, 6/10)
+    - `child-sled.glb` (167 kB, 9/10)
+  - Neues Profil `quadruped` (Nr. 5). `figureSize.y` (Rumpflänge) war vorher immer 0 und wird nur von Profil 5 gelesen, bestehende Figuren sind also unverändert.
+  - Build grün, dist 11,1 MB
+  - Verworfen nach je einem Neuversuch (Geometrie fragmentiert, gpt-4o 3–4/10): Pferd, Korbfrau, Holzsammler. Das Kontingent ist ausgeschöpft, ein weiterer Versuch lohnt nicht.
+- **Entscheidung/Notiz:**
+  - Ersatz für G3 ohne neue Bild→3D-Jobs:
+    - Bewohnervielfalt über die vorhandenen GLBs (baker, singer, villager, elf, child-b) mit Tönung der Kleidung, Größe ±8 % und Props (Korb, Holzbündel als einfache Geometrie)
+    - Pferdeschlitten wird von 2 **Rentieren** gezogen (vorhandenes Modell), das passt zur Weihnachtswelt
+  - Geht in Briefing 048 (Leben), sobald 045a (Maßstab) gemergt ist.
