@@ -1865,3 +1865,38 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Warteschlange um 19:03: fenster-alt (läuft), schnee-final, kugelschnee, n26, Lead-Hütte
   - Spezialisten-Timeouts kamen fast nur vom Warten. Gegenmittel: Spar-Regel (Suiten sammelt der Lead) und geteilte Bildplätze.
+
+### 098 · 2026-12-01 19:09 CET · Kritik Hütte R3: 5/3/3/3/4 — Phase 1 abgeschlossen, 8 nicht erreicht; Lead-Vergleich Eröffnungsbild
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 59dd4dc6 (schneekugel-kritik), `_work/kritik/phase1-runde3/bewertung.md`
+- **Ergebnis:**
+  - Noten R2 → R3:
+    - Totale 4 → **5**
+    - Kamin 3 → 3
+    - Fenster 2 → **3**
+    - Kamin aus 3 → 3
+    - Sitzplatz neu **4**
+  - Belegt behoben: Glanzstreifen (Hellanteil 3,2 → 0,85 %), Leuchtrechtecke, Schneeraster. Kamin aus erstmals kalt (37 % kalte gegen 6 % warme Pixel).
+  - Weiter offen:
+    - Feuer als „Leuchtfleck ohne Flammenzungen“, die angekündigten Flammen sind im Bild nicht zu sehen
+    - Mond ohne Richtung und ohne Sprossenschatten
+    - Sitzplatz: Strümpfe und Sessel verdecken das Feuer
+    - Bäume draußen wie Pappe
+    - keine Spitzlichter über 250
+  - Fazit der Kritik: „eine 8 ist mit diesem Ansatz nicht erreichbar“, realistisch 5–6
+  - **Lead-Vergleich Eröffnungsbild, Hütte gegen altes Zimmer** (Einzelbewertung, gleiche Frage):
+    - gpt-5, einladend/Film/Stimmigkeit: Zimmer 9/7/8, Hütte 9/6/7
+    - Sonnet, einladend: Zimmer 8, Hütte 9
+    - Ergebnis: **gleichwertig**, keine klare Überlegenheit
+- **Entscheidung/Notiz:**
+  - **Phase 1 ist nach 3 Runden abgeschlossen** (Auftragsregel höchstens 3 Runden); Ziel ≥ 8 verfehlt. Das steht offen in STATUS und im Abschlussbericht.
+  - **Flag `cabin`, vorläufig:** einschalten, **wenn** der Lead-Techniklauf 097 grün ist (erster Frame < 8 s, ≥ 100 FPS Mittel, 0 LINKFAIL, e2e und cabin grün). Begründung:
+    - Die Hütte ist der Kern des R2-LOOK-Auftrags und des Nutzerwunschs
+    - Sie bietet Interaktionen (Kamin, Fenster, Kerze, Lampe, Blick)
+    - Der erste Eindruck ist mindestens gleichwertig
+  - Endgültig am Mi um 13:00 mit dem Gesamtbild
+  - **Gezielte Fehlerbehebung statt neuer Runde** (wenn Kapazität frei ist, nach den Dorf-Paketen):
+    - Feuer sichtbar mit Flammenzungen; die Kritik sieht in R3 keine, obwohl Commit `3ecf157`
+    - Sitzplatz-Sichtachse: Strümpfe und Sessel aus der Achse
+
+    Das ist kein Optikschliff, sondern die Behebung von Fehlern, die der Nutzer sehen würde.
