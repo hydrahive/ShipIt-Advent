@@ -204,3 +204,38 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 045a: Weltgerüst
 - **Ergebnis:** R9 und Medienaufnahmen transformieren Posen in den neuen Präsentationsrahmen. R9 belegt Einflug und H5; E2E misst den Kuppelabstand am Layout. Leeres Vorland erhält gröbere Terrain-Ringe bei gleichbleibendem Detailabstand im Dorfkern. Zwei GPU-Läufe bleiben fehlerfrei, der zweite liefert Mittel 103,3/104,1/101,3 FPS; die Ringzahl allein erklärt das verfehlte 150-FPS-Ziel nicht.
 - **Belege:** npm run build und r9-shots.mjs grün; GPU-Protokoll _work/weltgeruest/fps-gpu.log.
+
+### 030 · 2026-12-01 15:38 CET · Hütten-Kamera Phase 1 begonnen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Briefing 052 und Schnittstelle von 051 gelesen.
+- **Ergebnis:** Zweig von 058cfb0; cabin bleibt standardmäßig aus. Test gegen Stub, keine Änderung an der parallelen Hütte.
+- **Belege:** Worktree _wt/r1-engine-huette-kamera.
+
+### 031 · 2026-12-01 15:38 CET · Sitzkamera und CabinApi
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 052: Hütten-Kamera
+- **Ergebnis:** Gedämpftes Pointer-Drag für Maus und Touch mit 360° Yaw, Pitch −55°/+35°, Atembewegung und Klickschwelle. Die Sitzpose ist 1,15 m über Boden und 0,55 m vor der Kugel; Rückflug endet dort. Alter Orbit bleibt der Standard.
+- **Belege:** npm run typecheck grün.
+
+### 032 · 2026-12-01 15:39 CET · Blick-und-Klick mit Stub und Hinweis verdrahtet
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 052: Hütten-Kamera
+- **Ergebnis:** Ein Raycast auf CabinApi-Ziele zeigt den Hinweis und einen projizierten Lichtpunkt. Kamin blendet im Teststub einen warmen Lichtschein und Knistern ein; Fensterfahrt dauert 1,2 s. Kerze und Lampenlicht schalten über Controls. Erster Kugel-Klick schüttelt, der nächste startet den Einflug. Start und Schütteln behalten ihre Buttons.
+- **Belege:** npm run typecheck grün; Debug-Snapshot und Test-Zielführung nur unter ?debug.
+
+### 033 · 2026-12-01 15:42 CET · Sitzsteuerung und Blickaktionen per Browser geprüft
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 052: Hütten-Kamera
+- **Ergebnis:** Playwright prüft über 360° gedämpften Maus-Drag, Touch, Pitch-Grenzen, Atmung und getrennte Klicks. Alle fünf Ziele, beide Fenster-Rückwege, Kugel-Einflug, Sitzpose nach Rückflug und die bisherigen UI-Buttons sind getestet. Der Hinweis folgt beim Hover ausschließlich dem Mausstrahl; ohne Mausposition gilt die Bildmitte.
+- **Belege:** tests/cabin.mjs grün, 0 Konsolen-/Seiten-/HTTP-Fehler. _work/huette-kamera/{cabin.log,01-hinweis.png,02-fenster-lehnen.png}.
+
+### 034 · 2026-12-01 15:56 CET · Hütten-Kamera und Regressionen abgeschlossen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 052: Abnahme gegen CabinApi-Stub und Kompatibilität ohne Flag.
+- **Ergebnis:** K2/K3 im Stub geprüft. Der eigentliche Hüttenbauer 051 bleibt separat; im Stub gibt es keine Kamin-Geometrie und keine eigenen Kaminschatten. Testserver beendet, bestehende Projektseite unverändert.
+- **Belege:** 64df5bf, 5974512, e3c0f3d; Build, cabin sowie e2e, npc, gameplay-m2, fx, audio-ingame und sleigh grün. Logs und Bildschirmfotos in _work/huette-kamera/.
