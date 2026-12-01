@@ -1163,3 +1163,25 @@ Format und Regeln: `ai-log/README.md`.
   - gpt-5 (1920): „sauber zweizeilig und mittig … keine Überlappung … wirkt wie eine edle Weihnachtskarte“, **9/10**
   - gpt-5 (1280): „Signatur optisch stimmig“
 - **Belege:** `_work/schriftzug/n16/`
+
+### 063 · 2026-12-01 16:36 CET · Kritik Runde 1 Hütte: 4/3/3/2 → Nachbesserung 053a (Licht) und 053b (Material) parallel
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung fe4865a7 (schneekugel-kritik, unabhängig)
+- **Ergebnis:**
+  - Noten (Stil/Licht/Material/Tiefe/Film → Gesamt): Totale 4, Kamin an 3, Fenster 3, Kamin aus/Mond **2**. Modelle gpt-5 und claude-sonnet-4.5, keine Abweichung über 2 Punkte.
+  - PIL-Messung der Kritik:
+    - Totale 65 % Pixel < 8, 0 % > 250 → **unterbelichtet**
+    - Kamin an gegen aus: Blauanteil nur 1,9 → 2,3 % → **kein Mondlicht**
+  - Hauptmängel:
+    - Feuer nicht sichtbar und leuchtet den Raum nicht aus
+    - Kaminsteine „Schaumstoffkissen“
+    - Fenstertannen „Scherenschnitt“, Horizont wie Morgendämmerung
+    - Requisiten als Grundformen ohne Kontaktschatten, Dampf aus Kugeln
+    - kalter Glanzfleck ohne Quelle, Figur am Rand unmotiviert orange
+  - Nachbesserung in **zwei parallelen Aufträgen ohne Datei-Überschneidung**:
+    - **053a** → schneekugel-realismus: Belichtung (Lightmap bzw. Bounce), sichtbares Feuer mit Schatten (Spot auf Mittel, Cube auf Hoch), Mond mit Fensterkreuzschatten, Glanzfleck, Kerzenlicht, Fenster-Außenszene. Messziele: Schwarz < 15 %, Blau > 25 % bei Kamin aus.
+    - **053b** → schneekugel-world: Naturstein-Kamin, Holz mit Variation, Baum mit Zweig-Etagen, Lathe-Requisiten, Dampf-Shader, Ohrensessel, Kontaktschatten
+  - Danach Kritik Runde 2 (Phase 1 hat höchstens 3 Runden)
+- **Entscheidung/Notiz:**
+  - Der Weihnachtsgruß (N16) ist unabhängig davon schon auf main (`7ce4031`).
+  - Die Hütte bleibt hinter dem Flag, bis die Kritik ≥ 8 gibt. Wenn Runde 3 das nicht schafft, entscheide ich vor dem Freeze anhand eines Paarvergleichs gegen das alte Zimmer, welche Version ausgeliefert wird.
