@@ -2154,3 +2154,16 @@ Format und Regeln: `ai-log/README.md`.
   - **Neu-Rekonstruktion mit echten Ansichten** für santa (Lead, jetzt), dann villager und reindeer: Seiten- und Rückenansicht per `generate_image` aus der Front-Referenz und `image_to_3d` mit `views` → world
   - Prüfung je Modell: glb-probe vorn/Seite/hinten, Einzelbewertung ≥ 6, dazu im Spiel von hinten
   - Assets in `assets.jsonl`
+
+### 112 · 2026-12-01 20:16 CET · Nikolaus-Mehransicht: 2/2/4 statt 6/4/7 → Weg verworfen; world-Auftrag umgestellt
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - Job `efdf389e` (Front + `views` [Rücken, Seite], good, max 30k): **2 031 Dreiecke**, 90 960 Byte, identisch zum Lauf um 02:09
+  - glb-probe (`_work/figuren/v3-santa/`), gpt-5 je Ansicht:
+    - neu **2/2/4** („severe UV/texture stretching and smearing“)
+    - aktuelles `santa.glb` **6/4/7**
+  - Der lokale `image_to_3d` erzeugt mit `views` offenbar ein stark reduziertes Mesh, ohne die Qualität des Einzelansicht-Laufs (29 774 Dreiecke)
+  - Auftrag d6811589 (world: Mehransicht villager und reindeer) **abgebrochen**, ersetzt durch 7d6921fc: Rückseite per Projektion bzw. Maske nur hinter der Mittelebene, Vorderseite unverändert; Kriterium vorn nicht schlechter, hinten ≥ 5, sonst nichts übernehmen
+- **Entscheidung/Notiz:**
+  - Der Nikolaus bleibt beim aktuellen Modell. Mit 6/4/7 ist er von hinten (Spielperspektive) schon das beste verfügbare.
+  - **Lehre:** `image_to_3d` mit `views` vor dem Einsatz immer mit glb-probe prüfen; die Dreieckszahl im JSON ist ein Frühindikator (2k gegen 30k)
