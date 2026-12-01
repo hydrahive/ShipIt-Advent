@@ -86,13 +86,27 @@ export function cabinRoom(root: T.Group) {
   for(let i=0;i<4;i++) wood.add(box(.61,.043,.23),0x8e694e,-1.88,.51+i*.30,BACK+.20);
   for(const x of [-2.197,-1.56]) wood.add(box(.045,1.54,.25),0x906749,x,.78,BACK+.20);
 
-  const tree=spruce(1.39,.44,false,false); tree.crown.position.copy(treePose); tree.trunk.position.copy(treePose); root.add(tree.crown,tree.trunk);
-  const bulbs=new Cutouts();
-  for(let i=0;i<36;i++) {
-    const a=i*2.39,y=.30+i*.025,r=.41*(1-y/1.53);
-    decor.add(ball(.027),[0xab2b37,0xc99447,0x62917f][i%3],treePose.x+Math.cos(a)*r,y,treePose.z+Math.sin(a)*r);
-    bulbs.add(ball(.011),i%3===0?0xffbc83:0xffe6a3,treePose.x+Math.cos(a+.46)*r,y+.02,treePose.z+Math.sin(a+.46)*r);
+  const tree=spruce(1.49,.47,true,false); tree.crown.position.copy(treePose); tree.trunk.position.copy(treePose);
+  tree.crown.receiveShadow=true; root.add(tree.crown,tree.trunk);
+  wood.add(timberUV(bevel(.36,.09,.37),'x',.17),0xb18a61,treePose.x,.05,treePose.z);
+  const bulbs=new Cutouts(), ornaments=new Cutouts(), gifts=new Cutouts();
+  tree.ornaments.forEach(({x,y,z},i)=>{
+    const px=treePose.x+x, pz=treePose.z+z, y0=treePose.y+y;
+    ornaments.add(new T.SphereGeometry(.021+rng()*.012,14,9),[0xa62232,0xc68a42,0x366a61,0xbfb8a5][i%4],px,y0-.039,pz);
+    ornaments.add(cylinder(.0045,.0045,.010,6),0xc79856,px,y0-.010,pz);
+    bulbs.add(ball(.0055),i%4===0?0xffbe83:0xffe6a3,px*.999,y0+.007,pz);
+  });
+  for(let i=0;i<5;i++) {
+    const x=treePose.x+(i%3-1)*.142, y=.051+i%3*.009, z=treePose.z+.17+Math.floor(i/3)*.153;
+    const angle=(rng()-.5)*.8, w=.095+rng()*.05, h=y*2;
+    gifts.add(bevel(w,h,.10,.003).rotateY(angle),[0x984338,0xd3b88f,0x566952][i%3],x,y,z);
+    gifts.add(box(w*1.014,h*.13,.103).rotateY(angle),0xe0b56d,x,y,z);
+    gifts.add(box(.019,.003,.106).rotateY(angle),0xd6ac63,x,h+.003,z);
+    gifts.add(new T.TorusGeometry(.016,.003,5,9).rotateZ(.69).rotateY(angle),0xe3bc76,x-.011,h+.013,z);
+    gifts.add(new T.TorusGeometry(.016,.003,5,9).rotateZ(-.69).rotateY(angle),0xdbad67,x+.011,h+.013,z);
   }
+  ornaments.finish(root,new T.MeshPhysicalMaterial({vertexColors:true,metalness:.61,roughness:.245,clearcoat:.65,clearcoatRoughness:.22})).name='cabin-tree-baubles';
+  gifts.finish(root,new T.MeshStandardMaterial({vertexColors:true,roughness:.68})).name='cabin-tree-gifts';
   for(let i=0;i<30;i++) {
     const x=fx-.50+i/29;
     decor.add(ball(1).scale(.079,.028,.034).rotateZ((rng()-.5)*2),i%2?0x385944:0x284d3b,x,.905-.04*Math.sin(i/29*Math.PI),fz+.25);

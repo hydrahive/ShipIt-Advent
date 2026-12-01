@@ -695,3 +695,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 053b Schritt 2
 - **Ergebnis:** Gefaste Blockbohlen mit Lehmhinterleger, Rissen und Stirnholz. Dielen gestaffelt und im Laufbereich heller abgenutzt. Tisch im Hüttenpfad mit gefasten Längsplanken und feinen Gebrauchsspuren.
 - **Belege:** src/world/cabin/{propsWood,room,materials}.ts; src/world/desk.ts
+
+### 101 · 2026-12-01 16:39 CET · R2-LOOK: Innenbaum mit feinen Astetagen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 053b Schritt 3
+- **Ergebnis:** Schneefreie Hero-Zweigtechnik, separate glänzende physikalische Kugeln, warme Lichter zwischen Zweigen und fünf Geschenke aus einem Batch. Sockel und treePose unverändert im Raum.
+- **Belege:** src/world/cabin/room.ts
