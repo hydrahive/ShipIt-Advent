@@ -1,3 +1,10 @@
+
+### 001 · 2026-12-01 02:38 CET · Auftragsbeginn Dossier B Figuren-Verhalten
+- **Agent/Rolle:** schneekugel-recherche / Recherche
+- **Modell/Tool:** claude-opus-4-5-20251101 (Agent selbst)
+- **Prompt/Auftrag:** ai-log/prompts/025-recherche-b-figuren-verhalten.md
+- **Ergebnis:** Worktree _wt/r1-recherche-b, Branch r1/recherche/b von main@c7fa504 angelegt; Grundgerüst docs/recherche/B-figuren-verhalten.md geschrieben; src/world/figure-motion.ts auf r1/realismus/figuren als Abgleich gelesen (onBeforeCompile Vertex-Deformation bereits in Arbeit)
+- **Belege:** git worktree add; ZIEL.md R8 gelesen; node_modules/three@0.187.0 lokal (meshopt_simplifier.module.js, SimplifyModifier.js, KTX2Loader.js vorhanden)
 # KI-Log: Recherche
 
 Agent: schneekugel-recherche / Recherche. Format und Regeln: `ai-log/README.md`.
@@ -22,3 +29,12 @@ Agent: schneekugel-recherche / Recherche. Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** ai-log/prompts/024-recherche-a-kugel-physik.md
 - **Ergebnis:** runde-1-diorama/docs/recherche/A-kugel-physik.md fertig: 10 priorisierte Empfehlungen (Wirkung/Aufwand, Zahlenwerte), Aufbau-Kapitel (Sockel/Fuellung/Flocken), Rendering-Kapitel (transmission-Limitation, RoomEnvironment, Tonemapping, Kontaktschatten/Kaustik-Fake), Flocken-Sinkphysik-Kapitel (Stokes-Formel, Parametertabelle, TS-Code-Skizze), 12 Quellen
 - **Belege:** Datei runde-1-diorama/docs/recherche/A-kugel-physik.md, Commit folgt
+
+### 008 · 2026-12-01 03:55 CET · Recherche: Dossier B Teil 2 (Abschnitte 2–6) und Umsetzungsstand
+- **Agent/Rolle:** schneekugel-recherche / Recherche (Commit durch den Lead, weil der Lauf nach 32 Iterationen vor dem Commit pausierte)
+- **Modell/Tool:** claude-sonnet-5, web_search, fetch_url
+- **Prompt/Auftrag:** ai-log/prompts/037-recherche-b-teil2.md (Läufe d4aefa2d und 85064958)
+- **Ergebnis:** `docs/recherche/B-figuren-verhalten.md` hat jetzt 497 Zeilen:
+  - Abschnitte 2 (Bewegung ohne Skelett), 3 (Rentier-Gang), 4 (GLB-Optimierung), 5 (NPC-Verhalten) und 6 (Kamera/Eis/Schlitten), dazu eine Quellenliste
+  - Top-10 markiert: ✅ 1, 5, 6, 9 · 🟡 7, 10 · ⏳ 2, 3, 4, 8
+- **Belege:** figure-motion.ts:89 (customProgramCacheKey), :108 (beginnormal_vertex), sleigh.ts (Maus-Pitch, Flare)
