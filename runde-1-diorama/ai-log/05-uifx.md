@@ -458,3 +458,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** N33: Klick auf den Wunschzettel öffnet eine lesbare alte Schriftrolle.
 - **Ergebnis:** Vorhandenes Papier-Mesh als Raycast-Ziel; lokale Target-Erweiterung statt Konflikt an CabinTarget. Nativer Dialog blockiert Hintergrund-Eingaben, nicht die Spieluhr. CSS-Pergament ohne neue Assets; Gruß als N33-Platzhalter.
 - **Belege:** src/ui/wish-scroll.ts; src/config/wunschzettel.ts; npm run build
+
+### 064 · 2026-12-02 00:55 CET · Nachtrag 075: Der goldene Stern online
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Lead-Abnahme der Schriftrolle nachtragen.
+- **Ergebnis:** Laut Lead: Teständerung a0ee67f übernommen, Gruß des Auftraggebers „Der goldene Stern“ eingesetzt, Cabin/Touch/E2E grün und Einzelnoten Desktop/Handy je 9/10. Auf main und online mit 143a1ae.
+- **Belege:** Commits a0ee67f, 143a1ae; Lead-Rückmeldung
