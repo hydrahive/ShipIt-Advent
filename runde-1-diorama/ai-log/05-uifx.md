@@ -243,3 +243,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Flugvergleich, Hüttentotale, Gegenprobe und Vulkan-A/B messen.
 - **Ergebnis:** Hütten-Totale 231; im Anflug Schreibtisch 249/249 und Hütte 294/294. Vulkan p95 11,4→12,1 ms (+0,7) bei Startlast 16,22/15,72; max. 356/356 Draw Calls, keine Linkfehler. Hütte: Besser B bzw. Gleich nach Wechsel. Flag bleibt aus.
 - **Belege:** _work/uebergang/nach-feedback/{abnahme.log,final,bewertung.md,gpu-0.log,gpu-1.log}
+
+### 033 · 2026-12-01 18:14 CET · 058: Suiten-Nachlauf unter Last dokumentiert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright
+- **Prompt/Auftrag:** Regressionssuiten bei Startlast unter 16 nachholen.
+- **Ergebnis:** Sleigh Exit 0 bei Startlast 13,74 (Ende 33,40); E2E Exit 1 bei Startlast 13,82 (Ende 20,88), Blitz vorhanden aber rAF-Flugdauer 4533 ms bei Flag aus. Rest nicht gestartet, Last über 16. Kein Freigabebeleg.
+- **Belege:** _work/uebergang/nach-feedback/final/{suiten.log,suiten-retry.log,e2e.log,retry-sleigh.log}
