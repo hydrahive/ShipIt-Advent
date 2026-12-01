@@ -1840,3 +1840,28 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Kleine Nachrunde f814ff79: Lichtfall auf Schnee und Fassade verstärken, Interior-Mapping light, 1 Bild-Sperrlauf, keine Suiten
   - **Schnee bleibt der Engpass im Dorfbild** (gpt-5 „biggest flaw“ in beiden Bildern): D1 nach Fix `4f84880` mit `std` 25 statt 34, „repetitively tiled, plasticky“. Entscheidung nach dem engine-Ergebnis: Ist D1 nicht ≥ 6, nehme ich D1 aus dem Dorf-Paket (alter Schnee bleibt) und behalte D3, D4, D2 und D5.
+
+### 097 · 2026-12-01 19:05 CET · Hütten-Startzeit: 2 Fixes, Lead verifiziert; Testsperre mit 2 Plätzen; Trailer-Werkzeug an engine
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung f3715964 (schneekugel-engine)
+- **Ergebnis:**
+  - Startzeit-Ursache Hütte:
+    - `app.ts:95–97`: PMREM synchron vor dem ersten Frame aus einem Klon der ganzen Hütte (`environment.ts`, `fromScene`)
+    - `app.ts:238–248`: Warmup-Render der kompletten Filmszene vor dem eigentlichen ersten Frame
+    - `lights.ts:102–106`: Mond 2048
+  - Fixes:
+    - `f042056` PMREM 128 px/Seite
+    - `cb82a23` Schatten-Warmup in ein 1×1-Ziel statt zweitem Filmrender
+  - Build grün. Verifikation fehlt, weil die Sperre nach 220 s Wartezeit aufgab.
+  - Dorfschnee-final: um 19:03 noch kein Ergebnis (`schnee-r2-final` wartet)
+  - **Sperre umgebaut** (`132fa15`): zwei Plätze
+    - **exklusiv** (Standard, beide Plätze) für Suiten und GPU
+    - **geteilt** (`SHIPIT_LOCK_SHARED=1`) für reine Bildaufnahmen
+    - Exklusive Wartende haben Vorrang
+    - Platz 0 = alte Datei, damit alte Wartende verträglich bleiben
+  - Skill `shipit-testlauf` aktualisiert: absoluter Pfad, Wartezeit ≥ 900, Spar-Regel, reservierte GLSL-Namen
+  - **Lead-Sammellauf Hütte** `_work/lead-tests/097-huette/` (PID-Datei dort): build, e2e, cabin, fps-gpu mit und ohne `cabin`, Bilder. Exklusiv eingereiht, Wartezeit 3600 s.
+  - **Trailer-Werkzeug** → engine (e281cc8b), Branch `r1/engine/trailer` von `r1/huette-r3-gesamt`: 25-s-Shotliste, Flags per Parameter, 3 Screenshots, `media-verify` angepasst, Probelauf nur Screenshots ohne Hütte
+- **Entscheidung/Notiz:**
+  - Warteschlange um 19:03: fenster-alt (läuft), schnee-final, kugelschnee, n26, Lead-Hütte
+  - Spezialisten-Timeouts kamen fast nur vom Warten. Gegenmittel: Spar-Regel (Suiten sammelt der Lead) und geteilte Bildplätze.
