@@ -50,3 +50,38 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** FX-Screenshots und Profilmatrix messen; vollständigen E2E-Durchlauf prüfen.
 - **Ergebnis:** Chromium/SwiftShader: FX- und E2E-Durchlauf grün, keine Konsolen-, Seiten- oder HTTP-Fehler, maximal 128 Draw Calls; 684 KiB dist. Sichtcheck bestätigt Schneewirbel, Papier-HUD und Finalebild; Schlitten-Pool in der Egoansicht aktiv, goldene Spur im Standbild nicht eindeutig bestätigt. Keine neuen Assets. Parallel-NPC/World nicht integriert.
 - **Belege:** tests/fx.mjs; tests/e2e.mjs; _work/fx/fx.log, _work/fx/e2e-final.log, _work/fx/01–07*.png; Commit für Tests und Feinschliff (dieser Eintrag)
+
+### 008 · 2026-12-01 05:17 CET · 042: Auftrag und frischer Vorher-Lauf
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; Gemini 2.5 Flash; GPT-4o
+- **Prompt/Auftrag:** AA, fotografischer Finish-Pass und Bloom gegen ccdd167 prüfen.
+- **Ergebnis:** Vorhandenen Branch fast-forward auf ccdd167 gebracht. Frische Baseline Gemini/GPT-4o: 4/6, 3/6, 3/4, 4/3; historische Noten von 039 weichen ab.
+- **Belege:** _work/r9/042-vorher/{capture.log,bewertung.md}
+
+### 009 · 2026-12-01 05:17 CET · AA für das HDR-Szenenziel
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** MSAA in Mittel/Hoch ohne zusätzlichen Draw Call.
+- **Ergebnis:** Zwei/vier Samples nach RGBA16F-Capability; nur das Render-/Bloom-Ziel multisampled. Finish-Ziel ohne Depth. Niedrig unverändert.
+- **Belege:** src/fx/post.ts; _work/r9/042-aa/
+
+### 010 · 2026-12-01 05:18 CET · Ein Finish-Pass für Kamera und Farbe
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Ränder, Korn, Split-Toning und S-Kurve ohne weiteren Draw Call.
+- **Ergebnis:** Linear-HDR-Finish ersetzt Vignette, bestehender OutputPass unverändert im Tonemapping. Die Wärme folgt der Lichtüberblendung; Korn multipliziert statt Schwarz anzuheben. AA-Lauf: Draw Calls 174/178/104/19 unverändert.
+- **Belege:** src/fx/finish.ts; _work/r9/042-{aa,finish}/
+
+### 011 · 2026-12-01 05:19 CET · 042: Finish-Intensität halbiert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Gemini 2.5 Flash; GPT-4o
+- **Prompt/Auftrag:** Sicht-Screening der Zwischenstände, bei sinkender Note korrigieren.
+- **Ergebnis:** Kontaktbogen-Screening AA 4/6, 5/7, 3/5, 3/5; Finish 5/6, 6/6, 4/5, 3/4. Screening nicht mit Einzelbildnoten gleichsetzen. Finish-Stärke 1 → 0,5; Vanilla-Vignette bleibt.
+- **Belege:** _work/r9/042-{aa,finish}/kontakt.png; _work/r9/042-finish-halb/
+
+### 012 · 2026-12-01 05:20 CET · 042: Bloom auf Lichtkerne begrenzt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Bloom-Schwelle anpassen, ohne diffuse Flächen aufzuhellen.
+- **Ergebnis:** HDR-Schwelle 1,02 statt 0,91; weichere Kante, kleinere Streuung und Gewicht für warme Lichtkerne. Keine zusätzliche Shader-Stufe. FX-Test prüft 0/2/4 MSAA-Samples.
+- **Belege:** src/fx/post.ts; tests/fx.mjs; _work/r9/042-nachher/

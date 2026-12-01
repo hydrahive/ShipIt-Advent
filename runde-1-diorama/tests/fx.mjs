@@ -71,6 +71,7 @@ try {
     const p = (await fx()).post;
     assert.equal(p.shadows, level !== 'low');
     assert.equal(p.vignette > 0, level !== 'low');
+    assert.equal(p.samples, { low: 0, medium: 2, high: 4 }[level], 'MSAA in Chromium/SwiftShader');
   }
   async function sample(name, level) {
     const items = await page.evaluate(async () => {
