@@ -2353,3 +2353,24 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Noch kein Merge nach main: Ein Rückflug ohne Glasfilter wäre zwar „nur“ Ton, aber der neue Code soll erst grün sein
   - npc-Testfix allein ist unkritisch, kommt mit dem Audiofix zusammen
+
+### 123 · 2026-12-01 23:26 CET · Maus: Einflug-„Verlängerung“ ist ein SwiftShader-Messartefakt; GPU-Beleg; Lead-Probe mit angepasster Testgrenze
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 26c314c0 (schneekugel-npc)
+- **Ergebnis:**
+  - npc:
+    - `d9e3173` Startblick des Einflugs auf die Kugelmitte statt auf die gedämpfte Sitzblickrichtung (`desk.ts:50–59`)
+    - `findWall` war mit beiden Mausständen identisch (0,88159), beide 91 Ticks bis zum Dorf
+    - cabin, gameplay-m2, sleigh grün; e2e weiter `flightMs` 6 316
+  - **Lead-Messung** `_work/lead-tests/123-maus/flug.mjs`, Hütte → Dorf, rAF-Wanduhr, je 3 Läufe:
+
+    | Stand | GPU (Vulkan) | SwiftShader |
+    |---|---|---|
+    | main | 4 967 / **4 500** / **4 500** ms, 258–260 Frames | 5 900 / 6 516 / 6 450 ms, **2 Frames**, maxDt 1 233 ms |
+    | Maus-Branch | 5 116 / **4 500** / **4 500** ms | 6 733 / 5 716 / 6 433 ms, 2 Frames |
+
+    → Auf echter GPU ist der Einflug mit und ohne Maus-Fix **exakt 4 500 ms** (erster Lauf: Shader-Kompilierung). Unter SwiftShader rendert die Hütte nur ca. 1 Bild pro Sekunde, und die Wanduhr endet an der nächsten Bildgrenze. Die e2e-Abweichung ist damit **Messartefakt**, nicht Maus. Dass main in e2e grün war (4 750 ms), war Zufall der Bildgrenze.
+  - Lead-Probe `r1/lead/maus2` (main + Maus) + `ee8edc4` e2e-Grenze: Untergrenze streng 4 000, Obergrenze 4 500 + 2 500 (eine SwiftShader-Bilddauer), Begründung im Kommentar
+  - Sammellauf 123 gestartet: e2e, cabin, gameplay-m2, sleigh, touch
+  - Lead-Fehler: Maus-Merge kurz in `_wt/r1-lead-suiten` (fx-Arbeitsbereich) mit `git reset --keep HEAD~1` zurückgenommen; die lokale fx-Änderung an `audio-ingame.mjs` blieb erhalten
+- **Entscheidung/Notiz:** Bei grünem Lauf werden Maus und Einflug-Fix nach main gemergt (online). Die echte Messung auf GPU ist maßgeblich.
