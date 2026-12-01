@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { attachWorldModel } from './models';
 import type { Built } from '../core/types';
 import { ball, box, Cutouts, cylinder, pose } from './craft';
 
@@ -6,7 +7,7 @@ type Mode = 'idle' | 'walk' | 'run' | 'wave' | 'give' | 'jump';
 const red = 0xb43644, trim = 0xf3e5d6, dark = 0x40313b, skin = 0xefb694, gold = 0xe9b264;
 
 /** Nikolaus, 1,8 m in Ruhe, Füße bei y=0 und Gesicht nach +z. */
-export function buildSanta(): Built & { animate(mode: Mode, speed: number, t: number): void } {
+function buildLegacySanta(): Built & { animate(mode: Mode, speed: number, t: number): void } {
   const root = new T.Group(); root.name = 'santa';
   const coat = pose(0, .61, 0); coat.name = 'santa-coat'; root.add(coat);
   const tail = new Cutouts();
@@ -105,4 +106,12 @@ export function buildSanta(): Built & { animate(mode: Mode, speed: number, t: nu
   };
   animate('idle', 0, 0);
   return { root, animate };
+}
+
+export function buildSanta(): Built & { animate(mode: Mode, speed: number, t: number): void } {
+  const fallback = buildLegacySanta();
+  const root = new T.Group(); root.name = 'santa';
+  fallback.root.name = 'santa-fallback'; root.add(fallback.root);
+  attachWorldModel('santa', root, () => { fallback.root.visible = false; });
+  return { root, animate(mode, speed, t) { fallback.animate(mode, speed, t); } };
 }

@@ -92,3 +92,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 017 · T5 W3 W4 W5; Etappen 3b49e2e, 6ebc7a5, db0f1a4, a262d59, 7ee2e8d; Sichtkorrektur in diesem Commit
 - **Ergebnis:** Branch-Build grün; 45 World-Ansichten bei drei Qualitätsstufen, maximal 270 Draw Calls (Low 130), max. vier Punktlichter in der Szene bzw. eins je Raum. Nur für die Integrationsprobe Main 3e71a45 in ignorierten Arbeitsordner exportiert und World-Dateien darüber kopiert: unveränderter E2E und Variante mit Werkstatt, Kapelle und Strg erfolgreich. Gameplay-Snapshot verwendet bei Aktivitäten weiterhin Graybox-Props und platziert drei sprechende Figuren draußen. setFire/setTreeLights/setActiveRoom, Prop-Wechsel und Innen-NPC-Hooks bleiben zur Übergabe. Die Lead-Testseite 18104 wurde nicht verändert; eigene Vorschau auf 18207. Keine fremden Assets.
 - **Belege:** npm run typecheck && npm run build; _work/world/017/{renderer-info.json,capture.log,integration-build.log,integration-e2e.log,integration-extra.log}; http://127.0.0.1:18207/_work/world/ansichten.html
+
+### 014 · 2026-12-01 02:24 CET · Realismus: Auftragsstart 027
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, google/gemini-3-pro-image-preview, image_to_3d
+- **Prompt/Auftrag:** Briefing 027, STIL.md; Basis 4cc3c87 gemäß Folgeauftrag statt des älteren Hashes im Briefing
+- **Ergebnis:** Acht Studioreferenzen erzeugt; erster Fünferblock im 3D-Backend in Warteschlange, Rest wegen Queue-Limit nachgelagert. Vorhandene lokale Abhängigkeiten verlinkt; kein Download/keine Installation.
+- **Belege:** Referenz-SHA256: 4a41cf73d0632fd82159de606ec66337be95c08a8a1b1346986dec5da2a073f9  baker.jpeg;bef9785aa48074ed9e7f198b2047d8854e9b4f5aaa68a7e70aecad977b60f0a0  child-b.jpeg;b4b6649f21f4d4131689630f803fcba0d2723d3f9bcc19b993173c9dbcb5fc63  child.jpeg;d941aa10d4feb0471b9cdeffb54b53371abbdcf66daf3d1aa680031e3ee82fb3  elf.jpeg;e1c30536ead650e89922de4ee2a7e6e068c5d20c2faf976ce0bd93227682a359  reindeer.jpeg;3935b6f41c94d24c77a9bdb55f93d34c452addabcbbd0b5703bab02c62d3fb2e  singer.jpeg;5b850a9414718640cbc45e7136995bfd314d13c6d7f7059c307786ca3aaa497c  snowman.jpeg;024bf3224aba94d3277f8b5675ec2622b6c27027ca8584c591f22ce71f4096cd  villager.jpeg;; Probe-SHA256: 82b2329045f35e951379586a910d144113ec9ebb576f946fb3458d35a53bcd22
+
+### 015 · 2026-12-01 02:25 CET · Realismus: Meshopt-Lader und Nikolaus-Probe
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js; ComfyUI (good)
+- **Prompt/Auftrag:** 027 · synchroner Vertrag ohne Engine-Eingriff
+- **Ergebnis:** Objekt und animierbarer Legacy-Ersatz sofort, Meshopt-GLB nach Ladeabschluss im selben Root. Cache pro Datei, optionaler Parallelpreload; ?models=legacy schaltet für den Freeze um. Kanonische Meter und y=0 über Baking. Probe aus Lead-Log #025 unverändert registriert.
+- **Belege:** public/models/santa.glb, 19985 Dreiecke, 189764 Byte, src/world/{models,santa}.ts; tsc grün
