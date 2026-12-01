@@ -674,3 +674,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 051
 - **Ergebnis:** Schneehang, 28 instanzierte Fichten, Schneepartikel, Mond/Halo und prozedurale Eisblumen-Alpha als separate Scheibenebene.
 - **Belege:** src/world/cabin/window.ts; Typecheck.
+
+### 098 · 2026-12-01 15:46 CET · Realismus: Feature-Flag, Umgebung und K1-Kameras
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 051
+- **Ergebnis:** Flag cabin aus; per ff=cabin:1 realer Aufbau, Debug-Controls erreichbar. Hütte liefert eigene PMREM-Szene; #050-Schattenreihenfolge bleibt. Unbenutzter Dorf-Mondschatten am Hütten-Schreibtisch aus, K1-Totale 208 Calls. K1 vorher/nachher und Kamin aus erfasst.
+- **Belege:** _work/almhuette/{vorher,nachher}/; src/core/app.ts; tests/tools/r9-shots.mjs.

@@ -13,6 +13,7 @@ export const FEATURES = {
   questPresents: true,
   music: true,
   // SHOULD
+  cabin: false, // R2-LOOK: erst nach Bild- und Technikabnahme freigeben
   extraHouses: true,     // Werkstatt + Kapelle begehbar
   extraNpcs: true,
   snowballs: true,

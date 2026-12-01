@@ -1,3 +1,4 @@
+import { cabinEnvironment } from '../world/cabin/environment';
 import { createVillageLife } from '../npc/villageLife';
 import { followMoon } from '../world/moon';
 import { studyEnvironment } from '../world/studyEnvironment';
@@ -13,7 +14,7 @@ import { createSleigh } from '../gameplay/sleigh';
 import { createPresents } from '../gameplay/presents';
 import { createNpcs } from '../npc';
 import { createHud } from '../ui/hud';
-import { buildDesk, buildGlobe, buildInteriors, buildVillage, villageFogScale } from '../world';
+import { buildCabin, buildDesk, buildGlobe, buildInteriors, buildVillage, villageFogScale } from '../world';
 import { createCollision } from './collision';
 import { createDebug } from './debug';
 import { createEvents } from './events';
@@ -35,7 +36,7 @@ export function createApp(parent: HTMLElement) {
   renderer.outputColorSpace = SRGBColorSpace;
   parent.append(renderer.domElement);
   const scene = new Scene(); scene.background = new Color(0x0b1424);
-  const studyEnv = studyEnvironment(renderer); let studyReady = false;
+  let studyReady = false;
   scene.environmentIntensity = .66; // am Schreibtisch; im Dorf .30 (siehe state:change)
   const camera = new PerspectiveCamera(layout.DESK_CAMERA.fov, innerWidth / innerHeight, layout.DESK_NEAR, layout.DESK_FAR);
   camera.position.copy(layout.DESK_CAMERA.position);
@@ -85,7 +86,13 @@ export function createApp(parent: HTMLElement) {
   renderer.domElement.addEventListener('click', () => { if (playing(state.current) && !debug) input.lock(); });
   const ctx: Ctx = { renderer, scene, camera, deskRoot, villageRoot, interiorsRoot, state, events, input, quality,
     features: FEATURES, collision, interact, audio, hud: ui.hud, layout, player, debug };
-  const desk = buildDesk(quality.level), village = buildVillage(quality.level);
+  const cabin = FEATURES.cabin && FEATURES.desk ? buildCabin(quality.level) : undefined;
+  const desk = cabin ?? buildDesk(quality.level), village = buildVillage(quality.level);
+  const studyEnv = cabin ? cabinEnvironment(renderer, cabin) : studyEnvironment(renderer);
+  if (cabin) {
+    events.on('quality:change', ({level}) => cabin.setQuality(level));
+    if (debug) Object.assign(window, { __SHIPIT_CABIN_WORLD__: cabin });
+  }
   const center = new Vector3().copy(layout.GLOBE_CENTER);
   deskRoot.scale.setScalar(layout.DESK_SCALE);
   deskRoot.position.copy(center).addScaledVector(desk.anchors!.globeCenter, -layout.DESK_SCALE);
@@ -135,8 +142,17 @@ export function createApp(parent: HTMLElement) {
   const globeCenter = new Vector3().copy(layout.GLOBE_CENTER);
   const moon = village.root.getObjectByName('village-moon') as DirectionalLight;
   const moonFocus = new Vector3();
-  const deskLook = () => { hemi.intensity = 1.8; light.intensity = 2.4; scene.environmentIntensity = .66; };
-  const villageLook = () => { hemi.intensity = 0; light.intensity = 0; scene.environmentIntensity = .30; villageFogScale.value = .34; };
+  const deskAmbient = cabin ? .13 : .66;
+  const villageHemi = village.root.children.find(o => o instanceof HemisphereLight) as HemisphereLight | undefined;
+  const deskLook = () => {
+    hemi.intensity = cabin ? 0 : 1.8;
+    light.intensity = cabin ? 0 : 2.4;
+    scene.environmentIntensity = deskAmbient;
+    if(cabin){moon.intensity=0; moon.castShadow=false; if(villageHemi) villageHemi.intensity=0;}
+  };
+  const villageLook = () => { hemi.intensity = 0; light.intensity = 0; scene.environmentIntensity = .30; villageFogScale.value = .34;
+    if(cabin){moon.intensity=2.45; moon.castShadow=true; if(villageHemi) villageHemi.intensity=.31;}
+  };
   events.on('state:change', ({ to, from }) => {
     if (to === 'desk' || to === 'flyout') deskLook();
     if (to === 'village' || to === 'interior' || to === 'sleigh' || to === 'finale') villageLook();
@@ -180,8 +196,9 @@ export function createApp(parent: HTMLElement) {
       life.setDistant(d >= layout.GLOBE_RADIUS * 2.5);
       // weiche Lichtüberblendung Schreibtisch → Dorf zwischen 2,5 R und 0,8 R Kameraabstand (Lead #033)
       const k = Math.min(1, Math.max(0, (layout.GLOBE_RADIUS * 2.5 - d) / (layout.GLOBE_RADIUS * 1.7)));
-      hemi.intensity = 1.8 * (1 - k); light.intensity = 2.4 * (1 - k);
-      scene.environmentIntensity = .66 + (.30 - .66) * k; villageFogScale.value = .34 * k;
+      hemi.intensity = cabin ? 0 : 1.8 * (1 - k); light.intensity = cabin ? 0 : 2.4 * (1 - k);
+      if(cabin){moon.intensity=2.45*k; moon.castShadow=k>.12; if(villageHemi) villageHemi.intensity=.31*k;}
+      scene.environmentIntensity = deskAmbient + (.30 - deskAmbient) * k; villageFogScale.value = .34 * k;
     }
     walker.update(dt, ms / 1000);
     houses.update(dt, ms / 1000);

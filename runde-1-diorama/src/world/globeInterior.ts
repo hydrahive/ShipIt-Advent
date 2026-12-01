@@ -10,10 +10,13 @@ export function globeInterior(desk: T.Group, scene: T.Scene) {
   const room = new T.Scene();
   room.background = new T.Color(0x393042);
   room.environment = scene.environment;
-  room.environmentIntensity = .66;
-  room.add(new T.HemisphereLight(0xd2e4ff, 0xa59595, 1.8));
-  const key = new T.DirectionalLight(0xffe6ce, 2.4);
-  key.position.set(-15, 30, 20); room.add(key);
+  const cabin = Boolean(desk.getObjectByName('cabin'));
+  room.environmentIntensity = cabin ? .13 : .66;
+  if (!cabin) {
+    room.add(new T.HemisphereLight(0xd2e4ff, 0xa59595, 1.8));
+    const key = new T.DirectionalLight(0xffe6ce, 2.4);
+    key.position.set(-15, 30, 20); room.add(key);
+  }
   const target = new T.WebGLCubeRenderTarget(128, { type: T.HalfFloatType,
     generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
   const capture = new T.CubeCamera(DESK_UNITS_SCALE, VILLAGE_FAR, target);
@@ -61,7 +64,9 @@ export function globeInterior(desk: T.Group, scene: T.Scene) {
     ready(renderer: T.WebGLRenderer, now: number) {
       if (!captured && ([...textures].every(texture => texture.image) || now >= 8)) {
         const snapshot = desk.clone();
-        snapshot.visible = true; room.add(snapshot);
+        snapshot.visible = true;
+        if (cabin) snapshot.traverse(o => { if (o instanceof T.Light) o.castShadow = false; });
+        room.add(snapshot);
         capture.update(renderer, room);
         snapshot.removeFromParent();
         captured = true;

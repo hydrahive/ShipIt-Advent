@@ -39,6 +39,8 @@ export function buildCabin(_q: Quality): CabinBuilt {
   });
   const lighting=cabinLights(root,fixtures,_q);
   const weather=cabinWindow(root);
-  return {root,anchors,interactables,controls:lighting.controls,setQuality:lighting.setQuality,
+  const result:CabinBuilt = {root,anchors,interactables,controls:lighting.controls,setQuality:lighting.setQuality,
     update(dt,t){fixtures.update(t);lighting.update(dt,t);weather(t);}};
+  result.update?.(0,0);
+  return result;
 }
