@@ -97,3 +97,26 @@ großer Mond, warmes Fensterlicht gegen kühles Blau.
 - **G6** Ship-It-Logo eingebunden (Startbildschirm und/oder Sockel-Plakette); Quelle: Wettbewerbs-Infografik (`docs/wettbewerb-aufgabe1.png`).
 - **G7** Weihnachtskarten-Schriftzug in der Schreibtisch-Ansicht: oben „Wir wünschen eine frohe Weihnachtszeit“, unten „Till und Hydra“, goldglänzende Schreibschrift (freie Schrift, OFL), lesbar in allen drei Qualitätsstufen.
 - Leitplanken bleiben: T2 (≥ 60 FPS Mittel auf der GPU, `fps-gpu.mjs`), T5, 0 Konsolenfehler (auch auf der GPU), alle 6 Suiten grün, Build < 40 MB.
+
+### R2-LOOK „interaktiver Film“ (Auftraggeber N15, 01.12. ~15:30; Wortlaut `docs/AUFTRAG-R2-LOOK.md`)
+Ersetzt die Stilvorgabe „Modellbau-Optik“. Priorität = Reihenfolge. Was am **Mi 02.12. 20:00** nicht abnahmefähig ist, bleibt hinter einem Feature-Flag aus, der heutige Stand bleibt dann sichtbar.
+- **K0** Recherche-Dossiers C (Filmlook), D (Innenraum/Feuer), E (Schnee/Dorf), F (Physik) mit Quellen, Referenzbildern, Technik für three 0.187, Kosten (ms, Draw Calls, MB), Empfehlung. Lead-Entscheidung schriftlich je Dossier.
+- **K1** Almhütte statt Arbeitszimmer:
+  - Blockbohlen, Balkendecke, Dielen, Steinkamin mit Feuer, Sessel mit Wolldecke, Teppich, Bäumchen, Lichterkette, Girlande, Strümpfe, Bücher, Schreibtisch mit Kugel, Kerze, Kakao
+  - Flag `cabin`
+- **K2** Sitzende Kamera: frei umschauen (Maus ziehen/Touch, 360° horizontal, begrenzt vertikal, gedämpft, Atmen)
+- **K3** Blick-und-Klick-Interaktion mit Hinweis: Kamin an/aus (Licht und Schatten des ganzen Raums weich), Fenster (hinlehnen), Kerze, Lampe, Kugel schütteln, Kugel bzw. Start löst den Einflug aus
+- **K4** Fenster mit echter 3D-Außenszene mit Parallaxe (Hang, Tannen, Schnee, Mond) und Eisblumen
+- **K5** Licht physikalisch begründet, jede Helligkeit hat eine sichtbare Quelle. Echte Schatten oder Lightmaps statt der fest eingebrannten Tischschatten und Kaustik.
+- **K6** Übergang ohne Schnitt: Schärfeverlagerung, dumpfer Raumton, Brechung am Glas. Aus dem Dorf ist die Hütte unscharf sichtbar, mit Feuerschein.
+- **K7** Dorf:
+  - Höhenprofil, Hohlwege, Wehen
+  - Häuser mit Dachüberstand, Laibungen, Schneelast, Eiszapfen, ohne gekachelte Optik
+  - Dichte: Zäune, Brunnen, Marktstand, Bänke, Waldrand
+  - Licht: Fenster und Laternen beleuchten Schnee, Bodennebel, Lichtkegel
+- **K8** Figuren: matte Stoffe und Haut, korrekte Proportionen (Kinder), Bodenschatten, Fußspuren, Atemwolken
+- **K9** Open World bis zur Glaswand. Physik: Geländekollision, Schneeballabdruck, Schnee fällt von angestoßenen Ästen, Schlitten mit Trägheit.
+- **K10** Gemeinsames Grading (warm innen, kalt außen), Tiefenschärfe, Korn, Bloom, AO. Niedrig, Mittel und Hoch schalten sauber.
+- **K11** Abnahme je Phase: 3 feste Kamerapunkte vorher/nachher. Die unabhängige Kritik-Agentin `schneekugel-kritik` bewertet jedes Bild 1–10 in den Kategorien Stileinheit, Lichtglaubwürdigkeit, Materialien, Bildtiefe und „Filmstandbild?“. Unter 8 → Mängelliste → nachbessern, höchstens 3 Runden.
+- **K12** Technik: alle Suiten grün, 0 Konsolenfehler (auch GPU), 60 FPS Mittel (`fps-gpu.mjs`), < 300 Draw Calls, < 40 MB, Budgets in STATUS. Assets nur selbst erzeugt oder CC0.
+- **K13** Neuer Trailer 20–30 s (Kamin schalten, Fensterblick, Einflug, Dorf bei Nacht) und 3 saubere Screenshots ohne Overlays.

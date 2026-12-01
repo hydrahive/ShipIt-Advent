@@ -183,3 +183,12 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 
 ### A14 · Lead-Agent
 - Fehlerbericht an HydraHive vorbereitet (ID 4R3pjbENaMU7UMKy). Er liegt im Hilfe-Fenster und wird vom Auftraggeber geprüft und gesendet.
+
+## N15 · 2026-12-01 ~15:30 CET · Auftraggeber
+> hier noch eine intervention :
+>
+> AUFTRAG R2-LOOK: „Die Schneekugel“ als interaktiver Film
+> (vollständiger Wortlaut: `runde-1-diorama/docs/AUFTRAG-R2-LOOK.md`)
+
+### A15 · Lead-Agent
+- Wörtlich gesichert. Plan, Zuständigkeiten und Abnahme-IDs in `docs/ZIEL.md` (Abschnitt R2-LOOK).
