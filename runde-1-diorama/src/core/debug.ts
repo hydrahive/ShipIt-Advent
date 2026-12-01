@@ -8,6 +8,7 @@ export function createDebug(ctx: Ctx, parent: HTMLElement, controls: {
   look(dx: number, dy: number): void;
   skipFlyin(): void;
   anchors(): Record<string, Vector3>;
+  fxInfo(): unknown;
 }) {
   if (!ctx.debug) return { update(_dt: number) {} };
   const log: { name: EventName; payload: unknown }[] = [];
@@ -17,11 +18,12 @@ export function createDebug(ctx: Ctx, parent: HTMLElement, controls: {
   const panel = document.createElement('pre'); panel.id = 'debug-panel'; parent.querySelector('.ship-ui')?.append(panel);
   let fps = 0, elapsed = 0;
   const info = () => ({ fps, render: { ...ctx.renderer.info.render }, memory: { ...ctx.renderer.info.memory } });
-  Object.assign(window, { __SHIPIT__: {
+  Object.assign(window, { __SHIPIT_SCENE__: ctx.scene, __SHIPIT__: {
     state: () => ctx.state.current,
     go: (next: GameState) => ctx.state.go(next),
     info,
     object: (name: string) => { const object = ctx.scene.getObjectByName(name) as (import('three').InstancedMesh & import('three').Mesh<import('three').BufferGeometry, import('three').MeshStandardMaterial>) | undefined; return object && { visible: object.visible, count: object.count, xyz: object.instanceMatrix?.array.slice(12, 15).join(','), vertexVersion: (object.geometry?.attributes.position as import('three').BufferAttribute | undefined)?.version, glow: object.material?.emissiveIntensity }; },
+    fxInfo: controls.fxInfo,
     teleport(x: number, z: number) {
       if (!Number.isFinite(x) || !Number.isFinite(z) || !['village', 'interior'].includes(ctx.state.current)) return false;
       controls.place(new Vector3(x, ctx.collision.groundHeight(x, z), z), ctx.player.yaw); return true;
@@ -29,6 +31,10 @@ export function createDebug(ctx: Ctx, parent: HTMLElement, controls: {
     interactNearest: () => ctx.interact.trigger(),
     look: controls.look,
     skipFlyin: controls.skipFlyin,
+    finale() {
+      if (!ctx.features.finale || ctx.state.current !== 'village') return false;
+      ctx.events.emit('finale:start', {}); return true;
+    },
     flags: ctx.features,
     events: log,
     anchors: () => Object.fromEntries(Object.entries(controls.anchors()).map(([id, p]) => [id, p.toArray()])),

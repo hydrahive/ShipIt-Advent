@@ -2,6 +2,7 @@ import { Color, DirectionalLight, Group, HemisphereLight, PerspectiveCamera, Sce
 import { createAudio } from '../audio';
 import { applyFeatureOverrides, FEATURES } from '../config/features';
 import * as layout from '../config/layout';
+import { createFx } from '../fx';
 import { createDesk } from '../gameplay/desk';
 import { createHouses } from '../gameplay/houses';
 import { createPlayer } from '../gameplay/player';
@@ -75,7 +76,8 @@ export function createApp(parent: HTMLElement) {
   const sleigh = createSleigh(ctx, village, walker.place);
   const presents = createPresents(ctx, houses.anchors);
   const npcs = createNpcs(ctx, houses.anchors);
-  const debugPanel = createDebug(ctx, parent, { ...controls, place: walker.place, skipFlyin: flight.skipFlyin, anchors: () => houses.anchors });
+  const fx = createFx(ctx, desk.anchors ?? {}, houses.anchors);
+  const debugPanel = createDebug(ctx, parent, { ...controls, place: walker.place, skipFlyin: flight.skipFlyin, anchors: () => houses.anchors, fxInfo: fx.info });
   if (debug) Object.assign(Reflect.get(window, '__SHIPIT__'), {
     emitSnowballHit(targetId: string) {
       const position = houses.anchors[targetId];
@@ -84,7 +86,17 @@ export function createApp(parent: HTMLElement) {
       return true;
     },
   });
+  // Lead #028: Am Schreibtisch ist das Dorf eine Miniatur (Figuren ca. 4 px). Figuren und Schlitten werden dort nicht gezeichnet
+  // (sparen ca. 110 Draw Calls inkl. Schatten) und blenden im Einflug ab halber Strecke ein. Mit 1-Mesh-GLB-Figuren (Auftrag 027) prüfen, ob das noch nötig ist.
+  let miniHidden: boolean | null = null;
+  const miniDetail = (show: boolean) => {
+    if (miniHidden === !show) return; miniHidden = !show;
+    villageRoot.traverse((c) => { if (/^(character:|sleigh$)/.test(c.name)) c.visible = show; });
+  };
+  const globeCenter = new Vector3().copy(layout.GLOBE_CENTER);
   events.on('state:change', ({ to, from }) => {
+    if (to === 'desk') miniDetail(false);
+    if (to === 'village' || to === 'interior' || to === 'sleigh' || to === 'finale') miniDetail(true);
     const location = to === 'pause' ? from : to;
     const inside = location === 'interior';
     interiorsRoot.visible = inside; pivot.visible = villageRoot.visible = !inside; deskRoot.visible = !inside && FEATURES.desk;
@@ -119,6 +131,7 @@ export function createApp(parent: HTMLElement) {
       else if (playing(state.current)) state.go('pause');
     }
     flight.update(realDt, ms / 1000);
+    if (state.current === 'flyin' || state.current === 'flyout') miniDetail(camera.position.distanceTo(globeCenter) < layout.GLOBE_RADIUS * 1.6);
     walker.update(dt, ms / 1000);
     houses.update(dt, ms / 1000);
     sleigh.update(dt, ms / 1000);
@@ -130,7 +143,8 @@ export function createApp(parent: HTMLElement) {
     ui.hud.setPrompt(!nearest ? null : typeof nearest.label === 'function' ? nearest.label() : nearest.label);
     if (deskRoot.visible) desk.update?.(dt, ms / 1000);
     if (pivot.visible) { globe.update?.(dt, ms / 1000); village.update?.(dt, ms / 1000); }
-    renderer.render(scene, camera);
+    fx.update(dt, ms / 1000);
+    fx.render(dt);
     ui.update(); debugPanel.update(realDt); input.endFrame();
   });
   return ctx;

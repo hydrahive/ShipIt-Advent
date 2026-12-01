@@ -403,3 +403,43 @@ Format und Regeln: `ai-log/README.md`.
   - Ob die Melodie im Lyria-Arrangement wirklich die gemeinfreie Melodie ist, kann keine Maschine verlässlich prüfen.
     Deshalb: Prompt nennt die Melodie ausdrücklich, Herkunft im Register, **Hörprüfung durch den Auftraggeber** vor dem Freeze.
   - Format MP3 128 kbps (läuft in allen Zielbrowsern inkl. Safari), Musik-Budget ≤ 12 MB.
+
+### 028 · 2026-12-01 02:33 CET · Merge Engine 022 + NPC 020 + FX 021, Integrationsfehler behoben, alle 5 Testsuiten grün
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, tsc, Vite, Playwright; neues Werkzeug `tests/tools/drawcall-breakdown.mjs`
+- **Prompt/Auftrag:** Rückmeldungen e6dfb88a (engine), 80977fb5 (npc), 04b5e03f (fx) prüfen und zusammenführen
+- **Ergebnis:**
+  - Merges `r1/gameplay/m2` (7 Commits), `r1/npc/figuren` (5), `r1/fx/effekte` (6). Alle Trailer korrekt (Skill wirkt).
+  - **Konflikte** in `src/core/app.ts` (createNpcs vs. createFx + Debug-Hook) und `src/core/debug.ts` (object vs. fxInfo): beide Seiten übernommen.
+  - **Integrationsfehler 1, doppelte Fußspuren:** `gameplay/footprints.ts` und `fx/footprints.ts` liefen gleichzeitig. FX-Variante entfernt (laut Briefing ist Gameplay zuständig), `fxInfo.footprints` zählt jetzt die Gameplay-Spuren.
+  - **Integrationsfehler 2, Q dreifach:** Engine und FX lasen beide die Taste Q. Ein Druck ergab 3× `shake`, Ton und Kamerawackeln doppelt (`gameplay-m2.mjs:141`: `3 !== 1`).
+    Q-Eingabe, Sperrzeit, Wackeln und Ton bleiben in `gameplay/village-actions.ts`, FX reagiert nur noch mit dem Wirbel.
+  - **Draw-Call-Budget gerissen:** Schreibtisch 316/317 > 300 (`e2e`, `fx` rot).
+    - Aufschlüsselung per neuem Werkzeug: Ursache sind die Mehrteil-Figuren (Sänger 21, Kinder 14, Rentiere 12, Schlitten-Rentiere 4×7 …), in der Miniatur nur ca. 4 px groß.
+    - Postfx kostet 15, Schatten der Figuren kaum etwas.
+    - Fix in `app.ts`: Figuren und Schlitten am Schreibtisch ausgeblendet, beim Einflug ab Kameraabstand < 1,6 × Kugelradius eingeblendet, im Spiel immer sichtbar.
+    - Ergebnis: **315 → 123** (medium/high), 99 (low)
+  - Debug: `window.__SHIPIT_SCENE__` (nur `?debug`) für Messwerkzeuge
+- **Belege:** `_work/qa/m2-merge/run-all.log`:
+  - `E2E OK · 0 Konsolen-, Seiten- und HTTP-Fehler`
+  - `Gameplay M2 OK`
+  - `NPC OK`
+  - `FX OK`
+  - `AUDIO IM SPIEL OK`
+
+  Rote Läufe davor: `e2e.log`, `gameplay-m2.log`, `fx.log`.
+  Draw Calls (fx.mjs):
+  - Schreibtisch 99/123/123
+  - Dorf 153/184/184
+  - Bäckerei 19/34
+  - **Finale 257/289/289**, knapp unter 300 → Risiko
+- **Entscheidung/Notiz:**
+  - Finale-Budget beobachten. Die Realismus-Figuren (1 Mesh je Figur aus Bild → 3D) sollten es deutlich senken. Sonst Feuerwerk-Partikel bündeln.
+  - Offen aus Berichten:
+    - Funkenspur nutzt noch den Ersatzwert statt der Anker `trail:0-3`
+    - Herz-Partikel nur per Signal geprüft
+    - NPC-Wunsch: Anker-Klärung innen/außen (`npc:foreman`/`npc:choir` außen, `npc:baker`/`cinnamon:workshop` innen) → in ARCHITEKTUR §5
+  - Die Papier-HUD-Optik (FX) widerspricht der neuen Stil-Bibel. Sie kommt in die Realismus-Etappe UI.
+- **Nachtrag 028 (Lead-Fehler):** Commit `4cc3c87` (Briefing 027) hat per `git add -A` die Datei `_wt/r1-recherche-a/…/A-kugel-physik.md` versehentlich mitgenommen. Der Recherche-Worktree lag kurzzeitig im Repo statt im Workspace-`_wt/`.
+  Die Datei ist mit diesem Merge-Commit entfernt, `_wt/` steht in der `.gitignore`. Das Dossier selbst kommt regulär über den Branch `r1/recherche/a`. Lehre: vor jedem Lead-Commit `git status -s` prüfen.
+- **Nachtrag 028:** Neuer Screenshot des Auftraggebers `Screenshots/Rechercheagenten.png` (02:28). Er wurde **nicht** in diesen Commit übernommen (der pre-commit-Hook hat ihn zu Recht abgefangen) und wird gesondert wie die ersten beiden umbenannt.

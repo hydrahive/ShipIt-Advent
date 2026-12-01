@@ -20,3 +20,68 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
 #fade, #flash { position: absolute; inset: 0; opacity: 0; }
 #fade { background: #080d17; transition: opacity ease-in-out; }
 #debug-panel { position: absolute; right: 1rem; top: 1rem; margin: 0; font-size: .75rem; }
+
+/* Anhänger, Tinte und Faserstruktur: alles CSS, keine Texturen oder Webfonts. */
+.ship-ui {
+  --ink: #3e282d;
+  --berry: #842d40;
+  --paper: repeating-linear-gradient(169deg, #fff5 0 1px, transparent 1px 5px),
+    linear-gradient(124deg, #fff4d8, #eacba5);
+}
+#desk-menu, #pause-menu, #toast, #speech, #prompt, #counters, #quests {
+  color: var(--ink); background: var(--paper); border: 1px solid #ad794f;
+  box-shadow: inset 0 0 0 3px #fff5, 0 .4rem 1.4rem #160d1e55;
+}
+#desk-menu {
+  left: clamp(.55rem, 3.2vw, 2.8rem); bottom: clamp(.55rem, 4vh, 2.2rem);
+  max-width: calc(100vw - 1.1rem); box-sizing: border-box;
+  padding: .8rem clamp(.8rem, 2vw, 1.45rem) 1rem;
+  border-radius: .4rem 1.65rem .5rem .5rem;
+}
+#desk-menu::after {
+  content: ''; position: absolute; right: .6rem; top: .55rem;
+  width: .43rem; height: .43rem; background: #ad794f; border-radius: 50%;
+  box-shadow: inset 0 1px 2px #4f2534;
+}
+#desk-kicker {
+  margin: 0 0 .28rem; text-transform: uppercase; letter-spacing: .16em;
+  font-size: .64rem; font-weight: 750; color: var(--berry);
+}
+#game-title, #pause-title {
+  font: italic 800 clamp(1.9rem, 4.4vw, 3.5rem)/1 Georgia, 'Palatino Linotype', serif;
+  color: var(--berry); letter-spacing: -.055em; text-shadow: 0 1px #fff9;
+}
+#desk-subtitle { margin: .25rem 0 .6rem; font: italic .94rem Georgia, serif; }
+.ship-ui button, .ship-ui select {
+  border: 1px solid #99684e; border-radius: .3rem .85rem .85rem .3rem;
+  color: var(--ink); background: #fff3da; box-shadow: 0 2px #99684e;
+  padding-inline: .62rem; font-size: .88rem; font-weight: 650;
+}
+.ship-ui button:hover { background: #fffaf0; }
+.ship-ui button:active { transform: translateY(1px); box-shadow: 0 1px #99684e; }
+.ship-ui :is(button, select):focus-visible { outline: 2px solid #0e6f67; outline-offset: 3px; }
+#start, #resume { color: #fff8e6; background: var(--berry); border-color: #582136; }
+#start:hover, #resume:hover { background: #a53550; }
+#quality-label { font-size: .77rem; font-weight: 700; white-space: nowrap; }
+#counters { font-size: .88rem; font-weight: 720; }
+#present-count::before, #star-count::before {
+  content: ''; display: inline-block; vertical-align: -.1em; margin-right: .38em;
+  width: .95em; height: .95em;
+}
+#present-count::before {
+  background: linear-gradient(90deg, transparent 41%, #ffdb86 41% 59%, transparent 59%),
+    linear-gradient(0deg, #842d40 61%, #f7cfa9 61% 68%, #842d40 68%);
+  clip-path: polygon(0 11%, 100% 11%, 100% 44%, 90% 44%, 90% 100%, 10% 100%, 10% 44%, 0 44%);
+}
+#star-count::before {
+  background: #915312;
+  clip-path: polygon(50% 0%, 62% 34%, 100% 37%, 70% 61%, 80% 100%, 50% 76%, 20% 100%, 30% 61%, 0% 37%, 38% 34%);
+}
+#quests { margin-top: 0; border-top: 3px solid #9a354a; font-size: .88rem; }
+#toast, #speech, #prompt { max-width: min(30rem, 81vw); }
+#toast { text-align: center; border-bottom: 3px solid #a03749; }
+#speech strong { color: var(--berry); font: bold 1.05rem Georgia, serif; }
+#speech::after {
+  content: ''; position: absolute; top: 100%; left: 47%; width: .9rem; height: .68rem;
+  background: #eacba5; clip-path: polygon(0 0, 100% 0, 52% 100%);
+}

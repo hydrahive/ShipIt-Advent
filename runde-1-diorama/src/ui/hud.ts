@@ -16,7 +16,9 @@ export function createHud(parent: HTMLElement, camera: PerspectiveCamera, action
     const b = append('button', id, into, label); b.type = 'button'; b.onclick = action; return b;
   };
   const desk = append('section', 'desk-menu');
+  append('p', 'desk-kicker', desk, '✧  Eine Weihnachtsminiatur  ✧');
   append('h1', 'game-title', desk, 'Die Schneekugel');
+  append('p', 'desk-subtitle', desk, 'Ein kleines Dorf. Ein großes Weihnachtsfest.');
   button(desk, 'start', 'Start', actions.start);
   button(desk, 'shake', 'Schütteln', actions.shake);
   const music = button(desk, 'music', 'Musik: an', actions.music);
@@ -27,13 +29,16 @@ export function createHud(parent: HTMLElement, camera: PerspectiveCamera, action
 
   const game = append('section', 'game-hud');
   const counters = append('div', 'counters', game);
+  const presentsCount = append('span', 'present-count', counters);
+  counters.append(' · ');
+  const starsCount = append('span', 'star-count', counters);
   const quests = append('ul', 'quests', game);
   const prompt = append('div', 'prompt', game);
   const pause = append('section', 'pause-menu');
   append('h2', 'pause-title', pause, 'Pause');
   const help = append('ul', 'controls-help', pause);
   for (const [index, { keys, action }] of CONTROLS_HELP.entries()) {
-    if (keys !== 'F' && keys !== 'Q') append('li', `help-${index}`, help, `${keys} – ${action}`);
+    if (keys !== 'F') append('li', `help-${index}`, help, `${keys} – ${action}`);
   }
   button(pause, 'resume', 'Weiterspielen', actions.resume);
   button(pause, 'return-desk', 'Zurück zum Schreibtisch', actions.desk);
@@ -52,7 +57,10 @@ export function createHud(parent: HTMLElement, camera: PerspectiveCamera, action
       clearTimeout(toastTimer); toast.textContent = text; toast.hidden = false;
       toastTimer = window.setTimeout(() => { toast.hidden = true; }, ms);
     },
-    setCounters(c) { counters.textContent = `Geschenke ${c.presents}/${c.presentsTotal} · Sterne ${c.stars}/${c.starsTotal}`; },
+    setCounters(c) {
+      presentsCount.textContent = `Geschenke ${c.presents}/${c.presentsTotal}`;
+      starsCount.textContent = `Sterne ${c.stars}/${c.starsTotal}`;
+    },
     setQuests(list) {
       quests.replaceChildren(...list.map(({ title, progress, done }) => {
         const li = document.createElement('li'); li.textContent = `${done ? '✓ ' : ''}${title}${progress ? ` · ${progress}` : ''}`; return li;

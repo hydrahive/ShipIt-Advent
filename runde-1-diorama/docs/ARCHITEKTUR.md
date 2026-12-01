@@ -101,7 +101,11 @@ Der Lead hat Graybox-Platzhalter vorgelegt, damit Engine und World parallel arbe
 - `buildCharacter('snowman').controls.setNose(on)`
 - `buildSleigh().anchors`: `trail:0`–`trail:3` (lokal, mit `root.localToWorld` umrechnen), `seat`
 
-Ersetzt die Graybox-Props der Engine (`gameplay/houses.ts`) in der nächsten Gameplay-Runde.
+Ersetzt die Graybox-Props der Engine (`gameplay/houses.ts`), umgesetzt in Auftrag 022.
+
+**Anker-Klärung (Lead #028):** `npc:foreman`, `npc:choir` = **Außen**-Anker (vor Werkstatt bzw. Kapelle); `npc:baker`, `cinnamon:workshop` = **Innen**-Anker.
+**Zuständigkeiten (Lead #028):** Fußspuren = `gameplay/footprints.ts`; Taste Q (Eingabe, Sperrzeit, Kamerawackeln, Ton) = `gameplay/village-actions.ts`, FX zeigt nur den Wirbel auf `shake`.
+**Budget-Regel:** Am Schreibtisch (Miniatur) sind Figuren (`character:*`) und `sleigh` ausgeblendet; die Einblendung beim Einflug steuert `app.ts`.
 `Built = { root: Object3D, colliders: ColliderSpec[], anchors: Record<string, Vector3>, update?(dt, t) }`.
 So kann der Graybox-Platzhalter später ohne Änderung am Gameplay ersetzt werden.
 
