@@ -185,3 +185,10 @@ Format und Regeln: `ai-log/README.md`.
 >    - Der Text "Till und Hydra" wirkt etwas weniger elegant, eventuell durch die Positionierung oder Schriftwahl.
 >
 > Insgesamt: Note **8/10**. Das Design ist stimmig, es gibt jedoch noch kleine Anpassungen, um es noch edler wirken zu lassen.
+
+### 025 · 2026-12-01 19:16 CET · D1 vom Dorflook getrennt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Nach unveränderter Bildnote nur Laternen und Bodendunst mit dorfLook ausliefern.
+- **Ergebnis:** Ein eigener opt-in Zweig schaltet Terrainfarben, Pulver-Shader sowie Spur-, Rauheits- und Glitzeränderungen gemeinsam. Unveränderte Basis-Snippets bleiben aktiv; typecheck und build grün.
+- **Belege:** src/config/features.ts; src/world/village.ts; _work/dorf/d1-glsl/build-d1.log
