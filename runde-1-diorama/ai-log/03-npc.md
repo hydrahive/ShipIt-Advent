@@ -175,3 +175,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/069-huette-fenster-baum-maus.md, Punkt 3
 - **Ergebnis:** Der Einflug übernimmt weiterhin die echte Kopfposition, zielt bei Hüttenstart aber auf die Kugelmitte statt auf die eventuell noch gedämpfte Blickrichtung. Das hält die Blickführung und den sichtbaren Glasdurchtritt unabhängig von Mauswert und vorherigem Blickziel; Wandweg und Fluguhr bleiben unverändert.
 - **Belege:** src/gameplay/desk.ts und tests/cabin.mjs; _work/npc/maus-einflug/startblick-nachher.log; Typecheck und Build grün.
+
+### 026 · 2026-12-01 23:17 CET · log(r1): Einfluguhr und E2E-Abweichung protokollieren
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/069-huette-fenster-baum-maus.md, Punkt 3
+- **Ergebnis:** Auf main 8169a52 mit Standardflags prüfen cabin, Gameplay M2 und Schlitten erfolgreich. Der Sitzblick-Fix beseitigt die Blickabhängigkeit, aber E2E misst unter SwiftShader noch 6316,5 ms; Glasblitz erkannt und Dorf erreicht. Die Ursache der Wanduhrabweichung bleibt offen; weder identischer Wandparameter noch identische 91 Simulationsschritte erklären sie.
+- **Belege:** _work/npc/maus-einflug/{startblick-vorher,startblick-nachher,suiten,e2e,cabin,gameplay-m2,sleigh}.log; Sperrlast 10.07; zuerst Werkzeug-Timeout beim Sperrwarten.
