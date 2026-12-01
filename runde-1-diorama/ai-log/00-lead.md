@@ -1709,3 +1709,26 @@ Format und Regeln: `ai-log/README.md`.
   - Kommt in die Warteschlange; fx und world sind belegt (Linse bzw. Filmlook, Ring bzw. D2)
   - **Priorität vor D2-Verfeinerungen:** Die Kugel ist der erste Eindruck. Schnee von oben und Dauerschnee sind wenig Aufwand mit großer Wirkung.
   - Teil A geht als Nächstes an fx, Teil B an world oder npc (npc ist nach dem Figurenlicht frei; Animation passt)
+
+### 091 · 2026-12-01 18:44 CET · Merges Linse (058) und Filmlook (P4), Flags aus; 065 Teil A an fx
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 85187667 (schneekugel-fx)
+- **Ergebnis:**
+  - **Linse:**
+    - `7abf585` Kugelinneres ohne Blur; Einzelbild Anflug weiter 6/10 („Miniatur leicht weich“)
+    - e2e-Flug 3 550 ms. Korrektur zu #085: Flug nutzt `realDt`, der dt-Deckel war nicht die Ursache.
+    - 6 Suiten grün unter Sperre
+    - GPU-Paar 0 LINKFAIL, Differenz wegen fallender Last nicht aussagekräftig, kein Aufschlag erkennbar
+    - Flug-Spitze 356/357 Draw Calls, unabhängig vom Flag (Zimmer und Dorf gleichzeitig plus Schatten und Transmission)
+  - **Filmlook:**
+    - Zusatzkorn entfernt (`657e6b4`)
+    - GPU bei Last 5–6: Schreibtisch +0,4 ms, Dorf −1,1, Finale ±0. Der frühere +4,2-ms-Ausreißer war nicht reproduzierbar (Last).
+    - Letterbox 12,8 % je Rand = 2,39:1 nur beim Flug; `warmth` bei Kamin aus 0,98 → 0,22
+    - 6 Suiten grün
+  - **Gemergt:** `f48d0c7` (Linse), `b816e13` (Filmlook), konfliktfrei; Build grün; Flags `transition` und `filmlook` **aus**
+  - Worktrees Linse und Filmlook entfernt
+  - **065 Teil A** (Schnee bis oben, Dauerschnee) → fx (9ec72652), Branch `r1/fx/kugel-schnee`
+- **Entscheidung/Notiz:**
+  - Flags bleiben bis zur Endabnahme aus, Freischaltung als Paket beim Inhaltsstopp Mi 13:00 nach Gesamtbild
+  - **Vorläufige Lead-Empfehlung:** `transition` an (Gewinn 3 → 8 belegt); `filmlook` an, wenn die Kritik ihn nicht als schlechter sieht
+  - Mein Suitenlauf 088 (Kugel rund) wartet noch in der Sperre, aktuell hält engine sie für den Dorfschnee
