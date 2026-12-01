@@ -241,3 +241,11 @@ Format und Regeln: `ai-log/README.md`.
   - Trailer wieder ungenau (`Agent: SHIP-IT World-Builder / 3D`, `Modell: ChatGPT (OpenAI)`). Zuordnung hiermit: `schneekugel-world`, `openai-codex/gpt-6.2-sol`.
     Der Skill wurde nach dem Start dieses Auftrags präzisiert und gilt für alle Folgeaufträge.
   - Engine-Branch (`1cbd2d3`, läuft noch) ändert weder `src/world` noch `src/audio`, daher ist kein Merge-Konflikt zu erwarten.
+
+### 017 · 2026-12-01 01:49 CET · Auftrag 017 an schneekugel-world (Schlitten, Innenräume, Figuren, Feinschliff)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** `ask_agent` (Hintergrund)
+- **Prompt/Auftrag:** wörtlich in `prompts/017-world-figuren-innen.md`
+- **Ergebnis:** läuft parallel zur Engine auf Branch `r1/world/figuren` von main @ f45ade4
+- **Belege:** folgt mit der Rückmeldung
+- **Entscheidung/Notiz:** Folgeauftrag geht an denselben Spezialisten (kennt den Stil). Die Ordner bleiben getrennt von der Engine.
