@@ -608,3 +608,28 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Der Hook lehnt den Typ `merge(...)` und Betreffzeilen über 72 Zeichen ab. Merge-Commits laufen deshalb als `feat(r1): …` mit kurzem Betreff.
   - Die Maus-Invertierung bleibt eine Konstante (`INVERT_MOUSE_Y`), kein Menüschalter. Das reicht für die Abgabe.
+
+### 036 · 2026-12-01 03:52 CET · Merge Kuppelblick (H5), Lücke bei R9 gefunden, Dorf-Realismus geschnitten vergeben
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, analyze_image (google/gemini-2.5-flash)
+- **Prompt/Auftrag:** Rückmeldungen
+  - a681c585 (realismus: H5 ✅, R9 ❌)
+  - d4aefa2d (recherche, pausiert bei 32 Iterationen → mit Resume-Token fortgesetzt als 85064958)
+- **Ergebnis:**
+  - Merge `r1/realismus/kugel-1c` → `2c39bb6` (**H5**): Die Glas-Innenseite ist jetzt `BackSide` mit einer einmal gerenderten Aufnahme des Zimmers (`src/world/globeInterior.ts`).
+    Ursache: Das alte Glas war `FrontSide`, von innen wurden die Rückseiten verworfen (`globe.ts:25–37` alt).
+  - Belege:
+    - Bildanalyse „riesiger Schreibtisch und große Kerze … Umrisse des Fensters erkennbar“
+    - Kugel frontal 7/10
+    - Draw Calls Dorf 68/103/102
+  - R9 nach Lead-Prüfung: Kugel 7 ✅, Schreibtisch 6, **Dorf 2**, **Nikolaus 2**
+  - Eigene Bildanalyse Dorf: „Schnee extrem glatt … Wände flache einfarbige Farbe … Dächer ohne Schindeln“.
+    Die fertigen Albedos aus Log #031 (`_work/assets/dorf-pbr/`) waren **nie eingebaut**: Briefing 032 wurde wegen der Kugel-Etappen nie vergeben.
+  - Bildanalyse Nikolaus: zu klein im Bild, flaches Licht, „wirkt wie Low-Poly“
+  - 032 ist für eine Frist von 30 min zu groß → geteilt:
+    - **032a** (Häuser und Boden, Auftrag 397be6ab, Commit je Schritt)
+    - 032b (Bäume und Licht) folgt danach
+- **Belege:** `_work/realismus/kugel-1c/bildanalyse.md`, Build nach dem Merge grün
+- **Entscheidung/Notiz:**
+  - Nikolaus 2/10 wird erst nach Dorf-Licht (032b) neu bewertet, weil Licht der größte Hebel ist.
+  - Danach eventuell ein Nah-Screenshot statt Totale, damit der Prüfwinkel fair ist.
