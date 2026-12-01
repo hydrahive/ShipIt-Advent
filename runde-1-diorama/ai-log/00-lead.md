@@ -2210,3 +2210,18 @@ Format und Regeln: `ai-log/README.md`.
   - Wird in STATUS und im Abschlussbericht als **bekannter Mangel** offen genannt
   - **Verbleibender Hebel, nur wenn Zeit bleibt:** Rentier-Flankenprojektion (6 und 9 statt 2 und 7) auf main übernehmen; das geht nur zusammen mit dem Fallback-Code von world. Kosten-Nutzen ist unklar, daher nicht jetzt.
   - Spieler sehen den Nikolaus von hinten (das beste Modell mit 7/10); Dorfbewohner meist von vorn bzw. seitlich auf ihren Routen
+
+### 115 · 2026-12-01 20:49 CET · Trailer-Schwarzbild: Timeout engine, Auswertung durch Lead → echter Spielfehler (WebGL), Verdacht NaN → fx
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 2cbf5320 (schneekugel-engine): „Timeout nach 1800s“
+- **Ergebnis (aus den Belegen in `_work/trailer-vorschau/`):**
+  - Diagnose der engine: Post aktiv, `bars` 0 (also nicht der Letterbox), `elementsFromPoint` in der Bildmitte = `CANVAS` (also kein DOM)
+  - **`spiel-finale-vulkan.png` (echtes Spiel, alle Kandidaten-Flags):** gpt-5 „large dark gray/black rectangular overlay covering nearly the entire screen“ → **Spielfehler**
+  - Wiederholungsläufe mit Schwarzmessung: Der schwarze Shot **wandert** von Lauf zu Lauf (Shot 1 90/90 → Shot 3 60/60 → Shot 4 48/60 → Shot 5 48/135)
+  - Einzelprobe der Totale (Vulkan) zeigt die Hütte korrekt
+  - Unveränderte Änderung von engine an `media-capture.mjs` (Stride, Upscale) im Worktree; ein Trailer-Lauf (PID 3326914) läuft noch in der Sperre
+  - **Lead-Hypothese:** NaN bzw. Inf in der Post-Kette. Das Bloom-Mip breitet einzelne NaN-Pixel zu Blöcken mit Treppenkanten aus, die Zeitabhängigkeit erklärt das Wandern.
+  - Auftrag b2abb396 → **schneekugel-fx**: Ursache, Flag-Matrix (alle Flags / filmlook 0 / transition 0 / dorfLook 0), Fix an der Quelle plus NaN- und HDR-Schutz in `finish.ts` bzw. vor Bloom, Trailer-Schwarzmessung 0/8 Shots
+- **Entscheidung/Notiz:**
+  - **Blocker für Mi 13:00.** Ist er nicht behoben, wird das auslösende Flag (vermutlich `filmlook` oder `transition`) **aus** ausgeliefert
+  - Zu prüfen ist auch, ob der Fehler schon im heutigen Online-Stand (Flags aus) auftritt. Wenn ja, ist er schon live und hat Vorrang. Das ist Teil des fx-Auftrags (Flag-Matrix).
