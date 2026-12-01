@@ -113,6 +113,7 @@ export function createApp(parent: HTMLElement) {
     sleigh.update(dt, ms / 1000);
     presents.update(dt, ms / 1000);
     if (input.pressed('interact')) interact.trigger();
+    houses.lateUpdate(dt, ms / 1000);
     const nearest = interact.nearest();
     ui.hud.setPrompt(!nearest ? null : typeof nearest.label === 'function' ? nearest.label() : nearest.label);
     if (deskRoot.visible) desk.update?.(dt, ms / 1000);

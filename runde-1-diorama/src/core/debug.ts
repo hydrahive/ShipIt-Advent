@@ -21,6 +21,7 @@ export function createDebug(ctx: Ctx, parent: HTMLElement, controls: {
     state: () => ctx.state.current,
     go: (next: GameState) => ctx.state.go(next),
     info,
+    object: (name: string) => { const object = ctx.scene.getObjectByName(name) as (import('three').InstancedMesh & import('three').Mesh<import('three').BufferGeometry, import('three').MeshStandardMaterial>) | undefined; return object && { visible: object.visible, count: object.count, xyz: object.instanceMatrix?.array.slice(12, 15).join(','), vertexVersion: (object.geometry?.attributes.position as import('three').BufferAttribute | undefined)?.version, glow: object.material?.emissiveIntensity }; },
     teleport(x: number, z: number) {
       if (!Number.isFinite(x) || !Number.isFinite(z) || !['village', 'interior'].includes(ctx.state.current)) return false;
       controls.place(new Vector3(x, ctx.collision.groundHeight(x, z), z), ctx.player.yaw); return true;

@@ -1,21 +1,23 @@
 import { MathUtils, Vector3 } from 'three';
 import type { Ctx } from '../core/types';
 import { buildSanta } from '../world';
+import { createFootprints } from './footprints';
+import { onIce } from './pond';
 
 export function createPlayer(ctx: Ctx) {
   const { player, layout, state, events, camera, input, collision } = ctx;
-  const santa = buildSanta();
+  const santa = buildSanta(), footprints = createFootprints(ctx);
   ctx.scene.add(santa.root);
   player.object = santa.root;
   const forward = new Vector3();
   const up = new Vector3(0, 1, 0);
-  const movement = new Vector3();
+  const movement = new Vector3(), velocity = new Vector3();
   const eye = new Vector3();
   const target = new Vector3();
   const behind = new Vector3();
-  let pitch = -.15, vy = 0, step = 0;
+  let pitch = -.15, vy = 0, step = 0, skid = 0;
   function place(position: Vector3, yaw = 0) {
-    player.position.copy(position); player.yaw = yaw; pitch = -.15; vy = 0; step = 0;
+    player.position.copy(position); player.yaw = yaw; pitch = -.15; vy = 0; step = skid = 0; velocity.set(0, 0, 0);
   }
   events.on('state:change', ({ to, from }) => {
     santa.root.visible = to === 'village' || to === 'interior' || (to === 'pause' && (from === 'village' || from === 'interior'));
@@ -62,7 +64,13 @@ export function createPlayer(ctx: Ctx) {
       const speed = input.down('run') ? 9 : 5;
       movement.set(x, 0, -z).normalize().applyAxisAngle(up, player.yaw);
       const startX = pos.x, startZ = pos.z;
-      pos.addScaledVector(movement, speed * dt);
+      const icy = !inRoom && onIce(ctx, startX, startZ);
+      movement.multiplyScalar(speed);
+      if (icy) {
+        velocity.lerp(movement, 1 - Math.exp(-(x || z ? 4.5 : 1.65) * dt));
+        if (!x && !z && velocity.lengthSq() < .18 ** 2) velocity.set(0, 0, 0);
+      } else velocity.copy(movement);
+      pos.addScaledVector(velocity, dt);
       if (!inRoom) {
         const r = Math.hypot(pos.x, pos.z);
         if (r > layout.WALK_RADIUS - 1) {
@@ -75,14 +83,27 @@ export function createPlayer(ctx: Ctx) {
       vy -= 13 * dt;
       pos.y = Math.max(ground, pos.y + vy * dt);
       if (pos.y === ground) vy = 0;
+      const intendedX = pos.x, intendedZ = pos.z;
       collision.resolve(pos, .36, 1.8);
+      if (icy) {
+        if (pos.x !== intendedX) velocity.x = 0;
+        if (pos.z !== intendedZ) velocity.z = 0;
+      }
       const pace = Math.hypot(pos.x - startX, pos.z - startZ) / Math.max(dt, .001);
       if (pos.y === ground && pace > 1) {
         step += pace * dt;
-        if (step > 1.65) { step = 0; ctx.audio.sfx(inRoom ? 'step' : 'step_snow', { at: pos }); }
+        if (step > 1.65) {
+          step -= 1.65;
+          const onPond = onIce(ctx, pos.x, pos.z);
+          ctx.audio.sfx(inRoom || onPond ? 'step' : 'step_snow', { at: pos, pitch: onPond ? 1.4 : 1 });
+          if (!inRoom && !onPond && Math.hypot(pos.x - layout.PLAZA.x, pos.z - layout.PLAZA.z) > layout.PLAZA.radius) {
+            footprints.stamp(pos, Math.atan2(velocity.x, velocity.z));
+          }
+        }
       }
       santa.root.position.copy(pos);
-      santa.root.rotation.y = pace > .6 && (x || z) ? Math.atan2(movement.x, movement.z) : player.yaw + Math.PI;
+      skid = MathUtils.damp(skid, icy && pace > .6 ? Math.sin(t * 4) * .22 : 0, 8, dt);
+      santa.root.rotation.y = (pace > .6 ? Math.atan2(velocity.x, velocity.z) : player.yaw + Math.PI) + skid;
       santa.root.visible = state.data.view === 'third';
       const mode = pos.y > ground ? 'jump' : pace > 6 ? 'run' : pace > .6 ? 'walk' : 'idle';
       santa.animate(mode, Math.min(pace / 9, 1), t);

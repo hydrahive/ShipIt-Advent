@@ -50,3 +50,59 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Branch mit Einzelcommits und Abnahmebelegen übergeben; nicht mergen oder pushen.
 - **Ergebnis:** Code: 67c509b, e9286bf, c705470, 1cbd2d3; Test: c461d81. T1, T3, S3, U1, W2, W3, W4, W6, W7 im Graybox-Stand geprüft; U2 visuell grün, akustisch noch offen (stummer Audio-Platzhalter). Keine Fremdassets, keine Vertragsdatei geändert.
 - **Belege:** npm run typecheck und npm run build grün; dist 578103 Byte inklusive Verzeichniseinträge. Audio-Aufruf: src/gameplay/desk.ts:50–51; Stubs: src/audio/index.ts:10–13.
+
+### 008 · 2026-12-01 02:07 CET · Spielmechaniken M2 begonnen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 022 vollständig gelesen und Bereichsskill neu geladen.
+- **Ergebnis:** Basis d762e3b laut Folgeauftrag, statt 591e8c1 aus Prompt. Vorhandene node_modules im eigenen Worktree verlinkt; nichts installiert.
+- **Belege:** Branch r1/gameplay/m2, Worktree _wt/r1-gameplay-m2.
+
+### 009 · 2026-12-01 02:08 CET · Echte Innenräume statt Graybox
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 022: Gameplay M2
+- **Ergebnis:** Kamin und Baumkerzen verwenden World-Controls; bei Türen wird der aktive Raum gesetzt. Strumpf, Päckchen und Grammophon haben eigene Aktionen. Ofen und Werkbank nutzen World-Anker; Altarkerzen schalten den vorhandenen Flammen-Cutout (kein öffentliches Control).
+- **Belege:** npm run typecheck grün; Browserprüfung folgt mit M2-Test.
+
+### 010 · 2026-12-01 02:09 CET · Schneebälle und Treffervertrag
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 022: Gameplay M2
+- **Ergebnis:** Ball- und Spritzerpools sind instanziert. Bewegte NPC-Ziele können sich mit registerSnowballTarget(ctx, id, getPos, radius) anmelden; bis dahin dienen geteilte Außen-NPC-Anker als Fallback, da Interact keine Enumeration anbietet.
+- **Belege:** npm run typecheck grün. Reaktionen liegen beim parallelen NPC-Zweig.
+
+### 011 · 2026-12-01 02:09 CET · Rutschen auf dem zugefrorenen Teich
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 022: Gameplay M2
+- **Ergebnis:** Auf POND bleibt die horizontale Geschwindigkeit nach Loslassen erhalten und klingt in rund zwei Sekunden ab. Figur schert leicht aus, Klang ist höher; die Eishöhe entspricht der World-Oberfläche. Land bleibt direkt steuerbar.
+- **Belege:** npm run typecheck grün.
+
+### 012 · 2026-12-01 02:10 CET · Dorfplatz und Beben von innen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 022: Gameplay M2
+- **Ergebnis:** Die Glocke schwingt im bestehenden World-Mesh. Jede Laternenposition schaltet bewusst alle acht gemeinsam (geteiltes World-Material). Q sendet das vereinbarte Shake-Event, wackelt nach der Kameraführung und hat drei Sekunden Sperrzeit.
+- **Belege:** npm run typecheck grün; app.ts: eine verdrahtende Zeile.
+
+### 013 · 2026-12-01 02:11 CET · Fußspuren im Schnee
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 022: Gameplay M2
+- **Ergebnis:** Schrittpaare folgen dem Geländeverlauf; auf Eis, dem gepflasterten Platz und in Innenräumen keine Abdrücke. Der Ringpuffer ersetzt die ältesten Abdrücke.
+- **Belege:** npm run typecheck grün.
+
+### 014 · 2026-12-01 02:11 CET · Zwölf Goldsterne versteckt
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 022: Gameplay M2
+- **Ergebnis:** Acht Sterne draußen und je einer in vier Innenräumen. Der Dachstern wird nur im Schlitten durch Berührung gesammelt; andere reagieren auf E oder Berührung. Deaktivierte Häuser und Schlitten erhalten erreichbare Ersatzplätze. stars=true ist die genehmigte Konfigurationsausnahme.
+- **Belege:** npm run typecheck grün.
+
+### 015 · 2026-12-01 02:19 CET · M2-Abnahme und NPC-Schnittprobe
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 022: Gameplay M2
+- **Ergebnis:** Playwright prüft Wurfbogen, acht Spritzer, Boden und Elf, E-Aktionen in vier Räumen, Teich, Glocke, Laternen, Q, Fußspuren und alle zwölf Sterne. Dachstern wird tatsächlich angeflogen. Der erste E2E-Lauf erwartete noch Sterne 0/0; die Assertion berücksichtigt jetzt das Stars-Flag. Im Test wurde außerdem die Gruppierung der Glocke unter plaza und die Sichtbarkeit pausierter Innenraumsterne präzisiert. NPC 3cc2c95 wurde nur in eine Kopie unter _work übernommen; der erste Süd-Anflug auf den versetzten Elf traf den Hauscollider, der korrigierte Wurf vom Platz löst die sichtbare Elf-Reaktion aus. Kein Merge oder Push.
+- **Belege:** npm run typecheck und npm run build grün; Gameplay M2 OK (9–179 Draw Calls, Eis 1,70 m vs. Land 0,00 m, 12/12); E2E OK inkl. Pointer Lock (10–209 Draw Calls); NPC-Schnittprobe OK (9–243 Draw Calls). Jeweils 0 Konsolen-/Seiten-/HTTP-Fehler. Logs/Screenshots: shipitgithub/_work/gameplay/m2/. Implementierungscommits: fc835d3, c625d77, 677398f, 0b19653, a53bfc7, 168aee9.
