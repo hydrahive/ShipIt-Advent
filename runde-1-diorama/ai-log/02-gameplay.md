@@ -92,3 +92,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 022: Gameplay M2
 - **Ergebnis:** Schrittpaare folgen dem Geländeverlauf; auf Eis, dem gepflasterten Platz und in Innenräumen keine Abdrücke. Der Ringpuffer ersetzt die ältesten Abdrücke.
 - **Belege:** npm run typecheck grün.
+
+### 014 · 2026-12-01 02:11 CET · Zwölf Goldsterne versteckt
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 022: Gameplay M2
+- **Ergebnis:** Acht Sterne draußen und je einer in vier Innenräumen. Der Dachstern wird nur im Schlitten durch Berührung gesammelt; andere reagieren auf E oder Berührung. Deaktivierte Häuser und Schlitten erhalten erreichbare Ersatzplätze. stars=true ist die genehmigte Konfigurationsausnahme.
+- **Belege:** npm run typecheck grün.

@@ -27,7 +27,7 @@ export const FEATURES = {
   sleighRings: false,
   touch: false,
   outro: false,
-  stars: false,
+  stars: true,
 };
 
 export type FeatureName = keyof typeof FEATURES;
