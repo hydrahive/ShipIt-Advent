@@ -30,7 +30,9 @@ export class Cutouts {
     if (!flat.attributes.uv) flat.setAttribute('uv', new T.BufferAttribute(new Float32Array(n * 2), 2));
     this.pieces.push(flat);
   }
-  finish(parent: T.Object3D, material = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.93 })) {
+  finish(parent: T.Object3D): T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>;
+  finish<M extends T.Material>(parent: T.Object3D, material: M): T.Mesh<T.BufferGeometry, M>;
+  finish(parent: T.Object3D, material: T.Material = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.93 })) {
     const merged = mergeGeometries(this.pieces)!;
     for (const piece of this.pieces) piece.dispose();
     this.pieces.length = 0;

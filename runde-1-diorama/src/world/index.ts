@@ -2,12 +2,9 @@
 // M0-Stand: Graybox-Platzhalter vom Lead, damit Engine und World parallel arbeiten können.
 // Der World-Builder ersetzt die Implementierungen (gern in eigenen Dateien), die Signaturen bleiben.
 import * as THREE from 'three';
-import type { Built, Quality } from '../core/types';
-import {
-  INTERIORS, INTERIOR_Y,
-} from '../config/layout';
+import type { Built } from '../core/types';
 
-const mat = (color: number, emissive = 0) => new THREE.MeshStandardMaterial({ color, emissive, roughness: 0.9 });
+const mat = (color: number) => new THREE.MeshStandardMaterial({ color, roughness: 0.9 });
 
 // Schreibtisch in echten Metern, Glas in Dorfmetern (Engine versetzt es zu GLOBE_CENTER).
 export { buildDesk } from './desk';
@@ -16,34 +13,8 @@ export { buildGlobe } from './globe';
 // Außenwelt: Pflicht-Anker und Bodensampling, siehe village.ts.
 export { buildVillage, groundHeight, villageFog } from './village';
 
-/** Innenräume (gleiche Szene, y = INTERIOR_Y). Pflicht-Anker je Raum: 'inside:<id>' (Spawn hinter der Tür),
- *  'exit:<id>' (Tür innen), plus Interaktionspunkte z. B. 'fireplace:livingroom', 'tree:livingroom', 'oven:bakery'. */
-export function buildInteriors(_q: Quality): Built {
-  const root = new THREE.Group();
-  root.name = 'interiors';
-  const anchors: Record<string, THREE.Vector3> = {};
-  const colliders: Built['colliders'] = [];
-  for (const [id, r] of Object.entries(INTERIORS)) {
-    const room = new THREE.Mesh(new THREE.BoxGeometry(r.w, r.h, r.d), new THREE.MeshStandardMaterial({ color: 0xd9b48a, side: THREE.BackSide }));
-    room.position.set(r.x, INTERIOR_Y + r.h / 2, r.z);
-    const lamp = new THREE.PointLight(0xffc27a, 6, 14, 1.5);
-    lamp.position.set(r.x, INTERIOR_Y + r.h - 0.5, r.z);
-    root.add(room, lamp);
-    anchors[`inside:${id}`] = new THREE.Vector3(r.x, INTERIOR_Y, r.z + r.d / 2 - 1.5);
-    anchors[`exit:${id}`] = new THREE.Vector3(r.x, INTERIOR_Y, r.z + r.d / 2 - 0.5);
-    const hw = r.w / 2, hd = r.d / 2, y0 = INTERIOR_Y, y1 = INTERIOR_Y + r.h;
-    colliders.push(
-      { type: 'box', min: [r.x - hw - 1, y0, r.z - hd - 1], max: [r.x - hw, y1, r.z + hd + 1] },
-      { type: 'box', min: [r.x + hw, y0, r.z - hd - 1], max: [r.x + hw + 1, y1, r.z + hd + 1] },
-      { type: 'box', min: [r.x - hw - 1, y0, r.z - hd - 1], max: [r.x + hw + 1, y1, r.z - hd] },
-      { type: 'box', min: [r.x - hw - 1, y0, r.z + hd], max: [r.x + hw + 1, y1, r.z + hd + 1] },
-    );
-  }
-  anchors['fireplace:livingroom'] = new THREE.Vector3(INTERIORS.livingroom.x, INTERIOR_Y, INTERIORS.livingroom.z - 3);
-  anchors['tree:livingroom'] = new THREE.Vector3(INTERIORS.livingroom.x + 3, INTERIOR_Y, INTERIORS.livingroom.z - 2);
-  anchors['oven:bakery'] = new THREE.Vector3(INTERIORS.bakery.x, INTERIOR_Y, INTERIORS.bakery.z - 3);
-  return { root, anchors, colliders };
-}
+// Innenräume: inside:/exit:<id> und Interaktionsanker in Weltkoordinaten.
+export { buildInteriors } from './interiors';
 
 // Nikolaus: bewegliche Filzfigur mit Gesicht nach +z.
 export { buildSanta } from './santa';

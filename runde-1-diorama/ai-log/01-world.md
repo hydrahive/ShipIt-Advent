@@ -50,3 +50,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 017 · W4/T5: geschnitzte Kufen, Geschirr, vier Rentiere und Spurpunkte
 - **Ergebnis:** Verleimtes Holz, Jute, Filz und Pappgeweih aus gebündelten Werkstücken. Je Rentier ein bewegter Spurpunkt am äußeren Hinterhuf; Zügel folgen dem Kopf. seat unverändert.
 - **Belege:** src/world/{sleigh,reindeer}.ts; npm run typecheck grün
+
+### 008 · 2026-12-01 01:54 CET · Bäckerei und Wohnstube
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, tsc
+- **Prompt/Auftrag:** 017 · W3/T5: MUST-Innenräume im 1:1-Maßstab
+- **Ergebnis:** Brot- und Plätzchenregal, Theke, Backofen, Strumpf, Weihnachtsbaum, Sessel, Grammophon. Pro Raum eine Leuchte, Wände und Möbel mit Kollidern. Pflichtanker inklusive Koordinaten unverändert; Feuer und Baumkerzen starten aus und sind separat schaltbar. NPC-Anker ohne doppelte Figuren; Gameplay platziert Figuren.
+- **Belege:** src/world/interiors.ts; anfänglich zu enger Materialtyp im Geometriebatch per Überladung behoben; npm run typecheck grün.
