@@ -22,3 +22,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Zweites Teilstück: Haus rein/raus per E.
 - **Ergebnis:** 0,35-s-Fade, separate Sichtbarkeit, Wandkollision und ankergestützte Aktionen. Werkstatt/Kapelle über extraHouses; benutzbare Graybox-Objekte, bis die Weltoptik integriert ist.
 - **Belege:** npm run build grün; Chromium-Smoke: bakery und livingroom jeweils Aktion, Außenwelt aus, Rückkehr, 0 Konsolenfehler.
+
+### 004 · 2026-12-01 01:45 CET · Schlittenflug, Umlenkung und Landung
+- **Agent/Rolle:** ChatGPT / Gameplay
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** Drittes Teilstück: E am Schlitten, Ego-Flug und Ausstieg nach Landung.
+- **Ergebnis:** Setzt Sitz-Anker, Tempo, Mauslenkung, Kurvenneigung und Kuppelgrenze um. Erster Testkurs bei Höhe 8 m stieß erwartungsgemäß an den 14 m hohen Dorfbaum; korrigierter Kurs steigt über 16 m und lenkt vorwärts ab.
+- **Belege:** npm run build grün; Chromium-Smoke: Kuppelumlenkung bei ungefähr [-9,20; 17,21; -40,76], C+S-Landung, Ausstieg, 0 Konsolenfehler.
