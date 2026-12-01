@@ -67,10 +67,10 @@ export function createSnow(ctx: Ctx) {
     for (const f of particles) {
       const a = Math.atan2(f.z, f.x), flow = (13 + random() * 9) * handedness * impulse * scaleDesk;
       const radial = (random() - .56) * 9 * impulse * scaleDesk;
-      const lift = (5 * scaleDesk + random() * (16 * scaleDesk + 1.5 * f.sink)) * impulse;
+      const lift = (5 + random() * (16 + 1.5 * f.sink / scaleDesk)) * impulse;
       f.vx = Math.cos(a) * radial - Math.sin(a) * flow;
       f.vz = Math.sin(a) * radial + Math.cos(a) * flow;
-      f.vy = Math.min(36 * scaleDesk, f.vy * .20 + lift);
+      f.vy = Math.min(36, f.vy * .20 + lift);
       f.settled = false;
     }
   });

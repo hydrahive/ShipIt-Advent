@@ -22,7 +22,8 @@ const shots = {
   'r9-kugel-nah': deskShot([0,10,205], [0,-19,0], 47),
   'r9-dorf': { position: [11,1.72,14], target: [-9,2.1,-13], fov: 65 },
   'r9-nikolaus': roomShot([-20,-98.68,1.3], [-20,-98.98,-1.48], 57),
-  'h5-kuppelblick': { position: [11,3,14], target: [-.5,35,3], fov: 68 },
+  'g1-frontal': { position: [0,GLOBE_CENTER.y,3.8 * GLOBE_RADIUS], target: [0,GLOBE_CENTER.y,0], fov: 37 },
+  'h5-kuppelblick': { position: [11,3,14], target: [0,16,-14], fov: 68 },
 };
 await assertPortFree(port);
 await mkdir(output, { recursive: true });
@@ -50,21 +51,21 @@ try {
   await page.waitForFunction(() => window.__SHIPIT__?.info().render.calls > 0);
   await page.selectOption('#quality', 'medium');
   async function setupCamera() {
-  await page.addStyleTag({ content: '.ship-ui { visibility:hidden!important }' });
-  await page.evaluate(() => {
-    const renderer = window.__SHIPIT_TUNE__.renderer;
-    const render = renderer.render;
-    renderer.render = function (scene, camera) {
-      const shot = window.__R9_SHOT__;
-      if (shot && scene === window.__SHIPIT_SCENE__) {
-        camera.position.set(...shot.position);
-        camera.lookAt(...shot.target);
-        camera.fov = shot.fov;
-        camera.updateProjectionMatrix();
-      }
-      return render.call(this, scene, camera);
-    };
-  });
+    await page.addStyleTag({ content: '.ship-ui { visibility:hidden!important }' });
+    await page.evaluate(() => {
+      const renderer = window.__SHIPIT_TUNE__.renderer;
+      const render = renderer.render;
+      renderer.render = function (scene, camera) {
+        const shot = window.__R9_SHOT__;
+        if (shot && scene === window.__SHIPIT_SCENE__) {
+          camera.position.set(...shot.position);
+          camera.lookAt(...shot.target);
+          camera.fov = shot.fov;
+          camera.updateProjectionMatrix();
+        }
+        return render.call(this, scene, camera);
+      };
+    });
   }
   await setupCamera();
   async function capture(name) {
@@ -78,6 +79,7 @@ try {
   }
   await capture('r9-schreibtisch');
   await capture('r9-kugel-nah');
+  await capture('g1-frontal');
   if (!onlyDesk) {
     if (process.argv.includes('--flight')) {
       await page.goto(`${url}/?debug&manualClock`);
@@ -107,6 +109,7 @@ try {
     });
     await page.waitForFunction(() => window.__SHIPIT__.state() === 'village');
     await capture('r9-dorf');
+    await page.waitForFunction(() => window.__SHIPIT_SCENE__.getObjectByName('globe-glass').material.isShaderMaterial);
     await capture('h5-kuppelblick');
     await page.evaluate(() => {
       window.__R9_SHOT__ = null;
