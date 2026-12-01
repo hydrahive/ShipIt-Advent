@@ -36,3 +36,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/016-audio-engine.md
 - **Ergebnis:** James Lord Pierpont, 1857 (gest. 1893, Schutzfrist >70 Jahre abgelaufen). Refrain aus dem Gedächtnis. Schneller Schlitten-Loop mit synthetischen Schellen, mehrlagiges Tutti für das Finale.
 - **Belege:** src/audio/scores/jingle-bells.ts; assets.jsonl Zeile 3; Typecheck grün.
+
+### 006 · 2026-12-01 01:42 CET · Kling, Glöckchen: Bäckerei und Wohnstube
+- **Agent/Rolle:** ChatGPT / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/016-audio-engine.md
+- **Ergebnis:** Überlieferte Volksweise aus dem 19. Jh., gemeinfrei; handgesetzt nach Erinnerung, ohne moderne Vorlage. Zwei Spieluhr-Varianten mit gezupfter bzw. warmer flächiger Begleitung.
+- **Belege:** src/audio/scores/kling-gloeckchen.ts; assets.jsonl Zeile 4; Typecheck grün.

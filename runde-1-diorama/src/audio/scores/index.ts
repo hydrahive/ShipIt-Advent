@@ -1,8 +1,10 @@
 import type { MusicTrack } from '../../core/types';
 import type { Score } from '../score';
-
+import { finale, sleigh } from './jingle-bells';
+import { bakery, livingroom } from './kling-gloeckchen';
+import { village, workshop } from './o-tannenbaum';
 import { chapel, desk, gramophone } from './stille-nacht';
 
-import { village, workshop } from './o-tannenbaum';
-import { finale, sleigh } from './jingle-bells';
-export const scores: Partial<Record<MusicTrack, Score>> = { desk, chapel, gramophone, village, workshop, sleigh, finale };
+export const scores: Record<MusicTrack, Score> = {
+  desk, village, bakery, livingroom, workshop, chapel, sleigh, finale, gramophone,
+};
