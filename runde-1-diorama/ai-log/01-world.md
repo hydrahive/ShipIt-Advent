@@ -362,3 +362,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 038 · Zweiter Detailversuch: schwacher Sheen-Reflex für Wolle und Besatz
 - **Ergebnis:** Sheen erzielte 4/10 statt 6/10 mit reinem Wollrelief. Versuch verworfen; Wollrelief bleibt. Keine dritte Materialvariante und kein neues Modell.
 - **Belege:** _work/realismus/figuren-look/{Sheen,Wollrelief}-Nikolaus-nah.png
+
+### 053 · 2026-12-01 04:34 CET · Realismus: Figuren-Look geprüft, Zielnote bleibt offen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, analyze_image
+- **Prompt/Auftrag:** 038 · Nachweis für R9 (Teil Nikolaus), 901d62f, f5dc4de, 6d49a53, ffe3b4f
+- **Ergebnis:** Nahaufnahme in unveränderter Third-Person-Wohnstube: Basis 4/10, Filter/PBR 4/10, Wollrelief mit Kontaktschatten 6/10, zusätzlicher Sheen 4/10 (verworfen). Keine dritte Variante. Dossier B Nr. 2–4 umgesetzt, Nr. 8 offen. Typcheck/Build grün; NPC Exit 0; E2E Timeout beim Landen, FX Timeout beim Abklingen des Feuerwerks, mehrere Teststarts wegen Last ≥ 12 ausgelassen. FX-Messmatrix Mittel: 162/165/98/23/116/125 Calls; dist 16.517.172 Byte. Eigener Preview-Prozess per PID beendet.
+- **Belege:** _work/realismus/figuren-look/{Vorher,Material,Wollrelief,Sheen,Nachher}-Nikolaus-nah.png; {npc-letzter,e2e-erster-lauf,fx-final,nachher}.log
