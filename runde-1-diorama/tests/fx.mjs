@@ -90,7 +90,7 @@ try {
     for (const q of profiles) {
       await quality(q, name === 'Schreibtisch');
       await sample(name, q);
-      if (name === 'Dorf' && q !== 'low') assert.equal((await fx()).post.shadowSize, q === 'medium' ? 1024 : 2048);
+      if (name === 'Dorf' && q !== 'low') assert.equal((await fx()).post.shadowSize, 2048);
     }
     await quality('medium', name === 'Schreibtisch');
   }

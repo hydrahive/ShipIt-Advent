@@ -300,3 +300,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 032a Abnahme von Häusern, Schneeboden, Kopfstein und Draw Calls.
 - **Ergebnis:** Dorf auf Augenhöhe 3/10 statt 2/10, Ziel 6 verfehlt. Haus und Platz bestätigen erkennbare Materialien. Dorf 81/128/127, Finale 108/155/155, FX-Spitze 167. Build 15.886.047 Bytes; e2e, gameplay-m2, npc und fx nacheinander Exit 0. Eigene Preview per PID beendet, Port frei. R3 für Häuser/Boden belegt; vollständiges R3 und R5 offen, Bäume/Licht wie vereinbart nicht geändert.
 - **Belege:** 2c1ba3f, 11f4551, ab56616, 1ad1fe9; _work/realismus/dorf/{bildanalyse.md,capture.log,e2e.log,gameplay-m2.log,npc.log,fx.log,texturen.txt,server-cleanup.log}.
+
+### 044 · 2026-12-01 04:06 CET · Realismus: Mond, gerichtete Schatten und Kontakt-AO
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 032b
+- **Ergebnis:** Unsichtbaren globalen Gegenfüller im Dorf ausgeblendet; enger, texelgerasterter 2048er Mondschatten und dezente Kontakt-AO. Licht-Aufnahme 2/10; gerichtete blaugraue Schatten und kein flächiger Schleier, aber Modelle und Hintergrund weiterhin stilisiert.
+- **Belege:** _work/realismus/dorf-b/Licht-Augenhoehe.png; Schritt 1 nach Bildanalyse abgeschlossen.

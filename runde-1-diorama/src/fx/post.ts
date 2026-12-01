@@ -33,17 +33,6 @@ export function createPost(ctx: Ctx) {
   let composer: EffectComposer | undefined;
   const size = new Vector2();
   let width = 0, height = 0, ratio = 0, scale = 0;
-  function syncShadows() {
-    const moon = ctx.villageRoot.getObjectByName('village-moon');
-    if (!(moon instanceof DirectionalLight)) return;
-    const resolution = ctx.quality.level === 'high' ? 2048 : 1024;
-    if (moon.shadow.mapSize.x === resolution) return;
-    moon.shadow.mapSize.setScalar(resolution);
-    moon.shadow.map?.dispose(); moon.shadow.map = null;
-    moon.shadow.needsUpdate = true;
-  }
-  const off = ctx.events.on('quality:change', syncShadows);
-  syncShadows();
   const previousAutoReset = renderer.info.autoReset;
   renderer.info.autoReset = false;
   return {
@@ -76,7 +65,7 @@ export function createPost(ctx: Ctx) {
       composer.render(dt);
     },
     dispose() {
-      off(); renderer.info.autoReset = previousAutoReset;
+      renderer.info.autoReset = previousAutoReset;
       composer?.dispose(); bloom.dispose(); vignette.dispose(); output.dispose();
     },
   };

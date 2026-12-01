@@ -5,6 +5,7 @@ import { BELL, BIG_TREE, FOREST, GLOBE_CENTER, GLOBE_RADIUS, GROUND_RADIUS, HOUS
 import { FEATURES } from '../config/features';
 import { ball, box, Cutouts, cylinder, felt, part, pose, seed, stamp } from './craft';
 import { house } from './houses';
+import { villageMoon } from './moon';
 import { foundation } from './foundation';
 import { overlay, surface } from './dorfPbr';
 import { villageAtmosphere } from './villageAtmosphere';
@@ -26,8 +27,12 @@ function terrain(root: T.Group) {
   const positions = [0, 0, 0], indices: number[] = [];
   const colors: number[] = [], uv = [0, 0];
   const rng = seed(77);
-  const color = () => colors.push(...new T.Color(0xf1f6ff).multiplyScalar(.92 + rng() * .08).toArray());
-  color();
+  const white = new T.Color(0xf1f6ff);
+  const color = (ao = 1) => {
+    const shade = ao * (.92 + rng() * .08);
+    colors.push(white.r * shade, white.g * shade, white.b * shade);
+  };
+  color(.63);
   for (let k = 1; k <= rings; k++) for (let i = 0; i < slices; i++) {
     const a = i / slices * Math.PI * 2;
     let r = k * GROUND_RADIUS / rings;
@@ -39,6 +44,7 @@ function terrain(root: T.Group) {
     const x = r * Math.cos(a), z = r * Math.sin(a);
     // Low drifts bank against house walls without changing collision or the rim.
     let bank = 0;
+    let contact = .32 * Math.exp(-((x - BIG_TREE.x) ** 2 + (z - BIG_TREE.z) ** 2) / 5.2);
     for (const house of HOUSES) {
       const a = house.rotY ?? Math.atan2(-house.x, -house.z);
       const dx = x - house.x, dz = z - house.z;
@@ -46,11 +52,12 @@ function terrain(root: T.Group) {
       const v = dx * Math.sin(a) + dz * Math.cos(a);
       const wall = Math.max(u, Math.abs(v));
       const door = v > 0 ? T.MathUtils.smoothstep(u, .7, 1.4) : 1;
+      contact = Math.max(contact, .28 * (1 - T.MathUtils.smoothstep(2.8, 4.65, wall)));
       bank = Math.max(bank, .18 * Math.exp(-((wall - 3.05) ** 2) / .64) * door);
     }
     positions.push(x, groundHeight(x, z) + (k === rings ? 0 : bank), z);
     uv.push(x / 3.6, -z / 3.6);
-    color();
+    color(1 - contact);
     const p = 1 + (k - 1) * slices + i, q = 1 + (k - 1) * slices + (i + 1) % slices;
     if (k === 1) indices.push(0, q, p);
     else indices.push(p - slices, q - slices, p, q - slices, q, p);
@@ -260,14 +267,8 @@ export function buildVillage(q: Quality): Built {
   }
   scenery(root, colliders);
   villageAtmosphere(root);
-  const moon = new T.DirectionalLight(0xc8dcff, 1.65);
-  moon.name = 'village-moon'; moon.position.set(-37, 52, -28);
-  moon.castShadow = q !== 'low';
-  const shadow = moon.shadow;
-  shadow.mapSize.setScalar(q === 'high' ? 2048 : 1024);
-  Object.assign(shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: .5, far: 160 });
-  shadow.normalBias = .10;
-  root.add(moon, new T.HemisphereLight(0xb7c9f1, 0x756984, .62)); // Lead #033: 1,36 → ,62 (Schleier, Feedback N8); globales Hemi ist im Dorf aus
+  const moon = villageMoon();
+  root.add(moon, moon.target, new T.HemisphereLight(0xa6c6ff, 0x726678, .31));
   const snow = snowfall(root, q); snow(0);
   return { root, anchors, colliders, update: (_dt, t) => snow(t) };
 }
