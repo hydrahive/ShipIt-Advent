@@ -1612,3 +1612,23 @@ Format und Regeln: `ai-log/README.md`.
   - Die laufenden Aufträge (engine, world, npc, realismus) kennen die Sperre noch nicht; ab ihren nächsten Aufträgen Pflicht
   - Folgeauftrag 85187667 an fx: Schärfe innen, Suiten und GPU unter Sperre; Filmlook-Kosten am Schreibtisch eingrenzen, Korn notfalls streichen
   - **Regel für Bildurteile:** Wählt ein Modell bei vertauschten Seiten beide Male dieselbe Seite, gilt die Einzelbewertung
+
+### 086 · 2026-12-01 18:22 CET · D5 Figurenlicht: „Loop erkannt“, Arbeit aber committet; Lead-Bewertung; Nacharbeit draußen
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung b05a80fb (schneekugel-npc): „Loop erkannt“
+- **Ergebnis:**
+  - Ursache des Abbruchs: Eigene Warteschleife auf Last < 16 (`suites.sh`), der Agent fragte wiederholt dasselbe ab
+  - **Arbeit vollständig committet:**
+    - `080fb5f` Diagnose: Nikolaus-IBL 0,80 umgeht die globale 0,30, dazu Blick-Rim
+    - `4d3b662` Mond und Kaminglut
+    - `d1456a7` Stoff matt
+    - `f8c263c` Kontaktschatten
+  - GPU A/B (`gpu-0/1.log`): 0 LINKFAIL, 0 Fehler; Dorf p95 13,4 → 10,1 ms; `npc.mjs` OK
+  - Lead hat den hängenden Runner (PID 3176331, Kind 3178988) und den Preview (PID 3170453, cwd Worktree npc) per PID beendet
+  - **Lead-Einzelbewertung gpt-5:**
+    - Nikolaus innen: Licht 4 → 5, Stoff 5 → 6, Erdung 6 → 6
+    - Dorf, motiviertes Licht: 2 → 3. „figures are evenly front-lit by an unmotivated camera-facing light“
+  - Folgeauftrag d228d06a: Ursache des Frontlichts draußen, Fix, Suiten unter Sperre, mit Skill `shipit-testlauf`
+- **Entscheidung/Notiz:**
+  - Innen nehme ich an; draußen fehlt die Hauptwirkung
+  - Lehre: Eigene Lastwarteschleifen der Agenten führen zum Loop-Abbruch → Testsperre (#085) ersetzt sie
