@@ -32,33 +32,33 @@ function crownCore(b: Cutouts, height: number, width: number) {
   b.add(shape,0x34543a,0,0,0);
 }
 
-function forestCrown(b: Cutouts, height: number, width: number, snowy: boolean, distant: boolean) {
+function forestCrown(b: Cutouts, height: number, width: number, snowy: boolean, distant: boolean, rim: boolean) {
   const rng = seed(4511), levels = distant ? 7 : 10;
   const greens = [0x385d3c,0x3e6844,0x4a7550,0x507852,0x416544];
   crownCore(b,height,width);
   for(let i=0;i<levels;i++) {
     const t=i/(levels-1), y=(.17+.77*t)*height;
-    const count=(distant?8:11)-Math.floor(t*(distant?3:5));
+    const count=(rim?6:distant?8:11)-Math.floor(t*(distant?3:5));
     for(let j=0;j<count;j++) {
       const a=i*2.4+(j+(rng()-.5)*.49)*Math.PI*2/count;
       const span=width*(.28+.72*rng()**.34)*(.09+.91*(1-t)**.81);
       const w=span*(.38+.10*rng()), rise=span*(-.13+.25*rng()) + t*.14;
       const at=y+(rng()-.5)*height*.042;
-      b.add(spray(span,w,rise,false,distant?4:5).rotateY(a),greens[Math.floor(rng()*greens.length)],0,at,0);
+      b.add(spray(span,w,rise,false,rim?2:distant?4:5).rotateY(a),greens[Math.floor(rng()*greens.length)],0,at,0);
       // Snow sits over the inner part of the selected branches, not their tips.
       if(snowy && rng()<.45) {
-        b.add(spray(span*(.66+rng()*.16),w*.74,rise*.52,true,3).translate(span*.14,0,0).rotateY(a),
+        b.add(spray(span*(.66+rng()*.16),w*.74,rise*.52,true,rim?2:3).translate(span*.14,0,0).rotateY(a),
           j%2?0xe8eef5:0xdde6f0,0,at+height*.022,0);
       }
     }
   }
 }
 
-export function spruce(height: number, width: number, hero = false, snowy = true, distant = false) {
+export function spruce(height: number, width: number, hero = false, snowy = true, distant = false, rim = false) {
   const group = new T.Group();
   const rng = seed(hero ? 2017 : 4511), b = new Cutouts();
   const ornaments: T.Vector3[] = [];
-  if (!hero) forestCrown(b,height,width,snowy,distant);
+  if (!hero) forestCrown(b,height,width,snowy,distant,rim);
   else {
     const levels = 11;
     for (let i = 0; i < levels; i++) {

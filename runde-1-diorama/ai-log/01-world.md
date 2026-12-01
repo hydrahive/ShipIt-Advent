@@ -813,3 +813,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 064 · b8c8f83 und 0252751
 - **Ergebnis:** 198 statt 46 Randbäume. Alle festen Draw Calls unverändert. Nahvergleich und Draufsicht: Modelle wählen jeweils rechts, daher keine bestandene Gegenprobe. GPU A/B direkt hintereinander, Startlast 32,69/28,87, 0 Link-/Konsolenfehler; p95 +0,1/+0,4/+3,7 ms. E2E bei 14,95 scheitert an 4249,8 ms Einflug; übrige Suiten wegen Last nicht gestartet. Shader und D2 unangetastet.
 - **Belege:** _work/kugelform/064/{basis,neu,bewertung.md,gpu-basis.log,gpu-neu.log,e2e.log}
+
+### 118 · 2026-12-01 18:30 CET · Kugelform: Wald natürlicher staffeln
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 064 Folgeauftrag · Ring verfeinern und Ferngeometrie begrenzen
+- **Ergebnis:** Größerer radialer und tangentialer Jitter, Dichtewellen und Lichtungen; Größen .5–1.4, leichte Neigung, Stammfuß nach tiefstem Bodenpunkt unter Krone. Äußerste Kronen als eigener vereinfachter 057-Batch, Stämme weiter gemeinsam.
+- **Belege:** src/world/{village,spruce}.ts

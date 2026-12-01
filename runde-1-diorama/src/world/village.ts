@@ -222,6 +222,7 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
     colliders.push({ type: 'cylinder', x, z, r: .8 * size, yMin: y, yMax: y + 6.4 * size });
   }
   const outerTrees: T.Object3D[] = [];
+  const farTrees: T.Object3D[] = [];
   const ringRng = seed(2309);
   function pathClear(x: number, z: number) {
     return outerPaths.every(path => path.slice(1).every(([bx,bz], i) => {
@@ -230,27 +231,45 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
       return Math.hypot(x-ax-u*dx, z-az-u*dz) > 4.1;
     }));
   }
-  // Three staggered, jittered belts guarantee azimuthal coverage. Reject
-  // near neighbors and keep the paths, house yards and the overlook open.
-  for (const [belt, radius, count] of [[0,91,65], [1,99,78], [2,107,96]] as const) {
+  // Smooth angular density variation makes small glades without clearing a whole sector.
+  for (const [belt, radius, count] of [[0,91,66], [1,99,81], [2,107,105]] as const) {
     for (let i=0; i<count; i++) {
-      const a = 2*Math.PI*(i + belt*.37 + (ringRng()-.5)*.81)/count;
-      const r = radius + 1.5*Math.sin(5*a + belt) + (ringRng()-.5)*3.9;
+      const a = 2*Math.PI*(i + belt*.37 + (ringRng()-.5)*1.48)/count;
+      const cluster = .54 + .23*Math.sin(9*a + .73) + .18*Math.cos(17*a - 1.21);
+      if (belt < 2 && ringRng() > .83 + .17*cluster) continue;
+      const r = radius + 2.5*Math.sin(5*a + belt) + (ringRng()-.5)*9;
       const x = r*Math.cos(a), z = r*Math.sin(a);
       const nearWater = z > BROOK.fromZ-4 && z < BROOK.toZ+4 && Math.abs(x-brookX(z)) < BROOK.halfWidth+3.1;
       if (r > 110 || nearWater || Math.hypot(x-OVERLOOK.x,z-OVERLOOK.z)<7.8 ||
           HAMLETS.some(h=>Math.hypot(x-h.x,z-h.z)<h.size*4.7+2.2) || !pathClear(x,z) ||
-          outerTrees.some(o=>Math.hypot(x-o.position.x,z-o.position.z)<4.4)) continue;
-      const y = groundHeight(x,z), size = .64 + .14*belt + .38 * ringRng();
-      outerTrees.push(pose(x,y,z,ringRng()*Math.PI*2,size));
-      if (r < WALK_RADIUS) colliders.push({type:'cylinder',x,z,r:.68*size,yMin:y-.12,yMax:y+6.7*size});
+          outerTrees.some(o=>Math.hypot(x-o.position.x,z-o.position.z)<3.35+1.6*(1-cluster))) continue;
+      const size = .50 + .90 * ringRng();
+      const ground = groundHeight(x,z);
+      let low = ground;
+      for(let j=0;j<8;j++) {
+        const angle=j*Math.PI/4;
+        low=Math.min(low,groundHeight(x+Math.cos(angle)*2.12*size,z+Math.sin(angle)*2.12*size));
+      }
+      const tree = pose(x, low, z, ringRng()*Math.PI*2, size);
+      tree.rotation.x=(ringRng()-.5)*.11; tree.rotation.z=(ringRng()-.5)*.11;
+      outerTrees.push(tree);
+      if (belt === 2) farTrees.push(tree);
+      if (r < WALK_RADIUS) colliders.push({type:'cylinder',x,z,r:.68*size,yMin:low-.12,yMax:ground+6.7*size});
     }
   }
+  // One trunk batch, two crown meshes; the established 057 silhouette is
+  // retained in the last belt, using fewer longitudinal subdivisions there.
   const grove = spruce(6.7,2.60,false,true,true);
-  for (const [name, model] of [['outer-groves',grove.crown],['outer-grove-trunks',grove.trunk]] as const) {
-    const mesh=stamp(model.geometry,model.material,outerTrees);
+  const rim = spruce(6.7,2.60,false,true,true, true);
+  const rimSet = new Set(farTrees);
+  for (const [name, model, instances] of [
+    ['outer-groves',grove.crown,outerTrees.filter(tree=>!rimSet.has(tree))],
+    ['outer-grove-rim-lod',rim.crown,farTrees], ['outer-grove-trunks',grove.trunk,outerTrees],
+  ] as const) {
+    const mesh=stamp(model.geometry,model.material,instances);
     mesh.name=name; mesh.receiveShadow=true; root.add(mesh);
   }
+  rim.trunk.geometry.dispose();
   const detail = new Cutouts();
   for (const [x,z] of [[-80,48],[-72,46],[-58,-48],[63,53],[88,39],[37,62],[-30,-79]]) {
     const y=groundHeight(x,z), a=rng()*6;
