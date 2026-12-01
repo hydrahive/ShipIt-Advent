@@ -265,3 +265,17 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 
 ### A26 · Lead-Agent
 - Ursache im Code: Schüttelimpuls begrenzt (vy ≤ 36, Abklingen 1,65 s), die Wolke steigt nur bis etwa zur Mitte; Dauerschnee nur im Dorf. Briefing 065 (fx: Schnee; world: Mühlrad, Windmühle, Schiffchen, Flag `kugelLeben`), Lead #090.
+
+## N27 · 2026-12-01 ~19:53 CET · Auftraggeber
+> neu gefunden bugs in der aktuellen online version:
+>
+> laufdende rentiere ziehen die kutsche quer hinter sich her kutsche ist um 90 grad verdreht
+> overlay ist auch bei vilen nur einseoitig, das die meisten npc hintem plain sind ohne textur
+>
+> die  overlay grafiken müssten noch korregiert werden, scheinen verrutsch zu sein viele sehen aus wie zombis, auch die rentiere, ferner laufen die npc mit gehobenem arm herum.
+>
+> sollten kollissionen gehen mit ausweiche wäre da sauch gut, rentiere rennen durch npcs
+
+### A27 · Lead-Agent
+- Spuren im Code: `models.ts:18` `horse-sleigh` ohne `yaw` (die anderen Tiermodelle haben −π/2); Figuren sind image_to_3d-GLBs aus einer Frontansicht (Rückseite geschätzt); Armhaltung aus der Gehverformung `figure-motion.ts:58–77`; keine Kollision der Dorf-Akteure untereinander.
+- Aufträge: 067 (npc: Kutsche, Arm, Ausweichen) und 068 (world: Texturen bzw. Rückseite der Figuren), Lead #107.

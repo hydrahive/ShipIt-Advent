@@ -2056,3 +2056,18 @@ Format und Regeln: `ai-log/README.md`.
   - Bilder fehlen (geteilte Sperre nicht bekommen)
   - **Lead-Lauf 106** (`_work/lead-tests/106-feuer/`, exklusiv): Hütten-Bilder, cabin, e2e
 - **Entscheidung/Notiz:** Merge nach main, wenn cabin und e2e grün sind und die Einzelbewertung Feuer ≥ 6 in `k1-kamin` und `k1-sitzplatz-kamin` ergibt
+
+### 107 · 2026-12-01 19:53 CET · N27: Fehler in der Online-Version → 067 (npc) und 068 (world)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - Online ist main (Pages-Workflow bei jedem Push, letzter Lauf grün)
+  - Spuren:
+    - `horse-sleigh` ohne `yaw` (`models.ts:18`)
+    - Figuren-GLBs aus einer Frontansicht
+    - Armverformung `figure-motion.ts:58–77`
+    - keine Kollision der Dorf-Akteure untereinander
+  - Briefings `067-gespann-arm-ausweichen.md` (npc) und `068-figuren-rueckseite.md` (world)
+- **Entscheidung/Notiz:**
+  - **Priorität vor allen Optik-Feinarbeiten.** Sichtbare Fehler in der Spielfigur bzw. bei NPCs sind für Spieler auffälliger als Kritiknoten.
+  - Bei den Figuren zuerst Nikolaus (Spielfigur von hinten) und Dorfbewohner
+  - Neu erzeugen mit image_to_3d und `views` ist erlaubt (lokale GPU, CC0/selbst), aber mit Zeitrahmen; als Rückfall Projektion bzw. Material
