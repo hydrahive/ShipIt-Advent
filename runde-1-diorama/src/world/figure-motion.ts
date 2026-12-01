@@ -1,4 +1,6 @@
 import * as T from 'three';
+import { FEATURES } from '../config/features';
+import { moonDirection } from './moon';
 
 type Profile = 'human' | 'santa' | 'deer' | 'snow' | 'resident' | 'quadruped';
 const shader = /* glsl */`
@@ -124,8 +126,9 @@ export function bindFigureMotion(model: T.Group, profile: Profile) {
   const motion = new T.Vector4(0, 0, 7, 0), gesture = new T.Vector4(), size = new T.Vector4(h, bounds.z, 0, 0);
   const look = new T.Vector2();
   const rim = new T.Vector3(.088,.13,.205);
+  const outdoorFill = { value: 0 };
   function patch(mat: T.Material, normal: boolean, fur = false) {
-    mat.customProgramCacheKey = () => `figure-look-${profile}-${normal}-${fur}`;
+    mat.customProgramCacheKey = () => `figure-look-${profile}-${normal}-${fur}-${FEATURES.dorfLook}`;
     mat.onBeforeCompile = shaderInfo => {
       shaderInfo.uniforms.figureMotion = { value: motion };
       shaderInfo.uniforms.figureGesture = { value: gesture };
@@ -145,7 +148,7 @@ export function bindFigureMotion(model: T.Group, profile: Profile) {
             diffuseColor *= mix(texture2D(map, vMapUv), texture2D(map, vFurUV), vFurMix);
           `);
       }
-      if (normal) {
+      if (normal && !FEATURES.dorfLook) {
         shaderInfo.uniforms.figureRim = { value: rim };
         shaderInfo.fragmentShader = `uniform vec3 figureRim;\n${shaderInfo.fragmentShader}`
           .replace('#include <opaque_fragment>', `
@@ -160,7 +163,8 @@ export function bindFigureMotion(model: T.Group, profile: Profile) {
         // Project cloth in rest space so the grain follows the animated coat.
         shaderInfo.vertexShader = `varying vec3 vClothRest;\n${shaderInfo.vertexShader}`
           .replace('#include <begin_vertex>', '#include <begin_vertex>\nvClothRest = position;');
-        shaderInfo.fragmentShader = `varying vec3 vClothRest;
+        shaderInfo.fragmentShader = `#define D5_CLOTH ${Number(FEATURES.dorfLook)}
+          varying vec3 vClothRest;
           float clothHeight(vec3 v) {
             vec3 q = v * 590.0;
             return .39 * sin(q.x + q.z + .7 * sin(q.y * .37)) * cos(q.y + .6 * sin(q.z))
@@ -180,6 +184,10 @@ export function bindFigureMotion(model: T.Group, profile: Profile) {
             * smoothstep(.22,.52,tone.b) * (1.0-smoothstep(.13,.25,tone.r-tone.b));
           float wool = smoothstep(.058, .23, diffuseColor.r - 1.65 * diffuseColor.g)
             * (1.0 - smoothstep(.14, .23, diffuseColor.g));
+          #if D5_CLOTH
+          // Neutrale, helle Fasern am Saum und an den Bündchen, ohne Haut/Schwarzleder.
+          float trim = smoothstep(.18,.48,min(tone.r,min(tone.g,tone.b))) * (1.0-skin) * (1.0-beard);
+          #endif
           vec3 rest = vClothRest;
           float pores = sin(dot(rest,vec3(1071.,731.,569.))) * sin(dot(rest,vec3(-913.,533.,811.)));
           float strands = sin(rest.x * 880.0 + rest.z * 425.0 + 1.9*sin(rest.y*53.0)
@@ -192,22 +200,52 @@ export function bindFigureMotion(model: T.Group, profile: Profile) {
           float determinant = dot(dx, tangentX);
           float detailX = dFdx(height)*wool*.0011 + dFdx(pores)*skin*.00014 + dFdx(strands)*beard*.00032;
           float detailY = dFdy(height)*wool*.0011 + dFdy(pores)*skin*.00014 + dFdy(strands)*beard*.00032;
+          #if D5_CLOTH
+          // Zweite, kürzere Faserstruktur für Pelz; der Bart behält seine längeren Strähnen.
+          float nap = sin(dot(rest,vec3(755.,421.,317.))) * cos(dot(rest,vec3(396.,713.,-238.)));
+          detailX += trim * dFdx(nap) * .00029 + beard * dFdx(strands) * .00022;
+          detailY += trim * dFdy(nap) * .00029 + beard * dFdy(strands) * .00022;
+          #endif
           vec3 relief = sign(determinant) * (detailX * tangentX + detailY * tangentY);
           normal = normalize(max(abs(determinant), 1e-8) * normal - relief * bandLimit);
           diffuseColor.rgb *= 1.0 + bandLimit * (wool * height * .16 + skin * pores * .025 + beard * strands * .075);
+          #if D5_CLOTH
+          diffuseColor.rgb *= 1.0 + bandLimit * (wool * height * .10 + trim * nap * .075 + beard * strands * .055);
+          #endif
         `)
           .replace('#include <lights_physical_fragment>', `
             #include <lights_physical_fragment>
             material.roughness = mix(material.roughness, .51, skin * .8);
+            #if D5_CLOTH
+            material.roughness = mix(material.roughness, .96, max(wool, max(beard, trim)));
+            #else
             material.roughness = mix(material.roughness, .76, beard * .85);
+            #endif
           `).replace('#include <lights_fragment_end>', `
             #include <lights_fragment_end>
             float faceEdge = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 2.0);
             // Approximate diffuse wrap without creating a light or a second pass.
             reflectedLight.indirectDiffuse += skin * faceEdge * diffuseColor.rgb * vec3(.115, .040, .023);
             vec3 fibre = normalize(dFdy(-vViewPosition) * dFdx(vClothRest.y) - dFdx(-vViewPosition) * dFdy(vClothRest.y) + vec3(1e-6));
+            #if !D5_CLOTH
             reflectedLight.indirectSpecular += vec3(.024,.022,.020) * beard * faceEdge
               * (1.0 - abs(dot(fibre, normalize(vViewPosition))));
+            #endif
+          `);
+      }
+      if (normal && FEATURES.dorfLook && mat instanceof T.MeshStandardMaterial) {
+        shaderInfo.uniforms.figureOutdoorFill = outdoorFill;
+        shaderInfo.uniforms.figureMoonDirection = { value: moonDirection };
+        shaderInfo.fragmentShader = `uniform float figureOutdoorFill;
+          uniform vec3 figureMoonDirection;
+          ${shaderInfo.fragmentShader}`.replace('#include <aomap_fragment>', `
+            #include <aomap_fragment>
+            // Trim studio-map/hemisphere fill, especially on the moon-averted side.
+            // This only subtracts indirect light; actual moon, shadows and local lamps stay intact.
+            vec3 moonV = mat3(viewMatrix) * figureMoonDirection;
+            float moonFacing = smoothstep(-.30, .65, dot(nonPerturbedNormal, moonV));
+            reflectedLight.indirectDiffuse *= mix(1., mix(.19, .60, moonFacing), figureOutdoorFill);
+            reflectedLight.indirectSpecular *= mix(1., .25, figureOutdoorFill);
           `);
       }
       if (normal) shaderInfo.vertexShader = shaderInfo.vertexShader.replace('#include <beginnormal_vertex>', /* glsl */`
@@ -224,6 +262,7 @@ objectNormal = normalize(cross(figBend(position + .006 * tangent1) - bendOrigin,
   model.traverse(o => {
     if (!(o instanceof T.Mesh) || o.name === 'model-santa-sack') return;
     o.onBeforeRender = (_renderer, scene) => {
+      outdoorFill.value = scene.userData.figureIndoor === true ? 0 : 1;
       if (scene.userData.figureIndoor === true) rim.set(.21,.12,.063);
       else rim.set(.088,.13,.205);
     };

@@ -1,3 +1,4 @@
+import { FEATURES } from '../config/features';
 import * as T from 'three';
 import { registerFigureContact } from './figure-contact';
 import { addReflectedFurUV } from './reindeer-uv';
@@ -134,7 +135,11 @@ function prepareMaterial(material: T.Material, id: WorldModel) {
     map.needsUpdate = true;
   }
   material.roughness = id === 'reindeer' || id === 'snowman' ? .69 : id === 'santa' ? .59 : .65;
-  material.envMapIntensity = id === 'santa' ? .80 : .65;
+  if (FEATURES.dorfLook && id === 'santa') {
+    material.roughness = .86; material.metalness = 0;
+    if (material instanceof T.MeshPhysicalMaterial) material.clearcoat = 0;
+  }
+  material.envMapIntensity = FEATURES.dorfLook ? (id === 'snowman' ? .29 : .24) : id === 'santa' ? .80 : .65;
 }
 
 function load(id: WorldModel): Promise<void> {
@@ -170,7 +175,9 @@ export function attachWorldModel(id: WorldModel, parent: T.Object3D, ready: (gro
       const beforeRender = o.onBeforeRender;
       o.onBeforeRender = (renderer, scene, camera, geometry, material, group) => {
         beforeRender.call(o, renderer, scene, camera, geometry, material, group);
-        registerFigureContact(scene, parent, id === 'reindeer' || id === 'deer-doe');
+        registerFigureContact(scene, parent, id === 'reindeer' || id === 'deer-doe' ? 'deer'
+          : id === 'snowman' || id === 'horse-sleigh' || id === 'child-sled' ? 'body'
+          : id === 'child-b' ? 'small' : 'biped');
         if (!(material instanceof T.MeshStandardMaterial)) return;
         // Dieselbe vorhandene Umgebung pro Material zuweisen: sonst setzt Three
         // im Renderer die globale scene.environmentIntensity an ihre Stelle.

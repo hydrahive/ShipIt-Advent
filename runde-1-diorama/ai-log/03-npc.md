@@ -50,3 +50,38 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** 020: W5/H1 nachweisen und Branch ohne Merge/Push übergeben
 - **Ergebnis:** W5: 10 verschiedene Figuren mit deutschsprachigen Sprechblasen. H1: vier betretene Häuser samt Inneninteraktion, beide Nebenquests 2/2, Chor und beide Stallrentiere geprüft. Unverändertes E2E komplett grün; World-Figuren und FX-Herzen bleiben getrennte Integrationen.
 - **Belege:** 8c0d891, b4a054a, 5c93c08, 3cc2c95 sowie der Testcommit mit diesem Eintrag; _work/npc/{npc.log,e2e.log}; npm run typecheck && npm run build
+
+### 008 · 2026-12-01 18:13 CET · log(r1): Frontallicht an Figuren isolieren
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/063-dorf-d5-figurenlicht.md
+- **Ergebnis:** Nikolaus-IBL 0,80 umgeht die globale 0,30. Kamera-Gegenprobe: nur die warme Deckenlampe (12) ist als direktes Licht aktiv, das Entfernen der Figuren-IBL lässt den Mantel deutlich einbrechen. Der blickabhängige Shader-Rim ist eine zusätzliche, nicht ortsgebundene Quelle; der Kamin ist vor Interaktion unsichtbar.
+- **Belege:** _work/dorf/d5/diagnose.log und diagnose-*.png; models.ts:136–137,173–179; figure-motion.ts:149–155,227–228; interiors.ts:56–62,196,377; app.ts:164
+
+### 009 · 2026-12-01 18:13 CET · fix(r1): Figuren mit Mond und Kaminglut motivieren
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/063-dorf-d5-figurenlicht.md
+- **Ergebnis:** Flag aus behält den Bestand. Flag an dämpft die Figuren-IBL, entfernt den Blick-Rim und nutzt draußen den existierenden Mond, drinnen die vorhandene lokale Kaminquelle mit sichtbarer Restglut. Kein zusätzlicher Laternen- oder Schattenpass.
+- **Belege:** npm run typecheck; src/world/{figure-motion,models,interiors}.ts
+
+### 010 · 2026-12-01 18:14 CET · feat(r1): Mantel, Pelz und Bart matter zeichnen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/063-dorf-d5-figurenlicht.md
+- **Ergebnis:** Nikolaus erhält höhere Rauheit ohne Klarlack und getrennte, in Ruhekoordinaten verankerte Faser-Normalen für Mantel, Pelz und Bart. Die bestehende Detailfilterung verhindert Flimmern in der Totale; keine neue Textur und kein weiterer Pass.
+- **Belege:** npm run typecheck; src/world/figure-motion.ts und models.ts
+
+### 011 · 2026-12-01 18:14 CET · feat(r1): Kontaktschatten unter beiden Stiefeln bündeln
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/063-dorf-d5-figurenlicht.md
+- **Ergebnis:** Der vorhandene Instanz-Batch bleibt der einzige Draw Call. Zweibeiner erhalten zwei weich auslaufende Fußkontakte, der Schneemann einen breiteren Stand. Kontakte blenden beim Abheben aus; unveränderte Scheiben bei Flag aus.
+- **Belege:** npm run typecheck; src/world/figure-contact.ts und models.ts
+
+### 012 · 2026-12-01 18:54 CET · fix(r1): Studiolicht auf Dorffiguren zurücknehmen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/063-dorf-d5-figurenlicht.md
+- **Ergebnis:** 009 dämpft IBL in beiden Räumen, ersetzt aber nicht die Schreibtisch-PMREM (helle Fenster und frontseitige Bounce-Fläche); das Hemi bei 0,31 hellt Mondschatten zusätzlich auf. Weder Kameralicht noch der unter dorfLook kompilierte-out Rim erklären es. Außen dämpft der Fix nur indirektes Licht anhand der festen Mondrichtung; direktes Licht, D3 und die bereits angenommene Innenbeleuchtung bleiben unverändert.
+- **Belege:** models.ts:142,181–186; app.ts:95,164,241; studyEnvironment.ts:17–27,41–46; village.ts:356–357; moon.ts:24–29; npm run typecheck und npm run build
