@@ -466,3 +466,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 040 · 250d1d5, a7d1086, e757a7c
 - **Ergebnis:** GPT-4o Echtzeitmaßstab 4→4, Gemini Fotomaßstab 6→7; R9-Ziel nach GPT-4o offen. Bäckerin am echten Renderpfad Kopf-Yaw 0,223 rad bei Körper-Yaw 0; außerhalb 6 m gegen null gedämpft. Nach grünem e2e/npc/fx-Lauf nur Fallback-Guard ergänzt, erneut Build, Typprüfung und Blickprobe grün. Mittel 174/178/101/23/121/123 Calls, dist 9397562 Byte. Preview per PID beendet, Port 18257 frei, Lead-Port 18104 unverändert.
 - **Belege:** _work/realismus/nikolaus-fein/{Vorher-Nikolaus-nah,Final-Nikolaus-nah,Baeckerin-Look-At}.png, bildanalyse.txt, {look,e2e,npc,fx}.log
+
+### 068 · 2026-12-01 05:16 CET · Realismus: Vier Innenraum-PBR-Sätze
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Gemini 3 Pro Image Preview, Pillow
+- **Prompt/Auftrag:** 041, Basis 0287d35; Eichendielen, Kalkputz, Naturstein, dunkles Paneel
+- **Ergebnis:** Paneel-Erstversuch ohne Bild-URL, zweiter erfolgreich. Seamless und zentrale Differenzen, WebP q85. Quellen und Prompts registriert.
+- **Belege:** ai-log/prompts/041-innen-texturen.txt; public/textures/innen/

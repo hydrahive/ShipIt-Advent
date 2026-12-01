@@ -1,0 +1,12 @@
+Google Gemini 3 Pro Image Preview, 1024×1024, neutraler Hintergrund.
+
+eiche
+Seamless photorealistic PBR albedo texture, orthographic top down flat scan of aged Alpine oak floorboards, length runs vertically, honey brown oak with fine grain, restrained plank variation, tiny dark seams, no specular reflections, no shadows, no objects, edge-to-edge tileable horizontal and vertical, diffuse even lighting, square.
+putz
+Seamless photorealistic PBR albedo, flat orthographic scan of warm pale beige hand-troweled lime plaster, fine mineral granules, subtle aged chalk mottling, no large cracks, no objects, even diffuse lighting, no directional shadows, repeated edge-to-edge square texture.
+stein
+Seamless photorealistic flat orthographic PBR albedo scan of rustic Alpine fireplace masonry, irregular split gray-brown natural limestone blocks, subtly warm weathered stone and recessed muted mortar joints. Face parallel to image plane, no perspective, no shadows from objects, even diffuse exposure, full bleed square texture, tileable.
+paneel (erster Versuch ohne Bild-URL)
+Seamless photorealistic PBR albedo texture, flat orthographic scan of antique dark smoked oak wainscoting boards, vertical straight grain and narrow joins, subdued deep walnut-brown color, fine wood fibers, no grooves forming a frame, no glare, even diffuse illumination, square repeated edge-to-edge.
+paneel
+Square tileable orthographic albedo scan, photorealistic historic Alpine dark oak wainscoting; straight vertical boards with tight narrow joints, aged dark chestnut-brown wood, subtle fibers, matte finish, flat neutral studio illumination, no shadows, no glossy highlights, no frame or objects.
