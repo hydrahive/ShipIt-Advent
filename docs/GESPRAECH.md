@@ -279,3 +279,19 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 ### A27 · Lead-Agent
 - Spuren im Code: `models.ts:18` `horse-sleigh` ohne `yaw` (die anderen Tiermodelle haben −π/2); Figuren sind image_to_3d-GLBs aus einer Frontansicht (Rückseite geschätzt); Armhaltung aus der Gehverformung `figure-motion.ts:58–77`; keine Kollision der Dorf-Akteure untereinander.
 - Aufträge: 067 (npc: Kutsche, Arm, Ausweichen) und 068 (world: Texturen bzw. Rückseite der Figuren), Lead #107.
+
+## N28 · 2026-12-01 ~21:18 CET · Auftraggeber
+> bitte schalte mal den genauen stand, ich sehe kein schwarzes dreieck
+
+## N29 · 2026-12-01 ~21:18 CET · Auftraggeber
+> ich habe dir einen screenshot hocgeladen
+
+## N30 · 2026-12-01 ~21:18 CET · Auftraggeber
+> ok nun sehe ich es auch wenn ich aus dem fesnter schaue im kaminzimmer fehlt die welt, und der christbaum im zimmer ist auch ein wenig ausser form und sehr sehr dunkel
+> die maussteuerung ist extrem stark diese ein wenig unempfindlichert und träger machen
+>
+> ich dene die testseite ist die aktuelle
+
+### A28–A30 · Lead-Agent
+- N28/N29: Testseite auf main mit allen Kandidaten-Flags (lokal) umgestellt. Das schwarze Rechteck war ein echter Spielfehler im Finale (NaN im Nordlicht), behoben in `f167f1d` (Lead #116).
+- N30: Auftrag 069 (Fensterwelt beim Hinauslehnen, Christbaum der Hütte, Maus-Empfindlichkeit), Lead #117

@@ -2245,3 +2245,15 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - **Korrektur meiner Einschätzung an den Nutzer (#N29-Antwort):** Ich hatte das Rechteck vorläufig als Aufnahmeproblem eingestuft. Mein Gegentest war aber ungültig, weil der Bildschirm im Headless-Lauf leer blieb (Seitenhintergrund #101927). Es war ein echter Spielfehler, aber nur im **Finale** und nur auf NVIDIA/Vulkan. Der Screenshot des Nutzers zeigt den Dorfplatz **vor** dem Finale, deshalb sah er nichts.
   - Der Fehler war wahrscheinlich auch in der **Online-Version** im Finale auf NVIDIA-Rechnern sichtbar; mit `f167f1d` ist er online behoben
+
+### 117 · 2026-12-01 21:18 CET · N30: Fensterwelt, Christbaum, Maus → 069 an realismus (1+2) und npc (3)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - Lead-Befund:
+    - `k1-fenster` zeigt die Außenwelt (gpt-5), also liegt der Fehler in der **Lehnpose** bzw. beim freien Blick
+    - Baum `room.ts:83` Hero ohne Schnee, Nadelgrün sehr dunkel
+    - Maus: Sitzkamera `TURN` .0055 bei Dämpfung 13, Spieler .0025
+  - Briefing `069-huette-fenster-baum-maus.md`; die Punkte 1 und 2 gehen an **realismus** (Fenster bzw. Licht und Baum), Punkt 3 an **npc** (Steuerung), getrennte Dateien
+- **Entscheidung/Notiz:**
+  - Alles **vor Mi 13:00**. Fenster und Maus sind Spielgefühl, also Priorität.
+  - Maus: zuerst Konstanten; einen Regler nur, wenn er schnell und sauber geht
