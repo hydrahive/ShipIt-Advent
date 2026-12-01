@@ -1139,3 +1139,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Weißes Origami-Papierboot mit rotem Wimpel als gemeinsames Dorf-/Kugelmodell einsetzen.
 - **Ergebnis:** Scharf gefaltete Papierlagen, dunklere Überlappungen, roter Wimpel und maßstabsgefilterte Papierfasern im bisherigen Batch; moveBoat bytegleich. Build und E2E grün, 0 Konsolen-, Seiten- und HTTP-Fehler.
 - **Belege:** src/world/paperBoat.ts; src/world/ambientMotion.ts; _work/papierschiff/{build.log,e2e.log}
+
+### 165 · 2026-12-02 00:58 CET · X1: Papierboot auf NVIDIA/Vulkan abgenommen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Playwright, ANGLE/Vulkan (NVIDIA GeForce RTX 5060 Ti), Pillow, openai/gpt-5
+- **Prompt/Auftrag:** Is this recognizable as a white origami paper boat with a small red pennant? Rate 1–10
+- **Ergebnis:** Wörtliches GPT-5-Urteil: „9“. A/B von 8ce2f31 zu 9ae1681: Dorf 236→236, Kugel 220→220, Hütte 228→228 Draw Calls. Gleiche Bootsposition, Rotation und Kamera; Startlast 1,59. Der WebGL-Kontext des Kandidaten wurde nach Startverlust wiederhergestellt, bevor Bilder und Messdaten erfasst wurden. Kein neuer Build.
+- **Belege:** _work/papierschiff/gpu/{dorf-nachher,kugel-nachher,boot-ausschnitt}.png, messung.json, lauf-final.log, bewertung.txt; _work/papierschiff/e2e.log (vorhanden)
