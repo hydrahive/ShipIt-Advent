@@ -141,3 +141,10 @@ Verworfene bzw. fehlgeschlagene Versuche (Prompts wörtlich):
 - **Prompt/Auftrag:** prompts/059-audio-dorf-klar.md
 - **Ergebnis:** Vor Änderung bei .82/962,35 Hz in Musik, SFX und Ambiente jeweils −12,19 dB bei 2 kHz, −25,18 dB bei 4 kHz, −38,70 dB bei 8 kHz (bezogen auf 250 Hz). Neuer Außenbus nur für Desk-/Hütten-Schichten, auch im Crossfade. Rückflug setzt beim Öffnen ab dem inneren Endwert die Außenmusik wieder ein. Keine Änderungen an desk.ts.
 - **Belege:** shipitgithub/_work/audio-dorf-klar/offline-before.log; src/audio/{graph,index}.ts
+
+### 020 · 2026-12-01 17:44 CET · Glasdurchtritt: synthetischer Druckstoß mit Resonanzen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Web Audio
+- **Prompt/Auftrag:** prompts/059-audio-dorf-klar.md
+- **Ergebnis:** whoosh bleibt die Schnittstelle. Tiefer Druckimpuls mit fallendem Luftrauschen trifft auf kurze, nicht harmonische Glas-Körpermoden. Keine Datei und kein Download.
+- **Belege:** src/audio/sfx.ts
