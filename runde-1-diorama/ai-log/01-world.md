@@ -92,3 +92,45 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 017 · T5 W3 W4 W5; Etappen 3b49e2e, 6ebc7a5, db0f1a4, a262d59, 7ee2e8d; Sichtkorrektur in diesem Commit
 - **Ergebnis:** Branch-Build grün; 45 World-Ansichten bei drei Qualitätsstufen, maximal 270 Draw Calls (Low 130), max. vier Punktlichter in der Szene bzw. eins je Raum. Nur für die Integrationsprobe Main 3e71a45 in ignorierten Arbeitsordner exportiert und World-Dateien darüber kopiert: unveränderter E2E und Variante mit Werkstatt, Kapelle und Strg erfolgreich. Gameplay-Snapshot verwendet bei Aktivitäten weiterhin Graybox-Props und platziert drei sprechende Figuren draußen. setFire/setTreeLights/setActiveRoom, Prop-Wechsel und Innen-NPC-Hooks bleiben zur Übergabe. Die Lead-Testseite 18104 wurde nicht verändert; eigene Vorschau auf 18207. Keine fremden Assets.
 - **Belege:** npm run typecheck && npm run build; _work/world/017/{renderer-info.json,capture.log,integration-build.log,integration-e2e.log,integration-extra.log}; http://127.0.0.1:18207/_work/world/ansichten.html
+
+### 014 · 2026-12-01 02:15 CET · Realismus: Auftragsbeginn und Geometrievertrag
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 026: Fotorealistische Schneekugel, R1/R2/R5/R9
+- **Ergebnis:** Stil-Bibel und Architektur geprüft. Expliziter Auftrag main @ e2daf6f hat Vorrang vor c11e9d9 im älteren Briefing. Keine Installation; vorhandene node_modules nur verlinkt. Recherche-Dossier beim Start noch nicht vorhanden.
+- **Belege:** Worktree _wt/r1-realismus-kugel; git worktree list.
+
+### 015 · 2026-12-01 02:16 CET · Realismus: Tragendes Kugelsegment
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 026 / R1 · geschlossene Kugelkappe bis an die Schneeverwehungen
+- **Ergebnis:** Terrain-Rand aus Kugelradius und Drift-Höhe berechnet und als gemeinsame Kante mit dem geschlossenen Kugelsegment verbunden. Ein Mesh mit dreidimensionalen Schnee-, Erd- und Felsbändern ersetzt die dünne Zylinderkante. Spiel- und Layout-Koordinaten unverändert.
+- **Belege:** src/world/foundation.ts; src/world/village.ts:29–63; npm run typecheck.
+
+### 016 · 2026-12-01 02:17 CET · Realismus: Gedrechselter Kragen und graviertes Messing
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, google/gemini-3-pro-image-preview, Pillow, Three.js
+- **Prompt/Auftrag:** 026 / R1 R2 · Nussholz-PBR, sphärischer Sitz, gravierte Titelplakette
+- **Ergebnis:** LatheGeometry mit gerundetem Lackprofil und negativer Kugelmulde, Messingkante und gebogener Plakette mit Canvas-Albedo/Bump. KI-Albedo gedreht, Normal/Roughness aus lokaler Luminanz abgeleitet; drei WebP-Maps registriert.
+- **Belege:** src/world/{desk,walnut}.ts; public/textures/realismus/walnut-*.webp; ai-log/assets.jsonl; Rohbild _work/assets/realismus/walnut.jpeg.
+
+### 017 · 2026-12-01 02:18 CET · Realismus: Flüssigkeitsglas und HDR-Reflexionen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js PMREM
+- **Prompt/Auftrag:** 026 / R2 R5 · klare Flüssigkeit, Fresnel, Reflexe, AgX
+- **Ergebnis:** Ein transmissives Material mit Glas-Fresnel (IOR 1,5), effektiver kurzer Brechungsstrecke und schwacher blaugrüner Absorption statt zwei verschachtelter transmissiver Meshes (Three.js sähe die innere Schicht im Transmission-Target nicht). HDR-Studie mit Fensterscheiben, Lampe, Kerze und weichem Bounce; keine Fremdaufnahme. Low und Innenkamera fahren ohne Transmissionspass.
+- **Belege:** src/world/{globe,studyEnvironment}.ts; src/core/app.ts Renderer/Umgebung; npm run typecheck.
+
+### 018 · 2026-12-01 02:22 CET · Realismus: Kontaktschatten, Schreibtisch und Luftperspektive
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, google/gemini-3-pro-image-preview, ffmpeg
+- **Prompt/Auftrag:** 026 / R2 R5 · Materialdetails und atmosphärische Staffelung
+- **Ergebnis:** Analytische Kontakt-AO im opaken Material unter Sockel und Requisiten; PBR-Holzdielen, Stoffrelief und glasierte Keramik. Lichter mit quadratischem Falloff in skalierten Dorfeinheiten. Generierter Dämmerungsblick statt Papierfenster. Höhenabhängiger Dunst nur auf dem Dorf. Die erste Sichtprüfung zeigte zu wenig Glasreflexion und einen scheinbaren Spalt; stärkerer Fresnel-Reflex und kürzerer Brechungsweg am Sockel. Typfehler der Texturfarbraum-Signatur aus der Vorstufe korrigiert.
+- **Belege:** src/world/{desk,walnut,globe,foundation,villageAtmosphere}.ts; public/textures/realismus/window-winter.webp; CREDITS.md.
+
+### 019 · 2026-12-01 02:27 CET · Realismus: Abnahme am Produktionsbuild und Bildvergleich
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright/Chromium, tsc, Vite, analyze_image (Gemini 2.5 Flash)
+- **Prompt/Auftrag:** 026 / R1 R2 R5 R9 · vor/nach, Schreibtisch/Kugel/Einflug/Dorf, Renderbudget und E2E
+- **Ergebnis:** Geometrieprobe: gemeinsame Terrain-/Kappenkante ohne Abweichung, Sockeleinlass 13 % des Durchmessers. E2E im relativen Produktiv-Unterpfad grün, auch Hoch-Variante; max. 198 Draw Calls, 2.065.357 B. Vision: Kugel frontal 3→6/10, unten 5/10, Tisch 5→5/10, Dorf 2 (Lead)→3/10, Nikolaus 2/10 ohne Baseline; R9 nicht erreicht. Dossier A @ 96c70c0 nach Veröffentlichung geprüft: 1/3/4/5/6/9 umgesetzt oder angepasst, 2 verworfen zugunsten 3, 7/10 zurückgestellt, 8 parallel FX. Keine fremden Dateien installiert.
+- **Belege:** _work/realismus/kugel/{abnahme.md,capture.log,e2e.log,e2e-high.log,*.png}; Vorschau 18227/kugel/ (18104 bereits belegt).
