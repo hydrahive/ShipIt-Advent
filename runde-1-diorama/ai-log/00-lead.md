@@ -383,3 +383,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Belege:** `_work/assets/realismus-probe/nikolaus-3d-{0,1,2}.png`, `nikolaus-referenz.json` (Kennzahlen), Probe-Ausgabe `Dreiecke 19985 Fehler 0`
 - **Entscheidung/Notiz:** Die Kette **Bild (gemini-3-pro-image, A-Pose, neutraler Grund) → image_to_3d (good, 20k Dreiecke)** wird Standard für alle Figuren
   (Nikolaus, 4 Rentiere, Bäckerin, Elf, 2 Kinder, Schneemann, 3 Sänger, Dorfbewohner). Häuser bleiben prozedural mit PBR-Texturen (Draw Calls, Kollision).
+
+### 026 · 2026-12-01 02:20 CET · Auftrag 027 an schneekugel-world (Realismus-Figuren)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** `ask_agent`
+- **Prompt/Auftrag:** wörtlich in `prompts/027-realismus-figuren.md`
+- **Ergebnis:** alle Figuren per Bild → 3D, prozedurale Vertex-Animation
+- **Entscheidung/Notiz:** an `schneekugel-world` (kennt die Figuren-Schnittstellen). Die Datei-Grenze zu `schneekugel-realismus` (Kugel und Schreibtisch) ist im Briefing festgelegt.
