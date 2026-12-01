@@ -124,19 +124,47 @@ export function bindFigureMotion(model: T.Group, profile: Profile) {
               + .15 * cos(dot(v, vec3(258., -70., 231.)));
           }\n${shaderInfo.fragmentShader}`.replace('#include <normal_fragment_maps>', `
           #include <normal_fragment_maps>
-          // Warm red textile only: preserve the sculpted face, beard and boots.
+          // Selektive Masken in linearem Albedo: warme Haut, neutrales Bartweiß,
+          // plus Ruhekoordinaten, damit keine weißen Ärmel als Bart behandelt werden.
+          vec3 tone = diffuseColor.rgb;
+          float head = smoothstep(1.19, 1.34, vClothRest.y) * smoothstep(.015, .105, vClothRest.z);
+          float hands = smoothstep(.38, .52, abs(vClothRest.x)) * smoothstep(.58, .71, vClothRest.y)
+            * (1.0 - smoothstep(1.01, 1.14, vClothRest.y));
+          float skin = max(head, hands) * smoothstep(.07,.17,tone.r-tone.b)
+            * smoothstep(.085,.20,tone.g) * (1.0-smoothstep(.15,.26,tone.r-tone.g));
+          float beard = head * (1.0-smoothstep(1.48,1.56,vClothRest.y))
+            * smoothstep(.22,.52,tone.b) * (1.0-smoothstep(.13,.25,tone.r-tone.b));
           float wool = smoothstep(.058, .23, diffuseColor.r - 1.65 * diffuseColor.g)
             * (1.0 - smoothstep(.14, .23, diffuseColor.g));
-          float height = clothHeight(vClothRest);
+          vec3 rest = vClothRest;
+          float pores = sin(dot(rest,vec3(1071.,731.,569.))) * sin(dot(rest,vec3(-913.,533.,811.)));
+          float strands = sin(rest.x * 880.0 + rest.z * 425.0 + 1.9*sin(rest.y*53.0)
+            + 2.2*sin(rest.x*31.0-rest.z*33.0)) * (.68 + .32*sin(rest.y*94.0));
+          float height = clothHeight(rest);
           float footprint = max(length(dFdx(vClothRest)), length(dFdy(vClothRest)));
           float bandLimit = 1.0 - smoothstep(.003, .012, footprint);
           vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition);
           vec3 tangentX = cross(dy, normal), tangentY = cross(normal, dx);
           float determinant = dot(dx, tangentX);
-          vec3 relief = sign(determinant) * (dFdx(height) * tangentX + dFdy(height) * tangentY);
-          normal = normalize(max(abs(determinant), 1e-8) * normal - relief * (.0011 * bandLimit * wool));
-          diffuseColor.rgb *= 1.0 + wool * bandLimit * height * .16;
-        `);
+          float detailX = dFdx(height)*wool*.0011 + dFdx(pores)*skin*.00014 + dFdx(strands)*beard*.00032;
+          float detailY = dFdy(height)*wool*.0011 + dFdy(pores)*skin*.00014 + dFdy(strands)*beard*.00032;
+          vec3 relief = sign(determinant) * (detailX * tangentX + detailY * tangentY);
+          normal = normalize(max(abs(determinant), 1e-8) * normal - relief * bandLimit);
+          diffuseColor.rgb *= 1.0 + bandLimit * (wool * height * .16 + skin * pores * .025 + beard * strands * .075);
+        `)
+          .replace('#include <lights_physical_fragment>', `
+            #include <lights_physical_fragment>
+            material.roughness = mix(material.roughness, .51, skin * .8);
+            material.roughness = mix(material.roughness, .76, beard * .85);
+          `).replace('#include <lights_fragment_end>', `
+            #include <lights_fragment_end>
+            float faceEdge = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 2.0);
+            // Approximate diffuse wrap without creating a light or a second pass.
+            reflectedLight.indirectDiffuse += skin * faceEdge * diffuseColor.rgb * vec3(.115, .040, .023);
+            vec3 fibre = normalize(dFdy(-vViewPosition) * dFdx(vClothRest.y) - dFdx(-vViewPosition) * dFdy(vClothRest.y) + vec3(1e-6));
+            reflectedLight.indirectSpecular += vec3(.024,.022,.020) * beard * faceEdge
+              * (1.0 - abs(dot(fibre, normalize(vViewPosition))));
+          `);
       }
       if (normal) shaderInfo.vertexShader = shaderInfo.vertexShader.replace('#include <beginnormal_vertex>', /* glsl */`
 #include <beginnormal_vertex>

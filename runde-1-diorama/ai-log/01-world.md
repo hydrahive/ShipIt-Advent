@@ -431,3 +431,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 038 · Nachweis für R9 (Teil Nikolaus), 901d62f, f5dc4de, 6d49a53, ffe3b4f
 - **Ergebnis:** Nahaufnahme in unveränderter Third-Person-Wohnstube: Basis 4/10, Filter/PBR 4/10, Wollrelief mit Kontaktschatten 6/10, zusätzlicher Sheen 4/10 (verworfen). Keine dritte Variante. Dossier B Nr. 2–4 umgesetzt, Nr. 8 offen. Typcheck/Build grün; NPC Exit 0; E2E Timeout beim Landen, FX Timeout beim Abklingen des Feuerwerks, mehrere Teststarts wegen Last ≥ 12 ausgelassen. FX-Messmatrix Mittel: 162/165/98/23/116/125 Calls; dist 16.517.172 Byte. Eigener Preview-Prozess per PID beendet.
 - **Belege:** _work/realismus/figuren-look/{Vorher,Material,Wollrelief,Sheen,Nachher}-Nikolaus-nah.png; {npc-letzter,e2e-erster-lauf,fx-final,nachher}.log
+
+### 063 · 2026-12-01 04:53 CET · Realismus: Start 040 und Nahaufnahme als Basis
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, GPT-4o, Gemini
+- **Prompt/Auftrag:** 040 · 3877f47, gleiche Third-Person-Kamera in der Wohnstube
+- **Ergebnis:** GPT-4o Echtzeitmaßstab 4/10, Gemini Fotomaßstab 6/10; keine neue Geometrie oder Fremdtextur.
+- **Belege:** _work/realismus/nikolaus-fein/Vorher-Nikolaus-nah.png
+
+### 064 · 2026-12-01 04:53 CET · Realismus: Hautporen und Bartsträhnen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js GLSL
+- **Prompt/Auftrag:** 040 Schritt 1
+- **Ergebnis:** Hautton- und Bartmasken aus Modellraum und Albedo; gekacheltes Mikrorelief, materialabhängige Roughness, subtiler warmer Hautsaum und fasergerichteter Bartreflex. Keine weiteren Draw Calls.
+- **Belege:** src/world/figure-motion.ts, Haut-Nikolaus-nah.png
