@@ -1998,3 +1998,24 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - 065B ist inhaltlich fertig. Der Fix wird nach dem Sammellauf 101 in `r1/dorf-gesamt` übernommen; die Bilder prüft der Trailer-Lauf mit.
   - Kielwasser bzw. größere Flügel: nur wenn Zeit bleibt, nicht im Plan
+
+### 104 · 2026-12-01 19:36 CET · Trailer-Werkzeug: Timeout, Code fertig, Probe-Screenshots gut
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung e281cc8b (schneekugel-engine): „Timeout nach 1800s“
+- **Ergebnis:**
+  - Commits auf `r1/engine/trailer` (Basis `r1/huette-r3-gesamt`):
+    - `4b2da91` Parameter `--dauer` (Assert 20–30 s), `--flags`, `--nur-screenshots`
+    - `2248d67` acht Einstellungen auf feste Spieltakte
+    - `104d688` Musik auf Schnitt und Länge
+    - `94490b2` `media-verify` für R2
+    - `c3e557f` Schlitten auf den Waldring
+  - **Beide Schnittfolgen** im Skript: Posen mit `liveFlags.cabin` (Hütte) bzw. ohne (Schreibtisch)
+  - Probelauf (geteilte Sperre, `cabin:0`, transition/filmlook/dorfLook/kugelLeben an): `_work/trailer-r2/probe/`, 3× 1920×1080, Capture OK, Preview beendet
+  - **Lead-Einzelbewertung** gpt-5 „promo screenshot“:
+    - Schreibtisch **9/10** („clean composition and mood“, keine UI)
+    - Glasdurchtritt **8/10** („cinematic … only cinematic black bars“)
+    - Dorf bei Nacht **8/10** („minor aliasing, cropped star bottom-right“)
+- **Entscheidung/Notiz:**
+  - Werkzeug abgenommen. Der volle Trailer wird nach den Merges (Dorf gesamt, Kugelschnee, Feuer) mit den endgültigen Flags gerendert, Mi ca. 13:15 laut Endabnahme-Plan, plus eine Vorschau heute Nacht.
+  - Merge `r1/engine/trailer` nach main zusammen mit dem Dorf-Merge (gleiche Basis wie die Hütte, keine `src`-Überschneidung)
+  - In `media/` liegt noch der alte 60-s-Trailer (`trailer.mp4`, 14 MB) aus Runde 1; der neue wird `trailer.mp4`, der alte `trailer-lang.mp4`
