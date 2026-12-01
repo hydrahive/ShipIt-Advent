@@ -11,6 +11,12 @@ Automatisch erzeugt aus `ai-log/assets.jsonl` (`scripts/credits.py`). Jede Datei
 | `media/screenshot-3-finale.png` | Playwright / Chromium / In-Game WebGL | eigene Erzeugung aus Spielinhalten | Eigenes Rendering (Medienpaket 043) | `defa94bc22d5` |
 | `media/trailer.mp4` | Playwright / Chromium + FFmpeg / In-Game WebGL; Musik Lyria | eigene Erzeugung aus Spielinhalten und registrierten Musikspuren | Eigenes Rendering (Medienpaket 043) | `5c1522ab7682` |
 
+## Great Vibes, The Great Vibes Pro Project Authors, https://github.com/googlefonts/great-vibes
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/fonts/great-vibes-latin-400.woff2` | npm pack @fontsource/great-vibes@5.3.0 (Datei latin-400.woff2) / kein Modell | SIL Open Font License 1.1 (public/fonts/GreatVibes-OFL.txt) | Great Vibes, The Great Vibes Pro Project Authors, https://github.com/googlefonts/great-vibes (via Fontsource) | `c59dc73d29da` |
+
 ## KI-generiert
 
 | Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
@@ -194,6 +200,12 @@ Automatisch erzeugt aus `ai-log/assets.jsonl` (`scripts/credits.py`). Jede Datei
 |---|---|---|---|---|
 | `public/textures/innen/stein-roughness.webp` | Pillow / lokale Ableitung | Eigene Erzeugung, keine Fremdaufnahme | KI-generiert; stein-Albedo; roughness; nahtlos via seamless.py | `b68612f51fa8` |
 
+## Wettbewerbs-Infografik
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/brand/shipit-adventure.png` | Pillow: Beschnitt und Alpha-Maske / kein Modell | Wettbewerbslogo des Veranstalters; projektbezogene Verwendung laut Auftrag 046, keine allgemeine Lizenz angegeben | Wettbewerbs-Infografik (docs/wettbewerb-aufgabe1.png) | `3cfacd87b560` |
+
 ## gemeinfrei
 
 | Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
@@ -202,3 +214,4 @@ Automatisch erzeugt aus `ai-log/assets.jsonl` (`scripts/credits.py`). Jede Datei
 | `src/audio/scores/kling-gloeckchen.ts` | Web Audio / TypeScript / OpenAI ChatGPT | Public Domain (Melodie), Arrangement eigene Erzeugung | gemeinfrei (Kling, Glöckchen, Volksweise, 19. Jh.) | `ba5ce3006413` |
 | `src/audio/scores/o-tannenbaum.ts` | Web Audio / TypeScript / OpenAI ChatGPT | Public Domain (Melodie), Arrangement eigene Erzeugung | gemeinfrei (O Tannenbaum, Volksweise (Text: Ernst Anschütz), 1824) | `9483c4bbf183` |
 | `src/audio/scores/stille-nacht.ts` | Web Audio / TypeScript / OpenAI ChatGPT | Public Domain (Melodie), Arrangement eigene Erzeugung | gemeinfrei (Stille Nacht, Franz Xaver Gruber, 1818) | `a002ad902555` |
+

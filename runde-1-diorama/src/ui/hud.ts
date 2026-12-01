@@ -16,9 +16,7 @@ export function createHud(parent: HTMLElement, camera: PerspectiveCamera, action
     const b = append('button', id, into, label); b.type = 'button'; b.onclick = action; return b;
   };
   const desk = append('section', 'desk-menu');
-  append('p', 'desk-kicker', desk, '✧  Eine Weihnachtsminiatur  ✧');
   append('h1', 'game-title', desk, 'Die Schneekugel');
-  append('p', 'desk-subtitle', desk, 'Ein kleines Dorf. Ein großes Weihnachtsfest.');
   button(desk, 'start', 'Start', actions.start);
   button(desk, 'shake', 'Schütteln', actions.shake);
   const music = button(desk, 'music', 'Musik: an', actions.music);
@@ -26,6 +24,16 @@ export function createHud(parent: HTMLElement, camera: PerspectiveCamera, action
   const quality = document.createElement('select'); quality.id = 'quality'; qualityLabel.append(quality);
   for (const [value, label] of [['low', 'Niedrig'], ['medium', 'Mittel'], ['high', 'Hoch']]) quality.add(new Option(label, value));
   quality.value = 'medium'; quality.onchange = () => actions.quality(quality.value as Quality);
+
+  const card = append('div', 'christmas-card');
+  card.setAttribute('aria-hidden', 'true');
+  const greeting = append('p', 'card-greeting', card, 'Wir wünschen eine frohe Weihnachtszeit');
+  const signature = append('p', 'card-signature', card, 'Till und Hydra');
+  greeting.className = signature.className = 'card-lettering';
+  const logo = append('img', 'card-brand', card);
+  logo.src = `${import.meta.env.BASE_URL}brand/shipit-adventure.png`;
+  logo.alt = 'Ship It Adventure';
+  logo.width = 837; logo.height = 121;
 
   const game = append('section', 'game-hud');
   const counters = append('div', 'counters', game);
@@ -82,6 +90,8 @@ export function createHud(parent: HTMLElement, camera: PerspectiveCamera, action
       flashAnimation = flash.animate([{ opacity: 0 }, { opacity: 0.85, offset: 0.19 }, { opacity: 0 }], ms);
     },
     show(mode) {
+      card.dataset.visible = String(mode === 'desk');
+      card.setAttribute('aria-hidden', String(mode !== 'desk'));
       desk.hidden = mode !== 'desk'; game.hidden = mode !== 'game'; pause.hidden = mode !== 'pause';
       if (mode === 'desk') { clearTimeout(toastTimer); toast.hidden = true; }
     },

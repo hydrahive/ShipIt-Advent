@@ -21,3 +21,5 @@ node tests/tools/media-verify.mjs
 | 00:49 | Finale und Abspann |
 
 Musik: die vier bereits registrierten Lyria-Spieltracks `desk`, `village`, `sleigh` und `finale` (siehe `CREDITS.md`).
+
+Die Schreibtisch-PNG enthält den Weihnachtsgruß und das Wettbewerbssiegel, aber nicht die Startmenü-Steuerung. Die Trailer-Rohframes lesen absichtlich nur den WebGL-Canvas; der Trailer behält seinen separaten FFmpeg-Titel und Abspann. Die kommittierten Medien bleiben die v1-Vorschau.
