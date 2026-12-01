@@ -494,3 +494,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 041 Schritt 4
 - **Ergebnis:** Bäckerei, Werkstatt und Kapelle nutzen dieselben Holz-, Putz- und Paneel-Sätze mit eigenen Tönungen. Möbel und Interaktionsgeometrie unverändert.
 - **Belege:** src/world/interiors.ts
+
+### 072 · 2026-12-01 05:30 CET · Realismus: Innenraumabnahme und Bildvergleich
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, GPT-4o, Gemini 2.5 Flash
+- **Prompt/Auftrag:** 041 · 52f4f31, 6ef2dbe, 2e86216, 82d6c8e
+- **Ergebnis:** R3 Innenräume vollständig im Spiel nachgewiesen. GPT-4o im Bildvergleich 4→4, Gemini 3→4; GPT-4o-Ziel offen. Typcheck/Build grün, e2e/npc/fx und später gameplay-m2 unter Lastgrenze mit Exit 0. Wohnstube 16/31/37, Bäckerei Mittel 26, dist 10511021 Byte. Kamin und Baum über das Gameplay aktiviert, Lichtpfade durch Qualitätswechsel geprüft. Server 18258 per PID beendet; Port frei, Lead-Port 18104 unberührt.
+- **Belege:** _work/realismus/innen/{raum,e2e,npc,fx,gameplay-m2-final}.log, bildanalyse.txt, {Vorher,Endstand}-Nikolaus-nah.png, Endstand-Wohnstube.png
