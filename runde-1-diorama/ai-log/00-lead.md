@@ -498,3 +498,29 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Die Bildanalyse wertet bei 2×2-Kachelung auch Wiederholung als „Naht“, deshalb zählt für die Kanten die Pixel-Messung.
   - Für Etappe 3: Texturen mit Welt-UV in passender Größe und mit Normal-Map nutzen, Wiederholung per Detail-Variation (zweite Kachelgröße bzw. Rauschen) brechen.
+
+### 032 · 2026-12-01 03:15 CET · Merge Figuren 027, neuer Nikolaus v2, Feedback N8 aufgenommen
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, `generate_image` (google/gemini-3-pro-image), `image_to_3d` (ComfyUI good), `analyze_image`, `tests/tools/glb-probe.mjs`
+- **Prompt/Auftrag:** Rückmeldung 23151b8f (world, „unvollständig“: R4/R9 ❌) und Auftraggeber N8
+- **Ergebnis:**
+  - Merge `r1/realismus/figuren` (`11587b9`): Nikolaus, Werkstattgehilfe, Kind B und Rentier (Gespann ×4) als Meshopt-GLBs mit Vertex-Animation.
+    Bäckerin, Schneemann, Sängerin und Dorfbewohner bleiben Ersatzfiguren (Rekonstruktionen fragmentiert, 3 Eingabe-Varianten getestet).
+  - Testlauf nach dem Merge (`_work/qa/m2-figuren/run.log`): e2e, gameplay-m2, npc und fx grün. Draw Calls:
+    - Schreibtisch 54/126/127
+    - Dorf 68/104/104
+    - Schlitten 91/120/116
+    - Finale 92/128/128
+
+    audio rot an meiner eigenen Prüfung „2× M“ (Tastendruck unter Last verschluckt) → Test wartet jetzt auf jeden Schalterwechsel.
+  - Nikolaus-Analyse:
+    - Die Bildanalyse vermutete, die Figur schwebe. **Gemessen: minY = 0 = Boden**, der Befund ist widerlegt.
+    - Ursache der 4/10: v1-Modell (Sack im Referenzbild angeklebt, Hände verschmiert) und flaches Licht
+  - **Nikolaus v2:** neue Referenz ohne Sack (Prompt `prompts/032-figuren-v2-nikolaus.txt`), zwei Rekonstruktionen parallel:
+    - Turnaround mit 3 Views → nur **2 005 Dreiecke** (vollständig, aber grob) → verworfen
+    - **Nur Front → 29 774 Dreiecke, 217 KB**: Front 4–5/10, Rückseite **8/10** → übernommen als `public/models/santa.glb` (registriert, sha `fc250d6e…`)
+    - `models.ts`: Sack-Abtrennung (nur für v1) entfernt
+  - **Feedback N8 → Liste F1–F6** in `docs/STATUS.md`
+- **Entscheidung/Notiz:**
+  - Serverlast bis 31 durch parallele Browser-Tests der Spezialisten. Zwei Lead-Läufe wurden abgebrochen. Abnahme-Läufe nur bei Last < 12.
+  - Mehrfach-Views beim Bild → 3D (Turnaround-Schnitt) haben hier die Geometrie massiv vereinfacht → für Figuren nur Frontansicht verwenden.

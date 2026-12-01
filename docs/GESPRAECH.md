@@ -103,3 +103,18 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
   - Die Glaskugel ist unten leer, das Dorf schwebt als flache Scheibe darin.
   - Ziel: Schneekugel-Design auf Maximum, realistische Figuren.
 - Medien-Modelle (Bild, 3D, Musik) werden jetzt gezielt eingesetzt. Recherche zu Physik, Design und Verhalten wird gestartet.
+
+### A7 (Fortsetzung, 01:30–03:15) · Lead-Agent (Zusammenfassung)
+- Merges: Gameplay M2, NPC, FX, Audio-Realismus (Lyria), Kugel Etappe 1 (3 → 6/10), Recherche A, Figuren (Bild → 3D).
+- Lead-Fixes: Q dreifach, doppelte Fußspuren, Draw Calls am Schreibtisch 315 → 123, Taste M vor Klick, instabile Schüttel-Feder.
+
+---
+
+## N8 · 2026-12-01 ~03:14 CET · Auftraggeber
+> in dem stand eben haben die rentiere nur einseitig textur die müsste noch auf die andere seite gesetzt werden, bein fligen wäre maussteuerung hoch runter landen und so besser
+> es ist extrem nebelig eventuell fogging oder überblendungen ?
+> ansonnsten schon ein guter weg, mache weiter, recherchiere und fixe ich muss schlafen.
+> die beinbewegungen könnten besser sein bei rentier und npc, und die arme sind bei dem nikolaus unbeweglich nach links und rechts ausgestreckt.
+
+### A8 · Lead-Agent (Zusammenfassung, wird fortgeschrieben)
+- Feedback als Auftragsliste F1–F6 in `runde-1-diorama/docs/STATUS.md` aufgenommen, Arbeit läuft über Nacht weiter (Recherche + Fixes).

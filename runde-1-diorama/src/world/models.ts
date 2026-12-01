@@ -4,7 +4,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 type ModelSpec = { height: number; yaw?: number; centerX?: number; centerZ?: number; separateSantaSack?: boolean; largestComponent?: boolean };
 const specs = {
-  santa: { height: 1.8, centerZ: .19, separateSantaSack: true },
+  santa: { height: 1.8 }, // Lead #032: Modell v2 (nikolaus-front, 29 774 Dreiecke, ohne Sack); Sack-Abtrennung galt nur für v1
   elf: { height: 1.62 },
   'child-b': { height: 1.38 },
   reindeer: { height: 2.46, yaw: -Math.PI / 2, largestComponent: true },
