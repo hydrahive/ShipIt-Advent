@@ -958,3 +958,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Hütte R3 Gesamt: Technik
 - **Ergebnis:** E2E prüfte vor dem Fix ausschließlich Hover-Parallaxe. Mit cabin:1 jetzt Drag/Yaw; die Ladegrenze bleibt unverändert. Separate Debug-Performancewerte für PMREM und ersten Schattenframe.
 - **Belege:** src/core/app.ts, tests/e2e.mjs.
+
+### 139 · 2026-12-01 18:30 CET · Realismus: Abnahme Hütte R3 Gesamt
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Hütte R3 Gesamt: Technik
+- **Ergebnis:** 0 LINKFAIL/0 Konsolenfehler mit und ohne Flag. GPU mit Flag 80,0/85,7/78,2 FPS bei Last 31,07; ohne 121,4/129,5/132,5 bei 21,39. cabin/e2e ohne Flag/fx grün, e2e mit Flag erreicht Einflug und Dorf, scheitert am Zeitlimit im Schlitten-Steigflug. PMREM und erster Schattenframe gemessen; kein isolierter 2048-Nachweis. Totale vor/nach 238 Calls, PIL RGB-Differenz im Mittel < .00013/255; visuell gleich.
+- **Belege:** _work/huette-r3/technik/{final-gpu-cabin.log,final-gpu-desk.log,e2e.log,e2e-cabin.log,cabin.log,fx.log,Paar-Totale.png}.
