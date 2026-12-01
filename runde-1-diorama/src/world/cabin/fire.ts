@@ -21,7 +21,7 @@ export function fireVisual(root:T.Group) {
         float g=max(tongue(p,.01,4.4),max(tongue(p+vec2(.13,.02),.01,5.8)*.89,tongue(p,.16,3.8)*.86));
         g*=smoothstep(.0,.08,p.y)*(1.-smoothstep(.78,1.,p.y));
         vec3 col=mix(vec3(.69,.024,.004),vec3(1.7,.35,.052),smoothstep(.05,.70,g));
-        col=mix(col,vec3(3.5,2.3,.91),smoothstep(.84,.995,g));
+        col=mix(col,vec3(12.,10.4,8.0),smoothstep(.90,.995,g));
         gl_FragColor=vec4(col,smoothstep(.03,.64,g)*intensity);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

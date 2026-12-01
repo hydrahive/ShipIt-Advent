@@ -806,3 +806,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 055a
 - **Ergebnis:** Vorhandenes Lampenpunktlicht abgeschwächt, Spot ohne Schattenpass aus demselben Schirm zum Tisch.
 - **Belege:** lights.ts; kein neuer Draw-Pass.
+
+### 117 · 2026-12-01 17:35 CET · Realismus: Spitzlichter auf sichtbaren Emittenten
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** HDR nur im kompakten Feuerkern, Kerzenkern und Leuchtmittel; globales Exposure und Bloom unverändert.
+- **Belege:** fire.ts und lights.ts; Produktionsbuild erfolgreich.

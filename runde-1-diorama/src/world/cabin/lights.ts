@@ -92,6 +92,10 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
     }
   }
   setQuality(quality);
+  const candleCore = fixtures.core.material;
+  if (candleCore instanceof T.MeshBasicMaterial) candleCore.color.setRGB(3.8,3.05,1.9);
+  const bulbMaterial=fixtures.bulb.material;
+  if (bulbMaterial instanceof T.MeshBasicMaterial) bulbMaterial.color.setRGB(2.4,1.8,.93);
   const updateFire=fireVisual(root);
   let shadowTick=-1, lastOff=-100;
   const rng=seed(9102), n=24, pos=new Float32Array(n*3);
