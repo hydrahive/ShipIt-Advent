@@ -570,3 +570,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 047 · Abschluss; c577126, d80ebd7, 96f5bb4, 42c7a8d
 - **Ergebnis:** Drei GLBs ausgeliefert (Schlitten 5/10, Reh 6/10, Rodelkind 9/10). Pferd (4/10), Korbfrau (3/10) und Holzsammler (4/10) auch nach einzigem Neuversuch sichtbar fragmentiert; keine Roh-Rekonstruktion veröffentlicht. Maximal zwei gleichzeitige Jobs, keine Statusabfragen. Loaderprobe für alle ausgelieferten GLBs: Boden y=0, je ein Draw Call; Reh mit Fell-UV und aktivem Trabprofil. Typcheck/Build grün, dist 11.064.102 Byte. Kein Einbau; G3 nicht abgenommen. Eigener Vite per PID und Probe-Server sauber beendet.
 - **Belege:** _work/assets-welt/{runtime.log,horse-sleigh-0.png,deer-doe-0.png,child-sled-alt-0.png,horse-alt-0.png,villager-b-alt-0.png,villager-c-alt-0.png}; modelLife-Übergabe in models.ts (worldLifeModels)
+
+### 083 · 2026-12-01 14:21 CET · Realismus: Hügel, Terrassen und Aussicht
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 045b
+- **Ergebnis:** Gelände steigt außerhalb des Kerns in Stufen zu Aussicht, Nordschulter und Osthang an, fällt vor der Glaswand ab; Grundhöhe und Kollisionsmodell bleiben gekoppelt.
+- **Belege:** src/world/outerTerrain.ts; Schritt 1 Typecheck.

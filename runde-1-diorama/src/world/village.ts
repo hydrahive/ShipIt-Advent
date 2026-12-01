@@ -1,3 +1,4 @@
+import { outerTerrain } from './outerTerrain';
 import { snowTracks } from './snowTracks';
 import { snowRelief } from './snowRelief';
 import * as T from 'three';
@@ -22,13 +23,13 @@ export function groundHeight(x: number, z: number) {
   const d = Math.hypot(x - SLED_HILL.x, z - SLED_HILL.z) / SLED_HILL.radius;
   const hill = Math.max(0, 1 - d * d) ** 2 * SLED_HILL.height;
   const drift = Math.min(1, Math.max(0, (r - (WALK_RADIUS - 6)) / 5)) * (0.25 + 0.19 * Math.sin(x * 0.3 + z * 0.25));
-  return hill + drift;
+  return hill + drift + outerTerrain(x, z);
 }
 
 function terrain(root: T.Group) {
-  // Preserve the village-core tessellation; the empty apron does not need it.
+  // Denser outer rings follow terraces and stream banks without changing the core.
   const coreRadius = Math.min(GROUND_RADIUS, 55), coreRings = Math.ceil(coreRadius / 1.22);
-  const edgeRings = Math.ceil((GROUND_RADIUS - coreRadius) / 4);
+  const edgeRings = Math.ceil((GROUND_RADIUS - coreRadius) / 1.55);
   const rings = coreRings + edgeRings, slices = 96;
   const positions = [0, 0, 0], indices: number[] = [];
   const colors: number[] = [], uv = [0, 0];

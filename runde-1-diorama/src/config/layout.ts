@@ -64,3 +64,16 @@ export const DESK_CAMERA = {
   target: { x: 0, y: 0, z: 0 },
   fov: 35,
 } as const;
+
+// Außenweiler und Aussicht; unverändert davon getrennt bleibt der Quest-Kern.
+export const OVERLOOK = { x: -79, z: 46 } as const;
+export const HAMLETS = [
+  { id: 'muehle', name: 'Bachmühle', x: -63, z: -13, size: 1.15, style: 'mill' },
+  { id: 'forsthuette', name: 'Forsthütte', x: -78, z: 16, size: .82, style: 'wood' },
+  { id: 'hanghof', name: 'Hanghof', x: -83, z: 30, size: 1.14, style: 'farm' },
+  { id: 'hangscheune', name: 'Hangscheune', x: -93, z: 18, size: .94, style: 'barn' },
+  { id: 'osthof', name: 'Osthof', x: 69, z: 34, size: 1.13, style: 'farm' },
+  { id: 'ostscheune', name: 'Ostscheune', x: 80, z: 46, size: .99, style: 'barn' },
+  { id: 'ostkate', name: 'Ostkate', x: 76, z: 21, size: .86, style: 'wood' },
+  { id: 'talhaus', name: 'Talhaus', x: 47, z: 63, size: 1.02, style: 'farm' },
+] as const;
