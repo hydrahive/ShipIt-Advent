@@ -1555,3 +1555,104 @@ Format und Regeln: `ai-log/README.md`.
   - Der Vorschlag des Nutzers (mehr Wald, Hügel) ist die richtige Lösung, kein Optik-Fix am Glas nötig
   - **Vergabe nach dem Merge der Tannen** (Basis `spruce`), an world bzw. den ersten freien Spezialisten. Zurzeit laufen 5 von 5 Aufträgen.
   - Priorität vor D5 (Figurenlicht): Die Kugel ist der erste Eindruck und betrifft Schreibtisch, Hütte und Dorf
+
+### 084 · 2026-12-01 18:10 CET · Merges Audio 059 und Tannen 057; Hütte R3 gesamt; 064 Kugel rund, 063 D5, Hütten-Technik vergeben
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldungen ea3c9567 (audio), b5376eb9 (realismus), 8e55cdca (world)
+- **Ergebnis:**
+  - **Audio 059 ✅:**
+    - Befund per Offline-Render bestätigt: Im Dorf lagen Musik, SFX und Ambiente bei −25 dB bei 4 kHz, jetzt 0 dB. Nur die Außenmusik bleibt bei 962 Hz.
+    - Neuer `whoosh` als Druckstoß
+    - audio-ingame, e2e und gameplay-m2 grün
+    - **Gemergt** `20370cc`
+  - **Tannen 057 ✅:**
+    - fx grün, der `fxInfo`-Fehler kam nicht wieder (Lastartefakt)
+    - **Gemergt** `9315991`
+    - Lead-Lauf auf main bei Last ca. 20: **e2e OK, gameplay-m2 OK, sleigh OK**, jeweils 0 Fehler (`_work/lead-tests/*-084.log`)
+    - Build grün
+  - **Hütte Licht-Nachtrag:**
+    - `bc1f50c` Mond 2048, `84cc69d` kalter Bodenreflex
+    - Kamin aus: Blau 44 %, Schwarz 41 %
+    - Fensterkreuz weiter nicht eindeutig
+    - **2 LINKFAIL** (Ordinal 107/108, Muster wie 054), e2e mit `cabin:1` im Timeout (erster Frame 9,6 s)
+  - **Hütte Material R3:**
+    - 8 Commits (`b75323c` … `e6d646a`), Totale 233, cabin grün
+    - gpt-4o bevorzugt R3 beide Male, Sonnet wählt beide Male links (Positionsbias, ohne Aussage)
+  - `r1/huette-r3-gesamt` = Licht R3 + Material R3 + main, konfliktfrei (`336c1a4`)
+  - Vergeben:
+    - **064 Kugel rund** → world (80f2f0ec)
+    - **063 D5 Figurenlicht** → npc (b05a80fb)
+    - **Hütten-Technik** (LINKFAIL, e2e mit Flag) → realismus auf `r1/huette-r3-gesamt` (2712a711)
+- **Entscheidung/Notiz:**
+  - Das Fensterkreuz schließe ich für Phase 1 ab, keine weitere Optikrunde. Die Technik hat Vorrang.
+  - Kritik Hütte R3 erst nach grüner Technik, auf dem Gesamtstand
+  - Worktrees von Tannen und Audio entfernt
+
+### 085 · 2026-12-01 18:19 CET · Linse und Filmlook: Einzelbewertung statt Paarvergleich; gemeinsame Testsperre
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 670c3c2f (schneekugel-fx)
+- **Ergebnis:**
+  - Linse:
+    - `60a3a21` Farbsaum als Randring und Dither, `92fb2fb` Sichtfeld am Ort
+    - Hütten-Totale 231
+    - GPU A/B Hütte p95 11,4 → 12,1 ms (+0,7) bei Last ca. 16, 0 LINKFAIL
+    - e2e rot: `flightMs` 4 533 bei Flag aus, Soll 3 500 ± 500
+  - Filmlook (`539c624` … `d65545d`):
+    - p95 Schreibtisch **+4,2 ms**, Dorf und Finale +0,3
+    - Korn auch verstärkt kaum sichtbar
+    - gpt-4o „Gleich“
+  - **Lead-Prüfung Linse:**
+    - Paarvergleich gpt-5: in beiden Reihenfolgen „B“, also Positionsbias, ohne Aussage
+    - **Einzelbewertung** (gleiche Frage, je Bild): Glasdurchtritt ohne Linse **3/10** („cheap wipe“), mit Linse **8/10** („purposeful pass through glass“); Anflug 6/6 („village inside the globe a bit soft“)
+  - Lead-e2e auf dem Linsen-Branch bei Last 31: `page.goto`-Timeout nach 10 s, schon vor dem Flug
+  - **Ursachenvermutung `flightMs`:** `app.ts:197` begrenzt `dt` auf 0,05 s. Unter Last läuft die Spielzeit langsamer als die Wanduhr, also kein Codefehler bei Flag aus (der Code-Pfad ist `LEGACY_SECONDS = 3.5`).
+- **Entscheidung/Notiz:**
+  - **Gemeinsame Testsperre** `tests/tools/mit-sperre.sh` (`flock` auf `/tmp/shipit-browser-test.lock`, `480cb53`) und Skill **`shipit-testlauf`**: Alle Browser- und GPU-Läufe laufen nacheinander, A/B in derselben Sperre, keine feste Lastgrenze mehr
+  - Ursache der Dauerlast 20–35: 4–5 Spezialisten mit gleichzeitigen Chromium-GPU-Läufen
+  - Die laufenden Aufträge (engine, world, npc, realismus) kennen die Sperre noch nicht; ab ihren nächsten Aufträgen Pflicht
+  - Folgeauftrag 85187667 an fx: Schärfe innen, Suiten und GPU unter Sperre; Filmlook-Kosten am Schreibtisch eingrenzen, Korn notfalls streichen
+  - **Regel für Bildurteile:** Wählt ein Modell bei vertauschten Seiten beide Male dieselbe Seite, gilt die Einzelbewertung
+
+### 086 · 2026-12-01 18:22 CET · D5 Figurenlicht: „Loop erkannt“, Arbeit aber committet; Lead-Bewertung; Nacharbeit draußen
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung b05a80fb (schneekugel-npc): „Loop erkannt“
+- **Ergebnis:**
+  - Ursache des Abbruchs: Eigene Warteschleife auf Last < 16 (`suites.sh`), der Agent fragte wiederholt dasselbe ab
+  - **Arbeit vollständig committet:**
+    - `080fb5f` Diagnose: Nikolaus-IBL 0,80 umgeht die globale 0,30, dazu Blick-Rim
+    - `4d3b662` Mond und Kaminglut
+    - `d1456a7` Stoff matt
+    - `f8c263c` Kontaktschatten
+  - GPU A/B (`gpu-0/1.log`): 0 LINKFAIL, 0 Fehler; Dorf p95 13,4 → 10,1 ms; `npc.mjs` OK
+  - Lead hat den hängenden Runner (PID 3176331, Kind 3178988) und den Preview (PID 3170453, cwd Worktree npc) per PID beendet
+  - **Lead-Einzelbewertung gpt-5:**
+    - Nikolaus innen: Licht 4 → 5, Stoff 5 → 6, Erdung 6 → 6
+    - Dorf, motiviertes Licht: 2 → 3. „figures are evenly front-lit by an unmotivated camera-facing light“
+  - Folgeauftrag d228d06a: Ursache des Frontlichts draußen, Fix, Suiten unter Sperre, mit Skill `shipit-testlauf`
+- **Entscheidung/Notiz:**
+  - Innen nehme ich an; draußen fehlt die Hauptwirkung
+  - Lehre: Eigene Lastwarteschleifen der Agenten führen zum Loop-Abbruch → Testsperre (#085) ersetzt sie
+
+### 087 · 2026-12-01 18:25 CET · D1/D3: Laternen angenommen, Schnee zu grau → Nacharbeit
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung c60e134c (schneekugel-engine, 062)
+- **Ergebnis:**
+  - Commits: `4435472` D1, `cfc149d` D3, `ed118b6` Werkzeuge, `f13c585` Protokoll
+  - Glanz- bzw. Kachelursache belegt:
+    - `village.ts:101–106`: verdichteter Schnee blau, Rauheit 0,41
+    - `village.ts:72`: feste UV
+    - `dorfPbr.ts:11`: RepeatWrapping
+    - `snowTracks.ts:31–35`: Doppelspur
+  - Draw Calls: Dorf 151 → 153, Hütte 231
+  - fog-ab: 0 Stufen; gameplay-m2 und npc grün
+  - e2e: erster Frame 10,7 s bei Last 14, fx ohne OK, sleigh nicht gelaufen
+  - `addGlow(pos, tint, radius)` für D4
+- **Lead-Einzelbewertung gpt-5:**
+  - Schnee aus 3 („plastic-shiny ice“), D1 an 4 („uniformly smooth“)
+  - Ausschnitt: D1 „grey/dull“, alt „powder/ripple texture with good depth“
+  - PIL unteres Drittel: RGB 114/131/163 → 103/115/134, std L 34 → 21
+  - Gesamtbild mit D3: Laternen 7, Film 5 gegenüber 4
+- **Entscheidung/Notiz:**
+  - **D3 angenommen**
+  - D1: Mattigkeit richtig, aber Helligkeit und Struktur gingen mit verloren
+  - Folgeauftrag 0e84aa26: Albedo hell, alte Normalstärke ohne Kachelung, eventuell Sparkle. Abnahme per Einzelbewertung ≥ 6 und PIL (Mittel ≥ 110, std ≥ 28); Suiten und GPU unter Sperre.
