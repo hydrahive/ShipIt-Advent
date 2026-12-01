@@ -25,7 +25,7 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
   root.add(moon, moon.target);
   // Diffuse bounce from the lit wooden reveal and floor. Direct moon still
   // traverses the actual aperture and its opaque timber cross.
-  const moonBounce = new T.PointLight(0x8dbdff,3.8*DESK_SCALE**2,4.4*DESK_SCALE,2);
+  const moonBounce = new T.PointLight(0x8dbdff,1.42*DESK_SCALE**2,4.4*DESK_SCALE,2);
   moonBounce.position.set(windowPose.x+.48,1.57,windowPose.z+.74);
   root.add(moonBounce);
   Object.assign(moon.shadow.camera,{ left:-1.10*DESK_SCALE,right:1.10*DESK_SCALE,
@@ -35,6 +35,20 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
   string.position.copy(treePose).y=1.04; string.name='cabin-string-bounce'; root.add(string);
   const mantel = new T.PointLight(0xffc28a,.038*DESK_SCALE**2,.72*DESK_SCALE,2);
   mantel.name='cabin-garland-bounce'; mantel.position.set(firePose.x,.98,firePose.z+.28);root.add(mantel);
+  // The three striped rectangles are the knitted stocking cuffs, not lights.
+  // Suppress their grazing sheen and the cool diffuse hotspot on the cuff bands
+  // without affecting the armchair or changing the room builder's geometry.
+  const textile = root.getObjectByName('cabin-textiles');
+  if (textile instanceof T.Mesh) {
+    const {position,color}=textile.geometry.attributes;
+    for(let i=0;i<position.count;i++) {
+      if(Math.abs(position.getX(i)-firePose.x)<.45 && position.getY(i)>.73 &&
+        position.getY(i)<.82 && position.getZ(i)<-.26 && position.getZ(i)>-.43) {
+        color.setXYZ(i,color.getX(i)*.67,color.getY(i)*.48,color.getZ(i)*.34);
+      }
+    }
+    color.needsUpdate=true;
+  }
   fixtures.spark.distance=.37*DESK_SCALE;
   const lamps=[fire,fixtures.spark,fixtures.warm];
   for(const light of lamps){ light.shadow.camera.near=.04*DESK_SCALE; light.shadow.camera.far=light===fire?1.55*DESK_SCALE:.75*DESK_SCALE; }

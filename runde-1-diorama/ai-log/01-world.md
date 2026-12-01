@@ -778,3 +778,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 055a
 - **Ergebnis:** Rauere Tischplatte mit geringerer Umgebungs- und Spiegelkomponente, lokale Lichtreflexe bleiben.
 - **Belege:** lights.ts, keine Änderungen an desk.ts.
+
+### 113 · 2026-12-01 17:35 CET · Realismus: Rechtecke unter dem Sims
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Die verdächtigen drei Formen entsprechen Lage und Lamellen der drei Strumpfbündchen, ohne eigene Emission. Vertices in diesem kleinen Bereich warm abgetönt; Raum-Builder bleibt unangetastet.
+- **Belege:** lights.ts; genaue visuelle Verifikation ausstehend.
