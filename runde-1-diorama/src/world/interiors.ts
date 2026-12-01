@@ -1,3 +1,4 @@
+import { FEATURES } from '../config/features';
 import * as T from 'three';
 import type { Built, Quality } from '../core/types';
 import { INTERIOR_Y, INTERIORS } from '../config/layout';
@@ -58,7 +59,7 @@ function roomShell(id: RoomId, wall: number, trim: number, colliders: NonNullabl
   solid.add(cylinder(.045, .045, h - lightY), wood, 0, (h + lightY) * .5, .15);
   solid.add(cylinder(.26, .44, .22, 8), brass, 0, lightY, .15);
   glow.add(ball(.21).scale(1.45, .45, 1.45), 0xffca80, 0, lightY - .1, .15);
-  const point = new T.PointLight(0xffbf89, id === 'chapel' ? 48 : id === 'livingroom' ? 12 : 34, 15, 2);
+  const point = new T.PointLight(0xffbf89, id === 'chapel' ? 48 : id === 'livingroom' ? (FEATURES.dorfLook ? 6 : 12) : 34, 15, 2);
   point.position.set(0, lightY - .26, .15); root.add(point);
   glow.finish(root, new T.MeshBasicMaterial({ vertexColors: true }));
   {
@@ -373,10 +374,21 @@ export function buildInteriors(q: Quality): Built & { controls: InteriorControls
   };
   bakery(rooms.bakery);
   const { fireMesh, candleMesh, fireMaterial, hearth, hearthGlow, glowMaterial } = livingroom(rooms.livingroom);
+  let fireOn = false;
   const syncFireLight = () => {
+    if (FEATURES.dorfLook) {
+      // Die ausgeschaltete Interaktion lässt nur Restglut, keine Flammen oder Kamingeräusche.
+      fireMesh.visible = true; hearth.visible = true; hearth.castShadow = false;
+      hearthGlow.visible = fireOn && q !== 'high';
+      fireMesh.scale.y = fireOn ? 1 : .40;
+      fireMaterial.emissiveIntensity = fireOn ? .75 : .38;
+      hearth.intensity = fireOn ? 32 : 19;
+      return;
+    }
     hearth.visible = fireMesh.visible && q === 'high';
     hearthGlow.visible = fireMesh.visible && q !== 'high';
   };
+  syncFireLight();
   workshop(rooms.workshop); chapel(rooms.chapel);
   Object.values(rooms).forEach(room => {
     const furniture=room.solid.finish(room.root);
@@ -385,7 +397,7 @@ export function buildInteriors(q: Quality): Built & { controls: InteriorControls
   });
   return { root, colliders, anchors,
     controls: {
-      setFire(on) { fireMesh.visible = on; syncFireLight(); },
+      setFire(on) { fireOn = on; fireMesh.visible = on; syncFireLight(); },
       setQuality(next) { q = next; syncFireLight(); },
       setTreeLights(on) { candleMesh.visible = on; },
       setActiveRoom(id) { for (const [name, room] of Object.entries(rooms)) room.root.visible = id === null || id === name; },
@@ -393,7 +405,11 @@ export function buildInteriors(q: Quality): Built & { controls: InteriorControls
     update(_dt, t) {
       if (!fireMesh.visible || !rooms.livingroom.root.visible) return;
       const flicker=.86 + .091*Math.sin(t*12.7) + .059*Math.sin(t*21.3);
-      hearth.intensity=25*flicker;
+      if (FEATURES.dorfLook && !fireOn) {
+        hearth.intensity = 19 + 1.5 * Math.sin(t * 3.4);
+        return;
+      }
+      hearth.intensity=(FEATURES.dorfLook ? 36 : 25)*flicker;
       glowMaterial.uniforms.flicker.value=flicker;
       fireMaterial.emissiveIntensity = .75 + Math.sin(t * 15) * .13 + Math.sin(t * 8.3) * .12;
       fireMesh.scale.y = .95 + Math.sin(t * 11.2) * .07;

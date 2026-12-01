@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { FEATURES } from '../config/features';
 
 type Profile = 'human' | 'santa' | 'deer' | 'snow' | 'resident' | 'quadruped';
 const shader = /* glsl */`
@@ -125,7 +126,7 @@ export function bindFigureMotion(model: T.Group, profile: Profile) {
   const look = new T.Vector2();
   const rim = new T.Vector3(.088,.13,.205);
   function patch(mat: T.Material, normal: boolean, fur = false) {
-    mat.customProgramCacheKey = () => `figure-look-${profile}-${normal}-${fur}`;
+    mat.customProgramCacheKey = () => `figure-look-${profile}-${normal}-${fur}-${FEATURES.dorfLook}`;
     mat.onBeforeCompile = shaderInfo => {
       shaderInfo.uniforms.figureMotion = { value: motion };
       shaderInfo.uniforms.figureGesture = { value: gesture };
@@ -145,7 +146,7 @@ export function bindFigureMotion(model: T.Group, profile: Profile) {
             diffuseColor *= mix(texture2D(map, vMapUv), texture2D(map, vFurUV), vFurMix);
           `);
       }
-      if (normal) {
+      if (normal && !FEATURES.dorfLook) {
         shaderInfo.uniforms.figureRim = { value: rim };
         shaderInfo.fragmentShader = `uniform vec3 figureRim;\n${shaderInfo.fragmentShader}`
           .replace('#include <opaque_fragment>', `

@@ -1,3 +1,4 @@
+import { FEATURES } from '../config/features';
 import * as T from 'three';
 import { registerFigureContact } from './figure-contact';
 import { addReflectedFurUV } from './reindeer-uv';
@@ -134,7 +135,7 @@ function prepareMaterial(material: T.Material, id: WorldModel) {
     map.needsUpdate = true;
   }
   material.roughness = id === 'reindeer' || id === 'snowman' ? .69 : id === 'santa' ? .59 : .65;
-  material.envMapIntensity = id === 'santa' ? .80 : .65;
+  material.envMapIntensity = FEATURES.dorfLook ? (id === 'snowman' ? .29 : .24) : id === 'santa' ? .80 : .65;
 }
 
 function load(id: WorldModel): Promise<void> {

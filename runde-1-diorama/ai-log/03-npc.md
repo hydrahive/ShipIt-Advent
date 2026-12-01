@@ -57,3 +57,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/063-dorf-d5-figurenlicht.md
 - **Ergebnis:** Nikolaus-IBL 0,80 umgeht die globale 0,30. Kamera-Gegenprobe: nur die warme Deckenlampe (12) ist als direktes Licht aktiv, das Entfernen der Figuren-IBL lässt den Mantel deutlich einbrechen. Der blickabhängige Shader-Rim ist eine zusätzliche, nicht ortsgebundene Quelle; der Kamin ist vor Interaktion unsichtbar.
 - **Belege:** _work/dorf/d5/diagnose.log und diagnose-*.png; models.ts:136–137,173–179; figure-motion.ts:149–155,227–228; interiors.ts:56–62,196,377; app.ts:164
+
+### 009 · 2026-12-01 18:13 CET · fix(r1): Figuren mit Mond und Kaminglut motivieren
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/063-dorf-d5-figurenlicht.md
+- **Ergebnis:** Flag aus behält den Bestand. Flag an dämpft die Figuren-IBL, entfernt den Blick-Rim und nutzt draußen den existierenden Mond, drinnen die vorhandene lokale Kaminquelle mit sichtbarer Restglut. Kein zusätzlicher Laternen- oder Schattenpass.
+- **Belege:** npm run typecheck; src/world/{figure-motion,models,interiors}.ts
