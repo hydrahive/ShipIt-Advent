@@ -2167,3 +2167,29 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Der Nikolaus bleibt beim aktuellen Modell. Mit 6/4/7 ist er von hinten (Spielperspektive) schon das beste verfügbare.
   - **Lehre:** `image_to_3d` mit `views` vor dem Einsatz immer mit glb-probe prüfen; die Dreieckszahl im JSON ist ein Frühindikator (2k gegen 30k)
+
+### 113 · 2026-12-01 20:18 CET · Vorschau-Trailer: 2 Blocker (Hütten-Totale schwarz, schwarzes Rechteck im Finale) → engine
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 25034083 (schneekugel-engine)
+- **Ergebnis:**
+  - Vorschau `_work/trailer-vorschau/` (main `88ccdb9`, Kandidaten-Flags, exklusive Sperre, Last 12,95)
+    - `media-verify` grün: 25,000 s, H.264 1920×1080 30 fps, AAC 44,1 kHz Stereo, 5,2 MB
+  - Einzelbilder gpt-5:
+
+    | Shot | Note |
+    |---|---|
+    | Totale | **3** (schwarz) |
+    | Kamin | 7 |
+    | Fenster | 5 |
+    | Schütteln | 8 |
+    | Einflug | 8 |
+    | Dorfplatz | 7 |
+    | Schlitten | 7 |
+    | Finale | **1** (schwarzes Rechteck) |
+
+  - Rohbildmessung: Shot 1 **90/90** schwarz, Shot 2 **36/90**, Rest 0
+  - Lead-Bildanalyse Finale: „solid black block ~85–90 % height, full width, hard edges, stair-step cutouts; bottom band shows overlay text ‚KI-generiert mit HydraHive‘“ → Verdacht DOM-Overlay bzw. Letterbox-Uniform
+  - Folgeauftrag 2cbf5320 an engine: Ursachen beider Blocker, Spielfehler ja/nein, neuer Lauf mit Schwarzmessung und Einzelbildern, Spiel-Screenshot aus dem Finale
+- **Entscheidung/Notiz:**
+  - **Wichtigste Frage:** Sieht ein Spieler mit `filmlook:1` bzw. `cabin:1` im Finale ein schwarzes Rechteck oder beim Start der Hütte Schwarz? Wenn ja, ist es ein Blocker für das jeweilige Flag.
+  - Die übrigen Mängel (Strumpf, Fensterbäume, Geschirr) sind Feinschliff nach dem Freeze, keine Blocker
