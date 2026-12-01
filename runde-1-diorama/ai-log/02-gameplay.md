@@ -413,3 +413,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 071: Starttexturen
 - **Ergebnis:** Hinter den gerundeten, quer aufeinanderstoßenden Blockbohlen sitzen zwei gewebefarbene Fugenstücke im bestehenden Chinking-Batch. Kein zusätzlicher Draw Call, kein Eingriff in die Fensteröffnung.
 - **Belege:** Quelle: room.ts; Build grün. Bildanalyse sah Stamm, aber einen blauen Rand an der Bodenecke.
+
+### 060 · 2026-12-02 00:25 CET · GPU-Kaltstart als Regression abgesichert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 071: Starttexturen
+- **Ergebnis:** Playwright verzögert lokale Hüttenmaps und prüft beim ersten Frame tatsächliche Bereitschaft, GPU-Backend, Startzeit und Draw Calls. PIL vergleicht dieselben drei Perspektiven gegen den Stand nach einem Rundflug.
+- **Belege:** Erster Fixstand: 5647 ms, 0 fehlende Maps und Pixeldifferenzen 1,95 / 6,00 / 2,93. cabin und e2e grün; finale Eck-Geometrie separat prüfen.
