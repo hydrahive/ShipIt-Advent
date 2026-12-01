@@ -246,3 +246,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 054: Hütten-Technik
 - **Ergebnis:** GPU-Trace: Ordinal 103 cabin-timber und 104 forest-instances. Mond-Priming, PMREM beim ShadowMap-Render lösen und PMREM später backen helfen nicht. Hüttenlicht-Shadowkameras lassen nun nur die vorgesehenen Raumblocker zu; der Farbdurchlauf und der Dorfmond bleiben unverändert.
 - **Belege:** gpu-layer.log: RTX/Vulkan, 0 LINKFAIL, Mittel 114,7/116,3/115,0 FPS.
+
+### 036 · 2026-12-01 17:14 CET · Draw-Call-Budget im festen K1-Bild abgesichert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 054: Hütten-Technik
+- **Ergebnis:** Ziel bereits durch die Schattendomänen erreicht, kein zusätzliches Geometrie-Batching nötig. Kamerawerkzeug bricht bei mehr als 240 Draw Calls in k1-totale ab.
+- **Belege:** Mittel vorher/nachher: Totale 262/231, Kamin 158/127, Fenster 75/44, Kamin aus 118/118.

@@ -83,6 +83,7 @@ try {
     await page.screenshot({ path: file, scale: 'css' });
     metrics[name] = await page.evaluate(() => window.__SHIPIT__.info().render.calls);
     assert.ok(metrics[name] > 0 && metrics[name] < 300);
+    if (cabinOn && name === 'k1-totale') assert.ok(metrics[name] <= 240, `K12-Totale: ${metrics[name]} Draw Calls (Budget 240)`);
     console.log(`${file}: ${metrics[name]} Draw Calls`);
   }
   if (cabinShots) {
