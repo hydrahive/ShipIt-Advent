@@ -121,6 +121,39 @@ try {
     } };
     requestAnimationFrame(step);
   }));
+  if (process.argv.includes('--flight')) {
+    await page.selectOption('#quality', 'medium');
+    const result = await page.evaluate(async () => {
+      const d = window.__SHIPIT__;
+      const frames = [];
+      for (let k = 0; k < 4; k++) {
+        if (d.state() !== 'desk') throw new Error('Nicht am Schreibtisch');
+        d.go('flyin');
+        const trip = await new Promise(resolve => {
+          const rows = [];
+          let last = 0;
+          const step = now => {
+            if (d.state() !== 'flyin') { resolve(rows); return; }
+            if (last) rows.push([now - last, d.info().render.calls]);
+            last = now;
+            requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+        if (k > 0) frames.push(...trip); // erste Fahrt: Shader-Warmup
+        if (!d.go('pause') || !d.go('flyout')) throw new Error('Rückflug nicht gestartet');
+        await new Promise(resolve => {
+          const step = () => { if (d.state() === 'desk') resolve(); else requestAnimationFrame(step); };
+          requestAnimationFrame(step);
+        });
+      }
+      const ms = frames.map(r => r[0]).sort((a,b) => a-b);
+      return { samples: ms.length, p95ms: ms[Math.floor(.95 * (ms.length - 1))],
+        maxCalls: Math.max(...frames.map(r => r[1])) };
+    });
+    console.log('Flug Mittel', JSON.stringify(result));
+    if (!result.samples || !Number.isFinite(result.p95ms) || errors.length) process.exitCode = 1;
+  } else {
   // The normal state machine rejects desk → village and finale → desk.
   // Use the real path and verify each station before measuring it.
   const stations = [
@@ -149,6 +182,7 @@ try {
       rows.push({ level, name, fps: +r.fps.toFixed(1), p95ms: +r.p95.toFixed(1) });
       console.log(`${name.padEnd(13)} ${level.padEnd(6)} ${r.fps.toFixed(1)} FPS · p95 ${r.p95.toFixed(1)} ms`);
     }
+  }
   }
   if (capture) await page.evaluate(() => Promise.all(window.__gpuCapturePending));
   console.log('Konsolen-/Seitenfehler:', errors.length);

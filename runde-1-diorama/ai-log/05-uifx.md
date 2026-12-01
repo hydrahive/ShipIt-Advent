@@ -185,3 +185,82 @@ Format und Regeln: `ai-log/README.md`.
 >    - Der Text "Till und Hydra" wirkt etwas weniger elegant, eventuell durch die Positionierung oder Schriftwahl.
 >
 > Insgesamt: Note **8/10**. Das Design ist stimmig, es gibt jedoch noch kleine Anpassungen, um es noch edler wirken zu lassen.
+
+### 025 · 2026-12-01 17:43 CET · 058: Fahrkurve an die Glaswand gebunden
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Linse: langsam anfahren, am Glas verzögern, in beide Richtungen.
+- **Ergebnis:** Schnittpunkt der Kamerabahn mit der Kugel; zwei Hermite-Segmente mit gleicher reduzierter Geschwindigkeit am Glas. Flag aus erhält Altverhalten; auf Niedrig bleibt ein kurzer gedämpfter Blitz. Audio-API nutzt bestehenden whoosh; Tiefpass der Fahrt öffnet am Ziel.
+- **Belege:** src/gameplay/desk.ts; src/config/features.ts; Tests erst unter Lastgrenze
+
+### 026 · 2026-12-01 17:44 CET · Schärfezug und Farbsaum im Finish-Pass
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Projizierter Kugelradius, Unschärfe außen und Brechung am Glas.
+- **Ergebnis:** Acht Taps nur in der unscharfen Zone, Wölbung/Farbsaum innerhalb derselben Passkette. Projektion und Audio bleiben maßstabsunabhängig. Keine zusätzlichen Targets/Assets.
+- **Belege:** src/fx/finish.ts
+
+### 027 · 2026-12-01 17:45 CET · Zeitbasierte Flugbilder und GPU-Messpfad
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Vergleich am gleichen geometrischen Punkt, Hin-/Rückflug und p95 erfassen.
+- **Ergebnis:** Zeitbasierter manueller Takt bis zum normierten Radius; Debug liefert Shader-Aktivierung. GPU-Modus misst drei gewärmte Fahrten. E2E akzeptiert beide konfigurierten Dauern; Niedrig prüft weiterhin den DOM-Blitz.
+- **Belege:** tests/tools/{r9-shots,fps-gpu}.mjs; tests/e2e.mjs; Syntax geprüft
+
+### 028 · 2026-12-01 17:47 CET · Vorschau-URL der vorhandenen OFL-Schrift korrigiert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Geerbte Build-Warnung beim Flugtest beseitigen.
+- **Ergebnis:** Keine neue Schrift: relativer Vite-Quellpfad zeigte nicht auf die vorhandene Datei in public/fonts. Public-URL wird mit Vite-base aufgelöst.
+- **Belege:** src/ui/hud.css; voriger Build in _work/uebergang/first.log
+
+### 029 · 2026-12-01 17:49 CET · 058: Schreibtischfahrt geprüft, übrige Abnahme ausstehend
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; GPT-4o
+- **Prompt/Auftrag:** Fahrt und Bildwirkung verifizieren; GPU und Suiten nur unter Lastgrenze.
+- **Ergebnis:** Bei Last 11,21 Build und Schreibtisch mit Linse geprüft: 249/195/194 Draw Calls, je ein whoosh pro Richtung, 0,00 % Weiß am Glas (RGB >235). Last danach über 12; Vergleichsbilder, Suiten und GPU-Nachweis nicht vollständig. Letzte Last 15.46. Flag bleibt aus.
+- **Belege:** _work/uebergang/{first.log,desk-on/messung.json,abnahme.sh}
+
+> GPT-4o, einzelne Sichtprüfung von `desk-on/einflug-2.png` (kein Paarvergleich): Ja, der Glasdurchtritt in diesem Bild wirkt filmisch, da er dem Bild eine bemerkenswerte Tiefe und eine atmosphärische Wirkung verleiht. Eine Wölbung und leichte Farbsaumeffekte sind erkennbar, aber sie stören nicht, sondern tragen zur surrealen Darstellung bei.
+
+### 030 · 2026-12-01 17:55 CET · 058: Farbsaum auf den Rand beschränkt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Lead-Sichtprüfung: Regenbogenstreifen im Schnee und Banding reduzieren.
+- **Ergebnis:** Farbversatz von .005 auf .00135 reduziert, schmaler peripherer Ring mit Ausblendung in weißen Lichtern. Neutrales Dither nur im Blur-Zweig; Brechung unverändert.
+- **Belege:** src/fx/finish.ts
+
+### 031 · 2026-12-01 18:01 CET · Optik und Sichtfeld wieder an den Flugort gebunden
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Hütten-Anflug überschritt im ersten Vergleich den 300er-Grenzwert.
+- **Ergebnis:** Near/Far/FOV und Zielblende folgen derselben Ortskurve wie im Altflug. In der Hütte keine zusätzliche Zielverschiebung für die Sitzkamera. Diagnose gibt auch bei fehlgeschlagenem Draw-Budget den konkreten Messwert aus.
+- **Belege:** _work/uebergang/nach-feedback/cabin-1-transition-1.log; desk.ts
+
+### 032 · 2026-12-01 18:11 CET · 058: A/B-Abnahme mit Lastvorbehalt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; GPT-4o
+- **Prompt/Auftrag:** Flugvergleich, Hüttentotale, Gegenprobe und Vulkan-A/B messen.
+- **Ergebnis:** Hütten-Totale 231; im Anflug Schreibtisch 249/249 und Hütte 294/294. Vulkan p95 11,4→12,1 ms (+0,7) bei Startlast 16,22/15,72; max. 356/356 Draw Calls, keine Linkfehler. Hütte: Besser B bzw. Gleich nach Wechsel. Flag bleibt aus.
+- **Belege:** _work/uebergang/nach-feedback/{abnahme.log,final,bewertung.md,gpu-0.log,gpu-1.log}
+
+### 033 · 2026-12-01 18:14 CET · 058: Suiten-Nachlauf unter Last dokumentiert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright
+- **Prompt/Auftrag:** Regressionssuiten bei Startlast unter 16 nachholen.
+- **Ergebnis:** Sleigh Exit 0 bei Startlast 13,74 (Ende 33,40); E2E Exit 1 bei Startlast 13,82 (Ende 20,88), Blitz vorhanden aber rAF-Flugdauer 4533 ms bei Flag aus. Rest nicht gestartet, Last über 16. Kein Freigabebeleg.
+- **Belege:** _work/uebergang/nach-feedback/final/{suiten.log,suiten-retry.log,e2e.log,retry-sleigh.log}
+
+### 034 · 2026-12-01 18:20 CET · Miniatur im Linsen-Anflug scharf halten
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Schärfezug nur außerhalb der projizierten Kugel.
+- **Ergebnis:** Blur weich erst jenseits der konservativ gepolsterten Silhouette, einschließlich seitlich versetzter Kameras.
+- **Belege:** src/fx/finish.ts
+
+### 035 · 2026-12-01 18:34 CET · Linse: sechs Suiten und GPU-Paar unter Sperre
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; GPT-5
+- **Prompt/Auftrag:** Technikabnahme nach Main-Merge und Einzelbild des neuen Anflugs.
+- **Ergebnis:** Sechs Suiten Exit 0; E2E Flag aus 3550 ms. Der Flug erhält realDt, nicht den gekappten dt. RTX 5060 Ti: 10,5→9,3 ms p95, Startlast 16,94→10,26, 0 LINKFAIL. Hüttenflug hat Überlappung von Zimmer, Dorf, Schatten und Glastranmission; 356→357 ist ein Szenenmaximum, kein zusätzlicher Finish-Pass. GPT-5: „6/10. Die Miniatur trennt sich dank starkem Bokeh gut vom Hintergrund, aber ihre eigenen Details wirken weich und leicht verwaschen statt knackscharf.“
+- **Belege:** _work/uebergang/sperre/{run.log,e2e.log,gpu-0.log,gpu-1.log,anflug/einflug-1.png}
