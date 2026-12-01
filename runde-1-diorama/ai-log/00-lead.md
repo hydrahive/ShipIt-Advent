@@ -2494,3 +2494,12 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - `7ba2106` (Eckfugen in room.ts) wird nicht mitgenommen: room.ts gehört gerade realismus (072b, GPU), und Fugen-Fixes ohne GPU-Abnahme hatten N34 verursacht.
   - Bildtests vergleichen künftig per Kachel-Maximum, nicht per Mittelwert über das ganze Bild.
+
+### 134 · 2026-12-02 00:47 CET · X1 Papierschiff: Timeout, Rest kleiner nachvergeben
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung a8d0ccfe (schneekugel-world): Timeout 1800 s
+- **Ergebnis:**
+  - Vorhandene Arbeit geprüft: `9ae1681` auf `r1/world/papierschiff` (paperBoat.ts +53, ambientMotion.ts, assets.jsonl, Log), Worktree sauber, e2e grün (`_work/papierschiff/e2e.log`)
+  - Die Bildaufnahme `bilder.mjs` lief unter SwiftShader. Der Lead-Versuch mit Vulkan (`bilder-gpu.mjs`) scheiterte: `kugel` calls 0, state desk.
+  - Rest-Auftrag 39dba7f8 → world: nur GPU-Bildbeleg, Bewertung, Draw Calls; kein Umbau
+- **Entscheidung/Notiz:** Nicht neu beauftragt, sondern nur den Rest (Lehre: abgebrochene Aufträge zuerst auf Ergebnisse prüfen).
