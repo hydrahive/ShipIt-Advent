@@ -189,3 +189,13 @@ Format und Regeln: `ai-log/README.md`.
   - `tsc --noEmit` grün
 - **Entscheidung/Notiz:** Zunächst nur 3 Spezialisten. NPC und UI/FX übernimmt in M1 die Engine (Graybox-Sprechblasen/HUD), QA prüft der Lead selbst.
   Weitere Rollen (npc, uifx, qa, media) folgen nach dem Durchstich. So gibt es weniger Schnittstellenkonflikte in der frühen Phase.
+
+### 014 · 2026-12-01 01:35 CET · Aufträge 014–016 vergeben (parallel)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** `ask_agent` (Hintergrund, parallel)
+- **Prompt/Auftrag:** Briefings wörtlich:
+  `prompts/014-engine-durchstich.md` → schneekugel-engine,
+  `prompts/015-world-schreibtisch-dorf.md` → schneekugel-world,
+  `prompts/016-audio-engine.md` → schneekugel-audio
+- **Ergebnis:** drei unabhängige Branches (`r1/gameplay/durchstich`, `r1/world/optik`, `r1/audio/engine`) mit getrennten Ordnern (`core+gameplay+ui` / `world` / `audio`)
+- **Belege:** Briefing-Dateien in diesem Commit, Rückmeldungen folgen als Einträge 015 ff.
