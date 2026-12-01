@@ -633,3 +633,23 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Nikolaus 2/10 wird erst nach Dorf-Licht (032b) neu bewertet, weil Licht der größte Hebel ist.
   - Danach eventuell ein Nah-Screenshot statt Totale, damit der Prüfwinkel fair ist.
+
+### 037 · 2026-12-01 03:54 CET · Bewohner-Lauf 036 in Schleife abgebrochen → aufgeräumt, 036b vergeben
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** image_to_3d_status, `/proc`, git
+- **Prompt/Auftrag:** Rückmeldung d23b9bf0 (world): „Loop erkannt – ruft seit 3 Iterationen die exakt gleichen Tools auf“
+- **Ergebnis:**
+  - Bestand geprüft: 4 fertige Bild→3D-GLBs in `_work/assets/bewohner/`, Quelle Gemini-3-Pro-Image, comfyui good, 18k Dreiecke:
+    - baker 45 KB
+    - singer 67 KB
+    - snowman 82 KB (dazu snowman-alt 137 KB)
+    - villager 99 KB
+  - Code uncommittet im Worktree: Profil `resident`, Nasen-Raycast beim Schneemann. `npc.log` war Exit 0.
+  - Aufgeräumt:
+    - wartende Jobs baker-alt und villager-alt abgebrochen
+    - Abfrageschleife (bash `for i<220`), Vite 18254 und Suiten-Skript per PID beendet
+  - Neues Briefing **036b**: zuerst sichern, keine Abfrageschleifen, keine neuen Jobs, nur einbinden und nachweisen (Auftrag aa17e115)
+- **Belege:** `image_to_3d_status` (5 done, 2 cancelled), `_work/realismus/bewohner/npc.log`
+- **Entscheidung/Notiz:**
+  - Ursache war vermutlich eine selbstgebaute Shell-Schleife, die 220-mal den Status abfragt, und ihr wiederholtes Lesen.
+  - Regel für Briefings mit image_to_3d: höchstens 3 Einzelabfragen im Abstand von ≥ 60 s.
