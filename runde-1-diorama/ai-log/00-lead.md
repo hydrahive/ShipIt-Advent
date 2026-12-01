@@ -2434,3 +2434,16 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - X2 und X3 berühren beide `cabin-interaction.ts` und `types.ts`; beide Rollen sind angewiesen, die Änderungen klein zu halten, der Lead führt zusammen.
   - Der Text der Schriftrolle kommt in `src/config/wunschzettel.ts`, bis dahin als markierter Platzhalter.
+
+### 129 · 2026-12-02 00:20 CET · F2 Balkenspalten online
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 046cea0c (schneekugel-realismus)
+- **Ergebnis:**
+  - Ursache `room.ts:18,43`: Bohlenraster 153 mm, Bohlen teils nur 146,68 mm hoch. Eine Hinterfüllung gab es nur an den Seitenwänden.
+  - Fix: blickdichte Lehmhülle im bestehenden Batch, Fensteröffnung frei. Kein Draw Call mehr, Hütte bei 229.
+  - Messung mit Magenta-Hintergrund (Lücken = Magenta) an 6 Wandstellen: Rückwand 35 → 0, alle anderen 0 → 0. cabin und e2e grün auf Basis 8ce2f31 (= main).
+  - Lead-Gegenprobe `nachher-ecke.png` mit gpt-5: „No [gaps]“
+  - Gemergt `460093b`, Build grün, gepusht. Testseite neu gebaut.
+- **Entscheidung/Notiz:**
+  - Merge ohne erneuten Sammellauf, weil Basis = main und nur `room.ts` betroffen ist. Der Sammellauf folgt mit den anderen N33-Punkten.
+  - Die Messung fand Lücken nur an der Rückwand, der Nutzer schrieb „überall“. Weil die neue Hülle alle Wände umschließt, ist das abgedeckt; der Nutzer prüft auf seiner GPU.
