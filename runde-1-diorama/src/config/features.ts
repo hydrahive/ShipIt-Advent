@@ -21,6 +21,7 @@ export const FEATURES = {
   finale: true,
   domeView: true,
   postfx: true,
+  transition: false, // Phase 2 „Linse“: erst nach Bild- und Technikabnahme freigeben.
   footprints: true,
   quakeQ: true,
   // COULD

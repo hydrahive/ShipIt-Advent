@@ -185,3 +185,10 @@ Format und Regeln: `ai-log/README.md`.
 >    - Der Text "Till und Hydra" wirkt etwas weniger elegant, eventuell durch die Positionierung oder Schriftwahl.
 >
 > Insgesamt: Note **8/10**. Das Design ist stimmig, es gibt jedoch noch kleine Anpassungen, um es noch edler wirken zu lassen.
+
+### 025 · 2026-12-01 17:43 CET · 058: Fahrkurve an die Glaswand gebunden
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Linse: langsam anfahren, am Glas verzögern, in beide Richtungen.
+- **Ergebnis:** Schnittpunkt der Kamerabahn mit der Kugel; zwei Hermite-Segmente mit gleicher reduzierter Geschwindigkeit am Glas. Flag aus erhält Altverhalten; auf Niedrig bleibt ein kurzer gedämpfter Blitz. Audio-API nutzt bestehenden whoosh; Tiefpass der Fahrt öffnet am Ziel.
+- **Belege:** src/gameplay/desk.ts; src/config/features.ts; Tests erst unter Lastgrenze
