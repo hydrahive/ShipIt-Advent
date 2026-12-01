@@ -36,3 +36,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Viertes Teilstück: Elf-Quest, fünf Abgaben und drei Dialoge.
 - **Ergebnis:** Seitliche Geschenkmarker neben den Türen vermeiden E-Konflikte. Bäckerin, Schneemann und Elf benutzen das World-Figuren-API; der Abschluss bleibt spielbar und sendet finale:start.
 - **Belege:** npm run build grün; Chromium-Smoke: 3 Dialoge, 5/5 Geschenke, Abschlusstoast, genau ein finale:start, 0 Konsolenfehler.
+
+### 006 · 2026-12-01 01:50 CET · Spielpfad mit Playwright reproduziert
+- **Agent/Rolle:** ChatGPT / Gameplay
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** Letztes Teilstück: tests/e2e.mjs mit Screenshot- und Draw-Call-Protokoll.
+- **Ergebnis:** Normaler Debug-Durchlauf unabhängig von Pointer Lock; Zusatzprüfung auf diesem Chromium kann echten Lock und vertrauenswürdige Mausbewegung ohne Debug bestätigen. Zwei Hausaktionen, drei Dialoge, Kuppelumlenkung, Landung, fünf getrennte Lieferungen und zurück zum Schreibtisch geprüft.
+- **Belege:** SHIPIT_POINTER_LOCK=1 node tests/e2e.mjs → E2E OK, 0 Konsolen-/Seiten-/HTTP-Fehler, erster Frame 480 ms, Einflug 3533 ms, 4–71 Draw Calls. Belege: shipitgithub/_work/gameplay/{e2e.log,01-*.png … 14-*.png}.
