@@ -771,3 +771,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 055a
 - **Ergebnis:** Engeres Mondfrustum, kleinerer Bias und Fensterkreuz im vorhandenen Layer-1-Bohlenbatch; den diffusen Mond-Bounce zugunsten der gerichteten Quelle begrenzt.
 - **Belege:** lights.ts; kein zusätzlicher Schattenwerfer.
+
+### 112 · 2026-12-01 17:35 CET · Realismus: Tischreflexe
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Rauere Tischplatte mit geringerer Umgebungs- und Spiegelkomponente, lokale Lichtreflexe bleiben.
+- **Belege:** lights.ts, keine Änderungen an desk.ts.

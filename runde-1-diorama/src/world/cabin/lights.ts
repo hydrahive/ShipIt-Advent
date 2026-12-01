@@ -56,6 +56,15 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
   moon.shadow.bias=-.000065;
   moon.shadow.radius=1;
   // The actual frame and cross share cabin-timber; no second caster geometry.
+  // The desk's first PBR receiver is the tabletop/legs batch (see table()).
+  const tabletop = root.getObjectByName('cabin-desk')?.children.find(o =>
+    o instanceof T.Mesh && o.material instanceof T.MeshPhysicalMaterial && o.receiveShadow);
+  if (tabletop instanceof T.Mesh && tabletop.material instanceof T.MeshPhysicalMaterial) {
+    tabletop.material.roughness=1;
+    tabletop.material.clearcoat=0;
+    tabletop.material.envMapIntensity=.21;
+    tabletop.material.specularIntensity=.47;
+  }
   function setQuality(q: Quality) {
     for (const [light,on,size] of [[fire,q==='high',1024],[spot,q!=='low',q==='high'?1024:512],[moon,q!=='low',1024],
       [fixtures.spark,q==='high',512],[fixtures.warm,q==='high',512]] as const) {
