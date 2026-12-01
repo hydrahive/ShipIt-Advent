@@ -37,6 +37,10 @@ try {
         return render.call(this,scene,camera);
       };
     });
+    await page.waitForFunction(()=>{
+      window.__SHIPIT__.step(.01);
+      return window.__SHIPIT__.info().render.calls>0;
+    },null,{polling:200});
     await advance(50);
   };
   for(const flag of [0,1]){

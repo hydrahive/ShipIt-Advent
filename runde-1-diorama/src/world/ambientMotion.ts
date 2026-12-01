@@ -1,12 +1,12 @@
 import * as T from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { BROOK, HAMLETS } from '../config/layout';
 import { box, Cutouts } from './craft';
 import { brookX, brookY } from './outerTerrain';
 import { addWaterWheel } from './waterWheel';
 import { addWindmill, WINDMILL } from './windmill';
 
-// Hull, fittings and emissive glass in the same mesh. The lantern alone has
-// green vertex colour; use its colour ratio as the emission mask.
+// Hull, fittings and emissive glass in the same batch.
 function addBoat(root: T.Group) {
   const b = new Cutouts();
   const deck = [[0,2.01],[-.50,1.08],[-.63,-.43],[-.47,-1.62],[.47,-1.62],[.63,-.43],[.50,1.08]];
@@ -30,12 +30,7 @@ function addBoat(root: T.Group) {
   for (const x of [-.118,.118]) for (const z of [1.01,1.23]) b.add(box(.032,.25,.032),0x55382a,x,.426,z);
   // Distinct green channel ratio marks the amber glass (not the dark wood).
   b.add(box(.223,.227,.221),0xffda49,0,.425,1.12);
-  const material = new T.MeshStandardMaterial({vertexColors:true,roughness:.71});
-  material.onBeforeCompile=shader=>{
-    shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',
-      '#include <emissivemap_fragment>\n totalEmissiveRadiance += vec3(1.9,.86,.20) * step(.60, vColor.g / max(.001,vColor.r));');
-  };
-  const boat=b.finish(root,material); boat.name='ambient-brook-boat';
+  const boat=b.finish(root); boat.name='ambient-brook-boat';
   return boat;
 }
 
@@ -59,14 +54,53 @@ export function moveBoat(boat: T.Object3D, t: number) {
 
 export function buildAmbientMotion(root: T.Group, height: (x:number,z:number)=>number) {
   const mill=HAMLETS.find(h=>h.style==='mill')!;
-  const wheel=addWaterWheel(root,mill.z);
+  const sources=new T.Group();
+  sources.name='ambient-motion-sources'; sources.visible=false;
+  root.add(sources);
+  const wheel=addWaterWheel(sources,mill.z);
   const ground=height(WINDMILL.x,WINDMILL.z);
-  const wind=addWindmill(root,ground);
-  const boat=addBoat(root);
+  const wind=addWindmill(sources,ground);
+  const boat=addBoat(sources);
+  const parts=sources.children as T.Mesh<T.BufferGeometry>[];
+  const geo=mergeGeometries(parts.map(o=>o.geometry))!;
+  const p=geo.attributes.position as T.BufferAttribute, n=geo.attributes.normal as T.BufferAttribute;
+  p.setUsage(T.DynamicDrawUsage); n.setUsage(T.DynamicDrawUsage);
+  const glow=new Float32Array(p.count), colours=boat.geometry.attributes.color;
+  const boatStart=p.count-colours.count;
+  for(let i=0;i<colours.count;i++) {
+    glow[boatStart+i]=Number(colours.getY(i)>.60*colours.getX(i));
+  }
+  geo.setAttribute('lanternGlow',new T.BufferAttribute(glow,1));
+  // The sources span the valley. Animated bounds stay inside the globe.
+  const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.80});
+  material.onBeforeCompile=shader=>{
+    shader.vertexShader='attribute float lanternGlow; varying float vLanternGlow;\n'+shader.vertexShader
+      .replace('#include <begin_vertex>','#include <begin_vertex>\n vLanternGlow=lanternGlow;');
+    shader.fragmentShader='varying float vLanternGlow;\n'+shader.fragmentShader
+      .replace('#include <emissivemap_fragment>',
+        '#include <emissivemap_fragment>\n totalEmissiveRadiance += vec3(1.9,.86,.20)*vLanternGlow;');
+  };
+  const batch=new T.Mesh(geo,material);
+  batch.name='ambient-motion-batch'; batch.receiveShadow=true; batch.frustumCulled=false;
+  root.add(batch);
+  const v=new T.Vector3(), normalMatrix=new T.Matrix3();
   const update=(t:number)=>{
     wheel.rotation.x=-t*Math.PI*.5;
     wind(.31-t*Math.PI*.28);
     moveBoat(boat,t);
+    let offset=0;
+    for (const piece of parts) {
+      piece.updateMatrix(); normalMatrix.getNormalMatrix(piece.matrix);
+      const pos=piece.geometry.attributes.position, nor=piece.geometry.attributes.normal;
+      for(let i=0;i<pos.count;i++) {
+        v.fromBufferAttribute(pos,i).applyMatrix4(piece.matrix);
+        p.setXYZ(offset+i,v.x,v.y,v.z);
+        v.fromBufferAttribute(nor,i).applyMatrix3(normalMatrix);
+        n.setXYZ(offset+i,v.x,v.y,v.z);
+      }
+      offset+=pos.count;
+    }
+    p.needsUpdate=n.needsUpdate=true;
   };
   update(0);
   return update;

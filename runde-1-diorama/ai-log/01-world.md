@@ -890,3 +890,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 065 B4 · Bewegungs- und Budgetnachweis
 - **Ergebnis:** Build und Geometrieprobe grün: zwei Brückendurchfahrten über einen Fahrzyklus, mindestens 0,182 Dorfmeter Luft im 0,05-s-Raster. Der erste Vordergrundlauf kam vor dem Werkzeugtimeout (600 s) nicht an die Sperre; keine Bild- oder Laufzeitwerte aus diesem Versuch.
 - **Belege:** _work/kugelform/065-n26/{sperrlauf,build,physik}.log; tests/tools/n26-*
+
+### 129 · 2026-12-01 19:17 CET · N26: Gesamte Framekosten senken
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Three.js, Playwright
+- **Prompt/Auftrag:** Erster Messlauf: Hütte 229→235 Calls, obwohl nur drei Meshes ergänzt
+- **Ergebnis:** Glas rendert die Miniaturszene ein zweites Mal. Darum alle drei Objekte in einem dynamischen Batch zusammenfassen, mit expliziter Emissionsmaske nur für das Laternenglas. A/B-Bildprobe wartet jetzt auf den ersten Frame mit Draw Calls.
+- **Belege:** _work/kugelform/065-n26/erster-stand/{bilder.log,messung.json}
