@@ -355,3 +355,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 038 · Erster Detailversuch bei unverändertem Modell
 - **Ergebnis:** Prozedurales Relief in Ruhekoordinaten, auf rote Stoffzonen begrenzt und mit Tiefpass gegen Flimmern. Im Spiel von 4/10 auf 6/10; Haut weiterhin glatt. Zweiter Ansatz: gerichteter, schwacher Faserreflex.
 - **Belege:** src/world/figure-motion.ts; _work/realismus/figuren-look/Nachher-Nikolaus-nah.png
+
+### 052 · 2026-12-01 04:19 CET · Realismus: Sheen-A/B nicht übernommen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, analyze_image
+- **Prompt/Auftrag:** 038 · Zweiter Detailversuch: schwacher Sheen-Reflex für Wolle und Besatz
+- **Ergebnis:** Sheen erzielte 4/10 statt 6/10 mit reinem Wollrelief. Versuch verworfen; Wollrelief bleibt. Keine dritte Materialvariante und kein neues Modell.
+- **Belege:** _work/realismus/figuren-look/{Sheen,Wollrelief}-Nikolaus-nah.png
