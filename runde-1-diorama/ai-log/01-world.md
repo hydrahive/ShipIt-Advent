@@ -286,3 +286,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 032a Schritt 3: Sprossen, Läden, warmes Glas und Schneekanten bei vier Batches.
 - **Ergebnis:** Schritt 2 erhielt 2/10; Texturgewinn allein genügt im weiten Bild nicht. Jetzt Fensterrahmen und Sprossen, Glasgradient, geschichtete Läden, Holzbretter, Schneewülste und Eiszapfen in den bestehenden Materialbatches.
 - **Belege:** _work/realismus/dorf/Schritt-3-Haus.png; schritt-3.log: vier Meshes je Haus, Browser ohne Fehler.
+
+### 042 · 2026-12-01 03:58 CET · Realismus: Schnee, Kristalle und Kopfstein auf dem Dorfplatz
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 032a Schritt 4: Gelände mit Schnee-PBR, Glitzer, Verwehungen und unregelmäßigem Kopfstein-Übergang.
+- **Ergebnis:** Alle drei Karten mit einer gemeinsamen Maske gemischt. Der Platz nutzt keine separaten Quader mehr. Optische Schneewehen ohne Änderungen an der Kollision oder der Rim-Geometrie. Reservierten GLSL-Bezeichner vor Commit korrigiert.
+- **Belege:** _work/realismus/dorf/Nachher-*.png; capture.log; src/world/village.ts.
