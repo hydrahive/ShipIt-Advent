@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { FEATURES } from '../config/features';
+import { moonDirection } from './moon';
 
 type Profile = 'human' | 'santa' | 'deer' | 'snow' | 'resident' | 'quadruped';
 const shader = /* glsl */`
@@ -125,6 +126,7 @@ export function bindFigureMotion(model: T.Group, profile: Profile) {
   const motion = new T.Vector4(0, 0, 7, 0), gesture = new T.Vector4(), size = new T.Vector4(h, bounds.z, 0, 0);
   const look = new T.Vector2();
   const rim = new T.Vector3(.088,.13,.205);
+  const outdoorFill = { value: 0 };
   function patch(mat: T.Material, normal: boolean, fur = false) {
     mat.customProgramCacheKey = () => `figure-look-${profile}-${normal}-${fur}-${FEATURES.dorfLook}`;
     mat.onBeforeCompile = shaderInfo => {
@@ -231,6 +233,21 @@ export function bindFigureMotion(model: T.Group, profile: Profile) {
             #endif
           `);
       }
+      if (normal && FEATURES.dorfLook && mat instanceof T.MeshStandardMaterial) {
+        shaderInfo.uniforms.figureOutdoorFill = outdoorFill;
+        shaderInfo.uniforms.figureMoonDirection = { value: moonDirection };
+        shaderInfo.fragmentShader = `uniform float figureOutdoorFill;
+          uniform vec3 figureMoonDirection;
+          ${shaderInfo.fragmentShader}`.replace('#include <aomap_fragment>', `
+            #include <aomap_fragment>
+            // Trim studio-map/hemisphere fill, especially on the moon-averted side.
+            // This only subtracts indirect light; actual moon, shadows and local lamps stay intact.
+            vec3 moonV = mat3(viewMatrix) * figureMoonDirection;
+            float moonFacing = smoothstep(-.30, .65, dot(nonPerturbedNormal, moonV));
+            reflectedLight.indirectDiffuse *= mix(1., mix(.19, .60, moonFacing), figureOutdoorFill);
+            reflectedLight.indirectSpecular *= mix(1., .25, figureOutdoorFill);
+          `);
+      }
       if (normal) shaderInfo.vertexShader = shaderInfo.vertexShader.replace('#include <beginnormal_vertex>', /* glsl */`
 #include <beginnormal_vertex>
 vec3 n = normalize(objectNormal);
@@ -245,6 +262,7 @@ objectNormal = normalize(cross(figBend(position + .006 * tangent1) - bendOrigin,
   model.traverse(o => {
     if (!(o instanceof T.Mesh) || o.name === 'model-santa-sack') return;
     o.onBeforeRender = (_renderer, scene) => {
+      outdoorFill.value = scene.userData.figureIndoor === true ? 0 : 1;
       if (scene.userData.figureIndoor === true) rim.set(.21,.12,.063);
       else rim.set(.088,.13,.205);
     };

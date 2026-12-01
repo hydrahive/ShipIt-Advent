@@ -78,3 +78,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/063-dorf-d5-figurenlicht.md
 - **Ergebnis:** Der vorhandene Instanz-Batch bleibt der einzige Draw Call. Zweibeiner erhalten zwei weich auslaufende Fußkontakte, der Schneemann einen breiteren Stand. Kontakte blenden beim Abheben aus; unveränderte Scheiben bei Flag aus.
 - **Belege:** npm run typecheck; src/world/figure-contact.ts und models.ts
+
+### 012 · 2026-12-01 18:54 CET · fix(r1): Studiolicht auf Dorffiguren zurücknehmen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/063-dorf-d5-figurenlicht.md
+- **Ergebnis:** 009 dämpft IBL in beiden Räumen, ersetzt aber nicht die Schreibtisch-PMREM (helle Fenster und frontseitige Bounce-Fläche); das Hemi bei 0,31 hellt Mondschatten zusätzlich auf. Weder Kameralicht noch der unter dorfLook kompilierte-out Rim erklären es. Außen dämpft der Fix nur indirektes Licht anhand der festen Mondrichtung; direktes Licht, D3 und die bereits angenommene Innenbeleuchtung bleiben unverändert.
+- **Belege:** models.ts:142,181–186; app.ts:95,164,241; studyEnvironment.ts:17–27,41–46; village.ts:356–357; moon.ts:24–29; npm run typecheck und npm run build
