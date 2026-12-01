@@ -869,3 +869,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 065 B2 · Lichtung und lesbare Flügel
 - **Ergebnis:** Hügelstandort ostwärts hinter dem Dorf. Steinbau, Dach und vier bespannte Flügel bilden einen Mesh-Batch. Nur Flügelpositionen und -normalen drehen, keine Schattenpass-Kosten.
 - **Belege:** src/world/{windmill,village}.ts
+
+### 126 · 2026-12-01 18:53 CET · N26: Bachkahn und gemeinsames Update
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Three.js
+- **Prompt/Auftrag:** 065 B3 · Boot unter der Brücke; keine zusätzlichen Lichter
+- **Ergebnis:** Flacher Holzkahn mit emissivem Laternenglas, leichtem Schaukeln und U-Wenden in den Endzonen. Zeithook dreht beide Mühlen und bewegt Kahn. Drei Meshes ohne eigene Schattenpass-Draws.
+- **Belege:** src/world/{ambientMotion,village}.ts

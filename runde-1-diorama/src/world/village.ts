@@ -1,3 +1,4 @@
+import { buildAmbientMotion } from './ambientMotion';
 import { WINDMILL } from './windmill';
 import { villageContact, type Contact } from './villageContact';
 import { outerLanterns, outerPaths } from './outerPaths';
@@ -412,9 +413,14 @@ export function buildVillage(q: Quality): Built {
   outerHouses(root, anchors, colliders);
   const updateBrook = buildBrook(root, colliders, terrainHeight);
   scenery(root, colliders);
+  const ambient = FEATURES.kugelLeben ? buildAmbientMotion(root, groundHeight) : undefined;
+  if (ambient) {
+    const {x,z}=WINDMILL, y=groundHeight(x,z);
+    colliders.push({type:'cylinder',x,z,r:2.7,yMin:y-.55,yMax:y+11.6});
+  }
   villageAtmosphere(root);
   const moon = villageMoon();
   root.add(moon, moon.target, new T.HemisphereLight(0xa6c6ff, 0x726678, .31));
   const snow = snowfall(root, q); snow(0);
-  return { root, anchors, colliders, update: (_dt, t) => { snow(t); updateBrook(t); } };
+  return { root, anchors, colliders, update: (_dt, t) => { snow(t); updateBrook(t); ambient?.(t); } };
 }
