@@ -45,16 +45,8 @@ export function buildInteriors(_q: Quality): Built {
   return { root, anchors, colliders };
 }
 
-/** Nikolaus (Höhe 1,8 m, Füße bei y=0, Blick +z). animate(): prozedurale Animation. */
-export function buildSanta(): Built & { animate(mode: 'idle' | 'walk' | 'run' | 'wave' | 'give' | 'jump', speed: number, t: number): void } {
-  const root = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.4, 1.0, 4, 8), mat(0xc0282d));
-  body.position.y = 0.9;
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.25, 12, 8), mat(0xf1c9a5));
-  head.position.y = 1.6;
-  root.add(body, head);
-  return { root, animate: (_m, _s, t) => { body.scale.y = 1 + Math.sin(t * 2) * 0.01; } };
-}
+// Nikolaus: bewegliche Filzfigur mit Gesicht nach +z.
+export { buildSanta } from './santa';
 
 /** Schlitten mit 4 Rentieren (Blick +z). setRun(speed 0..1) treibt den Laufzyklus. Anker 'seat' = Kameraposition Ego. */
 export function buildSleigh(): Built & { setRun(speed: number, t: number): void } {
