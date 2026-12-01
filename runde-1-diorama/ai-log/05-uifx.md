@@ -236,3 +236,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Hütten-Anflug überschritt im ersten Vergleich den 300er-Grenzwert.
 - **Ergebnis:** Near/Far/FOV und Zielblende folgen derselben Ortskurve wie im Altflug. In der Hütte keine zusätzliche Zielverschiebung für die Sitzkamera. Diagnose gibt auch bei fehlgeschlagenem Draw-Budget den konkreten Messwert aus.
 - **Belege:** _work/uebergang/nach-feedback/cabin-1-transition-1.log; desk.ts
+
+### 032 · 2026-12-01 18:11 CET · 058: A/B-Abnahme mit Lastvorbehalt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; GPT-4o
+- **Prompt/Auftrag:** Flugvergleich, Hüttentotale, Gegenprobe und Vulkan-A/B messen.
+- **Ergebnis:** Hütten-Totale 231; im Anflug Schreibtisch 249/249 und Hütte 294/294. Vulkan p95 11,4→12,1 ms (+0,7) bei Startlast 16,22/15,72; max. 356/356 Draw Calls, keine Linkfehler. Hütte: Besser B bzw. Gleich nach Wechsel. Flag bleibt aus.
+- **Belege:** _work/uebergang/nach-feedback/{abnahme.log,final,bewertung.md,gpu-0.log,gpu-1.log}
