@@ -30,7 +30,7 @@ try {
         audioProbe.gains.push(n);
         const connect = n.connect.bind(n);
         n.connect = (...args) => {
-          if (args[0] === audioProbe.gains[1]) audioProbe.tracks.push(n);
+          if (args[0] instanceof GainNode && args[0].gain.value === 0.82) audioProbe.tracks.push(n);
           return connect(...args);
         };
         return n;
@@ -48,7 +48,7 @@ try {
     const c = audioProbe.contexts[0];
     const meter = c.createAnalyser();
     meter.fftSize = 4096;
-    audioProbe.filters[0].connect(meter); // Master-Ausgang hinter dem Lowpass
+    audioProbe.gains[0].connect(meter); // Master misst beide Musikbusse und bleibt hinter dem Mute
     audioProbe.measure = () => {
       const samples = new Float32Array(meter.fftSize);
       meter.getFloatTimeDomainData(samples);
@@ -144,7 +144,7 @@ try {
       const { peak, rms } = await render(1.2, (_, g) => playEffect(g.synth, g.sfx, name, 0.02));
       sfx.push({ name, peak, rms });
     }
-    const glass = (_, g) => playEffect(g.synth, g.sfx, 'glass', 0.02);
+    const glass = (_, g) => playEffect(g.synth, g.outsideMusic, 'glass', 0.02);
     const [open, filtered] = await Promise.all([render(0.7, glass), render(0.7, glass, 1)]);
     const panned = await render(0.7, (_, g) => playEffect(g.synth, g.sfx, 'bell', 0.02, { at: { x: -24 } }));
     const [leftPeak, rightPeak] = panned.channels.map(ch => ch.reduce((peak, x) => Math.max(peak, Math.abs(x)), 0));
@@ -174,7 +174,7 @@ try {
   assert.ok(measurements.leftPeak > 0.01 && measurements.rightPeak < 0.00001);
   console.log(`PANORAMA: Welt-X −24: links ${measurements.leftPeak.toFixed(5)}, rechts ${measurements.rightPeak.toFixed(5)}`);
   assert.ok(measurements.filtered < measurements.open * 0.25);
-  console.log(`LOWPASS (Glas): RMS ${measurements.open.toFixed(5)} → ${measurements.filtered.toFixed(5)}`);
+  console.log(`LOWPASS (Glas, Außenbus): RMS ${measurements.open.toFixed(5)} → ${measurements.filtered.toFixed(5)}`);
   assert.deepEqual(errors, []);
   console.log('OK: 9 Tracks, 18 SFX, 4 Ambiente-/Windbetten; keine Browserfehler.');
 } finally {

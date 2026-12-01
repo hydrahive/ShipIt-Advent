@@ -134,3 +134,31 @@ Verworfene bzw. fehlgeschlagene Versuche (Prompts wörtlich):
 - **Prompt/Auftrag:** prompts/030-audio-kapelle.md; R7
 - **Ergebnis:** Drei aufeinanderfolgende Produktions-Audioläufe grün: 962,4 / 962,3 / 962,3 Hz, jeweils RMS 0,00000 und 0 AudioContexts nach M vor Klick, Kapellenbuffer gestartet, MP3-Fallback intakt. E2E: alle Stationen, Quest 5/5, keine Fehler. Typecheck/Build grün, dist 6 002 273 Bytes. Audiomodul: 18 SFX und vier Ambiente-/Windbetten signalführend. Hörabgleich offen. Lead-Vorschau 18104 unverändert, Branch-Vorschau 18246.
 - **Belege:** shipitgithub/_work/audio-kapelle/{test-audio-1,test-audio-2,test-audio-3,e2e-parallel,build,verify}.log; Implementierung im Commit mit Log-Trailer #018
+
+### 019 · 2026-12-01 17:44 CET · Dorfmix: Glasfilter vom Master auf Außenmusik verschoben
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; OfflineAudioContext
+- **Prompt/Auftrag:** prompts/059-audio-dorf-klar.md
+- **Ergebnis:** Vor Änderung bei .82/962,35 Hz in Musik, SFX und Ambiente jeweils −12,19 dB bei 2 kHz, −25,18 dB bei 4 kHz, −38,70 dB bei 8 kHz (bezogen auf 250 Hz). Neuer Außenbus nur für Desk-/Hütten-Schichten, auch im Crossfade. Rückflug setzt beim Öffnen ab dem inneren Endwert die Außenmusik wieder ein. Keine Änderungen an desk.ts.
+- **Belege:** shipitgithub/_work/audio-dorf-klar/offline-before.log; src/audio/{graph,index}.ts
+
+### 020 · 2026-12-01 17:44 CET · Glasdurchtritt: synthetischer Druckstoß mit Resonanzen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Web Audio
+- **Prompt/Auftrag:** prompts/059-audio-dorf-klar.md
+- **Ergebnis:** whoosh bleibt die Schnittstelle. Tiefer Druckimpuls mit fallendem Luftrauschen trifft auf kurze, nicht harmonische Glas-Körpermoden. Keine Datei und kein Download.
+- **Belege:** src/audio/sfx.ts
+
+### 021 · 2026-12-01 17:45 CET · Audiotest auf getrennte Signalpfade umgestellt
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; OfflineAudioContext / Chromium
+- **Prompt/Auftrag:** prompts/059-audio-dorf-klar.md
+- **Ergebnis:** Integration verfolgt Knotenverbindungen ab MP3-Quelle: Außenmusik im Ein- und Rückflug gefiltert, Dorf und Kapelle ohne Tiefpass. M-vor-Klick und Decode-Fallback bleiben erhalten. Offline nach Änderung: bei 2/4/8 kHz 0,00 dB Verlust in allen Innenbussen, Außenbus weiterhin −12,19/−25,18/−38,70 dB. Neuer Druckklang: Peak 0,266 und RMS 0,029 im Mono-Render, kein Clipping.
+- **Belege:** tests/audio-ingame.mjs; src/audio/verify.mjs; shipitgithub/_work/audio-dorf-klar/offline-after.log
+
+### 022 · 2026-12-01 17:59 CET · Abschluss: Produktionssuiten für Dorfmix und Glasdurchtritt
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Lyria-MP3-Bestand; Playwright / Chromium; Vite
+- **Prompt/Auftrag:** prompts/059-audio-dorf-klar.md; A2 U2 K6
+- **Ergebnis:** Build Exit 0 (Startlast 11,92; bestehende Font-Pfadwarnung), Audiotest Exit 0 (11,21), E2E Exit 0 (11,70). Gameplay M2 zuerst nach 12/12 Sternen beim Warten auf Schlitten-Ausstieg Timeout (11,08), unveränderte Wiederholung Exit 0 (11,18). Außenmusik im Einflug gemessen bei 6833,5 Hz; Dorf- und Kapellen-MP3 ohne Tiefpass im Ausgangspfad, Rückflug öffnet Außenfilter. Kein manueller Hörtest. Port 18104 unverändert; Branch-Preview 18292.
+- **Belege:** shipitgithub/_work/audio-dorf-klar/{status,offline-before,offline-after,build,test-audio,e2e,gameplay-m2,gameplay-m2-retry}.log; Routing 554b9ea, SFX cb4c599, Test fa9b42b

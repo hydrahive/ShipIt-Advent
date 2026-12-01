@@ -43,7 +43,8 @@ export function createAudio(): Audio {
         retiring.push(layer);
       }
       const start = t + 0.025;
-      const input = trackInput(context, graph.music, score);
+      // Der Bus gehört der einzelnen Schicht und bleibt beim Crossfade unverändert.
+      const input = trackInput(context, wanted === 'desk' ? graph.outsideMusic : graph.music, score);
       input.gain.gain.value = 0;
       glide(input.gain.gain, 1, start, layer ? FADE : 0.24);
       let source: AudioBufferSourceNode | undefined;
@@ -77,6 +78,13 @@ export function createAudio(): Audio {
     }
   }
 
+  function music(track: MusicTrack) {
+    if (track !== 'gramophone') room = track;
+    wanted = track;
+    void files?.load(room);
+    tick();
+  }
+
   return {
     async unlock() {
       if (!context) {
@@ -105,12 +113,7 @@ export function createAudio(): Audio {
       lastEffect.set(name, t);
       playEffect(graph.synth, graph.sfx, name, t + 0.008, opts);
     },
-    music(track) {
-      if (track !== 'gramophone') room = track;
-      wanted = track;
-      void files?.load(room);
-      tick();
-    },
+    music,
     ambience(name, gain = 1) {
       const next = unit(gain);
       if (scene === name && sceneGain === next) return;
@@ -127,8 +130,12 @@ export function createAudio(): Audio {
     setLowpass(amount) {
       const next = unit(amount);
       if (next === lowpass) return;
+      // Der Rückflug beginnt am inneren Endwert .82 und öffnet das Glasfilter.
+      // Die Hütte schon jetzt dumpf einblenden, nicht erst beim Zustandswechsel zu desk.
+      const leaving = lowpass === .82 && next < lowpass;
       lowpass = next;
-      if (graph && context) glide(graph.low.frequency, cutoff(lowpass), context.currentTime, 0.09);
+      if (graph && context) glide(graph.outsideLowpass.frequency, cutoff(lowpass), context.currentTime, 0.09);
+      if (leaving && wanted && wanted !== 'desk') music('desk');
     },
     setMuted(m) {
       if (m === muted) return;
