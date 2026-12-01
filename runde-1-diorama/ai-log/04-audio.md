@@ -78,3 +78,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Probetext aus prompts/028-audio-probe.txt und wörtliche Prompts in assets.jsonl
 - **Ergebnis:** Desk: Lead-Probe übernommen; Village: Versuch 1. Spracherkennung bei beiden leer (Desk laut Lead), kein zweiter Versuch nötig. MP3 Stereo 44,1 kHz/128 kbps, Zweipass-Loudnorm auf −20 LUFS und kurze Fades statt harter Loop-Naht.
 - **Belege:** assets.jsonl (SHA-256); desk.mp3 30.772245,493234,128228 -20.44 LUFS -8.43 dBTP;village.mp3 30.772245,493234,128228 -20.44 LUFS -8.72 dBTP
+
+### 012 · 2026-12-01 02:27 CET · Weitere Titel: Auswahl und Kapellen-Ersatz
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** generate_music google/lyria-3-clip-preview; transcribe_audio; ffmpeg
+- **Prompt/Auftrag:** Gewählte Prompts wörtlich in assets.jsonl; verworfene unten.
+- **Ergebnis:** Sleigh, Livingroom und Finale Versuch 1; Bakery und Workshop Versuch 2. Alle gewählten Rohdateien: Transkript leer. Die ersten Bakery-/Workshop-Versuche lieferten nichtleere, themenfremde Transkripte (kein Beweis für Stimmen); vorsorglich verworfen. Beide Kapellenversuche brachen ohne Daten ab. Kapelle verwendet das erlaubte Alternativwerk Stille Nacht als gemeinsame Datei mit Desk, ohne eigenes Orgelarrangement.
+- **Belege:** desk.mp3 30.772245,493234,128228 -20.44 LUFS -8.43 dBTP;village.mp3 30.772245,493234,128228 -20.44 LUFS -8.72 dBTP;sleigh.mp3 30.772245,493234,128228 -20.45 LUFS -7.71 dBTP;bakery.mp3 30.772245,493234,128228 -20.45 LUFS -8.36 dBTP;livingroom.mp3 30.772245,493234,128228 -20.44 LUFS -8.35 dBTP;workshop.mp3 30.772245,493234,128228 -20.45 LUFS -8.83 dBTP;finale.mp3 30.772245,493234,128228 -20.43 LUFS -7.99 dBTP
+
+Verworfene bzw. fehlgeschlagene Versuche (Prompts wörtlich):
+
+- Bakery 1 (nichtleeres Transkript): Instrumental, no vocals. Kling Glöckchen, klingelingeling (public-domain German carol, melody attributed to Benedikt Widmann, 19th century, around 1860; text Karl Enslin 1854). Recognizable traditional melody on a delicate mechanical music box accompanied by fingerpicked acoustic guitar, close warm sound in a Christmas bakery or living room. Gentle acoustic pulse and natural cadence. Faithful to the traditional melody, original arrangement.
+- Workshop 1 (nichtleeres Transkript): Instrumental, no vocals. O Tannenbaum (German public-domain traditional folk tune, text by Ernst Anschütz, 1824). Play the recognizable carol tune on airy clarinet and bassoon in a playful acoustic toy workshop, supporting flute, soft pizzicato bass, light buoyant tempo and a natural cadence. Faithful to the traditional melody, original arrangement.
+- Chapel 1 (OpenRouter-Stream ohne `[DONE]`, keine Daten): Instrumental, no vocals, no human voice or choir samples. Es ist ein Ros entsprungen (public-domain traditional German hymn, harmonized by Michael Praetorius in 1609). Present the recognizable original hymn tune on soft chapel pipe organ flute stops, with a small choir-like cushion made only of organ pipes and bowed strings, contemplative snowy chapel, delicate room reverb, natural cadence. Faithful to the traditional melody, original arrangement.
+- Chapel 2 (gleicher Streamfehler): Instrumental, no vocals. Es ist ein Ros entsprungen, traditional German public-domain hymn harmonized by Michael Praetorius, 1609. Clear traditional tune on chapel pipe organ with soft bowed strings, gentle natural reverb, quiet winter evening, no voices. Faithful to the traditional melody, original arrangement.

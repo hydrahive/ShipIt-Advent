@@ -6,6 +6,12 @@ export type LocationTrack = Exclude<MusicTrack, 'gramophone'>;
 export const musicFiles: Partial<Record<LocationTrack, string>> = {
   desk: 'desk.mp3',
   village: 'village.mp3',
+  sleigh: 'sleigh.mp3',
+  bakery: 'bakery.mp3',
+  livingroom: 'livingroom.mp3',
+  chapel: 'desk.mp3', // Zulässiges Alternativwerk Stille Nacht; Orgel-Generierung zweimal gescheitert.
+  workshop: 'workshop.mp3',
+  finale: 'finale.mp3',
 };
 
 export function createMusicFiles(context: AudioContext) {
