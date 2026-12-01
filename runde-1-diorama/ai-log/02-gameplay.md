@@ -232,3 +232,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 052: Hütten-Kamera
 - **Ergebnis:** Playwright prüft über 360° gedämpften Maus-Drag, Touch, Pitch-Grenzen, Atmung und getrennte Klicks. Alle fünf Ziele, beide Fenster-Rückwege, Kugel-Einflug, Sitzpose nach Rückflug und die bisherigen UI-Buttons sind getestet. Der Hinweis folgt beim Hover ausschließlich dem Mausstrahl; ohne Mausposition gilt die Bildmitte.
 - **Belege:** tests/cabin.mjs grün, 0 Konsolen-/Seiten-/HTTP-Fehler. _work/huette-kamera/{cabin.log,01-hinweis.png,02-fenster-lehnen.png}.
+
+### 034 · 2026-12-01 15:56 CET · Hütten-Kamera und Regressionen abgeschlossen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 052: Abnahme gegen CabinApi-Stub und Kompatibilität ohne Flag.
+- **Ergebnis:** K2/K3 im Stub geprüft. Der eigentliche Hüttenbauer 051 bleibt separat; im Stub gibt es keine Kamin-Geometrie und keine eigenen Kaminschatten. Testserver beendet, bestehende Projektseite unverändert.
+- **Belege:** 64df5bf, 5974512, e3c0f3d; Build, cabin sowie e2e, npc, gameplay-m2, fx, audio-ingame und sleigh grün. Logs und Bildschirmfotos in _work/huette-kamera/.
