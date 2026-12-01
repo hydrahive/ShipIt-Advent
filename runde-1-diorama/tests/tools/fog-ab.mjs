@@ -7,7 +7,7 @@ const b = await chromium.launch({ executablePath: join(process.env.HOME, '.cache
 try {
   await new Promise(r => setTimeout(r, 1500));
   const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
-  await p.goto(`http://127.0.0.1:${port}/?debug`, { timeout: 90000 }); await p.waitForFunction(() => window.__SHIPIT__?.state() === 'desk', null, { timeout: 90000 });
+  await p.goto(`http://127.0.0.1:${port}/?debug&ff=${process.env.SHIPIT_FLAGS ?? ""}`, { timeout: 90000 }); await p.waitForFunction(() => window.__SHIPIT__?.state() === 'desk', null, { timeout: 90000 });
   await p.evaluate(() => window.__SHIPIT__.go('flyin')); await p.waitForFunction(() => window.__SHIPIT__.state() === 'village', null, { timeout: 90000 });
   await p.keyboard.press('v'); await p.waitForTimeout(500);
   await p.evaluate(() => window.__SHIPIT__.teleport(-20, 20)); await p.waitForTimeout(1500);

@@ -2,7 +2,7 @@ import { BRIDGE, BROOK, HAMLETS, OVERLOOK } from '../config/layout';
 import { MathUtils as M } from 'three';
 
 // Broad shoulders around the valley; never change the playing core or the glass rim.
-function shape(x: number, z: number) {
+function legacyShape(x: number, z: number) {
   const r = Math.hypot(x, z);
   const edge = M.smoothstep(r, 43, 61) * (1 - M.smoothstep(r, 99, 112));
   const swell = (a: number, b: number, width: number, depth: number) =>
@@ -12,7 +12,25 @@ function shape(x: number, z: number) {
   return edge * (terrace + 12.5 * overlook + 5.3 * swell(77, 41, 22, 24)
     + 8.2 * swell(-31, -77, 28, 19) + 4.7 * swell(39, -76, 24, 21));
 }
-const pads = HAMLETS.map(h => ({ ...h, height: shape(h.x, h.z) }));
+const pads = HAMLETS.map(h => ({ ...h, height: legacyShape(h.x, h.z) }));
+
+// A continuous shoulder with an irregular crest, not four separate islands.
+function shape(x: number, z: number) {
+  const r = Math.hypot(x, z);
+  if (r <= 43 || r >= 112) return legacyShape(x, z);
+  const a = Math.atan2(z, x);
+  const crest = 99 + 2.8 * Math.sin(3 * a + .52) + 1.65 * Math.cos(7 * a - .7);
+  const ridge = M.smoothstep(r, crest - 15, crest) * (1 - M.smoothstep(r, crest, 112));
+  const height = 6.1 + 1.55 * Math.sin(3 * a + .83) + 1.13 * Math.cos(7 * a - .29) + .71 * Math.sin(11 * a);
+  const terrace = (3.2 * M.smoothstep(r, 49, 64) + 2.3 * M.smoothstep(r, 72, 85))
+    * (1 - M.smoothstep(r, 99, 112));
+  const water = M.smoothstep(Math.abs(x - brookX(z)), BROOK.halfWidth + 3.75, BROOK.halfWidth + 9);
+  const basin = (z > BROOK.fromZ - 5 && z < BROOK.toZ + 5)
+    ? 1 - (1 - water) * M.smoothstep(z, BROOK.fromZ - 5, BROOK.fromZ)
+      * (1 - M.smoothstep(z, BROOK.toZ, BROOK.toZ + 5)) : 1;
+  const vista = M.smoothstep(Math.hypot(x - OVERLOOK.x, z - OVERLOOK.z), 8, 24);
+  return M.lerp(legacyShape(x, z), terrace + ridge * height, M.smoothstep(r, 43, 61) * basin * vista);
+}
 export function outerTerrain(x: number, z: number) {
   let height = shape(x, z);
   for (const h of pads) {

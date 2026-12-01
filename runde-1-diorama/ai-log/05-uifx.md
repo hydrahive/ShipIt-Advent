@@ -326,3 +326,16 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Schreibtisch-A/B, Tint-Ablation, Flugbalken und Kaminwärme.
 - **Ergebnis:** RTX 5060 Ti p95 7,2→7,6 ms (+0,4); Dorf 8,8→7,7, Finale 7,0→7,0. Alter Filmlook 7,2 und ohne Tints 7,5: historischer +4,2-Ausreißer nicht reproduzierbar, kein Halation-Nachweis. Zusatzkorn entfernt. Balken beidseitig je 0,12808, außerhalb 0; warmth 0,9801→0,2203 bei Feuer aus. Sechs Suiten Exit 0.
 - **Belege:** _work/fx/p4/sperre/{run.log,gpu-0.log,gpu-1.log,diag-original.log,diag-neutral.log,funktion.log}
+### 025 · 2026-12-01 19:16 CET · D1 vom Dorflook getrennt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Nach unveränderter Bildnote nur Laternen und Bodendunst mit dorfLook ausliefern.
+- **Ergebnis:** Ein eigener opt-in Zweig schaltet Terrainfarben, Pulver-Shader sowie Spur-, Rauheits- und Glitzeränderungen gemeinsam. Unveränderte Basis-Snippets bleiben aktiv; typecheck und build grün.
+- **Belege:** src/config/features.ts; src/world/village.ts; _work/dorf/d1-glsl/build-d1.log
+
+### 026 · 2026-12-01 19:18 CET · Reservierte GLSL-Deklarationsnamen im Build erkennen
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Node; TypeScript
+- **Prompt/Auftrag:** Reservierte Bezeichner in eingebetteten Shadern mit Dateiposition melden.
+- **Ergebnis:** Der Check findet auf 4f84880^ zweimal patch (42:11 und 51:11; Exit 1); auf dem Kopf 98 Dateien ohne Treffer. Fixture deckt Funktionen, Parameter, Mehrfachdeklarationen, Kommentare und verschachtelte Templates ab. Prebuild und Build grün; kein Browserlauf.
+- **Belege:** _work/dorf/d1-glsl/{check-alt.log,check-neu.log,check-fixtures.log,build.log,terrain-vergleich.log}

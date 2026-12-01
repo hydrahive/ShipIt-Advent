@@ -965,3 +965,135 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Hütte R3 Gesamt: Technik
 - **Ergebnis:** 0 LINKFAIL/0 Konsolenfehler mit und ohne Flag. GPU mit Flag 80,0/85,7/78,2 FPS bei Last 31,07; ohne 121,4/129,5/132,5 bei 21,39. cabin/e2e ohne Flag/fx grün, e2e mit Flag erreicht Einflug und Dorf, scheitert am Zeitlimit im Schlitten-Steigflug. PMREM und erster Schattenframe gemessen; kein isolierter 2048-Nachweis. Totale vor/nach 238 Calls, PIL RGB-Differenz im Mittel < .00013/255; visuell gleich.
 - **Belege:** _work/huette-r3/technik/{final-gpu-cabin.log,final-gpu-desk.log,e2e.log,e2e-cabin.log,cabin.log,fx.log,Paar-Totale.png}.
+### 110 · 2026-12-01 18:32 CET · Realismus: Variierte Fenster hinter dorfLook
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** D4 Dorffenster
+- **Ergebnis:** Deterministische Farbe und Leuchtdichte je Fenster, rund ein Fünftel dunkel, prozedurale Sprossen, Vorhänge und Verlauf in bestehendem Batch; lokale Scheinpositionen bleiben bei der Weiler-Zusammenführung erhalten.
+- **Belege:** houses.ts und outerHouses.ts; Typecheck.
+
+### 111 · 2026-12-01 18:33 CET · Realismus: Fensterschein über D3-Instanzen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** D4 Dorffenster
+- **Ergebnis:** Optionale Gruppe window hat nur einen Bodenbatch, keinen Halo. Schalter wirkt weiterhin ausschließlich auf Laternen. Scheinpunkte aus Haus- und Weilertransforms; am Schreibtisch und in der Hütte ausgeblendet.
+- **Belege:** src/fx/{index,lanternGlow}.ts; Build.
+
+### 112 · 2026-12-01 18:33 CET · Realismus: Unabhängige Lichtgruppen prüfen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** D4 Dorffenster
+- **Ergebnis:** Gameplay-Test prüft Fensterschein bei ausgeschalteten Laternen.
+- **Belege:** tests/gameplay-m2.mjs.
+
+### 113 · 2026-12-01 19:05 CET · Realismus: Dorffenster: prozeduraler Raum und gerichteter Schein
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** D4 Dorffenster
+- **Ergebnis:** Blickabhängige Schnittpunkte mit Rückwand, Boden und Seiten des Pseudoraums; warme Laibungskante im Fensterbatch. Bodenlicht weiter vor der Fassade, stärker und entlang der Fensternormalen gestreckt. Kein zusätzlicher Draw Call, Änderungen hinter dorfLook.
+- **Belege:** houses.ts, fx/index.ts und fx/lanternGlow.ts; Produktionsbuild; Bildlauf unter _work/dorf-fenster/runde2/.
+
+### 115 · 2026-12-01 18:11 CET · Kugelform: Umlaufende Geländeschulter
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 064 · Basis 9315991, vier optische Eckmassen
+- **Ergebnis:** Winkelabhängiger Kamm und drei unterschiedlich phasige Wellen statt separater Eckhügel. Alte Höhen im Kern, am Glasrand, auf Weiler-Pads und in Bach-/Aussichtsschutzbereichen.
+- **Belege:** src/world/outerTerrain.ts
+
+### 116 · 2026-12-01 18:11 CET · Kugelform: Drei versetzte Waldgürtel
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 064 · 360° Wald statt vier isolierter Haine
+- **Ergebnis:** Gestaffelte Winkel und Mindestabstand, Freihaltung von Bach, Wegen und Höfen. Bestehende instanzierte Kronen-/Stamm-Batches, Kollision nur innerhalb Walk-Radius. Verwehungen folgen dem Waldunterholz. Terrain-Shader unangetastet.
+- **Belege:** src/world/village.ts · scenery
+
+### 117 · 2026-12-01 18:23 CET · Kugelform: Bildvergleich und GPU-Budget prüfen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, NVIDIA ANGLE/Vulkan, GPT-5, Sonnet 4.5
+- **Prompt/Auftrag:** 064 · b8c8f83 und 0252751
+- **Ergebnis:** 198 statt 46 Randbäume. Alle festen Draw Calls unverändert. Nahvergleich und Draufsicht: Modelle wählen jeweils rechts, daher keine bestandene Gegenprobe. GPU A/B direkt hintereinander, Startlast 32,69/28,87, 0 Link-/Konsolenfehler; p95 +0,1/+0,4/+3,7 ms. E2E bei 14,95 scheitert an 4249,8 ms Einflug; übrige Suiten wegen Last nicht gestartet. Shader und D2 unangetastet.
+- **Belege:** _work/kugelform/064/{basis,neu,bewertung.md,gpu-basis.log,gpu-neu.log,e2e.log}
+
+### 118 · 2026-12-01 18:30 CET · Kugelform: Wald natürlicher staffeln
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 064 Folgeauftrag · Ring verfeinern und Ferngeometrie begrenzen
+- **Ergebnis:** Größerer radialer und tangentialer Jitter, Dichtewellen und Lichtungen; Größen .5–1.4, leichte Neigung, Stammfuß nach tiefstem Bodenpunkt unter Krone. Äußerste Kronen als eigener vereinfachter 057-Batch, Stämme weiter gemeinsam.
+- **Belege:** src/world/{village,spruce}.ts
+
+### 119 · 2026-12-01 18:32 CET · D2: Statische Bodenkontakte
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** Phase 3 Maßnahme 2 hinter dorfLook
+- **Ergebnis:** Ein geneigter Decal-Batch für Laternen, Zäune, Baumfuß und Hausecken, nur im Dorfzustand. Schneemann bleibt beim Figurenbatch; keine Außenbänke in der Basis.
+- **Belege:** src/world/villageContact.ts, src/world/village.ts, src/core/app.ts
+
+### 120 · 2026-12-01 18:32 CET · D2: Requisitenmaßstab hinter dorfLook
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** Phase 3 Maßnahme 5, nur Maßstab
+- **Ergebnis:** Laterne 70 Prozent, Christbaumkugeln 40 Prozent; Koordinaten, Stern und Hero-Krone unverändert.
+- **Belege:** src/world/village.ts
+
+### 121 · 2026-12-01 18:35 CET · D2: Kontakte an Weilerformen ausrichten
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Formabgleich mit outerHouses
+- **Ergebnis:** Ecken berücksichtigen Mühlendrehung und längere Scheunen. Keine Änderung an Hausmeshes.
+- **Belege:** src/world/village.ts
+
+### 122 · 2026-12-01 18:47 CET · Kugelform und D2: Statische Prüfung
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, TypeScript, Vite SSR
+- **Prompt/Auftrag:** 064 Folgeauftrag und D2 · Geometrie und Flag prüfen
+- **Ergebnis:** Typprüfung und Build grün. 166 Randbäume (108 nah, 58 fern) statt 46 auf main; 568 statt 1208 Dreiecke pro Fernkrone, etwa 37.000 Dreiecke gegenüber derselben Bestückung ohne Fernstufe gespart. D2-Flag erzeugt exakt einen anfangs unsichtbaren Batch mit 124 Kontakten (248 Dreiecke); Laternenmatrix prüft .7/1. Browserbelege bleiben bis zur Freigabe der Testsperre offen.
+- **Belege:** _work/kugelform/064-nacharbeit/{geometrie,build,gpu-ab,bilder,suiten}.log
+
+### 123 · 2026-12-01 18:51 CET · N26: Bewegte Miniaturen planen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Three.js, Playwright
+- **Prompt/Auftrag:** 065 Teil B · Rad, Windmühle und Bachkahn hinter kugelLeben
+- **Ergebnis:** Bachmühlenrad aus starrem Häuserbatch lösen; Windmühle mit eigenem Standort im Waldring und kompakter gemeinsamer Turm-/Flügelgeometrie; niedriger Kahn mit emissiver Buglaterne. Testlauf im Vordergrund unter Sperre.
+- **Belege:** ai-log/prompts/065-kugel-leben.md#teil-b--world-bewegung-in-der-kugel
+
+### 124 · 2026-12-01 18:52 CET · N26: Bachmühlenrad ans Wasser setzen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Three.js
+- **Prompt/Auftrag:** 065 B1 · vorhandenes Rad beweglich machen
+- **Ergebnis:** Das alte Rad bleibt bei Flag 0 unverändert. Bei Flag 1 kommt die Achse in den Häuserbatch und ein separater Rotor an die Wasserkante. Die Schaufeln tauchen sichtbar ein.
+- **Belege:** src/world/{waterWheel,houses,outerHouses}.ts
+
+### 125 · 2026-12-01 18:52 CET · N26: Windmühle auf Randhügel
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Three.js
+- **Prompt/Auftrag:** 065 B2 · Lichtung und lesbare Flügel
+- **Ergebnis:** Hügelstandort ostwärts hinter dem Dorf. Steinbau, Dach und vier bespannte Flügel bilden einen Mesh-Batch. Nur Flügelpositionen und -normalen drehen, keine Schattenpass-Kosten.
+- **Belege:** src/world/{windmill,village}.ts
+
+### 126 · 2026-12-01 18:53 CET · N26: Bachkahn und gemeinsames Update
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Three.js
+- **Prompt/Auftrag:** 065 B3 · Boot unter der Brücke; keine zusätzlichen Lichter
+- **Ergebnis:** Flacher Holzkahn mit emissivem Laternenglas, leichtem Schaukeln und U-Wenden in den Endzonen. Zeithook dreht beide Mühlen und bewegt Kahn. Drei Meshes ohne eigene Schattenpass-Draws.
+- **Belege:** src/world/{ambientMotion,village}.ts
+
+### 127 · 2026-12-01 18:55 CET · N26: Bachneigung und Lichtung stabilisieren
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Three.js, Vite SSR
+- **Prompt/Auftrag:** Boot soll dem Wasserspiegel folgen; Wald nur lokal ändern
+- **Ergebnis:** Der Kahn neigt sich entsprechend der Bachhöhe. Die Lichtung filtert fertige Instanzen, damit die Setzfolge des übrigen Walds unverändert bleibt. Der Rotor markiert nur Feldbereiche seiner nicht interleavten Attribute für den Upload.
+- **Belege:** src/world/{ambientMotion,village,windmill}.ts
+
+### 128 · 2026-12-01 19:05 CET · N26: Abnahmelauf und Brückenfreiheit
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Vite SSR, Playwright, NVIDIA ANGLE/Vulkan
+- **Prompt/Auftrag:** 065 B4 · Bewegungs- und Budgetnachweis
+- **Ergebnis:** Build und Geometrieprobe grün: zwei Brückendurchfahrten über einen Fahrzyklus, mindestens 0,182 Dorfmeter Luft im 0,05-s-Raster. Der erste Vordergrundlauf kam vor dem Werkzeugtimeout (600 s) nicht an die Sperre; keine Bild- oder Laufzeitwerte aus diesem Versuch.
+- **Belege:** _work/kugelform/065-n26/{sperrlauf,build,physik}.log; tests/tools/n26-*
+
+### 129 · 2026-12-01 19:17 CET · N26: Gesamte Framekosten senken
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Three.js, Playwright
+- **Prompt/Auftrag:** Erster Messlauf: Hütte 229→235 Calls, obwohl nur drei Meshes ergänzt
+- **Ergebnis:** Glas rendert die Miniaturszene ein zweites Mal. Darum alle drei Objekte in einem dynamischen Batch zusammenfassen, mit expliziter Emissionsmaske nur für das Laternenglas. A/B-Bildprobe wartet jetzt auf den ersten Frame mit Draw Calls.
+- **Belege:** _work/kugelform/065-n26/erster-stand/{bilder.log,messung.json}

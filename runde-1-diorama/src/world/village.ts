@@ -1,12 +1,15 @@
-import { outerLanterns } from './outerPaths';
+import { buildAmbientMotion } from './ambientMotion';
+import { WINDMILL } from './windmill';
+import { villageContact, type Contact } from './villageContact';
+import { outerLanterns, outerPaths } from './outerPaths';
 import { outerHouses } from "./outerHouses";
 import { buildBrook } from './brook';
 import { bridgeGround, brookBank, brookX, outerTerrain } from './outerTerrain';
 import { snowTracks } from './snowTracks';
-import { snowRelief } from './snowRelief';
+import { powderRelief, snowRelief } from './snowRelief';
 import * as T from 'three';
 import type { Built, Quality } from '../core/types';
-import { BELL, BIG_TREE, FOREST, GLOBE_CENTER, GLOBE_RADIUS, GROUND_RADIUS, HAMLETS, HOUSES,
+import { BELL, BIG_TREE, FOREST, GLOBE_CENTER, GLOBE_RADIUS, GROUND_RADIUS, HAMLETS, HOUSES, BROOK, OVERLOOK,
   PLAZA, POND, SLED_HILL, SNOWMAN, STABLE, WALK_RADIUS } from '../config/layout';
 import { FEATURES } from '../config/features';
 import { ball, box, Cutouts, cylinder, felt, part, pose, seed, stamp } from './craft';
@@ -39,7 +42,7 @@ function terrain(root: T.Group) {
   const positions = [0, 0, 0], indices: number[] = [];
   const colors: number[] = [], uv = [0, 0];
   const rng = seed(77);
-  const white = new T.Color(0xf1f6ff);
+  const white = new T.Color(FEATURES.dorfSchnee ? 0xf8faff : 0xf1f6ff);
   const color = (ao = 1) => {
     const shade = ao * (.92 + rng() * .08);
     colors.push(white.r * shade, white.g * shade, white.b * shade);
@@ -82,6 +85,7 @@ function terrain(root: T.Group) {
   tile.setIndex(indices); tile.computeVertexNormals();
   const finish = overlay(surface('schnee', 1.23), 'kopfstein-schnee', `
     ${snowRelief}
+    ${FEATURES.dorfSchnee ? powderRelief : ''}
     ${snowTracks}
     float paving(vec2 uv) {
       vec2 p = uv * 3.6 - vec2(${PLAZA.x.toFixed(2)}, ${(-PLAZA.z).toFixed(2)});
@@ -135,6 +139,24 @@ function terrain(root: T.Group) {
     shader.uniforms.snowMoonDir = { value: moonDirection };
     shader.fragmentShader = 'uniform vec3 snowMoonDir;\n' + shader.fragmentShader;
   };
+  if (FEATURES.dorfSchnee) {
+    // Keep paving unchanged; replace only the snow contribution to each channel.
+    const legacy = finish.onBeforeCompile;
+    finish.onBeforeCompile = function (shader, renderer) {
+      legacy.call(this, shader, renderer);
+      shader.fragmentShader = shader.fragmentShader
+        .replace('texture2D(map, vMapUv)', 'powderAlbedo(map, vMapUv)')
+        .replace('snowNormalSample(normalMap, vNormalMapUv, 1. - dorfMix)',
+          'powderNormalSample(normalMap, vNormalMapUv, 1. - dorfMix)')
+        .replace('return vec3(compact, runner, berm);', 'return vec3(compact, runner, berm) * smoothstep(.22,.65,snowNoise(p * .41 + 24.));')
+        .replace('vec3(.34,.43,.57)', 'vec3(.62,.65,.67)')
+        .replace('1. + trails.z * .37', '1. + trails.z * .27')
+        .replace('roughnessFactor = mix(roughnessFactor, .41, packedSnow * .72);', 'roughnessFactor = mix(.96, roughnessFactor, dorfMix);')
+        .replace('step(.74, snowHash(cell + 95.))', '.35 * step(.975, snowHash(cell + 95.))');
+    };
+    const key = finish.customProgramCacheKey();
+    finish.customProgramCacheKey = () => `${key}/dorfSchnee`;
+  }
   const ground = part(root, tile, finish);
   ground.name = 'dorf-snow-and-paving'; ground.receiveShadow = true;
   root.add(foundation(positions.slice(-slices * 3)));
@@ -155,7 +177,7 @@ function plaza(root: T.Group) {
     mesh.castShadow = mesh.receiveShadow = true;
     decorated.add(mesh);
   }
-  model.ornaments.forEach(({ x, y, z }, i) => tree.add(ball(.13 + .10 * rng()),
+  model.ornaments.forEach(({ x, y, z }, i) => tree.add(ball((.13 + .10 * rng()) * (FEATURES.dorfLook ? .4 : 1)),
     [0xa92538, 0xe9b754, 0x74a7aa][i % 3], x, y, z));
   const star = new T.Shape();
   for (let i = 0; i < 10; i++) {
@@ -199,6 +221,8 @@ function stable(root: T.Group) {
   b.finish(g).castShadow = true;
 }
 
+const nearWindmill = (x:number,z:number) => Math.hypot(x-WINDMILL.x,z-WINDMILL.z)<WINDMILL.clearing;
+
 function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
   if (FEATURES.pond) {
     const ice = new Cutouts();
@@ -222,20 +246,56 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
     colliders.push({ type: 'cylinder', x, z, r: .8 * size, yMin: y, yMax: y + 6.4 * size });
   }
   const outerTrees: T.Object3D[] = [];
-  for (const [cx, cz, spread, count] of [[-48,-72,17,14], [39,-73,19,16], [65,13,13,11], [-39,78,15,12]]) {
-    for (let i=0;i<count;i++) {
-      const a=i*2.399+cx, r=spread*Math.sqrt((i+.5)/count), x=cx+Math.cos(a)*r, z=cz+Math.sin(a)*r;
-      if (Math.hypot(x,z)>105 || Math.abs(x-brookX(z))<9 || HAMLETS.some(h=>Math.hypot(x-h.x,z-h.z)<8)) continue;
-      const y=groundHeight(x,z), size=.70+rng()*.57;
-      outerTrees.push(pose(x,y,z,a,size));
-      colliders.push({type:'cylinder',x,z,r:.68*size,yMin:y-.12,yMax:y+5.9*size});
+  const farTrees: T.Object3D[] = [];
+  const ringRng = seed(2309);
+  function pathClear(x: number, z: number) {
+    return outerPaths.every(path => path.slice(1).every(([bx,bz], i) => {
+      const [ax,az] = path[i], dx = bx - ax, dz = bz - az;
+      const u = T.MathUtils.clamp(((x-ax)*dx + (z-az)*dz)/(dx*dx + dz*dz), 0, 1);
+      return Math.hypot(x-ax-u*dx, z-az-u*dz) > 4.1;
+    }));
+  }
+  // Smooth angular density variation makes small glades without clearing a whole sector.
+  for (const [belt, radius, count] of [[0,91,66], [1,99,81], [2,107,105]] as const) {
+    for (let i=0; i<count; i++) {
+      const a = 2*Math.PI*(i + belt*.37 + (ringRng()-.5)*1.48)/count;
+      const cluster = .54 + .23*Math.sin(9*a + .73) + .18*Math.cos(17*a - 1.21);
+      if (belt < 2 && ringRng() > .83 + .17*cluster) continue;
+      const r = radius + 2.5*Math.sin(5*a + belt) + (ringRng()-.5)*9;
+      const x = r*Math.cos(a), z = r*Math.sin(a);
+      const nearWater = z > BROOK.fromZ-4 && z < BROOK.toZ+4 && Math.abs(x-brookX(z)) < BROOK.halfWidth+3.1;
+      if (r > 110 || nearWater || Math.hypot(x-OVERLOOK.x,z-OVERLOOK.z)<7.8 ||
+          HAMLETS.some(h=>Math.hypot(x-h.x,z-h.z)<h.size*4.7+2.2) || !pathClear(x,z) ||
+          outerTrees.some(o=>Math.hypot(x-o.position.x,z-o.position.z)<3.35+1.6*(1-cluster))) continue;
+      const size = .50 + .90 * ringRng();
+      const yaw=ringRng()*Math.PI*2, leanX=(ringRng()-.5)*.11, leanZ=(ringRng()-.5)*.11;
+      const ground = groundHeight(x,z);
+      let low = ground;
+      for(let j=0;j<8;j++) {
+        const angle=j*Math.PI/4;
+        low=Math.min(low,groundHeight(x+Math.cos(angle)*2.12*size,z+Math.sin(angle)*2.12*size));
+      }
+      const tree = pose(x, low, z, yaw, size);
+      tree.rotation.x=leanX; tree.rotation.z=leanZ;
+      outerTrees.push(tree);
+      if (belt === 2) farTrees.push(tree);
+      if (r < WALK_RADIUS && !(FEATURES.kugelLeben && nearWindmill(x,z))) colliders.push({type:'cylinder',x,z,r:.68*size,yMin:low-.12,yMax:ground+6.7*size});
     }
   }
+  // One trunk batch, two crown meshes; the established 057 silhouette is
+  // retained in the last belt, using fewer longitudinal subdivisions there.
   const grove = spruce(6.7,2.60,false,true,true);
-  for (const [name, model] of [['outer-groves',grove.crown],['outer-grove-trunks',grove.trunk]] as const) {
-    const mesh=stamp(model.geometry,model.material,outerTrees);
+  const rim = spruce(6.7,2.60,false,true,true, true);
+  const rimSet = new Set(farTrees);
+  for (const [name, model, instances] of [
+    ['outer-groves',grove.crown,outerTrees.filter(tree=>!rimSet.has(tree))],
+    ['outer-grove-rim-lod',rim.crown,farTrees], ['outer-grove-trunks',grove.trunk,outerTrees],
+  ] as const) {
+    const shown=FEATURES.kugelLeben ? instances.filter(({position:p})=>!nearWindmill(p.x,p.z)) : instances;
+    const mesh=stamp(model.geometry,model.material,shown);
     mesh.name=name; mesh.receiveShadow=true; root.add(mesh);
   }
+  rim.trunk.geometry.dispose();
   const detail = new Cutouts();
   for (const [x,z] of [[-80,48],[-72,46],[-58,-48],[63,53],[88,39],[37,62],[-30,-79]]) {
     const y=groundHeight(x,z), a=rng()*6;
@@ -259,10 +319,12 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
     root.add(mesh);
   }
   for (let i = 0; i < 74; i++) {
-    const a = i * 2.399, r = WALK_RADIUS - 4.4 + rng() * 6;
-    const x = r * Math.cos(a), z = r * Math.sin(a);
+    const tree = outerTrees[Math.floor(i * outerTrees.length / 74)];
+    const a = i * 2.399, offset = 1.5 + rng() * 1.5;
+    const x = tree.position.x + Math.cos(a) * offset, z = tree.position.z + Math.sin(a) * offset;
+    if (Math.hypot(x,z) > 111 || !pathClear(x,z) || (FEATURES.kugelLeben && nearWindmill(x,z))) continue;
     const o = pose(x, groundHeight(x, z), z, a);
-    o.scale.set(1 + rng() * 2.35, .32 + rng() * .7, .7 + rng() * 1.2);
+    o.scale.set(1 + rng() * 1.35, .29 + rng() * .52, .68 + rng() * .82);
     drifts.push(o);
   }
   root.add(stamp(ball(1), felt(0xf0f6ff), drifts));
@@ -294,6 +356,7 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
     return pose(PLAZA.x + PLAZA.radius * Math.cos(a), 0, PLAZA.z + PLAZA.radius * Math.sin(a), a);
   });
   for (const [x,z] of outerLanterns) lanterns.push(pose(x, groundHeight(x,z), z));
+  if (FEATURES.dorfLook) lanterns.forEach(lantern => lantern.scale.setScalar(.7));
   const lamp = new Cutouts();
   lamp.add(cylinder(.065, .18, 2.55, 8), 0x526271, 0, 1.275, 0);
   lamp.add(box(.48, .11, .48), 0x514657, 0, 2.44, 0);
@@ -303,6 +366,23 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
   lampPosts.name = 'village-lamp-posts'; root.add(lampPosts);
   root.add(stamp(box(.36, .44, .36).translate(0, 2.71, 0),
     new T.MeshStandardMaterial({ color: 0xffd49d, emissive: 0xff992f, emissiveIntensity: 1.1 }), lanterns));
+  if (FEATURES.dorfLook) {
+    const feet: Contact[] = [[BIG_TREE.x,BIG_TREE.z,2.1,1.85,.63],
+      // Snowman has no static base mesh; the character contact batch owns it.
+      ...lanterns.map(({position:p}): Contact=>[p.x,p.z,.75,.70,.70]),
+      ...fences.map(({position:p}): Contact=>[p.x,p.z,.43,.39,.61])];
+    for (const h of [...HOUSES,...HAMLETS]) {
+      const a = 'style' in h && h.style === 'mill' ? Math.PI
+        : ('rotY' in h ? h.rotY : undefined) ?? Math.atan2(-h.x,-h.z);
+      const size = 'size' in h ? h.size : 1;
+      const depth = 'style' in h && h.style === 'barn' ? 3.55 : 2.84;
+      for (const x of [-2.84,2.84]) for (const z of [-depth,depth]) feet.push([
+        h.x+size*(x*Math.cos(a)+z*Math.sin(a)), h.z+size*(-x*Math.sin(a)+z*Math.cos(a)),
+        1.15*size,.96*size,.61,
+      ]);
+    }
+    root.add(villageContact(feet,groundHeight));
+  }
 }
 
 function snowfall(root: T.Group, q: Quality) {
@@ -352,9 +432,14 @@ export function buildVillage(q: Quality): Built {
   outerHouses(root, anchors, colliders);
   const updateBrook = buildBrook(root, colliders, terrainHeight);
   scenery(root, colliders);
+  const ambient = FEATURES.kugelLeben ? buildAmbientMotion(root, groundHeight) : undefined;
+  if (ambient) {
+    const {x,z}=WINDMILL, y=groundHeight(x,z);
+    colliders.push({type:'cylinder',x,z,r:2.7,yMin:y-.55,yMax:y+11.6});
+  }
   villageAtmosphere(root);
   const moon = villageMoon();
   root.add(moon, moon.target, new T.HemisphereLight(0xa6c6ff, 0x726678, .31));
   const snow = snowfall(root, q); snow(0);
-  return { root, anchors, colliders, update: (_dt, t) => { snow(t); updateBrook(t); } };
+  return { root, anchors, colliders, update: (_dt, t) => { snow(t); updateBrook(t); ambient?.(t); } };
 }

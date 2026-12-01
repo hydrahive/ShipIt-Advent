@@ -1,3 +1,4 @@
+import { villageContactName } from '../world/villageContact';
 import { cabinEnvironment } from '../world/cabin/environment';
 import { createVillageLife } from '../npc/villageLife';
 import { followMoon } from '../world/moon';
@@ -152,6 +153,7 @@ export function createApp(parent: HTMLElement) {
     if (miniHidden === !show) return; miniHidden = !show;
     villageRoot.traverse((c) => { if (/^(character:|sleigh$)/.test(c.name)) c.visible = show; });
   };
+  const contacts = village.root.getObjectByName(villageContactName);
   const globeCenter = new Vector3().copy(layout.GLOBE_CENTER);
   const moon = village.root.getObjectByName('village-moon') as DirectionalLight;
   const moonFocus = new Vector3();
@@ -172,6 +174,7 @@ export function createApp(parent: HTMLElement) {
     if (to === 'desk') { miniDetail(false); life.setDistant(true); }
     if (to === 'village' || to === 'interior' || to === 'sleigh' || to === 'finale') { miniDetail(true); life.setDistant(false); }
     const location = to === 'pause' ? from : to;
+    if (contacts) contacts.visible = location === 'village' || location === 'sleigh' || location === 'finale';
     const inside = location === 'interior';
     interiorsRoot.visible = inside; pivot.visible = villageRoot.visible = !inside; deskRoot.visible = !inside && FEATURES.desk;
     ui.hud.show(to === 'desk' ? 'desk' : to === 'pause' ? 'pause' : playing(to) ? 'game' : 'none');
