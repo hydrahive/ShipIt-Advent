@@ -243,3 +243,9 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 
 ### A22 · Lead-Agent
 - Ursache in `spruce.ts`: Nicht-Hero-Tannen zu licht (wenige, schmale Zweige), zu dunkel, 80 % grau-blauer Schnee. Auftrag 057 an schneekugel-world (Lead #070)
+
+## N23 · 2026-12-01 ~17:36 CET · Auftraggeber
+> endabnahme hat nun mehr limits
+
+### A23 · Lead-Agent
+- Der laufende Kurzauftrag 056a läuft weiter, kein Neustart. Folgeaufträge an schneekugel-endabnahme dürfen größer sein: Phase 4 Filmlook und Endabnahme-Plan in einem Lauf (Lead #075).

@@ -1386,3 +1386,13 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Für kreativultra-Läufe gilt: höchstens 5 Dateien vorgeben, ein Thema je Lauf, Datei früh schreiben
   - Phase 4 (Filmlook) und die Endabnahme-Prüfliste folgen als eigene Kurzläufe
+
+### 075 · 2026-12-01 17:36 CET · N23: Endabnahme-Agent mit höheren Limits
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - Der Auftraggeber hat die Limits der Vorlage `kreativultra` erhöht
+  - `list_specialists` zeigt nur Altwerte (96 Iterationen, 1800 s). Die Vorlagenwerte sind von hier nicht einsehbar.
+- **Entscheidung/Notiz:**
+  - 056a (Phase 2, klein) läuft weiter, kein doppelter Auftrag
+  - Danach **ein** größerer Auftrag: Phase 4 Filmlook und Endabnahme-Plan (Prüfliste, Trailer, Screenshots)
+  - Die tatsächliche Laufzeit prüfe ich am Bericht
