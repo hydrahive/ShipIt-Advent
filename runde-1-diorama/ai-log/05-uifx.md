@@ -99,3 +99,17 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Zeitschritt und Draw genau einmal pro Capture-Aufruf.
 - **Ergebnis:** Nur ?debug&manualClock deaktiviert die rAF-Spielschleife. step akzeptiert 0 < dt ≤ 50 ms; normale Spielseite unverändert.
 - **Belege:** src/core/{app,debug}.ts; npm run typecheck; npm run build
+
+### 015 · 2026-12-01 05:56 CET · Aufnahme-Backend und Regression geprüft
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; FFmpeg
+- **Prompt/Auftrag:** Medien unter SwiftShader aufnehmen; falls zu langsam lokales Grafik-Backend verwenden.
+- **Ergebnis:** Softwarelauf nach zwei zeitversetzten Checks beendet. NVIDIA Vulkan ist lokal verfügbar; native 1920×1080 bei 30 fps. Backbuffer nur im manuellen Debug-Modus erhalten, damit Standbilder nicht leer ausfallen. E2E und FX nach dem manuellen Takt grün.
+- **Belege:** _work/media/{slow-720,e2e.log,fx.log}; src/core/app.ts
+
+### 016 · 2026-12-01 05:59 CET · Drei native Wettbewerbs-Standbilder
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; Gemini 2.5 Flash
+- **Prompt/Auftrag:** Schreibtisch, Dorf und Finale mit Qualität Hoch aufnehmen und optisch prüfen.
+- **Ergebnis:** 1920×1080, 1,84/2,15/2,04 MB. Vorbesichtigung: Schreibtisch 8/10 (Reflexionskante), Dorf 7/10 (Randbeschnitt und Figuren), Finale 9/10 (kleine Figuren, Partikel eher Glitzer). Warmup rendert nur den letzten Simulationsschritt.
+- **Belege:** media/screenshot-{1-schreibtisch,2-dorf,3-finale}.png; _work/media/stand-final/capture.log

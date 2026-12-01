@@ -27,6 +27,7 @@ const playing = (state: GameState) => state === 'village' || state === 'interior
 export function createApp(parent: HTMLElement) {
   applyFeatureOverrides();
   const events = createEvents(), state = createState(events);
+  const debug = new URLSearchParams(location.search).has('debug');
   const renderer = new WebGLRenderer({ antialias: true });
   renderer.toneMapping = NeutralToneMapping; // Lead #033: AgX entsättigte die blaue Stunde (Sättigung 24,6 → 96,8 mit Neutral)
   renderer.toneMappingExposure = 1.0;
@@ -56,7 +57,6 @@ export function createApp(parent: HTMLElement) {
   }
   const controls = createInput(renderer.domElement, () => { if (playing(state.current)) state.go('pause'); });
   const { input } = controls;
-  const debug = new URLSearchParams(location.search).has('debug');
   const player: Ctx['player'] = { position: new Vector3(), yaw: 0, object: null };
   const interact = createInteract(player.position, events, () => playing(state.current));
   let audioReady: Promise<void> | undefined;
@@ -104,10 +104,10 @@ export function createApp(parent: HTMLElement) {
   let virtualMs = 0;
   const debugPanel = createDebug(ctx, parent, { ...controls, place: walker.place, skipFlyin: flight.skipFlyin,
     anchors: () => houses.anchors, fxInfo: fx.info,
-    step: manualClock ? (dt: number) => {
+    step: manualClock ? (dt: number, draw = true) => {
       if (!Number.isFinite(dt) || dt <= 0 || dt > .05) throw new RangeError('Ungültiger Capture-Zeitschritt');
       virtualMs += dt * 1000;
-      tick(dt, virtualMs);
+      tick(dt, virtualMs, draw);
     } : undefined,
   });
   if (debug) Object.assign(Reflect.get(window, '__SHIPIT__'), {
@@ -159,7 +159,7 @@ export function createApp(parent: HTMLElement) {
   }
   addEventListener('resize', resize); resize();
   state.go('desk');
-  function tick(realDt: number, ms: number) {
+  function tick(realDt: number, ms: number, draw = true) {
     const dt = Math.min(Math.max(realDt, 0), .05);
     if (input.pressed('music')) music(true);
     if (input.pressed('pause')) {
@@ -193,8 +193,8 @@ export function createApp(parent: HTMLElement) {
       followMoon(moon, moonFocus);
     }
     fx.update(dt, ms / 1000);
-    fx.render(dt);
-    ui.update(); debugPanel.update(realDt); input.endFrame();
+    if (draw) { fx.render(dt); ui.update(); debugPanel.update(realDt); }
+    input.endFrame();
   }
   if (!manualClock) {
     let last: number | undefined;

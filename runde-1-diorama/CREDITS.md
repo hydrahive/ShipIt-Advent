@@ -2,6 +2,14 @@
 
 Automatisch erzeugt aus `ai-log/assets.jsonl` (`scripts/credits.py`). Jede Datei ist mit Prüfsumme belegt.
 
+## Eigenes Rendering
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `media/screenshot-1-schreibtisch.png` | Playwright / Chromium / In-Game WebGL | eigene Erzeugung aus Spielinhalten | Eigenes Rendering (Medienpaket 043) | `5c5c99ec3971` |
+| `media/screenshot-2-dorf.png` | Playwright / Chromium / In-Game WebGL | eigene Erzeugung aus Spielinhalten | Eigenes Rendering (Medienpaket 043) | `ba866f67b9c9` |
+| `media/screenshot-3-finale.png` | Playwright / Chromium / In-Game WebGL | eigene Erzeugung aus Spielinhalten | Eigenes Rendering (Medienpaket 043) | `defa94bc22d5` |
+
 ## KI-generiert
 
 | Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |

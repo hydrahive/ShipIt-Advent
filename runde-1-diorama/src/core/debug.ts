@@ -9,7 +9,7 @@ export function createDebug(ctx: Ctx, parent: HTMLElement, controls: {
   skipFlyin(): void;
   anchors(): Record<string, Vector3>;
   fxInfo(): unknown;
-  step?(dt: number): void;
+  step?(dt: number, draw?: boolean): void;
 }) {
   if (!ctx.debug) return { update(_dt: number) {} };
   const log: { name: EventName; payload: unknown }[] = [];
