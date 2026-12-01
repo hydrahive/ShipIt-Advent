@@ -9,7 +9,7 @@ export const musicFiles: Partial<Record<LocationTrack, string>> = {
   sleigh: 'sleigh.mp3',
   bakery: 'bakery.mp3',
   livingroom: 'livingroom.mp3',
-  chapel: 'desk.mp3', // Zulässiges Alternativwerk Stille Nacht; Orgel-Generierung zweimal gescheitert.
+  chapel: 'chapel.mp3', // Es ist ein Ros entsprungen (Praetorius 1609), Lyria: Orgel + wortloser Chor
   workshop: 'workshop.mp3',
   finale: 'finale.mp3',
 };

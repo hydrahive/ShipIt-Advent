@@ -106,3 +106,31 @@ Verworfene bzw. fehlgeschlagene Versuche (Prompts wörtlich):
 - **Prompt/Auftrag:** prompts/028-audio-realismus.md §7, Abnahme A1 A2 R7
 - **Ergebnis:** Typecheck/Build, npm run test:audio, src/audio/verify.mjs und E2E jeweils grün. Sieben Dateien, 3.452.638 Audio-Bytes bzw. 4.125.311 Bytes dist/ (du -sb). Dateidecoder-Peaks 0,3592–0,4062; defektes Desk-MP3 → Partitur. E2E: erster Frame 1783 ms, Einflug 3550 ms, Quest 5/5, keine Fehler. A2: Master-Lowpass ~987 Hz beim Einflug; Offline-Glas RMS 0,02181 → 0,00271; 18 Effekte und 4 Betten signalführend. A1: ohne Eingabe kein Context; Klick/Mute-Pfade grün, aber App entsperrt bereits beim ersten M und zweites M vor Klick ergibt RMS 0,0064 (src/core/app.ts:44–50, 103; nicht im erlaubten Bereich). R7: Kapellen-Orgelarrangement fehlt; Transkriptleerheit ist kein Hör- oder Melodiebeweis. Hörtest offen.
 - **Belege:** shipitgithub/_work/audio-realismus/{build,typecheck,test-audio,verify,e2e,preclick-m,music-metrics}.log; f039bbe, 2a971fd, 6fbad64, 39b86e2. Branch-Preview http://127.0.0.1:18234/ (18104 durch Lead-Preview belegt und unverändert).
+
+### 015 · 2026-12-01 03:02 CET · Start: Nachtrag Kapelle und robuster Lowpass-Test
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/030-audio-kapelle.md (Nachtrag)
+- **Ergebnis:** Worktree _wt/r1-audio-kapelle, Branch r1/audio/kapelle von c0f78fe (Briefing nennt d5ce740; Auftrag und Hook verlangen c0f78fe, das enthält d5ce740). node_modules per Symlink auf den Hauptbaum, nichts installiert.
+- **Belege:** git worktree list; Briefing 030
+
+### 016 · 2026-12-01 03:08 CET · Erster Neuversuch: eigener Kapellen-Track
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** generate_music google/lyria-3-clip-preview; ffmpeg; transcribe_audio local/whisper
+- **Prompt/Auftrag:** Instrumental church arrangement without any lyrics or words. "Es ist ein Ros entsprungen" (public-domain German Christmas hymn, melody traditional, harmonized by Michael Praetorius in 1609). Recognizable hymn tune on a small chapel pipe organ with soft flute and principal stops, supported by a wordless chamber choir singing only sustained "ooh" and "aah" vowels, no text. Warm natural reverb like a small village chapel in winter, slow reverent tempo, gentle cadence. Faithful to the traditional melody, original arrangement.
+- **Ergebnis:** Versuch 1 lieferte eine MP3 (vorige Streamabbrüche: #012). Dieselbe Zweipass-Normalisierung wie die anderen Titel (Ziel −20 LUFS, kurze Fades). Final: 26,25 s, 420 927 Bytes, −20,45 LUFS, −9,28 dBTP, Stereo, 44,1 kHz, MP3 128 kbit/s. Whisper erkannte keine Sprache; kein Hör- oder Melodieabgleich.
+- **Belege:** shipitgithub/_work/assets/audio/chapel-1.mp3 (Rohdatei); public/audio/music/chapel.mp3; ai-log/assets.jsonl; src/audio/files.ts
+
+### 017 · 2026-12-01 03:16 CET · Audiotest: Zielwert abwarten, Kapelleneintritt messen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; playwright-core / Chromium
+- **Prompt/Auftrag:** prompts/030-audio-kapelle.md §3–4
+- **Ergebnis:** Messung wartet per waitForFunction höchstens 10 s auf 962 ± 20 Hz. M vor Klick unverändert geprüft. Kapellen-MP3 wird einmal geladen, dekodiert und beim Eintritt gestartet. Parallel zu E2E traf der erste Lastlauf den Zielwert, aber der zweite Tab lief beim Fallback in einen Lade-Timeout. Die Hauptseite wird nun nach ihrer Prüfung geschlossen, bevor der Fallback startet. Wiederholung parallel: Audio und E2E Exit 0, Lowpass 962,5 Hz.
+- **Belege:** tests/audio-ingame.mjs; shipitgithub/_work/audio-kapelle/{test-audio-parallel-zwei-tabs,test-audio-parallel,e2e-parallel}.log
+
+### 018 · 2026-12-01 03:16 CET · Abschluss: R7-Nachtrag im Browser geprüft
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Chromium; tsc; Vite
+- **Prompt/Auftrag:** prompts/030-audio-kapelle.md; R7
+- **Ergebnis:** Drei aufeinanderfolgende Produktions-Audioläufe grün: 962,4 / 962,3 / 962,3 Hz, jeweils RMS 0,00000 und 0 AudioContexts nach M vor Klick, Kapellenbuffer gestartet, MP3-Fallback intakt. E2E: alle Stationen, Quest 5/5, keine Fehler. Typecheck/Build grün, dist 6 002 273 Bytes. Audiomodul: 18 SFX und vier Ambiente-/Windbetten signalführend. Hörabgleich offen. Lead-Vorschau 18104 unverändert, Branch-Vorschau 18246.
+- **Belege:** shipitgithub/_work/audio-kapelle/{test-audio-1,test-audio-2,test-audio-3,e2e-parallel,build,verify}.log; Implementierung im Commit mit Log-Trailer #018
