@@ -1362,3 +1362,70 @@ Format und Regeln: `ai-log/README.md`.
   - Licht und Material Runde 2 sowie die Technik gehen jetzt auf main, Flag weiter aus.
   - So arbeiten Runde 3 (055a/b) und der Tannen-Fix 057 auf derselben Basis.
   - **K12 für Hütte ✅.**
+
+### 073 · 2026-12-01 17:33 CET · Testseite auf main 8f9f953, Runde 3 Licht (055a) gestartet
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - Vorschau-Worktree `_wt/preview` auf `8f9f953` umgestellt; der Vite-Dev-Server (PID 3115976) lädt neu
+  - Worktree `_wt/r1-engine-huette-technik` entfernt (gemergt)
+  - Branch `r1/realismus/huette-r3` von main für 055a angelegt (Auftrag 644ea4c9 an schneekugel-realismus)
+- **Entscheidung/Notiz:**
+  - **055b (Material) läuft nacheinander, nicht parallel:** schneekugel-world ist noch mit dem Tannen-Fix 057 beschäftigt
+  - Neue Schattenwerfer brauchen Layer 1 (Folge des Fixes 054), das steht im Briefing
+
+### 074 · 2026-12-01 17:34 CET · 056 Kreativkonzept: Timeout 600 s → klein neu geschnitten (056a)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 1375e754 (schneekugel-endabnahme): „Timeout nach 600s“, keine Datei geschrieben
+- **Ergebnis:**
+  - Das Limit von 600 s entspricht der Vorlage `kreativultra` (Modellkette Fable → Astra). Der Agent läuft also auf der neuen Vorlage.
+  - Mit Repo-Suche, Dossiers und Bildanalyse war der Auftrag zu breit für 600 s.
+  - Neu geschnitten als 056a (Auftrag a18c4d64): **nur Phase 2, Übergang**
+    - 5 Dateien vorgegeben (`desk.ts`, `globe.ts`, `globeInterior.ts`, `post.ts`, `finish.ts`)
+    - keine Bilder, keine Suche
+    - Datei früh schreiben, höchstens 80 Zeilen
+- **Entscheidung/Notiz:**
+  - Für kreativultra-Läufe gilt: höchstens 5 Dateien vorgeben, ein Thema je Lauf, Datei früh schreiben
+  - Phase 4 (Filmlook) und die Endabnahme-Prüfliste folgen als eigene Kurzläufe
+
+### 075 · 2026-12-01 17:36 CET · N23: Endabnahme-Agent mit höheren Limits
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - Der Auftraggeber hat die Limits der Vorlage `kreativultra` erhöht
+  - `list_specialists` zeigt nur Altwerte (96 Iterationen, 1800 s). Die Vorlagenwerte sind von hier nicht einsehbar.
+- **Entscheidung/Notiz:**
+  - 056a (Phase 2, klein) läuft weiter, kein doppelter Auftrag
+  - Danach **ein** größerer Auftrag: Phase 4 Filmlook und Endabnahme-Plan (Prüfliste, Trailer, Screenshots)
+  - Die tatsächliche Laufzeit prüfe ich am Bericht
+
+### 076 · 2026-12-01 17:38 CET · 056a abgebrochen (max_tokens 16384) → 056b in Stücken
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung a18c4d64: „max_tokens (16384) erreicht, Tool-Argumente unvollständig“, keine Datei geschrieben
+- **Ergebnis:**
+  - Ursache: Die ganze Datei wurde in einem einzigen `file_write`-Aufruf geschrieben und hat so das Ausgabelimit gesprengt
+  - Neu als 056b (Auftrag f985e425):
+    - 4 Stücke zu je höchstens 25 Zeilen (`file_write` + 3× `cat >>`)
+    - Ist-Stand des Einflugs (`desk.ts:44–63`) als Fakten im Briefing mitgegeben, damit er nicht mehr lesen muss
+- **Entscheidung/Notiz:**
+  - Die erhöhten Limits betreffen offenbar Laufzeit bzw. Iterationen, das Ausgabelimit pro Antwort steht weiter bei 16 384
+  - Regel für schneekugel-endabnahme: Dateien immer in Stücken von höchstens 25–40 Zeilen schreiben lassen
+
+### 077 · 2026-12-01 17:42 CET · Konzept Phase 2 ✅ → 058 (fx, Linse), 059 (audio, Dorf dumpf), 060 (Konzept Phase 4)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung f985e425 (schneekugel-endabnahme, 056b): erster erfolgreicher Lauf in Stücken
+- **Ergebnis:**
+  - Konzept `docs/konzept/phase2-uebergang.md` (65 Zeilen, aus `_work` übernommen)
+    - Empfehlung: Variante A „Linse“, Schärfezug und Glaswölbung mit Farbsaum im bestehenden `finish.pass`, ca. 0,3–0,5 ms nur beim Flug, neues Flag `transition`
+    - Verworfen: B (echte DOF, der Composer hat keine Tiefe) und C (Schneeschleier wirkt wie ein Schnitt)
+  - **Befund Ton, vom Lead im Code bestätigt:**
+    - Lowpass auf dem Master (`graph.ts:10–11`); `desk.ts:57` → im Dorf bleibt alles bei 962 Hz
+    - `audio-ingame.mjs:127` prüft diesen Wert sogar als Soll
+    - Widerspricht `AUFTRAG.md:88` („die Schreibtisch-Musik wird dumpf“). Ein seit M2 unentdeckter Fehler: die ganze Dorf-Akustik dumpf
+  - Aufträge:
+    - **058** → schneekugel-fx (e420444a), Branch `r1/fx/uebergang-linse`
+    - **059** → schneekugel-audio (ea3c9567), Branch `r1/audio/dorf-klar`
+    - **060** → schneekugel-endabnahme (6f4cbcc2): Konzept Phase 4 Filmlook, 4 Stücke, nur 2 Dateien
+- **Entscheidung/Notiz:**
+  - Modell laut Spezialist: „Claude, Version von innen nicht feststellbar“. Seine Läufe enden bei 600 s bzw. 16k, das passt zu kreativultra.
+  - Phase 2 startet parallel zu Phase 1, Runde 3: keine Datei-Überschneidung (fx: `finish.ts`/`desk.ts`; realismus: `cabin/*`; audio: `src/audio/*`)
+  - Flag `transition` geht nur bei grüner Abnahme auf an
+  - Last ca. 28, deshalb in allen Briefings zuerst Code, Tests später

@@ -848,3 +848,65 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 055a
 - **Ergebnis:** Lokaler kalter Bounce ohne Ambient-Änderung und ohne Schattenpass. Kamin aus Schwarz 43,00→41,32 %, Blau 37,73→43,76 %. Tischunterseite laut Bildanalyse weiterhin dunkel, kein harter Sprossenschatten im finalen Abnahmebild. Totale 235 Calls. E2E und GPU nicht freigabefähig; GPU-Lauf vor dem zusätzlichen Fill. Eigene Ports frei.
 - **Belege:** _work/huette-r3/licht/nachtrag/{final,capture.log,e2e.log,e2e-last.txt,gpu.log,gpu-last.txt,server-cleanup.log}.
+### 110 · 2026-12-01 17:47 CET · R3 Material: Polstersessel und Decke
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Weiche Radien, Keder und matte Wolle; etwas aus der Kaminachse gerückt. Bestehender Textilbatch wirft auf Layer 1 Schatten.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 111 · 2026-12-01 17:47 CET · R3 Material: Kontakte und mattes Tischholz
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Weiche dunkle Bodenkontakte im vorhandenen Decal-Bündel, Tisch inklusive Mappe. Glanzfilm auf der Hüttenplatte durch matte Oberfläche ersetzt.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 112 · 2026-12-01 17:48 CET · R3 Material: Keramik und Wachs
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Tassenfuß, Töpferspur, Lippe und geschwungener Bogenhenkel in einem Keramik-Batch. Wachskrater mit rauem Sheen; getrennter Layer-1-Schattenwerfer, bei insgesamt gleicher Zahl Tischbatches.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 113 · 2026-12-01 17:48 CET · R3 Material: Nadelzweige und Geschenkpapier
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Dichterer Innenbaum mit feiner prozeduraler Nadel-Normale und zusätzlicher Aststaffelung im bestehenden Kronenbatch. Geknittertes Papier und plastischere Schleifen.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 114 · 2026-12-01 17:49 CET · R3 Material: Steine, Schamotte und Asche
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Gebrochene Steine mit wechselnden Winkeln und versetzten Stößen, abklingender Ruß, matte Mörtelfugen und Aschesplitter im Steinbatch.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 115 · 2026-12-01 17:49 CET · R3 Material: Regal und gealterte Buchrücken
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Hellere Regalkanten und asymmetrische Anordnung, Rückenprägung und Abrieb in alter Geometriegruppe.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 116 · 2026-12-01 17:49 CET · R3 Material: Turbulenter Dampf
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Schmalere Bande und mehrskaliges advectiertes Rauschen statt gleichmäßiger Dampfsäule, weiterhin im einzelnen Dampf-Draw.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 117 · 2026-12-01 17:49 CET · R3 Material: Gewebter Vorhang
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Weiche Faltenbahnen mit Textilrelief im vorhandenen Schatten-/Textilbatch, neben dem Fensterbereich. Fensterdatei und Trefferobjekt unverändert.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 118 · 2026-12-01 18:01 CET · R3 Material: Bild- und Technikprobe dokumentieren
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, GPT-4o, Claude Sonnet 4.5
+- **Prompt/Auftrag:** 055b · acht Material-Schritte
+- **Ergebnis:** Build grün. Totale 233 Calls, Kamin 123, Fenster 47, Kamin aus 118. Cabin Exit 0 bei Last 11,13. Weitere Suiten sowie FPS wegen Last nicht gestartet. GPT-4o bevorzugt neu in beiden Reihenfolgen, Sonnet jeweils links und damit unentschieden. Vergleich mit Kritik-R2 enthält auch Unterschiede zwischen den Basen; kein isolierter Lichtvergleich.
+- **Belege:** _work/huette-r3/material/{endstand,nah,bewertung.md,screenshots.log,cabin.log}
