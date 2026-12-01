@@ -1,11 +1,12 @@
 import { MathUtils, Vector3 } from 'three';
 import type { Ctx } from '../core/types';
 import { buildSanta } from '../world';
+import { createFootprints } from './footprints';
 import { onIce } from './pond';
 
 export function createPlayer(ctx: Ctx) {
   const { player, layout, state, events, camera, input, collision } = ctx;
-  const santa = buildSanta();
+  const santa = buildSanta(), footprints = createFootprints(ctx);
   ctx.scene.add(santa.root);
   player.object = santa.root;
   const forward = new Vector3();
@@ -91,7 +92,14 @@ export function createPlayer(ctx: Ctx) {
       const pace = Math.hypot(pos.x - startX, pos.z - startZ) / Math.max(dt, .001);
       if (pos.y === ground && pace > 1) {
         step += pace * dt;
-        if (step > 1.65) { step = 0; ctx.audio.sfx(inRoom || icy ? 'step' : 'step_snow', { at: pos, pitch: icy ? 1.4 : 1 }); }
+        if (step > 1.65) {
+          step -= 1.65;
+          const onPond = onIce(ctx, pos.x, pos.z);
+          ctx.audio.sfx(inRoom || onPond ? 'step' : 'step_snow', { at: pos, pitch: onPond ? 1.4 : 1 });
+          if (!inRoom && !onPond && Math.hypot(pos.x - layout.PLAZA.x, pos.z - layout.PLAZA.z) > layout.PLAZA.radius) {
+            footprints.stamp(pos, Math.atan2(velocity.x, velocity.z));
+          }
+        }
       }
       santa.root.position.copy(pos);
       skid = MathUtils.damp(skid, icy && pace > .6 ? Math.sin(t * 4) * .22 : 0, 8, dt);

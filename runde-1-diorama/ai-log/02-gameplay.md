@@ -85,3 +85,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 022: Gameplay M2
 - **Ergebnis:** Die Glocke schwingt im bestehenden World-Mesh. Jede Laternenposition schaltet bewusst alle acht gemeinsam (geteiltes World-Material). Q sendet das vereinbarte Shake-Event, wackelt nach der Kameraführung und hat drei Sekunden Sperrzeit.
 - **Belege:** npm run typecheck grün; app.ts: eine verdrahtende Zeile.
+
+### 013 · 2026-12-01 02:11 CET · Fußspuren im Schnee
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 022: Gameplay M2
+- **Ergebnis:** Schrittpaare folgen dem Geländeverlauf; auf Eis, dem gepflasterten Platz und in Innenräumen keine Abdrücke. Der Ringpuffer ersetzt die ältesten Abdrücke.
+- **Belege:** npm run typecheck grün.
