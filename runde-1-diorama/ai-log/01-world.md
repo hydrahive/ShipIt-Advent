@@ -369,3 +369,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 032c
 - **Ergebnis:** Großskalige Farbvariation, Sastrugi-Normalen, zwei gedrehte Normal-Skalen und optische Mulden-AO, unveränderte Geometrie. Slope-Verstärkung brachte 31,00 statt 31,01, daher Ansatz gewechselt. Schritt 1: σL 31,15, Gemini 2/10, GPT-4o 4/10; keine Verbesserung der unabhängigen Bildnote.
 - **Belege:** _work/realismus/dorf-c/{Schritt1-Augenhoehe.png,streuung.txt}.
+
+### 054 · 2026-12-01 04:29 CET · Realismus: Glitzer in gefilterten Weltzellen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 032c
+- **Ergebnis:** Kristalle in etwa 6 cm großen Weltzellen mit Abstands-/Pixel-LOD, Mond-Halbvektor und Begrenzung auf beleuchteten Schnee; keine zusätzlichen Draw Calls.
+- **Belege:** _work/realismus/dorf-c/Glitzer-{Augenhoehe,Platz}.png; glitzer.log.
