@@ -4,6 +4,8 @@ import { buildSanta } from '../world';
 import { createFootprints } from './footprints';
 import { onIce } from './pond';
 
+const LOOK_TURN = .0018; // rad/px, für beide Pointer-Lock-Achsen
+
 export function createPlayer(ctx: Ctx) {
   const { player, layout, state, events, camera, input, collision } = ctx;
   const santa = buildSanta(), footprints = createFootprints(ctx);
@@ -57,8 +59,8 @@ export function createPlayer(ctx: Ctx) {
       const { position: pos } = player;
       const mouse = input.mouseDelta();
       const inRoom = state.current === 'interior';
-      player.yaw -= mouse.x * .0025;
-      pitch = MathUtils.clamp(pitch - mouse.y * .0025, -1.2, 1.15);
+      player.yaw -= mouse.x * LOOK_TURN;
+      pitch = MathUtils.clamp(pitch - mouse.y * LOOK_TURN, -1.2, 1.15);
       if (input.pressed('view')) state.data.view = state.data.view === 'first' ? 'third' : 'first';
       const z = Number(input.down('forward')) - Number(input.down('back'));
       const x = Number(input.down('right')) - Number(input.down('left'));

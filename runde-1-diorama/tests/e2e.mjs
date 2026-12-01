@@ -84,12 +84,14 @@ try {
   const initial = await snapshot();
   if (startInfo.cabin) {
     // The cabin has a fixed eye position and turns only on a drag, not hover.
+    const cabinYaw = await evaluate(() => window.__SHIPIT__.cabin().yaw);
     const canvas = await page.locator('canvas').boundingBox();
     assert.ok(canvas);
     const x = canvas.x + canvas.width * .49, y = canvas.y + canvas.height * .45;
     await page.mouse.move(x, y); await page.mouse.down();
     await page.mouse.move(x + 115, y - 25, { steps: 4 }); await page.mouse.up();
-    await wait(() => Math.abs(window.__SHIPIT__.cabin().yaw) > .3);
+    // 115 px × 0,0028 rad/px ergeben −0,322 rad nach dem Nachführen.
+    await wait(yaw => Math.abs(window.__SHIPIT__.cabin().yaw - yaw + .322) < .02, cabinYaw);
   } else {
     await page.mouse.move(900, 20);
     await wait(start => {
@@ -129,7 +131,11 @@ try {
   const ego = await snapshot(); assert.ok(Math.abs(ego.camera[2] - ego.position[2]) < .02);
   assert.equal(ego.lock, false, 'Der Debug-Durchlauf darf keinen Pointer Lock benötigen');
   await station('05', 'dorf-first');
-  await aim(180, 15); await wait(() => window.__SHIPIT__.snapshot().yaw < -.4);
+  // Beide Pointer-Lock-Achsen nutzen jetzt 0,0018 rad/px.
+  await aim(180, 15); await wait(() => {
+    const { yaw, pitch } = window.__SHIPIT__.snapshot();
+    return Math.abs(yaw + .324) < .01 && Math.abs(pitch + .177) < .01;
+  });
   await aim(-180, -15); await wait(() => Math.abs(window.__SHIPIT__.snapshot().yaw) < .02);
   await hold(['w'], () => wait(() => window.__SHIPIT__.snapshot().position[2] < 11));
   await hold(['s'], () => wait(() => window.__SHIPIT__.snapshot().position[2] > 11.6));
@@ -175,9 +181,8 @@ try {
   await byAnchor('sleigh'); await state('sleigh');
   await wait(() => window.__SHIPIT__.snapshot().camera[1] > 2 && window.__SHIPIT__.snapshot().yaw > .4);
   await aim(0, -300);
-  // Lead #119: Mit cabin (Standard seit Freeze) läuft SwiftShader langsamer; die Spielzeit (dt-Deckel 0,05)
-  // braucht dann länger für 15 m. Auf echter GPU steigt der Schlitten in ~2 s auf 12 m (119-live).
-  await hold(['w'], () => wait(() => window.__SHIPIT__.snapshot().position[1] > 15, undefined, 45000));
+  // Lead #119: Mit cabin läuft SwiftShader langsamer; der dt-Deckel verlängert den Steigflug.
+  await hold(['w'], () => wait(() => window.__SHIPIT__.snapshot().position[1] > 15, null, 45000));
   await aim(0, 276); // von +35° auf etwa −3°, gleicht den leichten Auftrieb aus
   const beforeTurn = (await snapshot()).yaw;
   await aim(145); await wait((yaw) => window.__SHIPIT__.snapshot().yaw < yaw - .3, beforeTurn);

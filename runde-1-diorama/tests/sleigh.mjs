@@ -81,6 +81,7 @@ try {
   await station('01-maus-steigflug');
   await press('e'); await wait(() => document.querySelector('#toast').textContent.includes('Erst landen'));
   const beforeDescent = await snapshot();
+  // Nur die Sitz- und Dorfkamera wurden gedrosselt: 80 px × 0,0032 = 0,256 rad Yaw.
   await look(80, 600);
   await wait(({ y, yaw }) => {
     const s = window.__SHIPIT__.snapshot(); return s.position[1] < y - 1 && s.pitch < -.20 && s.yaw < yaw - .15;
