@@ -605,3 +605,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 045b
 - **Ergebnis:** Wege zum Westweiler über Brücke, zur Mühle, zum Aussichtspunkt und zu Ost- und Talhäusern; Schnee-Shader statt separater Meshes.
 - **Belege:** src/world/outerPaths.ts und snowTracks.ts.
+
+### 088 · 2026-12-01 14:27 CET · Realismus: Laternen ohne neue Licht- oder Draw-Pässe
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 045b
+- **Ergebnis:** Elf Außenlaternen teilen die vorhandenen Instanzbatches für Pfosten und emissive Leuchtkörper. Keine neuen Schattenlichter.
+- **Belege:** _work/landschaft/Nachher-{Uebersicht,Bach,Weiler}.png; nachher/g1-frontal.png.

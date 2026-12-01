@@ -1,3 +1,4 @@
+import { outerLanterns } from './outerPaths';
 import { outerHouses } from "./outerHouses";
 import { buildBrook } from './brook';
 import { bridgeGround, brookBank, brookX, outerTerrain } from './outerTerrain';
@@ -292,12 +293,14 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
     const a = (i + .5) * Math.PI / 4;
     return pose(PLAZA.x + PLAZA.radius * Math.cos(a), 0, PLAZA.z + PLAZA.radius * Math.sin(a), a);
   });
+  for (const [x,z] of outerLanterns) lanterns.push(pose(x, groundHeight(x,z), z));
   const lamp = new Cutouts();
   lamp.add(cylinder(.065, .18, 2.55, 8), 0x526271, 0, 1.275, 0);
   lamp.add(box(.48, .11, .48), 0x514657, 0, 2.44, 0);
   lamp.add(cylinder(0, .42, .32, 4).rotateY(Math.PI / 4), 0xd9e8f4, 0, 3.01, 0);
   const lampModel = lamp.finish(new T.Group());
-  root.add(stamp(lampModel.geometry, lampModel.material, lanterns));
+  const lampPosts = stamp(lampModel.geometry, lampModel.material, lanterns);
+  lampPosts.name = 'village-lamp-posts'; root.add(lampPosts);
   root.add(stamp(box(.36, .44, .36).translate(0, 2.71, 0),
     new T.MeshStandardMaterial({ color: 0xffd49d, emissive: 0xff992f, emissiveIntensity: 1.1 }), lanterns));
 }
