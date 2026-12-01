@@ -6,6 +6,10 @@ import { seed } from '../world/craft';
 const counts = { low: 900, medium: 1600, high: 2100 };
 const liftSeconds = .52;
 const drag = Math.LN2 / 1.65; // exponential current, half-life in seconds
+function rise(seconds: number) {
+  const q = Math.min(1, seconds / liftSeconds);
+  return q * q * (3 - 2 * q);
+}
 
 export function createSnow(ctx: Ctx) {
   const { events, state, features, villageRoot, collision, layout } = ctx;
@@ -48,7 +52,7 @@ export function createSnow(ctx: Ctx) {
     const sink = (3.1 + 4.6 * ((size - .19) / .52) ** 2) * scaleDesk;
     return { x, y: i % 5 === 0 ? Math.min(floor + sink * 6, spawnHeight) : floor + .035, z,
       size, sink, vx: 0, vy: 0, vz: 0, phase: random() * tau, rate: (.55 + random() * .9) * tau,
-      yaw: random() * tau, lift: 0, settled: i % 5 !== 0, circulating: i % 7 === 0 };
+      yaw: random() * tau, lift: 0, ambient: false, exteriorFall: i % 16 === 0, settled: i % 5 !== 0, circulating: i % 7 === 0 };
   });
   const dummy = new Object3D(), tint = new Color();
   for (let i = 0; i < particles.length; i++) {
@@ -58,14 +62,14 @@ export function createSnow(ctx: Ctx) {
   }
   let lastTime: number | undefined;
   let age = Infinity;
-  let awake = 0, total = 0, airborne = 0, highest = 0, outside = 0;
+  let awake = 0, total = 0, airborne = 0, ambientAirborne = 0, highest = 0, shakePeak = 0, outside = 0;
   const off = events.on('shake', ({ strength, source }) => {
     if (!features.shake) return;
     if (source !== 'quake' && state.current !== 'desk') return;
     if (source === 'quake' && state.current !== 'village' && state.current !== 'finale') return;
     const impulse = Math.max(.25, Math.min(1.5, strength));
     const handedness = random() < .5 ? -1 : 1;
-    age = 0;
+    age = 0; shakePeak = 0;
     for (let i = 0; i < particles.length; i++) {
       const f = particles[i];
       const a = Math.atan2(f.z, f.x), flow = (13 + random() * 9) * handedness * impulse * scaleDesk;
@@ -74,7 +78,7 @@ export function createSnow(ctx: Ctx) {
       f.vx = Math.cos(a) * radial - Math.sin(a) * flow;
       f.vz = Math.sin(a) * radial + Math.cos(a) * flow;
       f.vy = Math.min(36, f.vy * .20 + lift);
-      f.lift = 0;
+      f.lift = 0; f.ambient = false;
       if (impulse >= .8 && i % 5 === 0) {
         // A fast upward current lifts a fraction of the cloud, then releases it
         // to gravity. The local ceiling prevents a flat sheet at the apex.
@@ -92,33 +96,30 @@ export function createSnow(ctx: Ctx) {
       const dt = lastTime === undefined ? 0 : Math.min(.25, Math.max(0, t - lastTime));
       lastTime = t;
       if (!villageRoot.visible || state.current === 'pause') return;
-      const rise = (seconds: number) => {
-        const q = Math.min(1, seconds / liftSeconds);
-        return q * q * (3 - 2 * q);
-      };
       const loftStep = rise(age + dt) - rise(age);
       age += dt;
       const inside = state.current === 'village' || state.current === 'sleigh' || state.current === 'finale';
       const fade = Math.exp(-dt * drag);
       const travel = (1 - fade) / drag;
       const n = counts[ctx.quality.level];
-      awake = total = airborne = highest = outside = 0;
+      awake = total = airborne = ambientAirborne = highest = outside = 0;
       let m = 0, g = 0;
       for (let i = 0; i < particles.length; i++) {
         const f = particles[i];
-        if (f.settled && inside && f.circulating && age > 6) {
-          // Continuous slow snow for the playable view, reset only at the ceiling.
-          const ceiling = originY + Math.sqrt(Math.max(0, radius ** 2 - f.x ** 2 - f.z ** 2));
+        if (f.settled && age > 6 && (inside ? f.circulating : f.exteriorFall)) {
+          const ceiling = ceilingAt(f.x, f.z);
           const floor = collision.groundHeight(f.x, f.z);
           if (ceiling - floor > 4) {
-            f.y = ceiling - (1 + random() * (ceiling - floor - 3)); f.settled = false;
+            // Start the idle field staggered; each later lap begins just under the glass.
+            f.y = ceiling - (1 + (age === Infinity && !f.ambient ? random() * (ceiling - floor - 3) : 0));
+            f.settled = false; f.ambient = true;
           }
         }
         if (!f.settled) {
           f.phase = (f.phase + f.rate * dt) % tau;
           f.x += f.vx * travel + .62 * Math.sin(f.phase) * dt;
           f.z += f.vz * travel + .54 * Math.cos(f.phase) * dt;
-          f.y += f.lift * loftStep + f.vy * travel - f.sink * (f.lift > 0 && age >= liftSeconds ? 1.35 : inside && age >= 6 && f.circulating ? .53 : 1) * (1 + .14 * Math.sin(f.phase)) * dt;
+          f.y += f.lift * loftStep + f.vy * travel - f.sink * (f.lift > 0 && age >= liftSeconds ? 1.35 : f.ambient ? .53 : 1) * (1 + .14 * Math.sin(f.phase)) * dt;
           f.vx *= fade; f.vy *= fade; f.vz *= fade;
           // Restrict motion to the connected volume above the terrain and inside
           // the inner glass. Cancel the outward flow component at the wall.
@@ -141,7 +142,8 @@ export function createSnow(ctx: Ctx) {
         total++;
         if (!f.settled) {
           airborne++;
-          if (age < Infinity && !(age >= 6 && f.circulating && inside)) awake++;
+          if (f.ambient) ambientAirborne++;
+          else if (age < Infinity) { awake++; shakePeak = Math.max(shakePeak, f.y); }
         }
         highest = Math.max(highest, f.y);
         if (Math.hypot(f.x, f.y - originY, f.z) > layout.GLOBE_RADIUS) outside++;
@@ -158,7 +160,7 @@ export function createSnow(ctx: Ctx) {
       flakes.count = m; glints.count = g;
       flakes.instanceMatrix.needsUpdate = glints.instanceMatrix.needsUpdate = true;
     },
-    info: () => ({ total, airborne, awake, highest, outside, age: Number.isFinite(age) ? age : null }),
+    info: () => ({ total, airborne, ambientAirborne, awake, highest, shakePeak, ceiling: originY + layout.GLOBE_RADIUS, outside, age: Number.isFinite(age) ? age : null }),
     dispose() {
       off(); flakes.removeFromParent(); glints.removeFromParent(); flakes.dispose(); glints.dispose();
       geometry.dispose(); matte.dispose(); foil.dispose();

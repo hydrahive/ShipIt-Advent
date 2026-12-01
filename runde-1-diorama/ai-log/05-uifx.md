@@ -333,3 +333,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** N26: kräftiges Schütteln soll Schnee von ganz oben fallen lassen.
 - **Ergebnis:** Ein Teil der bestehenden Instanzen steigt in einem kurzen weichen Hub; Zielhöhe folgt lokal der Kuppel. Danach sinken gerade die hoch gewirbelten Flocken etwas schneller, damit kein lang stehender Schleier entsteht.
 - **Belege:** src/fx/snow.ts
+
+### 046 · 2026-12-01 18:46 CET · 065 A2: Leises Rieseln in der Miniatur
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Ruheschnee auch am Schreibtisch, in der Hütte und beim Flug.
+- **Ergebnis:** Auf den vorhandenen Instanzbatches außen 1/16, innen weiterhin 1/7. Versetzte Startphase, danach Neustart unter der lokalen Decke. Rieseln und Rest der Schüttelwolke separat gezählt.
+- **Belege:** src/fx/snow.ts
