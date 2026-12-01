@@ -1081,3 +1081,31 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - G2 ✅
   - G5 bleibt offen bis nach 048. Dann folgt eine abschließende Ambiente-Runde mit festen Kameras (`r9-shots` um eine Landschaftskamera erweitern) und einem Paarvergleich mit 2 Modellen.
+
+### 059 · 2026-12-01 15:35 CET · Merge Dorfleben 048 (G3 ✅), Auftrag R2-LOOK aufgenommen, Phase 0 und 1 vergeben
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, Playwright, analyze_image (anthropic/claude-sonnet-4.5)
+- **Prompt/Auftrag:** Rückmeldung dc7e8c61 (world 048): G3 ✅, G4 ❌. Danach Intervention **N15 R2-LOOK** (wörtlich in `docs/AUFTRAG-R2-LOOK.md`)
+- **Ergebnis:**
+  - Merge `de16c0b`:
+    - 8 Spaziergänger mit Varianten, 3 Rehe mit Flucht
+    - Holzschlitten mit 2 Rentieren, 3 Rodelkinder
+    - Rauch aus allen `chimney:*`-Ankern, auch denen der neuen Weiler
+    - 8 Fernfiguren am Schreibtisch (1 Draw Call)
+    - Konflikt in `layout.ts`: HAMLETS/BROOK und VILLAGE_LIFE_PATHS waren beide reine Ergänzungen, beide übernommen
+  - G4 ❌, Lead-Rechnung: Die Fernfigur ist 2,5 m hoch, aus 530 m Kamerabstand bei fov 35 und 1080p sind das **≈ 8 px**. Claude-sonnet-4.5: „3–8 px, kaum Kontrast, man erkennt kein ‚da laufen Leute‘“. Erst ×3–4 (≈ 25–35 px) wäre erkennbar. Der Punkt geht in Phase 2 (Übergang) bzw. die Hütten-Kamera ein, weil man dort näher an die Kugel kommt.
+  - Integration: e2e, npc, gameplay-m2, fx und audio ✅. Sleigh und fps-gpu laufen nach, siehe `_work/qa/m058`.
+  - Draw Calls Mittel: Schreibtisch 209, Dorf 142, Finale 173
+  - **R2-LOOK:**
+    - Ziele K0–K13 in `docs/ZIEL.md` (`05aef74`)
+    - Neue Spezialistin **schneekugel-kritik** (Vorlage reviewer, unabhängig, liest nur Bilder, Kriterien laut Auftrag, gpt-5 und claude-sonnet-4.5)
+    - Neuer Spezialist **schneekugel-recherche-2**, damit C–F parallel laufen
+  - Vergeben:
+    - Phase 0: **050C, D** → schneekugel-recherche (Branch `r1/recherche/r2`), **050E, F** → schneekugel-recherche-2 (`r1/recherche/r2b`)
+    - Phase 1 in zwei Aufträgen ohne Datei-Überschneidung, Schnittstelle vom Lead festgelegt (`buildCabin` mit anchors, interactables und controls):
+      - **051** → schneekugel-realismus: Almhütte, Materialien, Licht, Fenster (K1, K4, K5)
+      - **052** → schneekugel-engine: sitzende Kamera und Blick-und-Klick (K2, K3)
+- **Entscheidung/Notiz:**
+  - Phase 1 startet parallel zur Recherche, weil sie die höchste Priorität hat (erster Eindruck) und die Zeit bis zum Freeze knapp ist (~28 h).
+  - Die Dossiers fließen in die Nachbesserungsrunden von Phase 1 und in die Phasen 2–4 ein.
+  - Alles hinter dem Flag `cabin`: Ist es Mi 20:00 nicht abnahmefähig, bleibt das heutige Zimmer.
