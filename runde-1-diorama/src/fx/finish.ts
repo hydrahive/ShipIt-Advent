@@ -30,16 +30,23 @@ export function createFinish(ctx: Ctx) {
         vec2 delta = uvScreen - globeCenter;
         float radius = 0.0;
         if (focus > 0.0 || cross > 0.0) radius = length(delta * aspect);
+        float fringe = 0.0;
         if (cross > 0.0) {
           float ring = 1.0 - smoothstep(.015, .27, abs(radius - globeRadius));
           uv += delta * cross * (.065 * ring - .017 * min(1.0, radius));
-          offset += delta / max(.05, radius) * (.005 * cross * ring);
+          float rim = 1.0 - smoothstep(.016, .075, abs(radius - globeRadius));
+          fringe = .00135 * cross * rim * smoothstep(.48, .64, radius);
         }
         vec4 c = texture2D(tDiffuse, uv);
+        if (fringe > 0.0) {
+          float white = smoothstep(.55, 1.05, min(c.r, min(c.g, c.b)));
+          offset += delta / max(.05, radius) * fringe * (1.0 - white);
+        }
         c.r = texture2D(tDiffuse, uv + offset).r;
         c.b = texture2D(tDiffuse, uv - offset).b;
+        float blur = 0.0;
         if (focus > 0.0 && radius > globeRadius * .90) {
-          float blur = focus * smoothstep(.90, 1.16, radius / globeRadius);
+          blur = focus * smoothstep(.90, 1.16, radius / globeRadius);
           vec2 b = texel * (11.0 * focus);
           vec3 soft = texture2D(tDiffuse, uv + b * vec2(.93,.31)).rgb
             + texture2D(tDiffuse, uv + b * vec2(-.81,-.43)).rgb
@@ -63,6 +70,8 @@ export function createFinish(ctx: Ctx) {
         // Multiplikatives Korn hebt den Schwarzwert auch bei animierter Phase nicht an.
         float grain = hash(floor(gl_FragCoord.xy) + vec2(frame * 19.0, frame * 37.0)) - .5;
         c.rgb *= (1.0 + grain * strength * mix(.048,.014,smoothstep(.04,.65,x)));
+        // Nullzentriertes Dither nach den Blur-Taps: löst Farbstufen im Himmel auf.
+        if (blur > 0.0) c.rgb += grain * (.0034 * blur) * sqrt(clamp(c.rgb, 0.0, 1.0));
         gl_FragColor = vec4(c.rgb * (1.0 - amount * smoothstep(.19,1.65,dot(v,v))), c.a);
       }`,
   });

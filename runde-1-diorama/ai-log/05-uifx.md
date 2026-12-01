@@ -222,3 +222,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Belege:** _work/uebergang/{first.log,desk-on/messung.json,abnahme.sh}
 
 > GPT-4o, einzelne Sichtprüfung von `desk-on/einflug-2.png` (kein Paarvergleich): Ja, der Glasdurchtritt in diesem Bild wirkt filmisch, da er dem Bild eine bemerkenswerte Tiefe und eine atmosphärische Wirkung verleiht. Eine Wölbung und leichte Farbsaumeffekte sind erkennbar, aber sie stören nicht, sondern tragen zur surrealen Darstellung bei.
+
+### 030 · 2026-12-01 17:55 CET · 058: Farbsaum auf den Rand beschränkt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Lead-Sichtprüfung: Regenbogenstreifen im Schnee und Banding reduzieren.
+- **Ergebnis:** Farbversatz von .005 auf .00135 reduziert, schmaler peripherer Ring mit Ausblendung in weißen Lichtern. Neutrales Dither nur im Blur-Zweig; Brechung unverändert.
+- **Belege:** src/fx/finish.ts
