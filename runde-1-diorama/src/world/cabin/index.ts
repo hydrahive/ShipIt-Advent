@@ -1,5 +1,6 @@
 import * as T from 'three';
 import type { Built, Quality } from '../../core/types';
+import { buildCabinDesk } from '../desk';
 import { cabinRoom, firePose, windowPose } from './room';
 
 export type CabinAction = 'fire' | 'window' | 'candle' | 'lamp' | 'globe';
@@ -19,10 +20,11 @@ export interface CabinBuilt extends Built {
 /** Echte Meter relativ zu root; Trefferobjekte bleiben unabhängig vom LOD. */
 export function buildCabin(_q: Quality): CabinBuilt {
   const root = new T.Group(); root.name='cabin'; cabinRoom(root);
-  const globe = new T.Vector3(0,.995,0);
+  const fixtures = buildCabinDesk(root);
+  const globe = fixtures.globeCenter;
   const anchors = { globeCenter: globe, globe: globe.clone(), fireplace: firePose.clone(),
     window: new T.Vector3(windowPose.x,windowPose.y,windowPose.z+.13), candle:new T.Vector3(.211,.861,.051),
-    lamp:new T.Vector3(-.267,1.01,-.133), cocoa:new T.Vector3(.283,.875,.154) };
+    lamp:new T.Vector3(-.267,1.01,-.133), cocoa:fixtures.cocoa };
   const hits: [CabinAction, T.Vector3, [number,number,number]][] = [
     ['fire',anchors.fireplace,[.73,.65,.38]], ['window',anchors.window,[1.06,.83,.08]], ['candle',anchors.candle,[.077,.16,.075]],
     ['lamp',anchors.lamp,[.18,.27,.18]], ['globe',anchors.globe,[.29,.29,.29]],
@@ -34,5 +36,5 @@ export function buildCabin(_q: Quality): CabinBuilt {
   });
   let fire=1;
   const controls: CabinControls = {setFire(on){fire=Number(on);},setCandle(){},setLamp(){},fireLevel:()=>fire};
-  return {root,anchors,interactables,controls};
+  return {root,anchors,interactables,controls,update(_dt,t){fixtures.update(t);}};
 }

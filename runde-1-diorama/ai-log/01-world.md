@@ -653,3 +653,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 051
 - **Ergebnis:** Raum mit Bohlen, Dielen, Balken, Kamin, Sessel, Textilien, Büchern, Bäumchen, Girlande, Lichtschmuck und fünf Raycast-Targets in lokalen Metern; Schaltfunktion folgt im Lichtschritt.
 - **Belege:** src/world/cabin/{index,room}.ts; Typecheck.
+
+### 095 · 2026-12-01 15:39 CET · Realismus: Holz-PBR, Wollfasern, Stein und Schreibtisch
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 051
+- **Ergebnis:** Registriertes Walnuss-PBR für Bohlen, prozedurale Stein- und Wollreliefs ohne neue Dateien, Originalsockel, Kakao, Kerze und Lampe. Analytische Tischschatten und Kaustik werden in der Hütte nicht übernommen.
+- **Belege:** src/world/cabin/materials.ts, src/world/desk.ts; Typecheck.

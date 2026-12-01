@@ -1,3 +1,4 @@
+import { cabinTimber, cabinStone, cabinWool } from './materials';
 import * as T from 'three';
 import { ball, box, Cutouts, cylinder, part, seed } from '../craft';
 import { spruce } from '../spruce';
@@ -89,9 +90,12 @@ export function cabinRoom(root: T.Group) {
     decor.add(ball(1).scale(.079,.028,.034).rotateZ((rng()-.5)*2),i%2?0x385944:0x284d3b,x,.905-.04*Math.sin(i/29*Math.PI),fz+.25);
     if(i%3===0) bulbs.add(ball(.012),0xffcf84,x,.896,fz+.29);
   }
-  const woodMesh=wood.finish(root); woodMesh.name='cabin-timber';
-  const stoneMesh=stone.finish(root); stoneMesh.name='cabin-masonry';
-  const clothMesh=upholstery.finish(root,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.99})); clothMesh.name='cabin-textiles';
+  const woodMesh=wood.finish(root,cabinTimber()); woodMesh.name='cabin-timber';
+  const { position, uv } = woodMesh.geometry.attributes;
+  for (let i=0;i<uv.count;i++) uv.setXY(i, uv.getX(i) + Math.floor(position.getY(i)*6.54)*.391,
+    uv.getY(i) + Math.floor(position.getX(i)*4.17)*.283);
+  const stoneMesh=stone.finish(root,cabinStone()); stoneMesh.name='cabin-masonry';
+  const clothMesh=upholstery.finish(root,cabinWool()); clothMesh.name='cabin-textiles';
   const trim=decor.finish(root); trim.name='cabin-books-and-garland';
   bulbs.finish(root,new T.MeshBasicMaterial({vertexColors:true})).name='cabin-string-lights';
   const ember=new Cutouts();

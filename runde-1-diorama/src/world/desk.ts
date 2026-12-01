@@ -120,7 +120,7 @@ function contact(material: T.MeshStandardMaterial, clock: { value: number }, tim
   return material;
 }
 
-function table(root: T.Group, clock: { value: number }) {
+function table(root: T.Group, clock: { value: number }, physical = false) {
   const wood = new Cutouts();
   for (let i = 0; i < 7; i++) {
     const plank = box(1.6, .05, .1135), uv = plank.attributes.uv;
@@ -130,7 +130,7 @@ function table(root: T.Group, clock: { value: number }) {
   wood.add(box(1.57, .07, .037), 0xead8ca, 0, .701, .365);
   for (const x of [-.70, .70]) for (const z of [-.325, .325]) wood.add(box(.064, .72, .065), 0xffe6d3, x, .36, z);
   const finish = walnut(1.15, 1, false); finish.vertexColors = true; finish.normalScale.set(.62,.54);
-  wood.finish(root, contact(finish, clock, true)).receiveShadow = true;
+  wood.finish(root, physical ? finish : contact(finish, clock, true)).receiveShadow = true;
   const linen = new Cutouts();
   linen.add(box(.43, .003, .63), 0x694052, -.012, TABLE + .0015, .058);
   for (const x of [-.207, .183]) {
@@ -146,7 +146,8 @@ function table(root: T.Group, clock: { value: number }) {
     }
   });
   weave.colorSpace = T.NoColorSpace; weave.wrapS = weave.wrapT = T.RepeatWrapping; weave.repeat.set(28, 38);
-  linen.finish(root, contact(new T.MeshStandardMaterial({ vertexColors: true, roughness: .92, bumpMap: weave, bumpScale: .0018 }), clock));
+  const textile = new T.MeshStandardMaterial({ vertexColors: true, roughness: .92, bumpMap: weave, bumpScale: .0018 });
+  linen.finish(root, physical ? textile : contact(textile, clock)).receiveShadow = physical;
   pedestal(root);
 }
 
@@ -235,7 +236,7 @@ function props(root: T.Group) {
   };
   part(root, open, shadeMaterial, lampX, TABLE + shade, lampZ);
   b.add(new T.TorusGeometry(.079, .0034, 6, 24).rotateX(-Math.PI / 2), 0xc29760, lampX, TABLE + shade - .041, lampZ);
-  part(root, ball(.022), new T.MeshBasicMaterial({ color: 0xffd692 }), lampX, TABLE + shade - .038, lampZ);
+  const bulb = part(root, ball(.022), new T.MeshBasicMaterial({ color: 0xffd692 }), lampX, TABLE + shade - .038, lampZ);
 
   const plate = { x: -.238, z: .092 };
   const plateProfile = [[0, .003], [.052, .003], [.055, .004], [.057, .007], [.069, .009], [.079, .013],
@@ -293,7 +294,7 @@ function props(root: T.Group) {
 
   const steam = Array.from({ length: 5 }, () => part(root, ball(.01),
     new T.MeshBasicMaterial({ color: 0xdedff0, opacity: .12, transparent: true, depthWrite: false })));
-  return { cocoa, update: (t: number) => {
+  return { cocoa, flame, core, bulb, spark, warm, shadeMaterial, update: (t: number) => {
     const flutter = Math.sin(t * 11.4) * .54 + Math.sin(t * 17.3) * .25;
     spark.intensity = (.035 + flutter * .009) * DESK_SCALE ** 2;
     flame.scale.set(.63 - flutter * .16, 1.49 + flutter * .23, .63);
@@ -306,6 +307,18 @@ function props(root: T.Group) {
       v.material.opacity = Math.sin(p * Math.PI) * .21;
     });
   } };
+}
+
+/** Shared preserved pedestal and practical fixtures; no legacy AO/caustics in the cabin. */
+export function buildCabinDesk(root: T.Group) {
+  const desk = new T.Group(); desk.name = 'cabin-desk'; root.add(desk);
+  table(desk, { value: 0 }, true);
+  const fixtures = props(desk);
+  for (const mesh of desk.children) if (mesh instanceof T.Mesh && mesh.material instanceof T.MeshStandardMaterial) {
+    mesh.receiveShadow = true;
+    if (mesh.name === 'walnut-pedestal') mesh.castShadow = true;
+  }
+  return { ...fixtures, globeCenter: new T.Vector3(0, TABLE + BASE + RADIUS, 0) };
 }
 
 /** Schreibtisch in echten Metern; globeCenter ist vor der Engine-Translation lokal. */
