@@ -3,6 +3,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assertPortFree } from './tools/port-guard.mjs';
 import { chromium } from 'playwright-core';
 
 // node tests/fx.mjs — alternativ SHIPIT_URL zu einem laufenden Dev-/Preview-Server.
@@ -10,6 +11,7 @@ const project = fileURLToPath(new URL('../', import.meta.url));
 const gitDir = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { cwd: project, encoding: 'utf8' }).trim();
 const output = resolve(process.env.SHIPIT_SCREENSHOTS ?? join(dirname(gitDir), '_work', 'fx'));
 const url = new URL(process.env.SHIPIT_URL ?? 'http://127.0.0.1:18221/');
+if (!process.env.SHIPIT_URL) await assertPortFree(Number(url.port));
 url.searchParams.set('debug', '');
 const profiles = ['low', 'medium', 'high'];
 const errors = [];

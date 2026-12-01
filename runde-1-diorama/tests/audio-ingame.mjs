@@ -4,10 +4,12 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assertPortFree } from './tools/port-guard.mjs';
 import { chromium, errors as playwrightErrors } from 'playwright-core';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 const port = Number(process.env.SHIPIT_PORT ?? 18230);
+await assertPortFree(Number(port));
 // Vite direkt (nicht über npx) und als eigene Prozessgruppe starten, damit server.kill/process.kill(-pid) alles beendet.
 const server = spawn(process.execPath, [join(project, 'node_modules/vite/bin/vite.js'), 'preview', '--port', String(port), '--strictPort', '--bypass-lock'],
   { cwd: project, stdio: 'ignore', detached: true });
@@ -139,7 +141,9 @@ try {
   assert.ok(villageRms > 0.002, 'Dorf hörbar');
 
   const names = ['desk', 'village', 'bakery', 'livingroom', 'workshop', 'chapel', 'sleigh', 'finale'];
-  await page.waitForFunction(count => window.__audioTest.decoded.length >= count, names.length);
+  // 8 MP3 dekodieren dauert unter SwiftShader-Last länger als 30 s (Lead #034): 90 s Zeitlimit, Fortschritt ausgeben
+  await page.waitForFunction(count => window.__audioTest.decoded.length >= count, names.length, { timeout: 90000 })
+    .catch(async (e) => { console.log('bisher:', JSON.stringify(await page.evaluate(() => ({ loads: window.__audioTest.loads, decoded: window.__audioTest.decoded })))); throw e; });
   const { loads, decoded } = await page.evaluate(() => window.__audioTest);
   assert.equal(loads[0], 'desk');
   assert.deepEqual([...loads].sort(), [...names].sort(), 'jede Musikdatei genau einmal angefragt');

@@ -550,3 +550,30 @@ Format und Regeln: `ai-log/README.md`.
 - **Neu entdeckt:** Kuppel-Gimmick (H5) funktioniert nicht. Beim Blick nach oben sieht man nur Nachthimmel mit Sternen, nicht den Riesen-Schreibtisch.
   Vermutung: Das Glas rendert von innen die Fallback-Variante, oder ein Himmel/Nachthimmel liegt innerhalb der Kugel. Wird an schneekugel-realismus gegeben.
 - **Entscheidung/Notiz:** Die Bildanalyse wertet die Szene inzwischen als „stimmungsvoll“. Für „fotorealistisch“ fehlen noch die Dorf-Materialien (Auftrag 032).
+
+### 034 · 2026-12-01 03:41 CET · Merge Kapelle 030 + Kugel 1b (Teil), Fehlschläge Recherche/Realismus, **verwaiste Server testeten alten Build**
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, Playwright, ffprobe, `ss`/`/proc` (Prozessprüfung)
+- **Prompt/Auftrag:** Rückmeldungen 0e55e190 (audio, fertig), d2943824 (realismus, **Fehler: Werkzeug-Schleife**), 0a807d92 (recherche, **Fehler: max_tokens**)
+- **Ergebnis:**
+  - Merge `r1/audio/kapelle` (`2ae65e3`): „Es ist ein Ros entsprungen“ (Praetorius 1609), Lyria, 26,25 s, −20,45 LUFS
+  - Merge `r1/realismus/kugel-1b` (`41fba79`), nur die fertigen Commits: `1523a19` HDR-Emitter + gerichtetes Licht, `5a99849` Flocken-Sinkphysik, `9b17dee` Funken an allen Hufen.
+    Der uncommittete DOF-Versuch in `src/fx/post.ts` (Ursache der Schleife) ist verworfen und gesichert: `_work/realismus/kugel-1b/verworfen/dof-versuch-post.ts.diff`.
+  - Recherche B: Grundgerüst `bccf5f3` existiert. Abbruch, weil die ganze Datei in einem Aufruf zu lang war → neu geschnitten in Teil 1 (Top-10 + Darstellungsqualität), Auftrag 08ff0b0d.
+  - **Schwerer Befund:** `audio-ingame.mjs` lief auch einzeln rot, weil `chapel` angeblich nie geladen wurde. Ursache: **12 verwaiste Vite-Server** aus Spezialisten-Worktrees, 9 davon in bereits gelöschten Ordnern (bis zu 2 h alt).
+    Einer lauschte auf dem festen Testport 18230. Der Test hat seinen eigenen Server dort nicht starten können (`stdio: ignore` verschluckte den Fehler) und **unbemerkt einen alten Build geprüft**.
+    → alle verwaisten Server per PID beendet (Prüfung über `/proc/<pid>/cwd`). Laufende Auftragsworktrees und die Lead-Testseite wurden geschont.
+    → neues `tests/tools/port-guard.mjs`: e2e, npc, gameplay-m2, fx und audio-ingame brechen jetzt ab, wenn ihr Port belegt ist. Probe: `Port 18230 ist belegt (EADDRINUSE)`.
+  - Danach `audio-ingame` → `AUDIO IM SPIEL OK`, 8 Dateien dekodiert inkl. `chapel` 26,25 s
+  - Zeitlimit Dekodieren 30 s → 90 s (unter Last)
+- **Belege:** Testlauf `_work/qa/m2-n8a/`: e2e, gameplay-m2, npc und fx grün. Draw Calls:
+  - Schreibtisch 54/128/127
+  - Dorf 67/102/102
+  - Schlitten 92/122/116
+  - Finale 91/126/126
+
+  `audio-4.log` grün.
+- **Entscheidung/Notiz:**
+  - Lehre: Spezialisten hinterlassen Server. Vor jedem Abnahmelauf prüft der Lead die Ports, der Wächter macht das jetzt automatisch.
+  - Regel im Skill ergänzen: eigene Server beim Auftragsende beenden.
+  - Kuppel-Blick (H5) und Kugel-Nachweis ≥ 7 → neues Briefing 035 an schneekugel-realismus, ohne DOF und mit Schleifen-Bremse.

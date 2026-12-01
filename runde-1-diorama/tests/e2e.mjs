@@ -3,6 +3,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assertPortFree } from './tools/port-guard.mjs';
 import { chromium } from 'playwright-core';
 
 // node tests/e2e.mjs — startet eigenen Vite-Server auf 18200.
@@ -13,6 +14,7 @@ const gitDir = execFileSync('git', ['rev-parse', '--path-format=absolute', '--gi
 const output = resolve(process.env.SHIPIT_SCREENSHOTS ?? join(dirname(gitDir), '_work', 'gameplay'));
 const executablePath = process.env.CHROMIUM_EXECUTABLE ?? join(process.env.HOME, '.cache/ms-playwright/chromium-1248/chrome-linux64/chrome');
 const url = new URL(process.env.SHIPIT_URL ?? 'http://127.0.0.1:18200/');
+if (!process.env.SHIPIT_URL) await assertPortFree(Number(url.port));
 url.searchParams.set('debug', '');
 let server;
 let browser;
