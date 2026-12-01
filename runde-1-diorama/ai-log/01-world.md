@@ -598,3 +598,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 045b
 - **Ergebnis:** Vier zusätzliche Waldregionen mit vereinfachter gemeinsamer Instanzgeometrie, zusätzliche Zauninstanzen und ein Naturdetailbatch; Collider an Stämmen, Zäunen, Holz und Fels.
 - **Belege:** src/world/village.ts und spruce.ts; Schritt 4 Typecheck.
+
+### 087 · 2026-12-01 14:26 CET · Realismus: Wege, Verzweigungen und Aussichtspfad
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 045b
+- **Ergebnis:** Wege zum Westweiler über Brücke, zur Mühle, zum Aussichtspunkt und zu Ost- und Talhäusern; Schnee-Shader statt separater Meshes.
+- **Belege:** src/world/outerPaths.ts und snowTracks.ts.
