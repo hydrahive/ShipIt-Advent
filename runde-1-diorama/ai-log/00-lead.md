@@ -94,3 +94,16 @@ Format und Regeln: `ai-log/README.md`.
   `ailog entry` → `#001` · `ailog asset` → sha256 · `credits.py` → `1 Assets` · `neue-runde.sh 9 test` → Ordner vollständig ·
   pre-commit: unregistriertes Bild `exit=1`, registriertes `exit=0`, Token `exit=1`, `_work/` `exit=1` ·
   commit-msg: ohne Trailer `exit=1`, korrekt `exit=0`
+
+### 008 · 2026-12-01 01:15 CET · Korrektur zu 007 (Zeitstempel) und Zahl der Abnahme-IDs
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude (Agent selbst), Selbstkontrolle per `date` und `grep`
+- **Prompt/Auftrag:** eigene Nachprüfung nach dem Commit
+- **Ergebnis:**
+  - Eintrag 007 trägt die Zeit „01:25“. Richtig ist **01:13**, das ist die Commit-Zeit von `cac11c3`…`c2065fa`. Die Zeit war geschätzt statt gemessen.
+    Eintrag 007 bleibt unverändert (nur anhängen), diese Korrektur gilt.
+  - `ZIEL.md` enthält **36** Abnahme-IDs, nicht 35:
+    T1–T5, S1–S4, U1–U2, W1–W7, A1–A2, H1–H6, C1–C5, L1–L5 = 5+4+2+7+2+6+5+5.
+    Korrigiert in `docs/ENTSTEHUNG.md` und `CHANGELOG.md`. Den Zeitstempel in `GESPRAECH.md` A3 und `STATUS.md` auf 01:15 korrigiert.
+- **Belege:** `date '+%H:%M'` → `01:13`; `grep -c '^- \*\*[TSUWAHCL][0-9]\*\*' ZIEL.md` → 32 Zeilen, davon die C-Zeile mit 5 IDs → 36
+- **Entscheidung/Notiz:** Zeitstempel in Logs ab jetzt immer per `date` bzw. `scripts/ailog.sh` setzen, nie schätzen.

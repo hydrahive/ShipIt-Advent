@@ -50,7 +50,7 @@ Unterwegs stößt er auf drei Hürden:
 ### 00:52 – Erstes Repo `schneekugel/`
 Angelegt wurden:
 - `AUFTRAG.md` (wörtlich)
-- `ZIEL.md`: Der Auftrag wird zu 35 prüfbaren Abnahme-Punkten mit IDs, damit jeder spätere Arbeitsauftrag sagen kann, welche Punkte er erfüllen muss.
+- `ZIEL.md`: Der Auftrag wird zu 36 prüfbaren Abnahme-Punkten mit IDs, damit jeder spätere Arbeitsauftrag sagen kann, welche Punkte er erfüllen muss.
 - `WERKZEUGE.md`, `STATUS.md`
 - `ai-log/` mit Eintragsformat, Asset-Register (`assets.jsonl` mit sha256 je Datei) und Helfer-Skript
 

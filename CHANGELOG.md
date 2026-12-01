@@ -6,7 +6,7 @@ Meilensteine und Releases aller Runden, neueste oben. Jeder Eintrag hat einen Gi
 
 ### [r1-m0] – 2026-12-01 · Eingang, Werkzeuge, Repo, Abläufe
 - Auftrag und Infografik wörtlich notiert (`runde-1-diorama/docs/AUFTRAG.md`)
-- 35 Abnahme-Punkte mit IDs (`runde-1-diorama/docs/ZIEL.md`), Meilensteinplan
+- 36 Abnahme-Punkte mit IDs (`runde-1-diorama/docs/ZIEL.md`), Meilensteinplan
 - Werkzeug-Bestandsaufnahme mit Belegen (`runde-1-diorama/docs/WERKZEUGE.md`)
 - KI-Log-System: Logs pro Rolle, Asset-Register `assets.jsonl`, Helfer `scripts/ailog.sh`
 - HydraHive-Testseite (Port 18104) als Vorschau-Kanal

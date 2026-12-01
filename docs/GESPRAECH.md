@@ -41,7 +41,7 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 ## N3 · 2026-12-01 ~01:04 CET · Auftraggeber
 > du hast ein git repo bitte das auch maximal gut erstellen mit maximalen infos wie das ganze entstanden ist, und auch arbeitsabläufe.
 
-### A3 · 2026-12-01 01:25 CET · Lead-Agent (Zusammenfassung)
+### A3 · 2026-12-01 01:15 CET · Lead-Agent (Zusammenfassung)
 - Das vom Auftraggeber angelegte, leere Repo `shipitadvent/` ist zum Haupt-Repo (Monorepo für alle 4 Runden) ausgebaut.
 - `schneekugel/` wurde per `git subtree` **mit vollständiger Historie** nach `runde-1-diorama/` übernommen.
   Vorher wurde es als Bundle gesichert (`_work/archiv/schneekugel-vor-umzug.bundle`, nicht im Repo).

@@ -1,6 +1,6 @@
 # Status „Die Schneekugel“
 
-Stand: 2026-12-01 01:25 CET · Phase: **M0 abgeschlossen** (Tag `r1-m0`) · Restzeit bis Abgabe: ~46,5 h (bis MVP: ~36,5 h)
+Stand: 2026-12-01 01:15 CET · Phase: **M0 abgeschlossen** (Tag `r1-m0`) · Restzeit bis Abgabe: ~46,5 h (bis MVP: ~36,5 h)
 
 | Meilenstein | Termin | Status |
 |---|---|---|
