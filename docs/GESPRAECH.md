@@ -139,3 +139,22 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 - Die Frage aus STATUS („Screenshots aus `Screenshots/` veröffentlichen?“) war veraltet. Alle drei Bilder liegen seit der Freigabe in N7 umbenannt und unverändert unter `runde-1-diorama/docs/ki-nachweis/` (Commit `df16d28`). `Screenshots/` ist leer.
 - Mit N9 ist zusätzlich bestätigt: Die sichtbare IP ist privat, eine Veröffentlichung ist unbedenklich. Die Frage ist in STATUS geschlossen.
 
+
+## N10 · 2026-12-01 ~12:50 CET · Auftraggeber
+> ich schaue es mir mal durch, der horizont weiter runter das die schneekugel nicht so voll ausschaut,
+> die welt in der schneekugel könnte viel grösser sein ? mehr häuser mehr landschafft das es in der kugel weitläufiger und belebter ist.
+> wenn wir die schreibtishc ansicht haben könnten wir es so machen das man dann auch schon die noch laufen sieht ?
+> die grafik ist schon echt schöner realismuss, das ambiente muss noch mehr sein.
+> wie eine richtig coole opensource map
+
+## N11 · 2026-12-01 ~12:53 CET · Auftraggeber
+> ich schicke mal ein paar schneekugel bilder als inspiration
+
+### A10/A11 · Lead-Agent
+- Wünsche aufgenommen als G1–G5 (siehe STATUS):
+  - G1 Horizont tiefer, Kugel wirkt weniger voll
+  - G2 Welt in der Kugel viel größer (mehr Häuser, mehr Landschaft, weitläufiger)
+  - G3 belebter
+  - G4 schon in der Schreibtisch-Ansicht laufende Figuren sichtbar
+  - G5 mehr Ambiente („wie eine richtig coole Open-Source-Map“)
+- Wartet auf die Inspirationsbilder, bevor die Briefings final geschrieben werden. Erste Analyse des Ist-Zustands läuft (Code und Bildanalyse).
