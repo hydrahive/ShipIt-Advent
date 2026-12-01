@@ -78,3 +78,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Sicht-Screening der Zwischenstände, bei sinkender Note korrigieren.
 - **Ergebnis:** Kontaktbogen-Screening AA 4/6, 5/7, 3/5, 3/5; Finish 5/6, 6/6, 4/5, 3/4. Screening nicht mit Einzelbildnoten gleichsetzen. Finish-Stärke 1 → 0,5; Vanilla-Vignette bleibt.
 - **Belege:** _work/r9/042-{aa,finish}/kontakt.png; _work/r9/042-finish-halb/
+
+### 012 · 2026-12-01 05:20 CET · 042: Bloom auf Lichtkerne begrenzt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Bloom-Schwelle anpassen, ohne diffuse Flächen aufzuhellen.
+- **Ergebnis:** HDR-Schwelle 1,02 statt 0,91; weichere Kante, kleinere Streuung und Gewicht für warme Lichtkerne. Keine zusätzliche Shader-Stufe. FX-Test prüft 0/2/4 MSAA-Samples.
+- **Belege:** src/fx/post.ts; tests/fx.mjs; _work/r9/042-nachher/

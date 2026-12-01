@@ -17,7 +17,13 @@ class ScaledBloom extends UnrealBloomPass {
 export function createPost(ctx: Ctx) {
   const { renderer, scene, camera } = ctx;
   const renderPass = new RenderPass(scene, camera);
-  const bloom = new ScaledBloom(new Vector2(2, 2), .20, .32, .91);
+  // Lineare HDR-Schwelle: warme Lichtkerne bevorzugen, diffusen Schnee nicht anheben.
+  const bloom = new ScaledBloom(new Vector2(2, 2), .18, .28, 1.02);
+  bloom.materialHighPassFilter.uniforms.smoothWidth.value = .12;
+  bloom.materialHighPassFilter.fragmentShader = bloom.materialHighPassFilter.fragmentShader.replace(
+    'float v = luminance( texel.xyz );',
+    'float v = luminance( texel.xyz ) + .23 * max(0.0, texel.r - texel.b);',
+  );
   const finish = createFinish(ctx);
   const output = new OutputPass();
   output.needsSwap = false; // Letzter Pass schreibt direkt auf den Bildschirm.
