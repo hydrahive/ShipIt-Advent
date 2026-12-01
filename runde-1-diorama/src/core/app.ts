@@ -3,9 +3,10 @@ import { createAudio } from '../audio';
 import { applyFeatureOverrides, FEATURES } from '../config/features';
 import * as layout from '../config/layout';
 import { createDesk } from '../gameplay/desk';
+import { createHouses } from '../gameplay/houses';
 import { createPlayer } from '../gameplay/player';
 import { createHud } from '../ui/hud';
-import { buildDesk, buildGlobe, buildVillage } from '../world';
+import { buildDesk, buildGlobe, buildInteriors, buildVillage } from '../world';
 import { createCollision } from './collision';
 import { createDebug } from './debug';
 import { createEvents } from './events';
@@ -36,10 +37,11 @@ export function createApp(parent: HTMLElement) {
   const player: Ctx['player'] = { position: new Vector3(), yaw: 0, object: null };
   const interact = createInteract(player.position, events, () => playing(state.current));
   let audioReady: Promise<void> | undefined;
+  let unlocked = false;
   let track: MusicTrack = 'desk';
   function unlockAudio() {
     if (audioReady || !FEATURES.music) return;
-    audioReady = audio.unlock().then(() => audio.music(track)).catch(() => { audioReady = undefined; });
+    audioReady = audio.unlock().then(() => { unlocked = true; audio.music(track); }).catch(() => { audioReady = undefined; });
   }
   function music() {
     unlockAudio(); audio.setMuted(!audio.muted); events.emit('music:toggle', { muted: audio.muted });
@@ -66,7 +68,8 @@ export function createApp(parent: HTMLElement) {
   for (const collider of village.colliders ?? []) collision.add(collider, 'village');
   const walker = createPlayer(ctx);
   const flight = createDesk(ctx, pivot, walker.cameraPose);
-  const debugPanel = createDebug(ctx, parent, { ...controls, place: walker.place, skipFlyin: flight.skipFlyin, anchors: () => village.anchors ?? {} });
+  const houses = createHouses(ctx, village, buildInteriors(quality.level), walker.place);
+  const debugPanel = createDebug(ctx, parent, { ...controls, place: walker.place, skipFlyin: flight.skipFlyin, anchors: () => houses.anchors });
   events.on('state:change', ({ to, from }) => {
     const location = to === 'pause' ? from : to;
     const inside = location === 'interior';
@@ -74,8 +77,14 @@ export function createApp(parent: HTMLElement) {
     ui.hud.show(to === 'desk' ? 'desk' : to === 'pause' ? 'pause' : playing(to) ? 'game' : 'none');
     if (to === 'pause' || to === 'flyout' || to === 'desk') { input.unlock(); controls.clear(); }
     if (to === 'desk' || (to === 'village' && from !== 'pause')) {
-      track = to; events.emit('location:change', { location: to });
+      events.emit('location:change', { location: to });
     }
+  });
+  events.on('location:change', ({ location }) => {
+    if (location !== track && unlocked) audio.music(location);
+    track = location;
+    if (location === 'village') audio.ambience('village', .75);
+    else if (location !== 'desk') audio.ambience('none');
   });
   events.on('music:toggle', ({ muted }) => ui.syncMusic(muted));
   events.on('quality:change', ({ level }) => ui.syncQuality(level));
@@ -96,6 +105,7 @@ export function createApp(parent: HTMLElement) {
     }
     flight.update(realDt, ms / 1000);
     walker.update(dt, ms / 1000);
+    houses.update(dt, ms / 1000);
     if (input.pressed('interact')) interact.trigger();
     const nearest = interact.nearest();
     ui.hud.setPrompt(!nearest ? null : typeof nearest.label === 'function' ? nearest.label() : nearest.label);
