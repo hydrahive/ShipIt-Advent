@@ -820,3 +820,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 055a
 - **Ergebnis:** Kameraprobe mit fester Simulationszeit für Feuer und Ausblendung, zusätzlicher Blick vom Sitzplatz. Die Nahkamera zeigt Flammen, der unveränderte Sitzplatz bleibt verdeckt. Beide Bildmodelle widersprechen sich nach dem Seitentausch; kein Fenster-Sieg.
 - **Belege:** _work/huette-r3/licht/{nachher,bewertung.md,messwerte.txt}.
+
+### 119 · 2026-12-01 17:49 CET · Realismus: Abnahme Hüttenlicht Runde 3
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Kamin-Nahbild zeigt Flammen, Sitzbild nicht. Kalte Pixel bei Kamin aus 13,43→37,73 %, Kreuzschatten nicht eindeutig, Totale 18,46 % Schwarz. Fenster-Gegenprobe beider Modelle inkonsistent. Totale 237 Calls; cabin und fx Exit 0, e2e Navigationstimeout bei 10 s, kein FPS-Start unter Last 8. Preview per PID geschlossen.
+- **Belege:** _work/huette-r3/licht/{nachher,messwerte.txt,bewertung.md,cabin.log,e2e.log,fx.log,gpu.log,server-cleanup.log}.
