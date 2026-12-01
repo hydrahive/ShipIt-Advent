@@ -279,3 +279,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 032a Schritt 2: vier Haus-Batches und Texturen im metrischen Maßstab.
 - **Ergebnis:** Drei PBR-Batches plus Fenster; Steinsockel wechselt die drei Karten im Wandmaterial. Ein WebGL-Fehler durch falsch angenommenen Vertex-Color-Typ behoben, Mischung befindet sich jetzt direkt beim Texturlesen.
 - **Belege:** _work/realismus/dorf/Schritt-2-*.png; schritt-2.log: je 4 Meshes, keine Fehler.
+
+### 041 · 2026-12-01 03:57 CET · Realismus: Fenster, Türen und Schneetraufen modellieren
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + Gemini 2.5 Flash
+- **Prompt/Auftrag:** 032a Schritt 3: Sprossen, Läden, warmes Glas und Schneekanten bei vier Batches.
+- **Ergebnis:** Schritt 2 erhielt 2/10; Texturgewinn allein genügt im weiten Bild nicht. Jetzt Fensterrahmen und Sprossen, Glasgradient, geschichtete Läden, Holzbretter, Schneewülste und Eiszapfen in den bestehenden Materialbatches.
+- **Belege:** _work/realismus/dorf/Schritt-3-Haus.png; schritt-3.log: vier Meshes je Haus, Browser ohne Fehler.
