@@ -174,3 +174,23 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
   background: #17100bd4; color: #ffebcf; font-size: .83rem; letter-spacing: .015em; }
 #cabin-glint { width: 2rem; height: 2rem; transform: translate(-50%, -50%); border-radius: 50%;
   background: radial-gradient(circle, #fff1c78c, #ffe2af45 25%, #f8cc7800 70%); }
+
+#touch-controls { position: absolute; inset: 0; z-index: 4; pointer-events: none; user-select: none; }
+#touch-controls [hidden] { display: none; }
+#touch-look, #touch-stick, #touch-actions button { touch-action: none; pointer-events: auto; }
+#touch-look { position: absolute; inset: 0 0 0 50%; }
+#touch-stick { position: absolute; bottom: max(16px, env(safe-area-inset-bottom)); left: max(16px, env(safe-area-inset-left));
+  width: clamp(94px, 23vmin, 134px); aspect-ratio: 1; border-radius: 50%; background: #10192799;
+  border: 2px solid #fff3d4a0; display: grid; place-items: center; }
+#touch-stick span { width: 42%; aspect-ratio: 1; border-radius: 50%; background: #f5e8cebb; pointer-events: none; }
+#touch-actions { position: absolute; bottom: max(16px, env(safe-area-inset-bottom)); right: max(12px, env(safe-area-inset-right));
+  display: grid; grid-template-columns: repeat(2, minmax(56px, 1fr)); gap: 5px; max-width: min(57vw, 270px); }
+#touch-actions button { min-width: 56px; min-height: 56px; padding: 4px 8px; border-radius: 14px; border: 1px solid #fff3d4a0;
+  background: #131f32df; color: #fff3d4; font: 600 12px/1.15 system-ui, sans-serif; overflow-wrap: anywhere; }
+#touch-interact { grid-column: 1 / -1; }
+#app:has(#touch-controls:not([hidden])) #prompt { visibility: hidden; }
+
+/* The interactive canvas owns its gestures; native controls remain accessible. */
+#app.touch-enabled { overscroll-behavior: none; }
+#app.touch-enabled canvas { touch-action: none; }
+#app.touch-enabled #desk-menu button, #app.touch-enabled #pause-menu button { touch-action: manipulation; }

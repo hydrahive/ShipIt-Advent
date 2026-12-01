@@ -40,6 +40,7 @@ export const FEATURES = {
 export type FeatureName = keyof typeof FEATURES;
 
 export function applyFeatureOverrides(search = typeof location !== 'undefined' ? location.search : ''): void {
+  FEATURES.touch = typeof window !== 'undefined' && (matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window);
   const ff = new URLSearchParams(search).get('ff');
   if (!ff) return;
   for (const part of ff.split(',')) {

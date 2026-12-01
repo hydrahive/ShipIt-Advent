@@ -18,6 +18,7 @@ import { createPlayer } from '../gameplay/player';
 import { createSleigh } from '../gameplay/sleigh';
 import { createPresents } from '../gameplay/presents';
 import { createNpcs } from '../npc';
+import { bindDeskTouch, createTouch } from '../ui/touch';
 import { createHud } from '../ui/hud';
 import { buildCabin, buildDesk, buildGlobe, buildInteriors, buildVillage, villageFogScale } from '../world';
 import { createCollision } from './collision';
@@ -63,8 +64,10 @@ export function createApp(parent: HTMLElement) {
     audio.music = (track) => { count(`music:${track}`); play.call(audio, track); };
     Object.assign(window, { __SHIPIT_AUDIO__: calls, __SHIPIT_TUNE__: { renderer, fog: villageFogScale } });
   }
-  const controls = createInput(renderer.domElement, () => { if (playing(state.current)) state.go('pause'); });
+  const controls = createInput(renderer.domElement, () => { if (playing(state.current)) state.go('pause'); }, !FEATURES.touch);
   const { input } = controls;
+  const touch = FEATURES.touch ? createTouch(parent, controls, FEATURES.snowballs) : undefined;
+  if (touch) parent.classList.add('touch-enabled');
   const player: Ctx['player'] = { position: new Vector3(), yaw: 0, object: null };
   const interact = createInteract(player.position, events, () => playing(state.current));
   let audioReady: Promise<void> | undefined;
@@ -116,6 +119,7 @@ export function createApp(parent: HTMLElement) {
   for (const collider of village.colliders ?? []) collision.add(collider, 'village');
   const walker = createPlayer(ctx);
   const cabinCamera = FEATURES.cabin && FEATURES.desk ? createCabinCamera(ctx, deskRoot, desk.anchors!.globeCenter) : undefined;
+  if (touch && !cabinCamera) bindDeskTouch(renderer.domElement, () => state.current === 'desk', input.pointer);
   const flight = createDesk(ctx, pivot, walker.cameraPose, cabinCamera);
   // Lead #061: echte Hütte (051) bedienen; der Stub bleibt Rückfall, falls die Hütte nicht gebaut wurde.
   const cabinTarget = cabinCamera && (cabin ?? createCabinStub(desk, layout.DESK_SCALE));
@@ -229,7 +233,8 @@ export function createApp(parent: HTMLElement) {
     if (input.pressed('interact')) interact.trigger();
     houses.lateUpdate(dt, ms / 1000);
     const nearest = interact.nearest();
-    ui.hud.setPrompt(!nearest ? null : typeof nearest.label === 'function' ? nearest.label() : nearest.label);
+    const prompt = !nearest ? null : typeof nearest.label === 'function' ? nearest.label() : nearest.label;
+    ui.hud.setPrompt(prompt); touch?.update(state.current, prompt);
     if (deskRoot.visible) desk.update?.(dt, ms / 1000);
     if (pivot.visible) { globe.update?.(dt, ms / 1000); village.update?.(dt, ms / 1000); }
     if (villageRoot.visible) {
