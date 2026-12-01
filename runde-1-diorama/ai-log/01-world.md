@@ -535,3 +535,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 041 · 52f4f31, 6ef2dbe, 2e86216, 82d6c8e
 - **Ergebnis:** R3 Innenräume vollständig im Spiel nachgewiesen. GPT-4o im Bildvergleich 4→4, Gemini 3→4; GPT-4o-Ziel offen. Typcheck/Build grün, e2e/npc/fx und später gameplay-m2 unter Lastgrenze mit Exit 0. Wohnstube 16/31/37, Bäckerei Mittel 26, dist 10511021 Byte. Kamin und Baum über das Gameplay aktiviert, Lichtpfade durch Qualitätswechsel geprüft. Server 18258 per PID beendet; Port frei, Lead-Port 18104 unberührt.
 - **Belege:** _work/realismus/innen/{raum,e2e,npc,fx,gameplay-m2-final}.log, bildanalyse.txt, {Vorher,Endstand}-Nikolaus-nah.png, Endstand-Wohnstube.png
+
+### 078 · 2026-12-01 13:13 CET · Realismus: Referenzen für die größere Welt
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Google Gemini 3 Pro Image Preview
+- **Prompt/Auftrag:** 047 · sechs freistehende Motive, keine Platzierung
+- **Ergebnis:** Vorlagen als Rohdateien abgelegt; zwei gleichzeitige Rekonstruktionen maximal. Bestehende Weltdateien und Gameplay bleiben unangetastet.
+- **Belege:** 6c413f463ee46c29623425efe4338fd19b628e114a4e250aa7fcfb9ca6550975  child-sled.jpeg;94b51e2d8db339b73c0823793a46d1df18ce253b9f2909f941906181dda3f1e4  deer-doe.jpeg;5d6985a5c9958b696d22668d58aec13993f512924af75aa92ae60cec4f0d8871  horse.jpeg;4c2f45469f7d984ea0fba853846a16224b161aa359794466c212ff55f4d26865  horse-sleigh.jpeg;2d555f95d4b0b1a60e033a11ad93d7f4ebf713041986d37f9579c67b929ed8cc  villager-b.jpeg;bb8e86176785d2f04ac1eae383cac43339f00c4cbdf32e06c0214dd12134ac20  villager-c.jpeg;
