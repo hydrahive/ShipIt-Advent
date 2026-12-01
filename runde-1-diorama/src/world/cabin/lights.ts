@@ -20,8 +20,14 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
   spot.target.position.set(.03,.94,1.07);root.add(spot,spot.target);
   spot.shadow.camera.near=.10*DESK_SCALE;spot.shadow.camera.far=3.8*DESK_SCALE;
   const moon = new T.DirectionalLight(0x83baff,5.8);
-  moon.name='cabin-window-moon'; moon.position.set(windowPose.x-1.42,2.12,windowPose.z-1.85);
-  moon.target.position.set(windowPose.x+.79,.85,windowPose.z+1.03);
+  moon.name='cabin-window-moon';
+  // Project the centre of the physical cross just behind the right-hand cup,
+  // not onto the front edge of the tabletop and onwards into the seating area.
+  const cross = new T.Vector3(windowPose.x, windowPose.y, windowPose.z + .11);
+  const tableFootprint = new T.Vector3(.46, .775, -.10);
+  moon.target.position.copy(tableFootprint);
+  moon.position.copy(cross).addScaledVector(tableFootprint.clone().sub(cross), -3);
+
   root.add(moon, moon.target);
   // Diffuse bounce from the lit wooden reveal and floor. Direct moon still
   // traverses the actual aperture and its opaque timber cross.
@@ -70,7 +76,7 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
     const o=root.getObjectByName(name); if(o) { o.castShadow=true; o.layers.enable(cabinCasters); }
   }
   root.getObjectByName('walnut-pedestal')?.layers.enable(cabinCasters);
-  moon.shadow.normalBias=.00045*DESK_SCALE;
+  moon.shadow.normalBias=.00018*DESK_SCALE;
   moon.shadow.bias=-.000065;
   moon.shadow.radius=1;
   // The actual frame and cross share cabin-timber; no second caster geometry.
@@ -84,7 +90,7 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
     tabletop.material.specularIntensity=.47;
   }
   function setQuality(q: Quality) {
-    for (const [light,on,size] of [[fire,q==='high',1024],[spot,q!=='low',q==='high'?1024:512],[moon,q!=='low',1024],
+    for (const [light,on,size] of [[fire,q==='high',1024],[spot,q!=='low',q==='high'?1024:512],[moon,q!=='low',2048],
       [fixtures.spark,q==='high',512],[fixtures.warm,q==='high',512]] as const) {
       light.castShadow=on;
       if(light.shadow.mapSize.x!==size){light.shadow.map?.dispose();light.shadow.map=null;light.shadow.mapSize.setScalar(size);}

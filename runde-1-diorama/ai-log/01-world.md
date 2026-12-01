@@ -834,3 +834,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 055a
 - **Ergebnis:** E2E erneut mit cabin:1, Startlast 11,08; unveränderter page.goto-Timeout nach 10 s. GPU-Messung vorbereitet, Ergebnis folgt separat.
 - **Belege:** _work/huette-r3/licht/nachtrag/{e2e.log,e2e-last.txt}.
+
+### 121 · 2026-12-01 17:58 CET · Realismus: Sprossenprojektion und GPU-Nachmessung
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Debug: Strahl durch die Sprossenmitte zielte auf den vorderen Tischrand (.298,.775,.326) und den Boden weit rechts (1.647,0,2.083). Neu auf (.46,.775,-.10), Schattenkarte 2048 und kleinerer Normalbias. Debug-Nachher zeigt laut Bildanalyse eine Kreuzform auf dem Tisch, aber kein gesicherter harter Schatten im Abnahmebild. GPU-Startlast 13,57; 113,3/125,6/122,0 FPS auf Mittel, zwei LINKFAIL.
+- **Belege:** _work/huette-r3/licht/nachtrag/{debug-vorher.png,debug-nachher.png,debug-vorher.log,debug-nachher.log,gpu.log}.
