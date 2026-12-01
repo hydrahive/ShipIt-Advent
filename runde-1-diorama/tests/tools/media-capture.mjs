@@ -33,7 +33,6 @@ const width = Number(process.env.MEDIA_WIDTH ?? 1920);
 const height = width * 9 / 16;
 const frameCount = Math.round(duration * fps);
 const useGpu = process.env.MEDIA_GPU === 'vulkan';
-const repair = false;
 const trailer = !values['nur-screenshots'] && !values.stills;
 const stills = !values.trailer;
 assert.ok(duration >= 20 && duration <= 30, '--dauer muss zwischen 20 und 30 s liegen');
@@ -59,7 +58,11 @@ const pose = (position, target, fov) => ({ position, target, fov });
 const desk = deskShot([15, 44, 230], [6, -1, 0], 38);
 const village = pose([11, 2.9, 15], [-3, 3.9, -9], 60);
 const finale = pose([0, 3.5, 23], [0, 10, -14], 64);
-const room = roomShot([-23.1, -98.12, 2.65], [-19.45, -98.45, -2.35], 62);
+const cabinPose = (position, target, fov) => {
+  const world = ([x,y,z]) => [x * DESK_SCALE, GLOBE_CENTER.y + (y - .995) * DESK_SCALE, z * DESK_SCALE];
+  return pose(world(position), world(target), fov);
+};
+let liveFlags;
 const dt = 1 / fps;
 
 async function open(w, h) {
@@ -94,7 +97,8 @@ async function open(w, h) {
     };
   });
   await page.waitForFunction(() => !window.__SHIPIT__.flags.npcs || window.__SHIPIT_SCENE__.getObjectByName('model:santa'));
-  await log(`Flags aktiv: ${JSON.stringify(await page.evaluate(() => window.__SHIPIT__.flags))}`);
+  liveFlags = await page.evaluate(() => window.__SHIPIT__.flags);
+  await log(`Flags aktiv: ${JSON.stringify(liveFlags)}`);
 }
 async function advance(n, camera = null) {
   await page.evaluate(({ n, dt, camera }) => {
@@ -112,8 +116,6 @@ async function interact(id) {
   }, id);
   assert.equal(actual, true, id);
 }
-const waitState = state => page.waitForFunction(s => window.__SHIPIT__.state() === s, state);
-const key = (code, down) => page.evaluate(([code, down]) => window.capture.keys(code, down), [code, down]);
 async function still(file) {
   const png = await page.screenshot({ scale: 'css' });
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1920, 1080]);
@@ -122,22 +124,46 @@ async function still(file) {
   await log(`${file}: ${png.length} Byte`);
 }
 
+async function setFlight() {
+  assert.equal(await page.evaluate(() => window.__SHIPIT__.go('flyin')), true);
+}
+const totalPose = p => liveFlags.cabin
+  ? cabinPose([.10 - p * .16, 1.31, 1.68], [.07,1.02,-.35],55)
+  : deskShot([-10 + p * 24, 48, 239], [0, -1, 0], 38);
+const shakePose = p => liveFlags.cabin
+  ? cabinPose([.11 - .05 * p,1.14,.66], [0,.995,0], 39)
+  : deskShot([13 - p * 22, 41 - p * 4, 229 - p * 8], [2, -2, 0], 37);
+
 async function captureStills() {
   await open(1920, 1080);
-  await advance(5, desk);
-  await still('screenshot-1-schreibtisch.png');
-  await page.evaluate(() => { const d = window.__SHIPIT__; d.go('flyin'); d.skipFlyin(); d.teleport(6.7, 9.3); });
+  await advance(5, totalPose(.5));
+  await still('screenshot-1.png');
+  await advance(2, shakePose(.8));
+  await setFlight();
+  const glass = await page.evaluate(({ center, radius, dt }) => {
+    const d = window.__SHIPIT__;
+    window.capture.shot = null;
+    let distance = Infinity;
+    for (let i = 0; i < Math.ceil(4.5 / dt); i++) {
+      d.step(dt, false);
+      const [x,y,z] = d.snapshot().camera;
+      distance = Math.hypot(x - center.x, y - center.y, z - center.z);
+      if (distance <= radius * 1.08) { d.step(dt); return { distance, state: d.state() }; }
+    }
+    return { distance, state: d.state() };
+  }, { center: GLOBE_CENTER, radius: GLOBE_RADIUS, dt });
+  assert.equal(glass.state, 'flyin');
+  assert.ok(glass.distance >= GLOBE_RADIUS * .87, 'Standbild muss nahe an der Glasoberfläche liegen');
+  await page.addStyleTag({ content: '#flash { visibility:hidden!important }' });
+  await log(`Glas-Standbild: Kamera kurz vor bzw. am Glas (${glass.distance.toFixed(2)} m zum Zentrum)`);
+  await still('screenshot-2.png');
+  await page.evaluate(() => { const d = window.__SHIPIT__; d.skipFlyin(); d.teleport(6.7, 9.3); });
   await advance(5, village);
-  await still('screenshot-2-dorf.png');
-  assert.equal(await page.evaluate(() => window.__SHIPIT__.finale()), true);
-  await advance(Math.round(fps * 1.4), finale);
-  await page.evaluate(() => document.querySelector('#flash').getAnimations().forEach(a => a.cancel()));
-  await still('screenshot-3-finale.png');
+  await still('screenshot-3.png');
 }
 
 let n = 0;
-async function clip(label, seconds, makePose, options = {}) {
-  const count = seconds * fps;
+async function clip(label, count, makePose, options = {}) {
   await log(`${label}: Frames ${n + 1}–${n + count}`);
   for (let i = 0; i < count; i += 12) {
     const poses = Array.from({ length: Math.min(12, count - i) }, (_, k) => makePose?.((i + k) / fps, (i + k) / count) ?? null);
@@ -147,12 +173,17 @@ async function clip(label, seconds, makePose, options = {}) {
       for (let k = 0; k < poses.length; k++) {
         const time = (from + k) / fps;
         if (options.steer) {
-          if (from + k === 0) capture.keys('Space', true);
-          if (from + k === Math.round(2.2 * fps)) capture.keys('Space', false);
-          d.look(time > 2.5 ? 2.1 : 0, 0);
+          if (from + k === 0) { capture.keys('Space', true); capture.keys('KeyW', true); d.look(0, -112); }
         }
         capture.shot = poses[k];
-        d.step(dt);
+        if (options.steer) {
+          d.step(dt, false);
+          const { position: [x,y,z], yaw } = d.snapshot();
+          const sx = Math.sin(yaw), cz = Math.cos(yaw);
+          capture.shot = { position: [x + 8*sx + 10*cz, y + 5.2, z + 8*cz - 10*sx],
+            target: [x - 3*sx, y + .95, z - 3*cz], fov: 63 };
+          d.step(Number.EPSILON);
+        } else d.step(dt);
         const flash = document.querySelector('#flash');
         if (label === 'Einflug') {
           const animation = flash?.getAnimations()[0];
@@ -176,67 +207,53 @@ async function clip(label, seconds, makePose, options = {}) {
     if (n % (fps * 2) === 0 || i + batch.length === count) await log(`Fortschritt ${n}/${frameCount}`);
   }
 }
+const browserAction = (fn, arg) => page.evaluate(fn, arg);
+
+// Referenzschnitt bei 25 s und transition:1. Die Flugzeit bleibt real;
+// kürzere/längere Schnitte skalieren nur die übrigen sieben Einstellungen.
+const shots = [
+  // Pose bzw. Kamerapfad                               Dauer   Ereignis vor dem ersten Frame
+  { name: 'Hütte – Totale', pose: totalPose,              sec: 3, event: async () => {} },
+  { name: 'Kamin', pose: p => liveFlags.cabin
+      ? cabinPose([.52 - p*.09,1.13,.97],[.83,.56,-.56],45)
+      : deskShot([105 - 10*p,35,206],[65,-30,37],34),      sec: 3, event: () => browserAction(() => window.__SHIPIT_CABIN_WORLD__?.controls.setFire(true)) },
+  { name: 'Fensterblick', pose: p => liveFlags.cabin
+      ? cabinPose([-.44 - p*.08,1.39,-.19],[-.65,1.41,-1.13],58)
+      : deskShot([-40 - p*12,74,179],[-60,82,-155],44),   sec: 2, event: async () => {} },
+  { name: 'Kugel schütteln', pose: shakePose,             sec: 2, event: () => browserAction(() => document.querySelector('#shake').click()) },
+  { name: 'Einflug', pose: null,                         sec: 4.5, flight: true, event: setFlight },
+  { name: 'Dorfplatz', pose: p => pose([11-p*3,2.9,15+p*2],village.target,60), sec: 3.5,
+    event: () => browserAction(() => {
+      const d = window.__SHIPIT__;
+      if (d.state() === 'flyin') d.skipFlyin(); // Rundungsrest am Schnitt
+      if (!d.teleport(6.7, 9.3)) throw new Error('Dorfplatz nicht erreicht');
+    }) },
+  { name: 'Schlittenflug', pose: null,                    sec: 3, steer: true, event: () => interact('sleigh') },
+  { name: 'Finale', pose: p => pose([p*5,3.5+2.2*p,23+p],finale.target,64), sec: 4,
+    event: () => browserAction(() => {
+      const d = window.__SHIPIT__;
+      for (const code of ['Space','KeyW']) window.capture.keys(code, false);
+      if (!d.go('village') || !d.teleport(3,22)) throw new Error('Finale nicht erreicht');
+      if (d.flags.finale && !d.finale()) throw new Error('Finale konnte nicht starten');
+    }) },
+];
+let timeline;
 async function captureTrailer() {
   await open(width, height);
-  await clip('Schreibtisch', 8, (_, p) => deskShot([-25 + p * 38, 46 - p * 5, 245 - p * 16], [6, -1, 0], 37));
-  await page.evaluate(() => document.querySelector('#shake').click());
-  await clip('Schütteln', 6, (_, p) => deskShot([13 - p * 22, 41 - p * 4, 229 - p * 8], [2, -2, 0], 37));
-  assert.ok(await page.evaluate(() => window.__SHIPIT__.events.some(e => e.name === 'shake')));
-  await page.evaluate(() => window.__SHIPIT__.go('flyin'));
-  await clip('Einflug', 4);
-  await waitState('village');
-  await page.evaluate(() => window.__SHIPIT__.teleport(4.5, 13));
-  await key('KeyW', true);
-  await clip('Dorfgang', 3);
-  await key('KeyW', false);
-  await page.evaluate(() => window.__SHIPIT__.teleport(6.7, 9.3));
-  await clip('Dorfplatz', 5, (_, p) => pose([13 - p * 5, 3.0, 15 + p * 2], [-3, 4.1, -9], 59));
-  const outside = await page.evaluate(() => window.__SHIPIT__.anchors()['door:livingroom']);
-  await clip('Haustür', 2, (_, p) => pose([outside[0] - 4.6 + p * 2.5, 1.8, outside[2] + 4.1 - p * 2.1], [18, 1.5, -8], 55));
-  await interact('door:livingroom'); await waitState('interior');
-  await page.waitForTimeout(380); // realer HUD-Transitionstimer, ohne einen Simulationsschritt
-  await interact('fireplace:livingroom');
-  await page.evaluate(() => window.__SHIPIT__.teleport(-21.7, -.1));
-  await clip('Wohnstube', 8, (_, p) => pose([room.position[0] + p * .75, room.position[1], room.position[2] - p * .6], room.target, room.fov));
-  await interact('exit:livingroom'); await waitState('village');
-  await page.waitForTimeout(380);
-  await interact('sleigh'); await waitState('sleigh');
-  await key('KeyW', true);
-  await clip('Schlittenflug', 8, null, { steer: true });
-  await key('KeyW', false);
-  await clip('Schlitten über dem Dorf', 5, (_, p) => pose([-32 + p * 12, 26 + p * 4, 24 - p * 20], [0, 2, -3], 61));
-  assert.equal(await page.evaluate(() => window.__SHIPIT__.go('village')), true);
-  await page.evaluate(() => window.__SHIPIT__.teleport(3, 22));
-  assert.equal(await page.evaluate(() => window.__SHIPIT__.finale()), true);
-  await clip('Finale', 11, (_, p) => pose([p * 5, 3.5 + 2.2 * p, 23 + p], finale.target, finale.fov));
-  assert.equal(n, frameCount);
-}
-
-async function softwareFinale() {
-  // ANGLE/Vulkan clips the aurora on this host. Resample a separate software take
-  // at 10 fps; each sample simulates the same 1/fps game ticks as the main take.
-  await open(1280, 720);
-  await page.evaluate(() => { const d = window.__SHIPIT__; d.go('flyin'); d.skipFlyin(); d.teleport(3, 22); d.finale(); });
-  const stride = 3;
-  const first = 49 * fps;
-  await log(`Software-Finale ab Frame ${first + 1}`);
-  for (let i = 0; i < 11 * fps; i += stride) {
-    const p = i / (11 * fps), camera = pose([p * 5, 3.5 + 2.2 * p, 23 + p], finale.target, finale.fov);
-    const jpg = await page.evaluate(({ camera, dt, stride }) => {
-      window.capture.shot = camera;
-      for (let j = 0; j < stride; j++) window.__SHIPIT__.step(dt, j === stride - 1);
-      return window.__SHIPIT_TUNE__.renderer.domElement.toDataURL('image/jpeg', .94).split(',')[1];
-    }, { camera, dt, stride });
-    const native = Buffer.from(jpg, 'base64');
-    assert.ok(native.length > 20000, 'Leeres Finale-Frame');
-    if (i % (fps * 2) === 0) await log(`Software-Finale: ${i}/${11 * fps}`);
-    const hd = execFileSync('/usr/bin/ffmpeg', ['-v', 'error', '-threads', '1', '-i', 'pipe:0', '-vf', 'scale=1920:1080',
-      '-filter_threads', '1', '-frames:v', '1', '-threads', '1', '-f', 'image2pipe', '-c:v', 'mjpeg', '-q:v', '2', 'pipe:1'],
-    { input: native, maxBuffer: 8 * 1024 * 1024 });
-    for (let j = 0; j < stride; j++) {
-      await writeFile(join(frames, `frame-${String(first + i + j + 1).padStart(6, '0')}.jpg`), hd);
-    }
+  const flight = liveFlags.transition ? 4.5 : 3.5;
+  const scale = (frameCount / fps - flight) / shots.filter(s => !s.flight).reduce((sum, s) => sum + s.sec, 0);
+  let end = 0, start = 0;
+  timeline = shots.map(shot => {
+    end += shot.flight ? flight * fps : shot.sec * scale * fps;
+    const row = { ...shot, start, count: Math.round(end) - start };
+    start = Math.round(end);
+    return row;
+  });
+  for (const { name, pose, count, steer, event } of timeline) {
+    await event();
+    await clip(name, count, pose, { steer });
   }
+  assert.equal(n, frameCount);
 }
 
 async function encode() {
@@ -284,14 +301,7 @@ try {
     await captureStills();
     if (gpu && trailer) { await browser.close(); page = undefined; browser = await launch(true); }
   }
-  if (trailer && !repair) {
-    if (gpu) { await open(width, height); await advance(12, desk); }
-    await captureTrailer();
-  }
-  if ((gpu && trailer) || repair) {
-    if (gpu) { await browser.close(); page = undefined; browser = await launch(false); }
-    await softwareFinale();
-  }
+  if (trailer) await captureTrailer();
   assert.deepEqual(errors, [], 'Browser-/HTTP-Fehler');
   if (trailer) { await log('FFmpeg kodiert Trailer'); await encode(); }
   await log('Capture OK');

@@ -288,3 +288,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Trailer R2-LOOK
 - **Ergebnis:** CLI validiert Dauer und Flags; unbekannte Flags werden ignoriert. Screenshots können separat ausgegeben werden, Rohframes erhalten je Lauf ein eigenes Verzeichnis. Renderpfad und Medienprüfung folgen in den nächsten Teilstücken.
 - **Belege:** node --check tests/tools/media-capture.mjs.
+
+### 042 · 2026-12-01 19:07 CET · Deterministischer R2-Trailerschnitt
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Trailer R2-LOOK
+- **Ergebnis:** Tabelle mit acht Einstellungen und Ereignissen; Einflug behält 4,5 s mit Linse bzw. 3,5 s ohne. Drei HUD-freie PNGs zeigen Totale, Glasübertritt und Dorfplatz. Die Hüttenkameras haben einen Schreibtisch-Fallback für das ausgeschaltete Flag.
+- **Belege:** node --check grün, Browserprobe separat.
