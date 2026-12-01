@@ -20,6 +20,7 @@ import { createPresents } from '../gameplay/presents';
 import { createNpcs } from '../npc';
 import { bindDeskTouch, createTouch } from '../ui/touch';
 import { createHud } from '../ui/hud';
+import { createWishScroll } from '../ui/wish-scroll';
 import { buildCabin, buildDesk, buildGlobe, buildInteriors, buildVillage, villageFogScale } from '../world';
 import { createCollision } from './collision';
 import { createDebug } from './debug';
@@ -123,8 +124,9 @@ export function createApp(parent: HTMLElement) {
   const flight = createDesk(ctx, pivot, walker.cameraPose, cabinCamera);
   // Lead #061: echte Hütte (051) bedienen; der Stub bleibt Rückfall, falls die Hütte nicht gebaut wurde.
   const cabinTarget = cabinCamera && (cabin ?? createCabinStub(desk, layout.DESK_SCALE));
+  const wish = cabinTarget && createWishScroll(parent);
   const cabinInteraction = cabinTarget && cabinCamera && createCabinInteraction(ctx, cabinTarget, cabinCamera, {
-    start: startDesk, shake: shakeDesk, unlockAudio, hint: ui.setCabinHint,
+    start: startDesk, shake: shakeDesk, unlockAudio, wish: () => wish && wish.open(), hint: ui.setCabinHint,
   });
   const houses = createHouses(ctx, village, buildInteriors(quality.level), walker.place);
   const sleigh = createSleigh(ctx, village, walker.place);
@@ -176,6 +178,7 @@ export function createApp(parent: HTMLElement) {
     if(cabin){moon.intensity=2.45; moon.castShadow=true; if(villageHemi) villageHemi.intensity=.31;}
   };
   events.on('state:change', ({ to, from }) => {
+    if (to !== 'desk') wish && wish.close();
     if (to === 'desk' || to === 'flyout') deskLook();
     if (to === 'village' || to === 'interior' || to === 'sleigh' || to === 'finale') villageLook();
     if (to === 'desk') { miniDetail(false); life.setDistant(true); }
