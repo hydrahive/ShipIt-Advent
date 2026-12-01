@@ -18,12 +18,12 @@ export function marshmallows(root: T.Group, cocoa: T.Vector3) {
       uniform float rippleAge; uniform vec2 rippleOrigin;
       void main() {
         float d = length(liquid - rippleOrigin);
-        float radius = .008 + rippleAge * .041;
-        float outer = 1. - smoothstep(.00045,.00145,abs(d-radius));
-        float inner = 1. - smoothstep(.0004,.0012,abs(d-radius*.69));
+        float radius = .006 + rippleAge * .048;
+        float outer = 1. - smoothstep(.00065,.0021,abs(d-radius));
+        float inner = 1. - smoothstep(.0005,.0017,abs(d-radius*.69));
         float edge = 1. - smoothstep(.033,.039,length(liquid));
-        float fade = 1. - smoothstep(.20,.80,rippleAge);
-        gl_FragColor = vec4(.74,.37,.18,edge*fade*max(outer*.86,inner*.60));
+        float fade = 1. - smoothstep(.37,.95,rippleAge);
+        gl_FragColor = vec4(.93,.52,.28,edge*fade*max(outer*.92,inner*.68));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
@@ -46,14 +46,18 @@ export function marshmallows(root: T.Group, cocoa: T.Vector3) {
       for (let i = sunk; i < spots.length; i++) {
         const [x,z] = spots[i], dipping = sinking && i === sunk;
         const u = dipping ? age / 1.25 : 0;
-        // Erst kippen und kurz eintauchen, dann unter die deckende Kakaooberfläche gleiten.
-        const dip = .0028 * Math.sin(Math.PI * Math.min(1, u * 3)) + .019 * u ** 1.55;
-        pose.position.set(cocoa.x + x + (dipping ? x * u * .18 : 0), surface + .002 + Math.sin(t * 2 + i) * .0007 - dip, cocoa.z + z);
-        pose.rotation.set(Math.sin(t * 1.8 + i) * .13 + Math.sin(Math.PI * u) * 1.15, i * .65 + u * 1.6, Math.cos(t * 2 + i) * .10 - Math.sin(Math.PI * u) * .67);
+        // A quick push down, a small buoyant rebound, then the last corner sinks.
+        const nudge = Math.sin(Math.PI * Math.min(1, u / .33));
+        const sink = T.MathUtils.smoothstep(u, .29, .96);
+        const dip = .0042 * nudge + .0175 * sink;
+        pose.position.set(cocoa.x + x + .008 * Math.sin(Math.PI * u), surface + .002 + Math.sin(t * 2 + i) * .0007 - dip,
+          cocoa.z + z - .008 * u);
+        pose.rotation.set(Math.sin(t * 1.8 + i) * .13 + .66 * nudge + 1.5 * sink, i * .65 + u * 2.3,
+          Math.cos(t * 2 + i) * .10 - .50 * nudge - .62 * sink);
         pose.updateMatrix(); pieces.setMatrixAt(slot++,pose.matrix);
       }
       pieces.count = slot; pieces.visible = slot > 0; pieces.instanceMatrix.needsUpdate = true;
-      ring.visible = sinking && age < .80;
+      ring.visible = sinking && age < .95;
       if (ring.visible) {
         const [x,z] = spots[sunk];
         rippleOrigin.value.set(x,z); rippleAge.value = age;

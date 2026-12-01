@@ -11,6 +11,8 @@ const out = resolve(process.env.SHIPIT_SCREENSHOTS ?? join(dirname(common), '_wo
 const port = Number(process.env.CABIN_PORT ?? 18279);
 const url = new URL(process.env.SHIPIT_URL ?? `http://127.0.0.1:${port}/`);
 url.search = '?debug&manualClock&ff=cabin:1';
+// Optional hardware capture; no software renderer is accepted for the proof.
+const gpu = process.env.SHIPIT_CABIN_GPU === '1';
 let server, browser;
 try {
   await mkdir(out, { recursive: true });
@@ -26,7 +28,8 @@ try {
   }
   browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_EXECUTABLE ?? join(process.env.HOME, '.cache/ms-playwright/chromium-1248/chrome-linux64/chrome'),
-    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+    args: gpu ? ['--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan', '--disable-vulkan-surface', '--ignore-gpu-blocklist']
+      : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
   });
   const page = await browser.newPage({ viewport: { width: 1100, height: 620 }, hasTouch: true });
   const errors = [];
@@ -42,6 +45,26 @@ try {
   const cabin = () => page.evaluate(() => window.__SHIPIT__.cabin());
   const events = (name) => page.evaluate(n => window.__SHIPIT__.events.filter(e => e.name === n), name);
   const center = [550, 310], hint = page.locator('#cabin-hint');
+  if (gpu) {
+    await page.selectOption('#quality', 'low');
+    await tick(1, true);
+    await tick(1, true);
+    const proof = await page.evaluate(() => {
+      const renderer = window.__SHIPIT_TUNE__.renderer;
+      const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
+      return { lost: gl.isContextLost(), device: ext && gl.getParameter(ext.UNMASKED_RENDERER_WEBGL), calls: window.__SHIPIT__.info().render.calls };
+    });
+    const session = await browser.newBrowserCDPSession();
+    const { gpu: gpuInfo } = await session.send('SystemInfo.getInfo');
+    await session.detach();
+    const device = proof.device || gpuInfo.auxAttributes?.glRenderer || '';
+    console.log('GPU-Renderer:', device);
+    assert.match(device, /Vulkan/i);
+    assert.match(device, /NVIDIA/i);
+    assert.doesNotMatch(device, /SwiftShader|llvmpipe/i);
+    assert.ok(!proof.lost && proof.calls > 0 && proof.calls <= 240, JSON.stringify({ ...proof, errors }));
+    console.log('GPU-Hütte (Niedrig):', JSON.stringify(proof));
+  }
   await page.selectOption('#quality', 'low');
   await tick(1, true);
   const initial = await snapshot();
@@ -109,34 +132,50 @@ try {
   await aim('cocoa'); assert.match(await hint.textContent(), /Marshmallow anstupsen/);
   const mallows = async () => (await cabin()).marshmallow;
   assert.deepEqual(await mallows(), { floating: 5, sinking: false, sunk: 0 });
-  // Render the same close-up at three stages; restore the real seat for pointer picking.
-  async function cocoaShot(name) {
-    await page.evaluate(() => {
+  // Reuse the same close-up throughout; restore the real seat for pointer picking.
+  async function cocoaShot(name, dt = .05) {
+    await page.evaluate(dt => {
       const renderer = window.__SHIPIT_TUNE__.renderer, render = renderer.render;
       const scene = window.__SHIPIT_SCENE__, root = window.__SHIPIT_CABIN_WORLD__.root;
       const at = root.getObjectByName('cabin-hit:cocoa').getWorldPosition(root.position.clone());
       renderer.render = function (s, camera) {
         if (s !== scene) return render.call(this, s, camera);
         const pos = camera.position.clone(), rot = camera.quaternion.clone(), fov = camera.fov;
-        camera.position.copy(at).add({ x: 95, y: 120, z: 128 });
-        camera.lookAt(at.x, at.y + 48, at.z); camera.fov = 38; camera.updateProjectionMatrix();
+        camera.position.copy(at).add({ x: 55, y: 129, z: 97 });
+        camera.lookAt(at.x, at.y + 29, at.z); camera.fov = 35; camera.updateProjectionMatrix();
         try { return render.call(this, s, camera); }
         finally { camera.position.copy(pos); camera.quaternion.copy(rot); camera.fov = fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); }
       };
       document.querySelector('.ship-ui').style.visibility = 'hidden';
-      try { window.__SHIPIT__.step(.05); }
+      try { window.__SHIPIT__.step(dt); }
       finally { renderer.render = render; }
-    });
+    }, dt);
     await page.screenshot({path:join(out, `${name}.png`)});
     await page.evaluate(() => { document.querySelector('.ship-ui').style.visibility = ''; });
   }
   await cocoaShot('03-kakao-vorher');
-  await click();
+  await page.mouse.click(...center);
   assert.deepEqual(await mallows(), { floating: 4, sinking: true, sunk: 0 });
-  await tick(7); await cocoaShot('04-kakao-sinkt');
-  await click(); // Doppelklick während des Sinkens startet kein zweites Stück.
-  assert.deepEqual(await mallows(), { floating: 4, sinking: true, sunk: 0 });
-  await tick(24); await cocoaShot('05-kakao-nachher');
+  if (gpu) {
+    // manualClock takes positive steps only: the first render is 1 µs after click.
+    let last = 0;
+    await cocoaShot('kakao-00', .000001);
+    for (const n of [4,8,14,20,26]) {
+      await tick(n - last - 1);
+      await cocoaShot(`kakao-${String(n * 5).padStart(2, '0')}`);
+      if (n === 8) {
+        await page.mouse.click(...center);
+        assert.deepEqual(await mallows(), { floating: 4, sinking: true, sunk: 0 });
+      }
+      last = n;
+    }
+  } else {
+    await tick(8); await cocoaShot('04-kakao-sinkt');
+    await page.mouse.click(...center); // Kein zweites Stück während des Sinkens.
+    assert.deepEqual(await mallows(), { floating: 4, sinking: true, sunk: 0 });
+    await tick(24);
+  }
+  await cocoaShot('05-kakao-nachher');
   assert.deepEqual(await mallows(), { floating: 4, sinking: false, sunk: 1 });
   for (let n = 2; n <= 5; n++) {
     await page.touchscreen.tap(...center); await tick(26);
