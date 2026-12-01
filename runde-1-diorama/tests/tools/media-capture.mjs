@@ -1,10 +1,10 @@
-import { parseArgs } from 'node:util';
 import { FEATURES } from '../../src/config/features.ts';
-import { GLOBE_CENTER, GLOBE_RADIUS, DESK_SCALE } from '../../src/config/layout.ts';
+import { GLOBE_CENTER, GLOBE_RADIUS, DESK_SCALE, FOREST } from '../../src/config/layout.ts';
 import { deskShot } from './layout-camera.mjs';
 // npm run build && node tests/tools/media-capture.mjs --dauer 25 --flags cabin:1,transition:1
 // PROBE_PORT, SHIPIT_SCREENSHOTS, MEDIA_GPU=vulkan, MEDIA_WIDTH=1280, MEDIA_FPS=24.
 import assert from 'node:assert/strict';
+import { parseArgs } from 'node:util';
 import { execFileSync, spawn } from 'node:child_process';
 import { access, appendFile, mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -37,7 +37,7 @@ const trailer = !values['nur-screenshots'] && !values.stills;
 const stills = !values.trailer;
 assert.ok(duration >= 20 && duration <= 30, '--dauer muss zwischen 20 und 30 s liegen');
 assert.ok([24, 30].includes(fps) && [1280, 1920].includes(width) && port >= 18200 && port !== 18104);
-assert.ok(stills || trailer);
+assert.ok(stills || trailer, '--trailer nicht mit --nur-screenshots kombinieren');
 await assertPortFree(port);
 await mkdir(work, { recursive: true }); await mkdir(media, { recursive: true });
 const frames = trailer ? await mkdtemp(join(work, 'frames-')) : undefined;
@@ -88,7 +88,13 @@ async function open(w, h) {
     window.capture = { shot: null, keys: (code, down) => window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code })) };
     const render = renderer.render.bind(renderer);
     renderer.render = (scene, camera) => {
-      const shot = window.capture.shot;
+      let shot = window.capture.shot;
+      if (window.capture.chase && scene === window.__SHIPIT_SCENE__) {
+        const { position: [x,y,z], yaw } = window.__SHIPIT__.snapshot();
+        const sx = Math.sin(yaw), cz = Math.cos(yaw);
+        shot = { position: [x + 8*sx + 10*cz, y + 5.2, z + 8*cz - 10*sx],
+          target: [x - 3*sx, y + .95, z - 3*cz], fov: 63 };
+      }
       if (shot && scene === window.__SHIPIT_SCENE__) {
         camera.position.set(...shot.position); camera.lookAt(...shot.target);
         camera.fov = shot.fov; camera.updateProjectionMatrix();
@@ -140,6 +146,7 @@ async function captureStills() {
   await still('screenshot-1.png');
   await advance(2, shakePose(.8));
   await setFlight();
+  await page.addStyleTag({ content: '#flash { visibility:hidden!important }' });
   const glass = await page.evaluate(({ center, radius, dt }) => {
     const d = window.__SHIPIT__;
     window.capture.shot = null;
@@ -154,7 +161,6 @@ async function captureStills() {
   }, { center: GLOBE_CENTER, radius: GLOBE_RADIUS, dt });
   assert.equal(glass.state, 'flyin');
   assert.ok(glass.distance >= GLOBE_RADIUS * .87, 'Standbild muss nahe an der Glasoberfläche liegen');
-  await page.addStyleTag({ content: '#flash { visibility:hidden!important }' });
   await log(`Glas-Standbild: Kamera kurz vor bzw. am Glas (${glass.distance.toFixed(2)} m zum Zentrum)`);
   await still('screenshot-2.png');
   await page.evaluate(() => { const d = window.__SHIPIT__; d.skipFlyin(); d.teleport(6.7, 9.3); });
@@ -172,18 +178,9 @@ async function clip(label, count, makePose, options = {}) {
       const result = [];
       for (let k = 0; k < poses.length; k++) {
         const time = (from + k) / fps;
-        if (options.steer) {
-          if (from + k === 0) { capture.keys('Space', true); capture.keys('KeyW', true); d.look(0, -112); }
-        }
+        capture.chase = options.steer;
         capture.shot = poses[k];
-        if (options.steer) {
-          d.step(dt, false);
-          const { position: [x,y,z], yaw } = d.snapshot();
-          const sx = Math.sin(yaw), cz = Math.cos(yaw);
-          capture.shot = { position: [x + 8*sx + 10*cz, y + 5.2, z + 8*cz - 10*sx],
-            target: [x - 3*sx, y + .95, z - 3*cz], fov: 63 };
-          d.step(Number.EPSILON);
-        } else d.step(dt);
+        d.step(dt);
         const flash = document.querySelector('#flash');
         if (label === 'Einflug') {
           const animation = flash?.getAnimations()[0];
@@ -207,6 +204,24 @@ async function clip(label, count, makePose, options = {}) {
     if (n % (fps * 2) === 0 || i + batch.length === count) await log(`Fortschritt ${n}/${frameCount}`);
   }
 }
+async function prepareSleigh() {
+  await interact('sleigh');
+  await page.evaluate(({ forest, dt }) => {
+    const d = window.__SHIPIT__, capture = window.capture;
+    if (d.state() !== 'sleigh') throw new Error('Schlitten nicht bestiegen');
+    capture.keys('Space', true);
+    // Erst Höhe gewinnen, dann auf den Waldring zuhalten. Der Vorspann
+    // läuft ausschließlich in Spieltakten und erscheint nicht im Schnitt.
+    for (let i = 0; i < Math.round(1.6 / dt); i++) {
+      const { position: [x,,z], yaw } = d.snapshot();
+      const desired = Math.atan2(x - forest.x, z - forest.z);
+      d.look(Math.atan2(Math.sin(yaw - desired), Math.cos(yaw - desired)) / .0032, i === 0 ? -85 : 0);
+      if (i === Math.round(.55 / dt)) capture.keys('KeyW', true);
+      d.step(dt, false);
+    }
+  }, { forest: FOREST, dt });
+}
+
 const browserAction = (fn, arg) => page.evaluate(fn, arg);
 
 // Referenzschnitt bei 25 s und transition:1. Die Flugzeit bleibt real;
@@ -228,7 +243,7 @@ const shots = [
       if (d.state() === 'flyin') d.skipFlyin(); // Rundungsrest am Schnitt
       if (!d.teleport(6.7, 9.3)) throw new Error('Dorfplatz nicht erreicht');
     }) },
-  { name: 'Schlittenflug', pose: null,                    sec: 3, steer: true, event: () => interact('sleigh') },
+  { name: 'Schlittenflug', pose: null,                    sec: 3, steer: true, event: prepareSleigh },
   { name: 'Finale', pose: p => pose([p*5,3.5+2.2*p,23+p],finale.target,64), sec: 4,
     event: () => browserAction(() => {
       const d = window.__SHIPIT__;

@@ -309,3 +309,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Trailer R2-LOOK
 - **Ergebnis:** Verifier prüft 20–30 s, H.264 in 1080p, AAC, Synchronität und Größenbudget. Standbildprüfung kann ohne Video laufen. Die Anleitung dokumentiert Schnitt, Sperre und Ausgabepfade.
 - **Belege:** node --check grün.
+
+### 045 · 2026-12-01 19:20 CET · Waldring-Flug als echte Spielsequenz
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Trailer R2-LOOK
+- **Ergebnis:** Ein deterministischer, unsichtbarer Vorspann gewinnt Höhe und richtet den Schlitten auf den Wald aus. Die Verfolgerkamera liest den Zustand direkt beim Rendern und benötigt keinen zusätzlichen Simulationsschritt.
+- **Belege:** node --check und git diff --check grün.
