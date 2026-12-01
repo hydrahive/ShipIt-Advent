@@ -1408,3 +1408,24 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Die erhöhten Limits betreffen offenbar Laufzeit bzw. Iterationen, das Ausgabelimit pro Antwort steht weiter bei 16 384
   - Regel für schneekugel-endabnahme: Dateien immer in Stücken von höchstens 25–40 Zeilen schreiben lassen
+
+### 077 · 2026-12-01 17:42 CET · Konzept Phase 2 ✅ → 058 (fx, Linse), 059 (audio, Dorf dumpf), 060 (Konzept Phase 4)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung f985e425 (schneekugel-endabnahme, 056b): erster erfolgreicher Lauf in Stücken
+- **Ergebnis:**
+  - Konzept `docs/konzept/phase2-uebergang.md` (65 Zeilen, aus `_work` übernommen)
+    - Empfehlung: Variante A „Linse“, Schärfezug und Glaswölbung mit Farbsaum im bestehenden `finish.pass`, ca. 0,3–0,5 ms nur beim Flug, neues Flag `transition`
+    - Verworfen: B (echte DOF, der Composer hat keine Tiefe) und C (Schneeschleier wirkt wie ein Schnitt)
+  - **Befund Ton, vom Lead im Code bestätigt:**
+    - Lowpass auf dem Master (`graph.ts:10–11`); `desk.ts:57` → im Dorf bleibt alles bei 962 Hz
+    - `audio-ingame.mjs:127` prüft diesen Wert sogar als Soll
+    - Widerspricht `AUFTRAG.md:88` („die Schreibtisch-Musik wird dumpf“). Ein seit M2 unentdeckter Fehler: die ganze Dorf-Akustik dumpf
+  - Aufträge:
+    - **058** → schneekugel-fx (e420444a), Branch `r1/fx/uebergang-linse`
+    - **059** → schneekugel-audio (ea3c9567), Branch `r1/audio/dorf-klar`
+    - **060** → schneekugel-endabnahme (6f4cbcc2): Konzept Phase 4 Filmlook, 4 Stücke, nur 2 Dateien
+- **Entscheidung/Notiz:**
+  - Modell laut Spezialist: „Claude, Version von innen nicht feststellbar“. Seine Läufe enden bei 600 s bzw. 16k, das passt zu kreativultra.
+  - Phase 2 startet parallel zu Phase 1, Runde 3: keine Datei-Überschneidung (fx: `finish.ts`/`desk.ts`; realismus: `cabin/*`; audio: `src/audio/*`)
+  - Flag `transition` geht nur bei grüner Abnahme auf an
+  - Last ca. 28, deshalb in allen Briefings zuerst Code, Tests später
