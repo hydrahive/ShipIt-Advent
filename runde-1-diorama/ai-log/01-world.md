@@ -792,3 +792,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Restabnahme zu 057 auf b6a4a06
 - **Ergebnis:** Erster FX-Lauf bei 11,65 komplett grün; zweiter zulässig gestartet, durch äußeres Befehlszeitlimit nach vollständiger Messmatrix abgebrochen, kein fxInfo-Fehler reproduziert. Vergleich mit eingefrorenem main, E2E, Gameplay-M2 und GPU nicht innerhalb der Lastgrenzen. Ursache nicht bewiesen; kein Tannen-Code geändert.
 - **Belege:** _work/tannen-rest/*.log
+
+### 115 · 2026-12-01 18:11 CET · Kugelform: Umlaufende Geländeschulter
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 064 · Basis 9315991, vier optische Eckmassen
+- **Ergebnis:** Winkelabhängiger Kamm und drei unterschiedlich phasige Wellen statt separater Eckhügel. Alte Höhen im Kern, am Glasrand, auf Weiler-Pads und in Bach-/Aussichtsschutzbereichen.
+- **Belege:** src/world/outerTerrain.ts
