@@ -158,7 +158,9 @@ export function attachWorldModel(id: WorldModel, parent: T.Object3D, ready: (gro
     ready(clone);
     clone.traverse(o => {
       if (!(o instanceof T.Mesh)) return;
-      o.onBeforeRender = (_renderer, scene, _camera, _geometry, material) => {
+      const beforeRender = o.onBeforeRender;
+      o.onBeforeRender = (renderer, scene, camera, geometry, material, group) => {
+        beforeRender.call(o, renderer, scene, camera, geometry, material, group);
         registerFigureContact(scene, parent, id === 'reindeer');
         if (!(material instanceof T.MeshStandardMaterial)) return;
         // Dieselbe vorhandene Umgebung pro Material zuweisen: sonst setzt Three
