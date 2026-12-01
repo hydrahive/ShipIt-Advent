@@ -120,7 +120,7 @@ export function createApp(parent: HTMLElement) {
     if (deskRoot.visible) desk.update?.(dt, ms / 1000);
     if (pivot.visible) { globe.update?.(dt, ms / 1000); village.update?.(dt, ms / 1000); }
     fx.update(dt, ms / 1000);
-    renderer.render(scene, camera);
+    fx.render(dt);
     ui.update(); debugPanel.update(realDt); input.endFrame();
   });
   return ctx;

@@ -15,3 +15,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Schüttelwolke für Schreibtisch und Dorf.
 - **Ergebnis:** Ein GPU-Points-Batch im Kugel-Pivot; 7,4 s, profilspezifische Dichte. Q nutzt vorhandene Glas- und Glocken-SFX; die Schreibtisch-Feder bleibt unverändert.
 - **Belege:** src/fx/snow.ts; npm run typecheck grün
+
+### 003 · 2026-12-01 02:01 CET · Qualitätsabhängige Renderpipeline
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Bloom/Vignette und Draw-Call-Zählung.
+- **Ergebnis:** Low rendert direkt; Medium/High mit halber/voller erster Bloom-Mip. Schatten-Map wird mit dem Profil gewechselt; renderer.info umfasst nun den gesamten Frame.
+- **Belege:** src/fx/post.ts; npm run typecheck grün
