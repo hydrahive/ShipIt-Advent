@@ -841,3 +841,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 055a
 - **Ergebnis:** Debug: Strahl durch die Sprossenmitte zielte auf den vorderen Tischrand (.298,.775,.326) und den Boden weit rechts (1.647,0,2.083). Neu auf (.46,.775,-.10), Schattenkarte 2048 und kleinerer Normalbias. Debug-Nachher zeigt laut Bildanalyse eine Kreuzform auf dem Tisch, aber kein gesicherter harter Schatten im Abnahmebild. GPU-Startlast 13,57; 113,3/125,6/122,0 FPS auf Mittel, zwei LINKFAIL.
 - **Belege:** _work/huette-r3/licht/nachtrag/{debug-vorher.png,debug-nachher.png,debug-vorher.log,debug-nachher.log,gpu.log}.
+
+### 122 · 2026-12-01 18:00 CET · Realismus: Nachtrag: Fill bei erloschenem Kamin
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 055a
+- **Ergebnis:** Lokaler kalter Bounce ohne Ambient-Änderung und ohne Schattenpass. Kamin aus Schwarz 43,00→41,32 %, Blau 37,73→43,76 %. Tischunterseite laut Bildanalyse weiterhin dunkel, kein harter Sprossenschatten im finalen Abnahmebild. Totale 235 Calls. E2E und GPU nicht freigabefähig; GPU-Lauf vor dem zusätzlichen Fill. Eigene Ports frei.
+- **Belege:** _work/huette-r3/licht/nachtrag/{final,capture.log,e2e.log,e2e-last.txt,gpu.log,gpu-last.txt,server-cleanup.log}.

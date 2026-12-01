@@ -34,6 +34,12 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
   const moonBounce = new T.PointLight(0x8dbdff,1.42*DESK_SCALE**2,4.4*DESK_SCALE,2);
   moonBounce.position.set(windowPose.x+.48,1.57,windowPose.z+.74);
   root.add(moonBounce);
+  // Secondary, cool reflection off the floor near the window. It lifts the
+  // near-field under the furniture rather than flattening the whole room.
+  const floorBounce = new T.PointLight(0x9dc6ff,0,2.1*DESK_SCALE,2);
+  floorBounce.name='cabin-moon-floor-bounce';
+  floorBounce.position.set(.13,.21,.24);
+  root.add(floorBounce);
   Object.assign(moon.shadow.camera,{ left:-1.10*DESK_SCALE,right:1.10*DESK_SCALE,
     top:1.03*DESK_SCALE,bottom:-1.03*DESK_SCALE,near:.1*DESK_SCALE,far:4.7*DESK_SCALE });
   moon.shadow.camera.updateProjectionMatrix();
@@ -127,6 +133,7 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
       shadowTick=Math.floor(t*8);
     }
     moonBounce.intensity=(1.42+.60*(1-f))*DESK_SCALE**2;
+    floorBounce.intensity=.105*DESK_SCALE**2*(1-f);
     bounce.intensity=2.6*DESK_SCALE**2*f*(.65+.35*flicker);
     hearthBounce.intensity=.93*DESK_SCALE**2*f*(.80+.20*flicker);
     fire.color.setRGB(1,.27+.08*flicker,.075+.025*flicker);
