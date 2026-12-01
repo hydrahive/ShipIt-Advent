@@ -1800,3 +1800,22 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Ein Shader-Fehler durch reservierte Wörter muss im Build auffallen, nicht erst im Browser
   - **Für später:** Wortliste (`patch`, `sample`, `input`, `output`, `filter`, `common`, `partition`, `active`, `resource` …) als grep im Build-Skript
+
+### 095 · 2026-12-01 18:57 CET · D5 Figurenlicht: Ursache gefunden (`1da7929`), Bilder offen; Kritik Hütte R3 gestartet
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung cbafc074 (schneekugel-npc)
+- **Ergebnis:**
+  - **Ursache Frontlicht draußen:**
+    - Schreibtisch-PMREM bleibt Szenenumgebung im Dorf (`app.ts:95,164,241`), mit Aufhellfläche vorn (`studyEnvironment.ts:41–46`)
+    - Figuren-IBL dafür `models.ts:142,181–186`
+    - Dorf-Hemi 0,31 (`village.ts:356–357`)
+    - Kein Kameralicht
+  - Fix `1da7929` (`figure-motion.ts:236–249,264–267`): indirekte Aufhellung auf der mondabgewandten Seite reduziert, hinter `dorfLook`; typecheck und build grün
+  - Bild-Sperrlauf: Exit 75 nach 15 s. Bei kurzem `SHIPIT_LOCK_WAIT` aufgegeben, deshalb keine Bilder.
+  - **Kritik Hütte R3** → schneekugel-kritik (59dd4dc6)
+    - Bilder aus `_work/huette-r3/technik/nachher/` (Gesamtstand `59ad3ca`, Licht R3 + Material R3 + LINKFAIL-Fix)
+    - 4 feste Einstellungen + Sitzplatzbild
+    - Einzelbewertung statt A|B (Positionsbias)
+- **Entscheidung/Notiz:**
+  - **Dorf-Figuren:** Ursache plausibel und sauber belegt. Bilder entstehen beim Lead-Sammellauf vor dem Merge der Dorf-Pakete (D1/D3, D2, D4, D5 zusammen unter `dorfLook`), kein eigener Sperrlauf für npc.
+  - npc ist danach frei für 065 Teil B, falls world es nicht schafft. Sonst als Reserve für die Endabnahme-Vorbereitung (Trailer-Skript).
