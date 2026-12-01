@@ -124,7 +124,11 @@ try {
   await state('village'); await wait(() => window.__flightCheck);
   const flight = await evaluate(() => window.__flightCheck);
   const transition = await evaluate(() => window.__SHIPIT__.flags.transition);
-  assert.ok(flight.flashed && Math.abs(flight.flightMs - (transition ? 4500 : 3500)) <= 500, JSON.stringify(flight));
+  // Lead #123: Auf echter GPU (Vulkan) misst der Einflug genau 4 500 ms (main und Maus-Fix gleich,
+  // _work/lead-tests/123-maus). Unter SwiftShader dauert ein Bild hier >1 s; die Wanduhr endet dann
+  // erst an der nächsten Bildgrenze. Untergrenze bleibt streng, Obergrenze trägt eine Bilddauer Puffer.
+  const nominal = transition ? 4500 : 3500;
+  assert.ok(flight.flashed && flight.flightMs >= nominal - 500 && flight.flightMs <= nominal + 2500, JSON.stringify(flight));
   assert.equal((await snapshot()).data.view, 'third');
   await station('04', 'dorf-third', `Einflug ${Math.round(flight.flightMs)} ms, Glasblitz erkannt`);
   await press('v'); await wait(() => window.__SHIPIT__.snapshot().data.view === 'first');
