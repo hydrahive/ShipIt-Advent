@@ -132,10 +132,14 @@ try {
   await act('bell'); await flag('bell', true);
   await wait((v) => window.__SHIPIT__.object('village-bell').vertexVersion > v, bellBefore);
   const glow = (await object('plaza-lanterns')).glow;
+  const dorfLook = await evalPage(() => window.__SHIPIT__.flags.dorfLook);
+  if (dorfLook) assert.equal((await object('fx-lantern-glow')).visible, true);
   assert.ok(glow > 0); await act('lantern:0'); await flag('lanterns', false);
+  if (dorfLook) await wait(() => window.__SHIPIT__.object('fx-lantern-glow').visible === false);
   assert.equal((await object('plaza-lanterns')).glow, 0);
   await act('lantern:1'); await flag('lanterns', true);
   assert.equal((await object('plaza-lanterns')).glow, glow);
+  if (dorfLook) await wait(() => window.__SHIPIT__.object('fx-lantern-glow').visible === true);
   await press('q'); await waitEvents('shake', 1);
   assert.deepEqual((await events('shake'))[0], { strength: 1, source: 'quake' });
   await wait(() => Math.abs(window.__SHIPIT__.snapshot().roll) > .005);

@@ -281,3 +281,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 062: Dorf D1 und D3
 - **Ergebnis:** Zwei additive Instanzbatches ohne Punktlichter, Geländegefälle wird pro Fleck berücksichtigt. Der Laternen-Schalter und der Spielzustand steuern Sichtbarkeit. addGlow nimmt Dorfposition, Farbe und Radius für D4 an.
 - **Belege:** npm run build grün; Bilder und GPU-Regression folgen.
+
+### 041 · 2026-12-01 18:00 CET · A/B-Aufnahmen und Laternenschalter-Prüfung
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 062: Dorf D1 und D3
+- **Ergebnis:** Aufnahmewerkzeuge akzeptieren SHIPIT_FLAGS, R9 optional einen separaten Build für D1. Gameplay M2 prüft mit gesetztem Flag zusätzlich die Sichtbarkeit beider Glow-Batches über ihre Gruppe.
+- **Belege:** D1- und D3-Build grün; Logs unter _work/dorf/.

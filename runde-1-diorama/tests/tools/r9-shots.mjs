@@ -37,7 +37,7 @@ await assertPortFree(port);
 await mkdir(output, { recursive: true });
 let server, browser;
 try {
-  server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(port), '--host', '127.0.0.1', '--strictPort', '--bypass-lock'],
+  server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(port), '--host', '127.0.0.1', '--strictPort', '--bypass-lock', ...(process.env.SHIPIT_DIST ? ['--outDir', process.env.SHIPIT_DIST] : [])],
     { cwd: project, detached: true });
   await writeFile(join(output, 'preview.pid'), `${server.pid}\n`);
   await new Promise((ok, fail) => {
@@ -55,7 +55,8 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('response', r => { if (r.status() >= 400) errors.push(`HTTP ${r.status()}: ${r.url()}`); });
-  await page.goto(`${url}/?debug${cabinOn ? '&ff=cabin:1' : ''}`);
+  const flags = [cabinOn ? 'cabin:1' : '', process.env.SHIPIT_FLAGS].filter(Boolean).join(',');
+  await page.goto(`${url}/?debug&ff=${encodeURIComponent(flags)}`);
   await page.waitForFunction(() => window.__SHIPIT__?.info().render.calls > 0);
   await page.selectOption('#quality', 'medium');
   async function setupCamera() {
