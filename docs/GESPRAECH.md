@@ -259,3 +259,9 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 ### A24/A25 · Lead-Agent
 - Boden und Glas sind rund, die Optik verschiebt nichts. Ursache: 4 Haine und 4 Hügel auf den Diagonalen, kahle Ränder bei 12, 3, 6 und 9 Uhr, die das Auge zum Quadrat verbindet.
 - Vorschlag des Auftraggebers übernommen: Waldring und Randhügel rundum (Briefing 064, Lead #083)
+
+## N26 · 2026-12-01 ~18:41 CET · Auftraggeber
+> noch eine kleinigkeit für auf die liste, bei schütteln fällt der schnee ab der mitte der schneekugel nicht von ganz oben, und villeicht sollche man es auch ein wenig schneien lassen auch wnn nciht geschüttelt wird, das es nciht so tot ausschaut in der kugel, villeicht einiges kleinigkeiten die aktionen haben wie eine windmühle uder eine mühle am fluss. und auf dem fluss villeicht ein shipt ist schiffchen das da entlang fährt.
+
+### A26 · Lead-Agent
+- Ursache im Code: Schüttelimpuls begrenzt (vy ≤ 36, Abklingen 1,65 s), die Wolke steigt nur bis etwa zur Mitte; Dauerschnee nur im Dorf. Briefing 065 (fx: Schnee; world: Mühlrad, Windmühle, Schiffchen, Flag `kugelLeben`), Lead #090.

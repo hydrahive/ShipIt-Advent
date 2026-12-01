@@ -1696,3 +1696,16 @@ Format und Regeln: `ai-log/README.md`.
   - Technikrest (Startzeit PMREM bzw. 2048er-Mond, FPS unter der Sperre, e2e-Steigflug mit Hütte) geht an engine, wenn engine frei ist
   - realismus erhält **D4 Dorffenster** (b48f5782), Branch `r1/realismus/dorf-fenster` vom Kopf `r1/engine/dorf-licht` (`addGlow`-API)
   - Mein Suitenlauf 088 wartet in der Sperre hinter fx (Läufe ab 18:20); Warteschlange funktioniert
+
+### 090 · 2026-12-01 18:41 CET · N26: Kugel lebendig → Briefing 065 (A fx Schnee, B world Bewegung)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - Lead-Befund `snow.ts`:
+    - Schüttel-`lift` 5–21 (·Impuls ≤ 1,5), `vy` ≤ 36, Abklingen mit Halbwertszeit 1,65 s
+    - Erreichbare Steighöhe ca. die Hälfte der 156 Einheiten bis zur Kuppel, passt zur Meldung
+    - Dauerschnee (`circulating`) nur bei `inside`, also nicht am Schreibtisch bzw. in der Hütte
+  - Briefing `065-kugel-leben.md`: A = fx (Schüttelhöhe an Deckenhöhe gekoppelt, Rieseln auch am Schreibtisch); B = world (Mühlrad, Windmühle, Schiffchen auf dem Bach, Flag `kugelLeben`)
+- **Entscheidung/Notiz:**
+  - Kommt in die Warteschlange; fx und world sind belegt (Linse bzw. Filmlook, Ring bzw. D2)
+  - **Priorität vor D2-Verfeinerungen:** Die Kugel ist der erste Eindruck. Schnee von oben und Dauerschnee sind wenig Aufwand mit großer Wirkung.
+  - Teil A geht als Nächstes an fx, Teil B an world oder npc (npc ist nach dem Figurenlicht frei; Animation passt)
