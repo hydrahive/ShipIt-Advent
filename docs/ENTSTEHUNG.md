@@ -103,6 +103,39 @@ Sie bleiben stehen, weil Umschreiben der Historie dem Grundsatz „nur anhängen
 Um ~01:23 gibt der Auftraggeber das Löschen der alten Kopie `shipitadvent/` frei. Nach der Prüfung (siehe Lead-Log 011) wird sie
 entfernt. Seitdem gibt es nur noch eine Arbeitskopie: `shipitgithub/` → GitHub.
 
+### ~01:27 – „ja legen wir mal los“: M1
+**Kernentscheidung der Architektur:** Es gibt **ein** Koordinatensystem. Das Dorf ist 1:1 gebaut, der Schreibtisch ist 400-fach
+vergrößert um die Kugel herum. Der Einflug ist dadurch eine echte Kamerafahrt über drei Größenordnungen
+(logarithmischer Abstand, mitgeführte Clipping-Ebenen). Es gibt keinen Szenenwechsel und keinen Ladebildschirm. Der Blick aus dem Dorf
+nach oben zeigt wirklich den Riesen-Schreibtisch.
+
+*Verworfen:*
+- zwei Szenen mit einer Miniatur als Render-Textur: sichtbarer Bruch beim Übergang, doppelte Draw Calls
+- ein winzig skaliertes Dorf: Physik und Schatten werden in Millimeter-Maßstäben instabil
+
+Der Lead schrieb zuerst die **Verträge**: Layout, Zustände, Events, Schnittstellen für Kollision, Interaktion, Audio und HUD.
+Dazu kamen **Platzhalter** für Welt und Audio. Erst dann wurden drei Spezialisten angelegt und **parallel** beauftragt, jeder
+auf eigenem Branch, eigenem Worktree und mit eigenem Ordner:
+- `schneekugel-engine`: Kern, Steuerung, Einflug, Schlitten, Quest, Test
+- `schneekugel-world`: Schreibtisch, Kugel, Dorf, Nikolaus
+- `schneekugel-audio`: Musik und Effekte
+
+Die Briefings stehen wörtlich in `runde-1-diorama/ai-log/prompts/`.
+Gleichzeitig ging GitHub Pages live.
+
+Nach etwa 30 Minuten waren alle drei zurück. Jeder meldete „unvollständig“, aber aus einem guten Grund: Jeder konnte nur
+seinen Teil beweisen, die Abnahme *im Spiel* brauchte die anderen. Der Lead prüfte jede Lieferung an den Belegen, sah sich die
+Screenshots mit einem Bildmodell an (Schreibtisch 8,5/10, Dorf 9/10) und führte die drei Teile zusammen.
+
+Bei der **Integration** fand der Lead einen echten Fehler: Das Gelände des World-Builders (Rodelhügel, Schneewehen) war nicht an
+die Kollision angebunden, der Boden war überall flach. Nach der Korrektur schlug der automatische Test fehl, weil er
+eine Landung auf exakt y = 0 erwartete. Auch das war korrigiert und geloggt (der rote Lauf ist als Beleg aufbewahrt).
+
+Ein zusätzlicher Test misst seitdem den **echten Ton im Spiel**: Vor dem ersten Klick gibt es keinen AudioContext. Nach dem Klick
+spielt Musik, Musik-Button und Taste M schalten stumm.
+
+Ergebnis um ~02:25: **Der komplette Ablauf ist durchspielbar** (Tag `r1-m1`), deutlich vor dem geplanten Termin „Dienstagabend“.
+
 ### Nächster Schritt
-Warten auf Freigabe des Plans, dann M1: Graybox-Durchstich (Vite-Projekt, Zustandsautomat Schreibtisch → Einflug → Dorf,
-Platzhalter für Häuser, Schlitten und NPCs) und Anlegen der Spezialisten.
+M2: echte Innenräume, Schlitten mit Rentieren, NPC-Figuren (läuft), Dialoge mit Charme, Schneewirbel beim Schütteln,
+Effekte (Funken, Feuerwerk, Nordlicht), Finale.
