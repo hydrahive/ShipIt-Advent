@@ -244,3 +244,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 033 · F1/F4/F5, R4/W4/W5; 0c81d13, f744d67, a086ab6
 - **Ergebnis:** F1: auf beiden Flanken konsistente Fellzeichnung, keine großen Schmierstellen oder nackte Flächen. F4: Beugung in beiden Gespann- und NPC-Phasen sichtbar, keine auffälligen Defekte. F5: Arme hängen neben den Hüften, wechselnder Armschwung, klar sichtbares Winken. Build/Typcheck grün; E2E, NPC, FX nacheinander bei Startlast 11,76 / 11,17 / 11,45 grün; zusätzlicher E2E mit Strg (Startlast 11,55) grün. 134 Draw Calls maximal im Spiel, 20 in den Figurenproben; alle vier Hufanker verändern sich. R4 bleibt für die vier unveränderten Ersatztypen unvollständig.
 - **Belege:** _work/realismus/figuren-n8/{F1-Profil,F4-Zyklus,F5-Arme}.png, {capture,e2e,e2e-strg,npc,fx}.log; dist 6.248.888 Byte; Vorschau 18248, 18104 belegt und unverändert.
+
+### 036 · 2026-12-01 03:46 CET · Realismus: Start Auftrag 036
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, google/gemini-3-pro-image-preview, image_to_3d
+- **Prompt/Auftrag:** 036 · Vier fehlende Bewohner aus freigestellten Frontbildern rekonstruieren
+- **Ergebnis:** Basis e9315f4. Vier RGBA-Referenzen und Jobs mit 18000 Zieldreiecken. Alte eigene Ports 18248/18249 per PID beendet. Tatsächlicher NPC-Cast enthält noch keinen Dorfbewohner; soll sichtbar eingebunden werden.
+- **Belege:** e774913ef55476fd9c35990479b442ec8b3bb00fcd768ef8a86645d48741b6cf  baker.png;2e1bc0c87c4eeb4f26cd93c2524d23966a359bf5258dbae0eaaf01b073e740cf  singer.png;668d443a9487c34c3148ec71072ccc36b1a07d65f49ac109bab73c6640802187  snowman.png;0b8059c14f1fd5884cbfe4ac35f1727dee7de649be4beadaadc29295cdde747d  villager.png;

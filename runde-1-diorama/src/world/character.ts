@@ -204,6 +204,7 @@ export function buildCharacter(kind: Kind): Character {
   const id = figureModels[kind];
   let rig: ReturnType<typeof bindFigureMotion> | undefined;
   let nose: T.Mesh | undefined, noseOn = true;
+  let snowBody: T.Group | undefined;
   let latest: [Mode, number] = ['idle', 0];
   const controls = kind === 'snowman' ? { setNose(on: boolean) {
     noseOn = on; fallback.controls?.setNose(on); if (nose) nose.visible = on;
@@ -212,18 +213,22 @@ export function buildCharacter(kind: Kind): Character {
     latest = [mode, t];
     if (!rig) { fallback.animate(mode, t); return; }
     rig.motion.set(t, mode === 'run' ? 1 : mode === 'walk' ? .58 : 0, mode === 'run' ? 11 : 7.3, 0);
-    rig.gesture.set(mode === 'sing' ? .74 : mode === 'laugh' ? .63 : mode === 'talk' ? .5 : 0, 0, 0, 0);
-    if (nose) {
-      const y = 1.385 / 1.85;
-      nose.position.x = Math.sin(t * 2.4) * y ** 2 * (.021 + .014 * rig.gesture.x);
-      nose.position.y = 1.385 + Math.abs(Math.sin(t * rig.motion.z)) * rig.motion.y * .061
-        + T.MathUtils.smoothstep(y, .36, .86) * Math.sin(t * 3) * .012;
-    }
+    rig.gesture.set(mode === 'sing' ? .74 : mode === 'laugh' ? .63 : mode === 'talk' ? .5 : 0, mode === 'sing' ? 1 : 0, 0, 0);
+    if (snowBody) snowBody.rotation.z = Math.sin(t * 2.4) * (.012 + .008 * rig.gesture.x);
   }
   if (id) attachWorldModel(id, root, group => {
-    rig = bindFigureMotion(group, kind === 'reindeer' ? 'deer' : kind === 'snowman' ? 'snow' : 'human');
+    rig = bindFigureMotion(group, kind === 'reindeer' ? 'deer' : kind === 'snowman' ? 'snow' : kind === 'baker' || kind === 'singer' || kind === 'villager' ? 'resident' : 'human');
     if (kind === 'reindeer') group.scale.setScalar(.81);
-    if (kind === 'snowman') { nose = carrot(); nose.visible = noseOn; root.add(nose); }
+    if (kind === 'snowman') {
+      // Das separate Quest-Mesh benutzt dieselbe starre Bewegung wie sein Kopf.
+      snowBody = new T.Group(); root.add(snowBody);
+      nose = carrot(); nose.visible = noseOn; snowBody.add(nose);
+      const muzzleY = 1.41;
+      group.updateMatrixWorld(true);
+      const ray = new T.Raycaster(new T.Vector3(0, muzzleY, 2), new T.Vector3(0, 0, -1));
+      const hit = ray.intersectObject(group, true)[0];
+      nose.position.set(0, muzzleY, (hit?.point.z ?? .22) + .079);
+    }
     fallback.root.visible = false; animate(...latest);
   });
   return { root, controls, animate };

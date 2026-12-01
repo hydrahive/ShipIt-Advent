@@ -1,0 +1,19 @@
+generate_image · google/gemini-3-pro-image-preview · transparent=true · 1024×1024
+
+[baker.png]
+Square photorealistic 3D scan reference: a single full body Alpine bakery woman adult in burgundy wool jacket, short cream linen apron over charcoal trousers, brown boots, white fitted baker cap. Exactly front orthographic, arms relaxed hanging slightly apart with clear small gaps, legs separated, whole person centered fills 87 percent of height, no visible floor or shadows. Solid uniform chroma green background, no text, no other objects. High fidelity European period portrait, diffuse studio illumination, clear boundaries.
+
+[snowman.png]
+Square photorealistic isolated centered full body photograph of a real traditional three-ball Alpine snowman made from irregular compacted natural snow, textured black felt top hat, knitted burgundy scarf, coal eyes and coal smiling mouth, SHORT twig arms, NO NOSE, blank snow in middle of face. Exactly front orthographic, whole snowman fills 85 percent of height, solid uniform chroma green background, no floor, no shadow, no typography or other objects.
+
+[singer.png]
+Square photorealistic 3D scan reference photo: single Alpine chapel choir woman adult, dark plum wool winter coat above knees, knitted cream scarf, modest charcoal felt beret, trousers and black boots. Front orthographic, relaxed A-pose with arms hanging slightly away from hips and clear air gaps; both feet separate. Whole body fills 85 percent of height, diffuse studio light, uniform solid chroma green background, no ground, no shadows or props, no words.
+
+[villager.png]
+Square photorealistic studio reconstruction reference: one middle-aged Alpine village man, weathered face with short gray stubble, ochre-brown shearling winter coat above knees, deep navy scarf, dark fur-lined hat, gray trousers and black boots. Exact front, relaxed A-pose arms hang slightly apart, small gaps between body and hands, feet slightly apart. Only one person full body with soles and hat visible, fills 86 percent height, solid bright chroma green background, no floor, no shadows, no words.
+
+image_to_3d · good · 18000 Zieldreiecke
+baker (1.75 m): Full-body Alpine baker in burgundy wool and cream apron, realistic.
+snowman (1.85 m): Natural compact snow, traditional snowman with coal eyes and no nose.
+singer (1.77 m): Full-body Alpine choir woman in plum wool coat, realistic.
+villager (1.79 m): Full-body Alpine village man in ochre wool coat, realistic.

@@ -1,6 +1,6 @@
 import * as T from 'three';
 
-type Profile = 'human' | 'santa' | 'deer' | 'snow';
+type Profile = 'human' | 'santa' | 'deer' | 'snow' | 'resident';
 const shader = /* glsl */`
 uniform vec4 figureMotion;
 uniform vec4 figureGesture;
@@ -31,8 +31,8 @@ vec3 figBend(vec3 p) {
   p.x += neck * figureGesture.x * .059 * sin(t * 3.6);
   p.y += abs(w) * .046 * effort;
 #elif FIGURE_PROFILE == 3
-  p.x += sin(t * 2.4) * y * y * (.021 + .014 * figureGesture.x);
-  p.y += abs(w) * effort * .061 + smoothstep(.36, .86, y) * sin(t * 3.0) * .012;
+  // Der Schnee bleibt starr. Nur der Schwerpunkt kippt leicht über dem Standfuß.
+  p.xy = figRotate(p.xy, sin(t * 2.4) * (.012 + .008 * figureGesture.x));
 #else
   vec3 rest = p;
   // Erst A-Pose um die Schulter absenken, dann um dieselbe Schulter schwingen.
@@ -46,7 +46,11 @@ vec3 figBend(vec3 p) {
   vec3 shoulder = vec3(.122 * h * side, .755 * h, 0.0);
   float arm = smoothstep(.127, .213, abs(x)) * smoothstep(.336, .413, y)
     * (1.0 - smoothstep(.715, .794, y));
+#if FIGURE_PROFILE == 4
+  float relax = .025; // Die neuen Vorlagen haben bereits hängende Arme.
+#else
   float relax = .57;
+#endif
 #endif
   vec3 hand = p - shoulder;
   float wave = side > 0.0 ? figureGesture.w : 0.0;
@@ -76,10 +80,13 @@ vec3 figBend(vec3 p) {
   p.x += sin(t * 2.2) * head * .022 * (.22 + figureGesture.x);
   p.y += smoothstep(.10, .45, y) * abs(w) * effort * .025;
 #endif
+#if FIGURE_PROFILE == 4
+  p.xy = figRotate(p.xy, sin(t * 2.85) * figureGesture.y * .024);
+#endif
   return p;
 }
 `;
-const profiles: Record<Profile, number> = { human: 0, santa: 1, deer: 2, snow: 3 };
+const profiles: Record<Profile, number> = { human: 0, santa: 1, deer: 2, snow: 3, resident: 4 };
 
 /** Ein Uniform-Satz pro Klon, gleicher Shader-Cache-Key pro Anatomie. Die Shadow-Map benutzt dieselbe Pose. */
 export function bindFigureMotion(model: T.Group, profile: Profile) {
