@@ -1920,3 +1920,15 @@ Format und Regeln: `ai-log/README.md`.
   - **D1 wird nicht ausgeliefert:** zwei Runden ohne Verbesserung, der alte Schnee ist gleich gut und bewährt. Es gilt die Regel aus #096.
   - Statt D1 komplett zu verwerfen, bleibt es abschaltbar im Code, falls doch noch eine Nachrunde möglich ist
   - fx bekommt das, weil engine am Trailer arbeitet und D1 Shader-Arbeit ist
+
+### 100 · 2026-12-01 19:17 CET · Fenster-Nachrunde `2ec4de4`; Lead-Bildlauf eingereiht; Endabnahme-Plan an endabnahme
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung f814ff79 (schneekugel-realismus)
+- **Ergebnis:**
+  - `2ec4de4`: blickabhängiger prozeduraler Innenraum, warme Laibung, längerer Lichtfleck. Build grün, Bilder offen (Sperre).
+  - Lead-Bildlauf `_work/lead-tests/100-fenster/` (geteilt, `dorfLook` 0/1) eingereiht
+  - Sperre um 19:17: Lead 097 (Hütte, exklusiv) läuft bei **Last 3,8**; die Warteschlange ist auf 2 geteilte Bildläufe geschrumpft
+  - **Endabnahme-Plan** → schneekugel-endabnahme (f0d54c64): Prüfliste K0–K13/G1–G7, Ablauf Mi 13–18 Uhr, Flag-Matrix, Trailer
+- **Entscheidung/Notiz:**
+  - realismus ist jetzt frei und bleibt bewusst als **Reserve** unbeschäftigt, damit die Sperre nicht wieder voll läuft
+  - Nächste Aufgabe für realismus nach den Merges: Restmängel aus dem Sammellauf
