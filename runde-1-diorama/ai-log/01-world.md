@@ -321,3 +321,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 032b
 - **Ergebnis:** Wald und Weihnachtsbaum nutzen gedrehte, gezackte Zweig-Etagen; Schneeauflage, Stamm-PBR, Kugeln und Spitze. Wald bleibt instanziert. Augenhöhe 2/10; Schichtstruktur wird erkannt, Nadeldetail bleibt vereinfacht.
 - **Belege:** _work/realismus/dorf-b/Tannen-{Augenhoehe,Wald}.png; keine Browserfehler.
+
+### 047 · 2026-12-01 04:10 CET · Realismus: Nachthimmel ohne Verlust des Kuppelfensters
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 032b
+- **Ergebnis:** Sternenband am Horizont mit Mond und Halo in Richtung des Hauptlichts; steilere Sicht bleibt der Zimmer-Cubemap vorbehalten. Kein zusätzlicher Draw Call.
+- **Belege:** _work/realismus/dorf-b/Final-{Mond,Kuppel,Augenhoehe}.png.
