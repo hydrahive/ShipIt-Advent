@@ -1372,3 +1372,17 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - **055b (Material) läuft nacheinander, nicht parallel:** schneekugel-world ist noch mit dem Tannen-Fix 057 beschäftigt
   - Neue Schattenwerfer brauchen Layer 1 (Folge des Fixes 054), das steht im Briefing
+
+### 074 · 2026-12-01 17:34 CET · 056 Kreativkonzept: Timeout 600 s → klein neu geschnitten (056a)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 1375e754 (schneekugel-endabnahme): „Timeout nach 600s“, keine Datei geschrieben
+- **Ergebnis:**
+  - Das Limit von 600 s entspricht der Vorlage `kreativultra` (Modellkette Fable → Astra). Der Agent läuft also auf der neuen Vorlage.
+  - Mit Repo-Suche, Dossiers und Bildanalyse war der Auftrag zu breit für 600 s.
+  - Neu geschnitten als 056a (Auftrag a18c4d64): **nur Phase 2, Übergang**
+    - 5 Dateien vorgegeben (`desk.ts`, `globe.ts`, `globeInterior.ts`, `post.ts`, `finish.ts`)
+    - keine Bilder, keine Suche
+    - Datei früh schreiben, höchstens 80 Zeilen
+- **Entscheidung/Notiz:**
+  - Für kreativultra-Läufe gilt: höchstens 5 Dateien vorgeben, ein Thema je Lauf, Datei früh schreiben
+  - Phase 4 (Filmlook) und die Endabnahme-Prüfliste folgen als eigene Kurzläufe
