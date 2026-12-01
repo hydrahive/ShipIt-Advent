@@ -92,3 +92,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/067-gespann-arm-ausweichen.md
 - **Ergebnis:** Die Kutsche kommt auf der X-Längsachse aus dem GLB und wird wie die Rentiere auf +Z gedreht. Die Zugtiere bleiben als Kinder in +Z vor dem Aufbau, zwei Stränge laufen von den vorderen Einspannpunkten bis zum Geschirr.
 - **Belege:** src/world/models.ts:18,90; src/npc/villageLife.ts:75–100; _work/npc/gespann/geometrie.log; Typecheck grün.
+
+### 014 · 2026-12-01 19:54 CET · fix(r1): NPC-Arme beim Gehen in Ruhepose halten
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/067-gespann-arm-ausweichen.md
+- **Ergebnis:** Der bisherige Shader schwang alle durch die breite Schultermaske erfassten Vertices und konnte bei tiefen seitlichen Händen auch die Beinkette anwenden. Human/Resident lassen beim Gehen die Arme in Ruhepose und dämpfen Gesten mit zunehmender Schrittstärke. Nikolaus und stationäre Gesten bleiben erhalten.
+- **Belege:** src/world/figure-motion.ts:58–107; npm run typecheck.
