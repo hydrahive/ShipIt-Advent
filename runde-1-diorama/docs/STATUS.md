@@ -49,7 +49,7 @@ Stand: 2026-12-01 01:56 CET · Phase: **M1 erreicht** (Tag `r1-m1`), Arbeit an M
 |---|---|---|---|
 | F1 | Rentiere nur einseitig texturiert (Bild→3D projiziert Textur nur auf die Front) | schneekugel-world | ⏳ |
 | F2 | Schlittenflug: Maussteuerung auch für hoch/runter (Pitch) und Landen | schneekugel-engine | ⏳ |
-| F3 | „Extrem nebelig“ – Fog/Dunst/Bloom-Überblendung prüfen und reduzieren | Lead + schneekugel-realismus | ⏳ |
+| F3 | „Extrem nebelig“ – Fog/Dunst/Bloom-Überblendung prüfen und reduzieren | Lead | ✅ Ursache: doppeltes Hemisphärenlicht + AgX-Entsättigung (nicht der Dunst). Fix Neutral-Tonemapping, Licht je Zustand. Nebel 8 → 2/10 (Lead-Log #033) |
 | F4 | Beinbewegungen Rentiere und NPCs verbessern | schneekugel-world (+ Recherche B) | ⏳ |
 | F5 | Nikolaus: Arme starr seitlich ausgestreckt (A-Pose) – müssen hängen und mitschwingen | schneekugel-world | ⏳ |
 | F6 | Allgemein: weiter recherchieren und fixen | Lead | ⏳ |

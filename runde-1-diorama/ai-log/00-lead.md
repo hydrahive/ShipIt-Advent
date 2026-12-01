@@ -524,3 +524,29 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Serverlast bis 31 durch parallele Browser-Tests der Spezialisten. Zwei Lead-Läufe wurden abgebrochen. Abnahme-Läufe nur bei Last < 12.
   - Mehrfach-Views beim Bild → 3D (Turnaround-Schnitt) haben hier die Geometrie massiv vereinfacht → für Figuren nur Frontansicht verwenden.
+
+### 033 · 2026-12-01 03:25 CET · F3 „extrem nebelig“: Ursache gemessen und behoben
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Playwright A/B-Renderings (`tests/tools/fog-ab.mjs`, neu), PIL-Histogramme, `analyze_image` (gemini-2.5-flash)
+- **Prompt/Auftrag:** Feedback N8: „es ist extrem nebelig eventuell fogging oder überblendungen ?“
+- **Ergebnis:**
+  - Ego-Blick in die Weite reproduziert: Bildanalyse **Nebel 8/10**, Häuser in 20–40 m im Grau
+  - **A/B-Ausschluss** (Kontrast p2–p98, Graustufen):
+    - Glas aus / Schneefall aus → unverändert (p2 33, Spanne 178)
+    - Shader-Dunst (`villageAtmosphere`) per neuem Uniform `villageFogScale` auf 0 → unverändert (p2 110–112) → **nicht die Ursache**
+  - **Ursache:** zwei überlagerte Hemisphären-Lichter (global 1,8 in `app.ts` + Dorf 1,36 in `village.ts`) heben die Schwarzwerte. AgX-Tonemapping entsättigt zusätzlich (Sättigung 24,6).
+  - **Fix:**
+    - Tonemapping AgX → **Neutral**, Belichtung 1,0
+    - globales Hemi nur am Schreibtisch (1,8), im Dorf 0
+    - Dorf-Hemi 1,36 → 0,62
+    - Umgebungslicht im Dorf 0,45, Dunst-Shader auf 0,5
+    - weiche Überblendung beim Einflug über die Kameradistanz (2,5 R → 0,8 R)
+  - Messung Ego-Dorf: p2 **111 → 33**, Sättigung **24,6 → 96,8**, Bildanalyse Nebel **8 → 2**, „realistisch wie ein Winterabend“
+  - Gegenprüfung nach dem Fix (`_work/qa/nebel/nach-*.png`):
+    - Dorf 3rd: Nebel 1–2, Nikolaus gut sichtbar
+    - Schreibtisch: stimmig, **7/10** (vorher 5)
+    - 0 Seitenfehler
+- **Belege:** `_work/qa/nebel/{ab,tm,nach}-*.png` mit Histogramm-Tabellen; Code-Kommentar in `src/core/app.ts`
+- **Neu entdeckt:** Kuppel-Gimmick (H5) funktioniert nicht. Beim Blick nach oben sieht man nur Nachthimmel mit Sternen, nicht den Riesen-Schreibtisch.
+  Vermutung: Das Glas rendert von innen die Fallback-Variante, oder ein Himmel/Nachthimmel liegt innerhalb der Kugel. Wird an schneekugel-realismus gegeben.
+- **Entscheidung/Notiz:** Die Bildanalyse wertet die Szene inzwischen als „stimmungsvoll“. Für „fotorealistisch“ fehlen noch die Dorf-Materialien (Auftrag 032).

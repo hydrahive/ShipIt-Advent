@@ -1,5 +1,5 @@
 import { studyEnvironment } from '../world/studyEnvironment';
-import { AgXToneMapping, SRGBColorSpace, Color, DirectionalLight, Group, HemisphereLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
+import { NeutralToneMapping, SRGBColorSpace, Color, DirectionalLight, Group, HemisphereLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
 import { createAudio } from '../audio';
 import { applyFeatureOverrides, FEATURES } from '../config/features';
 import * as layout from '../config/layout';
@@ -11,7 +11,7 @@ import { createSleigh } from '../gameplay/sleigh';
 import { createPresents } from '../gameplay/presents';
 import { createNpcs } from '../npc';
 import { createHud } from '../ui/hud';
-import { buildDesk, buildGlobe, buildInteriors, buildVillage } from '../world';
+import { buildDesk, buildGlobe, buildInteriors, buildVillage, villageFogScale } from '../world';
 import { createCollision } from './collision';
 import { createDebug } from './debug';
 import { createEvents } from './events';
@@ -27,18 +27,22 @@ export function createApp(parent: HTMLElement) {
   applyFeatureOverrides();
   const events = createEvents(), state = createState(events);
   const renderer = new WebGLRenderer({ antialias: true });
-  renderer.toneMapping = AgXToneMapping;
-  renderer.toneMappingExposure = .92;
+  renderer.toneMapping = NeutralToneMapping; // Lead #033: AgX entsättigte die blaue Stunde (Sättigung 24,6 → 96,8 mit Neutral)
+  renderer.toneMappingExposure = 1.0;
   renderer.outputColorSpace = SRGBColorSpace;
   parent.append(renderer.domElement);
   const scene = new Scene(); scene.background = new Color(0x0b1424);
   scene.environment = studyEnvironment(renderer);
-  scene.environmentIntensity = .66;
+  scene.environmentIntensity = .66; // am Schreibtisch; im Dorf .45 (siehe state:change)
   const camera = new PerspectiveCamera(layout.DESK_CAMERA.fov, innerWidth / innerHeight, 1.3, 3200);
   camera.position.copy(layout.DESK_CAMERA.position);
   const deskRoot = new Group(), villageRoot = new Group(), interiorsRoot = new Group();
   const light = new DirectionalLight(0xffe6ce, 2.4); light.position.set(-15, 30, 20);
-  scene.add(deskRoot, villageRoot, interiorsRoot, new HemisphereLight(0xd2e4ff, 0xa59595, 1.8), light);
+  // Lead #033 (Feedback N8 „extrem nebelig“): Der Schleier kam nicht vom Dunst-Shader (A/B: Dunst 0 → Kontrast unverändert),
+  // sondern von zwei überlagerten Hemisphären-Lichtern (1,8 global + 1,36 im Dorf) und AgX-Entsättigung. Gemessen (Ego, Dorf):
+  // vorher p2 111 / Sättigung 24,6 → nachher p2 33 / Sättigung 96,8 (Bildanalyse 8 → 2 Nebel). Global-Hemi nur am Schreibtisch voll.
+  const hemi = new HemisphereLight(0xd2e4ff, 0xa59595, 1.8);
+  scene.add(deskRoot, villageRoot, interiorsRoot, hemi, light);
   const quality = createQuality(renderer, events);
   const collision = createCollision(), audio = createAudio();
   // Debug (Lead #029): stabile Audio-Zählung für Tests (welche SFX/Tracks wurden angefordert), unabhängig von Synthese-Interna.
@@ -47,7 +51,7 @@ export function createApp(parent: HTMLElement) {
     const { sfx, music: play } = audio;
     audio.sfx = (name, opts) => { count(`sfx:${name}`); sfx.call(audio, name, opts); };
     audio.music = (track) => { count(`music:${track}`); play.call(audio, track); };
-    Object.assign(window, { __SHIPIT_AUDIO__: calls });
+    Object.assign(window, { __SHIPIT_AUDIO__: calls, __SHIPIT_TUNE__: { renderer, fog: villageFogScale } });
   }
   const controls = createInput(renderer.domElement, () => { if (playing(state.current)) state.go('pause'); });
   const { input } = controls;
@@ -111,7 +115,11 @@ export function createApp(parent: HTMLElement) {
     villageRoot.traverse((c) => { if (/^(character:|sleigh$)/.test(c.name)) c.visible = show; });
   };
   const globeCenter = new Vector3().copy(layout.GLOBE_CENTER);
+  const deskLook = () => { hemi.intensity = 1.8; scene.environmentIntensity = .66; };
+  const villageLook = () => { hemi.intensity = 0; scene.environmentIntensity = .45; villageFogScale.value = .5; };
   events.on('state:change', ({ to, from }) => {
+    if (to === 'desk' || to === 'flyout') deskLook();
+    if (to === 'village' || to === 'interior' || to === 'sleigh' || to === 'finale') villageLook();
     if (to === 'desk') miniDetail(false);
     if (to === 'village' || to === 'interior' || to === 'sleigh' || to === 'finale') miniDetail(true);
     const location = to === 'pause' ? from : to;
@@ -148,7 +156,13 @@ export function createApp(parent: HTMLElement) {
       else if (playing(state.current)) state.go('pause');
     }
     flight.update(realDt, ms / 1000);
-    if (state.current === 'flyin' || state.current === 'flyout') miniDetail(camera.position.distanceTo(globeCenter) < layout.GLOBE_RADIUS * 1.6);
+    if (state.current === 'flyin' || state.current === 'flyout') {
+      const d = camera.position.distanceTo(globeCenter);
+      miniDetail(d < layout.GLOBE_RADIUS * 1.6);
+      // weiche Lichtüberblendung Schreibtisch → Dorf zwischen 2,5 R und 0,8 R Kameraabstand (Lead #033)
+      const k = Math.min(1, Math.max(0, (layout.GLOBE_RADIUS * 2.5 - d) / (layout.GLOBE_RADIUS * 1.7)));
+      hemi.intensity = 1.8 * (1 - k); scene.environmentIntensity = .66 + (.45 - .66) * k; villageFogScale.value = .5 * k;
+    }
     walker.update(dt, ms / 1000);
     houses.update(dt, ms / 1000);
     sleigh.update(dt, ms / 1000);

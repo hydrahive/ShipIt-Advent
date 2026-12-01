@@ -9,3 +9,4 @@ export { buildSanta } from './santa';
 export { buildSleigh } from './sleigh';
 export { buildCharacter } from './character';
 export { preloadWorldModels } from './models';
+export { villageFogScale } from './villageAtmosphere';

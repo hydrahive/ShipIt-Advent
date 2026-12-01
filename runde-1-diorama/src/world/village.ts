@@ -254,7 +254,7 @@ export function buildVillage(q: Quality): Built {
   shadow.mapSize.setScalar(q === 'high' ? 2048 : 1024);
   Object.assign(shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: .5, far: 160 });
   shadow.normalBias = .10;
-  root.add(moon, new T.HemisphereLight(0xb7c9f1, 0x756984, 1.36));
+  root.add(moon, new T.HemisphereLight(0xb7c9f1, 0x756984, .62)); // Lead #033: 1,36 → ,62 (Schleier, Feedback N8); globales Hemi ist im Dorf aus
   const snow = snowfall(root, q); snow(0);
   return { root, anchors, colliders, update: (_dt, t) => snow(t) };
 }
