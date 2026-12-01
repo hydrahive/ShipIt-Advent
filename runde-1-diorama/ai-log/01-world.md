@@ -57,3 +57,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 017 · W3/T5: MUST-Innenräume im 1:1-Maßstab
 - **Ergebnis:** Brot- und Plätzchenregal, Theke, Backofen, Strumpf, Weihnachtsbaum, Sessel, Grammophon. Pro Raum eine Leuchte, Wände und Möbel mit Kollidern. Pflichtanker inklusive Koordinaten unverändert; Feuer und Baumkerzen starten aus und sind separat schaltbar. NPC-Anker ohne doppelte Figuren; Gameplay platziert Figuren.
 - **Belege:** src/world/interiors.ts; anfänglich zu enger Materialtyp im Geometriebatch per Überladung behoben; npm run typecheck grün.
+
+### 009 · 2026-12-01 01:56 CET · Sieben NPC-Figuren aus Filz
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, tsc
+- **Prompt/Auftrag:** 017 · W5/T5: unterscheidbare Silhouetten und sechs Animationsmodi
+- **Ergebnis:** Kind, Bäckerin, Elf, Schneemann, Sänger, Rentier und Dorfbewohner. Genähte Kanten, rollengerechte Kleidung, klappbare Gliedmaßen und sichtbare Sprech-/Singbewegung; Karottennase getrennt schaltbar. Kein Dialogtext oder Platzierungslogik in World.
+- **Belege:** src/world/character.ts; npm run typecheck grün.
