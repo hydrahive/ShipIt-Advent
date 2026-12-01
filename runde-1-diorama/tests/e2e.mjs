@@ -175,7 +175,9 @@ try {
   await byAnchor('sleigh'); await state('sleigh');
   await wait(() => window.__SHIPIT__.snapshot().camera[1] > 2 && window.__SHIPIT__.snapshot().yaw > .4);
   await aim(0, -300);
-  await hold(['w'], () => wait(() => window.__SHIPIT__.snapshot().position[1] > 15));
+  // Lead #119: Mit cabin (Standard seit Freeze) läuft SwiftShader langsamer; die Spielzeit (dt-Deckel 0,05)
+  // braucht dann länger für 15 m. Auf echter GPU steigt der Schlitten in ~2 s auf 12 m (119-live).
+  await hold(['w'], () => wait(() => window.__SHIPIT__.snapshot().position[1] > 15, undefined, 45000));
   await aim(0, 276); // von +35° auf etwa −3°, gleicht den leichten Auftrieb aus
   const beforeTurn = (await snapshot()).yaw;
   await aim(145); await wait((yaw) => window.__SHIPIT__.snapshot().yaw < yaw - .3, beforeTurn);
