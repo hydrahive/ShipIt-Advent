@@ -409,3 +409,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Nachgewiesenen NVIDIA-Vulkan-MSAA-Pfad umgehen und Filter absichern.
 - **Ergebnis:** Nur NVIDIA/Vulkan verwendet den einschichtigen HDR-Puffer; SwiftShader- und übrige MSAA-Profile bleiben. Bloom und Finish begrenzen ungültige und extreme HDR-Werte; Finale-pow erhält gültige Basis.
 - **Belege:** src/fx/{post,finish,finale}.ts; npm run build
+
+### 057 · 2026-12-01 21:09 CET · Vulkan-Trailer gegen Kontextverlust abgesichert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; FFmpeg; Pillow
+- **Prompt/Auftrag:** Wandernde schwarze Trailerframes diagnostizieren und acht Shots erneut prüfen.
+- **Ergebnis:** Nach HDR-Fix noch schwarze Shots. Direktprobe meldet CONTEXT_LOST_WEBGL (37442) bereits beim Szenen-Readback; weder persistenter Canvas noch explizites Ausgabetarget beseitigte den Fehler. Aufnahme beginnt erst nach gültigem Vulkan-Farbpuffer und bricht bei Kontextverlust während eines Shots ab. Erneuter 25-s-Lauf: 0/750 schwarze Frames. FX, E2E und Cabin vor der reinen Capture-Änderung grün.
+- **Belege:** _work/trailer-nan/{probe/probe.log,warm/schwarzwerte.log,warm/trailer.mp4,nachher/spiel-finale-a.png,lauf.log}
