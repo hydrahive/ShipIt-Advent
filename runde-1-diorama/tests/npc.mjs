@@ -52,7 +52,7 @@ try {
         const [x, , z] = api.anchors()[id];
         api.teleport(x + dx, z + dz);
         const yaw = Math.atan2(dx, dz);
-        api.look((api.snapshot().yaw - yaw) / .0025, 0);
+        api.look((api.snapshot().yaw - yaw) / .0018, 0); // LOOK_TURN in player.ts (Lead #126)
         return yaw;
       }, focus);
       await wait((yaw) => Math.abs(window.__SHIPIT__.snapshot().yaw - yaw) < .02, want);

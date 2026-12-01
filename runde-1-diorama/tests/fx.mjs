@@ -164,7 +164,7 @@ try {
   await matrix('Schlitten');
   // Der bestehende E2E prüft Landung und E; hier folgen reproduzierbare Finale-Kamerakoordinaten.
   assert.equal(await page.evaluate(() => window.__SHIPIT__.go('village')), true);
-  await page.evaluate(() => { const d = window.__SHIPIT__; d.teleport(0, 21); d.look(d.snapshot().yaw / .0025, -160); });
+  await page.evaluate(() => { const d = window.__SHIPIT__; d.teleport(0, 21); d.look(d.snapshot().yaw / .0018, -160 * .0025 / .0018); }); // LOOK_TURN 0,0018 (Lead #126)
   assert.equal(await page.evaluate(() => window.__SHIPIT__.finale()), true);
   await wait(() => window.__SHIPIT__.fxInfo().fireworks > 60);
   await shot('07-finale');
