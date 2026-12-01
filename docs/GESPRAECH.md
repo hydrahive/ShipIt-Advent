@@ -1,0 +1,52 @@
+# Gesprächsprotokoll Auftraggeber ↔ Lead-Agent
+
+Alle Nachrichten des Auftraggebers stehen hier **wörtlich**. Die Antworten des Lead-Agenten sind zusammengefasst. Sie stehen
+vollständig im HydraHive-Chatverlauf des Projekts „SHIP-IT-Projekt“, der als KI-Nachweis (Chat-Link/Screenshot) dient.
+Nur anhängen, nie ändern.
+
+---
+
+## N1 · 2026-12-01 00:49 CET · Auftraggeber
+Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Adventure“)
+
+> das hier wird ein 4 teiliger kleiner discord wettbewerb, anbei infos in dem bild
+> schaue was du alles an werkzeugen zur verfügung hast und welche tools du noch benötigst.
+> gewünscht wird :
+>
+> # AUFTRAG: „Die Schneekugel“ – interaktives Weihnachts-Diorama (Browser, 3D, Open World)
+> *(vollständiger Text wörtlich in `runde-1-diorama/docs/AUFTRAG.md`)*
+>
+> bitte den auftrag erst notieren wir benötigen genaue logfiles für alles
+
+### A1 · 2026-12-01 00:52 CET · Lead-Agent (Zusammenfassung)
+- Hat die Werkzeuge geprüft (Node/npm, Playwright-Chromium mit WebGL2, ffmpeg, git/gh, Bild-, 3D-, Musik-, Video- und Sprach-Generatoren).
+- Hat Repo `schneekugel/` angelegt mit:
+  - `docs/AUFTRAG.md` (wörtlich), `ZIEL.md` (Abnahme-IDs), `WERKZEUGE.md`, `STATUS.md`
+  - `ai-log/` mit Format, Asset-Register und Helfer-Skript
+- Gemeldete Lücken: kein GitHub-Token (Deploy), kein Test auf echter Hardware/Firefox/Safari, Discord-Post durch Auftraggeber.
+- Vorschlag: Musik selbst im Code aus gemeinfreien Noten, 3D prozedural, Ablauf M1 → M2 → Freeze → Abgabe. Bitte um Freigabe.
+
+---
+
+## N2 · 2026-12-01 ~00:57 CET · Auftraggeber
+> wir haben testseiten möglichkeit hier im system
+
+### A2 · 2026-12-01 00:58 CET · Lead-Agent (Zusammenfassung)
+- HydraHive-Testseite (Port 18104) als Vorschau-Kanal eingerichtet, Platzhalterseite aktiv (HTTP 200).
+- GitHub-Token ist kein Blocker mehr für Vorschauen. Hinweis: Für die Discord-Abgabe braucht es eventuell einen öffentlichen Link
+  (Upload durch Auftraggeber) oder Trailer/Screenshots als Ergebnis.
+
+---
+
+## N3 · 2026-12-01 ~01:04 CET · Auftraggeber
+> du hast ein git repo bitte das auch maximal gut erstellen mit maximalen infos wie das ganze entstanden ist, und auch arbeitsabläufe.
+
+### A3 · 2026-12-01 01:25 CET · Lead-Agent (Zusammenfassung)
+- Das vom Auftraggeber angelegte, leere Repo `shipitadvent/` ist zum Haupt-Repo (Monorepo für alle 4 Runden) ausgebaut.
+- `schneekugel/` wurde per `git subtree` **mit vollständiger Historie** nach `runde-1-diorama/` übernommen.
+  Vorher wurde es als Bundle gesichert (`_work/archiv/schneekugel-vor-umzug.bundle`, nicht im Repo).
+- Neu angelegt:
+  - `README.md`, `docs/ENTSTEHUNG.md`, `docs/GESPRAECH.md` (diese Datei), `docs/workflows/01–08`
+  - `CONTRIBUTING.md`, `CHANGELOG.md`
+  - Git-Hooks und Commit-Vorlage, Skripte (`ailog.sh`, `setup-repo.sh`, `neue-runde.sh`, `credits.py`), Issue- und PR-Vorlagen
+  - Tags `r1-m0`
