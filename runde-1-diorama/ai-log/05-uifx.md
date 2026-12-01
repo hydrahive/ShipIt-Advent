@@ -257,3 +257,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Sparsamen warmen Lichthof ergänzen.
 - **Ergebnis:** Die äußeren Bloom-Mips werden abgestuft rotwarm, ohne neue Texturzugriffe/Renderpasses; Filmlook aus lässt alle Tints unberührt.
 - **Belege:** src/fx/post.ts
+
+### 035 · 2026-12-01 18:04 CET · P4: Aufnahmepunkte und Uhr abgesichert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Dorf, Kuppelblick und Finale für A/B aufnehmen; Letterbox im manuellen Takt korrekt fortschreiben.
+- **Ergebnis:** Shader-Zeit folgt jetzt auch Schritten ohne GPU-Draw; kein zusätzlicher Pass. R9-Option --film liefert drei Vergleichsansichten und prüft das Verschwinden der Balken.
+- **Belege:** tests/tools/r9-shots.mjs; src/fx/{index,post,finish}.ts

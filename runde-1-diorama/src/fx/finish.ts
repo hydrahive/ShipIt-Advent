@@ -91,13 +91,13 @@ export function createFinish(ctx: Ctx) {
   });
   const center = new Vector3().copy(ctx.layout.GLOBE_CENTER);
   const projected = new Vector3();
-  let time = 0, flightAge = 0;
-  const off = ctx.events.on('state:change', () => { flightAge = 0; });
+  let time = 0, flightStart: number | undefined;
+  const off = ctx.events.on('state:change', () => { flightStart = undefined; });
   let fire: PointLight | undefined;
   return {
     pass,
     dispose() { off(); pass.dispose(); },
-    update(dt: number) {
+    update(dt: number, t: number) {
       const state = ctx.state.current === 'pause' ? ctx.state.previous : ctx.state.current;
       const radius = ctx.layout.GLOBE_RADIUS;
       const flying = ctx.state.current === 'flyin' || ctx.state.current === 'flyout';
@@ -131,7 +131,8 @@ export function createFinish(ctx: Ctx) {
       u.film.value = Number(ctx.features.filmlook);
       u.grainStrength.value = ctx.features.filmlook ? (ctx.quality.level === 'high' ? .027 : .021) : 0;
       u.pixelRatio.value = ctx.renderer.getPixelRatio();
-      if (flying) flightAge += dt;
+      if (flying) flightStart ??= t;
+      const flightAge = t - (flightStart ?? t);
       const duration = ctx.features.transition ? 4.5 : 3.5;
       const eased = MathUtils.smoothstep(flightAge, 0, .4) * (1 - MathUtils.smoothstep(flightAge, duration - .48, duration - .04));
       u.bars.value = flying && ctx.features.filmlook ? Math.max(0, .5 * (1 - ctx.camera.aspect / 2.39)) * eased : 0;

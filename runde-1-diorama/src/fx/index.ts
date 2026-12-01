@@ -11,7 +11,7 @@ export function createFx(ctx: Ctx, deskAnchors: Record<string, Vector3>, anchors
   const ambient = createAmbientFx(ctx, deskAnchors, anchors);
   const finale = createFinale(ctx, anchors);
   return {
-    update(dt, t) { snow.update(t); ambient.update(dt); finale.update(dt); },
+    update(dt, t) { snow.update(t); ambient.update(dt); finale.update(dt); post.update(dt, t); },
     render: post.render,
     info() {
       const count = (name: string) => {

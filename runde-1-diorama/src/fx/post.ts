@@ -44,6 +44,7 @@ export function createPost(ctx: Ctx) {
   const previousAutoReset = renderer.info.autoReset;
   renderer.info.autoReset = false;
   return {
+    update: finish.update,
     info() {
       const active = Boolean(composer && ctx.features.postfx && ctx.quality.level !== 'low');
       const target = bloom.renderTargetBright;
@@ -87,7 +88,6 @@ export function createPost(ctx: Ctx) {
         composer.setSize(width = size.x, height = size.y);
         finish.pass.uniforms.texel.value.set(1 / composer.renderTarget1.width, 1 / composer.renderTarget1.height);
       }
-      finish.update(dt);
       composer.render(dt);
       // Nach dem einzigen Swap des Stacks wieder dasselbe RT für die Szene nutzen.
       if (composer.readBuffer !== composer.renderTarget2) composer.swapBuffers();
