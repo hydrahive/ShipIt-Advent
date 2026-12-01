@@ -71,3 +71,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/028-audio-realismus.md §5
 - **Ergebnis:** Fetch/Decode erst ab Unlock, Schreibtisch zuerst, übrige Titel im Hintergrund. Synthese läuft sofort und bei Dateifehlern weiter. Crossfade nutzt vorhandene Busse. Grammophon nutzt die Datei des zuletzt gewählten Orts, gefiltert und mit Oberflächenrauschen, sonst die bisherige Partitur.
 - **Belege:** src/audio/files.ts; src/audio/index.ts
+
+### 011 · 2026-12-01 02:26 CET · Schreibtisch und Dorf: Lyria-Arrangements
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** generate_music google/lyria-3-clip-preview; transcribe_audio; ffmpeg
+- **Prompt/Auftrag:** Probetext aus prompts/028-audio-probe.txt und wörtliche Prompts in assets.jsonl
+- **Ergebnis:** Desk: Lead-Probe übernommen; Village: Versuch 1. Spracherkennung bei beiden leer (Desk laut Lead), kein zweiter Versuch nötig. MP3 Stereo 44,1 kHz/128 kbps, Zweipass-Loudnorm auf −20 LUFS und kurze Fades statt harter Loop-Naht.
+- **Belege:** assets.jsonl (SHA-256); desk.mp3 30.772245,493234,128228 -20.44 LUFS -8.43 dBTP;village.mp3 30.772245,493234,128228 -20.44 LUFS -8.72 dBTP

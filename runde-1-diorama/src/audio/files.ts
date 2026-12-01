@@ -3,7 +3,10 @@ import type { MusicTrack } from '../core/types';
 export type LocationTrack = Exclude<MusicTrack, 'gramophone'>;
 
 // Nur mitgelieferte Dateien anfragen. Orte ohne Asset behalten ihre Partitur.
-export const musicFiles: Partial<Record<LocationTrack, string>> = {};
+export const musicFiles: Partial<Record<LocationTrack, string>> = {
+  desk: 'desk.mp3',
+  village: 'village.mp3',
+};
 
 export function createMusicFiles(context: AudioContext) {
   const buffers = new Map<string, AudioBuffer>();
