@@ -764,3 +764,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 055b · Hütte Material R3
 - **Ergebnis:** Weiche Radien, Keder und matte Wolle; etwas aus der Kaminachse gerückt. Bestehender Textilbatch wirft auf Layer 1 Schatten.
 - **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 111 · 2026-12-01 17:47 CET · R3 Material: Kontakte und mattes Tischholz
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 055b · Hütte Material R3
+- **Ergebnis:** Weiche dunkle Bodenkontakte im vorhandenen Decal-Bündel, Tisch inklusive Mappe. Glanzfilm auf der Hüttenplatte durch matte Oberfläche ersetzt.
+- **Belege:** src/world/cabin und/oder src/world/desk.ts

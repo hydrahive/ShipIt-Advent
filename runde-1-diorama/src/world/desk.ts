@@ -134,6 +134,7 @@ function table(root: T.Group, clock: { value: number }, physical = false) {
   wood.add(box(1.57, .07, .037), 0xead8ca, 0, .701, .365);
   for (const x of [-.70, .70]) for (const z of [-.325, .325]) wood.add(box(.064, .72, .065), 0xffe6d3, x, .36, z);
   const finish = walnut(1.15, 1, false); finish.vertexColors = true; finish.normalScale.set(.62,.54);
+  if (physical) { finish.clearcoat=0; finish.roughness=1; finish.roughnessMap=null; finish.envMapIntensity=.16; }
   wood.finish(root, physical ? finish : contact(finish, clock, true)).receiveShadow = true;
   if (physical) {
     const wear=new Cutouts(), rng=seed(456);
@@ -314,7 +315,7 @@ function props(root: T.Group, cabin=false) {
   warm.position.set(lampX, TABLE + .193, lampZ); root.add(warm);
 
   const ribbon=cabin ? steamRibbon(root,cocoa.x,cocoa.y-.003,cocoa.z) : undefined;
-  if(cabin) floorContact(root,'cabin-table-contact',[[0,TABLE+.004,0,.158,.155],[lampX,TABLE+.003,lampZ,.086,.084],[candle.x,TABLE+.004,candle.z,.052,.049],[cocoa.x,TABLE+.004,cocoa.z,.060,.058],[plate.x,TABLE+.003,plate.z,.09,.09]]);
+  if(cabin) floorContact(root,'cabin-table-contact',[[0,TABLE+.004,0,.158,.155],[lampX,TABLE+.003,lampZ,.086,.084],[candle.x,TABLE+.004,candle.z,.052,.049],[cocoa.x,TABLE+.004,cocoa.z,.060,.058],[plate.x,TABLE+.003,plate.z,.09,.09],[.097,TABLE+.0045,.211,.098,.101]]);
   const steam = Array.from({ length: cabin?0:5 }, () => part(root, ball(.01),
     new T.MeshBasicMaterial({ color: 0xdedff0, opacity: .12, transparent: true, depthWrite: false })));
   return { cocoa, flame, core, bulb, spark, warm, shadeMaterial, update: (t: number) => {

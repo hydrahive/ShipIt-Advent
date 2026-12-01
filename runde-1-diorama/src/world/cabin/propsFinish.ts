@@ -21,7 +21,7 @@ export function floorContact(root:T.Group,id:string,spots:readonly (readonly [nu
   for(const [x,y,z,rx,rz] of spots)cut.add(new T.PlaneGeometry(rx*2,rz*2).rotateX(-Math.PI/2),0xffffff,x,y,z);
   cut.finish(root,new T.ShaderMaterial({transparent:true,depthWrite:false,
     vertexShader:`varying vec2 v;void main(){v=2.*uv-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader:`varying vec2 v;void main(){gl_FragColor=vec4(.07,.043,.028,.33*(1.-smoothstep(.10,1.,length(v))));}`})).name=id;
+    fragmentShader:`varying vec2 v;void main(){gl_FragColor=vec4(.028,.017,.013,.56*(1.-smoothstep(.11,1.,length(v))));}`})).name=id;
 }
 
 export function armchair(cloth:Cutouts,wood:Cutouts,x:number,z:number) {
