@@ -121,7 +121,8 @@ try {
   await page.click('#start'); await state('flyin'); await station('03', 'einflug');
   await state('village'); await wait(() => window.__flightCheck);
   const flight = await evaluate(() => window.__flightCheck);
-  assert.ok(flight.flashed && flight.flightMs >= 3000 && flight.flightMs <= 4000, JSON.stringify(flight));
+  const transition = await evaluate(() => window.__SHIPIT__.flags.transition);
+  assert.ok(flight.flashed && Math.abs(flight.flightMs - (transition ? 4500 : 3500)) <= 500, JSON.stringify(flight));
   assert.equal((await snapshot()).data.view, 'third');
   await station('04', 'dorf-third', `Einflug ${Math.round(flight.flightMs)} ms, Glasblitz erkannt`);
   await press('v'); await wait(() => window.__SHIPIT__.snapshot().data.view === 'first');
