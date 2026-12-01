@@ -14,20 +14,27 @@ vec3 figBend(vec3 p) {
   float h = figureSize.x, y = p.y / h, x = p.x / h;
   float w = sin(t * rate + phase), side = p.x >= 0.0 ? 1.0 : -1.0;
 #if FIGURE_PROFILE == 2
-  float front = p.z > -.24 ? 1.0 : -1.0;
-  float swing = sin(t * rate + phase + (side * front > 0.0 ? 0.0 : 3.14159265)) * effort;
-  float leg = 1.0 - smoothstep(.29, .50, y);
-  p.z += swing * leg * .32;
-  p.y += max(0.0, -swing) * .12 * leg;
+  float front = p.z > -.32 ? 1.0 : -1.0;
+  float cycle = t * rate + phase + (side * front > 0.0 ? 0.0 : 3.14159265);
+  float joint = sin(cycle), lift = max(0.0, cos(cycle));
+  bool fore = front > 0.0;
+  vec2 hip = vec2(h * (fore ? .505 : .554), fore ? .19 : -.82);
+  vec2 knee = vec2(h * (fore ? .265 : .242), fore ? .19 : -.86);
+  float lower = 1.0 - smoothstep(knee.x - .10, knee.x + .10, p.y);
+  vec2 foot = knee + figRotate(p.yz - knee, lower * lift * effort * (fore ? .80 : -.71));
+  foot = hip + figRotate(foot - hip, -joint * effort * (fore ? .32 : .28));
+  float weight = 1.0 - smoothstep(h * .325, hip.x, p.y);
+  p.yz = mix(p.yz, foot, weight);
+  p.y = max(0.0, p.y);
   float neck = smoothstep(.57, .81, y) * smoothstep(.19, .72, p.z);
   p.y += neck * (.037 * sin(t * rate * 1.8 + phase) * effort + .023 * sin(t * 2.45 + phase));
   p.x += neck * figureGesture.x * .059 * sin(t * 3.6);
-  p.y += abs(w) * .062 * effort;
+  p.y += abs(w) * .046 * effort;
 #elif FIGURE_PROFILE == 3
   p.x += sin(t * 2.4) * y * y * (.021 + .014 * figureGesture.x);
   p.y += abs(w) * effort * .061 + smoothstep(.36, .86, y) * sin(t * 3.0) * .012;
 #else
-  float leg = 1.0 - smoothstep(.06, .48, y);
+  vec3 rest = p;
   // Erst A-Pose um die Schulter absenken, dann um dieselbe Schulter schwingen.
   // +z ist vorne; positives Arm-Schwingen im yz-Paar zeigt nach hinten.
 #if FIGURE_PROFILE == 1
@@ -47,14 +54,27 @@ vec3 figBend(vec3 p) {
   hand.yz = figRotate(hand.yz, side * w * effort * .38 - .115
     - .88 * figureGesture.z - .53 * figureGesture.y - (side > 0.0 ? .29 * figureGesture.x : 0.0));
   p = mix(p, shoulder + hand, arm);
-  p.z += w * side * effort * leg * .18;
-  p.y += max(0.0, w * side) * leg * effort * .089;
+  float hipY = .49 * h, kneeY = .252 * h;
+  float swing = -side * w * effort * .42;
+  float recover = max(0.0, side * cos(t * rate + phase));
+  vec2 knee = vec2(kneeY, .01 * h), hip = vec2(hipY, -.019 * h);
+  float shin = 1.0 - smoothstep(kneeY - .068, kneeY + .068, rest.y);
+  vec2 step = knee + figRotate(rest.yz - knee, shin * recover * effort * .85);
+  step = hip + figRotate(step - hip, swing);
+#if FIGURE_PROFILE == 1
+  // Mantel und Saum bleiben am Becken; die sichtbaren Stiefel laufen darunter.
+  float weight = 1.0 - smoothstep(.122, .237, y);
+#else
+  float weight = (1.0 - smoothstep(.305, .495, y)) * smoothstep(.012, .075, abs(x));
+#endif
+  p.yz += (step - rest.yz) * weight;
+  p.y = max(0.0, p.y);
   float chest = smoothstep(.40, .59, y) * (1.0 - smoothstep(.71, .86, y));
   p.z *= 1.0 + chest * .046 * sin(t * 2.8);
   float head = smoothstep(.72, .87, y);
   p.y += sin(t * 9.4) * figureGesture.x * .014 * head;
   p.x += sin(t * 2.2) * head * .022 * (.22 + figureGesture.x);
-  p.y += abs(w) * effort * .035;
+  p.y += smoothstep(.10, .45, y) * abs(w) * effort * .025;
 #endif
   return p;
 }
@@ -106,14 +126,26 @@ objectNormal = normalize(cross(figBend(position + .006 * tangent1) - bendOrigin,
   return { motion, gesture };
 }
 
-/** CPU-Gegenstück zur Hufdeformation: Spurpunkt bleibt bei animiertem Huf, nicht bei der Ersatzfigur. */
+/** CPU-Gegenstück der Gelenkkette (Shader-Profil deer), inklusive Rumpfhub. */
 export function moveDeerHoof(p: T.Vector3, rest: T.Vector3, state: T.Vector4, height = 2.46) {
   const [t, effort, rate, phase] = state.toArray();
-  const diagonal = (rest.x >= 0) === (rest.z > -.24);
-  const s = Math.sin(t * rate + phase + (diagonal ? 0 : Math.PI)) * effort;
-  const leg = 1 - T.MathUtils.smoothstep(rest.y / height, .29, .50);
-  return p.copy(rest).add(new T.Vector3(0, Math.max(0, -s) * .12 * leg + Math.abs(Math.sin(t * rate + phase)) * .062 * effort, s * leg * .32));
+  const fore = rest.z > -.32, diagonal = (rest.x >= 0) === fore;
+  const base = t * rate + phase, cycle = base + (diagonal ? 0 : Math.PI);
+  const hipY = height * (fore ? .505 : .554), hipZ = fore ? .19 : -.82;
+  const kneeY = height * (fore ? .265 : .242), kneeZ = fore ? .19 : -.86;
+  const lower = 1 - T.MathUtils.smoothstep(rest.y, kneeY - .10, kneeY + .10);
+  const a = lower * Math.max(0, Math.cos(cycle)) * effort * (fore ? .80 : -.71);
+  const y = kneeY + Math.cos(a) * (rest.y - kneeY) - Math.sin(a) * (rest.z - kneeZ);
+  const z = kneeZ + Math.sin(a) * (rest.y - kneeY) + Math.cos(a) * (rest.z - kneeZ);
+  const b = -Math.sin(cycle) * effort * (fore ? .32 : .28);
+  const weight = 1 - T.MathUtils.smoothstep(rest.y, height * .325, hipY);
+  return p.set(rest.x,
+    Math.max(0, T.MathUtils.lerp(rest.y, hipY + Math.cos(b) * (y - hipY) - Math.sin(b) * (z - hipZ), weight))
+      + deerBodyLift(base, effort),
+    T.MathUtils.lerp(rest.z, hipZ + Math.sin(b) * (y - hipY) + Math.cos(b) * (z - hipZ), weight));
 }
+
+export const deerBodyLift = (phase: number, effort: number) => Math.abs(Math.sin(phase)) * .046 * effort;
 
 export function deerHoof(model: T.Group, side: number) {
   const p = new T.Vector3(), sum = new T.Vector3(); let count = 0;

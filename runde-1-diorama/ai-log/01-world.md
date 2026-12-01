@@ -203,3 +203,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Referenzseite im kanonischen Modell −x; Gegenseite soll dieselbe Fellzeichnung erhalten
 - **Ergebnis:** UV-Spiegelprojektion mit Tiefenauswahl statt Mesh-Halbierung: vier rekonstruierte Beine und Geweih bleiben intakt, Übergang an der Körpermitte wird weich überblendet. Keine neue Texturdatei und kein zusätzlicher Draw Call.
 - **Belege:** src/world/reindeer-uv.ts, src/world/models.ts, src/world/figure-motion.ts
+
+### 030 · 2026-12-01 03:21 CET · Realismus/N8: F4 Gelenkketten statt Scherbewegung
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js GLSL
+- **Prompt/Auftrag:** Trab mit diagonalen Paaren und Gang mit Kniebeugung, Hufanker unverändert
+- **Ergebnis:** Schulter/Hüfte und Knie drehen in anatomischen Zonen, Rumpf und Kopf bleiben weitgehend stabil; Tempo steuert die kontinuierliche Trabfrequenz. Hufanker nutzen dieselbe Gelenkkette auf der CPU. Auch Ersatzrentiere und menschliche Ersatzfiguren besitzen Kniegelenke.
+- **Belege:** src/world/{figure-motion,sleigh,character,reindeer}.ts

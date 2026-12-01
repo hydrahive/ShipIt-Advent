@@ -157,13 +157,17 @@ function buildLegacyCharacter(kind: Kind): Character {
     }
     sleeve.finish(arm);
     const leg = pose(s * .138, .62, -.016); rig.add(leg);
+    const upperLeg = new Cutouts();
+    upperLeg.add(cylinder(.111, .091, .32, 8), kind === 'elf' ? 0x8f4e4c : 0x585360, 0, -.156, 0);
+    upperLeg.finish(leg);
+    const knee = pose(0, -.295, 0); leg.add(knee);
     const boot = new Cutouts();
-    boot.add(cylinder(.112, .091, .4, 8), kind === 'elf' ? 0x8f4e4c : 0x585360, 0, -.18, 0);
-    boot.add(ball(1).scale(.115, .121, .153), dark, 0, -.499, .041);
-    boot.add(cylinder(.096, .112, .2, 8), dark, 0, -.424, .002);
-    boot.add(box(.054, .036, .03), trim, 0, -.439, .088);
-    boot.finish(leg);
-    return { leg, arm, s };
+    boot.add(cylinder(.094, .087, .154, 8), kind === 'elf' ? 0x8f4e4c : 0x585360, 0, -.064, 0);
+    boot.add(ball(1).scale(.115, .121, .153), dark, 0, -.204, .041);
+    boot.add(cylinder(.096, .112, .2, 8), dark, 0, -.129, .002);
+    boot.add(box(.054, .036, .03), trim, 0, -.144, .088);
+    boot.finish(knee);
+    return { leg, knee, arm, s };
   });
   function animate(mode: Mode, t: number) {
     const move = mode === 'run' ? 1 : mode === 'walk' ? .64 : 0;
@@ -174,8 +178,9 @@ function buildLegacyCharacter(kind: Kind): Character {
     head.rotation.x = mode === 'laugh' ? -.12 + .15 * Math.sin(t * 13) : swell * .048;
     head.rotation.y = mode === 'talk' || mode === 'sing' ? Math.sin(t * 2.1) * .14 : swell * .045;
     lips.scale.y = expression(mode, t);
-    limbs.forEach(({ leg, arm, s }) => {
-      leg.rotation.x = s * step * move;
+    limbs.forEach(({ leg, knee, arm, s }) => {
+      leg.rotation.x = -s * step * move * .50;
+      knee.rotation.x = Math.max(0, s * Math.cos(t * (move === 1 ? 12 : 7))) * move * .78;
       arm.rotation.z = s * (.18 + (mode === 'laugh' ? .22 + swell * .08 : 0));
       arm.rotation.x = move ? -s * step * move * .71 : swell * .056;
       if (mode === 'talk' && s === 1) arm.rotation.x = -.52 + swell * .22;
