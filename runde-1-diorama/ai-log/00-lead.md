@@ -1656,3 +1656,24 @@ Format und Regeln: `ai-log/README.md`.
   - **D3 angenommen**
   - D1: Mattigkeit richtig, aber Helligkeit und Struktur gingen mit verloren
   - Folgeauftrag 0e84aa26: Albedo hell, alte Normalstärke ohne Kachelung, eventuell Sparkle. Abnahme per Einzelbewertung ≥ 6 und PIL (Mittel ≥ 110, std ≥ 28); Suiten und GPU unter Sperre.
+
+### 088 · 2026-12-01 18:28 CET · 064 Kugel rund: Waldring belegt, Lead-Suitenlauf unter Testsperre
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 80f2f0ec (schneekugel-world)
+- **Ergebnis:**
+  - Commits: `b8c8f83` Randkamm, `0252751` Waldring (198 Tannen in 3 Gürteln statt 46 in 4 Hainen), `311617a` Protokoll
+  - Draw Calls auf allen Kameras unverändert (Hütte 231); Dreiecke +380 000 je Frame (ca. 0,8 → 1,2 Mio)
+  - GPU A/B bei Last 29–33: Schreibtisch und Dorf im Rahmen, Finale +3,7 ms p95
+  - e2e: Flug 4 250 ms > 4 000 ms (Spielzeit unter Last, siehe #085)
+  - Paarvergleich: beide Modelle beide Male „rechts“, also Positionsbias
+  - **Lead-Prüfung:**
+    - Draufsicht vorher/nachher (gpt-5, beschreibend): vorher „bare at 12, 3, 6 and 9“; nachher „trees present at all four … closed, near-continuous ring“
+    - Einzelbewertung „Rundheit“: Kugel nah 8 → 8, Schreibtisch 8 → 8. Aus der Schreibtisch-Distanz misst die Frage den Unterschied nicht, die Bildbeschreibung schon.
+    - Kuppelblick neu: „noticeable repetition: identical tree models in near-straight lines“
+  - main (`4330faa`) in `r1/world/kugel-rund` gemergt (`f4a66fb`). **Lead-Lauf unter Testsperre gestartet:** e2e, sleigh, gameplay-m2, npc, fx und fps-gpu, nach `_work/lead-tests/088/`.
+- **Entscheidung/Notiz:**
+  - Die Ursache aus N24/N25 (4 Eckmassen, kahle Ränder) ist **nachweislich behoben**
+  - Merge, sobald der Lead-Lauf grün ist
+  - Offene Verbesserung für D2 (world):
+    - Gürtel nicht mehr auf gleichem Abstand: stärkere Größen- und Höhenstreuung, Rotation um die eigene Achse, eventuell Distant-Modell gemischt
+    - Finale +3,7 ms unter gleicher Last gegenprüfen; bei Bedarf der äußerste Gürtel mit dem `distant`-Modell (halb so viele Dreiecke)
