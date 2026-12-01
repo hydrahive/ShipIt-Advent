@@ -1130,3 +1130,23 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Websuche der Spezialisten oft blockiert (Yandex-Fallback). Die Dossiers stützen sich offen gekennzeichnet stärker auf lokale three-Quellen und Fachwissen.
   - Für den Abnahmezweck reicht das, weil jede Technik ohnehin per Messung und Kritik geprüft wird.
+
+### 061 · 2026-12-01 16:24 CET · Almhütte 051 (Timeout) gesichert, mit Sitzkamera 052 verbunden, gemergt (Flag aus), Kritik-Runde 1
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, Playwright, fps-gpu (RTX 5060 Ti), analyze_image (openai/gpt-5)
+- **Prompt/Auftrag:** Rückmeldungen ac92b9c3 (engine 052, K2 und K3 ✅) und 325bee04 (realismus 051, Timeout 1800 s)
+- **Ergebnis:**
+  - 052 gemergt (`319515c`): Sitzkamera (Drag 360°, Pitch −55/+35, Dämpfung, Atmen), Raycast-Hinweis, Aktionen für Kamin, Fenster, Kerze, Lampe und Kugel. CabinApi-Stub.
+  - 051 hatte 5 Commits (Raum, Materialien, Licht, Fenster, Integration). Die Abschlussläufe des Spezialisten liefen noch, Server und Skript per PID beendet. Rest (`r9-shots` blendet die Karte aus) gesichert.
+  - **Zusammenführung durch den Lead:**
+    - Konflikt in `desk.ts` (Lampen-Markierung) gelöst
+    - doppeltes `cabin`-Flag in features.ts und doppelte `cabin`-Variable in app.ts zusammengeführt
+    - Die Interaktion bedient die **echte Hütte**, der Stub bleibt Rückfall
+  - `cabin.mjs` angepasst: Die echte Hütte startet mit brennendem Kamin (erster Eindruck). Die Blende dauert ~1,5 s wie im Auftrag („weich“), Wartezeit 0,8 → 2 s.
+  - Tests mit Flag an (`cabin.mjs`) und aus (6 Suiten): **alle 7 grün**
+  - GPU mit Hütte: Mittel 132/131/130 FPS (Schreibtisch, Dorf, Finale), Hoch ~105, 0 LINKFAIL, 0 Konsolenfehler. Ohne Flag 146–156.
+  - Merge `16162b7`, Flag `cabin` bleibt **aus**, bis die Kritik ≥ 8 vergibt
+  - Lead-Vorschau gpt-5 auf `k1-totale`: 5/10. Mängel: Kaminsteine als gleich große Kugel-Duplikate, Baum aus Kegeln, Tisch als Quader ohne Fasen, Tasse und Kerze als Zylinder, glatte Schneefläche im Fenster.
+  - **Kritik-Runde 1** an schneekugel-kritik (fe4865a7) mit 4 neutral benannten Bildern und Vorher-Referenz
+- **Entscheidung/Notiz:**
+  - Nachbesserung 1b nach der Mängelliste der Kritik plus Lightmap, physikalische Einheiten und Spot-Schatten für Mittel aus ENTSCHEIDUNG-R2. Wegen Geometriedetails eventuell aufgeteilt auf realismus (Licht) und world (Requisiten).
