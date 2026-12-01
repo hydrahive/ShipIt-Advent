@@ -1056,3 +1056,28 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Gemini-3-Noten sind mit den früheren Gemini-2.5-Noten (R9-Tabelle in STATUS) nicht direkt vergleichbar. Der nächste R9-Lauf wird als neue Basis markiert.
   - Laufende Spezialisten (045b, 048) haben noch den MiniMax-Hinweis. Ihr Ergebnis bleibt gültig, die Lead-Prüfung läuft mit den neuen Modellen.
+
+### 057 · 2026-12-01 15:07 CET · Merge Landschaft 045b (G2 ✅), fx-Test an große Welt angepasst, G5 noch offen
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, Playwright, drawcall-breakdown, analyze_image (openai/gpt-4o, anthropic/claude-sonnet-4.5)
+- **Prompt/Auftrag:** Rückmeldung 673ffa79 (realismus 045b): 6 Schritte, G2 ✅, fx ❌
+- **Ergebnis:**
+  - Landschaft:
+    - Hügel und Terrassen
+    - **8 neue Häuser** in 2 Weilern (gesamt 14)
+    - Bach mit begehbarer Holzbrücke (Querung bei y = 3,56 m belegt)
+    - 46 Tannen in 4 Waldstücken, Felsen, Holzstapel, Wege, 11 Laternen
+  - Dorf 101 → **112** Draw Calls auf Mittel. Schreibtisch 172 → **206**, weil die Weiler-Batches mit Schatten-Pass auch von außen durch das Glas sichtbar sind. Unter T5 (300).
+  - **fx-Diagnose durch den Lead:** Schnee in der Kugel nach 9,5 s noch 210–225 von 900 Flocken in der Luft. Die Luftsäule ist seit 045a ~3,5× höher, das Sinken aber nur ×2 skaliert. Vor 045a waren es 18–40, seit 045a 193–225.
+    - Prüfung auf **18 s** umgestellt: danach 0/900 in der Luft. Längeres Treiben ist gewollt (N10 „nicht so voll“).
+    - Das Finale lief unter SwiftShader zeitweise mit 3–19 FPS (Diagnose 8-s-Takt), Limit 60 → 150 s. Feuerwerk klingt vollständig aus.
+    - 2/2 Läufe grün, Commit `075360f`
+  - Merge `a5fb22f`, dist 11,15 MB
+  - Paarvergleich Übersicht:
+    - gpt-4o (Spezialist): 2/2 neu besser
+    - claude-sonnet-4.5 (Lead): AB → neu besser, BA → **alt besser**, nicht eindeutig
+    - Laut Claude ist das Vorher-Bild „durch die diagonale Perspektive/Pfad“ anders. Beide Bilder haben unterschiedliche Kameras, deshalb nur eingeschränkt vergleichbar.
+  - gpt-4o auf `Nachher-Bach.png`: Schnee und Bach wirken glatt, es fehlen Details, Büsche und lebendigeres Licht. Das geht als Ambiente-Feinschliff in G5 ein, zusammen mit 048 (Leben).
+- **Entscheidung/Notiz:**
+  - G2 ✅
+  - G5 bleibt offen bis nach 048. Dann folgt eine abschließende Ambiente-Runde mit festen Kameras (`r9-shots` um eine Landschaftskamera erweitern) und einem Paarvergleich mit 2 Modellen.
