@@ -92,3 +92,10 @@ Verworfene bzw. fehlgeschlagene Versuche (Prompts wörtlich):
 - Workshop 1 (nichtleeres Transkript): Instrumental, no vocals. O Tannenbaum (German public-domain traditional folk tune, text by Ernst Anschütz, 1824). Play the recognizable carol tune on airy clarinet and bassoon in a playful acoustic toy workshop, supporting flute, soft pizzicato bass, light buoyant tempo and a natural cadence. Faithful to the traditional melody, original arrangement.
 - Chapel 1 (OpenRouter-Stream ohne `[DONE]`, keine Daten): Instrumental, no vocals, no human voice or choir samples. Es ist ein Ros entsprungen (public-domain traditional German hymn, harmonized by Michael Praetorius in 1609). Present the recognizable original hymn tune on soft chapel pipe organ flute stops, with a small choir-like cushion made only of organ pipes and bowed strings, contemplative snowy chapel, delicate room reverb, natural cadence. Faithful to the traditional melody, original arrangement.
 - Chapel 2 (gleicher Streamfehler): Instrumental, no vocals. Es ist ein Ros entsprungen, traditional German public-domain hymn harmonized by Michael Praetorius, 1609. Clear traditional tune on chapel pipe organ with soft bowed strings, gentle natural reverb, quiet winter evening, no voices. Faithful to the traditional melody, original arrangement.
+
+### 013 · 2026-12-01 02:28 CET · Geräusche: Körpermoden, Kristallbruch, Feuer und Böen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Web Audio
+- **Prompt/Auftrag:** prompts/028-audio-realismus.md §4
+- **Ergebnis:** Foley modelliert statt Musikgenerator für Einzeleffekte: kurze Transienten ohne Fremdaufnahmen und ohne zusätzliche Downloadgröße. Glas/Bronze/Stahl mit Modensätzen und eigener Dämpfung; Schnee als verdichtete Rauschgranulate; Tür als Klinke, Haft-/Gleitimpulse und Rahmenanschlag; Feuer als Glutbett mit Impulsclustern; Wind als gefärbtes Rauschen mit Böen und Tempo-Filter. Loop-Naht im Puffer überblendet.
+- **Belege:** src/audio/{sfx,synth,ambience}.ts

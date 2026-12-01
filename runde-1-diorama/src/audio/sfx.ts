@@ -3,26 +3,45 @@ import { hz, Synth, unit } from './synth';
 
 type Options = Parameters<Audio['sfx']>[1];
 
+type Modes = readonly (readonly [ratio: number, level: number, decay: number])[];
+// Unterschiedliche Körpermoden und Abklingzeiten statt FM-Obertönen.
+const bronze: Modes = [[0.50, 0.20, .120], [1, 0.50, .097], [1.20, 0.17, .061], [1.50, 0.30, .055], [2, 0.22, .038], [2.41, 0.11, .016]];
+const glassModes: Modes = [[1, .61, .060], [1.58, .36, .038], [2.18, .24, .024], [2.82, .17, .013], [3.51, .12, .010]];
+const steel: Modes = [[1, .48, .029], [1.27, .33, .021], [1.83, .48, .015], [2.54, .31, .010], [3.12, .13, .006]];
+
 export const effects: Record<SfxName, (v: Voice) => void> = {
-  bell: v => v.ring(0, 620, 0.85, 0.29),
-  chime: v => [79, 84, 88].forEach((n, i) => v.ring(i * 0.075, hz(n), 0.56, 0.20)),
+  bell: v => v.strike(0, 665, .32, bronze),
+  chime: v => [[0, 1640, .22], [.036, 1936, .13], [.083, 1415, .15]].forEach(([t, f, level]) => v.strike(t, f, level, bronze)),
   glass: v => {
-    v.noise(0, 0.14, 0.22, 4900, 2900);
-    [1382, 2017, 2630, 3314, 1793].forEach((f, i) => v.ring(i * 0.031, f, 0.22 + 0.03 * i, 0.12));
+    v.strike(0, 1326, .30, glassModes);
+    v.strike(.033, 1709, .18, glassModes);
+    v.strike(.087, 1278, .10, glassModes);
   },
   step: v => { v.tone(0, 0.13, 0.24, 132, 58, 'triangle'); v.noise(0.014, 0.13, 0.25, 690, 300); },
   step_snow: v => {
-    v.tone(0, 0.14, 0.16, 105, 50);
-    [0, 0.027, 0.048, 0.081].forEach((t, i) => v.noise(t, 0.095, 0.28 - 0.04 * i, 1950 - i * 275, 430));
+    v.tone(0, .092, .15, 105, 46);
+    v.noise(0, .14, .28, 790, 350, .025);
+    // Verdichtung unter der Sohle: viele kurze, überlappende Kristallbrüche.
+    const grains = [0, .013, .021, .034, .047, .056, .070, .091, .105, .122, .143, .166];
+    grains.forEach((t, i) => v.noise(t, .018 + (i % 3) * .007,
+      .31 * (1 - i / 15), 3800 - i * 185 + (i % 3) * 390, 1050 - i * 39, .0015));
   },
   door: v => {
-    v.tone(0, 0.31, 0.15, 207, 123, 'triangle');
-    v.noise(0, 0.29, 0.35, 560, 850);
-    v.tone(0.25, 0.17, 0.27, 105, 46, 'triangle');
+    v.strike(0, 1140, .13, steel); // Klinke
+    // Haft-/Gleitimpulse des Scharniers, danach Riegel und dumpfer Rahmenanschlag.
+    for (let i = 0; i < 10; i++) {
+      const t = .040 + i * .019 + (i % 3) * .005;
+      const f = 375 + 24 * i + (i % 3) * 29;
+      v.tone(t, .036, .074, f, f * .85, 'triangle');
+      v.noise(t, .040, .09, 1600, 790);
+    }
+    v.noise(.27, .09, .27, 820, 250, .002);
+    v.tone(.27, .11, .27, 124, 48, 'triangle');
+    v.strike(.29, 1260, .055, steel);
   },
-  sleighbells: v => [0, 0.071, 0.19, 0.255].forEach((t, i) => {
-    v.noise(t, 0.08, 0.20, 6300, 3500);
-    v.ring(t, 1420 + i % 2 * 485, 0.18, 0.16);
+  sleighbells: v => [0, .075, .180, .264].forEach((t, i) => {
+    for (let j = 0; j < 3; j++) v.strike(t + (j * j + j) * .006,
+      1640 + j * 290 + (i % 3) * 49, .19 / (1 + j * .45), steel);
   }),
   whoosh: v => v.noise(0, 0.57, 0.66, 420, 2300, 0.14),
   pop: v => v.tone(0, 0.095, 0.31, 460, 110, 'triangle'),
@@ -34,7 +53,8 @@ export const effects: Record<SfxName, (v: Voice) => void> = {
   }),
   present: v => [72, 76, 79, 84].forEach((n, i) => v.ring(i * 0.086, hz(n), 0.43, 0.18)),
   star: v => [84, 91, 96].forEach((n, i) => v.ring(i * 0.042, hz(n), 0.48, 0.15)),
-  fire: v => [0, 0.043, 0.14, 0.21].forEach((t, i) => v.noise(t, 0.067, 0.30, 2100 + 420 * i, 440)),
+  fire: v => [0, .018, .059, .16, .168, .23].forEach((t, i) =>
+    v.noise(t, .018 + i % 3 * .012, .40 / (1 + i * .23), 3700 + 270 * i, 720, .001)),
   click: v => v.tone(0, 0.042, 0.29, 980, 530, 'triangle'),
   firework: v => {
     v.noise(0, 0.37, 0.33, 330, 4200, 0.11);
@@ -56,6 +76,13 @@ class Voice {
 
   noise(t: number, length: number, level: number, from: number, to: number, attack = 0.005) {
     this.synth.burst(this.out, this.at + t, length, level * this.volume, from * this.pitch, to * this.pitch, 0.8, attack);
+  }
+
+  strike(t: number, f: number, level: number, modes: Modes) {
+    this.noise(t, .013, level * .45, f * 3.2, f * 1.7, .001);
+    for (const [ratio, weight, decay] of modes) {
+      this.synth.resonance(this.out, this.at + t, f * ratio * this.pitch, level * weight * this.volume, decay);
+    }
   }
 
   ring(t: number, f: number, length: number, level: number) {
