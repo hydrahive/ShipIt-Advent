@@ -113,3 +113,17 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Schreibtisch, Dorf und Finale mit Qualität Hoch aufnehmen und optisch prüfen.
 - **Ergebnis:** 1920×1080, 1,84/2,15/2,04 MB. Vorbesichtigung: Schreibtisch 8/10 (Reflexionskante), Dorf 7/10 (Randbeschnitt und Figuren), Finale 9/10 (kleine Figuren, Partikel eher Glitzer). Warmup rendert nur den letzten Simulationsschritt.
 - **Belege:** media/screenshot-{1-schreibtisch,2-dorf,3-finale}.png; _work/media/stand-final/capture.log
+
+### 017 · 2026-12-01 06:00 CET · Sichtprüfung: Vulkan-Finale separat ersetzt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Gemini 2.5 Flash
+- **Prompt/Auftrag:** Finale auf Sichtfehler im kodierten Trailer prüfen.
+- **Ergebnis:** Der Kontaktbogen des ersten GPU-Masters zeigte eine Verdeckung im Finale. Die geprüften letzten PNGs erhalten 7/6/9; die ersten beiden Vorbesichtigungen ergaben 8/7. Nur die letzten 11 Sekunden separat über SwiftShader aufgenommen.
+- **Belege:** _work/media/{native,repair,stand-final}; media/README.md
+
+### 018 · 2026-12-01 06:02 CET · 60-Sekunden-Trailer kodiert und registriert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; FFmpeg; Playwright
+- **Prompt/Auftrag:** Motivfolge aus Auftrag 043 mit vier eigenen Musikstücken schneiden.
+- **Ergebnis:** H.264, 1920×1080, 30 fps, 1800 Frames, AAC Stereo, 14.462.255 Byte. Vulkan für die ersten 49 s, separates SwiftShader-Finale. Mit Titel, Repo-Link und HydraHive-Abspann.
+- **Belege:** media/trailer.mp4; media/README.md; _work/media/{native,repair}/capture.log

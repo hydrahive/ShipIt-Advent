@@ -19,10 +19,13 @@ const fps = Number(process.env.MEDIA_FPS ?? 30);
 const width = Number(process.env.MEDIA_WIDTH ?? 1920);
 const height = width * 9 / 16;
 const frameCount = 60 * fps;
-const stills = !process.argv.includes('--trailer');
+const repair = process.argv.includes('--repair-finale');
+const useGpu = process.env.MEDIA_GPU === 'vulkan';
+const stills = !repair && !process.argv.includes('--trailer');
 const trailer = !process.argv.includes('--stills');
 assert.ok([24, 30].includes(fps) && [1280, 1920].includes(width) && port >= 18200);
 assert.ok(stills || trailer);
+if (trailer && (repair || useGpu)) assert.ok(fps === 30 && width === 1920, 'Hybrid-Aufnahme benötigt 1080p/30 fps');
 await assertPortFree(port);
 await mkdir(work, { recursive: true }); await mkdir(media, { recursive: true });
 if (trailer) await mkdir(frames, { recursive: true });
@@ -194,6 +197,33 @@ async function captureTrailer() {
   assert.equal(n, frameCount);
 }
 
+async function softwareFinale() {
+  // ANGLE/Vulkan clips the aurora on this host. Resample a separate software take
+  // at 10 fps; each sample simulates the same 1/fps game ticks as the main take.
+  await open(1280, 720);
+  await page.evaluate(() => { const d = window.__SHIPIT__; d.go('flyin'); d.skipFlyin(); d.teleport(3, 22); d.finale(); });
+  const stride = 3;
+  const first = 49 * fps;
+  await log(`Software-Finale ab Frame ${first + 1}`);
+  for (let i = 0; i < 11 * fps; i += stride) {
+    const p = i / (11 * fps), camera = pose([p * 5, 3.5 + 2.2 * p, 23 + p], finale.target, finale.fov);
+    const jpg = await page.evaluate(({ camera, dt, stride }) => {
+      window.capture.shot = camera;
+      for (let j = 0; j < stride; j++) window.__SHIPIT__.step(dt, j === stride - 1);
+      return window.__SHIPIT_TUNE__.renderer.domElement.toDataURL('image/jpeg', .94).split(',')[1];
+    }, { camera, dt, stride });
+    const native = Buffer.from(jpg, 'base64');
+    assert.ok(native.length > 20000, 'Leeres Finale-Frame');
+    if (i % (fps * 2) === 0) await log(`Software-Finale: ${i}/${11 * fps}`);
+    const hd = execFileSync('/usr/bin/ffmpeg', ['-v', 'error', '-threads', '1', '-i', 'pipe:0', '-vf', 'scale=1920:1080',
+      '-filter_threads', '1', '-frames:v', '1', '-threads', '1', '-f', 'image2pipe', '-c:v', 'mjpeg', '-q:v', '2', 'pipe:1'],
+    { input: native, maxBuffer: 8 * 1024 * 1024 });
+    for (let j = 0; j < stride; j++) {
+      await writeFile(join(frames, `frame-${String(first + i + j + 1).padStart(6, '0')}.jpg`), hd);
+    }
+  }
+}
+
 async function encode() {
   const font = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf';
   let decorate = '';
@@ -229,7 +259,7 @@ try {
     server.stderr.on('data', data => process.stderr.write(data));
     server.once('exit', () => clearTimeout(timer));
   })]);
-  const gpu = process.env.MEDIA_GPU === 'vulkan';
+  const gpu = useGpu;
   const launch = gpu => chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE ?? join(process.env.HOME, '.cache/ms-playwright/chromium-1248/chrome-linux64/chrome'),
     args: gpu ? ['--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan', '--disable-vulkan-surface']
       : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -239,9 +269,13 @@ try {
     await captureStills();
     if (gpu && trailer) { await browser.close(); page = undefined; browser = await launch(true); }
   }
-  if (trailer) {
+  if (trailer && !repair) {
     if (gpu) { await open(width, height); await advance(12, desk); }
     await captureTrailer();
+  }
+  if ((gpu && trailer) || repair) {
+    if (gpu) { await browser.close(); page = undefined; browser = await launch(false); }
+    await softwareFinale();
   }
   assert.deepEqual(errors, [], 'Browser-/HTTP-Fehler');
   if (trailer) { await log('FFmpeg kodiert Trailer'); await encode(); }
