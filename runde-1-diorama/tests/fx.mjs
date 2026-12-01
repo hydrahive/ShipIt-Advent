@@ -150,6 +150,7 @@ try {
   try { await wait(() => window.__SHIPIT__.snapshot().position[1] > 6 && window.__SHIPIT__.fxInfo().sparks > 35); }
   finally { await page.keyboard.up('w'); await page.keyboard.up('Space'); }
   await page.evaluate(() => window.__SHIPIT__.look(0, 52));
+  assert.equal((await fx()).trailSources, 0b1111, 'Alle vier animierten Hufe emittieren');
   await shot('06-schlitten-funken');
   await matrix('Schlitten');
   // Der bestehende E2E prüft Landung und E; hier folgen reproduzierbare Finale-Kamerakoordinaten.

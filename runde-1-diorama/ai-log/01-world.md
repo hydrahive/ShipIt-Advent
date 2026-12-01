@@ -155,3 +155,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** R6: Instanzplättchen mit Sinkrate, Auslaufen des Flüssigkeitswirbels und Ablagerung.
 - **Ergebnis:** Ein Flüssigkeitssystem aus Mattschnee und Folie ersetzt FX-Points und blendet die alte Dorf-Schneefallinstanz aus. Stokes-Näherung, Kugelgrenze, Bodenabfrage und fortlaufender feiner Innen-Schnee.
 - **Belege:** src/fx/snow.ts; tests/fx.mjs misst Instanzen, Hüllgrenze und Absetzen.
+
+### 023 · 2026-12-01 03:11 CET · Realismus: Goldfunken aus animierten Hufankern
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** trail:0–3 an das existierende Schlitten-Rig binden, ohne an parallelen World-/Gameplay-Dateien zu arbeiten.
+- **Ergebnis:** Öffentlicher World-Builder merkt Live-Anker per WeakMap; FX konvertiert Rig lokal → Welt → Village lokal, ohne Positions-Fallbacks. Auch auf Niedrig werden alle Hufe reihum bedient.
+- **Belege:** src/world/index.ts, src/fx/ambient.ts; FX-Test prüft die vier Quellen.
