@@ -443,3 +443,137 @@ Format und Regeln: `ai-log/README.md`.
 - **Nachtrag 028 (Lead-Fehler):** Commit `4cc3c87` (Briefing 027) hat per `git add -A` die Datei `_wt/r1-recherche-a/…/A-kugel-physik.md` versehentlich mitgenommen. Der Recherche-Worktree lag kurzzeitig im Repo statt im Workspace-`_wt/`.
   Die Datei ist mit diesem Merge-Commit entfernt, `_wt/` steht in der `.gitignore`. Das Dossier selbst kommt regulär über den Branch `r1/recherche/a`. Lehre: vor jedem Lead-Commit `git status -s` prüfen.
 - **Nachtrag 028:** Neuer Screenshot des Auftraggebers `Screenshots/Rechercheagenten.png` (02:28). Er wurde **nicht** in diesen Commit übernommen (der pre-commit-Hook hat ihn zu Recht abgefangen) und wird gesondert wie die ersten beiden umbenannt.
+
+### 029 · 2026-12-01 02:51 CET · Merge Audio-Realismus 028 + Kugel Etappe 1 (026), drei Fehler behoben, Recherche A fertig
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, tsc, Vite, Playwright, `analyze_image` (gemini-2.5-flash), python3 (Federmodell-Simulation)
+- **Prompt/Auftrag:** Rückmeldungen b6407275 (audio, „unvollständig“: A1 ❌, R7 ❌), b2eacb79 (realismus, „unvollständig“: R9 ❌), 566172e0 (recherche A, fertig)
+- **Ergebnis:**
+  - Merges:
+    - `r1/audio/realismus` (`abd9890`): 7 Lyria-Tracks, 3,45 MB, −20 LUFS, modellierte SFX
+    - `r1/realismus/kugel` (`c7fa504`): Fundament füllt die Kugel, Nussholz-Kragen, Flüssigkeitsglas, HDR, AgX
+  - Beide konfliktfrei.
+  - Bewertung der „unvollständig“-Punkte:
+    - **A1** (Taste M entsperrt den Ton vor dem Klick): echter Fehler in `app.ts` außerhalb des Audio-Bereichs → **vom Lead behoben**.
+      M vor dem ersten Klick speichert nur den Stumm-Wunsch, `unlockAudio` erst nach einem Klick. Der Test prüft das jetzt (`audio-ingame.mjs`).
+    - **R7:** Kapelle ohne eigenes Arrangement (2× OpenRouter-Stream-Abbruch). Vorläufig „Stille Nacht“, nachholen. Hörabnahme durch den Auftraggeber offen.
+    - **R9:** Kugel 3 → **6/10** (Lead-Gegenprüfung: ebenfalls 6/10). Untere Kugel gefüllt, sitzt im Kragen, nichts schwebt → R1 erfüllt.
+      Ziel 7 → Folgeauftrag 029 (Reflexe, Licht, Flocken-Physik, Funkenspur).
+  - **Fehler 1, Feder instabil:** `src/gameplay/desk.ts` Schüttel-Feder (explizites Euler mit ungedeckeltem `realDt`) explodierte unter 15 FPS. Gemessen wurden Neigungen bis 2,3·10⁵ rad, `fx.mjs` hing.
+    Fix: semi-implizit in Teilschritten ≤ 1/120 s. Simulation 60/15/8/4 FPS → max. 0,138/0,133/0,129/0,129 rad, klingt auf 0 ab.
+    **Relevant für echte langsame Laptops.**
+  - **Fehler 2, Test misst Synthese-Interna:** `fx.mjs` zählte Glas und Glöckchen über feste Filterfrequenzen (4900 Hz, 783,99 Hz). Nach dem Audio-Umbau gibt es die nicht mehr → Timeout.
+    Neu: `window.__SHIPIT_AUDIO__` (nur `?debug`) zählt angeforderte SFX und Tracks, der Test nutzt das.
+  - **Fehler 3, Test-Flake unter Last:** Server-Last ca. 10 (Spezialisten testen parallel), `audio-ingame` lief in Zeitlimits. Einzeln 2× grün. Lehre: Abnahme-Läufe nacheinander, nicht parallel.
+  - Recherche A: `docs/recherche/A-kugel-physik.md` (Branch `r1/recherche/a`, `96c70c0`), 10 Empfehlungen und 12 Quellen. Wird nach dem Testlauf gemergt. Recherche B vergeben (aa45df74).
+- **Belege:**
+  - `_work/qa/m2-real/fx-5.log`: `FX OK`. Draw Calls:
+    - Schreibtisch 54/126/126
+    - Dorf 78/110/110
+    - Schlitten 123/141/129
+    - **Finale 131/163/163** (vorher 289, das Risiko ist weg)
+  - Audio: `A1 Taste M vor Klick: 0 Context, RMS 0,00000`, nach Klick 0,0887, Mute 0,00000
+  - Build `dist` ca. 5,4 MB (davon Audio 3,45 MB)
+- **Abnahmelauf nacheinander** (`_work/qa/m2-real/final/run.log`): e2e, gameplay-m2, npc und fx grün. `audio-ingame` im Sammellauf rot (`Lowpass nach Einflug: 1215 Hz`, Grenze im Test des Audio-Spezialisten, Filter gleitet unter Last noch).
+  Einzeln danach (Last 0,28) → `AUDIO IM SPIEL OK`. Bekannte Test-Unschärfe, kein Spielfehler. Der Audio-Spezialist soll die Messung in Folgeauftrag robuster machen (abwarten bis der Filter steht).
+
+### 030 · 2026-12-01 03:01 CET · Aufträge 029 (Kugel 1b) und 030 (Audio-Kapelle) vergeben, Testseite neu
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** `ask_agent`, `scripts/testseite.sh`
+- **Prompt/Auftrag:** wörtlich in `prompts/029-realismus-kugel-1b.md` (→ schneekugel-realismus, Auftrag d2943824) und `prompts/030-audio-kapelle.md` (→ schneekugel-audio)
+- **Ergebnis:**
+  - Der Befehl zu Commit, Merge, Push und Aufräumen wurde vom Lauf abgebrochen. Danach geprüft: Commits `ed2a6ae` und `d5ce740` waren gepusht (`main...origin/main` gleich), Worktrees und Branches aufgeräumt. Nur die Testseite fehlte.
+  - Neustart der Testseite → `Testseite läuft … Build: d5ce740`
+- **Entscheidung/Notiz:** Parallel laufen jetzt Figuren (027), Recherche B (aa45df74), Kugel 1b (029) und Audio-Kapelle (030), alle mit getrennten Dateibereichen.
+
+### 031 · 2026-12-01 03:04 CET · Vorarbeit Etappe 3: Dorf-Texturen generiert und kachelbar gemacht
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** `generate_image` (google/gemini-3-pro-image), `analyze_image` (gemini-2.5-flash), ffmpeg, Python/PIL; neues Skript `scripts/seamless.py`
+- **Prompt/Auftrag:** Prompts wörtlich in `prompts/031-dorf-pbr-texturen-probe.txt`
+- **Ergebnis:**
+  - 4 neue Albedo-Texturen (Fachwerk, verschneites Schindeldach, Kopfstein mit Schnee, Fichtenrinde) plus Schnee aus #023, Rohdateien in `_work/assets/dorf-pbr/`
+  - Das Bildmodell bewertet die Motive als fotorealistisch (Fachwerk 8/10), die Rohdateien sind aber **nicht kachelbar** (Nähte sichtbar). Das Modell liefert trotz Anfrage 1024² ein Format von 1408×768.
+  - `scripts/seamless.py` (Offset + Kreuzblende, nur PIL) senkt die Kanten-Differenz deutlich, siehe Messwerte im Prompt-Protokoll. Fachwerk und Schnee sind jetzt auf dem Niveau innerer Nachbarpixel, Dach und Rinde noch leicht darüber.
+- **Belege:** Messskript-Ausgabe im Protokoll; WebP 40–350 KB je Textur
+- **Entscheidung/Notiz:**
+  - Die Bildanalyse wertet bei 2×2-Kachelung auch Wiederholung als „Naht“, deshalb zählt für die Kanten die Pixel-Messung.
+  - Für Etappe 3: Texturen mit Welt-UV in passender Größe und mit Normal-Map nutzen, Wiederholung per Detail-Variation (zweite Kachelgröße bzw. Rauschen) brechen.
+
+### 032 · 2026-12-01 03:15 CET · Merge Figuren 027, neuer Nikolaus v2, Feedback N8 aufgenommen
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, `generate_image` (google/gemini-3-pro-image), `image_to_3d` (ComfyUI good), `analyze_image`, `tests/tools/glb-probe.mjs`
+- **Prompt/Auftrag:** Rückmeldung 23151b8f (world, „unvollständig“: R4/R9 ❌) und Auftraggeber N8
+- **Ergebnis:**
+  - Merge `r1/realismus/figuren` (`11587b9`): Nikolaus, Werkstattgehilfe, Kind B und Rentier (Gespann ×4) als Meshopt-GLBs mit Vertex-Animation.
+    Bäckerin, Schneemann, Sängerin und Dorfbewohner bleiben Ersatzfiguren (Rekonstruktionen fragmentiert, 3 Eingabe-Varianten getestet).
+  - Testlauf nach dem Merge (`_work/qa/m2-figuren/run.log`): e2e, gameplay-m2, npc und fx grün. Draw Calls:
+    - Schreibtisch 54/126/127
+    - Dorf 68/104/104
+    - Schlitten 91/120/116
+    - Finale 92/128/128
+
+    audio rot an meiner eigenen Prüfung „2× M“ (Tastendruck unter Last verschluckt) → Test wartet jetzt auf jeden Schalterwechsel.
+  - Nikolaus-Analyse:
+    - Die Bildanalyse vermutete, die Figur schwebe. **Gemessen: minY = 0 = Boden**, der Befund ist widerlegt.
+    - Ursache der 4/10: v1-Modell (Sack im Referenzbild angeklebt, Hände verschmiert) und flaches Licht
+  - **Nikolaus v2:** neue Referenz ohne Sack (Prompt `prompts/032-figuren-v2-nikolaus.txt`), zwei Rekonstruktionen parallel:
+    - Turnaround mit 3 Views → nur **2 005 Dreiecke** (vollständig, aber grob) → verworfen
+    - **Nur Front → 29 774 Dreiecke, 217 KB**: Front 4–5/10, Rückseite **8/10** → übernommen als `public/models/santa.glb` (registriert, sha `fc250d6e…`)
+    - `models.ts`: Sack-Abtrennung (nur für v1) entfernt
+  - **Feedback N8 → Liste F1–F6** in `docs/STATUS.md`
+- **Entscheidung/Notiz:**
+  - Serverlast bis 31 durch parallele Browser-Tests der Spezialisten. Zwei Lead-Läufe wurden abgebrochen. Abnahme-Läufe nur bei Last < 12.
+  - Mehrfach-Views beim Bild → 3D (Turnaround-Schnitt) haben hier die Geometrie massiv vereinfacht → für Figuren nur Frontansicht verwenden.
+
+### 033 · 2026-12-01 03:25 CET · F3 „extrem nebelig“: Ursache gemessen und behoben
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Playwright A/B-Renderings (`tests/tools/fog-ab.mjs`, neu), PIL-Histogramme, `analyze_image` (gemini-2.5-flash)
+- **Prompt/Auftrag:** Feedback N8: „es ist extrem nebelig eventuell fogging oder überblendungen ?“
+- **Ergebnis:**
+  - Ego-Blick in die Weite reproduziert: Bildanalyse **Nebel 8/10**, Häuser in 20–40 m im Grau
+  - **A/B-Ausschluss** (Kontrast p2–p98, Graustufen):
+    - Glas aus / Schneefall aus → unverändert (p2 33, Spanne 178)
+    - Shader-Dunst (`villageAtmosphere`) per neuem Uniform `villageFogScale` auf 0 → unverändert (p2 110–112) → **nicht die Ursache**
+  - **Ursache:** zwei überlagerte Hemisphären-Lichter (global 1,8 in `app.ts` + Dorf 1,36 in `village.ts`) heben die Schwarzwerte. AgX-Tonemapping entsättigt zusätzlich (Sättigung 24,6).
+  - **Fix:**
+    - Tonemapping AgX → **Neutral**, Belichtung 1,0
+    - globales Hemi nur am Schreibtisch (1,8), im Dorf 0
+    - Dorf-Hemi 1,36 → 0,62
+    - Umgebungslicht im Dorf 0,45, Dunst-Shader auf 0,5
+    - weiche Überblendung beim Einflug über die Kameradistanz (2,5 R → 0,8 R)
+  - Messung Ego-Dorf: p2 **111 → 33**, Sättigung **24,6 → 96,8**, Bildanalyse Nebel **8 → 2**, „realistisch wie ein Winterabend“
+  - Gegenprüfung nach dem Fix (`_work/qa/nebel/nach-*.png`):
+    - Dorf 3rd: Nebel 1–2, Nikolaus gut sichtbar
+    - Schreibtisch: stimmig, **7/10** (vorher 5)
+    - 0 Seitenfehler
+- **Belege:** `_work/qa/nebel/{ab,tm,nach}-*.png` mit Histogramm-Tabellen; Code-Kommentar in `src/core/app.ts`
+- **Neu entdeckt:** Kuppel-Gimmick (H5) funktioniert nicht. Beim Blick nach oben sieht man nur Nachthimmel mit Sternen, nicht den Riesen-Schreibtisch.
+  Vermutung: Das Glas rendert von innen die Fallback-Variante, oder ein Himmel/Nachthimmel liegt innerhalb der Kugel. Wird an schneekugel-realismus gegeben.
+- **Entscheidung/Notiz:** Die Bildanalyse wertet die Szene inzwischen als „stimmungsvoll“. Für „fotorealistisch“ fehlen noch die Dorf-Materialien (Auftrag 032).
+
+### 034 · 2026-12-01 03:41 CET · Merge Kapelle 030 + Kugel 1b (Teil), Fehlschläge Recherche/Realismus, **verwaiste Server testeten alten Build**
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, Playwright, ffprobe, `ss`/`/proc` (Prozessprüfung)
+- **Prompt/Auftrag:** Rückmeldungen 0e55e190 (audio, fertig), d2943824 (realismus, **Fehler: Werkzeug-Schleife**), 0a807d92 (recherche, **Fehler: max_tokens**)
+- **Ergebnis:**
+  - Merge `r1/audio/kapelle` (`2ae65e3`): „Es ist ein Ros entsprungen“ (Praetorius 1609), Lyria, 26,25 s, −20,45 LUFS
+  - Merge `r1/realismus/kugel-1b` (`41fba79`), nur die fertigen Commits: `1523a19` HDR-Emitter + gerichtetes Licht, `5a99849` Flocken-Sinkphysik, `9b17dee` Funken an allen Hufen.
+    Der uncommittete DOF-Versuch in `src/fx/post.ts` (Ursache der Schleife) ist verworfen und gesichert: `_work/realismus/kugel-1b/verworfen/dof-versuch-post.ts.diff`.
+  - Recherche B: Grundgerüst `bccf5f3` existiert. Abbruch, weil die ganze Datei in einem Aufruf zu lang war → neu geschnitten in Teil 1 (Top-10 + Darstellungsqualität), Auftrag 08ff0b0d.
+  - **Schwerer Befund:** `audio-ingame.mjs` lief auch einzeln rot, weil `chapel` angeblich nie geladen wurde. Ursache: **12 verwaiste Vite-Server** aus Spezialisten-Worktrees, 9 davon in bereits gelöschten Ordnern (bis zu 2 h alt).
+    Einer lauschte auf dem festen Testport 18230. Der Test hat seinen eigenen Server dort nicht starten können (`stdio: ignore` verschluckte den Fehler) und **unbemerkt einen alten Build geprüft**.
+    → alle verwaisten Server per PID beendet (Prüfung über `/proc/<pid>/cwd`). Laufende Auftragsworktrees und die Lead-Testseite wurden geschont.
+    → neues `tests/tools/port-guard.mjs`: e2e, npc, gameplay-m2, fx und audio-ingame brechen jetzt ab, wenn ihr Port belegt ist. Probe: `Port 18230 ist belegt (EADDRINUSE)`.
+  - Danach `audio-ingame` → `AUDIO IM SPIEL OK`, 8 Dateien dekodiert inkl. `chapel` 26,25 s
+  - Zeitlimit Dekodieren 30 s → 90 s (unter Last)
+- **Belege:** Testlauf `_work/qa/m2-n8a/`: e2e, gameplay-m2, npc und fx grün. Draw Calls:
+  - Schreibtisch 54/128/127
+  - Dorf 67/102/102
+  - Schlitten 92/122/116
+  - Finale 91/126/126
+
+  `audio-4.log` grün.
+- **Entscheidung/Notiz:**
+  - Lehre: Spezialisten hinterlassen Server. Vor jedem Abnahmelauf prüft der Lead die Ports, der Wächter macht das jetzt automatisch.
+  - Regel im Skill ergänzen: eigene Server beim Auftragsende beenden.
+  - Kuppel-Blick (H5) und Kugel-Nachweis ≥ 7 → neues Briefing 035 an schneekugel-realismus, ohne DOF und mit Schleifen-Bremse.

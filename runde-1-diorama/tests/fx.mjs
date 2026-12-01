@@ -3,6 +3,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assertPortFree } from './tools/port-guard.mjs';
 import { chromium } from 'playwright-core';
 
 // node tests/fx.mjs — alternativ SHIPIT_URL zu einem laufenden Dev-/Preview-Server.
@@ -10,6 +11,7 @@ const project = fileURLToPath(new URL('../', import.meta.url));
 const gitDir = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { cwd: project, encoding: 'utf8' }).trim();
 const output = resolve(process.env.SHIPIT_SCREENSHOTS ?? join(dirname(gitDir), '_work', 'fx'));
 const url = new URL(process.env.SHIPIT_URL ?? 'http://127.0.0.1:18221/');
+if (!process.env.SHIPIT_URL) await assertPortFree(Number(url.port));
 url.searchParams.set('debug', '');
 const profiles = ['low', 'medium', 'high'];
 const errors = [];
@@ -110,15 +112,23 @@ try {
   await wait(() => Math.abs(window.__SHIPIT__.fxInfo().deskTilt) > .035);
   await shot('02-schneewirbel');
   await page.click('#shake');
-  await wait(() => window.fxAudio.glass > 0 && window.fxAudio.chime > 0);
-  console.log('Web Audio: Glas und Glöckchen verbunden');
-  for (const [q, count] of [['low', 420], ['medium', 900], ['high', 1550]]) {
+  await wait(() => (window.__SHIPIT_AUDIO__?.['sfx:glass'] ?? 0) > 0 && (window.__SHIPIT_AUDIO__?.['sfx:chime'] ?? 0) > 0);
+  console.log('Audio: glass + chime angefordert (__SHIPIT_AUDIO__, Lead #029)');
+  for (const [q, count] of [['low', 900], ['medium', 1600], ['high', 2100]]) {
     await quality(q, true);
-    await wait(n => window.__SHIPIT__.fxInfo().swirl === n, count);
+    await wait(n => window.__SHIPIT__.fxInfo().liquidSnow.total === n, count);
+    assert.equal((await fx()).liquidSnow.outside, 0);
     await sample('Schneewirbel', q);
   }
   await quality('low', true);
+  // Re-impulse after quality switch to test settling independent of GPU warmup.
+  await page.click('#shake');
+  await wait(() => window.__SHIPIT__.fxInfo().liquidSnow.highest > 12);
+  await wait(() => window.__SHIPIT__.fxInfo().liquidSnow.age >= 9.5);
+  const snow = (await fx()).liquidSnow;
+  assert.ok(snow.airborne < snow.total * .25 && snow.outside === 0, JSON.stringify(snow));
   await wait(() => window.__SHIPIT__.fxInfo().swirl === 0 && Math.abs(window.__SHIPIT__.fxInfo().deskTilt) < .002);
+  console.log('Flocken nach 9,5 s:', JSON.stringify(snow));
   await shot('03-schnee-gesetzt');
   await page.click('#start');
   await state('flyin'); await sample('Einflug', 'low');
@@ -142,6 +152,7 @@ try {
   try { await wait(() => window.__SHIPIT__.snapshot().position[1] > 6 && window.__SHIPIT__.fxInfo().sparks > 35); }
   finally { await page.keyboard.up('w'); await page.keyboard.up('Space'); }
   await page.evaluate(() => window.__SHIPIT__.look(0, 52));
+  assert.equal((await fx()).trailSources, 0b1111, 'Alle vier animierten Hufe emittieren');
   await shot('06-schlitten-funken');
   await matrix('Schlitten');
   // Der bestehende E2E prüft Landung und E; hier folgen reproduzierbare Finale-Kamerakoordinaten.
@@ -152,9 +163,9 @@ try {
   await shot('07-finale');
   await matrix('Finale');
   await quality('low');
-  await wait(() => window.fxAudio.choir > 0);
+  await wait(() => (window.__SHIPIT_AUDIO__?.['music:finale'] ?? 0) > 0);
   await wait(() => window.__SHIPIT__.fxInfo().finale && window.__SHIPIT__.fxInfo().fireworks === 0);
-  console.log('Web Audio: Formantfilter des Kapellenchors nach Finale verbunden');
+  console.log('Audio: Finale-Musik angefordert');
   assert.deepEqual(errors, []);
   console.log('FX OK · keine Konsolen-, Seiten- oder HTTP-Fehler');
 } finally {

@@ -1,4 +1,6 @@
 import * as T from 'three';
+import { bindFigureMotion } from './figure-motion';
+import { attachWorldModel } from './models';
 import type { Built } from '../core/types';
 import { ball, box, Cutouts, cylinder, pose } from './craft';
 
@@ -6,7 +8,7 @@ type Mode = 'idle' | 'walk' | 'run' | 'wave' | 'give' | 'jump';
 const red = 0xb43644, trim = 0xf3e5d6, dark = 0x40313b, skin = 0xefb694, gold = 0xe9b264;
 
 /** Nikolaus, 1,8 m in Ruhe, Füße bei y=0 und Gesicht nach +z. */
-export function buildSanta(): Built & { animate(mode: Mode, speed: number, t: number): void } {
+function buildLegacySanta(): Built & { animate(mode: Mode, speed: number, t: number): void } {
   const root = new T.Group(); root.name = 'santa';
   const coat = pose(0, .61, 0); coat.name = 'santa-coat'; root.add(coat);
   const tail = new Cutouts();
@@ -104,5 +106,26 @@ export function buildSanta(): Built & { animate(mode: Mode, speed: number, t: nu
     }
   };
   animate('idle', 0, 0);
+  return { root, animate };
+}
+
+export function buildSanta(): Built & { animate(mode: Mode, speed: number, t: number): void } {
+  const fallback = buildLegacySanta();
+  const root = new T.Group(); root.name = 'santa';
+  fallback.root.name = 'santa-fallback'; root.add(fallback.root);
+  let rig: ReturnType<typeof bindFigureMotion> | undefined;
+  const prop = fallback.root.getObjectByName('santa-gift')!.clone(true);
+  prop.visible = false; root.add(prop);
+  let current: [Mode, number, number] = ['idle', 0, 0];
+  function animate(mode: Mode, speed: number, t: number) {
+    current = [mode, speed, t];
+    if (!rig) { fallback.animate(mode, speed, t); return; }
+    const running = mode === 'run', moving = mode === 'walk' || running;
+    rig.motion.set(t, moving ? T.MathUtils.clamp(speed, .35, 1) : 0, running ? 11.6 : 8.6, 0);
+    rig.gesture.set(0, mode === 'jump' ? 1 : 0, mode === 'give' ? 1 : 0, mode === 'wave' ? 1 : 0);
+    prop.visible = mode === 'give';
+    if (prop.visible) prop.position.set(.02, .94 + .011 * Math.sin(t * 5), .37);
+  }
+  attachWorldModel('santa', root, group => { rig = bindFigureMotion(group, 'santa'); fallback.root.visible = false; animate(...current); });
   return { root, animate };
 }

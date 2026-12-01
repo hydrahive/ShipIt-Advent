@@ -1,0 +1,14 @@
+# Lead-Vorarbeit Etappe 3 · generate_image · model google/gemini-3-pro-image · 1024x1024 angefragt (geliefert 1408x768) · transparent=false · 01.12.2026 03:02–03:03
+## fachwerk-albedo
+Seamless tileable texture, orthographic front view of an old alpine half-timbered house wall: dark weathered oak timber beams in a grid with off-white lime plaster infill, subtle cracks and stains, realistic, even diffuse lighting, no shadows, no perspective, no windows, no doors, photographic PBR albedo texture, 4k detail.
+## schindeldach-schnee-albedo
+Seamless tileable texture, top-down orthographic view of an old wooden shingle roof partially covered with fresh snow, snow resting in the gaps between weathered grey-brown wooden shingles, realistic, even diffuse lighting, no perspective, photographic PBR albedo texture, 4k detail.
+## kopfstein-schnee-albedo
+Seamless tileable texture, top-down orthographic view of old cobblestone village square pavement with a thin dusting of fresh snow and trampled snow in the joints, grey granite stones, realistic, even diffuse lighting, no objects, no perspective, photographic PBR albedo texture, 4k detail.
+## fichtenrinde-albedo
+Seamless tileable texture, close-up of the bark of an old Norway spruce tree trunk, rough grey-brown scaly bark, realistic, even diffuse lighting, no perspective, photographic PBR albedo texture, 4k detail.
+## schnee-albedo (aus Probe #023, Prompt dort)
+
+# Nachbearbeitung: scripts/seamless.py (Offset + Kreuzblende, Band 0.2) → 1024² WebP q86
+# Kanten-Differenz L/R | O/U (mittlere Abs.-Differenz je Kanal, 0–255), innen benachbart als Referenz:
+# fachwerk 20.2|112.3 → 6.4|7.0 (innen 3.9) · dach 30.2|85.7 → 12.4|21.3 (12.2) · kopfstein 53.4|40.1 → 16.8|17.8 (11.5) · rinde 48.6|59.9 → 19.3|24.9 (15.3) · schnee 5.0|7.3 → 2.4|2.5 (0.7)

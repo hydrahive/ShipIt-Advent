@@ -62,8 +62,14 @@ export function createDesk(ctx: Ctx, shaking: Object3D, playerPose: (pos: Vector
       camera.position.set(deskBase.x + Math.sin(angle) * deskBase.z, deskBase.y + parallax.y * 17, Math.cos(angle) * deskBase.z);
       camera.lookAt(aim.copy(deskAim).addScaledVector(parallax, 5));
       clips(1.3, 3200, layout.DESK_CAMERA.fov);
-      spring += (-rotation * 68 - spring * 4.2) * dt;
-      rotation += spring * dt;
+      // Federdämpfung (Lead #029): semi-implizit in Teilschritten ≤ 1/120 s. Vorher explizites Euler mit
+      // ungedeckeltem realDt → bei < ~15 FPS instabil (Kugel drehte bis 2·10^5 rad, gemessen unter SwiftShader).
+      const steps = Math.min(8, Math.max(1, Math.ceil(Math.min(dt, .1) * 120)));
+      const h = Math.min(dt, .1) / steps;
+      for (let i = 0; i < steps; i++) {
+        spring += (-rotation * 68 - spring * 4.2) * h;
+        rotation += spring * h;
+      }
       shaking.rotation.set(rotation * .38, 0, rotation);
     },
   };

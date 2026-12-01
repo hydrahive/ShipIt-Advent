@@ -1,6 +1,8 @@
 import * as T from 'three';
 import type { Built } from '../core/types';
 import { ball, box, Cutouts, cylinder, pose } from './craft';
+import { bindFigureMotion } from './figure-motion';
+import { attachWorldModel, type WorldModel } from './models';
 import { dowel, reindeer } from './reindeer';
 
 type Kind = 'child' | 'baker' | 'elf' | 'snowman' | 'singer' | 'reindeer' | 'villager';
@@ -77,10 +79,7 @@ function snowman(): Character & { controls: NoseControl } {
   } };
 }
 
-/** Füße bei y=0, Gesicht +z. Jeder Bogen aus Filz/Pappe wird pro Gelenk gebündelt. */
-export function buildCharacter(kind: 'snowman'): Character & { controls: NoseControl };
-export function buildCharacter(kind: Kind): Character;
-export function buildCharacter(kind: Kind): Character {
+function buildLegacyCharacter(kind: Kind): Character {
   if (kind === 'snowman') return snowman();
   if (kind === 'reindeer') {
     const deer = reindeer();
@@ -158,13 +157,17 @@ export function buildCharacter(kind: Kind): Character {
     }
     sleeve.finish(arm);
     const leg = pose(s * .138, .62, -.016); rig.add(leg);
+    const upperLeg = new Cutouts();
+    upperLeg.add(cylinder(.111, .091, .32, 8), kind === 'elf' ? 0x8f4e4c : 0x585360, 0, -.156, 0);
+    upperLeg.finish(leg);
+    const knee = pose(0, -.295, 0); leg.add(knee);
     const boot = new Cutouts();
-    boot.add(cylinder(.112, .091, .4, 8), kind === 'elf' ? 0x8f4e4c : 0x585360, 0, -.18, 0);
-    boot.add(ball(1).scale(.115, .121, .153), dark, 0, -.499, .041);
-    boot.add(cylinder(.096, .112, .2, 8), dark, 0, -.424, .002);
-    boot.add(box(.054, .036, .03), trim, 0, -.439, .088);
-    boot.finish(leg);
-    return { leg, arm, s };
+    boot.add(cylinder(.094, .087, .154, 8), kind === 'elf' ? 0x8f4e4c : 0x585360, 0, -.064, 0);
+    boot.add(ball(1).scale(.115, .121, .153), dark, 0, -.204, .041);
+    boot.add(cylinder(.096, .112, .2, 8), dark, 0, -.129, .002);
+    boot.add(box(.054, .036, .03), trim, 0, -.144, .088);
+    boot.finish(knee);
+    return { leg, knee, arm, s };
   });
   function animate(mode: Mode, t: number) {
     const move = mode === 'run' ? 1 : mode === 'walk' ? .64 : 0;
@@ -175,8 +178,9 @@ export function buildCharacter(kind: Kind): Character {
     head.rotation.x = mode === 'laugh' ? -.12 + .15 * Math.sin(t * 13) : swell * .048;
     head.rotation.y = mode === 'talk' || mode === 'sing' ? Math.sin(t * 2.1) * .14 : swell * .045;
     lips.scale.y = expression(mode, t);
-    limbs.forEach(({ leg, arm, s }) => {
-      leg.rotation.x = s * step * move;
+    limbs.forEach(({ leg, knee, arm, s }) => {
+      leg.rotation.x = -s * step * move * .50;
+      knee.rotation.x = Math.max(0, s * Math.cos(t * (move === 1 ? 12 : 7))) * move * .78;
       arm.rotation.z = s * (.18 + (mode === 'laugh' ? .22 + swell * .08 : 0));
       arm.rotation.x = move ? -s * step * move * .71 : swell * .056;
       if (mode === 'talk' && s === 1) arm.rotation.x = -.52 + swell * .22;
@@ -186,4 +190,56 @@ export function buildCharacter(kind: Kind): Character {
   }
   animate('idle', 0);
   return { root, animate };
+}
+
+const figureModels: Partial<Record<Kind, WorldModel>> = { child: 'child-b', elf: 'elf', reindeer: 'reindeer' };
+
+/** Füße bei y=0, Gesicht +z. Ohne geladenes Modell bleibt die Ersatzfigur aktiv. */
+export function buildCharacter(kind: 'snowman'): Character & { controls: NoseControl };
+export function buildCharacter(kind: Kind): Character;
+export function buildCharacter(kind: Kind): Character {
+  const fallback = buildLegacyCharacter(kind);
+  const root = new T.Group(); root.name = `character:${kind}`;
+  fallback.root.name = `fallback:${kind}`; root.add(fallback.root);
+  const id = figureModels[kind];
+  let rig: ReturnType<typeof bindFigureMotion> | undefined;
+  let nose: T.Mesh | undefined, noseOn = true;
+  let latest: [Mode, number] = ['idle', 0];
+  const controls = kind === 'snowman' ? { setNose(on: boolean) {
+    noseOn = on; fallback.controls?.setNose(on); if (nose) nose.visible = on;
+  } } : undefined;
+  function animate(mode: Mode, t: number) {
+    latest = [mode, t];
+    if (!rig) { fallback.animate(mode, t); return; }
+    rig.motion.set(t, mode === 'run' ? 1 : mode === 'walk' ? .58 : 0, mode === 'run' ? 11 : 7.3, 0);
+    rig.gesture.set(mode === 'sing' ? .74 : mode === 'laugh' ? .63 : mode === 'talk' ? .5 : 0, 0, 0, 0);
+    if (nose) {
+      const y = 1.385 / 1.85;
+      nose.position.x = Math.sin(t * 2.4) * y ** 2 * (.021 + .014 * rig.gesture.x);
+      nose.position.y = 1.385 + Math.abs(Math.sin(t * rig.motion.z)) * rig.motion.y * .061
+        + T.MathUtils.smoothstep(y, .36, .86) * Math.sin(t * 3) * .012;
+    }
+  }
+  if (id) attachWorldModel(id, root, group => {
+    rig = bindFigureMotion(group, kind === 'reindeer' ? 'deer' : kind === 'snowman' ? 'snow' : 'human');
+    if (kind === 'reindeer') group.scale.setScalar(.81);
+    if (kind === 'snowman') { nose = carrot(); nose.visible = noseOn; root.add(nose); }
+    fallback.root.visible = false; animate(...latest);
+  });
+  return { root, controls, animate };
+}
+
+function carrot() {
+  const data = new Uint8Array(32 * 64);
+  for (let i = 0; i < data.length; i++) {
+    const y = Math.floor(i / 32), x = i % 32;
+    data[i] = 126 + Math.sin(y * .91 + Math.sin(x * Math.PI / 16)) * 29 + ((i * 19) % 13);
+  }
+  const grooves = new T.DataTexture(data, 32, 64, T.RedFormat);
+  grooves.wrapS = T.RepeatWrapping; grooves.magFilter = T.LinearFilter; grooves.needsUpdate = true;
+  const m = new T.Mesh(cylinder(.011, .065, .228, 15).rotateX(1.47), new T.MeshStandardMaterial({
+    color: 0xc36a27, roughness: .88, bumpMap: grooves, bumpScale: .021,
+  }));
+  m.name = 'model-carrot-nose'; m.position.set(0, 1.385, .321); m.castShadow = true;
+  return m;
 }

@@ -44,16 +44,23 @@ export function reindeer(harness = false) {
   face.finish(head);
   const legs = Array.from({ length: 4 }, (_, i) => {
     const pivot = pose(i % 2 ? .232 : -.232, .88, i < 2 ? .43 : -.51);
-    const leg = new Cutouts();
-    leg.add(cylinder(.076, .105, .53, 7), tan, 0, -.26, 0);
-    leg.add(cylinder(.066, .078, .27, 7), cream, 0, -.64, 0);
-    leg.add(box(.16, .15, .23), dark, 0, -.805, .035);
-    leg.finish(pivot); root.add(pivot);
+    const upper = new Cutouts();
+    upper.add(cylinder(.076, .105, .53, 7), tan, 0, -.26, 0);
+    upper.finish(pivot); root.add(pivot);
+    const knee = pose(0, -.51, 0); pivot.add(knee);
+    const shin = new Cutouts();
+    shin.add(cylinder(.066, .078, .27, 7), cream, 0, -.13, 0);
+    shin.add(box(.16, .15, .23), dark, 0, -.295, .035);
+    shin.finish(knee);
     return pivot;
   });
   return { root, head, legs, run(phase: number, strength: number, idle: number) {
     root.position.y = Math.abs(Math.sin(phase)) * .16 * strength;
-    legs.forEach((leg, i) => { leg.rotation.x = Math.sin(phase + (i === 0 || i === 3 ? 0 : Math.PI)) * .79 * strength; });
+    legs.forEach((leg, i) => {
+      const p = phase + (i === 0 || i === 3 ? 0 : Math.PI);
+      leg.rotation.x = Math.sin(p) * .37 * strength;
+      leg.children[1].rotation.x = -Math.max(0, Math.cos(p)) * (i < 2 ? .72 : -.61) * strength;
+    });
     head.rotation.x = Math.sin(phase * 2 + .4) * .17 * strength + idle * (1 - strength) * .055;
   } };
 }

@@ -2,6 +2,13 @@ import { MathUtils, Vector3 } from 'three';
 import type { Built, Ctx } from '../core/types';
 import { buildSleigh } from '../world';
 
+// Maus nach oben hebt die Nase, wie beim Blick zu Fuß. Auf true für Sim-Steuerung.
+const INVERT_MOUSE_Y = false;
+const MAX_PITCH = MathUtils.degToRad(35);
+const MAX_SPEED = 26;
+const FLARE_HEIGHT = 2.5, FLARE_SPEED = 7;
+const EXIT_SPEED = 2.5, TAKEOFF_PITCH = MathUtils.degToRad(14);
+
 export function createSleigh(ctx: Ctx, village: Built, place: (p: Vector3, yaw?: number) => void) {
   const { state, layout, villageRoot, player, camera, collision, events, audio, input, interact, hud } = ctx;
   const home = village.anchors?.sleigh;
@@ -12,13 +19,14 @@ export function createSleigh(ctx: Ctx, village: Built, place: (p: Vector3, yaw?:
   const center = new Vector3().copy(layout.GLOBE_CENTER);
   const heading = new Vector3(), radial = new Vector3(), normal = new Vector3(), aim = new Vector3();
   const candidate = new Vector3(), drop = new Vector3();
-  let yaw = homeYaw, pitch = -.09, roll = 0, speed = 0, vy = 0, bell = 0;
+  let yaw = homeYaw, pitch = 0, pitchTarget = 0, roll = 0, speed = 0, vy = 0, bell = 0;
   let deflecting = false;
-  const grounded = () => root.position.y <= collision.groundHeight(root.position.x, root.position.z) + .025;
-  const canExit = () => grounded() && speed <= 2.5;
+  const clearance = () => root.position.y - collision.groundHeight(root.position.x, root.position.z);
+  const grounded = () => clearance() <= .005;
+  const canExit = () => grounded() && speed <= EXIT_SPEED;
   function reset() {
     root.position.copy(home!); yaw = homeYaw; root.rotation.set(0, yaw + Math.PI, 0);
-    pitch = -.09; speed = vy = roll = bell = 0; deflecting = false;
+    pitch = pitchTarget = 0; speed = vy = roll = bell = 0; deflecting = false;
   }
   reset(); villageRoot.add(root);
   interact.register({ id: 'sleigh', position: () => root.position, radius: 3,
@@ -27,10 +35,11 @@ export function createSleigh(ctx: Ctx, village: Built, place: (p: Vector3, yaw?:
       if (state.go('sleigh')) {
         events.emit('sleigh:enter', {}); events.emit('location:change', { location: 'sleigh' });
         audio.sfx('sleighbells');
+        hud.toast('Maus: lenken & steigen/sinken · W/S: Tempo · tief & langsam: landen · E: aussteigen', 5500);
       }
     } });
   interact.register({ id: 'sleigh:exit', position: () => player.position, radius: 1,
-    label: () => canExit() ? 'Schlitten verlassen' : 'Zum Aussteigen landen (C/Strg) und bremsen (S)',
+    label: () => canExit() ? 'Schlitten verlassen' : 'Tief & langsam landen: Maus senken und mit S bremsen',
     enabled: () => state.current === 'sleigh', onInteract() {
       if (!canExit()) { hud.toast('Erst landen und abbremsen.'); return; }
       speed = vy = roll = 0;
@@ -50,17 +59,33 @@ export function createSleigh(ctx: Ctx, village: Built, place: (p: Vector3, yaw?:
       const look = input.mouseDelta();
       const turn = MathUtils.clamp(look.x * .0032, -.8, .8);
       yaw -= turn;
-      pitch = MathUtils.clamp(pitch - look.y * .0024, -.9, .8);
+      const mousePitch = look.y * .0024 * (INVERT_MOUSE_Y ? 1 : -1);
+      pitchTarget = MathUtils.clamp(pitchTarget + mousePitch, -MAX_PITCH, MAX_PITCH);
       const throttle = Number(input.down('forward')) - Number(input.down('back'));
-      speed = MathUtils.clamp(speed + throttle * (throttle < 0 ? 21 : 12) * dt, 0, 26);
-      if (grounded() && throttle <= 0) speed = MathUtils.damp(speed, 0, 3.6, dt);
       const vertical = Number(input.down('jump')) - Number(input.down('descend'));
-      vy = MathUtils.damp(vy, vertical * (vertical < 0 ? 10 : 8), 6, dt);
+      const height = clearance(), onGround = grounded();
+      const takeoff = onGround && throttle > 0 && vertical >= 0;
+      if (takeoff) pitchTarget = Math.max(pitchTarget, TAKEOFF_PITCH);
+      speed = MathUtils.clamp(speed + throttle * (throttle < 0 ? 21 : 12) * dt, 0, MAX_SPEED);
+      const flaring = height < FLARE_HEIGHT && speed < FLARE_SPEED && throttle <= 0 && vertical <= 0;
+      const rolling = onGround && !takeoff && vertical <= 0;
+      if (rolling) speed = MathUtils.damp(speed, 0, 3.6, dt);
+      pitch = MathUtils.damp(pitch, flaring || rolling ? 0 : pitchTarget, flaring ? 9 : 7, dt);
+
+      const lift = .052 * speed;
+      const assist = vertical * (vertical < 0 ? 10 : 8);
+      // A slow, nose-down approach still sinks while S bleeds off horizontal speed.
+      const glide = throttle < 0 || pitchTarget < -.06 ? 2.6 * (1 - Math.min(1, speed / FLARE_SPEED)) : 0;
+      const descent = -(0.36 + height * .8);
+      const desiredVy = rolling ? 0 : flaring ? descent : Math.sin(pitch) * speed + lift + assist - glide;
+      vy = MathUtils.damp(vy, desiredVy, 5, dt);
       heading.set(-Math.sin(yaw), 0, -Math.cos(yaw));
-      candidate.copy(root.position).addScaledVector(heading, speed * dt);
+      candidate.copy(root.position).addScaledVector(heading, Math.cos(pitch) * speed * dt);
       const ground = collision.groundHeight(candidate.x, candidate.z);
+      const nearFloor = Math.min(height, Math.max(0, root.position.y - ground));
+      // Bleed off even a steep descent before Kufen contact, relative to the terrain ahead.
+      vy = Math.max(vy, -(.36 + nearFloor * 2.3));
       candidate.y = Math.max(ground, candidate.y + vy * dt);
-      if (candidate.y === ground && vy < 0) vy = 0;
       radial.copy(candidate).sub(center);
       const r = radial.length();
       const limit = layout.FLY_RADIUS;
@@ -85,22 +110,29 @@ export function createSleigh(ctx: Ctx, village: Built, place: (p: Vector3, yaw?:
         }
       } else deflecting = false;
       const x = candidate.x, z = candidate.z;
+      const approachGround = collision.groundHeight(x, z);
+      candidate.y = Math.max(approachGround, candidate.y);
       collision.resolve(candidate, 1, 1.6);
       if (Math.hypot(candidate.x - x, candidate.z - z) > .001) {
         // Über einem Hindernis schweben, falls beim Sinken ein Sprung zur Seite nötig wäre.
-        if (vy < 0 && candidate.y > ground) candidate.copy(root.position);
+        if (vy < 0 && !onGround) candidate.copy(root.position);
         else speed *= .42;
       }
+      candidate.y = Math.max(candidate.y, collision.groundHeight(candidate.x, candidate.z));
       root.position.copy(candidate);
-      roll = MathUtils.damp(roll, (MathUtils.clamp(turn * 5, -.43, .43) + (deflecting ? .16 : 0)) * Math.min(speed / 5, 1), 5, dt);
-      root.rotation.set(0, yaw + Math.PI, roll, 'YXZ');
+      if (grounded() && vy <= 0) {
+        vy = 0;
+        if (flaring && !onGround) pitchTarget = 0;
+      }
+      roll = MathUtils.damp(roll, (MathUtils.clamp(turn / Math.max(dt, .01) * .10, -.43, .43) + (deflecting ? .16 : 0)) * Math.min(speed / 5, 1) * MathUtils.smoothstep(clearance(), 0, 1.2), 5, dt);
+      root.rotation.set(-pitch * .5 * MathUtils.smoothstep(clearance(), 0, 2.5), yaw + Math.PI, roll, 'YXZ');
       player.position.copy(root.position); player.yaw = yaw;
-      cart.setRun(Math.max(speed / 26, grounded() ? 0 : .3), t);
+      cart.setRun(Math.max(speed / MAX_SPEED, grounded() ? 0 : .3), t);
       root.updateWorldMatrix(true, false);
       camera.position.copy(seat); root.localToWorld(camera.position);
       aim.set(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
-      camera.lookAt(aim.add(camera.position)); camera.rotateZ(-roll);
-      audio.setWind(speed / 26);
+      camera.lookAt(aim.add(camera.position)); camera.rotateZ(-roll * .65);
+      audio.setWind(speed / MAX_SPEED);
       bell -= dt;
       if (speed > 5 && bell <= 0) { bell = 1.6; audio.sfx('sleighbells', { volume: .4 }); }
     },

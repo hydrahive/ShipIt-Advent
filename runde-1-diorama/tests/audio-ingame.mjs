@@ -4,10 +4,12 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { assertPortFree } from './tools/port-guard.mjs';
+import { chromium, errors as playwrightErrors } from 'playwright-core';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 const port = Number(process.env.SHIPIT_PORT ?? 18230);
+await assertPortFree(Number(port));
 // Vite direkt (nicht über npx) und als eigene Prozessgruppe starten, damit server.kill/process.kill(-pid) alles beendet.
 const server = spawn(process.execPath, [join(project, 'node_modules/vite/bin/vite.js'), 'preview', '--port', String(port), '--strictPort', '--bypass-lock'],
   { cwd: project, stdio: 'ignore', detached: true });
@@ -90,6 +92,17 @@ try {
   assert.deepEqual(await page.evaluate(() => window.__audioTest.loads), [], 'kein Datei-Fetch vor Klick');
   assert.equal(before, 0, 'AudioContext vor dem ersten Klick');
   console.log('A1 vor Klick: 0 AudioContexts ✓');
+  // Taste M zweimal vor jedem Klick: darf keinen Ton starten (Befund schneekugel-audio, Fix Lead #029)
+  // zwei getrennte Tastendrücke (je eigener Frame): stumm an, stumm aus → Zustand danach wieder „an“
+  // Jeder Druck wird erst abgewartet (Schalter-Text), damit es auch bei niedriger Bildrate unter Last stabil ist.
+  const musicLabel = () => page.evaluate(() => document.querySelector('[data-action="music"], #music')?.textContent ?? '');
+  await page.keyboard.press('m'); await page.waitForFunction(() => (document.querySelector('[data-action="music"], #music')?.textContent ?? '').includes('aus'), null, { timeout: 10000 });
+  await page.keyboard.press('m'); await page.waitForFunction(() => !(document.querySelector('[data-action="music"], #music')?.textContent ?? '').includes('aus'), null, { timeout: 10000 });
+  await sleep(1000);
+  const preM = await peak(1000);
+  assert.ok(!(await musicLabel()).includes('aus'), 'Musik-Schalter nach 2× M wieder „an“');
+  console.log(`A1 Taste M vor Klick: ${await page.evaluate(() => window.__audioTest.count())} Context, RMS max ${preM.toFixed(5)}`);
+  assert.ok(preM < 0.0005, 'M vor Klick bleibt still');
 
   await page.click('[data-action="shake"], button:has-text("Schütteln")');
   await page.waitForFunction(() => window.__audioTest.started.includes('desk'));
@@ -111,28 +124,52 @@ try {
   await page.evaluate(() => window.__SHIPIT__.go ? window.__SHIPIT__.go('flyin') : null);
   await page.waitForFunction(() => window.__SHIPIT__.state() === 'village', null, { timeout: 20000 });
   await page.waitForFunction(() => window.__audioTest.started.includes('village'));
-  const cutoff = await page.evaluate(() => window.__audioTest.cutoff());
-  assert.ok(cutoff < 1200 && cutoff > 850, `Lowpass nach Einflug: ${cutoff} Hz`);
+  // Ziel bei .82 Lowpass (desk.ts / graph.ts): ca. 962 Hz. Web Audio gleitet asynchron nach.
+  const targetHz = 962, toleranceHz = 20;
+  const settledCutoff = await page.waitForFunction(([target, tolerance]) => {
+    const hz = window.__audioTest.cutoff();
+    return Math.abs(hz - target) <= tolerance ? hz : false;
+  }, [targetHz, toleranceHz], { timeout: 10000, polling: 100 }).catch(async error => {
+    if (!(error instanceof playwrightErrors.TimeoutError)) throw error;
+    const measured = await page.evaluate(() => window.__audioTest.cutoff());
+    throw new Error(`Lowpass nach Einflug: ${measured} Hz statt ${targetHz} ± ${toleranceHz} Hz nach 10 s`, { cause: error });
+  });
+  const cutoff = await settledCutoff.jsonValue();
   console.log(`A2 Einflug: Master-Lowpass ${cutoff.toFixed(1)} Hz`);
   const villageRms = await peak(2500);
   console.log(`U2 im Dorf (Lowpass + Ambiente): RMS max ${villageRms.toFixed(4)}`);
   assert.ok(villageRms > 0.002, 'Dorf hörbar');
 
+  const names = ['desk', 'village', 'bakery', 'livingroom', 'workshop', 'chapel', 'sleigh', 'finale'];
+  // 8 MP3 dekodieren dauert unter SwiftShader-Last länger als 30 s (Lead #034): 90 s Zeitlimit, Fortschritt ausgeben
+  await page.waitForFunction(count => window.__audioTest.decoded.length >= count, names.length, { timeout: 90000 })
+    .catch(async (e) => { console.log('bisher:', JSON.stringify(await page.evaluate(() => ({ loads: window.__audioTest.loads, decoded: window.__audioTest.decoded })))); throw e; });
+  const { loads, decoded } = await page.evaluate(() => window.__audioTest);
+  assert.equal(loads[0], 'desk');
+  assert.deepEqual([...loads].sort(), [...names].sort(), 'jede Musikdatei genau einmal angefragt');
+  for (const { name, duration, peak } of decoded) {
+    const minDuration = name === 'chapel' ? 25 : 29;
+    assert.ok(names.includes(name) && duration > minDuration && duration < 32 && peak > 0.02 && peak < 1);
+    console.log(`DATEI ${name}: decodiert, ${duration.toFixed(2)} s, Peak ${peak.toFixed(4)}`);
+  }
   await page.keyboard.press('m'); await sleep(1200);
   const mKey = await peak(1200);
   console.log(`A1 Taste M im Dorf: RMS max ${mKey.toFixed(5)}`);
   assert.ok(mKey < villageRms * 0.15, 'M schaltet stumm');
 
-  const names = ['desk', 'village', 'bakery', 'livingroom', 'workshop', 'sleigh', 'finale'];
-  await page.waitForFunction(count => window.__audioTest.decoded.length >= count, names.length);
-  const { loads, decoded } = await page.evaluate(() => window.__audioTest);
-  assert.equal(loads[0], 'desk');
-  assert.deepEqual([...loads].sort(), [...names].sort(), 'jede Musikdatei genau einmal angefragt');
-  for (const { name, duration, peak } of decoded) {
-    assert.ok(names.includes(name) && duration > 29 && duration < 32 && peak > 0.02 && peak < 1);
-    console.log(`DATEI ${name}: decodiert, ${duration.toFixed(2)} s, Peak ${peak.toFixed(4)}`);
-  }
+  await page.keyboard.press('m');
+  await page.evaluate(() => {
+    const app = window.__SHIPIT__;
+    const [x, , z] = app.anchors()['door:chapel'];
+    app.teleport(x, z);
+  });
+  await page.waitForFunction(() => window.__SHIPIT__.snapshot().nearest === 'door:chapel');
+  assert.equal(await page.evaluate(() => window.__SHIPIT__.interactNearest()), true);
+  await page.waitForFunction(() => window.__audioTest.started.includes('chapel'));
+  console.log('KAPELLE: eigener MP3-Buffer nach Eintritt gestartet');
   assert.deepEqual(errors, [], 'keine Konsolenfehler');
+  // Den ersten Renderer freigeben, bevor der Fallback eine frische Seite lädt.
+  await page.close();
 
   // Simuliert eine beschädigte MP3 / HTML-Antwort eines statischen Fallback-Hosts.
   const fallback = await browser.newPage();

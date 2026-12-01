@@ -71,10 +71,18 @@ function contact(material: T.MeshStandardMaterial) {
       float plate = 1. - smoothstep(.057, .092, length(deskXZ - vec2(-.238,.092)));
       float mug = 1. - smoothstep(.024, .053, length(deskXZ - vec2(.283,.154)));
       float candle = 1. - smoothstep(.029, .048, length(deskXZ - vec2(.211,.051)));
+      // Projected penumbra of the vessel, opposite the upper-left window.
+      // Glass transmits part of the window light; the opaque foot remains darker.
+      vec2 shadowDir = normalize(vec2(1.06,-.40));
+      vec2 projected = deskXZ - shadowDir * .145;
+      float major = dot(projected,shadowDir) / .252;
+      float minor = dot(projected,vec2(-shadowDir.y,shadowDir.x)) / .148;
+      float vessel = 1. - smoothstep(.47, 1., length(vec2(major, minor)));
       float ao = 1. - max(.78*pedestal, .48*max(max(lamp,plate),max(mug,candle)));
       reflectedLight.indirectDiffuse *= ao;
       reflectedLight.indirectSpecular *= ao;
-      reflectedLight.directDiffuse *= mix(.50,1.,ao);
+      reflectedLight.directDiffuse *= mix(.50,1.,ao) * (1. - .49 * vessel);
+      reflectedLight.directSpecular *= 1. - .38 * vessel;
     `);
   };
   return material;
@@ -251,6 +259,11 @@ function props(root: T.Group) {
 export function buildDesk(q: Quality): Built {
   const root = new T.Group(); root.name = 'desk';
   const snow = room(root, q);
+  // Broad off-camera window. A point light is sufficient for direct falloff; the
+  // opaque table shader provides its soft penumbra without a second shadow pass.
+  const key = new T.PointLight(0xd8e9ff, 1.45 * DESK_SCALE ** 2, 2.15 * DESK_SCALE, 2);
+  key.position.set(-1.06, TABLE + BASE + RADIUS + .74, .40);
+  root.add(key);
   table(root);
   const { cocoa, update } = props(root);
   const tick = (t: number) => { snow(t); update(t); };
