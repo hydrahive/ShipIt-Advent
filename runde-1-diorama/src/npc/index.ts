@@ -149,7 +149,7 @@ export function createNpcs(ctx: Ctx, anchors: Record<string, Vector3>): System {
     const key = `npc:${id}`;
     anchors[key] = touch ?? spot;
     if (touch) anchors[`pet:${id}`] = spot;
-    const character = buildCharacter(kind);
+    const character = buildCharacter(kind, id === 'choir-2' ? 'villager' : undefined);
     if (kind === 'snowman' && carrotQuest) { setNose = snowmanNose(character); setNose(false); }
     (room ? ctx.interiorsRoot : ctx.villageRoot).add(character.root);
     const behavior = createBehavior(character, spot, waypoints);

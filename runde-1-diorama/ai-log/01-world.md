@@ -258,3 +258,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 036b · WIP sichern, Originalmodelle sichten und brauchbare einbinden
 - **Ergebnis:** Sängerin ALT im Probe-Render vollständig; Standardoutput (858 Dreiecke) fragmentiert. Bäckerin und Dorfbewohner sichtbar fragmentiert; je ein erlaubter Alt-Neuversuch auf neutralem Grund. Schneemann ALT weiterhin fraglich, trotz intakter Silhouette. Kein zusätzlicher Chor-Job.
 - **Belege:** _work/realismus/bewohner/*probe*.png; singer.glb 163808 Byte / 19908 Dreiecke
+
+### 038 · 2026-12-01 03:58 CET · Realismus: Vier Bewohner-GLBs und abnehmbare Nase
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, ComfyUI (good), Three.js, analyze_image
+- **Prompt/Auftrag:** 036b · Vollständige Rekonstruktionen statt beschädigter Erstmodelle ausliefern
+- **Ergebnis:** Bäckerin, Dorfbewohner und Sängerin in den neutral hinterlegten Varianten; Schneemann ALT zeigt erkennbaren Körper und im Dorf keine fliegenden Fragmente, Nahansicht mit unruhiger Oberfläche. Dorfbewohner ist Joris visuelle Variante im bestehenden Chor; keine zusätzliche Figur, kein Eingriff in Dialogverhalten. Karotte folgt separatem starren Pivot und bleibt abschaltbar. Credits neu erzeugt.
+- **Belege:** public/models/{baker,snowman,singer,villager}.glb; _work/realismus/bewohner/

@@ -192,16 +192,16 @@ function buildLegacyCharacter(kind: Kind): Character {
   return { root, animate };
 }
 
-const figureModels: Partial<Record<Kind, WorldModel>> = { child: 'child-b', singer: 'singer', elf: 'elf', reindeer: 'reindeer' };
+const figureModels: Partial<Record<Kind, WorldModel>> = { child: 'child-b', singer: 'singer', villager: 'villager', baker: 'baker', snowman: 'snowman', elf: 'elf', reindeer: 'reindeer' };
 
 /** Füße bei y=0, Gesicht +z. Ohne geladenes Modell bleibt die Ersatzfigur aktiv. */
 export function buildCharacter(kind: 'snowman'): Character & { controls: NoseControl };
-export function buildCharacter(kind: Kind): Character;
-export function buildCharacter(kind: Kind): Character {
+export function buildCharacter(kind: Kind, appearance?: 'villager'): Character;
+export function buildCharacter(kind: Kind, appearance?: 'villager'): Character {
   const fallback = buildLegacyCharacter(kind);
   const root = new T.Group(); root.name = `character:${kind}`;
   fallback.root.name = `fallback:${kind}`; root.add(fallback.root);
-  const id = figureModels[kind];
+  const id = kind === 'singer' && appearance === 'villager' ? figureModels.villager : figureModels[kind];
   let rig: ReturnType<typeof bindFigureMotion> | undefined;
   let nose: T.Mesh | undefined, noseOn = true;
   let snowBody: T.Group | undefined;
@@ -223,7 +223,7 @@ export function buildCharacter(kind: Kind): Character {
       // Das separate Quest-Mesh benutzt dieselbe starre Bewegung wie sein Kopf.
       snowBody = new T.Group(); root.add(snowBody);
       nose = carrot(); nose.visible = noseOn; snowBody.add(nose);
-      const muzzleY = 1.41;
+      const muzzleY = 1.24;
       group.updateMatrixWorld(true);
       // Beim Cache-Treffer wie beim späten Einhängen ist group noch unparented.
       const ray = new T.Raycaster(new T.Vector3(0, muzzleY, 2), new T.Vector3(0, 0, -1));
