@@ -54,10 +54,15 @@ export function books(batch:Cutouts,back:number) {
     let x=-2.15;
     for(let i=0;i<8;i++){
       const w=.029+rng()*.041,h=.115+rng()*.112;if(x+w> -1.60)break;
-      const turn=(rng()-.5)*.24, y=.538+shelf*.30+h/2,z=back+.21+rng()*.027;
+      const turn=(rng()-.5)*.37, y=.538+shelf*.30+h/2,z=back+.21+rng()*.027;
       batch.add(bevel(w,h,.132,.003).rotateZ(turn),colors[(i+shelf*3)%colors.length],x+w/2,y,z);
       batch.add(box(w*.68,.003,.121).rotateZ(turn),0xb9a382,x+w/2,y+h*.47,z+.005);
       for(const s of [-1,1])batch.add(box(w*.75,.003,.003).rotateZ(turn),0x9b7850,x+w*.52,y+s*h*.29,z+.067);
+      for(let j=0;j<3;j++) {
+        const offset=(rng()-.5)*w*.73;
+        batch.add(box(.003+rng()*.006,.002,.001).rotateZ(turn),0xa79472,x+w/2+offset,y+h*.06+j*.008,z+.0675);
+      }
+      batch.add(box(.002,h*.68,.001).rotateZ(turn),0x6a5142,x+w*.22,y,z+.067);
       x+=w+.006;
     }
     if(shelf!==1)for(let i=0;i<2;i++)batch.add(bevel(.114,.022,.119,.003).rotateY(-.13+i*.31),colors[(shelf+i)%6],-1.64,.558+shelf*.30+i*.023,back+.20);

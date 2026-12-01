@@ -77,8 +77,8 @@ export function cabinRoom(root: T.Group) {
   upholstery.add(ball(1).scale(.90,.023,.70),0x774038,.92,.014,.83);
   upholstery.add(ball(1).scale(.81,.021,.61),0x985e46,.92,.020,.83);
   books(decor,BACK);
-  for(let i=0;i<4;i++) wood.add(box(.61,.043,.23),0x8e694e,-1.88,.51+i*.30,BACK+.20);
-  for(const x of [-2.197,-1.56]) wood.add(box(.045,1.54,.25),0x906749,x,.78,BACK+.20);
+  for(let i=0;i<4;i++) wood.add(box(.61,.043,.23),0xc0a183,-1.88,.51+i*.30,BACK+.20);
+  for(const x of [-2.197,-1.56]) wood.add(box(.045,1.54,.25),0xab8667,x,.78,BACK+.20);
 
   const extraBoughs=new Cutouts();
   const tree=spruce(1.49,.47,true,false); tree.crown.position.copy(treePose); tree.trunk.position.copy(treePose);
