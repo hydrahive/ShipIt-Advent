@@ -674,3 +674,21 @@ Format und Regeln: `ai-log/README.md`.
     - Nr. 4 (Kontaktschatten unter Figuren)
     - Nr. 8 (Kopf-Look-At)
   - Diese drei Punkte gehen nach 036b an schneekugel-world und sind ein Hebel für R9 beim Nikolaus.
+
+### 039 · 2026-12-01 04:04 CET · Merge Dorf 032a (Häuser und Boden PBR), Lead-Analyse, Briefing 032b
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, analyze_image (google/gemini-2.5-flash), Code-Lesen
+- **Prompt/Auftrag:** Rückmeldung 397be6ab (realismus): 4 Schritte committet, Dorf 2 → 3/10, R3 ❌ (Teilbeleg), R5 ❌ (gehört zu 032b)
+- **Ergebnis:**
+  - Merge `r1/realismus/dorf` → `0edba69`:
+    - 15 PBR-Texturen (Albedo, Normal, Roughness), metrische UVs
+    - Sprossen, Läden, Eiszapfen und Schneewülste, vier Materialbatches pro Haus
+    - Schnee und Kopfstein gemischt, mit Glitzer
+  - Tests des Spezialisten (e2e, gameplay-m2, npc, fx) grün, Build nach dem Merge grün
+  - Draw Calls Mittel: Schreibtisch 162, Dorf 128, Finale 155
+  - Lead-Analyse: Hauptmängel sind keine gerichteten Schatten, kegelförmige Bäume und ein Himmel als Farbfläche. Code: Mond 1,65 gegen Hemi 0,62 plus env 0,45, Schattenfrustum ±60/1024² → kaum Kontrast.
+  - Build 6,7 → **15,9 MB**, weil die Normal-Maps 0,7–1,8 MB je Datei groß sind. Unter dem Limit von 40 MB, aber die Ladezeit (T3) wird gefährdet → in 032b verkleinern.
+  - Briefing **032b** (Licht, Schatten, Tannen, Himmel, Texturen verkleinern) an schneekugel-realismus
+- **Belege:** `_work/realismus/dorf/bildanalyse.md`, Report 01a22f84
+- **Entscheidung/Notiz:**
+  - Trotz Note 3 gemergt, weil es ein echter Fortschritt ist und alle Tests grün sind. Spätere Etappen bauen auf diesen Materialien auf.
