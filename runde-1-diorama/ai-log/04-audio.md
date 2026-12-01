@@ -1,3 +1,17 @@
 # KI-Log: Audio
 
 Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+
+### 001 · 2026-12-01 01:36 CET · Auftragsbeginn und Abgrenzung
+- **Agent/Rolle:** ChatGPT / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/016-audio-engine.md
+- **Ergebnis:** Worktree auf b2289d9; Quellcode ausschließlich src/audio/, außerhalb davon nur die angeforderten Nachweise (Rollenlog und Asset-Register). Vorhandene node_modules lokal verlinkt; keine Installation.
+- **Belege:** git worktree list; src/main.ts enthält auf dieser Basis nur die M0-Graybox ohne Audio-Aufrufer.
+
+### 002 · 2026-12-01 01:40 CET · Synthese-Engine und Effekte
+- **Agent/Rolle:** ChatGPT / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/016-audio-engine.md
+- **Ergebnis:** Lazy Unlock, drei Busse, Master-Ausblendung und Glasfilter, drei Ambient-Betten und separates Fahrtwindbett. Alle 18 Effekte aus Oszillatoren/FM/Rauschen, Welt-X als Panorama. Zeitbasierter Lookahead-Looper mit 1,5 s Crossfade und Offline-Zeitachse; Partituren folgen.
+- **Belege:** npm run typecheck: Exit 0; src/audio/{index,graph,sfx,synth,ambience,score}.ts
