@@ -239,3 +239,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 052: Abnahme gegen CabinApi-Stub und Kompatibilität ohne Flag.
 - **Ergebnis:** K2/K3 im Stub geprüft. Der eigentliche Hüttenbauer 051 bleibt separat; im Stub gibt es keine Kamin-Geometrie und keine eigenen Kaminschatten. Testserver beendet, bestehende Projektseite unverändert.
 - **Belege:** 64df5bf, 5974512, e3c0f3d; Build, cabin sowie e2e, npc, gameplay-m2, fx, audio-ingame und sleigh grün. Logs und Bildschirmfotos in _work/huette-kamera/.
+
+### 035 · 2026-12-01 17:12 CET · GPU-Depthfehler auf Schattendomänen eingegrenzt
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 054: Hütten-Technik
+- **Ergebnis:** GPU-Trace: Ordinal 103 cabin-timber und 104 forest-instances. Mond-Priming, PMREM beim ShadowMap-Render lösen und PMREM später backen helfen nicht. Hüttenlicht-Shadowkameras lassen nun nur die vorgesehenen Raumblocker zu; der Farbdurchlauf und der Dorfmond bleiben unverändert.
+- **Belege:** gpu-layer.log: RTX/Vulkan, 0 LINKFAIL, Mittel 114,7/116,3/115,0 FPS.

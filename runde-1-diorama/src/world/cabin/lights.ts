@@ -38,14 +38,20 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
   fixtures.spark.distance=.37*DESK_SCALE;
   const lamps=[fire,fixtures.spark,fixtures.warm];
   for(const light of lamps){ light.shadow.camera.near=.04*DESK_SCALE; light.shadow.camera.far=light===fire?1.55*DESK_SCALE:.75*DESK_SCALE; }
+  // Cabin fixtures illuminate room blockers, not the playable miniature
+  // inside the glass. Layer 0 remains unchanged for all color passes.
+  const cabinCasters = 1;
   for(const light of [moon,spot,...lamps]) {
+    light.shadow.camera.layers.set(cabinCasters);
+    light.shadow.camera.name = light.name || 'cabin-fixture';
     light.shadow.normalBias=.0018*DESK_SCALE; light.shadow.bias=-.00015;
     light.shadow.autoUpdate=false; light.shadow.needsUpdate=true;
   }
   // Large batched static blockers and the original solid wood pedestal only.
   for(const name of ['cabin-timber','cabin-masonry','cabin-textiles']) {
-    const o=root.getObjectByName(name); if(o) o.castShadow=true;
+    const o=root.getObjectByName(name); if(o) { o.castShadow=true; o.layers.enable(cabinCasters); }
   }
+  root.getObjectByName('walnut-pedestal')?.layers.enable(cabinCasters);
   function setQuality(q: Quality) {
     for (const [light,on,size] of [[fire,q==='high',1024],[spot,q!=='low',q==='high'?1024:512],[moon,q!=='low',1024],
       [fixtures.spark,q==='high',512],[fixtures.warm,q==='high',512]] as const) {
