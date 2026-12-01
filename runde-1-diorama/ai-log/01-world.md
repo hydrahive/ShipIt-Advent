@@ -106,3 +106,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 026 / R1 · geschlossene Kugelkappe bis an die Schneeverwehungen
 - **Ergebnis:** Terrain-Rand aus Kugelradius und Drift-Höhe berechnet und als gemeinsame Kante mit dem geschlossenen Kugelsegment verbunden. Ein Mesh mit dreidimensionalen Schnee-, Erd- und Felsbändern ersetzt die dünne Zylinderkante. Spiel- und Layout-Koordinaten unverändert.
 - **Belege:** src/world/foundation.ts; src/world/village.ts:29–63; npm run typecheck.
+
+### 016 · 2026-12-01 02:17 CET · Realismus: Gedrechselter Kragen und graviertes Messing
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, google/gemini-3-pro-image-preview, Pillow, Three.js
+- **Prompt/Auftrag:** 026 / R1 R2 · Nussholz-PBR, sphärischer Sitz, gravierte Titelplakette
+- **Ergebnis:** LatheGeometry mit gerundetem Lackprofil und negativer Kugelmulde, Messingkante und gebogener Plakette mit Canvas-Albedo/Bump. KI-Albedo gedreht, Normal/Roughness aus lokaler Luminanz abgeleitet; drei WebP-Maps registriert.
+- **Belege:** src/world/{desk,walnut}.ts; public/textures/realismus/walnut-*.webp; ai-log/assets.jsonl; Rohbild _work/assets/realismus/walnut.jpeg.

@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { DESK_SCALE, GLOBE_RADIUS } from '../config/layout';
 import type { Built, Quality } from '../core/types';
+import { walnut } from './walnut';
 import { ball, box, Cutouts, cylinder, part, pose, seed, stamp } from './craft';
 
 // Echte Meter: dieselbe Tisch-/Sockelhöhe wie die Graybox, nicht der Dorfmaßstab.
@@ -113,28 +114,56 @@ function table(root: T.Group) {
     for (let i = 0; i < 42; i++) linen.add(box(.012, .0015, .006), 0x946471, x, TABLE + .0038, (i - 16) * .0145);
   }
   linen.finish(root);
-  const base = new Cutouts();
-  base.add(cylinder(.131, .134, .011, 48), 0x744b35, 0, TABLE + .0055, 0);
-  base.add(cylinder(.123, .132, .044, 48), 0x855437, 0, TABLE + .033, 0);
-  base.add(cylinder(.109, .125, .015, 48), 0x986842, 0, TABLE + .0625, 0);
-  base.add(cylinder(.124, .125, .003, 48), 0xc99758, 0, TABLE + .050, 0);
-  base.finish(root);
-  const plaque = ink(512, 128, (c) => {
-    c.fillStyle = '#ac784e'; c.fillRect(0, 0, 512, 128);
-    const rng = seed(99);
-    for (let i = 0; i < 150; i++) {
-      c.fillStyle = i % 2 ? '#85543525' : '#f1bb7729';
-      c.fillRect(rng() * 512, rng() * 128, 12 + rng() * 150, 1 + rng() * 2.4);
-    }
-    c.strokeStyle = '#673d27'; c.lineWidth = 3; c.strokeRect(7, 7, 498, 114);
-    c.strokeStyle = '#e0a773'; c.lineWidth = 2; c.strokeRect(12, 12, 488, 104);
+  pedestal(root);
+}
+
+function pedestal(root: T.Group) {
+  // Measured in desk metres. The spherical socket receives the lower 12% of the glass diameter.
+  const lipY = BASE + .036;
+  const socket = (height: number) => Math.sqrt(Math.max(0, RADIUS ** 2 - (height - BASE - RADIUS) ** 2));
+  const inner = socket(lipY) + .002;
+  const profile = [[0, .003], [.124, .003], [.130, .004], [.134, .008], [.134, .014], [.132, .018],
+    [.127, .021], [.124, .026], [.125, .033], [.126, .056], [.125, .062], [.121, .067],
+    [.114, .071], [.108, .078], [.105, .086], [.105, .095], [.104, .101], [.102, .105],
+    [inner, lipY], ...Array.from({ length: 10 }, (_, i) => {
+      const y = lipY - (i + 1) * .0036;
+      return [socket(y) + .002 * (1 - (i + 1) / 10), y];
+    }), [0, BASE]];
+  const profileGeometry = new T.LatheGeometry(profile.map(([r, y]) => new T.Vector2(r, y)), 128);
+  // The lathe's default V uses profile arc length; height-based V prevents stretches at the moulding.
+  const uv = profileGeometry.attributes.uv, pos = profileGeometry.attributes.position;
+  for (let i = 0; i < uv.count; i++) uv.setY(i, pos.getY(i) / .106);
+  const base = part(root, profileGeometry, walnut(), 0, TABLE + .003, 0);
+  base.name = 'walnut-pedestal';
+  const brass = new T.MeshStandardMaterial({ color: 0xc49956, metalness: .77, roughness: .29 });
+  part(root, new T.TorusGeometry(.105, .0013, 10, 128).rotateX(-Math.PI / 2), brass, 0, TABLE + .097, 0);
+
+  const engraving = (c: CanvasRenderingContext2D, color: string) => {
+    c.strokeStyle = color; c.lineWidth = 3; c.beginPath(); c.roundRect(11, 12, 490, 104, 13); c.stroke();
     c.font = 'bold 53px Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillStyle = '#e5aa71'; c.fillText('Die Schneekugel', 256, 69);
-    c.fillStyle = '#472719'; c.fillText('Die Schneekugel', 256, 66);
+    c.fillStyle = color; c.fillText('Die Schneekugel', 256, 65);
+    for (const x of [25, 487]) {
+      c.beginPath(); c.arc(x, 64, 5, 0, Math.PI * 2); c.fill();
+    }
+  };
+  const plaque = ink(512, 128, (c) => {
+    c.fillStyle = '#d7ad6e'; c.fillRect(0, 0, 512, 128);
+    const rng = seed(99);
+    for (let i = 0; i < 420; i++) {
+      c.fillStyle = i % 2 ? '#744a2226' : '#fcdc9a30';
+      c.fillRect(rng() * 512, rng() * 128, 12 + rng() * 150, .4 + rng());
+    }
+    engraving(c, '#533819');
   });
-  const title = part(root, new T.PlaneGeometry(.167, .042), new T.MeshStandardMaterial({ map: plaque, roughness: .87 }),
-    0, TABLE + .033, .132);
-  title.rotation.x = -.20;
+  const relief = ink(512, 128, (c) => {
+    c.fillStyle = '#bbbbbb'; c.fillRect(0, 0, 512, 128); engraving(c, '#414141');
+  });
+  relief.colorSpace = T.NoColorSpace;
+  const arc = 1.10;
+  const title = part(root, new T.CylinderGeometry(.127, .126, .031, 48, 1, true, -arc / 2, arc),
+    new T.MeshStandardMaterial({ map: plaque, bumpMap: relief, bumpScale: .0018, metalness: .63, roughness: .36 }),
+    0, TABLE + .049, .0013);
+  title.name = 'engraved-title';
 }
 
 function props(root: T.Group) {
