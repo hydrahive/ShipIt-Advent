@@ -80,7 +80,7 @@ export function createFinish(ctx: Ctx) {
         // Nullzentriertes Dither nach den Blur-Taps: löst Farbstufen im Himmel auf.
         if (blur > 0.0) c.rgb += grain * (.0034 * blur) * sqrt(clamp(c.rgb, 0.0, 1.0));
         if (grainStrength > 0.0) {
-          float cssGrain = hash(floor(gl_FragCoord.xy / (1.65 * pixelRatio)) + vec2(frame * 19.0, frame * 37.0)) - .5;
+          float cssGrain = hash(floor(gl_FragCoord.xy / (2.15 * pixelRatio)) + vec2(frame * 19.0, frame * 37.0)) - .5;
           float mid = smoothstep(.015,.26,x) * (1.0 - smoothstep(.45,1.0,x));
           c.rgb = max(vec3(0.0), c.rgb + cssGrain * grainStrength * mid);
         }
@@ -129,7 +129,7 @@ export function createFinish(ctx: Ctx) {
         if (candidate instanceof PointLight) fire = candidate;
       }
       u.film.value = Number(ctx.features.filmlook);
-      u.grainStrength.value = ctx.features.filmlook ? (ctx.quality.level === 'high' ? .027 : .021) : 0;
+      u.grainStrength.value = ctx.features.filmlook ? (ctx.quality.level === 'high' ? .042 : .036) : 0;
       u.pixelRatio.value = ctx.renderer.getPixelRatio();
       if (flying) flightStart ??= t;
       const flightAge = t - (flightStart ?? t);

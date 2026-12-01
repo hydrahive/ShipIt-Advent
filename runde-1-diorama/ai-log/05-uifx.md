@@ -264,3 +264,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Dorf, Kuppelblick und Finale für A/B aufnehmen; Letterbox im manuellen Takt korrekt fortschreiben.
 - **Ergebnis:** Shader-Zeit folgt jetzt auch Schritten ohne GPU-Draw; kein zusätzlicher Pass. R9-Option --film liefert drei Vergleichsansichten und prüft das Verschwinden der Balken.
 - **Belege:** tests/tools/r9-shots.mjs; src/fx/{index,post,finish}.ts
+
+### 036 · 2026-12-01 18:06 CET · P4: Korn nach 200-%-Sichtprüfung moderat verstärkt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; GPT-4o
+- **Prompt/Auftrag:** Das initiale Korn im vergrößerten Ausschnitt beurteilen.
+- **Ergebnis:** GPT-4o: „In beiden Bildern sind keine klaren Anzeichen für ein feines Filmkorn oder eine Punktstruktur zu erkennen, die über die Textur der Spielwelt hinausgeht.“ Danach 2,15 CSS-Pixel und linear .036/.042 statt .021/.027; Schwarz weiterhin ausgenommen.
+- **Belege:** _work/fx/p4/korn-200prozent.png; src/fx/finish.ts
