@@ -385,3 +385,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 070: Touch-Steuerung
 - **Ergebnis:** Wenn die Hütte aus ist, bedient Ziehen die bestehende Parallaxe; Start/Schütteln bleiben native Buttons. Die Hütte nutzt unverändert ihre eigenen Pointer-Gesten. Nur der Spielcanvas sperrt native Gesten, kein globales Zoomverbot.
 - **Belege:** npm run build grün; Browserprüfung folgt.
+
+### 056 · 2026-12-01 21:24 CET · Playwright-Geräteprobe ohne Tastatur
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 070: Touch-Steuerung
+- **Ergebnis:** Drei Gerätekontexte, echte Touch-Events, Mehrfingerbetrieb, Abbruch, Schreibtisch/Hütte und beide Spielmodi. Screenshots ohne Änderung an der Produktionsszene.
+- **Belege:** node --check grün; Browserlauf unter gemeinsamer Sperre.
