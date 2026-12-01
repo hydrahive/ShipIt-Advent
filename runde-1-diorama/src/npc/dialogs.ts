@@ -17,3 +17,21 @@ export const snowman = [
   ['Was knirscht beim Gehen, aber hat keine Zähne?', 'Der Schnee. Der kann sogar ohne Mund erzählen.'],
   ['Mein Lieblingssport? Stillstehen.', 'Heute habe ich schon zweimal gewonnen.'],
 ];
+
+export const carrot = {
+  title: 'Karottennase', pickup: 'Karotte aufheben',
+  children: [
+    { name: 'Mina', offer: ['Unser Schneemann braucht noch eine Nase!', 'Am Teich hinter der Werkstatt liegt eine Karotte. Holst du sie?'],
+      waiting: ['Schau am Rand des Teichs nach.', 'Orange kann sich im Schnee nicht besonders gut verstecken.'],
+      returning: ['Da ist sie ja! Gib sie dem Schneemann.', 'Er hält schon ganz still.'],
+      done: ['Jetzt kann er den Winter riechen!', 'Danke, Nikolaus.'] },
+    { name: 'Fiete', offer: ['Der Schneemann hat schon einen Namen. Frostbert!', 'Nur seine Nase fehlt. Such die Karotte am Teich!'],
+      waiting: ['Ich glaube, sie liegt auf der Dorfseite vom Teich.', 'Wenn sie dich zuerst findet, sag ihr einen Gruß!'],
+      returning: ['Du hast Frostberts Nase gefunden!', 'Sprich mit ihm, dann kannst du sie anstecken.'],
+      done: ['Frostbert steht die Karotte richtig gut.', 'Jetzt fehlt nur noch ein Schal für seine Nase.'] },
+  ],
+  received: ['Oh, die passt wie angegossen!', 'Jetzt rieche ich sogar, wenn jemand Schneeflocken backt.'],
+  pickupToast: 'Karotte gefunden! Bring sie zum Schneemann.',
+  doneToast: 'Karottennase fertig: Frostbert kann wieder schnuppern!',
+  handsFull: 'Bring erst weg, was du gerade trägst.',
+};

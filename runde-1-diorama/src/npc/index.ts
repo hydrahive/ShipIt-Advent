@@ -2,7 +2,9 @@ import { Vector3 } from 'three';
 import type { Ctx, System } from '../core/types';
 import { buildCharacter } from '../world';
 import { createBehavior } from './behavior';
-import { baker, elf, snowman } from './dialogs';
+import { baker, carrot, elf, snowman } from './dialogs';
+import { createErrand } from './errands';
+import { carrotProp, snowmanNose } from './props';
 import { bindQuestList } from './quest-list';
 
 type Kind = Parameters<typeof buildCharacter>[0];
@@ -20,7 +22,7 @@ interface Actor {
 export function createNpcs(ctx: Ctx, anchors: Record<string, Vector3>): System {
   const { state, player, layout, events, interact, hud } = ctx;
   const data = state.data;
-  bindQuestList(ctx, { presents: '5 Geschenke verteilen' });
+  bindQuestList(ctx, { presents: '5 Geschenke verteilen', carrot: carrot.title });
   const outside = () => state.current === 'village';
   const inside = (room: Room) => state.current === 'interior' && data.currentHouse === room;
   const exteriorAnchor = (id: string, fallback: Vector3) => (anchors[id]?.y >= 0 ? anchors[id] : fallback).clone();
@@ -31,6 +33,18 @@ export function createNpcs(ctx: Ctx, anchors: Record<string, Vector3>): System {
     const door = anchors[`door:${room}`] ?? center.addScaledVector(normal, 4.2);
     return door.clone().addScaledVector(normal, forward).addScaledVector(new Vector3(-normal.z, 0, normal.x), sideways);
   }
+  const extras = ctx.features.npcs && ctx.features.extraNpcs;
+  const snowSpot = exteriorAnchor('npc:snowman', new Vector3(layout.SNOWMAN.x, 0, layout.SNOWMAN.z));
+  const carrotSpot = exteriorAnchor('carrot:pond', new Vector3(layout.POND.x + layout.POND.radius + .8, 0, layout.POND.z - 1.2));
+  const carrotItem = carrotProp(.69, true);
+  const carrotQuest = extras ? createErrand(ctx, anchors, { ...carrot, id: 'carrot', key: 'carrot:pond',
+    spot: carrotSpot, item: carrotItem, available: outside }) : null;
+  if (carrotQuest) {
+    carrotItem.children.forEach((part) => { part.position.y += .23; });
+    carrotItem.rotation.y = Math.PI / 4;
+    ctx.villageRoot.add(carrotItem);
+  }
+  let setNose: ((show: boolean) => void) | undefined;
   let joke = 0;
   const cast: Actor[] = [
     { id: 'elf', name: 'Elf-Vorarbeiter', kind: 'elf', spot: exteriorAnchor('npc:foreman', doorway('workshop', -2.35, 1.15)), lines: () => {
@@ -38,10 +52,25 @@ export function createNpcs(ctx: Ctx, anchors: Record<string, Vector3>): System {
       if (data.presents === data.presentsTotal) return elf.done;
       return data.flags.presents ? elf.active(data.presentsTotal - data.presents) : elf.offer;
     } },
-    { id: 'snowman', name: 'Schneemann', kind: 'snowman', spot: exteriorAnchor('npc:snowman', new Vector3(layout.SNOWMAN.x, 0, layout.SNOWMAN.z)),
-      lines: () => snowman[joke++ % snowman.length] },
+    { id: 'snowman', name: 'Schneemann', kind: 'snowman', spot: snowSpot,
+      lines: () => {
+        if (carrotQuest?.deliver(snowSpot)) { setNose?.(true); return carrot.received; }
+        return snowman[joke++ % snowman.length];
+      } },
     { id: 'baker', name: 'Bäckerin', kind: 'baker', spot: doorway('bakery', 2.7, 1.1), lines: () => baker.doorstep },
   ];
+  if (carrotQuest) carrot.children.forEach((child, i) => {
+    const sign = i === 0 ? -1 : 1;
+    const spot = snowSpot.clone().add(new Vector3(sign * 1.6, 0, 1.2));
+    cast.push({ id: `child-${i + 1}`, kind: 'child', name: child.name, spot,
+      waypoints: [spot.clone().add(new Vector3(sign * .9, 0, .8)), spot.clone().add(new Vector3(sign * .65, 0, -.75)), spot],
+      lines() {
+        const lines = child[carrotQuest.phase];
+        carrotQuest.start();
+        return lines;
+      },
+    });
+  });
   let dialog: { id: string; spot: Vector3; expires: number } | null = null;
   function closeDialog() {
     if (!dialog) return;
@@ -60,6 +89,7 @@ export function createNpcs(ctx: Ctx, anchors: Record<string, Vector3>): System {
     const key = `npc:${id}`;
     anchors[key] = spot;
     const character = buildCharacter(kind);
+    if (kind === 'snowman' && carrotQuest) { setNose = snowmanNose(character); setNose(false); }
     (room ? ctx.interiorsRoot : ctx.villageRoot).add(character.root);
     const behavior = createBehavior(character, spot, waypoints);
     const enabled = () => room ? inside(room) : outside();
@@ -73,7 +103,10 @@ export function createNpcs(ctx: Ctx, anchors: Record<string, Vector3>): System {
   }) : [];
   events.on('state:change', ({ to }) => {
     closeDialog();
-    if (to === 'desk') { joke = 0; for (const actor of actors) actor.behavior.reset(); }
+    if (to === 'desk') {
+      joke = 0; setNose?.(false);
+      for (const actor of actors) actor.behavior.reset();
+    }
   });
   return {
     update(dt, t) {

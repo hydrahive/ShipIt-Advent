@@ -15,3 +15,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** 020: cast aus presents.ts verschieben
 - **Ergebnis:** Dialoge, Blickkontakt und Wegpunkt-Verhalten liegen in src/npc. Elf startet die Quest per dialog:open; quest:update speist die gemeinsame Liste. Geschenke benötigen keinen Gegenstands-Slot.
 - **Belege:** npm run typecheck grün; src/npc/index.ts, behavior.ts, dialogs.ts, quest-list.ts; src/gameplay/presents.ts
+
+### 003 · 2026-12-01 02:02 CET · Frostberts Karottennase
+- **Agent/Rolle:** schneekugel-npc / NPC-Narrative
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 020: Kinder, Schneemann und spielbare Karottenquest
+- **Ergebnis:** Mina und Fiete patrouillieren bei Frostbert. Die Karotte liegt am dorfnahen Teichufer; Frostbert bekommt die Nase bei der Abgabe. Welt-Nasensteuerung ist optional, lokale Karotte als Fallback.
+- **Belege:** npm run typecheck grün; src/npc/{index,errands,props,dialogs}.ts
