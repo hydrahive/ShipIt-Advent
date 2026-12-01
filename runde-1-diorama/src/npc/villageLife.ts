@@ -5,6 +5,7 @@ import { attachWorldModel, type WorldModel } from '../world/models';
 import { bindFigureMotion } from '../world/figure-motion';
 import { box, Cutouts, cylinder } from '../world/craft';
 import { buildCharacter } from '../world/character';
+import { lifeMiniature } from './lifeMiniature';
 import { createBehavior } from './behavior';
 
 type Kind = 'walker' | 'roe' | 'reindeer' | 'carriage' | 'sledder';
@@ -105,11 +106,27 @@ export function createVillageLife(ctx: Ctx) {
       };
     });
   }
+  const distant = lifeMiniature(actors.length);
+  const visibleFromDesk = actors.filter(a=>a.mini && a.kind==='walker');
+  visibleFromDesk.forEach(({tint},i)=>distant.mesh.setColorAt(i,new T.Color(tint)));
+  distant.mesh.count=visibleFromDesk.length;
+  root.add(distant.mesh);
+  const proxyPose=new T.Object3D();
   return {
     actors, root, detail,
+    setDistant(far: boolean) { detail.visible=!far; distant.mesh.visible=far; },
     update(dt: number,t: number) {
       if (!villageRoot.visible || state.current==='pause') return;
       for(const a of actors) a.update(dt,t);
+      if (distant.mesh.visible) {
+        distant.clock.value=t;
+        visibleFromDesk.forEach(({root:o},i)=>{
+          proxyPose.position.copy(o.position); proxyPose.quaternion.copy(o.quaternion);
+          proxyPose.scale.setScalar(1.38); // Beine bleiben im verkleinerten Kugelbild unterscheidbar.
+          proxyPose.updateMatrix(); distant.mesh.setMatrixAt(i,proxyPose.matrix);
+        });
+        distant.mesh.instanceMatrix.needsUpdate=true;
+      }
     },
     debug() {
       return actors.map(({kind,root:o})=>({id:o.name,kind,position:o.getWorldPosition(mutable).toArray()}));

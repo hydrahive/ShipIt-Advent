@@ -140,8 +140,8 @@ export function createApp(parent: HTMLElement) {
   events.on('state:change', ({ to, from }) => {
     if (to === 'desk' || to === 'flyout') deskLook();
     if (to === 'village' || to === 'interior' || to === 'sleigh' || to === 'finale') villageLook();
-    if (to === 'desk') miniDetail(false);
-    if (to === 'village' || to === 'interior' || to === 'sleigh' || to === 'finale') miniDetail(true);
+    if (to === 'desk') { miniDetail(false); life.setDistant(true); }
+    if (to === 'village' || to === 'interior' || to === 'sleigh' || to === 'finale') { miniDetail(true); life.setDistant(false); }
     const location = to === 'pause' ? from : to;
     const inside = location === 'interior';
     interiorsRoot.visible = inside; pivot.visible = villageRoot.visible = !inside; deskRoot.visible = !inside && FEATURES.desk;
@@ -177,6 +177,7 @@ export function createApp(parent: HTMLElement) {
     if (state.current === 'flyin' || state.current === 'flyout') {
       const d = camera.position.distanceTo(globeCenter);
       miniDetail(d < layout.GLOBE_RADIUS * 1.6);
+      life.setDistant(d >= layout.GLOBE_RADIUS * 2.5);
       // weiche Lichtüberblendung Schreibtisch → Dorf zwischen 2,5 R und 0,8 R Kameraabstand (Lead #033)
       const k = Math.min(1, Math.max(0, (layout.GLOBE_RADIUS * 2.5 - d) / (layout.GLOBE_RADIUS * 1.7)));
       hemi.intensity = 1.8 * (1 - k); light.intensity = 2.4 * (1 - k);

@@ -584,3 +584,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 048 Schritt 2, ein Points-Batch für alle chimney:-Anker
 - **Ergebnis:** Sanft driftender graublauer Rauch, bereits am Schreibtisch aktiv. Erweiterungsring braucht nur weitere chimney:-Anker, keine separate Emitter-Logik.
 - **Belege:** src/fx/{ambient,motes}.ts
+
+### 085 · 2026-12-01 14:23 CET · Realismus: Animierte Schreibtisch-Fernstufe
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js GLSL
+- **Prompt/Auftrag:** 048 Schritt 3
+- **Ergebnis:** Acht laufende Bewohner als farbige Instanzen mit Beinschwung, Wechsel auf Detailmodelle unter 2,5 Kugelradien. Spieler-, NPC- und Questlogik bleiben unberührt.
+- **Belege:** src/npc/lifeMiniature.ts und src/core/app.ts
