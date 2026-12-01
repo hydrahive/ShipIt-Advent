@@ -22,6 +22,7 @@ Build 10,5 MB, höchstens 178 Draw Calls auf Mittel (Grenze 300). Beleg: `_work/
 | T2 < 40 MB, relativ | ✅ | dist 10,5 MB, läuft unter `/ShipIt-Advent/runde-1/` |
 | T3 < 10 s, 0 Fehler | ✅ | e2e: erster Frame ca. 3 s (SwiftShader), 0 Fehler |
 | T4 Qualitätsregler | ✅ | fx.mjs misst jede Station auf Niedrig, Mittel und Hoch (Pixelratio, Schatten, Post, MSAA) |
+| T2' 60 FPS Mittel | ✅ | ca. 170 FPS (RTX 5060 Ti, `fps-gpu.mjs`) |
 | T5 < 300 Draw Calls | ✅ | höchstens 178 (Schneewirbel, Mittel) |
 | S1–S4 Schreibtisch, Kugel, UI, Schütteln | ✅ | e2e, fx (Schneewirbel und Absetzen), audio |
 | U1/U2 Einflug, Landung | ✅ | e2e, audio-ingame (Lowpass) |
@@ -42,7 +43,7 @@ Build 10,5 MB, höchstens 178 Draw Calls auf Mittel (Grenze 300). Beleg: `_work/
 | L1 README, CREDITS | ✅ | `README.md`, `CREDITS.md` (54 Assets) |
 | L2 Deploy-Link | ✅ | GitHub Pages |
 | L3 Screenshots und Trailer | ✅ v1 | `media/`: 3 Screenshots 1920×1080, `trailer.mp4` 60 s 1080p/30 fps mit Musik (14,5 MB); Neuaufnahme nach dem Freeze mit `tests/tools/media-capture.mjs` |
-| L4 KI-Nachweis | 🟡 | `ai-log/*.md`, `AI_PROCESS.md` ✅, `media/POST.md` folgt mit L3 |
+| L4 KI-Nachweis | ✅ | `ai-log/*.md`, `AI_PROCESS.md`, Discord-Post-Entwurf `media/POST.md` |
 | L5 End-to-End | ✅ | `tests/e2e.mjs` + Protokolle |
 
 ## R9 – Realismus ehrlich
@@ -70,7 +71,7 @@ Jede Etappe ist zusätzlich mit einem **Paarvergleich mit vertauschten Seiten** 
 | F6 | Weiter recherchieren und fixen | ✅ Dossier B, Realismus-Etappen 032a–c, 038–042 |
 
 ## Offene Punkte
-- **60 FPS auf „Mittel“** lassen sich headless (SwiftShader, ca. 8 FPS) nicht messen. Bitte auf echter Hardware prüfen
-  (Testseite oder Pages-Link, Chrome und Firefox). Wenn es ruckelt, ist der erste Hebel ein Wechsel auf Niedrig oder MSAA aus.
-- Discord-Post `media/POST.md`. Trailer v1: Das Finale (11 s) ist aus 720p/10 Bildern pro Sekunde hochskaliert (Vulkan-Renderfehler), beim Neuschnitt verbessern.
+- **60 FPS auf „Mittel“:** auf der lokalen NVIDIA RTX 5060 Ti (ANGLE/Vulkan, 1920×1080) gemessen mit `tests/tools/fps-gpu.mjs`: Mittel ca. 170 FPS, Hoch ca. 150, Niedrig ca. 208 (`_work/qa/fps-gpu/fps-final.log`). Schwächere Geräte (Laptop mit integrierter Grafik) noch ungetestet. Bitte kurz selbst prüfen.
+- **GPU-only-Konsolenfehler:** 2× Depth-Shader-Linkfehler nur auf echter GPU, Auftrag 044 läuft.
+- Trailer v1: Das Finale (11 s) ist aus 720p/10 Bildern pro Sekunde hochskaliert (Vulkan-Renderfehler), beim Neuschnitt verbessern.
 - Frage an den Auftraggeber: Dürfen die Screenshots aus `Screenshots/` veröffentlicht werden? (teilmaskierte Admin-IP)
