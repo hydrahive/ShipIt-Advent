@@ -45,7 +45,8 @@ try {
   const above = (y) => wait((y) => {
     const s = window.__SHIPIT__.snapshot(); return s.position[1] - s.ground > y;
   }, y);
-  const landed = () => wait(() => document.querySelector('#prompt').textContent.trim().endsWith('Schlitten verlassen'));
+  // Lead #050: Ausgleiten bis zum Aufsetzen dauert unter SwiftShader (~8 FPS, dt-Deckel .05) real bis ~30 s.
+  const landed = () => page.waitForFunction(() => document.querySelector('#prompt').textContent.trim().endsWith('Schlitten verlassen'), null, { timeout: 60000 });
   const press = (key) => page.keyboard.press(key);
   async function hold(key, run) {
     await page.keyboard.down(key);
@@ -89,18 +90,20 @@ try {
 
   // Capture flare and final contact as the game frames advance, not after a timed sleep.
   // S only regulates speed: neither vertical-assist key is used for this landing.
+  // .catch: Schlägt die Landung fehl, soll ihr Fehler erscheinen, nicht „Target closed“ dieser Hintergrund-Messung.
   const landingTrace = page.evaluate(() => new Promise(resolve => {
     const trail = [];
     const frame = () => {
       const s = window.__SHIPIT__.snapshot();
       trail.push({ height: s.position[1] - s.ground, pitch: s.pitch, position: s.position });
-      if (trail.length >= 600 || document.querySelector('#prompt').textContent.trim().endsWith('Schlitten verlassen')) resolve(trail);
+      if (trail.length >= 1800 || document.querySelector('#prompt').textContent.trim().endsWith('Schlitten verlassen')) resolve(trail);
       else requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
-  }));
+  })).catch(error => ({ error }));
   await hold('s', landed);
   const frames = await landingTrace;
+  if (!Array.isArray(frames)) throw frames.error;
   const touchdown = await snapshot();
   const low = frames.filter(({ height }) => height > .07 && height < .30);
   assert.ok(low.length >= 4, 'Flare muss die letzten Dezimeter über mehrere Frames ausgleiten');

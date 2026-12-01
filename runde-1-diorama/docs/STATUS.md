@@ -20,7 +20,7 @@ Build 10,5 MB, höchstens 178 Draw Calls auf Mittel (Grenze 300). Beleg: `_work/
 |---|---|---|
 | T1 Build/Typen | ✅ | `npm run build` (inkl. `tsc --noEmit`) |
 | T2 < 40 MB, relativ | ✅ | dist 10,5 MB, läuft unter `/ShipIt-Advent/runde-1/` |
-| T3 < 10 s, 0 Fehler | ✅ | e2e: erster Frame ca. 3 s (SwiftShader), 0 Fehler |
+| T3 < 10 s, 0 Fehler | ✅ | e2e: erster Frame ca. 3 s (SwiftShader); `fps-gpu.mjs` auf NVIDIA: 0 Konsolenfehler |
 | T4 Qualitätsregler | ✅ | fx.mjs misst jede Station auf Niedrig, Mittel und Hoch (Pixelratio, Schatten, Post, MSAA) |
 | T2' 60 FPS Mittel | ✅ | ca. 170 FPS (RTX 5060 Ti, `fps-gpu.mjs`) |
 | T5 < 300 Draw Calls | ✅ | höchstens 178 (Schneewirbel, Mittel) |
@@ -72,6 +72,6 @@ Jede Etappe ist zusätzlich mit einem **Paarvergleich mit vertauschten Seiten** 
 
 ## Offene Punkte
 - **60 FPS auf „Mittel“:** auf der lokalen NVIDIA RTX 5060 Ti (ANGLE/Vulkan, 1920×1080) gemessen mit `tests/tools/fps-gpu.mjs`: Mittel ca. 170 FPS, Hoch ca. 150, Niedrig ca. 208 (`_work/qa/fps-gpu/fps-final.log`). Schwächere Geräte (Laptop mit integrierter Grafik) noch ungetestet. Bitte kurz selbst prüfen.
-- **GPU-only-Konsolenfehler:** 2× Depth-Shader-Linkfehler nur auf echter GPU, Auftrag 044 läuft.
+- ~~GPU-only-Konsolenfehler~~ ✅ behoben (`f476817`): 0 Linkfehler auf RTX 5060 Ti/Vulkan, Glas-Reflexionen unverändert.
 - Trailer v1: Das Finale (11 s) ist aus 720p/10 Bildern pro Sekunde hochskaliert (Vulkan-Renderfehler), beim Neuschnitt verbessern.
 - Frage an den Auftraggeber: Dürfen die Screenshots aus `Screenshots/` veröffentlicht werden? (teilmaskierte Admin-IP)

@@ -911,3 +911,34 @@ Format und Regeln: `ai-log/README.md`.
   - Echte Nutzer laufen über D3D11 bzw. Metal. Headless Linux mit Vulkan ist ein Sonderfall.
   - Trotzdem kein Abschalten der Baumschatten als Notlösung. Erst Repro, dann ein gezielter Workaround.
   - Ist bis zum Freeze nichts belegt, kommt es als bekanntes Problem mit Einordnung in STATUS.
+
+### 050 · 2026-12-01 07:22 CET · GPU-Linkfehler behoben (T3 ✅), Glas-Regression des Workarounds korrigiert, sleigh-Test stabilisiert
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, Playwright mit ANGLE/Vulkan (RTX 5060 Ti), PIL, analyze_image (openai/gpt-4o)
+- **Prompt/Auftrag:** Rückmeldung 3e073cc9 (engine 044b): „Loop erkannt“, Branch und Logs geprüft
+- **Ergebnis:**
+  - Stand von engine:
+    - `12c59f2`: Shader-Quellen gesichert
+    - `8b79f25`: Minimal-Repro. Reines Three.js linkt auf Vulkan und SwiftShader **fehlerfrei**, der Fehler hängt also vom Spielzustand ab.
+    - uncommitteter Ansatz in `app.ts`: PMREM-Umgebung erst **nach** dem ersten Schattenpass anhängen
+    - Läufe: `pmrem-order.log` und `nachher.log` mit 0 LINKFAIL. Andere Ansätze (Index-Buffer, Prime, Native-Depth) behoben den Fehler nicht.
+  - **Lead-Prüfung des Ansatzes:**
+    - Paarvergleich auf `kugel-nah`: gpt-4o „Glasreflexionen in B fast verloren“
+    - Ursache: `globe.ts:46` und `globeInterior.ts:11` lesen `scene.environment` beim Aufbau (`app.ts:91`). Das war dort jetzt `null`.
+    - Messung Kugelbereich: Glanz > 230 von 1,47 % auf **0,54 %**
+  - **Lead-Korrektur:** Umgebung früh erzeugen, für `buildGlobe` kurz setzen, danach lösen, nach dem ersten Schattenpass wieder anhängen. Ergebnis:
+    - 0 LINKFAIL
+    - Glanz 1,49 % (gleich main)
+    - Bilddifferenz zu main ≤ 1,3 Graustufen (Nikolaus 2,1, eine andere Pose)
+    - Commit `eed43d1`
+  - Merge `f476817`
+  - `fps-gpu` auf main: 0 LINKFAIL, 0 Konsolenfehler, Mittel 168/173/170 FPS
+  - Integration auf main:
+    - e2e, npc, gameplay-m2, fx und audio ✅
+    - **sleigh ❌ auch bei Last 7**: Das Ausgleiten bis zum Aufsetzen dauert unter SwiftShader länger als 15 s. Die parallele Spur-Messung (`landingTrace`) verdeckte dann den echten Timeout als „Target closed“.
+    - → `landed` auf 60 s, Spur auf 1800 Frames, `landingTrace` mit `.catch`. Danach 2/2 Läufe grün. Liegengebliebenen Vite auf 18264 per PID beendet.
+  - gameplay-m2 auf dem Branch zweimal rot unter Last, mit frischem Build bei Last 5 und auf main grün → kein Code-Fehler
+- **Belege:** `_work/qa/fps-gpu/main-050.log`, `044b/`, `_work/r9/044b-{nachher,envfix,main}/`, `_work/qa/m050-main/`
+- **Entscheidung/Notiz:**
+  - Den Workaround erst nach dem Paarvergleich gemergt. Ohne Lead-Prüfung wäre eine sichtbare Glas-Regression auf main gelandet.
+  - Lehre: Auch Fixes für Konsolenfehler brauchen einen optischen Vorher/Nachher-Vergleich.
