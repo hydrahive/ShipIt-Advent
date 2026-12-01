@@ -813,3 +813,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 055b · Hütte Material R3
 - **Ergebnis:** Weiche Faltenbahnen mit Textilrelief im vorhandenen Schatten-/Textilbatch, neben dem Fensterbereich. Fensterdatei und Trefferobjekt unverändert.
 - **Belege:** src/world/cabin und/oder src/world/desk.ts
+
+### 118 · 2026-12-01 18:01 CET · R3 Material: Bild- und Technikprobe dokumentieren
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, GPT-4o, Claude Sonnet 4.5
+- **Prompt/Auftrag:** 055b · acht Material-Schritte
+- **Ergebnis:** Build grün. Totale 233 Calls, Kamin 123, Fenster 47, Kamin aus 118. Cabin Exit 0 bei Last 11,13. Weitere Suiten sowie FPS wegen Last nicht gestartet. GPT-4o bevorzugt neu in beiden Reihenfolgen, Sonnet jeweils links und damit unentschieden. Vergleich mit Kritik-R2 enthält auch Unterschiede zwischen den Basen; kein isolierter Lichtvergleich.
+- **Belege:** _work/huette-r3/material/{endstand,nah,bewertung.md,screenshots.log,cabin.log}
