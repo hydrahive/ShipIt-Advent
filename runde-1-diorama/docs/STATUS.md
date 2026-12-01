@@ -1,6 +1,6 @@
 # Status „Die Schneekugel“
 
-Stand: 2026-12-01 01:15 CET · Phase: **M0 abgeschlossen** (Tag `r1-m0`) · Restzeit bis Abgabe: ~46,5 h (bis MVP: ~36,5 h)
+Stand: 2026-12-01 01:20 CET · Phase: **M0 abgeschlossen** (Tag `r1-m0`) · Restzeit bis Abgabe: ~46,5 h (bis MVP: ~36,5 h)
 
 | Meilenstein | Termin | Status |
 |---|---|---|
@@ -11,9 +11,10 @@ Stand: 2026-12-01 01:15 CET · Phase: **M0 abgeschlossen** (Tag `r1-m0`) · Rest
 | Abgabe | Mi 02.12. 23:59 | – |
 
 ## Offene Blocker
-1. ~~GitHub-Token~~ → Vorschau über HydraHive-Testseite (Port 18104). Öffentlicher Link für die Discord-Abgabe: später klären.
+1. ~~GitHub-Token / öffentlicher Link~~ → gelöst: Repo https://github.com/hydrahive/ShipIt-Advent, Deploy über GitHub Pages (ab M1). Vorschau zusätzlich auf der HydraHive-Testseite (Port 18104).
 2. Gegentest auf echter Hardware/Firefox/Safari durch den Auftraggeber (60-FPS-Kriterium).
 
 ## Offene Fragen an den Auftraggeber
 - Freigabe des Plans → Start M1 (Graybox-Durchstich) und Anlegen der Spezialisten.
-- Soll das Repo auf das lokale Gitea gepusht werden (Zugang vorhanden, Benutzer `hydrahive`)? Öffentlich oder privat?
+- ~~Gitea-Push?~~ → erledigt durch GitHub-Repo `hydrahive/ShipIt-Advent`.
+- Die alte lokale Kopie `shipitadvent/` ist jetzt doppelt (identischer Stand). Darf sie gelöscht werden?

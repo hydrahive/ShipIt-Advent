@@ -4,6 +4,10 @@ Meilensteine und Releases aller Runden, neueste oben. Jeder Eintrag hat einen Gi
 
 ## Runde 1 – Die Schneekugel
 
+### [unreleased] – 2026-12-01 · Veröffentlicht auf GitHub
+- Repo öffentlich unter https://github.com/hydrahive/ShipIt-Advent, Vorlagen nach `.github/`
+- Abläufe 02 (Remote/Push-Regeln) und 07 (GitHub Pages als Deploy-Weg) ergänzt
+
 ### [r1-m0] – 2026-12-01 · Eingang, Werkzeuge, Repo, Abläufe
 - Auftrag und Infografik wörtlich notiert (`runde-1-diorama/docs/AUFTRAG.md`)
 - 36 Abnahme-Punkte mit IDs (`runde-1-diorama/docs/ZIEL.md`), Meilensteinplan

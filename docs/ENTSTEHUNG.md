@@ -91,6 +91,15 @@ Vorher wurde ein Sicherungs-Bundle gezogen, und der Inhalt wurde per `diff -r` a
 der Befehlstext das Muster selbst enthielt. Der Zustand wurde danach geprüft: Bundle und Kopie waren vollständig.
 Die Regel „Server per PID beenden“ steht jetzt in [Ablauf 06](workflows/06-qa-und-testseite.md).
 
+### ~01:17 – GitHub-Repo
+Der Auftraggeber legt das öffentliche GitHub-Repo `hydrahive/ShipIt-Advent` an und bindet es im Workspace als
+`shipitgithub/` ein, jetzt mit Token. Damit ist der letzte Blocker weg: Der öffentliche Deploy-Link kommt über GitHub Pages.
+
+Der komplette lokale Stand wurde per `git pull` übernommen (identische Commit-Hashes, Historie unverändert) und nach
+GitHub gepusht. Vorher wurde die Historie nach Interna durchsucht (interne Adressen, Pfade, Tokens), denn sie ist
+ab jetzt öffentlich. Gefunden wurden nur unkritische Angaben (Hardware-Typ, lokaler Gitea-Hinweis ohne Zugangsdaten).
+Sie bleiben stehen, weil Umschreiben der Historie dem Grundsatz „nur anhängen“ widerspräche.
+
 ### Nächster Schritt
 Warten auf Freigabe des Plans, dann M1: Graybox-Durchstich (Vite-Projekt, Zustandsautomat Schreibtisch → Einflug → Dorf,
 Platzhalter für Häuser, Schlitten und NPCs) und Anlegen der Spezialisten.

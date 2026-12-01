@@ -1,5 +1,7 @@
 # ❄ Ship It Adventure – unsere Beiträge
 
+**Repo:** https://github.com/hydrahive/ShipIt-Advent
+
 Vier Wochen Advent, vier Aufgaben, ein KI-Wettbewerb auf Discord. Jeden Sonntag um 18:00 kommt eine neue Aufgabe.
 Dieses Repo enthält **alle unsere Beiträge** und die **vollständige Spur, wie sie entstanden sind**: jede Nachricht,
 jede Entscheidung, jeder Prompt, jedes erzeugte Asset mit Prüfsumme.
@@ -35,7 +37,7 @@ shipitadvent/
 │   ├── neue-runde.sh        ← Ordner für Runde 2–4 anlegen
 │   └── setup-repo.sh        ← Hooks + Commit-Vorlage aktivieren
 ├── .githooks/               ← commit-msg (Format, Agent/Modell-Trailer), pre-commit (Größe, Geheimnisse, Asset-Register)
-├── .gitea/                  ← Issue- und PR-Vorlagen
+├── .github/                 ← Issue- und PR-Vorlagen (später: Pages-Deploy-Workflow)
 └── runde-1-diorama/
     ├── docs/                ← AUFTRAG (wörtlich), ZIEL (Abnahme-IDs), WERKZEUGE, STATUS, Infografik
     ├── ai-log/              ← KI-Nachweis: ein Log pro Rolle + assets.jsonl + prompts/

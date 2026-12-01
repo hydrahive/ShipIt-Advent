@@ -50,3 +50,16 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
   - `CONTRIBUTING.md`, `CHANGELOG.md`
   - Git-Hooks und Commit-Vorlage, Skripte (`ailog.sh`, `setup-repo.sh`, `neue-runde.sh`, `credits.py`), Issue- und PR-Vorlagen
   - Tags `r1-m0`
+
+---
+
+## N4 · 2026-12-01 ~01:17 CET · Auftraggeber
+> nun gibt es shipit github
+
+### A4 · 2026-12-01 01:20 CET · Lead-Agent (Zusammenfassung)
+- Neue Arbeitskopie `shipitgithub/` mit Remote `https://github.com/hydrahive/ShipIt-Advent` gefunden.
+  Das Repo ist öffentlich und leer, der Token hat Admin-Recht.
+- Kompletten Stand aus `shipitadvent/` übernommen (alle 9 Commits und Tag `r1-m0`, identischer Hash `6d3a8d8`).
+- Vorlagen von `.gitea/` nach `.github/` verschoben, Remote- und Pages-Regeln in den Abläufen 02 und 07 ergänzt.
+- Vor dem Push geprüft, ob Interna im öffentlichen Repo landen. Siehe Lead-Log 009.
+- `main` und Tags nach GitHub gepusht.

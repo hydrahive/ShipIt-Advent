@@ -79,6 +79,9 @@ Danach prüfen, dass die Nummerierung der Einträge stimmt. Doppelte Nummern bek
 Tags sind annotiert (`git tag -a`) und enthalten eine Kurzbeschreibung und die erfüllten IDs.
 
 ## Remote
-Zurzeit gibt es kein Remote, das Repo liegt lokal im HydraHive-Workspace.
-Für ein Remote (Gitea/GitHub) entscheidet der Auftraggeber. Danach wird hier die Push-Regel ergänzt:
-Push nur von `main` und Tags, durch den Lead.
+- **origin:** https://github.com/hydrahive/ShipIt-Advent (öffentlich). Die Arbeitskopie im Workspace ist `shipitgithub/`.
+- Push **nur durch den Lead**, nur `main` und Tags (`git push origin main --follow-tags`), und nur nach bestandener Prüfung.
+- Spezialisten-Branches bleiben lokal. Sie werden gemergt, nicht gepusht.
+- **Kein Force-Push** auf `main`. Was öffentlich ist, bleibt in der Historie. Korrekturen sind neue Commits.
+- Weil das Repo öffentlich ist, kommen keine Zugangsdaten, internen Adressen oder privaten Daten in Commits.
+  Der pre-commit-Hook prüft auf Tokens, die Verantwortung liegt trotzdem beim Committer.

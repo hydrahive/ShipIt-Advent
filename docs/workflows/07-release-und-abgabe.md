@@ -25,9 +25,11 @@ Freiwillig: genutzte Tools und 1–2 Sätze zum Vorgehen. Das steht in `POST.md`
 
 Ohne die Teile 1 und 2 zählt die Abgabe nicht. Der Lead prüft `POST.md` darauf, bevor er sie übergibt.
 
-## Öffentlicher Link
-Ist noch offen (Entscheidung des Auftraggebers). Möglichkeiten:
-- Auftraggeber lädt das Zip bei itch.io hoch (HTML-Projekt, `index.html` im Zip-Wurzelordner).
-- Remote-Repo mit Pages
-
-Der Build ist dafür vorbereitet (`base: './'`).
+## Öffentlicher Link: GitHub Pages
+- Repo: https://github.com/hydrahive/ShipIt-Advent
+- Deploy über einen GitHub-Actions-Workflow (`.github/workflows/pages.yml`, wird in M1 angelegt):
+  Build der Runde und Veröffentlichung unter `https://hydrahive.github.io/ShipIt-Advent/runde-N/`.
+  Vite baut mit `base: './'`, damit der Build aus dem Unterordner läuft.
+- Jeder Meilenstein (M1, M2, Freeze, Abgabe) wird nach dem Push auch auf Pages veröffentlicht.
+  Der Lead prüft den Live-Link per Playwright und trägt ihn in `STATUS.md` und `CHANGELOG.md` ein.
+- Fallback, falls Pages ausfällt: Zip aus `_work/release/` bei itch.io hochladen (durch den Auftraggeber).

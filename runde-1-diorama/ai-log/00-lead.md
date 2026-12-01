@@ -107,3 +107,21 @@ Format und Regeln: `ai-log/README.md`.
     Korrigiert in `docs/ENTSTEHUNG.md` und `CHANGELOG.md`. Den Zeitstempel in `GESPRAECH.md` A3 und `STATUS.md` auf 01:15 korrigiert.
 - **Belege:** `date '+%H:%M'` → `01:13`; `grep -c '^- \*\*[TSUWAHCL][0-9]\*\*' ZIEL.md` → 32 Zeilen, davon die C-Zeile mit 5 IDs → 36
 - **Entscheidung/Notiz:** Zeitstempel in Logs ab jetzt immer per `date` bzw. `scripts/ailog.sh` setzen, nie schätzen.
+
+### 009 · 2026-12-01 01:20 CET · Umzug auf GitHub-Repo `hydrahive/ShipIt-Advent`
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude (Agent selbst), git, `gh` 2.106
+- **Prompt/Auftrag:** Auftraggeber: „nun gibt es shipit github“
+- **Ergebnis:**
+  - Arbeitskopie `shipitgithub/` (Remote `origin` = https://github.com/hydrahive/ShipIt-Advent) ist ab jetzt das Haupt-Repo.
+  - Stand aus `shipitadvent/` per `git pull ../shipitadvent main` plus Tags übernommen, identische Hashes.
+  - Hooks per `scripts/setup-repo.sh` aktiviert, `_work/` (Bundle, Testseite) mitkopiert.
+  - `.gitea/` → `.github/`. Abläufe 02 (Push nur durch Lead, nur main+Tags, kein Force-Push) und 07 (GitHub Pages) ergänzt.
+  - STATUS und WERKZEUGE: Deploy-Blocker gelöst.
+- **Belege:**
+  - `gh repo view` → `visibility: PUBLIC`, `isEmpty: true`, `viewerPermission: ADMIN`; Pages vorher `HTTP 404` (noch nicht eingerichtet)
+  - `git rev-parse HEAD` in beiden Kopien → `6d3a8d83f6dc…` (identisch), `git tag` → `r1-m0`
+  - Interna-Suche über die ganze Historie (`git grep` über `git rev-list --all` nach internen IPs, Workspace-Pfaden, Projekt-ID,
+    Token-Begriffen): keine Zugangsdaten, keine internen Adressen außer `127.0.0.1:3000` (lokales Gitea, nicht von außen erreichbar)
+    und dem Hardware-Typ. Bewertung: unkritisch, bleibt stehen (nur anhängen, kein Umschreiben der Historie).
+- **Entscheidung/Notiz:** `shipitadvent/` bleibt vorerst als identische Kopie liegen. Das Löschen entscheidet der Auftraggeber.

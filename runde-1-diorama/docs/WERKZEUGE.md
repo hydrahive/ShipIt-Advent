@@ -25,7 +25,7 @@ Geprüft vom Lead-Agenten. Belege: Befehle + Ausgaben stehen in `ai-log/00-lead.
 ## Fehlt / Blocker ❌ (braucht den Auftraggeber)
 | Was | Warum nötig | Status |
 |---|---|---|
-| Öffentlicher Deploy-Link (GitHub Pages / itch.io) | Abnahme L2 | **zurückgestellt** (Entscheid Auftraggeber 01.12.): Vorschauen laufen über die HydraHive-Testseite (Port 18104, „Testseite öffnen“). Für die Discord-Abgabe ggf. später klären. |
+| Öffentlicher Deploy-Link (GitHub Pages / itch.io) | Abnahme L2 | ✅ **gelöst 01.12. 01:18:** GitHub-Repo `hydrahive/ShipIt-Advent` (öffentlich, Token mit Admin-Recht) → GitHub Pages. Vorher: **zurückgestellt** (Entscheid Auftraggeber 01.12.): Vorschauen laufen über die HydraHive-Testseite (Port 18104, „Testseite öffnen“). Für die Discord-Abgabe ggf. später klären. |
 | Discord-Post | Abgabe selbst | macht der Auftraggeber; wir liefern `media/POST.md` + Screenshots + Trailer |
 | Test auf echten Browsern (Firefox/Safari, Mittelklasse-Laptop) | Abnahme „60 FPS“, Zielbrowser | Server testet nur Headless-Chromium mit Software-GL → FPS-Werte dort nicht aussagekräftig. Bitte kurzer Gegentest durch den Auftraggeber. |
 
