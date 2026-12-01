@@ -47,6 +47,16 @@ Build 10,5 MB, höchstens 178 Draw Calls auf Mittel (Grenze 300). Beleg: `_work/
 | L4 KI-Nachweis | ✅ | `ai-log/*.md`, `AI_PROCESS.md`, Discord-Post-Entwurf `media/POST.md` |
 | L5 End-to-End | ✅ | `tests/e2e.mjs` + Protokolle |
 
+## N33-Punkte (Stand 02.12. 01:10)
+| Punkt | Inhalt | Rolle | Stand |
+|---|---|---|---|
+| F1 | Fensterlandschaft und Christbaum beim Start unvollständig, nach Kugelbesuch in Ordnung | engine (071) | 🔄 beauftragt |
+| F2 | Spalten zwischen den Wandbalken | realismus (072) | 🔄 beauftragt |
+| X1 | Ship-It-Papierschiff auf dem Bach | world (073) | 🔄 beauftragt |
+| X2 | Kakao: Marshmallow anstupsen, geht unter | npc (074) | 🔄 beauftragt |
+| X3 | Wunschzettel → Schriftrolle mit Gruß (Text folgt) | fx (075) | 🔄 beauftragt |
+| X4 | Kerzenflamme schöner | fx (076, nach X3) | ⏳ geplant |
+
 ## R2-LOOK (Auftrag N15) – Stand 02.12. 00:15
 Alle Pakete sind auf `main` **und online** (`7ca9743`: Flags an). Rückfall je Paket über `src/config/features.ts`.
 

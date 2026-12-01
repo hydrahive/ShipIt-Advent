@@ -303,3 +303,34 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 
 ### A31 · Lead-Agent
 - Touch-Steuerung (C3) war als COULD geplant und ist nicht gebaut (`touch: false`). Auftrag 070 an engine: virtueller Stick, Wisch-Umschauen, Aktionsknöpfe, automatische Erkennung, Gerätetest (Lead #118).
+
+## N33 · 2026-12-02 ~01:10 CET · Auftraggeber
+> also wenn ich die seite starte ist die landschafft ausserhalb des fensters fehlerhaft, es fehlen texturen und das gleiche beim tannanbaum ich glaube da fehlt der stamm, da kann man durchschauen und sieht durch die hausecke glaube ich das ausserhalb.
+> gehe ich in die kugel und wieder raus ist auf einmal alles ok, werden einige texturen erst beim betreten der kugel geladen ?
+>
+> wir haben auch überall in den wänden kleine spalten zwichen den balken in denen man nach aussen schauen kann ich denke das sind so 5 pixel spalten also minimal.
+>
+> ansonnsten alles sehr gut bis jetzt bald kommen nur noch extras und kleine fixes
+>
+> extras und änderungen, das schiffchen auf dem fluss sollte das shipit schiff sein aus dem logo.
+> die cacaotasse anklicken be jedem klick sollte ein marshmallow untergehen als hätte ich ihn angstupst.
+> bei klick auf den wunschzettel sollte eine alte schrifftrolle kommen wie die vom weihnachtsmann darauf ein schöhner weihnachtsgruss den wir noch schreiben
+>
+> und eventuell die kerzenflamme noch ein wenig schöner.
+>
+> das ganze auf einzelne punkte aufgeteilt das wir sehen wie weit wir kommen
+
+### A33 · Lead-Agent
+In einzelne Punkte aufgeteilt (Stand in `runde-1-diorama/docs/STATUS.md`, Abschnitt „N33-Punkte“):
+
+| Punkt | Inhalt | Auftrag → Rolle |
+|---|---|---|
+| F1 | Fensterlandschaft und Christbaum beim Start unvollständig (Texturen, Stamm), nach Kugelbesuch in Ordnung | 071 → engine |
+| F2 | Spalten zwischen den Wandbalken der Hütte | 072 → realismus |
+| X1 | Schiffchen auf dem Bach = Ship-It-Papierschiff (Wettbewerbsgrafik, unten Mitte: weißes Papierboot, rote Fahne) | 073 → world |
+| X2 | Kakaotasse: jeder Klick stupst ein Marshmallow, das untergeht | 074 → npc |
+| X3 | Wunschzettel: Klick öffnet eine alte Schriftrolle mit Weihnachtsgruß (Text vom Auftraggeber folgt; bis dahin Platzhalter in einer Datei) | 075 → fx |
+| X4 | Kerzenflamme schöner (optional) | 076 → fx, nach X3 |
+
+- Medienauftrag c49388b7 (Trailer und Standbilder) abgebrochen; die Medien entstehen nach diesen Punkten neu.
+- Das „Ship-It-Schiff“ ist im Wettbewerbslogo selbst nicht enthalten; gemeint ist das Papierboot mit roter Fahne aus der Wettbewerbsgrafik (`docs/wettbewerb-aufgabe1.png`, Bereich x 250–480, y 1340–1480).
