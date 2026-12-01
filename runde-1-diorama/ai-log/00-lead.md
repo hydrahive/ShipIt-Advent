@@ -321,3 +321,13 @@ Format und Regeln: `ai-log/README.md`.
   - Draw Calls am Schreibtisch sind von 108 auf 193 gestiegen (Sternenhimmel, Figuren in der Miniatur). Das liegt noch unter 300.
     Für Bloom (FX 021) muss Reserve bleiben, deshalb wird QA das je Qualitätsstufe messen.
   - Offen für Gameplay: Graybox-Props in `houses.ts` durch die neuen `controls` ersetzen (Kamin, Baumkerzen, Raum-Sichtbarkeit).
+
+### 022 · 2026-12-01 02:06 CET · Auftrag 022 an schneekugel-engine (Gameplay M2)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** `ask_agent` (Hintergrund)
+- **Prompt/Auftrag:** wörtlich in `prompts/022-engine-gameplay-m2.md`
+- **Ergebnis:** läuft parallel zu NPC 020 und FX 021. Ordnergrenze: `src/gameplay` ohne `presents.ts`, plus je eine Zeile in `app.ts`/`debug.ts`.
+- **Entscheidung/Notiz:**
+  - Sterne (C5, eigentlich COULD) jetzt mit dazu: kleiner Aufwand, großer Spielspaß, und es ist genug Zeit.
+  - Q: Engine macht das Kamerawackeln, FX den Wirbel.
+  - Die Ausnahme `features.ts` (Flag `stars`) ist bewusst freigegeben.
