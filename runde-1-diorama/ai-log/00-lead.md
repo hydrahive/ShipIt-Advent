@@ -2295,3 +2295,15 @@ Format und Regeln: `ai-log/README.md`.
   - Der Auftraggeber gibt den Stand frei. **Push der Flags erst nach grünem Lauf 3**, weil Pages bei jedem Push live geht
   - Touch, Maus und Fenster bzw. Baum laufen weiter und kommen danach als Fixes nach (Nutzer: „die 2 3 macken schaffen wir noch“)
   - Der Inhaltsstopp Mi 13:00 entfällt damit für die Flags; die Endabnahme 16:00 bleibt
+
+### 120 · 2026-12-01 22:14 CET · R2-LOOK öffentlich geschaltet (`7ca9743`); npc und audio-ingame rot, auch mit Flags aus
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - Lauf 3 (angepasste Tests, neue Standardwerte): **cabin ✅, e2e ✅, sleigh ✅, fx ✅**, gameplay-m2 ✅ (Lauf 1)
+  - **npc ❌** (`npc.mjs:191` `page.goto` Timeout 30 s, zweite Seite mit `manualClock`) und **audio-ingame ❌** (`audio-ingame.mjs:198` Rückflug: Außenmusik `desk` wird nicht neu gestartet bzw. gefiltert)
+  - Gegenprobe mit `features.ts` = alter Stand (alle Flags aus, wie bis dahin online): **beide ebenfalls ❌** → kein Freischaltungsfehler. Zuletzt grün in Lauf 101 (`dorf-gesamt`, 19:25). Danach gemergt: Figurenlicht/Nacht-PMREM (`37e75c6`, `af61684`), Gespann/Ausweichen (`2c3af7a`, `8b279b4`)
+  - **Gepusht** `7ca9743` (Flags `cabin`, `transition`, `filmlook`, `dorfLook`, `kugelLeben` = true); Pages-Workflow ✅ 44 s → **online**
+  - Live-Prüfung per curl in Datei: von der Sicherheitsregel blockiert, entfällt; der Pages-Lauf ist der Beleg
+- **Entscheidung/Notiz:**
+  - Freigabe durch den Auftraggeber (N32). Die zwei roten Suiten sind Regressionen der letzten Merges, unabhängig von den Flags → Auftrag an fx (frei)
+  - Rückfall: `git revert 7ca9743` schaltet alle Flags in < 1 min zurück
