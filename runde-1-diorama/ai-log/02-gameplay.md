@@ -302,3 +302,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 062: Dorf D1 und D3
 - **Ergebnis:** Originales Windrelief und Normaltextur bleiben erhalten. Helle, leicht kühle Albedo und rotierter, nichtperiodisch gewichteter Detailmaßstab brechen Wiederholung. Rauheit bleibt 0,96, D3 unverändert.
 - **Belege:** npm run build grün; Abnahme über die gemeinsame Testsperre.
+
+### 044 · 2026-12-01 18:44 CET · GLSL-Compileprobe korrigiert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 062: Dorf D1 und D3
+- **Ergebnis:** Aufnahme mit Flag an meldete GLSL-Syntaxfehler: patch ist reserviert. Variable umbenannt; erste Bilder mit fehlerhaftem Shader sind keine Abnahme.
+- **Belege:** build-korrigiert.log; neuer Sammellauf über dieselbe Testsperre.
