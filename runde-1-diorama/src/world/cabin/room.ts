@@ -138,6 +138,17 @@ export function cabinRoom(root: T.Group) {
     if(i%5===0) decor.add(ball(.013),0x893b37,x,y+.008,z+.028);
   }
   needles.finish(root).name='cabin-mantel-fir';
+  // Schwere Stoffbahnen neben der Scheibe; keine Interaktion und kein extra Draw.
+  for(const side of [-1,1]) {
+    const fall=new T.PlaneGeometry(.268,.984,23,19), a=fall.attributes.position, uv=fall.attributes.uv;
+    for(let i=0;i<a.count;i++) {
+      const u=uv.getX(i),v=uv.getY(i), wave=Math.sin(u*27+v*.45), taper=.76+.24*(1-v);
+      a.setXYZ(i,windowPose.x+side*(.57+(u-.49)*.268*taper+.027*(1-v)),
+        windowPose.y+(v-.47)*.984+.011*wave*(1-v),BACK+.117+.024*wave+.022*(1-v));
+      uv.setXY(i,u*1.7,v*4.4);
+    }
+    fall.computeVertexNormals();upholstery.add(fall,0x795044,0,0,0);
+  }
   const woodMesh=wood.finish(root,cabinTimber()); woodMesh.name='cabin-timber';
   const stoneMesh=stone.finish(root,cabinStone()); stoneMesh.name='cabin-masonry';
   const clothMesh=upholstery.finish(root,cabinWool()); clothMesh.name='cabin-textiles'; clothMesh.castShadow=true; clothMesh.layers.enable(1);
