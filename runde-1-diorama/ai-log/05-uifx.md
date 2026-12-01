@@ -402,3 +402,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Flag-Ablation und Half-Float-Readback nach Szenenpass.
 - **Ergebnis:** 981/978/978/978 NaN-RGB-Kanäle bei a/b/c/d, jeweils ohne Inf. Ohne Kuppel weiterhin NaNs. Ohne Composer-MSAA keine NaNs und kein Block; Bloom-Abschaltung lässt NaNs im Szenenpuffer, verhindert aber die Flächenausbreitung.
 - **Belege:** _work/trailer-nan/vorher.log und vorher/
+
+### 056 · 2026-12-01 20:54 CET · HDR-Szenenpuffer auf Vulkan stabilisiert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Nachgewiesenen NVIDIA-Vulkan-MSAA-Pfad umgehen und Filter absichern.
+- **Ergebnis:** Nur NVIDIA/Vulkan verwendet den einschichtigen HDR-Puffer; SwiftShader- und übrige MSAA-Profile bleiben. Bloom und Finish begrenzen ungültige und extreme HDR-Werte; Finale-pow erhält gültige Basis.
+- **Belege:** src/fx/{post,finish,finale}.ts; npm run build

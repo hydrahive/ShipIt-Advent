@@ -22,7 +22,9 @@ export function createPost(ctx: Ctx) {
   bloom.materialHighPassFilter.uniforms.smoothWidth.value = .12;
   bloom.materialHighPassFilter.fragmentShader = bloom.materialHighPassFilter.fragmentShader.replace(
     'float v = luminance( texel.xyz );',
-    'float v = luminance( texel.xyz ) + .23 * max(0.0, texel.r - texel.b);',
+    `if (any(isnan(texel.rgb)) || any(isinf(texel.rgb))) texel = vec4(0.0);
+     texel.rgb = clamp(texel.rgb, 0.0, 64.0);
+     float v = luminance(texel.rgb) + .23 * max(0.0, texel.r - texel.b);`,
   );
   // Äußere Mips ergeben den sanften rotwarmen Lichthof ohne weitere Taps.
   if (ctx.features.filmlook) {
