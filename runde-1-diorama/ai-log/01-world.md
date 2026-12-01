@@ -341,3 +341,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Dossier B Nr. 2+3
 - **Ergebnis:** Farbrohtexturen sRGB, trilineare Mipmaps, 8× (Hardware-Clamp); Datenmaps unangetastet. Roughness 0,59–0,69, Env-Intensität 0,65–0,80 pro Material; vorhandene Szene-Umgebung, kein neues Licht.
 - **Belege:** src/world/models.ts
+
+### 050 · 2026-12-01 04:11 CET · Realismus: Ein gemeinsamer Kontaktschatten-Batch
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** Dossier B Nr. 4
+- **Ergebnis:** Instanzierte radiale Decals mit depthWrite=false. Folgen sichtbaren GLB-Figuren und allen Rentieren, aus der Luft ausgeblendet. Keine Änderung an Engine oder Dorflicht. Material-Nahaufnahme 4/10, nächster Hebel Stoffrelief.
+- **Belege:** src/world/figure-contact.ts; _work/realismus/figuren-look/{Material,Schatten}-Nikolaus-nah.png

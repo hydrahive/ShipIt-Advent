@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { registerFigureContact } from './figure-contact';
 import { addReflectedFurUV } from './reindeer-uv';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
@@ -158,6 +159,7 @@ export function attachWorldModel(id: WorldModel, parent: T.Object3D, ready: (gro
     clone.traverse(o => {
       if (!(o instanceof T.Mesh)) return;
       o.onBeforeRender = (_renderer, scene, _camera, _geometry, material) => {
+        registerFigureContact(scene, parent, id === 'reindeer');
         if (!(material instanceof T.MeshStandardMaterial)) return;
         // Dieselbe vorhandene Umgebung pro Material zuweisen: sonst setzt Three
         // im Renderer die globale scene.environmentIntensity an ihre Stelle.
