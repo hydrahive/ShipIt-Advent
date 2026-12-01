@@ -50,3 +50,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** 020: W5/H1 nachweisen und Branch ohne Merge/Push übergeben
 - **Ergebnis:** W5: 10 verschiedene Figuren mit deutschsprachigen Sprechblasen. H1: vier betretene Häuser samt Inneninteraktion, beide Nebenquests 2/2, Chor und beide Stallrentiere geprüft. Unverändertes E2E komplett grün; World-Figuren und FX-Herzen bleiben getrennte Integrationen.
 - **Belege:** 8c0d891, b4a054a, 5c93c08, 3cc2c95 sowie der Testcommit mit diesem Eintrag; _work/npc/{npc.log,e2e.log}; npm run typecheck && npm run build
+
+### 008 · 2026-12-01 19:13 CET · fix(r1): Flammenzungen und Glut im Kamin trennen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Hütte R3: Flammen und Sitzsicht
+- **Ergebnis:** Drei fast deckende, gekreuzte Karten mit HDR-Weiß bis 12 verwischen im Bloom; der flache Glow liegt unter den Flammen, nicht als Deckel davor. Eine Karte zeichnet vier schmale, separat flackernde Flammenzungen. Kleine, getrennte Glutstücke liegen vor den Scheiten; der restliche Glow liegt tiefer und weiter hinten.
+- **Belege:** Basis fire.ts:20–33,55; post.ts:20–26; _work/huette-feuer/debug-r3-kamin-ausschnitt.png (Ausschnitt aus Kritikbild); npm run typecheck
