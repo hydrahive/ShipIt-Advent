@@ -951,3 +951,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Hütte R3 Gesamt: Technik
 - **Ergebnis:** Trace 112/113 am Kamin-Spot: cabin-timber und instanzierte Außenkrone, beide MeshDepthMaterial. Ohne USE_SHADOWMAP reproduzierbar. Gezielter opaker GLSL3-Tiefenpfad löst beide Fehler im Mittel-Trace; sichtbare Materialien, Geometrie, Schatten-Layer und Mondkartengröße unverändert.
 - **Belege:** _work/huette-r3/technik/0{1,2,3}-trace.log.
+
+### 138 · 2026-12-01 18:15 CET · Realismus: Startmessung für beide Raumvarianten
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Hütte R3 Gesamt: Technik
+- **Ergebnis:** E2E prüfte vor dem Fix ausschließlich Hover-Parallaxe. Mit cabin:1 jetzt Drag/Yaw; die Ladegrenze bleibt unverändert. Separate Debug-Performancewerte für PMREM und ersten Schattenframe.
+- **Belege:** src/core/app.ts, tests/e2e.mjs.

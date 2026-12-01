@@ -92,7 +92,9 @@ export function createApp(parent: HTMLElement) {
     features: FEATURES, collision, interact, audio, hud: ui.hud, layout, player, debug };
   const cabin = FEATURES.cabin && FEATURES.desk ? buildCabin(quality.level) : undefined;
   const desk = cabin ?? buildDesk(quality.level), village = buildVillage(quality.level);
+  const environmentStart = performance.now();
   const studyEnv = cabin ? cabinEnvironment(renderer, cabin) : studyEnvironment(renderer);
+  if (debug) performance.measure('shipit:pmrem', { start: environmentStart, end: performance.now() });
   if (cabin) {
     events.on('quality:change', ({level}) => cabin.setQuality(level));
     if (debug) Object.assign(window, { __SHIPIT_CABIN_WORLD__: cabin });
@@ -237,7 +239,9 @@ export function createApp(parent: HTMLElement) {
         // ANGLE/Vulkan (NVIDIA): Der erste Schattendurchlauf muss vor dem Anhängen der PMREM-Umgebung laufen,
         // sonst scheitern zwei Depth-Programme der Tannenkronen beim Linken (Auftrag 044/044b, Lead #050).
         // Beides läuft im selben Tick, vor dem ersten sichtbaren Frame.
+        const firstShadowStart = performance.now();
         fx.render(dt);
+        if (debug) performance.measure('shipit:first-shadow-frame', { start: firstShadowStart, end: performance.now() });
         scene.environment = studyEnv;
         studyReady = true;
       }
