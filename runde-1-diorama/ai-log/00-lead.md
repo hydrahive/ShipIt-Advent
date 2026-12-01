@@ -1362,3 +1362,13 @@ Format und Regeln: `ai-log/README.md`.
   - Licht und Material Runde 2 sowie die Technik gehen jetzt auf main, Flag weiter aus.
   - So arbeiten Runde 3 (055a/b) und der Tannen-Fix 057 auf derselben Basis.
   - **K12 für Hütte ✅.**
+
+### 073 · 2026-12-01 17:33 CET · Testseite auf main 8f9f953, Runde 3 Licht (055a) gestartet
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - Vorschau-Worktree `_wt/preview` auf `8f9f953` umgestellt; der Vite-Dev-Server (PID 3115976) lädt neu
+  - Worktree `_wt/r1-engine-huette-technik` entfernt (gemergt)
+  - Branch `r1/realismus/huette-r3` von main für 055a angelegt (Auftrag 644ea4c9 an schneekugel-realismus)
+- **Entscheidung/Notiz:**
+  - **055b (Material) läuft nacheinander, nicht parallel:** schneekugel-world ist noch mit dem Tannen-Fix 057 beschäftigt
+  - Neue Schattenwerfer brauchen Layer 1 (Folge des Fixes 054), das steht im Briefing
