@@ -771,3 +771,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** D4 Dorffenster
 - **Ergebnis:** Optionale Gruppe window hat nur einen Bodenbatch, keinen Halo. Schalter wirkt weiterhin ausschließlich auf Laternen. Scheinpunkte aus Haus- und Weilertransforms; am Schreibtisch und in der Hütte ausgeblendet.
 - **Belege:** src/fx/{index,lanternGlow}.ts; Build.
+
+### 112 · 2026-12-01 18:33 CET · Realismus: Unabhängige Lichtgruppen prüfen
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** D4 Dorffenster
+- **Ergebnis:** Gameplay-Test prüft Fensterschein bei ausgeschalteten Laternen.
+- **Belege:** tests/gameplay-m2.mjs.

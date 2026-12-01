@@ -136,6 +136,7 @@ try {
   if (dorfLook) assert.equal((await object('fx-lantern-glow')).visible, true);
   assert.ok(glow > 0); await act('lantern:0'); await flag('lanterns', false);
   if (dorfLook) await wait(() => window.__SHIPIT__.object('fx-lantern-glow').visible === false);
+  if (dorfLook) assert.equal((await object('fx-window-glow')).visible, true, 'Fensterschein bleibt bei ausgeschalteten Laternen sichtbar');
   assert.equal((await object('plaza-lanterns')).glow, 0);
   await act('lantern:1'); await flag('lanterns', true);
   assert.equal((await object('plaza-lanterns')).glow, glow);
