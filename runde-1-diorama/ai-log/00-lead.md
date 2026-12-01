@@ -2193,3 +2193,20 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - **Wichtigste Frage:** Sieht ein Spieler mit `filmlook:1` bzw. `cabin:1` im Finale ein schwarzes Rechteck oder beim Start der Hütte Schwarz? Wenn ja, ist es ein Blocker für das jeweilige Flag.
   - Die übrigen Mängel (Strumpf, Fensterbäume, Geschirr) sind Feinschliff nach dem Freeze, keine Blocker
+
+### 114 · 2026-12-01 20:32 CET · Figuren-Rückseiten: auch Projektion nicht abnahmefähig → N27-Teil 2 für Runde 1 abgeschlossen (bekannter Mangel)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 7d6921fc (schneekugel-world)
+- **Ergebnis:**
+  - Vorderseiten pixelidentisch (0 geänderte Pixel)
+  - Villager: Seite 3 → 2, Rücken 2 → 3 (Ziel ≥ 5 verfehlt)
+  - Rentier:
+    - Kopfseite 2 → **6**, Gegenflanke 7 → **9**
+    - anatomischer Rücken 3 → **2**
+  - Commits nur auf `r1/world/figuren-v3-projektion` (`7b6979b`, `66f87fe`)
+  - Lead-Versuch, nur den Rentier-Teil zu übernehmen: `66f87fe` baut auf dem Fallback-Branch auf (`projected-albedo.ts`), Cherry-Pick mit Konflikt → abgebrochen, Hilfsbranch gelöscht
+- **Entscheidung/Notiz:**
+  - **Bilanz N27 Figuren** nach drei Wegen (Material-Fallback, Mehransichts-Rekonstruktion, Projektion): Mit den verfügbaren Mitteln (lokales image_to_3d aus einer Frontansicht) ist keine abnahmefähige Rückseite erreichbar. **Keine weitere Runde vor dem Freeze.**
+  - Wird in STATUS und im Abschlussbericht als **bekannter Mangel** offen genannt
+  - **Verbleibender Hebel, nur wenn Zeit bleibt:** Rentier-Flankenprojektion (6 und 9 statt 2 und 7) auf main übernehmen; das geht nur zusammen mit dem Fallback-Code von world. Kosten-Nutzen ist unklar, daher nicht jetzt.
+  - Spieler sehen den Nikolaus von hinten (das beste Modell mit 7/10); Dorfbewohner meist von vorn bzw. seitlich auf ihren Routen
