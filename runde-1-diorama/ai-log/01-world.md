@@ -716,3 +716,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 053a
 - **Ergebnis:** Dunklerer Nachthimmel, Mond tiefer gesetzt, rundere Schneepartikel, feinere Eisblumen, dezente reale PMREM-Spiegelung; zusätzlicher kalter Bounce aus der Fensterlaibung feinjustiert.
 - **Belege:** _work/huette-r2/licht/nachher/.
+
+### 104 · 2026-12-01 16:53 CET · Realismus: Abnahme Hüttenlicht Runde 2
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 053a
+- **Ergebnis:** Schwarz in Totale 65,236→10,803 %, Kamin aus Blau 2,149→14,393 % (B>max(R,G)+10). Spitzlichter weiterhin sehr selten. Fenster Mond/Frost/Reflex sichtbar; Kaminfeuer im festen Frame verdeckt. cabin und fx Exit 0, e2e Ladezeit 10127 ms, GPU 66,7 FPS am Schreibtisch auf Mittel und zwei LINKFAIL. Flag unverändert, alle eigenen Server beendet.
+- **Belege:** _work/huette-r2/licht/{nachher,messwerte.txt,cabin.log,e2e.log,fx.log,gpu.log,server-cleanup.log}.
