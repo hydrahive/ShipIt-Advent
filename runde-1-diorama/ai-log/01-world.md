@@ -265,3 +265,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 035 prüfen: Kamera-Blick von innen, Produktfoto, Draw Calls und Regressionssuiten.
 - **Ergebnis:** H5 anhand Ego- und Verfolgeraufnahme belegt. Frontal 7/10, Schreibtisch 6/10, Dorf/Nikolaus je 2/10; vollständiges R9 offen. E2E und FX sequentiell unter Last 12 gestartet, Exit 0; Dorf 68/103/102, Spitze 133, Build 6.670.864 Bytes. Preview-PID beendet, Port frei.
 - **Belege:** Feature 4b71317; _work/realismus/kugel-1c/{bildanalyse.md,e2e.log,fx.log,server-cleanup.log}.
+
+### 039 · 2026-12-01 03:53 CET · Realismus: Dorfkarten übernehmen und ableiten
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + PIL
+- **Prompt/Auftrag:** 032a Schritte 1–4; Schritt 1:, fünf lokale Lead-Albedos registrieren und periodische Sobel-/Roughness-Karten ableiten.
+- **Ergebnis:** 15 WebP-Dateien inklusive der noch nicht eingebundenen Rinde aus 032b; keine Downloads oder neuen Pakete.
+- **Belege:** scripts/dorf-pbr.py; public/textures/dorf/; ai-log/assets.jsonl; CREDITS.md.
