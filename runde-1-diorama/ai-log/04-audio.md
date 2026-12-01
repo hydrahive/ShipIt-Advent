@@ -29,3 +29,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/016-audio-engine.md
 - **Ergebnis:** Überlieferte Volksweise, Textfassung Ernst Anschütz 1824 (gest. 1861); historische Melodie gemeinfrei. Glockenspiel/Pizzicato im Dorf, bewegte Celesta in der Werkstatt, eigene Harmonien.
 - **Belege:** src/audio/scores/o-tannenbaum.ts; assets.jsonl Zeile 2; Typecheck grün.
+
+### 005 · 2026-12-01 01:41 CET · Jingle Bells: Schlitten und Finale
+- **Agent/Rolle:** ChatGPT / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/016-audio-engine.md
+- **Ergebnis:** James Lord Pierpont, 1857 (gest. 1893, Schutzfrist >70 Jahre abgelaufen). Refrain aus dem Gedächtnis. Schneller Schlitten-Loop mit synthetischen Schellen, mehrlagiges Tutti für das Finale.
+- **Belege:** src/audio/scores/jingle-bells.ts; assets.jsonl Zeile 3; Typecheck grün.

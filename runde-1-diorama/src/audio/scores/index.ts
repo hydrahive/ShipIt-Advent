@@ -4,4 +4,5 @@ import type { Score } from '../score';
 import { chapel, desk, gramophone } from './stille-nacht';
 
 import { village, workshop } from './o-tannenbaum';
-export const scores: Partial<Record<MusicTrack, Score>> = { desk, chapel, gramophone, village, workshop };
+import { finale, sleigh } from './jingle-bells';
+export const scores: Partial<Record<MusicTrack, Score>> = { desk, chapel, gramophone, village, workshop, sleigh, finale };
