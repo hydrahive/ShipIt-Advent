@@ -125,3 +125,15 @@ Format und Regeln: `ai-log/README.md`.
     Token-Begriffen): keine Zugangsdaten, keine internen Adressen außer `127.0.0.1:3000` (lokales Gitea, nicht von außen erreichbar)
     und dem Hardware-Typ. Bewertung: unkritisch, bleibt stehen (nur anhängen, kein Umschreiben der Historie).
 - **Entscheidung/Notiz:** `shipitadvent/` bleibt vorerst als identische Kopie liegen. Das Löschen entscheidet der Auftraggeber.
+
+### 010 · 2026-12-01 01:20 CET · Erster Push nach GitHub
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, `gh` 2.106
+- **Prompt/Auftrag:** Stand veröffentlichen (Folge von 009)
+- **Ergebnis:** `main` und Tag `r1-m0` liegen auf GitHub. Beschreibung und Themen des Repos sind gesetzt.
+  Der Push-Befehl mit `gh` als Anmeldehilfe nur für diesen Aufruf steht in Ablauf 02.
+- **Belege:**
+  - erster Versuch `git push` → `fatal: could not read Username` (git kennt `GH_TOKEN` nicht selbst)
+  - zweiter Versuch mit `-c credential.helper='!gh auth git-credential'` → `* [new branch] main -> main`, `* [new tag] r1-m0 -> r1-m0`
+  - `git ls-remote origin` → `refs/heads/main 3581b7c…`, `refs/tags/r1-m0^{} 6d3a8d8…`
+  - `gh repo view` → `isEmpty: false`, Standard-Branch `main`, README erkannt

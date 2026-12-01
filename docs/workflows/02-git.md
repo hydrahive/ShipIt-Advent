@@ -80,7 +80,11 @@ Tags sind annotiert (`git tag -a`) und enthalten eine Kurzbeschreibung und die e
 
 ## Remote
 - **origin:** https://github.com/hydrahive/ShipIt-Advent (öffentlich). Die Arbeitskopie im Workspace ist `shipitgithub/`.
-- Push **nur durch den Lead**, nur `main` und Tags (`git push origin main --follow-tags`), und nur nach bestandener Prüfung.
+- Push **nur durch den Lead**, nur `main` und Tags, und nur nach bestandener Prüfung:
+  ```bash
+  git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin main --follow-tags
+  ```
+  Der Token kommt aus `GH_TOKEN` (HydraHive setzt ihn) und wird **nicht** in die Git-Konfiguration geschrieben.
 - Spezialisten-Branches bleiben lokal. Sie werden gemergt, nicht gepusht.
 - **Kein Force-Push** auf `main`. Was öffentlich ist, bleibt in der Historie. Korrekturen sind neue Commits.
 - Weil das Repo öffentlich ist, kommen keine Zugangsdaten, internen Adressen oder privaten Daten in Commits.
