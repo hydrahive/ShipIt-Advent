@@ -38,3 +38,16 @@ Agent: schneekugel-recherche / Recherche. Format und Regeln: `ai-log/README.md`.
   - Abschnitte 2 (Bewegung ohne Skelett), 3 (Rentier-Gang), 4 (GLB-Optimierung), 5 (NPC-Verhalten) und 6 (Kamera/Eis/Schlitten), dazu eine Quellenliste
   - Top-10 markiert: ✅ 1, 5, 6, 9 · 🟡 7, 10 · ⏳ 2, 3, 4, 8
 - **Belege:** figure-motion.ts:89 (customProgramCacheKey), :108 (beginnormal_vertex), sleigh.ts (Maus-Pitch, Flare)
+
+### 009 · 2026-12-01 (R2-LOOK Phase 0) · Dossier E Schnee/Winterdorf geschrieben und committet
+- **Agent/Rolle:** schneekugel-recherche-2 / Recherche
+- **Modell/Tool:** claude-sonnet-5 (Agent selbst), web_search, lokale Prüfung node_modules/three/examples/jsm, node_modules/three/src
+- **Prompt/Auftrag:** ai-log/prompts/050E-recherche-E.md (R2-LOOK Phase 0, Abnahme K0)
+- **Ergebnis:** `docs/recherche/E-schnee-winterdorf.md` (164 Zeilen): Kurzfazit, Empfehlungstabelle (10 Techniken: Schnee-Glitzer,
+  Fake-Subsurface, Heightmap-Verzicht, Fußspur-Decal, Schneelast, Baum-Billboard-LOD, Bodennebel-Patches, Laternen-Lichtkegel,
+  alpine Fassaden, Hoch-only-Partikel-Glitzer), je 7 TS-Skizzen, 5 Referenzbilder beschrieben, Quellenliste.
+  Aufbauend auf bestehendem Code (dorfPbr.ts, snowRelief.ts, spruce.ts, villageAtmosphere.ts, footprints.ts).
+  Web_search lieferte meist irrelevante Yandex-Fallback-Treffer (Brave/DuckDuckGo/Startpage blockiert) – als Quellen nur
+  die wenigen inhaltlich passenden Treffer verwendet, Rest durch lokale three.js-Source-Prüfung ersetzt.
+- **Belege:** Datei `docs/recherche/E-schnee-winterdorf.md`, 6 web_search-Aufrufe, lokale Prüfung `node_modules/three/src/objects/LOD.js`,
+  `node_modules/three/examples/jsm/math/SimplexNoise.js`. Spielcode nicht geändert, nicht gemergt, nicht gepusht.
