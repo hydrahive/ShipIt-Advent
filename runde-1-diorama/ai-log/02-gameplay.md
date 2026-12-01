@@ -71,3 +71,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 022: Gameplay M2
 - **Ergebnis:** Ball- und Spritzerpools sind instanziert. Bewegte NPC-Ziele können sich mit registerSnowballTarget(ctx, id, getPos, radius) anmelden; bis dahin dienen geteilte Außen-NPC-Anker als Fallback, da Interact keine Enumeration anbietet.
 - **Belege:** npm run typecheck grün. Reaktionen liegen beim parallelen NPC-Zweig.
+
+### 011 · 2026-12-01 02:09 CET · Rutschen auf dem zugefrorenen Teich
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 022: Gameplay M2
+- **Ergebnis:** Auf POND bleibt die horizontale Geschwindigkeit nach Loslassen erhalten und klingt in rund zwei Sekunden ab. Figur schert leicht aus, Klang ist höher; die Eishöhe entspricht der World-Oberfläche. Land bleibt direkt steuerbar.
+- **Belege:** npm run typecheck grün.

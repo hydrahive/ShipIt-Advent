@@ -3,6 +3,7 @@ import type { HouseId } from '../config/layout';
 import type { Built, Ctx, GameState } from '../core/types';
 import { groundHeight, type buildInteriors } from '../world';
 
+import { onIce } from './pond';
 import { createSnowballs } from './snowball';
 
 type Room = keyof Ctx['layout']['INTERIORS'];
@@ -37,7 +38,7 @@ export function createHouses(ctx: Ctx, village: Built, interiors: ReturnType<typ
   // Integration (Lead, Log #018): Außen gilt das Gelände des World-Builders (Rodelhügel, Schneewehen am Rand).
   collision.setGroundFn((x, z) => {
     const mode = state.current === 'pause' ? state.previous : state.current;
-    return mode === 'interior' ? layout.INTERIOR_Y : groundHeight(x, z);
+    return mode === 'interior' ? layout.INTERIOR_Y : onIce(ctx, x, z) ? Math.max(.135, groundHeight(x, z)) : groundHeight(x, z);
   });
   let busy = false;
   function fadeMove(from: GameState, move: () => void) {
