@@ -1,3 +1,5 @@
+import { FEATURES } from '../config/features';
+import { wheelSite } from './waterWheel';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { HAMLETS } from '../config/layout';
@@ -8,8 +10,11 @@ import { outerTerrain } from './outerTerrain';
 export function outerHouses(root: T.Group, anchors: NonNullable<Built['anchors']>, colliders: NonNullable<Built['colliders']>) {
   const sectors = [new Map<T.Material, T.BufferGeometry[]>(), new Map<T.Material, T.BufferGeometry[]>()];
   for (const h of HAMLETS) {
-    const group = house({ id: h.style === 'wood' ? 'house6' : 'house5' }, h.style);
     const y = outerTerrain(h.x, h.z), angle = h.style === 'mill' ? Math.PI : Math.atan2(-h.x, -h.z);
+    const wheel = FEATURES.kugelLeben && h.style === 'mill' ? wheelSite(h.z) : null;
+    const group = house({ id: h.style === 'wood' ? 'house6' : 'house5' }, h.style, wheel ? {
+      x: (h.x-wheel.x)/h.size, y: (wheel.y-y+.11)/h.size,
+    } : undefined);
     group.position.set(h.x, y - .11, h.z);
     group.rotation.y = angle;
     group.scale.set(h.size, h.size * (h.style === 'barn' ? .85 : 1), h.size * (h.style === 'barn' ? 1.25 : 1));

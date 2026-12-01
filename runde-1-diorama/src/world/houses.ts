@@ -73,7 +73,7 @@ function snowLip(length: number, depth: number, height: number, phase: number) {
   return result;
 }
 
-export function house(spec: Pick<HouseSpec, 'id'>, outside?: 'mill' | 'wood' | 'farm' | 'barn') {
+export function house(spec: Pick<HouseSpec, 'id'>, outside?: 'mill' | 'wood' | 'farm' | 'barn', millShaft?: {x:number; y:number}) {
   const g = new T.Group();
   const [wall, roof, accent] = outside === 'barn' ? [0xa76c57,0x714431,0x995443] : outside === 'mill' ? [0xabb9c5,0x4f6c83,0x526d61] : facade[spec.id];
   const h = spec.id === 'chapel' ? 4.7 : spec.id === 'house6' ? 3.65 : 4.2;
@@ -155,7 +155,10 @@ export function house(spec: Pick<HouseSpec, 'id'>, outside?: 'mill' | 'wood' | '
     p.add(box(1.35, .95, .17), accent, 0, h + .70, 2.99);
     for (const x of [-.28, .28]) lit.add(box(.46, .71, .1), 0xffca7d, x, h + .70, 3.09);
   }
-  if (outside === 'mill') {
+  if (millShaft) {
+    const start = 2.85, span = millShaft.x - start;
+    p.add(cylinder(.19,.21,span,10).rotateZ(Math.PI/2), 0x9e8a77, start+span/2,millShaft.y,0);
+  } else if (outside === 'mill') {
     const x = 3.17, y = 1.90;
     p.add(new T.TorusGeometry(1.47,.13,7,28).rotateY(Math.PI / 2), 0x9a7051, x, y, 0);
     p.add(cylinder(.20,.20,.63,10).rotateZ(Math.PI / 2), 0x9e8a77, x, y, 0);

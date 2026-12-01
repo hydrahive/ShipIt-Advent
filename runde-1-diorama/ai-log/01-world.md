@@ -855,3 +855,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 065 Teil B · Rad, Windmühle und Bachkahn hinter kugelLeben
 - **Ergebnis:** Bachmühlenrad aus starrem Häuserbatch lösen; Windmühle mit eigenem Standort im Waldring und kompakter gemeinsamer Turm-/Flügelgeometrie; niedriger Kahn mit emissiver Buglaterne. Testlauf im Vordergrund unter Sperre.
 - **Belege:** ai-log/prompts/065-kugel-leben.md#teil-b--world-bewegung-in-der-kugel
+
+### 124 · 2026-12-01 18:52 CET · N26: Bachmühlenrad ans Wasser setzen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Three.js
+- **Prompt/Auftrag:** 065 B1 · vorhandenes Rad beweglich machen
+- **Ergebnis:** Das alte Rad bleibt bei Flag 0 unverändert. Bei Flag 1 kommt die Achse in den Häuserbatch und ein separater Rotor an die Wasserkante. Die Schaufeln tauchen sichtbar ein.
+- **Belege:** src/world/{waterWheel,houses,outerHouses}.ts
