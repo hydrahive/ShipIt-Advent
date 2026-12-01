@@ -2038,3 +2038,21 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - **`kugelLeben` vorläufig an** (Mühlen, Kahn: 6–7/10, keine Kosten, Wunsch N26)
   - **`dorfLook` vorläufig unentschieden:** an, wenn die Nachrunde das Figurenlicht ≥ 5 bringt, sonst Teilpaket (Waldring und Fenster immer, weil der Waldring N24/N25 löst). Der Waldring hängt laut Code **nicht** an `dorfLook`, sondern ist immer aktiv.
+
+### 106 · 2026-12-01 19:39 CET · Hütten-Feuer und Sichtachse: 3 Fixes, Bilder fehlen → Lead-Lauf 106
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 382b1d55 (schneekugel-npc)
+- **Ergebnis:**
+  - **Ursache Leuchtfleck:**
+    - `fire.ts:20–33,55`: RGB-Kern bis (12, 10,4, 8) bei drei gekreuzten Flammenkarten
+    - `post.ts:20–26`: Bloom-Schwelle 1,02
+    - Folge: Die Konturen laufen im Bloom zusammen; der Glow-Ball liegt darunter, er war kein Deckel
+  - Commits:
+    - `1ea69f1` vier einzeln flackernde Zungen auf einer Karte, schwächerer Glow, getrennte Glutstücke
+    - `3d1df64` Sitzkamera an die rechte Tischkante, Strümpfe höher und seitlich, Sessel nach rechts
+    - `7e92356` Lampe aus dem Kugelschatten, Trefferanker folgt
+  - Offline-Strahltest: Der alte Sitzstrahl traf die Tischplatte, der neue verfehlt sie für 3 Glutpunkte
+  - cabin.mjs (vor `7e92356`) brach mit `'globe' !== 'lamp'` ab; durch `7e92356` behoben, im Browser ungeprüft
+  - Bilder fehlen (geteilte Sperre nicht bekommen)
+  - **Lead-Lauf 106** (`_work/lead-tests/106-feuer/`, exklusiv): Hütten-Bilder, cabin, e2e
+- **Entscheidung/Notiz:** Merge nach main, wenn cabin und e2e grün sind und die Einzelbewertung Feuer ≥ 6 in `k1-kamin` und `k1-sitzplatz-kamin` ergibt
