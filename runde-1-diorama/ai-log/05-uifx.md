@@ -257,3 +257,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Schärfezug nur außerhalb der projizierten Kugel.
 - **Ergebnis:** Blur weich erst jenseits der konservativ gepolsterten Silhouette, einschließlich seitlich versetzter Kameras.
 - **Belege:** src/fx/finish.ts
+
+### 035 · 2026-12-01 18:34 CET · Linse: sechs Suiten und GPU-Paar unter Sperre
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; GPT-5
+- **Prompt/Auftrag:** Technikabnahme nach Main-Merge und Einzelbild des neuen Anflugs.
+- **Ergebnis:** Sechs Suiten Exit 0; E2E Flag aus 3550 ms. Der Flug erhält realDt, nicht den gekappten dt. RTX 5060 Ti: 10,5→9,3 ms p95, Startlast 16,94→10,26, 0 LINKFAIL. Hüttenflug hat Überlappung von Zimmer, Dorf, Schatten und Glastranmission; 356→357 ist ein Szenenmaximum, kein zusätzlicher Finish-Pass. GPT-5: „6/10. Die Miniatur trennt sich dank starkem Bokeh gut vom Hintergrund, aber ihre eigenen Details wirken weich und leicht verwaschen statt knackscharf.“
+- **Belege:** _work/uebergang/sperre/{run.log,e2e.log,gpu-0.log,gpu-1.log,anflug/einflug-1.png}
