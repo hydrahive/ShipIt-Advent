@@ -277,3 +277,19 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Die Trailer der Engine lauten wieder `ChatGPT / Gameplay` (Auftrag startete vor der Skill-Präzisierung). Zuordnung: `schneekugel-engine`, `openai-codex/gpt-6.2-sol`.
   - Vertragswunsch der Engine: Anker `bench:workshop` und `candle:chapel` → kommt mit World-Auftrag 017 (Innenräume).
+
+### 019 · 2026-12-01 01:57 CET · Tag r1-m1, Testseite, Panne mit pgrep, Prozess-Leck im Audio-Test
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, `gh`, bash
+- **Prompt/Auftrag:** M1 abschließen und veröffentlichen
+- **Ergebnis:**
+  - Tag `r1-m1` gepusht. STATUS (Abnahme-Tabelle), CHANGELOG und ENTSTEHUNG fortgeschrieben.
+  - Die M1-Uhrzeit in ENTSTEHUNG stand zuerst geschätzt als „~02:25“ da. Korrigiert auf **01:55** (Commit-Zeit `41fb0e3`), Commit `77abe21`.
+  - **Panne 2:** `kill $(pgrep -f "vite preview … 18104")` beendete die eigene Shell (Exit −15). Commit und Push waren schon durch, die Testseite lief nicht mehr.
+  - **Prozess-Leck:** `tests/audio-ingame.mjs` beendete beim `server.kill()` nur den `npx`-Wrapper. Ein verwaister Vite-Preview (PID 2402405, Port 18230) blockierte per Vite-8-Projektsperre jeden weiteren `preview`.
+    Behoben: Vite direkt starten, `detached` und `--bypass-lock`, Prozessgruppe beenden. Nachweis: danach 0 Listener auf 18230.
+  - Neu: `scripts/testseite.sh` (Build + Neustart nur über die PID-Datei). Ablauf 06 ergänzt.
+- **Belege:**
+  - `scripts/testseite.sh` → `Testseite läuft: http://127.0.0.1:18104/ (PID 2404271, Build: 77abe21)`
+  - Pages `build.txt` → `Build: 77abe21 2026-12-01T00:56:49Z`, Run `success`
+  - `node tests/audio-ingame.mjs` erneut → `AUDIO IM SPIEL OK`, Port 18230 danach frei

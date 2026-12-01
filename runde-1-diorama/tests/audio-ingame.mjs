@@ -8,7 +8,9 @@ import { chromium } from 'playwright-core';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 const port = Number(process.env.SHIPIT_PORT ?? 18230);
-const server = spawn('npx', ['vite', 'preview', '--port', String(port), '--strictPort'], { cwd: project, stdio: 'ignore' });
+// Vite direkt (nicht über npx) und als eigene Prozessgruppe starten, damit server.kill/process.kill(-pid) alles beendet.
+const server = spawn(process.execPath, [join(project, 'node_modules/vite/bin/vite.js'), 'preview', '--port', String(port), '--strictPort', '--bypass-lock'],
+  { cwd: project, stdio: 'ignore', detached: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_EXECUTABLE ?? join(process.env.HOME, '.cache/ms-playwright/chromium-1248/chrome-linux64/chrome'),
@@ -84,5 +86,5 @@ try {
   console.log('AUDIO IM SPIEL OK · 0 Konsolenfehler');
 } finally {
   await browser.close();
-  server.kill();
+  try { process.kill(-server.pid, 'SIGTERM'); } catch { server.kill(); }
 }
