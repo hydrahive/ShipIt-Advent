@@ -2225,3 +2225,23 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - **Blocker für Mi 13:00.** Ist er nicht behoben, wird das auslösende Flag (vermutlich `filmlook` oder `transition`) **aus** ausgeliefert
   - Zu prüfen ist auch, ob der Fehler schon im heutigen Online-Stand (Flags aus) auftritt. Wenn ja, ist er schon live und hat Vorrang. Das ist Teil des fx-Auftrags (Flag-Matrix).
+
+### 116 · 2026-12-01 21:12 CET · Schwarzes Rechteck: echter Spielfehler (NaN im Nordlicht), behoben und gemergt; Lead-Fehleinschätzung korrigiert
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung b2abb396 (schneekugel-fx); N28/N29 („ich sehe kein schwarzes dreieck“, Screenshot)
+- **Ergebnis:**
+  - **Ursache:**
+    - `src/fx/finale.ts:48`: `pow(1.0 - band.y, 1.8)` mit negativer Basis (Vertex-Welle schiebt `band.y` > 1) ergibt NaN
+    - UnrealBloom verbreitet NaN über die Mips zu einem Block mit Treppenkanten
+    - NVIDIA/Vulkan, **unabhängig von allen R2-Flags** (Matrix a–d: 981/978/978/978 NaN-Kanäle vor Bloom → 0 mit nur dem Nordlicht-Fix)
+  - Zusätzlich robust:
+    - `post.ts:25`: NaN, Inf und Clamp 64 vor Bloom
+    - `finish.ts`: `inversesqrt` statt `normalize(v+1e-6)`, `globeRadius` ≥ 0,001, NaN- und Clamp-Schutz am Ausgang
+    - `isnan`/`isinf` sind in GLSL ES 3.0 verfügbar (three 0.187 ist nur WebGL2)
+  - **Trailer:** Ganz schwarze Shots = `CONTEXT_LOST_WEBGL` beim Kaltstart des Aufnahmewerkzeugs. `media-capture.mjs:263–280` wartet jetzt auf einen gültigen Farbpuffer bzw. bricht ab. Wiederholung: **0/750** schwarze Frames.
+  - fx, e2e und cabin grün; Build mit GLSL-Check grün
+  - Lead-Bildprüfung `_work/trailer-nan/nachher/spiel-finale-a.png`: „no black/gray rectangle … aurora, glowing tree, firework“
+  - **Gemergt** `f167f1d`; Testseite auf `f167f1d` mit lokal eingeschalteten Kandidaten-Flags
+- **Entscheidung/Notiz:**
+  - **Korrektur meiner Einschätzung an den Nutzer (#N29-Antwort):** Ich hatte das Rechteck vorläufig als Aufnahmeproblem eingestuft. Mein Gegentest war aber ungültig, weil der Bildschirm im Headless-Lauf leer blieb (Seitenhintergrund #101927). Es war ein echter Spielfehler, aber nur im **Finale** und nur auf NVIDIA/Vulkan. Der Screenshot des Nutzers zeigt den Dorfplatz **vor** dem Finale, deshalb sah er nichts.
+  - Der Fehler war wahrscheinlich auch in der **Online-Version** im Finale auf NVIDIA-Rechnern sichtbar; mit `f167f1d` ist er online behoben
