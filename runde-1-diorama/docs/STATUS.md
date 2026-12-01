@@ -1,55 +1,76 @@
 # Status „Die Schneekugel“
 
-Stand: 2026-12-01 01:56 CET · Phase: **M1 erreicht** (Tag `r1-m1`), Arbeit an M2 läuft
+Stand: 2026-12-01 06:00 CET · Phase: **M2 inhaltlich erreicht**, Realismus-Feinschliff und Medienpaket laufen
 
 | Meilenstein | Termin | Status |
 |---|---|---|
 | M0 Auftrag notiert, Werkzeuge geprüft, Log-System, Repo + Abläufe | Di 01.12. früh | ✅ erledigt |
-| M1 Graybox-Durchstich (durchspielbar, mit echter Welt-Optik und Musik) | Di 01.12. abends | ✅ erledigt, früher als geplant |
-| M2 MVP + Vorschau | Mi 02.12. 14:00 | ⏳ in Arbeit |
+| M1 Graybox-Durchstich | Di 01.12. abends | ✅ 01:55 (Tag `r1-m1`) |
+| M2 MVP + Vorschau | Mi 02.12. 14:00 | ✅ inhaltlich, alle MUST- und SHOULD-Punkte spielbar |
 | Feature-Freeze | Mi 02.12. 20:00 | – |
 | Abgabe | Mi 02.12. 23:59 | – |
 
 **Spielen:** https://hydrahive.github.io/ShipIt-Advent/runde-1/ · HydraHive-Testseite (Port 18104)
 
+**Integration auf `main`:** alle 6 Browser-Suiten grün (e2e, gameplay-m2, npc, fx, audio-ingame, sleigh), 0 Konsolenfehler.
+Build 10,5 MB, höchstens 178 Draw Calls auf Mittel (Grenze 300). Beleg: `_work/qa/m046/run.log`.
+
 ## Abnahme-Stand
 | ID | Stand | Beleg |
 |---|---|---|
-| T1 Build/Typen | ✅ | `npm run build` grün |
-| T2 < 40 MB, relativ | ✅ | `dist/` ca. 0,65 MB, läuft unter `/ShipIt-Advent/runde-1/` |
-| T3 < 10 s, 0 Fehler | ✅ | e2e: erster Frame 1,5 s, 0 Fehler |
-| T4 Qualitätsregler | 🟡 | Regler vorhanden, Wirkung noch nicht gemessen |
-| T5 < 300 Draw Calls | ✅ | max. 108 (e2e) bzw. 125 (World-Test) |
-| S1 Schreibtisch | ✅ | Sichtprüfung 8,5/10 |
-| S2 Kugel | ✅ | Transmission/IOR, Sockel mit Titel |
-| S3 Kamera + UI | ✅ | e2e |
-| S4 Schütteln | 🟡 | Federwackeln + Klang ja, dichter Schneewirbel fehlt |
-| U1 Einflug | ✅ | 3,5 s, Glasblitz |
-| U2 Landung + Audio | ✅ | e2e + `audio-ingame.mjs` |
-| W1 Dorf | ✅ | Sichtprüfung 9/10, Grenze 53 m |
-| W2 Nikolaus | ✅ | WASD/Shift/Space/V/Maus, Kollision |
-| W3 Häuser | ✅ Graybox | Bäckerei + Wohnstube begehbar, Innenräume in Arbeit (Auftrag 017) |
-| W4 Schlitten | ✅ Graybox | fliegen, Umlenkung, landen; echtes Modell in Arbeit (017) |
-| W5 NPCs mit Charme | 🟡 | 3 Dialoge (Platzhaltertexte), Figuren in Arbeit (017) |
-| W6 Quest | ✅ | 5/5, `finale:start` |
-| W7 HUD/Pause | ✅ | e2e |
-| A1 Musik nach Klick, Stumm | ✅ | `audio-ingame.mjs` |
-| A2 SFX/Lowpass | ✅ | `audio-ingame.mjs`, 18 SFX |
+| T1 Build/Typen | ✅ | `npm run build` (inkl. `tsc --noEmit`) |
+| T2 < 40 MB, relativ | ✅ | dist 10,5 MB, läuft unter `/ShipIt-Advent/runde-1/` |
+| T3 < 10 s, 0 Fehler | ✅ | e2e: erster Frame ca. 3 s (SwiftShader), 0 Fehler |
+| T4 Qualitätsregler | ✅ | fx.mjs misst jede Station auf Niedrig, Mittel und Hoch (Pixelratio, Schatten, Post, MSAA) |
+| T5 < 300 Draw Calls | ✅ | höchstens 178 (Schneewirbel, Mittel) |
+| S1–S4 Schreibtisch, Kugel, UI, Schütteln | ✅ | e2e, fx (Schneewirbel und Absetzen), audio |
+| U1/U2 Einflug, Landung | ✅ | e2e, audio-ingame (Lowpass) |
+| W1–W7 Dorf, Nikolaus, Häuser, Schlitten, NPCs, Quest, HUD | ✅ | e2e, npc, gameplay-m2, sleigh |
+| A1/A2 Musik und SFX | ✅ | audio-ingame (8 Lyria-Stücke, erst nach Klick, M stumm) |
+| R1 Kugel physisch | ✅ | Fundament bis zur Glaswand (`a14d6d4`) |
+| R2 Glas | ✅ | Transmission, HDR-Umgebung, Kerzenreflex, Holzsockel |
+| R3 PBR-Materialien | ✅ | Dorf (`0edba69`, `ae93e00`, `43e4cc9`), Innenräume (`a5bc383`), Figuren (`251b6a3`) |
+| R4 Figuren aus Bild→3D | ✅ | Nikolaus, Elf, Kind, Rentier, Bäckerin, Sängerin, Schneemann, Dorfbewohner |
+| R5 Licht | ✅ | Mondschatten, Kontakt-AO, Neutral-Tonemapping, Kaminlicht, Kamera-Look |
+| R6 Flocken-Physik | ✅ | Sinken und Taumeln (`5a99849`) |
+| R7 Audio realistisch | ✅ | Lyria-Arrangements, Kapelle (`2ae65e3`) |
+| R8 Recherche | ✅ | Dossiers A und B mit Umsetzungsstand |
+| **R9 Bildanalyse ≥ 7** | 🟡 **nicht erreicht** | siehe unten |
+| H1–H6 | ✅ | 4 Häuser, Schneemann, Chor, Rentiere, Schneebälle, Teich, Finale, Kuppel-Blick (`2c39bb6`), Fußspuren, Q-Beben |
+| C5 12 Sterne | ✅ | gameplay-m2 |
+| C1–C4 | ⛔ abgeschaltet | Flags `sledding`, `sleighRings`, `touch`, `outro` = false |
+| L1 README, CREDITS | ✅ | `README.md`, `CREDITS.md` (54 Assets) |
 | L2 Deploy-Link | ✅ | GitHub Pages |
+| L3 Screenshots und Trailer | ⏳ | Auftrag 043 läuft (v1), finaler Schnitt nach dem Freeze |
+| L4 KI-Nachweis | 🟡 | `ai-log/*.md`, `AI_PROCESS.md` ✅, `media/POST.md` folgt mit L3 |
+| L5 End-to-End | ✅ | `tests/e2e.mjs` + Protokolle |
 
-## Offene Blocker
-- keine. Bitte vor der Abgabe: kurzer Test auf echter Hardware/Firefox/Safari durch den Auftraggeber (60-FPS-Kriterium).
+## R9 – Realismus ehrlich
+Feste Kameras mit `tests/tools/r9-shots.mjs`, zwei Bildmodelle (Gemini mit Foto-Maßstab, GPT-4o mit Echtzeit-Spielgrafik-Maßstab).
+Die Einzelnoten schwanken beim selben Bild um bis zu ±3. Die Spannen unten stammen aus mehreren Läufen:
 
-## Offene Fragen an den Auftraggeber
-- Screenshots aus `Screenshots/` veröffentlichen? (teilmaskierte Admin-IP und fremde Projekt-Task sichtbar)
-- Kurze Hörprüfung der Melodien (aus dem Gedächtnis gesetzt)
+| Ansicht | Gemini (Foto) | GPT-4o (Echtzeit) |
+|---|---|---|
+| Schreibtisch | 4–7 | 6 |
+| Kugel nah | 3–5 | 6 |
+| Dorf | 2–3 | 4–6 |
+| Nikolaus nah | 3–7 | 4 |
 
-## Feedback Auftraggeber N8 (01.12. ~03:14) – Abarbeitung über Nacht
-| ID | Befund | Zuständig | Stand |
-|---|---|---|---|
-| F1 | Rentiere nur einseitig texturiert (Bild→3D projiziert Textur nur auf die Front) | schneekugel-world | ⏳ |
-| F2 | Schlittenflug: Maussteuerung auch für hoch/runter (Pitch) und Landen | schneekugel-engine | ⏳ |
-| F3 | „Extrem nebelig“ – Fog/Dunst/Bloom-Überblendung prüfen und reduzieren | Lead | ✅ Ursache: doppeltes Hemisphärenlicht + AgX-Entsättigung (nicht der Dunst). Fix Neutral-Tonemapping, Licht je Zustand. Nebel 8 → 2/10 (Lead-Log #033) |
-| F4 | Beinbewegungen Rentiere und NPCs verbessern | schneekugel-world (+ Recherche B) | ⏳ |
-| F5 | Nikolaus: Arme starr seitlich ausgestreckt (A-Pose) – müssen hängen und mitschwingen | schneekugel-world | ⏳ |
-| F6 | Allgemein: weiter recherchieren und fixen | Lead | ⏳ |
+Jede Etappe ist zusätzlich mit einem **Paarvergleich mit vertauschten Seiten** als Verbesserung belegt
+(Skill `realismus-bewertung`). Die Marke 7/10 wird damit nicht überall erreicht. Wir weisen das offen aus, statt es schönzurechnen.
+
+## Feedback Auftraggeber N8 (01.12. ~03:14)
+| ID | Befund | Stand |
+|---|---|---|
+| F1 | Rentiere nur einseitig texturiert | ✅ `e9315f4` (Fell auf beide Flanken projiziert) |
+| F2 | Schlitten: Maus hoch/runter, Landen | ✅ `d7caefe` (Maus-Pitch ±35°, Landehilfe, E zum Aussteigen) |
+| F3 | Extrem neblig | ✅ `2277d0d` (Hemisphärenlicht und Tonemapping; Nebel 8 → 2/10) |
+| F4 | Beinbewegungen | ✅ `e9315f4` (Gelenkbeugung bei Trab und Gang) |
+| F5 | Nikolaus-Arme starr | ✅ `e9315f4` (hängen, schwingen gegenläufig) |
+| F6 | Weiter recherchieren und fixen | ✅ Dossier B, Realismus-Etappen 032a–c, 038–042 |
+
+## Offene Punkte
+- **60 FPS auf „Mittel“** lassen sich headless (SwiftShader, ca. 8 FPS) nicht messen. Bitte auf echter Hardware prüfen
+  (Testseite oder Pages-Link, Chrome und Firefox). Wenn es ruckelt, ist der erste Hebel ein Wechsel auf Niedrig oder MSAA aus.
+- Medienpaket L3 (läuft), Discord-Post `media/POST.md`.
+- Frage an den Auftraggeber: Dürfen die Screenshots aus `Screenshots/` veröffentlicht werden? (teilmaskierte Admin-IP)

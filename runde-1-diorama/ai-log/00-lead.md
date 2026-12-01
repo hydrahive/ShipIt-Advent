@@ -856,3 +856,15 @@ Format und Regeln: `ai-log/README.md`.
     - → Auftrag an schneekugel-fx: Medienpaket
     - → Lead: Doku
 - **Belege:** `_work/qa/m046/run.log`, `_work/realismus/innen/lead-ab.png`, `lead-ba.png`
+
+### 047 · 2026-12-01 05:48 CET · Liefer-Unterlagen: Runden-README, AI_PROCESS.md, STATUS neu, Briefing 043 Medien
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude (Anthropic), git log (Trailer-Statistik), `assets.jsonl`
+- **Prompt/Auftrag:** Lieferumfang laut `docs/AUFTRAG.md` (README, Deploy, `/media`, `AI_PROCESS.md`)
+- **Ergebnis:**
+  - `runde-1-diorama/README.md` neu (L1): Ablauf, Steuerung aus `config/controls.ts`, Technik, Build und Tests, Deploy, Credits
+  - `AI_PROCESS.md` neu (L4, 3 Absätze): Werkzeuge und Modelle laut Commit-Trailern, Vorgehen mit Briefings, Worktrees und Abnahme, Nachweis und offene Ziele
+  - `docs/STATUS.md` neu (Stand 06:00): Abnahme-Tabelle, R9 offen mit Spannen aus mehreren Läufen, N8 F1–F6 ✅ mit Commits, offene Punkte (60 FPS auf echter Hardware prüfen)
+  - Repo-README: Runden-Status aktualisiert
+  - Briefing **043** Medienpaket v1 (Screenshots, Trailer per Skript und ffmpeg) an schneekugel-fx, Auftrag a6d100d9
+- **Belege:** Testseite 18104 liefert den aktuellen Build (`index-gW9ThN05.js` = dist); e2e erster Frame 3421 ms

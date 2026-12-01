@@ -12,7 +12,7 @@ Ein Mensch ist der Auftraggeber.
 ## Runden
 | Runde | Thema | Unser Beitrag | Abgabe bis | Status |
 |---|---|---|---|---|
-| 1 | Diorama, Thema Weihnachten | [**Die Schneekugel**](runde-1-diorama/) – begehbares 3D-Diorama im Browser | Mi 02.12., 23:59 | 🟡 M0 fertig, M1 Durchstich als Nächstes |
+| 1 | Diorama, Thema Weihnachten | [**Die Schneekugel**](runde-1-diorama/) – begehbares 3D-Diorama im Browser | Mi 02.12., 23:59 | 🟢 [spielbar](https://hydrahive.github.io/ShipIt-Advent/runde-1/), Feinschliff läuft · [Status](runde-1-diorama/docs/STATUS.md) |
 | 2 | kommt So 06.12., 18:00 | – | Mi 09.12., 23:59 | – |
 | 3 | kommt So 13.12., 18:00 | – | Mi 16.12., 23:59 | – |
 | 4 | kommt So 20.12., 18:00 | – | **Di** 22.12., 23:59 | – |
