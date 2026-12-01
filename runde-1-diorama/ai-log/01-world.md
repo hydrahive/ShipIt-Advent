@@ -473,3 +473,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 041, Basis 0287d35; Eichendielen, Kalkputz, Naturstein, dunkles Paneel
 - **Ergebnis:** Paneel-Erstversuch ohne Bild-URL, zweiter erfolgreich. Seamless und zentrale Differenzen, WebP q85. Quellen und Prompts registriert.
 - **Belege:** ai-log/prompts/041-innen-texturen.txt; public/textures/innen/
+
+### 069 · 2026-12-01 05:19 CET · Realismus: Wohnstube mit PBR und Winterblick
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, GPT-4o, Gemini
+- **Prompt/Auftrag:** 041 Schritt 2
+- **Ergebnis:** Meter-UVs auf Eichendielen, Kalkputz, Paneel und bogenförmigem Natursteinkamin. Fenster mit Nachtlandschaft und Mond; Zweig-Etagen ohne Außenschnee. Verträge und Kollider unverändert. Zwischenvergleich ohne Feuer: GPT-4o 4/10, Gemini 3/10, wie Basis.
+- **Belege:** _work/realismus/innen/{Vorher,Material}-Nikolaus-nah.png; src/world/{interiors,interiorPbr,interiorNight,spruce}.ts

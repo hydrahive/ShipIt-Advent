@@ -1,6 +1,9 @@
 import * as T from 'three';
 import type { Built, Quality } from '../core/types';
 import { INTERIOR_Y, INTERIORS } from '../config/layout';
+import { finishInteriorSurface } from './interiorPbr';
+import { nightView } from './interiorNight';
+import { spruce } from './spruce';
 import { ball, box, Cutouts, cylinder, seed } from './craft';
 
 type RoomId = keyof typeof INTERIORS;
@@ -17,6 +20,10 @@ function roomShell(id: RoomId, wall: number, trim: number, colliders: NonNullabl
   const { x, z, w, h, d } = INTERIORS[id], hw = w / 2, hd = d / 2;
   const root = new T.Group(); root.name = `room:${id}`; root.position.set(x, INTERIOR_Y, z);
   const solid = new Cutouts();
+  const planks = new Cutouts(), plaster = new Cutouts(), panels = new Cutouts();
+  const real = id === 'livingroom';
+  const surfaceBox = (c: number, x: number, y: number, z: number, w: number, h: number, d: number, batch: Cutouts) =>
+    (real ? batch : solid).add(box(w,h,d),c,x,y,z);
   const put = (c: number, px: number, y: number, pz: number, sx: number, sy: number, sz: number) =>
     solid.add(box(sx, sy, sz), c, px, y, pz);
   const block = (px: number, py: number, pz: number, sx: number, sy: number, sz: number) => colliders.push({ type: 'box',
@@ -26,11 +33,11 @@ function roomShell(id: RoomId, wall: number, trim: number, colliders: NonNullabl
   const anchor = (key: string, px: number, pz: number) => { anchors[key.startsWith('npc:') ? key : `${key}:${id}`] = new T.Vector3(x + px, INTERIOR_Y, z + pz); };
   anchor('inside', 0, hd - 1.5); anchor('exit', 0, hd - .5);
   for (const sign of [-1, 1]) {
-    put(wall, sign * (hw + .15), h / 2, 0, .3, h, d + .3);
-    put(trim, sign * (hw - .028), .48, 0, .055, .96, d);
+    surfaceBox(real ? 0xf6e6cb : wall, sign * (hw + .15), h / 2, 0, .3, h, d + .3, plaster);
+    surfaceBox(real ? 0xf3e7d8 : trim, sign * (hw - .028), .48, 0, .055, .96, d, panels);
     block(sign * (hw + .5), h / 2, 0, 1, h, d + 2);
-    put(wall, 0, h / 2, sign * (hd + .15), w, h, .3);
-    put(trim, 0, .48, sign * (hd - .028), w, .96, .055);
+    surfaceBox(real ? 0xf6e6cb : wall, 0, h / 2, sign * (hd + .15), w, h, .3, plaster);
+    surfaceBox(real ? 0xf3e7d8 : trim, 0, .48, sign * (hd - .028), w, .96, .055, panels);
     block(0, h / 2, sign * (hd + .5), w + 2, h, 1);
     for (const y of [.96, h - .18]) {
       put(wood, sign * (hw - .06), y, 0, .12, .13, d);
@@ -38,7 +45,8 @@ function roomShell(id: RoomId, wall: number, trim: number, colliders: NonNullabl
     }
   }
   const rng = seed(37), rows = id === 'chapel' ? 16 : 12;
-  for (let i = 0; i < rows; i++) {
+  if (real) surfaceBox(0xf2e5d6, 0, -.085, 0, w, .17, d, planks);
+  else for (let i = 0; i < rows; i++) {
     const pz = -hd + (i + .5) * d / rows, split = (i % 3 - 1) * w * .17;
     for (const [a, b] of [[-hw, split], [split, hw]]) {
       const color = [0xad7857, 0xb48461, 0xbd8b67, 0xa97759][Math.floor(rng() * 4)];
@@ -61,6 +69,11 @@ function roomShell(id: RoomId, wall: number, trim: number, colliders: NonNullabl
   const point = new T.PointLight(0xffbf89, id === 'chapel' ? 48 : 34, 15, 2);
   point.position.set(0, lightY - .26, .15); root.add(point);
   glow.finish(root, new T.MeshBasicMaterial({ vertexColors: true }));
+  if (real) {
+    finishInteriorSurface(planks, root, 'eiche', 2, 3.3);
+    finishInteriorSurface(plaster, root, 'putz', 1.7, 1.7);
+    finishInteriorSurface(panels, root, 'paneel', 1.66, 1.7);
+  }
   return { root, solid, put, block, anchor, point };
 }
 type Room = ReturnType<typeof roomShell>;
@@ -157,19 +170,33 @@ function bakery(r: Room) {
   carpet(r, -1.96, .92, 1.68, 3.42, 0x8c4a4b);
 }
 
+function nightWindow(r: Room, x: number, y: number) {
+  const z = -3.94;
+  const glass = new T.Mesh(new T.PlaneGeometry(1.95,1.52), new T.MeshBasicMaterial({map:nightView(),toneMapped:false}));
+  glass.position.set(x,y,z); r.root.add(glass);
+  const profile = new Cutouts();
+  for (const dx of [-.99,0,.99]) profile.add(box(dx ? .14 : .052,1.68,.17), 0xeee2cf,x+dx,y,z+.08);
+  for (const dy of [-.79,.15,.79]) profile.add(box(2.07,dy===.15?.044:.12,.17),0xe9d9c3,x,y+dy,z+.081);
+  profile.add(box(2.31,.10,.39),0xf5ebd7,x,y-.85,z+.143);
+  finishInteriorSurface(profile,r.root,'paneel',1.68,1.68);
+}
+
 function livingroom(r: Room) {
   const { put: p, solid: g, block } = r;
   r.anchor('fireplace', 0, -3); r.anchor('tree', 3, -2);
   r.anchor('stocking', -1.3, -2.65); r.anchor('gramophone', -3.17, .18);
-  windowCard(r, -3.35, 2.52, -3.85);
-  const brick = [0xaa674e, 0xbc7c64, 0xa96250];
-  p(0x422f32, 0, 1.09, -3.82, 2.55, 2.17, .32);
-  for (let i = 0; i < 8; i++) for (let j = -2; j <= 2; j++) {
-    if (i < 5 && Math.abs(j) < 2) continue;
-    p(brick[(i + j + 3) % 3], (j + (i % 2 - .5) * .23) * .46, .14 + i * .259, -3.61, .437, .24, .51);
-  }
-  p(wood, 0, 2.14, -3.52, 2.78, .17, .9);
-  p(0xa58b77, 0, .09, -3.31, 2.64, .18, 1.29);
+  nightWindow(r, -3.44, 2.45);
+  const masonry = new Cutouts();
+  const arch = new T.Shape();
+  arch.moveTo(-1.3,0); arch.lineTo(-.64,0); arch.lineTo(-.64,.82);
+  arch.absarc(0,.82,.64,Math.PI,0,true);
+  arch.lineTo(.64,0); arch.lineTo(1.3,0); arch.lineTo(1.25,2.13);
+  arch.lineTo(-1.25,2.13); arch.closePath();
+  masonry.add(new T.ExtrudeGeometry(arch,{depth:.47,bevelEnabled:true,bevelThickness:.033,bevelSize:.038,bevelSegments:2,steps:1}),0xf5f2ea,0,.015,-3.93);
+  masonry.add(box(2.67,.17,1.29),0xaba6a0,0,.085,-3.31);
+  masonry.add(box(1.34,1.42,.09),0x57524f,0,.72,-3.88);
+  finishInteriorSurface(masonry,r.root,'stein',1.54,1.4);
+  p(wood, 0, 2.14, -3.52, 2.72, .15, .81);
   block(0, 1.1, -3.55, 2.68, 2.2, .9);
   for (const s of [-1, 1]) g.add(cylinder(.102, .116, .77, 8).rotateZ(Math.PI / 2).rotateY(s * .53), wood, 0, .27, -3.49 + s * .13);
   const fire = new Cutouts();
@@ -182,20 +209,22 @@ function livingroom(r: Room) {
   g.add(ball(.055), brass, stockingX, 2.112, -3.053);
   carpet(r, .05, .83, 3.42, 3.08, 0xa05253);
   const tx = 3.52, tz = -2.87;
-  g.add(cylinder(.16, .21, .54, 7), wood, tx, .33, tz);
-  g.add(cylinder(.48, .4, .27), 0xb78363, tx, .135, tz);
-  const candles = new Cutouts();
-  for (let i = 0; i < 3; i++) {
-    const y = .96 + i * .48, radius = .99 - i * .23;
-    g.add(cylinder(0, radius, 1.11, 9).rotateY(i * .16), [0x356354, 0x3e735b, 0x51816b][i], tx, y, tz);
-    for (let j = 0; j < 5; j++) {
-      const a = j * Math.PI * .4 + i * .49;
-      const x = tx + Math.sin(a) * radius * .9, z = tz + Math.cos(a) * radius * .9;
-      g.add(cylinder(.034, .047, .17, 7), cream, x, y - .36, z);
-      flames(candles, x, y - .212, z, .037);
-    }
-  }
-  g.add(ball(.17).scale(1, 1.35, .45), brass, tx, 2.61, tz);
+  g.add(cylinder(.48, .4, .27), 0x826b50, tx, .135, tz);
+  const tree = spruce(2.49,.97,true,false);
+  tree.crown.position.set(tx,.18,tz); tree.trunk.position.copy(tree.crown.position);
+  r.root.add(tree.crown,tree.trunk);
+  tree.crown.receiveShadow = tree.trunk.receiveShadow = true;
+  const candles = new Cutouts(), ornaments = new Cutouts();
+  const rng = seed(351);
+  tree.ornaments.forEach(({x,y,z}, i) => {
+    const px=tx+x, py=.18+y, pz=tz+z;
+    if (i%2===0) {
+      g.add(cylinder(.024,.031,.13,8),cream,px,py+.065,pz);
+      flames(candles,px,py+.155,pz,.032);
+      g.add(cylinder(.055,.032,.025,9),brass,px,py,pz);
+    } else ornaments.add(ball(.055 + rng()*.029),i%3 ? 0x91342c : 0xbc9150,px,py-.06,pz);
+  });
+  ornaments.finish(r.root,new T.MeshStandardMaterial({vertexColors:true,roughness:.27,metalness:.36}));
   const candleMesh = candles.finish(r.root, lampMaterial()); candleMesh.visible = false;
   block(tx, 1.24, tz, 1.66, 2.48, 1.67);
   // Sessel: Kissen, separate Armlehnen, Paspel und Knöpfe.

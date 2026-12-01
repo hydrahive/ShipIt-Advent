@@ -24,7 +24,7 @@ function spray(length: number, width: number, rise: number, snow: boolean) {
 
 const foliage = new T.MeshStandardMaterial({ vertexColors: true, roughness: .88, side: T.DoubleSide });
 let bark: T.MeshStandardMaterial | undefined;
-export function spruce(height: number, width: number, hero = false) {
+export function spruce(height: number, width: number, hero = false, snowy = true) {
   const group = new T.Group();
   const rng = seed(hero ? 2017 : 4511), b = new Cutouts();
   const ornaments: T.Vector3[] = [];
@@ -39,7 +39,7 @@ export function spruce(height: number, width: number, hero = false) {
       const droop = span * (-.22 + rng() * .18) + t * .14;
       const base = y + (rng() - .5) * height * .047;
       b.add(spray(span, w, droop, false).rotateY(a), [0x234d41, 0x184236, 0x345f4a][(j + i) % 3], 0, base, 0);
-      if ((j + i) % 5 !== 0) {
+      if (snowy && (j + i) % 5 !== 0) {
         b.add(spray(span * (.66 + rng() * .15), w * .81, droop * .72, true).rotateY(a),
           j % 3 ? 0xc3d3df : 0xaabdcf, 0, base + .048, 0);
       }
@@ -50,8 +50,8 @@ export function spruce(height: number, width: number, hero = false) {
   }
   // Irregular fresh shoots break up the slender crown.
   for (let i = 0; i < 7; i++) {
-    b.add(spray(height * .058, height * .014, height * .106, i % 2 === 0).rotateY(i * 2.4),
-      i % 2 ? 0x315849 : 0xd3e0ee, 0, height * (.89 + i * .006), 0);
+    b.add(spray(height * .058, height * .014, height * .106, snowy && i % 2 === 0).rotateY(i * 2.4),
+      !snowy || i % 2 ? 0x315849 : 0xd3e0ee, 0, height * (.89 + i * .006), 0);
   }
   const crown = b.finish(group, foliage);
   const trunkGeo = cylinder(height * .012, height * .041, height * .96, 9).translate(0, height * .48, 0);
