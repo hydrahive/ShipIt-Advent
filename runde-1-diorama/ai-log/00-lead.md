@@ -2447,3 +2447,13 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Merge ohne erneuten Sammellauf, weil Basis = main und nur `room.ts` betroffen ist. Der Sammellauf folgt mit den anderen N33-Punkten.
   - Die Messung fand Lücken nur an der Rückwand, der Nutzer schrieb „überall“. Weil die neue Hülle alle Wände umschließt, ist das abgedeckt; der Nutzer prüft auf seiner GPU.
+
+### 130 · 2026-12-02 00:23 CET · N34: Spalten größer → Rücknahme; F2 neu auf echter GPU
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** N34 (wörtlich in `docs/GESPRAECH.md`)
+- **Ergebnis:**
+  - `be739d5` nimmt `460093b` zurück; Build grün, gepusht, Testseite neu gebaut
+  - Auftrag 9519ac73 → **realismus** (Briefing `072b`): Nachstellen und Gegenprobe auf echter GPU
+- **Entscheidung/Notiz:**
+  - **Lead-Fehler:** Ich habe in #129 eine SwiftShader-Messung (`shots.mjs:5`) als Beleg akzeptiert. Die Bildprüfung zeigte nur das Ergebnis des Software-Renderers, nicht das, was der Nutzer auf seiner GPU sieht.
+  - Neue Regel für Bildbelege: Sichtbare Hütten- und Dorf-Fixes werden auf GPU (Vulkan) belegt. SwiftShader nur für Logik-Tests.
