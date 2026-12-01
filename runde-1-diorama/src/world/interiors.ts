@@ -210,6 +210,104 @@ function livingroom(r: Room) {
   return { fireMesh, candleMesh, fireMaterial };
 }
 
+function workshop(r: Room) {
+  const { put: p, solid: g, block } = r;
+  r.anchor('bench', -.6, -2.13); r.anchor('npc:foreman', -2.84, -2.7); r.anchor('cinnamon', 3.2, -3.51);
+  windowCard(r, -3.83, 3.07, -4.85);
+  const bench = (x: number, z: number, w: number) => {
+    for (const dx of [-1, 1]) for (const dz of [-1, 1]) p(wood, x + dx * (w / 2 - .24), .54, z + dz * .41, .18, 1.08, .18);
+    p(0xb2835f, x, 1.06, z, w, .19, 1.19);
+    p(0x9b6b51, x, .27, z, w - .24, .12, .91);
+    block(x, .575, z, w, 1.15, 1.19);
+  };
+  bench(-.62, -3.02, 3.56); bench(-3.62, .32, 3.08);
+  const toy = (x: number, y: number, z: number, color: number) => {
+    p(color, x, y + .17, z, .65, .21, .29);
+    p(0x7d5748, x - .165, y + .354, z, .25, .21, .28);
+    p(cream, x + .21, y + .315, z, .13, .22, .13);
+    g.add(cylinder(.079, .08, .16, 8), color, x + .21, y + .39, z);
+    for (const dx of [-.213, .213]) for (const s of [-1, 1])
+      g.add(cylinder(.114, .114, .064, 10).rotateX(Math.PI / 2), 0x574348, x + dx, y + .107, z + s * .158);
+  };
+  toy(-1.25, 1.155, -3.04, 0x597c73); toy(-4.08, 1.155, .22, 0xa7494e);
+  for (const x of [-4.56, -3.59]) {
+    p(0xa65c48, x, 1.34, .18, .27, .37, .31);
+    p(cream, x, 1.486, .18, .281, .056, .321);
+  }
+  p(0x805241, .14, 1.195, -3.02, .87, .08, .56);
+  g.add(cylinder(.061, .07, .42, 8).rotateZ(Math.PI / 2), 0xd4a365, .2, 1.27, -2.97);
+  p(0x666671, .37, 1.31, -2.97, .102, .16, .225);
+  for (const x of [.86, 5.29]) p(wood, x, 1.54, -4.62, .15, 3.08, .67);
+  for (const y of [.48, 1.1, 1.78, 2.45, 3.04]) p(wood, 3.08, y, -4.62, 4.55, .136, .72);
+  for (const [i, x] of [1.32, 1.87, 2.42, 3.66, 4.22, 4.77].entries()) {
+    for (const y of [.73, 2.02, 2.68]) {
+      p([0x738a83, 0xba8558, 0xd0a466, 0x996c77][i % 4], x, y, -4.55, .45, .34, .46);
+      p(cream, x, y + .033, -4.31, .18, .078, .019);
+    }
+  }
+  toy(1.7, 1.168, -4.52, 0xa7494e); toy(4.44, 1.168, -4.53, 0x58788b);
+  block(3.08, 1.54, -4.62, 4.55, 3.08, .74);
+  // Auf dem vorderen Regalbrett: rot verknotetes Zimtbündel.
+  for (let i = 0; i < 4; i++) g.add(cylinder(.054, .05, .37, 8).rotateZ(Math.PI / 2), 0xa75a41, 3.2, 1.235 + (i % 2) * .063, -4.42 - Math.floor(i / 2) * .08);
+  g.add(box(.052, .148, .186), 0xbd4751, 3.2, 1.268, -4.463);
+  carpet(r, .43, .73, 3.03, 3.72, 0x647d74);
+}
+
+function chapel(r: Room) {
+  const { put: p, solid: g, block } = r;
+  r.anchor('npc:choir', 2.35, -5.27); r.anchor('candle', 0, -5.21);
+  carpet(r, 0, .28, 1.78, 10.44, 0x8c4f60);
+  for (const side of [-1, 1]) for (const z of [-3.34, -1.6, .14, 1.88]) {
+    const x = side * 2.79;
+    p(wood, x, .53, z, 2.52, .13, .68);
+    p(0xa16e56, x, .85, z + .29, 2.51, .59, .13);
+    p(0xc3966f, x, 1.16, z + .29, 2.56, .09, .18);
+    for (const end of [-1, 1]) {
+      p(wood, x + end * 1.2, .53, z, .138, 1.06, .65);
+      g.add(ball(.13).scale(.57, 1, .6), 0xb68262, x + end * 1.2, 1.065, z - .19);
+    }
+    block(x, .58, z, 2.57, 1.16, .72);
+  }
+  p(0xa07d72, 0, .11, -6.94, 4.15, .22, 1.66);
+  p(wood, 0, .66, -6.69, 2.87, 1.05, .96);
+  p(cream, 0, 1.23, -6.69, 3.02, .19, 1.1);
+  p(0x915e74, 0, .91, -6.121, .74, .57, .049);
+  p(brass, 0, .91, -6.09, .062, .36, .035);
+  p(brass, 0, .96, -6.088, .243, .066, .035);
+  block(0, .66, -6.7, 3.02, 1.32, 1.1);
+  const lights = new Cutouts();
+  for (const x of [-1.12, -.77, .77, 1.12]) {
+    const h = Math.abs(x) > 1 ? .33 : .47;
+    g.add(cylinder(.088, .123, .07, 9), brass, x, 1.35, -6.55);
+    g.add(cylinder(.053, .059, h, 8), cream, x, 1.39 + h / 2, -6.55);
+    flames(lights, x, 1.434 + h, -6.55, .047);
+  }
+  lights.finish(r.root, lampMaterial());
+  const glass = new Cutouts();
+  function panel(x: number, y: number, z: number, a: number, scale: number) {
+    const cut = (points: number[][], color: number, front = .02, frame = false) => {
+      const shape = new T.Shape();
+      points.forEach(([px, py], i) => { if (!i) shape.moveTo(px, py); else shape.lineTo(px, py); }); shape.closePath();
+      (frame ? g : glass).add(new T.ShapeGeometry(shape).translate(0, 0, front).scale(scale, scale, scale).rotateY(a), color, x, y, z);
+    };
+    cut([[-.81, -1.32], [.81, -1.32], [.81, .48], [.51, .97], [0, 1.38], [-.51, .97], [-.81, .48]], 0x4b3b4e, 0, true);
+    const blue = 0x769dbf, violet = 0x867bae, teal = 0x79a89f, rose = 0xb36a83;
+    for (const s of [-1, 1]) {
+      const pane = (points: number[][], c: number) => cut(s < 0 ? points.map(([px, py]) => [-px, py]).reverse() : points, c);
+      pane([[.03, .76], [.26, .53], [.47, .76], [.03, 1.25]], blue);
+      pane([[.51, .019], [.746, .28], [.746, .456], [.49, .72], [.29, .49]], violet);
+      pane([[.56, -.03], [.747, -.26], [.747, .21]], rose);
+      pane([[.025, -.79], [.48, -.1], [.741, -.334], [.741, -.85], [.025, -.85]], teal);
+      pane([[.025, -.906], [.748, -.906], [.748, -1.25], [.025, -1.25]], blue);
+      pane([[.03, -.71], [.438, -.05], [.03, -.065]], rose);
+      pane([[.03, .015], [.449, .015], [.03, .693]], 0xf3cb85);
+    }
+  }
+  panel(0, 4.22, -7.94, 0, 1.4);
+  for (const side of [-1, 1]) for (const z of [-4.27, -.7, 2.9]) panel(side * 4.95, 3.73, z, -side * Math.PI / 2, .95);
+  glass.finish(r.root, new T.MeshStandardMaterial({ vertexColors: true, emissive: 0xc27ca9, emissiveIntensity: .45, roughness: .8 }));
+}
+
 export function buildInteriors(_q: Quality): Built & { controls: InteriorControls } {
   const root = new T.Group(); root.name = 'interiors';
   const anchors: Record<string, T.Vector3> = {};
@@ -222,6 +320,7 @@ export function buildInteriors(_q: Quality): Built & { controls: InteriorControl
   };
   bakery(rooms.bakery);
   const { fireMesh, candleMesh, fireMaterial } = livingroom(rooms.livingroom);
+  workshop(rooms.workshop); chapel(rooms.chapel);
   Object.values(rooms).forEach(room => { room.solid.finish(room.root); root.add(room.root); });
   return { root, colliders, anchors,
     controls: {

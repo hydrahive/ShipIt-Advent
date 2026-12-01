@@ -64,3 +64,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 017 · W5/T5: unterscheidbare Silhouetten und sechs Animationsmodi
 - **Ergebnis:** Kind, Bäckerin, Elf, Schneemann, Sänger, Rentier und Dorfbewohner. Genähte Kanten, rollengerechte Kleidung, klappbare Gliedmaßen und sichtbare Sprech-/Singbewegung; Karottennase getrennt schaltbar. Kein Dialogtext oder Platzierungslogik in World.
 - **Belege:** src/world/character.ts; npm run typecheck grün.
+
+### 010 · 2026-12-01 01:57 CET · Werkstatt und Kapelle
+- **Agent/Rolle:** schneekugel-world / World-Builder
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, tsc
+- **Prompt/Auftrag:** 017 · W3/W5/T5: SHOULD-Räume und Übergabe an Gameplay/NPC
+- **Ergebnis:** Werkbänke, Spielzeug, Zimtbündel, Bankreihen, geometrisch geschnittene Buntglasfenster und Altar. bench:workshop und candle:chapel als präzise Positionen für die vorhandenen Gameplay-Aktivitäten ergänzt; keine Flag-Datei geändert.
+- **Belege:** src/world/interiors.ts; npm run typecheck grün.
