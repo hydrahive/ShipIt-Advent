@@ -115,7 +115,9 @@ export function createDesk(ctx: Ctx, shaking: Object3D, playerPose: (pos: Vector
         camera.position.set(deskBase.x + Math.sin(angle) * deskBase.z, deskBase.y + parallax.y * 17 * layout.DESK_UNITS_SCALE, Math.cos(angle) * deskBase.z);
         camera.lookAt(aim.copy(deskAim).addScaledVector(parallax, 5 * layout.DESK_UNITS_SCALE));
       }
-      clips(layout.DESK_NEAR, layout.DESK_FAR, layout.DESK_CAMERA.fov);
+      // Das Hüttenfenster zeigt echtes Gelände und eine 30-m-Himmelskuppel.
+      // Die alte Zimmer-Ferne entspricht nur acht Metern im Hüttenmaßstab.
+      clips(layout.DESK_NEAR, cabin ? 34 * layout.DESK_SCALE : layout.DESK_FAR, layout.DESK_CAMERA.fov);
       // Federdämpfung (Lead #029): semi-implizit in Teilschritten ≤ 1/120 s. Vorher explizites Euler mit
       // ungedeckeltem realDt → bei < ~15 FPS instabil (Kugel drehte bis 2·10^5 rad, gemessen unter SwiftShader).
       const steps = Math.min(8, Math.max(1, Math.ceil(Math.min(dt, .1) * 120)));

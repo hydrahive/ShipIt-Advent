@@ -1118,3 +1118,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Figurenlicht und Lichtfall im Dorf
 - **Ergebnis:** Figurenlicht bleibt 3/10; Fenster 7→5, Laternen 5→6, Erdung 6→6, Film 5→4. Kuppel-Lichtfall weiterhin nicht überzeugend. Das lokale IBL-Debuginstrument saß am alternativen Aufnahmepfad und lief nicht; kein separater Debug-Nachweis. Beide Hauptansichten unverändert 157/144 Calls. e2e, npc und gameplay-m2 in exklusiver Sperre Exit 0. Kein weiterer Bildlauf.
 - **Belege:** _work/figuren-aussen/{bewertung.md,bildsperre.log,suitensperre.log,vorher,nachher,e2e.log,npc.log,gameplay-m2.log}.
+
+### 162 · 2026-12-01 21:24 CET · Realismus: Fensterdiagnose und Reparatur
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 069, Punkte 1 und 2
+- **Ergebnis:** Alte Far-Grenze 6400 = 8 m schneidet Himmel bei 25 m und entfernte Tannen weg. Durch Blickwinkel kommen seitliche Hanggrenzen hinzu. Hütte erhält 34 m Fernsicht, breiten Hang und durchgehende Himmelskuppel; Lehnziel schaut durch die Öffnung.
+- **Belege:** _work/huette-fenster-baum/vorher.log sowie Diagnosebilder.

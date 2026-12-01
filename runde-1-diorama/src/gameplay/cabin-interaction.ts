@@ -84,7 +84,9 @@ export function createCabinInteraction(ctx: Ctx, cabin: CabinApi, seat: ReturnTy
         approach.copy(outside).addScaledVector(outward, -.29 * ctx.layout.DESK_SCALE);
         approach.y -= .065 * ctx.layout.DESK_SCALE;
         camera.getWorldDirection(view).multiplyScalar(ctx.layout.DESK_SCALE).add(camera.position);
-        outside.addScaledVector(outward, ctx.layout.DESK_SCALE);
+        // Durch die Fenstermitte nach draußen statt entlang der schrägen
+        // Anflugachse; die Sitzkamera übernimmt wieder beim Zurücklehnen.
+        outside.addScaledVector(outward.set(0, .13, -1).transformDirection(cabin.root.matrixWorld), ctx.layout.DESK_SCALE);
         camera.position.lerp(approach, k); camera.lookAt(view.lerp(outside, k));
         actions.hint('Klicken oder Esc: Zurück zum Schreibtisch'); target = null; return;
       }
