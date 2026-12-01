@@ -133,3 +133,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** 067: geteilter Bildlauf, exklusive Suiten, Halt vor Frostbert
 - **Ergebnis:** Zunächst blieb das Gespann nach der Freigabe wegen weiterer Figuren im Korridor stehen. Der Test isoliert jetzt das Hindernis; Abstand 1,46 m, nach Freigabe fährt es weiter. Alle drei Suiten grün. Gespannbilder 10/10 und 9/10; Arme nicht erhoben, aber als steif bewertet (2/10).
 - **Belege:** _work/npc/gespann/{bilder,npc,gameplay-m2,e2e,suiten}.log; Sperrlasten 6.58/9.05/12.31/13.78
+
+### 020 · 2026-12-01 21:19 CET · fix(r1): Sitzkamera langsamer drehen und nachführen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/069-huette-fenster-baum-maus.md, Punkt 3
+- **Ergebnis:** N30: Sitzkamera mit 0,0028 statt 0,0055 rad/px und Dämpfungsrate 6,5 statt 13 pro Sekunde. Drag-Schwelle und Blickgrenzen bleiben unverändert.
+- **Belege:** src/gameplay/cabin-camera.ts:6,28–29,75

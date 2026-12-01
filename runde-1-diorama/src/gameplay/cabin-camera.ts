@@ -3,7 +3,7 @@ import type { Object3D } from 'three';
 import type { Ctx } from '../core/types';
 
 const rotation = { min: MathUtils.degToRad(-55), max: MathUtils.degToRad(35) };
-const TURN = .0055, DRAG_THRESHOLD = 5;
+const TURN = .0028, DRAG_THRESHOLD = 5, LOOK_DAMPING = 6.5;
 
 export function createCabinCamera(ctx: Ctx, frame: Object3D, globeCenter: Vector3) {
   const { camera, renderer, state, events } = ctx;
@@ -72,7 +72,7 @@ export function createCabinCamera(ctx: Ctx, frame: Object3D, globeCenter: Vector
     get dragging() { return gesture?.dragged ?? false; },
     get yaw() { return yaw; },
     update(dt: number, t: number) {
-      yaw = MathUtils.damp(yaw, goalYaw, 13, dt); pitch = MathUtils.damp(pitch, goalPitch, 13, dt);
+      yaw = MathUtils.damp(yaw, goalYaw, LOOK_DAMPING, dt); pitch = MathUtils.damp(pitch, goalPitch, LOOK_DAMPING, dt);
       // Shift both angles together to preserve the slew across every revolution.
       if (Math.abs(yaw) > 2 * Math.PI) {
         const offset = Math.trunc(yaw / (2 * Math.PI)) * 2 * Math.PI;
