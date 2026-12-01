@@ -192,3 +192,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Nach unveränderter Bildnote nur Laternen und Bodendunst mit dorfLook ausliefern.
 - **Ergebnis:** Ein eigener opt-in Zweig schaltet Terrainfarben, Pulver-Shader sowie Spur-, Rauheits- und Glitzeränderungen gemeinsam. Unveränderte Basis-Snippets bleiben aktiv; typecheck und build grün.
 - **Belege:** src/config/features.ts; src/world/village.ts; _work/dorf/d1-glsl/build-d1.log
+
+### 026 · 2026-12-01 19:18 CET · Reservierte GLSL-Deklarationsnamen im Build erkennen
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Node; TypeScript
+- **Prompt/Auftrag:** Reservierte Bezeichner in eingebetteten Shadern mit Dateiposition melden.
+- **Ergebnis:** Der Check findet auf 4f84880^ zweimal patch (42:11 und 51:11; Exit 1); auf dem Kopf 98 Dateien ohne Treffer. Fixture deckt Funktionen, Parameter, Mehrfachdeklarationen, Kommentare und verschachtelte Templates ab. Prebuild und Build grün; kein Browserlauf.
+- **Belege:** _work/dorf/d1-glsl/{check-alt.log,check-neu.log,check-fixtures.log,build.log,terrain-vergleich.log}
