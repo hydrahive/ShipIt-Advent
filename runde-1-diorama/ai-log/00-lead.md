@@ -1317,3 +1317,11 @@ Format und Regeln: `ai-log/README.md`.
   - Die Hütten-Runde 055b für world startet erst danach
   - Hero-Baum unverändert
   - Last zurzeit ca. 15, daher Tests erst unter 12
+
+### 071 · 2026-12-01 17:29 CET · Korrektur zu #070: Gesprächsprotokoll
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - In #070 habe ich die Nutzermeldung versehentlich in eine neue Datei `runde-1-diorama/docs/GESPRAECH.md` geschrieben. Die Datei ist entfernt.
+  - Das maßgebliche Protokoll ist `docs/GESPRAECH.md` (Repo-Wurzel). Dort habe ich die drei fehlenden Meldungen nachgetragen: **N20** (neueste Version sehen), **N21** (Endabnahme-Agent mit Fable/Astra), **N22** (Bäume abgestorben).
+  - Die in #070 und im Briefing 057 genannte „N20“ ist also **N22**.
+- **Entscheidung/Notiz:** Logs werden nur ergänzt, deshalb steht die Korrektur hier und #070 bleibt unverändert.

@@ -225,3 +225,21 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 
 ### A18/A19 · Lead-Agent
 - `kreativultra` ist für Projekt-Spezialisten weiter `template_unknown` (vermutlich, weil es in der Gruppe „Persönlich“ liegt). Agent **schneekugel-endabnahme** angelegt (Platzhalter `reviewer`), der Auftraggeber bindet ihn an `kreativultra`.
+
+## N20 · 2026-12-01 ~17:29 CET · Auftraggeber
+> kann ich schon die neuste version sehen oder dauert es noch
+
+### A20 · Lead-Agent
+- Testport 18104 von altem main-Preview auf Vite-Dev mit Stand `d0c0707` (Hütte Licht und Material Runde 2) umgestellt, Aufruf mit `?ff=cabin:1` (Lead #067)
+
+## N21 · 2026-12-01 ~17:29 CET · Auftraggeber
+> ok dann warte ich mal, der neue agent ist auch einsatzbereit, er arbeitet mit fable und astra, er soll für die endabnahme und kreativtechniken und erweiterungen da sein.
+
+### A21 · Lead-Agent
+- schneekugel-endabnahme erhält Auftrag 056 (Konzept Phase 2–4, ohne Code), tatsächliches Modell im Bericht abgefragt (Lead #068/#069)
+
+## N22 · 2026-12-01 ~17:29 CET · Auftraggeber
+> was mir noch aufgefallen ist die büme sehen abgestorben aus wie nach saurem regen, ausser der weihnachtsbaum ist gut aussehend
+
+### A22 · Lead-Agent
+- Ursache in `spruce.ts`: Nicht-Hero-Tannen zu licht (wenige, schmale Zweige), zu dunkel, 80 % grau-blauer Schnee. Auftrag 057 an schneekugel-world (Lead #070)
