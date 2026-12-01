@@ -392,3 +392,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 070: Touch-Steuerung
 - **Ergebnis:** Drei Gerätekontexte, echte Touch-Events, Mehrfingerbetrieb, Abbruch, Schreibtisch/Hütte und beide Spielmodi. Screenshots ohne Änderung an der Produktionsszene.
 - **Belege:** node --check grün; Browserlauf unter gemeinsamer Sperre.
+
+### 057 · 2026-12-01 21:35 CET · Touch- und Desktop-Abnahme abgeschlossen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 070: Touch-Steuerung
+- **Ergebnis:** Der erste emulierte Mehrfingerlauf verfehlte den Blicknachweis. Ein Einzelwisch und mehrere getaktete Schritte auf der Blickfläche belegen beide Pfade ohne Änderung des Builds. Drei Geräteprofile grün, Desktop mit echtem Pointer Lock ebenfalls grün.
+- **Belege:** touch OK bei Last 13,50; E2E 10,23, Gameplay M2 13,48, Sleigh 14,80 jeweils grün. Logs und Screenshots unter _work/touch/. Physische iOS-Geräte nicht geprüft.

@@ -84,11 +84,18 @@ try {
       }
       assert.equal(await state(), 'flyin'); await tick(94, true); assert.equal(await state(), 'village');
       const r = await rect(target('stick')), stick = point(r.x + r.width / 2, r.y + r.height / 2);
-      const pad = point(size.width * .75, size.height * .48, 2);
+      const lookRect = await rect(target('look'));
+      const pad = point(lookRect.x + 30, lookRect.y + 75, 2);
+      await gesture(point(pad.x, pad.y), point(pad.x + 60, pad.y));
+      const looked = await snap();
+      assert.ok(Math.abs(looked.yaw) > .05, 'Wischen auf der rechten Blickfläche');
       const start = await snap();
       await touch('touchStart', stick); await touch('touchMove', point(stick.x, stick.y-r.height*.40));
       await touch('touchStart', point(stick.x, stick.y-r.height*.40), pad);
-      await touch('touchMove', point(stick.x, stick.y-r.height*.40), point(pad.x + 55, pad.y - 5, 2));
+      for (const delta of [15, 35, 60]) {
+        await touch('touchMove', point(stick.x, stick.y-r.height*.40), point(pad.x + delta, pad.y - 5, 2));
+        await tick();
+      }
       await tick(8);
       const move = await snap();
       assert.ok(Math.hypot(move.position[0]-start.position[0], move.position[2]-start.position[2]) > 1);
