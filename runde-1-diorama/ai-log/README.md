@@ -39,9 +39,12 @@ Jede generierte oder übernommene Datei (Bild, GLB, Audio, Video, Textur) bekomm
 Aus diesem Register wird am Ende `CREDITS.md` erzeugt.
 
 ## Helfer
-`scripts/ailog.sh` hängt Einträge korrekt an:
+`scripts/ailog.sh` in der Repo-Wurzel hängt Einträge korrekt an (Aufruf aus der Repo-Wurzel):
 ```
-scripts/ailog.sh entry <rolle-datei> "<Titel>" "<Agent/Rolle>" "<Modell/Tool>" "<Prompt>" "<Ergebnis>" "<Belege>"
-scripts/ailog.sh asset <agent> <tool> <model> "<prompt>" <source> <license> <datei>   # berechnet sha256 selbst
+scripts/ailog.sh entry runde-1-diorama <log.md> "<Titel>" "<Agent/Rolle>" "<Modell/Tool>" "<Prompt>" "<Ergebnis>" "<Belege>"
+scripts/ailog.sh asset runde-1-diorama <agent> <tool> <model> "<prompt>" "<source>" "<license>" <datei-relativ-zur-runde>
 ```
-Zusätzlich: Roh-Ausgaben langer Läufe (Build, Tests) als Datei unter `_work/<thema>/` ablegen und im Eintrag verlinken.
+`entry` gibt den Verweis `runde-1-diorama/ai-log/<log.md>#NNN` aus. Er kommt in den Commit (`Log: …`).
+`asset` berechnet sha256 und Größe selbst.
+Roh-Ausgaben langer Läufe (Build, Tests) kommen als Datei nach `_work/<thema>/` (Repo-Wurzel, nicht committet) und werden im Eintrag verlinkt.
+Ausführliche Abläufe: `../docs/workflows/03-ki-nachweis.md`.
