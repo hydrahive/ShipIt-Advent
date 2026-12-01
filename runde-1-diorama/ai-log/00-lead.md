@@ -2137,3 +2137,20 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - **`dorfLook` vorläufig AN** für Mi 13:00: Figuren 3 → 5, Fenster 7, Erdung 7, Laternen 6, keine Kosten; alle Gründe aus #105 sind ausgeräumt
   - Armschwung (2/10) bleibt bekannt: steife, aber neutrale Haltung ist besser als ein gehobener Arm. Kein weiterer Auftrag, die Zeit geht an die Figuren-Texturen (068).
+
+### 111 · 2026-12-01 20:14 CET · N27 Figuren-Rückseiten: Material-Fallback nicht abgenommen → Mehransichts-Rekonstruktion Nikolaus
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung fa69699d (schneekugel-world)
+- **Ergebnis:**
+  - Diagnose aller 11 GLBs (vorn/Seite/hinten, gpt-5 einzeln):
+    - **Problemfälle:** santa 5/3/3, villager 8/3/2, reindeer 8/2/3, child-sled 9/5/6
+    - **Gut:** horse-sleigh 10/8/8, snowman 9/9/7, deer-doe 9/7/7, singer und baker 9/8/6, elf und child-b 8/6/6
+  - Material-Fallback (`abfdb69`, `b1351c2`, `856e0b8`): santa → 3/3/6 (**vorn schlechter**), villager → 7/4/3, reindeer → 9/3/3
+  - Der Spezialist empfiehlt selbst **keine Übernahme**; npc und e2e grün
+  - **Lead:** Unter `_work/assets/figuren-v2/` liegt schon ein **Nikolaus-Turnaround** (vorn, Seite, Rücken; gpt-5: „consistent … suitable as multi-view reference“), bisher nur aus der Frontansicht verwendet
+  - `image_to_3d` mit `views` [Rücken, Seite] gestartet: Job `efdf389e`, good, 30k Dreiecke, 1,8 m
+- **Entscheidung/Notiz:**
+  - **Material-Fallback nicht übernehmen**, der Branch bleibt als Referenz
+  - **Neu-Rekonstruktion mit echten Ansichten** für santa (Lead, jetzt), dann villager und reindeer: Seiten- und Rückenansicht per `generate_image` aus der Front-Referenz und `image_to_3d` mit `views` → world
+  - Prüfung je Modell: glb-probe vorn/Seite/hinten, Einzelbewertung ≥ 6, dazu im Spiel von hinten
+  - Assets in `assets.jsonl`
