@@ -9,8 +9,27 @@ export function marshmallows(root: T.Group, cocoa: T.Vector3) {
     new T.MeshStandardMaterial({ color: 0xfff0d9, roughness: .86 }), spots.length);
   pieces.name = 'cabin-marshmallows'; pieces.frustumCulled = false;
   pieces.instanceMatrix.setUsage(T.DynamicDrawUsage); root.add(pieces);
-  const mat = new T.MeshBasicMaterial({ color: 0xc98d68, transparent: true, depthWrite: false });
-  const ring = new T.Mesh(new T.RingGeometry(.9,1,32).rotateX(-Math.PI/2),mat);
+  const rippleAge = { value: 0 }, rippleOrigin = { value: new T.Vector2() };
+  const mat = new T.ShaderMaterial({ transparent: true, depthWrite: false,
+    uniforms: { rippleAge, rippleOrigin },
+    vertexShader: `varying vec2 liquid;
+      void main() { liquid = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
+    fragmentShader: `varying vec2 liquid;
+      uniform float rippleAge; uniform vec2 rippleOrigin;
+      void main() {
+        float d = length(liquid - rippleOrigin);
+        float radius = .008 + rippleAge * .041;
+        float outer = 1. - smoothstep(.00045,.00145,abs(d-radius));
+        float inner = 1. - smoothstep(.0004,.0012,abs(d-radius*.69));
+        float edge = 1. - smoothstep(.033,.039,length(liquid));
+        float fade = 1. - smoothstep(.20,.80,rippleAge);
+        gl_FragColor = vec4(.74,.37,.18,edge*fade*max(outer*.86,inner*.60));
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  });
+  const ring = new T.Mesh(new T.PlaneGeometry(.080,.080).rotateX(-Math.PI/2),mat);
+  ring.position.set(cocoa.x,surface + .0007,cocoa.z);
   ring.name = 'cabin-cocoa-ripple'; ring.visible = false; root.add(ring);
   const pose = new T.Object3D();
   let sunk = 0, age = 0, sinking = false;
@@ -30,17 +49,14 @@ export function marshmallows(root: T.Group, cocoa: T.Vector3) {
         // Erst kippen und kurz eintauchen, dann unter die deckende Kakaooberfläche gleiten.
         const dip = .0028 * Math.sin(Math.PI * Math.min(1, u * 3)) + .019 * u ** 1.55;
         pose.position.set(cocoa.x + x + (dipping ? x * u * .18 : 0), surface + .002 + Math.sin(t * 2 + i) * .0007 - dip, cocoa.z + z);
-        pose.rotation.set(Math.sin(t * 1.8 + i) * .13 + u * 1.25, i * .65 + u * 1.6, Math.cos(t * 2 + i) * .10 - u * .9);
+        pose.rotation.set(Math.sin(t * 1.8 + i) * .13 + Math.sin(Math.PI * u) * 1.15, i * .65 + u * 1.6, Math.cos(t * 2 + i) * .10 - Math.sin(Math.PI * u) * .67);
         pose.updateMatrix(); pieces.setMatrixAt(slot++,pose.matrix);
       }
       pieces.count = slot; pieces.visible = slot > 0; pieces.instanceMatrix.needsUpdate = true;
-      const scale = .006 + age * .023;
-      ring.visible = sinking && age < .62;
+      ring.visible = sinking && age < .80;
       if (ring.visible) {
         const [x,z] = spots[sunk];
-        // Der Kreis bleibt innerhalb der Tasse, auch von einem Randstück aus.
-        ring.position.set(cocoa.x + x * .65,surface + .00055,cocoa.z + z * .65);
-        ring.scale.setScalar(scale); mat.opacity = .64 * (1 - age / .62);
+        rippleOrigin.value.set(x,z); rippleAge.value = age;
       }
     },
   };
