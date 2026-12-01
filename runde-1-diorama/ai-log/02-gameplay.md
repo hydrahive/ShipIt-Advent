@@ -399,3 +399,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 070: Touch-Steuerung
 - **Ergebnis:** Der erste emulierte Mehrfingerlauf verfehlte den Blicknachweis. Ein Einzelwisch und mehrere getaktete Schritte auf der Blickfläche belegen beide Pfade ohne Änderung des Builds. Drei Geräteprofile grün, Desktop mit echtem Pointer Lock ebenfalls grün.
 - **Belege:** touch OK bei Last 13,50; E2E 10,23, Gameplay M2 13,48, Sleigh 14,80 jeweils grün. Logs und Screenshots unter _work/touch/. Physische iOS-Geräte nicht geprüft.
+
+### 058 · 2026-12-02 00:25 CET · Hütten-PMREM auf geladene Texturen warten lassen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 071: Starttexturen
+- **Ergebnis:** Vorher wurden in der GPU-Kaltstartprobe 14 von 22 Hüttenmaps als fehlend gezählt. PMREM klonte synchron dieselben noch unvollständigen Materialien. Jetzt sind die Maps der Hütte vor PMREM und erstem Spielbild dekodiert und hochgeladen; kein Warten auf Dorf-GLBs.
+- **Belege:** GPU-Zwischenprobe: 22/22 Maps, erster Frame 5647 ms, keine Konsolenfehler. Vorprobe verlor den WebGL-Kontext; kein gültiger visueller Vorhervergleich.
