@@ -15,7 +15,8 @@ export function wheelParts(b: Cutouts, x: number, y: number, scale = 1) {
 
 // The mill faces π: positive local X points toward the brook to its west.
 export function wheelSite(z: number) {
-  return { x: brookX(z)+2.68, y: brookY(z)+1.78 };
+  // Lead #103: Schaufeln tauchen ein (Außenradius ca. 2,0 bei scale 1,25), vorher schwebte das Rad knapp über dem Wasser.
+  return { x: brookX(z)+2.68, y: brookY(z)+1.52 };
 }
 
 export function addWaterWheel(root: T.Group, z: number) {
