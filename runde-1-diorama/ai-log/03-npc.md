@@ -99,3 +99,17 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/067-gespann-arm-ausweichen.md
 - **Ergebnis:** Der bisherige Shader schwang alle durch die breite Schultermaske erfassten Vertices und konnte bei tiefen seitlichen Händen auch die Beinkette anwenden. Human/Resident lassen beim Gehen die Arme in Ruhepose und dämpfen Gesten mit zunehmender Schrittstärke. Nikolaus und stationäre Gesten bleiben erhalten.
 - **Belege:** src/world/figure-motion.ts:58–107; npm run typecheck.
+
+### 015 · 2026-12-01 19:56 CET · fix(r1): Dorfbewohner und Gespann bremsen vor Hindernissen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/067-gespann-arm-ausweichen.md
+- **Ergebnis:** Wege hatten vorher keine Abfrage von Spieler oder NPCs. Jetzt prüfen die Dorfakteure einen Korridor mit 35 Grad und 2,5 m Vorschau, beim Gespann ab Zugtieren. Spaziergänger lenken weich seitlich und zurück, übrige Akteure bremsen bis zum Halt. Ein Spieluhr-Test setzt Frostbert vor das Gespann und prüft Halt, Abstand und Weiterfahrt.
+- **Belege:** src/npc/{villageLife,behavior,index}.ts, src/core/app.ts, tests/npc.mjs; Build grün.
+
+### 016 · 2026-12-01 20:08 CET · N27: Browsernachweis und Bildurteil
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Playwright / openai/gpt-5
+- **Prompt/Auftrag:** 067: geteilter Bildlauf, exklusive Suiten, Halt vor Frostbert
+- **Ergebnis:** Zunächst blieb das Gespann nach der Freigabe wegen weiterer Figuren im Korridor stehen. Der Test isoliert jetzt das Hindernis; Abstand 1,46 m, nach Freigabe fährt es weiter. Alle drei Suiten grün. Gespannbilder 10/10 und 9/10; Arme nicht erhoben, aber als steif bewertet (2/10).
+- **Belege:** _work/npc/gespann/{bilder,npc,gameplay-m2,e2e,suiten}.log; Sperrlasten 6.58/9.05/12.31/13.78

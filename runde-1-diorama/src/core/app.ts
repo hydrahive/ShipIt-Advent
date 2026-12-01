@@ -124,7 +124,7 @@ export function createApp(parent: HTMLElement) {
   const sleigh = createSleigh(ctx, village, walker.place);
   const presents = createPresents(ctx, houses.anchors);
   const npcs = createNpcs(ctx, houses.anchors);
-  const life = createVillageLife(ctx);
+  const life = createVillageLife(ctx, npcs.forEachOutdoorPosition);
   const fx = createFx(ctx, desk.anchors ?? {}, houses.anchors);
   const manualClock = debug && new URLSearchParams(location.search).has('manualClock');
   let virtualMs = 0;
