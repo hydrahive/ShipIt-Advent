@@ -692,3 +692,24 @@ Format und Regeln: `ai-log/README.md`.
 - **Belege:** `_work/realismus/dorf/bildanalyse.md`, Report 01a22f84
 - **Entscheidung/Notiz:**
   - Trotz Note 3 gemergt, weil es ein echter Fortschritt ist und alle Tests grün sind. Spätere Etappen bauen auf diesen Materialien auf.
+
+### 040 · 2026-12-01 04:22 CET · Merge Bewohner (R4 ✅), CREDITS-Konflikt, fx-Zeitlimit Finale, Briefing 038
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, scripts/credits.py, Playwright
+- **Prompt/Auftrag:** Rückmeldung aa17e115 (world, 036b): R4 ✅
+- **Ergebnis:**
+  - Merge `r1/realismus/bewohner` → `c2c790a`:
+    - Bäckerin, Sängerin, Schneemann (Quest-Karotte bleibt abnehmbar) und Dorfbewohner (Chorsänger Jori) als Bild→3D-GLB, je 137–170 KB, 14–20k Dreiecke
+    - Bildanalyse 6/6/7/7
+  - Konflikt in `CREDITS.md` (Dorf-Texturen gegen Bewohner): aus `assets.jsonl` neu erzeugt (`python3 scripts/credits.py runde-1-diorama`), 40 Assets
+  - Integration auf main (Dorf-PBR und Bewohner):
+    - build ✅ (dist 16,5 MB), e2e ✅, npc ✅, gameplay-m2 ✅
+    - **fx ❌ zweimal**: Timeout beim Warten auf das Ende des Feuerwerks
+    - Diagnose: SwiftShader rendert das Finale jetzt mit **7–8 FPS**. Weil dt auf 0,05 begrenzt ist (`app.ts:153`), läuft die Spielzeit mit ~0,4× ab: 8 Salven brauchen ~28 s real gegen ein Limit von 25 s.
+    - Kein Spielfehler (Feuerwerk zählt korrekt 48–105 Partikel), deshalb nur dieser Wait mit eigenem Limit von 60 s. Danach fx ✅.
+  - Draw Calls Mittel: Schreibtisch 162, Schneewirbel 167, Dorf 97, Schlitten 115, Finale 124
+  - Briefing **038** (Figuren-Look: Dossier-B-Nr. 2/3/4/8, Nikolaus nah ≥ 7) an schneekugel-world, Auftrag 4ff7939f
+- **Belege:** `_work/qa/m040/run.log`, `fx-3.log`
+- **Entscheidung/Notiz:**
+  - Die 8 FPS gelten nur für den Software-Renderer im Test und sagen nichts über echte GPUs. T2 (60 FPS auf „Mittel“) muss trotzdem vor dem Freeze im echten Browser geprüft werden, eventuell mit dem Nutzer.
+  - Build-Größe wird in 032b reduziert.

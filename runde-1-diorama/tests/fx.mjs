@@ -164,7 +164,9 @@ try {
   await matrix('Finale');
   await quality('low');
   await wait(() => (window.__SHIPIT_AUDIO__?.['music:finale'] ?? 0) > 0);
-  await wait(() => window.__SHIPIT__.fxInfo().finale && window.__SHIPIT__.fxInfo().fireworks === 0);
+  // Lead #040: SwiftShader rendert das PBR-Dorf mit ~8 FPS; dt ist auf .05 begrenzt (app.ts:153), Spielzeit läuft dann ~0,4×.
+  // 8 Salven à 1,17 s + Ausklingen ≈ 28 s real > 25 s Default → eigenes Limit.
+  await page.waitForFunction(() => window.__SHIPIT__.fxInfo().finale && window.__SHIPIT__.fxInfo().fireworks === 0, null, { timeout: 60000 });
   console.log('Audio: Finale-Musik angefordert');
   assert.deepEqual(errors, []);
   console.log('FX OK · keine Konsolen-, Seiten- oder HTTP-Fehler');
