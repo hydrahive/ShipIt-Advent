@@ -133,3 +133,52 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** 067: geteilter Bildlauf, exklusive Suiten, Halt vor Frostbert
 - **Ergebnis:** Zunächst blieb das Gespann nach der Freigabe wegen weiterer Figuren im Korridor stehen. Der Test isoliert jetzt das Hindernis; Abstand 1,46 m, nach Freigabe fährt es weiter. Alle drei Suiten grün. Gespannbilder 10/10 und 9/10; Arme nicht erhoben, aber als steif bewertet (2/10).
 - **Belege:** _work/npc/gespann/{bilder,npc,gameplay-m2,e2e,suiten}.log; Sperrlasten 6.58/9.05/12.31/13.78
+
+### 020 · 2026-12-01 21:19 CET · fix(r1): Sitzkamera langsamer drehen und nachführen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/069-huette-fenster-baum-maus.md, Punkt 3
+- **Ergebnis:** N30: Sitzkamera mit 0,0028 statt 0,0055 rad/px und Dämpfungsrate 6,5 statt 13 pro Sekunde. Drag-Schwelle und Blickgrenzen bleiben unverändert.
+- **Belege:** src/gameplay/cabin-camera.ts:6,28–29,75
+
+### 021 · 2026-12-01 21:19 CET · fix(r1): Blicksteuerung im Dorf weniger empfindlich machen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/069-huette-fenster-baum-maus.md, Punkt 3
+- **Ergebnis:** N30: Pointer-Lock-Yaw und -Pitch mit 0,0018 statt 0,0025 rad/px. Der Schlitten bleibt bei seiner eigenen Steuerung mit begrenztem Yaw und gedämpftem Pitch; kein optionaler Menüregler.
+- **Belege:** src/gameplay/player.ts; src/gameplay/sleigh.ts:60–73 unverändert
+
+### 022 · 2026-12-01 21:20 CET · test(r1): Neue Drehwinkel und Sitzdämpfung prüfen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/069-huette-fenster-baum-maus.md, Punkt 3
+- **Ergebnis:** Sitztests prüfen Winkel und Nachführung pro Tick. E2E prüft die reduzierten Winkel; M2 erhält seine Wurf- und Fahrtwinkel mit der neuen Umrechnung. Schlittenerwartungen bleiben unverändert.
+- **Belege:** tests/{cabin,e2e,gameplay-m2,sleigh}.mjs; npm run typecheck und npm run build
+
+### 023 · 2026-12-01 21:34 CET · N30: Vier Browserprüfungen grün
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Playwright
+- **Prompt/Auftrag:** 069 Punkt 3, ruhigeres Drehen
+- **Ergebnis:** Die E2E-Sitzprüfung misst relativ zur tatsächlichen Ruherichtung. Danach benötigte SwiftShader im Hüttenlauf mehr Wanduhrzeit für denselben Steigflug; nur das Wartebudget wurde erhöht. Nachprüfungen einzeln unter Sperre; keine Änderung an der Schlittensteuerung.
+- **Belege:** _work/npc/maus/{suiten,e2e,cabin,gameplay-m2,sleigh,build}.log; Startlast 0.29/13.75/5.56/11.06
+
+### 024 · 2026-12-01 22:58 CET · log(r1): Einflugstart mit beiden Mauswerten vermessen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/069-huette-fenster-baum-maus.md, Punkt 3
+- **Ergebnis:** Reproduzierbare Probe mit echter Sitzkamera und Einfluglogik: Der Drag ändert Startblick und Startziel, aber nicht Wandparameter (Schnitt auf Start–Ende) oder die 4,5-s-Uhr. Der Lead-Timeout nach exakt fünf Simulationssekunden ist damit nicht aus findWall erklärbar.
+- **Belege:** _work/npc/maus-einflug/{probe-input.mjs,startblick-vorher.log}; __SHIPIT__.deskFlight()
+
+### 025 · 2026-12-01 22:58 CET · fix(r1): Einflug von der Sitzblickrichtung entkoppeln
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/069-huette-fenster-baum-maus.md, Punkt 3
+- **Ergebnis:** Der Einflug übernimmt weiterhin die echte Kopfposition, zielt bei Hüttenstart aber auf die Kugelmitte statt auf die eventuell noch gedämpfte Blickrichtung. Das hält die Blickführung und den sichtbaren Glasdurchtritt unabhängig von Mauswert und vorherigem Blickziel; Wandweg und Fluguhr bleiben unverändert.
+- **Belege:** src/gameplay/desk.ts und tests/cabin.mjs; _work/npc/maus-einflug/startblick-nachher.log; Typecheck und Build grün.
+
+### 026 · 2026-12-01 23:17 CET · log(r1): Einfluguhr und E2E-Abweichung protokollieren
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/069-huette-fenster-baum-maus.md, Punkt 3
+- **Ergebnis:** Auf main 8169a52 mit Standardflags prüfen cabin, Gameplay M2 und Schlitten erfolgreich. Der Sitzblick-Fix beseitigt die Blickabhängigkeit, aber E2E misst unter SwiftShader noch 6316,5 ms; Glasblitz erkannt und Dorf erreicht. Die Ursache der Wanduhrabweichung bleibt offen; weder identischer Wandparameter noch identische 91 Simulationsschritte erklären sie.
+- **Belege:** _work/npc/maus-einflug/{startblick-vorher,startblick-nachher,suiten,e2e,cabin,gameplay-m2,sleigh}.log; Sperrlast 10.07; zuerst Werkzeug-Timeout beim Sperrwarten.
