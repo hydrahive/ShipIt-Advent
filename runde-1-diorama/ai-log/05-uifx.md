@@ -340,3 +340,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Ruheschnee auch am Schreibtisch, in der Hütte und beim Flug.
 - **Ergebnis:** Auf den vorhandenen Instanzbatches außen 1/16, innen weiterhin 1/7. Versetzte Startphase, danach Neustart unter der lokalen Decke. Rieseln und Rest der Schüttelwolke separat gezählt.
 - **Belege:** src/fx/snow.ts
+
+### 047 · 2026-12-01 18:46 CET · 065 A3: Schüttelhöhe und Ruheschnee getrennt messen
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright
+- **Prompt/Auftrag:** Höhe und Absetzen belegen, Ruheschnee nicht zur Restwolke zählen.
+- **Ergebnis:** FX prüft die Spitze bei ≥90 %; zeitbasierte Bildfolge und 30-s-Ruhe per --snow, optional Hütte und Vergleichsbuild.
+- **Belege:** tests/fx.mjs; tests/tools/r9-shots.mjs
