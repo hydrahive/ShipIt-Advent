@@ -213,3 +213,12 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Geerbte Build-Warnung beim Flugtest beseitigen.
 - **Ergebnis:** Keine neue Schrift: relativer Vite-Quellpfad zeigte nicht auf die vorhandene Datei in public/fonts. Public-URL wird mit Vite-base aufgelöst.
 - **Belege:** src/ui/hud.css; voriger Build in _work/uebergang/first.log
+
+### 029 · 2026-12-01 17:49 CET · 058: Schreibtischfahrt geprüft, übrige Abnahme ausstehend
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; GPT-4o
+- **Prompt/Auftrag:** Fahrt und Bildwirkung verifizieren; GPU und Suiten nur unter Lastgrenze.
+- **Ergebnis:** Bei Last 11,21 Build und Schreibtisch mit Linse geprüft: 249/195/194 Draw Calls, je ein whoosh pro Richtung, 0,00 % Weiß am Glas (RGB >235). Last danach über 12; Vergleichsbilder, Suiten und GPU-Nachweis nicht vollständig. Letzte Last 15.46. Flag bleibt aus.
+- **Belege:** _work/uebergang/{first.log,desk-on/messung.json,abnahme.sh}
+
+> GPT-4o, einzelne Sichtprüfung von `desk-on/einflug-2.png` (kein Paarvergleich): Ja, der Glasdurchtritt in diesem Bild wirkt filmisch, da er dem Bild eine bemerkenswerte Tiefe und eine atmosphärische Wirkung verleiht. Eine Wölbung und leichte Farbsaumeffekte sind erkennbar, aber sie stören nicht, sondern tragen zur surrealen Darstellung bei.
