@@ -334,3 +334,11 @@ In einzelne Punkte aufgeteilt (Stand in `runde-1-diorama/docs/STATUS.md`, Abschn
 
 - Medienauftrag c49388b7 (Trailer und Standbilder) abgebrochen; die Medien entstehen nach diesen Punkten neu.
 - Das „Ship-It-Schiff“ ist im Wettbewerbslogo selbst nicht enthalten; gemeint ist das Papierboot mit roter Fahne aus der Wettbewerbsgrafik (`docs/wettbewerb-aufgabe1.png`, Bereich x 250–480, y 1340–1480).
+
+## N34 · 2026-12-02 ~01:50 CET · Auftraggeber
+> nun sind die spalten  noch grösser
+
+### A34 · Lead-Agent
+- Lehmhülle `460093b` sofort zurückgenommen (`be739d5`, online), Testseite wieder auf dem Stand davor.
+- Befund: Die F2-Messung lief unter SwiftShader (Software-Rendering), der Nutzer sieht die Hütte auf echter GPU. Die Messung hat also nicht das gemessen, was der Nutzer sieht.
+- Neuer Auftrag 072b → realismus: Nachstellen auf echter GPU, Ursache an der Quelle, Gegenprobe vorher/nachher auf GPU. Bitte um Screenshot an den Auftraggeber.
