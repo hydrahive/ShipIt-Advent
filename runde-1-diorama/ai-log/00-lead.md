@@ -1476,3 +1476,23 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - K10 („Niedrig schaltet sauber ab“): Niedrig ohne Grading ist zulässig, kein Umbau
   - Die Einschätzung des Spezialisten teile ich: Filmlook allein hebt keine Note auf 8; Material und Erdung bestimmen das Minimum
+
+### 080 · 2026-12-01 17:53 CET · Hütte Licht R3: optisch angenommen, Rest (Technik, Fensterkreuz, Tiefen) nachgefordert
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 644ea4c9 (schneekugel-realismus, 055a)
+- **Ergebnis:**
+  - 8 Punkte committet (`3ecf157` … `1461715`, Nachweis `e80e509`/`a35bff9`)
+  - PIL R2 → R3:
+    - Kamin aus, Blau 13 → **38 %**, Schwarz 26 → 43 %
+    - Totale, Schwarz 12 → 18 %
+  - Draw Calls Totale **237**
+  - cabin und fx grün, e2e mit `page.goto`-Timeout, fps-gpu wegen Last nicht gelaufen
+  - Der Paarvergleich des Spezialisten zum Fenster ist nicht eindeutig (gpt-4o und Sonnet widersprechen sich)
+  - **Lead-Gegenprobe** (gpt-5, Seiten vertauscht, Bilder `_work/huette-r3/lead/`):
+    - **Totale:** R3 beide Male besser. „cool light clearly rakes in from the window“; Glanzstreifen und kalte Rechtecke nur noch in R2 gesehen; R3 „not too dark“.
+    - **Kamin aus:** R3 beide Male besser, aber „no visible hard window-cross shadow in either“ und „crush to black under the table“.
+    - **Sitzplatz:** Flammen nicht sichtbar, „blocked by tall orange seat on the right“.
+- **Entscheidung/Notiz:**
+  - Stand optisch angenommen
+  - Folgeauftrag b5376eb9 (gleicher Spezialist): Technik (e2e, fps-gpu), Fensterkreuz eingrenzen, Tiefen bei Kamin aus +0,3 Blenden ohne Ambient
+  - **Sessel verdeckt Kamin** → Aufgabe von world (055b Punkt 1 erlaubt schon das Versetzen). Wird nach dem laufenden Auftrag 8e55cdca nachgefordert, falls dort nicht gelöst.
