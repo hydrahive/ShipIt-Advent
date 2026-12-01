@@ -18,6 +18,11 @@ const port = Number(process.env.PROBE_PORT ?? 18289);
 const url = `http://127.0.0.1:${port}`;
 const cabinShots = process.argv.includes('--cabin');
 const cabinOn = process.argv.includes('--cabin-on');
+const flightShots = process.argv.includes('--flight');
+const flightOnly = process.argv.includes('--flight-only');
+const flags = [cabinOn ? 'cabin:1' : '', process.env.R9_FLAGS ?? ''].filter(Boolean).join(',');
+const pageUrl = new URL('/?debug', url);
+if (flags) pageUrl.searchParams.set('ff', flags);
 const local = ([x,y,z]) => [x * 800, GLOBE_CENTER.y + (y-.995) * 800, z * 800];
 const cabinShot = (position,target,fov) => ({position:local(position),target:local(target),fov});
 const onlyDesk = process.argv.includes('--desk-only');
@@ -55,7 +60,7 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('response', r => { if (r.status() >= 400) errors.push(`HTTP ${r.status()}: ${r.url()}`); });
-  await page.goto(`${url}/?debug${cabinOn ? '&ff=cabin:1' : ''}`);
+  await page.goto(pageUrl.href);
   await page.waitForFunction(() => window.__SHIPIT__?.info().render.calls > 0);
   await page.selectOption('#quality', 'medium');
   async function setupCamera() {
@@ -86,7 +91,67 @@ try {
     if (cabinOn && name === 'k1-totale') assert.ok(metrics[name] <= 240, `K12-Totale: ${metrics[name]} Draw Calls (Budget 240)`);
     console.log(`${file}: ${metrics[name]} Draw Calls`);
   }
-  if (cabinShots) {
+  async function captureFlight() {
+    const manual = new URL(pageUrl); manual.searchParams.set('manualClock', '');
+    const level = process.env.R9_QUALITY ?? 'medium';
+    await page.goto(manual.href, { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => window.__SHIPIT__?.manualClock);
+    await page.selectOption('#quality', level);
+    await page.addStyleTag({ content: '.ship-ui > :not(#flash), #christmas-card { visibility:hidden!important }' });
+    const dpr = { center: GLOBE_CENTER, radius: GLOBE_RADIUS };
+    await page.evaluate(() => { window.__SHIPIT__.step(.04); document.querySelector('#start').click(); });
+    const lens = await page.evaluate(() => window.__SHIPIT__.flags.transition);
+    let t = 0;
+    for (const [index, threshold] of [1.73, 1, .77].entries()) {
+      const sample = await page.evaluate(({ t, threshold, center, radius }) => {
+        const d = window.__SHIPIT__;
+        let radial;
+        const dt = .02;
+        do {
+          d.step(dt, false); t += dt;
+          const [x,y,z] = d.snapshot().camera;
+          radial = Math.hypot(x-center.x, y-center.y, z-center.z) / radius;
+        } while (radial > threshold && d.state() === 'flyin' && t < 5);
+        d.step(.001); t += .001;
+        const flash = document.querySelector('#flash').getAnimations()[0];
+        if (flash) { flash.pause(); flash.currentTime = threshold === 1 ? 80 : 350; }
+        return { t, radial, ...d.fxInfo().post, calls: d.info().render.calls };
+      }, { t, threshold, ...dpr });
+      t = sample.t;
+      assert.ok(sample.radial <= threshold && sample.t < (lens ? 4.5 : 3.5));
+      if (lens && level !== 'low') {
+        if (index === 0) assert.ok(sample.focus > .5);
+        if (index === 1) assert.ok(sample.cross > .5);
+        if (index === 2) assert.equal(sample.cross, 0);
+      }
+      const name = `einflug-${index + 1}`;
+      await page.screenshot({path: join(output, `${name}.png`)});
+      metrics[name] = sample;
+      assert.ok(sample.calls > 0 && sample.calls < 300);
+      console.log(name, JSON.stringify(sample));
+    }
+    const trip = await page.evaluate(({ t, duration }) => {
+      const d = window.__SHIPIT__;
+      const advance = seconds => { for (let k = 0; k < Math.ceil(seconds / .04); k++) d.step(.04, false); d.step(.001); };
+      advance(duration - t + .04);
+      const landed = d.state();
+      const crossedIn = window.__SHIPIT_AUDIO__['sfx:whoosh'];
+      d.go('pause'); d.go('flyout');
+      advance(duration + .04);
+      return { landed, returned: d.state(), crossedIn, crossedOut: window.__SHIPIT_AUDIO__['sfx:whoosh'], post: d.fxInfo().post };
+    }, { t, duration: lens ? 4.5 : 3.5 });
+    assert.deepEqual([trip.landed, trip.returned, trip.crossedIn, trip.crossedOut], ['village', 'desk', 1, 2]);
+    assert.equal(trip.post.focus, 0); assert.equal(trip.post.cross, 0);
+    console.log('Hin- und Rückflug OK:', JSON.stringify(trip));
+    if (!flightOnly) {
+      await page.goto(pageUrl.href);
+      await page.waitForFunction(() => window.__SHIPIT__?.info().render.calls > 0);
+      await setupCamera();
+    }
+  }
+  if (flightShots || flightOnly) await captureFlight();
+  if (flightOnly) { /* Nur die drei Vergleichsaufnahmen. */ }
+  else if (cabinShots) {
     for (const name of ['k1-totale','k1-kamin','k1-fenster']) await capture(name);
     if (cabinOn) {
       await page.evaluate(() => window.__SHIPIT_CABIN_WORLD__.controls.setFire(false));
@@ -109,27 +174,6 @@ try {
   await capture('r9-kugel-nah');
   await capture('g1-frontal');
   if (!onlyDesk) {
-    if (process.argv.includes('--flight')) {
-      await page.goto(`${url}/?debug&manualClock`);
-      await page.waitForFunction(() => window.__SHIPIT__?.manualClock);
-      await page.addStyleTag({ content: '.ship-ui, #christmas-card { visibility:hidden!important }' });
-      await page.evaluate(() => { const d = window.__SHIPIT__; d.step(.05); document.querySelector('#start').click(); });
-      const distances = [];
-      for (const [index, steps] of [7, 24, 26].entries()) {
-        const camera = await page.evaluate(steps => {
-          const d = window.__SHIPIT__;
-          for (let i = 1; i < steps; i++) d.step(.05, false);
-          d.step(.05); return d.snapshot().camera;
-        }, steps);
-        distances.push(Math.hypot(camera[0] - GLOBE_CENTER.x, camera[1] - GLOBE_CENTER.y, camera[2] - GLOBE_CENTER.z));
-        await page.screenshot({path: join(output, `einflug-${index + 1}.png`)});
-      }
-      assert.ok(distances[0] > GLOBE_RADIUS && distances[2] < GLOBE_RADIUS && distances[1] < distances[0]);
-      console.log('Einflug: Kameraabstände zum Kugelzentrum', distances.map(d => d.toFixed(2)).join(' → '));
-      await page.goBack();
-      await page.waitForFunction(() => window.__SHIPIT__?.info().render.calls > 0);
-      await setupCamera();
-    }
     await page.evaluate(() => {
       window.__R9_SHOT__ = null;
       document.querySelector('#start').click();

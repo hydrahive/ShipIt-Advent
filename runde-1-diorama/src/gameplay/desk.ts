@@ -75,8 +75,9 @@ export function createDesk(ctx: Ctx, shaking: Object3D, playerPose: (pos: Vector
     const nearVillage = entering ? p : 1 - p;
     const aimMix = MathUtils.smoothstep(p, .25, 1);
     aim.lerpVectors(startAim, endAim, aimMix);
-    if (ctx.features.transition && entering) {
-      const reframe = MathUtils.smoothstep(p, 0, .35) * (1 - MathUtils.smoothstep(p, .63, .93));
+    if (ctx.features.transition) {
+      const into = entering ? p : 1 - p;
+      const reframe = MathUtils.smoothstep(into, 0, .35) * (1 - MathUtils.smoothstep(into, .63, .93));
       aim.lerp(center, reframe);
     }
     camera.rotation.z = 0; camera.lookAt(aim);

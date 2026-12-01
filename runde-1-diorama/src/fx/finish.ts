@@ -28,7 +28,8 @@ export function createFinish(ctx: Ctx) {
         vec2 uv = uvScreen;
         vec2 aspect = vec2(texel.y / texel.x, 1.0);
         vec2 delta = uvScreen - globeCenter;
-        float radius = length(delta * aspect);
+        float radius = 0.0;
+        if (focus > 0.0 || cross > 0.0) radius = length(delta * aspect);
         if (cross > 0.0) {
           float ring = 1.0 - smoothstep(.015, .27, abs(radius - globeRadius));
           uv += delta * cross * (.065 * ring - .017 * min(1.0, radius));

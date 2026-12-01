@@ -199,3 +199,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Projizierter Kugelradius, Unschärfe außen und Brechung am Glas.
 - **Ergebnis:** Acht Taps nur in der unscharfen Zone, Wölbung/Farbsaum innerhalb derselben Passkette. Projektion und Audio bleiben maßstabsunabhängig. Keine zusätzlichen Targets/Assets.
 - **Belege:** src/fx/finish.ts
+
+### 027 · 2026-12-01 17:45 CET · Zeitbasierte Flugbilder und GPU-Messpfad
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Vergleich am gleichen geometrischen Punkt, Hin-/Rückflug und p95 erfassen.
+- **Ergebnis:** Zeitbasierter manueller Takt bis zum normierten Radius; Debug liefert Shader-Aktivierung. GPU-Modus misst drei gewärmte Fahrten. E2E akzeptiert beide konfigurierten Dauern; Niedrig prüft weiterhin den DOM-Blitz.
+- **Belege:** tests/tools/{r9-shots,fps-gpu}.mjs; tests/e2e.mjs; Syntax geprüft

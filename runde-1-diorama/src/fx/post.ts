@@ -43,6 +43,8 @@ export function createPost(ctx: Ctx) {
       const target = bloom.renderTargetBright;
       const moon = ctx.villageRoot.getObjectByName('village-moon');
       return { active, samples: active ? samples : 0, bloom: active ? [target.width, target.height] : null,
+        focus: active ? finish.pass.uniforms.focus.value : 0,
+        cross: active ? finish.pass.uniforms.cross.value : 0,
         vignette: active ? finish.pass.uniforms.amount.value : 0,
         pixelRatio: renderer.getPixelRatio(), shadows: renderer.shadowMap.enabled,
         shadowSize: moon instanceof DirectionalLight ? moon.shadow.map?.width ?? 0 : 0,
