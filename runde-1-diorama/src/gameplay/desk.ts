@@ -53,8 +53,9 @@ export function createDesk(ctx: Ctx, shaking: Object3D, playerPose: (pos: Vector
       camera.getWorldDirection(startView);
       startAim.copy(startView).multiplyScalar(5).add(start);
       if (to === 'flyin') {
-        if (!cabin) startAim.copy(deskAim);
-        else camera.getWorldDirection(startAim).multiplyScalar(camera.position.distanceTo(center)).add(start);
+        // Camera motion belongs to the flight as soon as it starts. In the cabin,
+        // never carry an unfinished mouse turn (or a glance at the fireplace) into it.
+        startAim.copy(cabin ? center : deskAim);
         playerPose(end, endAim);
       }
       else {

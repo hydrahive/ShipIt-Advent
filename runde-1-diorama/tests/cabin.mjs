@@ -116,7 +116,18 @@ try {
   assert.equal(await page.evaluate(() => window.__SHIPIT__.state()), 'desk');
   assert.ok(Math.hypot(...seat.camera.map((v, i) => v - initial.camera[i])) < 7);
   await page.locator('#shake').click(); assert.equal((await events('shake')).length, 2);
+  // Startbutton gezielt aus einer anderen Blickrichtung: noch kein Kameratick nach dem Klick.
+  await aim('fire');
   await page.locator('#start').click(); assert.equal(await page.evaluate(() => window.__SHIPIT__.state()), 'flyin');
+  const launch = await page.evaluate(() => window.__SHIPIT__.deskFlight());
+  const globe = (await cabin()).anchors.globe;
+  assert.ok(Math.hypot(...launch.startAim.map((v, i) => v - globe[i])) < .01, JSON.stringify(launch));
+  const toGlobe = globe.map((v, i) => v - launch.start[i]);
+  const eyeAlignment = launch.startView.reduce((sum, v, i) => sum + v * toGlobe[i], 0) / Math.hypot(...toGlobe);
+  assert.ok(eyeAlignment < .99, `Starttest muss aus einer anderen Blickrichtung kommen (${eyeAlignment})`);
+  await tick(100);
+  assert.equal(await page.evaluate(() => window.__SHIPIT__.state()), 'village');
+  console.log('Einflug aus Kaminsicht: Ziel Kugelmitte, Wandparameter', launch.wall.toFixed(5), '· Dorf nach spätestens 100 Ticks');
   assert.deepEqual(errors, []);
   console.log('Hütte OK · Feuer weich ein/aus, Lampe/Kerze, Fensterfahrt 1,2 s und zurück, Kugel schütteln/Einflug und UI-Buttons · 0 Fehler');
 } finally {

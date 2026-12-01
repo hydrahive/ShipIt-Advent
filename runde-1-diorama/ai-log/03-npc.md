@@ -168,3 +168,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/069-huette-fenster-baum-maus.md, Punkt 3
 - **Ergebnis:** Reproduzierbare Probe mit echter Sitzkamera und Einfluglogik: Der Drag ändert Startblick und Startziel, aber nicht Wandparameter (Schnitt auf Start–Ende) oder die 4,5-s-Uhr. Der Lead-Timeout nach exakt fünf Simulationssekunden ist damit nicht aus findWall erklärbar.
 - **Belege:** _work/npc/maus-einflug/{probe-input.mjs,startblick-vorher.log}; __SHIPIT__.deskFlight()
+
+### 025 · 2026-12-01 22:58 CET · fix(r1): Einflug von der Sitzblickrichtung entkoppeln
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/069-huette-fenster-baum-maus.md, Punkt 3
+- **Ergebnis:** Der Einflug übernimmt weiterhin die echte Kopfposition, zielt bei Hüttenstart aber auf die Kugelmitte statt auf die eventuell noch gedämpfte Blickrichtung. Das hält die Blickführung und den sichtbaren Glasdurchtritt unabhängig von Mauswert und vorherigem Blickziel; Wandweg und Fluguhr bleiben unverändert.
+- **Belege:** src/gameplay/desk.ts und tests/cabin.mjs; _work/npc/maus-einflug/startblick-nachher.log; Typecheck und Build grün.
