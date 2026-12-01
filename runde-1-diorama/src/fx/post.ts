@@ -45,6 +45,10 @@ export function createPost(ctx: Ctx) {
       return { active, samples: active ? samples : 0, bloom: active ? [target.width, target.height] : null,
         focus: active ? finish.pass.uniforms.focus.value : 0,
         cross: active ? finish.pass.uniforms.cross.value : 0,
+        filmlook: active && ctx.features.filmlook,
+        bars: active ? finish.pass.uniforms.bars.value : 0,
+        grainStrength: active ? finish.pass.uniforms.grainStrength.value : 0,
+        warmth: active ? finish.pass.uniforms.warmth.value : 0,
         vignette: active ? finish.pass.uniforms.amount.value : 0,
         pixelRatio: renderer.getPixelRatio(), shadows: renderer.shadowMap.enabled,
         shadowSize: moon instanceof DirectionalLight ? moon.shadow.map?.width ?? 0 : 0,
@@ -84,7 +88,7 @@ export function createPost(ctx: Ctx) {
     },
     dispose() {
       renderer.info.autoReset = previousAutoReset;
-      composer?.dispose(); bloom.dispose(); finish.pass.dispose(); output.dispose();
+      composer?.dispose(); bloom.dispose(); finish.dispose(); output.dispose();
     },
   };
 }

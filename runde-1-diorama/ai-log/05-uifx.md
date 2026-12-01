@@ -243,3 +243,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Dezentes Grading hinter filmlook, Standard aus.
 - **Ergebnis:** Getönter Lift unter .001 linear, Gain nur auf Lichtern. Hütte wärmer bei höherer lokaler Feuerintensität, ohne Hütte bleibt der bisherige Warmwert. Keine Änderung an der Hütte.
 - **Belege:** src/fx/finish.ts; src/config/features.ts
+
+### 033 · 2026-12-01 18:03 CET · P4: Mittenkorn und Flugbalken ergänzt
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Sichtbares CSS-skaliertes Korn, 2,39:1 nur während der Fahrt.
+- **Ergebnis:** Korn nach dem Grading; Balken ganz zuletzt, ohne Körnung. Rampen auf Ein-/Rückflug beschränkt und nach Zustandswechsel zurückgesetzt; Debug liefert Stärken.
+- **Belege:** src/fx/{finish,post}.ts

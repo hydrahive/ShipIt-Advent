@@ -7,6 +7,7 @@ export function createFinish(ctx: Ctx) {
   const pass = new ShaderPass({
     uniforms: {
       tDiffuse: { value: null }, amount: { value: .22 }, strength: { value: .5 },
+      grainStrength: { value: 0 }, pixelRatio: { value: 1 }, bars: { value: 0 },
       film: { value: 0 }, gain: { value: .04 }, lift: { value: .00085 },
       focus: { value: 0 }, cross: { value: 0 }, globeCenter: { value: new Vector2(.5, .5) }, globeRadius: { value: 1 },
       texel: { value: new Vector2(1, 1) }, warmth: { value: 1 }, frame: { value: 0 },
@@ -15,7 +16,7 @@ export function createFinish(ctx: Ctx) {
       void main() { uvScreen = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: `uniform sampler2D tDiffuse;
       uniform float amount, strength, warmth, frame;
-      uniform float focus, cross, globeRadius, film, gain, lift;
+      uniform float focus, cross, globeRadius, film, gain, lift, grainStrength, pixelRatio, bars;
       uniform vec2 texel, globeCenter;
       varying vec2 uvScreen;
       float hash(vec2 p) {
@@ -78,15 +79,24 @@ export function createFinish(ctx: Ctx) {
         c.rgb *= (1.0 + grain * strength * mix(.048,.014,smoothstep(.04,.65,x)));
         // Nullzentriertes Dither nach den Blur-Taps: löst Farbstufen im Himmel auf.
         if (blur > 0.0) c.rgb += grain * (.0034 * blur) * sqrt(clamp(c.rgb, 0.0, 1.0));
-        gl_FragColor = vec4(c.rgb * (1.0 - amount * smoothstep(.19,1.65,dot(v,v))), c.a);
+        if (grainStrength > 0.0) {
+          float cssGrain = hash(floor(gl_FragCoord.xy / (1.65 * pixelRatio)) + vec2(frame * 19.0, frame * 37.0)) - .5;
+          float mid = smoothstep(.015,.26,x) * (1.0 - smoothstep(.45,1.0,x));
+          c.rgb = max(vec3(0.0), c.rgb + cssGrain * grainStrength * mid);
+        }
+        c.rgb *= 1.0 - amount * smoothstep(.19,1.65,dot(v,v));
+        if (bars > 0.0) c.rgb *= smoothstep(bars - texel.y, bars + texel.y, min(uvScreen.y, 1.0 - uvScreen.y));
+        gl_FragColor = vec4(c.rgb, c.a);
       }`,
   });
   const center = new Vector3().copy(ctx.layout.GLOBE_CENTER);
   const projected = new Vector3();
-  let time = 0;
+  let time = 0, flightAge = 0;
+  const off = ctx.events.on('state:change', () => { flightAge = 0; });
   let fire: PointLight | undefined;
   return {
     pass,
+    dispose() { off(); pass.dispose(); },
     update(dt: number) {
       const state = ctx.state.current === 'pause' ? ctx.state.previous : ctx.state.current;
       const radius = ctx.layout.GLOBE_RADIUS;
@@ -119,6 +129,12 @@ export function createFinish(ctx: Ctx) {
         if (candidate instanceof PointLight) fire = candidate;
       }
       u.film.value = Number(ctx.features.filmlook);
+      u.grainStrength.value = ctx.features.filmlook ? (ctx.quality.level === 'high' ? .027 : .021) : 0;
+      u.pixelRatio.value = ctx.renderer.getPixelRatio();
+      if (flying) flightAge += dt;
+      const duration = ctx.features.transition ? 4.5 : 3.5;
+      const eased = MathUtils.smoothstep(flightAge, 0, .4) * (1 - MathUtils.smoothstep(flightAge, duration - .48, duration - .04));
+      u.bars.value = flying && ctx.features.filmlook ? Math.max(0, .5 * (1 - ctx.camera.aspect / 2.39)) * eased : 0;
       const deskWarmth = ctx.features.filmlook && fire
         ? .22 + .78 * MathUtils.clamp(fire.intensity / (2.15 * ctx.layout.DESK_SCALE ** 2), 0, 1)
         : 1;
