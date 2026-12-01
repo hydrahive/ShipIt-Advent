@@ -485,3 +485,16 @@ Format und Regeln: `ai-log/README.md`.
   - Der Befehl zu Commit, Merge, Push und Aufräumen wurde vom Lauf abgebrochen. Danach geprüft: Commits `ed2a6ae` und `d5ce740` waren gepusht (`main...origin/main` gleich), Worktrees und Branches aufgeräumt. Nur die Testseite fehlte.
   - Neustart der Testseite → `Testseite läuft … Build: d5ce740`
 - **Entscheidung/Notiz:** Parallel laufen jetzt Figuren (027), Recherche B (aa45df74), Kugel 1b (029) und Audio-Kapelle (030), alle mit getrennten Dateibereichen.
+
+### 031 · 2026-12-01 03:04 CET · Vorarbeit Etappe 3: Dorf-Texturen generiert und kachelbar gemacht
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** `generate_image` (google/gemini-3-pro-image), `analyze_image` (gemini-2.5-flash), ffmpeg, Python/PIL; neues Skript `scripts/seamless.py`
+- **Prompt/Auftrag:** Prompts wörtlich in `prompts/031-dorf-pbr-texturen-probe.txt`
+- **Ergebnis:**
+  - 4 neue Albedo-Texturen (Fachwerk, verschneites Schindeldach, Kopfstein mit Schnee, Fichtenrinde) plus Schnee aus #023, Rohdateien in `_work/assets/dorf-pbr/`
+  - Das Bildmodell bewertet die Motive als fotorealistisch (Fachwerk 8/10), die Rohdateien sind aber **nicht kachelbar** (Nähte sichtbar). Das Modell liefert trotz Anfrage 1024² ein Format von 1408×768.
+  - `scripts/seamless.py` (Offset + Kreuzblende, nur PIL) senkt die Kanten-Differenz deutlich, siehe Messwerte im Prompt-Protokoll. Fachwerk und Schnee sind jetzt auf dem Niveau innerer Nachbarpixel, Dach und Rinde noch leicht darüber.
+- **Belege:** Messskript-Ausgabe im Protokoll; WebP 40–350 KB je Textur
+- **Entscheidung/Notiz:**
+  - Die Bildanalyse wertet bei 2×2-Kachelung auch Wiederholung als „Naht“, deshalb zählt für die Kanten die Pixel-Messung.
+  - Für Etappe 3: Texturen mit Welt-UV in passender Größe und mit Normal-Map nutzen, Wiederholung per Detail-Variation (zweite Kachelgröße bzw. Rauschen) brechen.
