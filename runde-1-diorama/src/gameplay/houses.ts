@@ -1,20 +1,36 @@
 import { BoxGeometry, Group, Mesh, MeshStandardMaterial, Vector3 } from 'three';
 import type { HouseId } from '../config/layout';
 import type { Built, Ctx, GameState } from '../core/types';
-import { groundHeight } from '../world';
+import { groundHeight, type buildInteriors } from '../world';
 
 type Room = keyof Ctx['layout']['INTERIORS'];
-const activities: Record<Room, { anchor: string; label: string; message: string; color: number }> = {
-  bakery: { anchor: 'oven:bakery', label: 'Backofen prüfen', message: 'Die Zimtsterne sind fertig!', color: 0xbb5c28 },
-  livingroom: { anchor: 'fireplace:livingroom', label: 'Kamin anzünden', message: 'Das Feuer knistert. Wie gemütlich!', color: 0x7d3527 },
-  workshop: { anchor: 'bench:workshop', label: 'Spielzeug prüfen', message: 'Alle Spielzeuge sind bereit zum Verpacken.', color: 0x31794b },
-  chapel: { anchor: 'candle:chapel', label: 'Kerze entzünden', message: 'Ein warmes Licht für das Dorf.', color: 0xe7bd65 },
-};
-
-export function createHouses(ctx: Ctx, village: Built, interiors: Built, place: (p: Vector3, yaw?: number) => void) {
+export function createHouses(ctx: Ctx, village: Built, interiors: ReturnType<typeof buildInteriors>, place: (p: Vector3, yaw?: number) => void) {
   const { state, events, layout, collision, interact, hud, audio } = ctx;
   const anchors = { ...village.anchors, ...interiors.anchors };
-  const props = new Group(); ctx.interiorsRoot.add(interiors.root, props);
+  ctx.interiorsRoot.add(interiors.root);
+  const { controls } = interiors;
+  const livingroom = interiors.root.getObjectByName('room:livingroom');
+  const chapel = interiors.root.getObjectByName('room:chapel');
+  // The chapel has no public control yet. Find the separate flame cutout over the altar.
+  const altarFlames = chapel?.children.find((child) => {
+    if (!(child instanceof Mesh) || !((child.material as MeshStandardMaterial).emissiveIntensity > 0)) return false;
+    child.geometry.computeBoundingBox();
+    const bounds = child.geometry.boundingBox;
+    return bounds && bounds.min.y > 1.4 && bounds.max.y < 2.4 && bounds.min.z > -7 && bounds.max.z < -6;
+  });
+  const gift = new Group();
+  const tree = anchors['tree:livingroom'];
+  if (livingroom && tree) {
+    for (const [w, h, d, y, color] of [[.42, .34, .37, .17, 0xb93f50], [.09, .35, .375, .17, 0xffc553], [.425, .35, .085, .17, 0xffc553]]) {
+      const part = new Mesh(new BoxGeometry(w, h, d), new MeshStandardMaterial({ color }));
+      part.position.y = y; gift.add(part);
+    }
+    gift.name = 'gift:livingroom';
+    gift.position.copy(tree).sub(livingroom.position);
+    gift.rotation.y = .3;
+    livingroom.add(gift);
+    anchors['gift:livingroom'] = tree.clone().add(new Vector3(-1, 0, -.55));
+  }
   for (const collider of interiors.colliders ?? []) collision.add(collider, 'interiors');
   // Integration (Lead, Log #018): Außen gilt das Gelände des World-Builders (Rodelhügel, Schneewehen am Rand).
   collision.setGroundFn((x, z) => {
@@ -32,10 +48,18 @@ export function createHouses(ctx: Ctx, village: Built, interiors: Built, place: 
       busy = false;
     })();
   }
-  events.on('state:change', ({ to }) => {
+  function resetRoomProps() {
+    controls.setFire(false); controls.setTreeLights(false);
+    gift.visible = false;
+    if (altarFlames) altarFlames.visible = false;
+  }
+  resetRoomProps();
+  events.on('state:change', ({ to, from }) => {
+    if (to === 'interior') controls.setActiveRoom(state.data.currentHouse as Room);
+    else if (to !== 'pause' && (from === 'interior' || from === 'pause' || to === 'desk')) controls.setActiveRoom(null);
     if (to !== 'desk') return;
     state.data.currentHouse = null;
-    for (const child of props.children) if (child instanceof Mesh) child.material.emissiveIntensity = 0;
+    resetRoomProps();
   });
   for (const house of layout.HOUSES) {
     if (!house.walkable || !ctx.features.interiors || (house.priority === 'should' && !ctx.features.extraHouses)) continue;
@@ -52,6 +76,10 @@ export function createHouses(ctx: Ctx, village: Built, interiors: Built, place: 
           place(spawn, Math.atan2(exit.x - spawn.x, exit.z - spawn.z));
           state.go('interior');
           events.emit('door:enter', { houseId: id }); events.emit('location:change', { location: id }); audio.sfx('door');
+          if (id === 'livingroom') {
+            if (state.data.flags['fireplace:livingroom']) audio.ambience('fire', .6);
+            if (ctx.features.music && state.data.flags['gramophone:livingroom']) audio.music('gramophone');
+          }
         });
       } });
     interact.register({ id: `exit:${id}`, position: exit, radius: 1.65,
@@ -62,20 +90,51 @@ export function createHouses(ctx: Ctx, village: Built, interiors: Built, place: 
           state.go('village'); events.emit('door:exit', { houseId: id }); audio.sfx('door');
         });
       } });
-    const room = layout.INTERIORS[id], activity = activities[id];
-    const spot = anchors[activity.anchor] ?? new Vector3(room.x, layout.INTERIOR_Y, room.z - room.d * .32);
-    anchors[activity.anchor] = spot;
-    // Kleines sichtbares Bedienobjekt an den World-Ankern (reine Graybox).
-    const prop = new Mesh(new BoxGeometry(1.35, .9, .8), new MeshStandardMaterial({ color: activity.color, emissive: 0xff8a30, emissiveIntensity: 0 }));
-    prop.position.copy(spot); prop.position.y += .45; props.add(prop);
-    interact.register({ id: activity.anchor, position: spot, radius: 1.85, enabled: isInside,
-      label: activity.label, onInteract() {
-        prop.material.emissiveIntensity = .55;
-        state.data.flags[activity.anchor] = true;
-        hud.toast(activity.message);
-        audio.sfx(id === 'livingroom' ? 'fire' : 'chime');
-        if (id === 'livingroom') audio.ambience('fire', .6);
-      } });
+    function action(key: string, label: string | (() => string), onInteract: () => void, available = () => true) {
+      const point = `${key}:${id}`, position = anchors[point];
+      if (position) interact.register({ id: point, position, radius: 1.8,
+        enabled: () => isInside() && available(), label, onInteract });
+    }
+    const active = (key: string) => state.data.flags[`${key}:${id}`] === true;
+    function mark(key: string, message: string, on = true) {
+      state.data.flags[`${key}:${id}`] = on;
+      hud.toast(message);
+    }
+    if (id === 'livingroom') {
+      action('fireplace', () => active('fireplace') ? 'Kamin löschen' : 'Kamin anzünden', () => {
+        const on = !active('fireplace');
+        controls.setFire(on); audio.ambience(on ? 'fire' : 'none', on ? .6 : 0);
+        audio.sfx(on ? 'fire' : 'click');
+        mark('fireplace', on ? 'Das Feuer knistert. Wie gemütlich!' : 'Das Kaminfeuer ist aus.', on);
+      });
+      action('tree', () => active('tree') ? 'Baumkerzen löschen' : 'Baumkerzen anzünden', () => {
+        const on = !active('tree'); controls.setTreeLights(on); audio.sfx('chime');
+        mark('tree', on ? 'Die Baumkerzen leuchten.' : 'Die Baumkerzen sind aus.', on);
+      });
+      action('stocking', 'Strumpf füllen', () => {
+        mark('stocking', 'Der Strumpf ist gefüllt.'); audio.sfx('present');
+      }, () => !active('stocking'));
+      action('gift', 'Geschenk unter den Baum legen', () => {
+        gift.visible = true; mark('gift', 'Ein Päckchen liegt unter dem Baum.'); audio.sfx('present');
+      }, () => !active('gift'));
+      action('gramophone', () => active('gramophone') ? 'Grammophon abstellen' : 'Grammophon aufziehen', () => {
+        const on = !active('gramophone');
+        if (ctx.features.music) audio.music(on ? 'gramophone' : id);
+        audio.sfx('click'); mark('gramophone', on ? 'Das Grammophon spielt.' : 'Das Grammophon ist still.', on);
+      });
+    } else if (id === 'bakery') {
+      action('oven', 'Backofen prüfen', () => { mark('oven', 'Die Zimtsterne sind fertig!'); audio.sfx('chime'); });
+    } else if (id === 'workshop') {
+      action('bench', 'Spielzeug an der Werkbank prüfen', () => {
+        mark('bench', 'Alle Spielzeuge sind bereit zum Verpacken.'); audio.sfx('chime');
+      });
+    } else {
+      action('candle', () => active('candle') ? 'Kerzen löschen' : 'Kerzen entzünden', () => {
+        const on = !active('candle');
+        if (altarFlames) altarFlames.visible = on;
+        mark('candle', on ? 'Ein warmes Licht für das Dorf.' : 'Die Altarkerzen sind aus.', on); audio.sfx('chime');
+      });
+    }
   }
   return { anchors, update(dt: number, t: number) { if (ctx.interiorsRoot.visible) interiors.update?.(dt, t); } };
 }

@@ -50,3 +50,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Branch mit Einzelcommits und Abnahmebelegen übergeben; nicht mergen oder pushen.
 - **Ergebnis:** Code: 67c509b, e9286bf, c705470, 1cbd2d3; Test: c461d81. T1, T3, S3, U1, W2, W3, W4, W6, W7 im Graybox-Stand geprüft; U2 visuell grün, akustisch noch offen (stummer Audio-Platzhalter). Keine Fremdassets, keine Vertragsdatei geändert.
 - **Belege:** npm run typecheck und npm run build grün; dist 578103 Byte inklusive Verzeichniseinträge. Audio-Aufruf: src/gameplay/desk.ts:50–51; Stubs: src/audio/index.ts:10–13.
+
+### 008 · 2026-12-01 02:07 CET · Spielmechaniken M2 begonnen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 022 vollständig gelesen und Bereichsskill neu geladen.
+- **Ergebnis:** Basis d762e3b laut Folgeauftrag, statt 591e8c1 aus Prompt. Vorhandene node_modules im eigenen Worktree verlinkt; nichts installiert.
+- **Belege:** Branch r1/gameplay/m2, Worktree _wt/r1-gameplay-m2.
+
+### 009 · 2026-12-01 02:08 CET · Echte Innenräume statt Graybox
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 022: Gameplay M2
+- **Ergebnis:** Kamin und Baumkerzen verwenden World-Controls; bei Türen wird der aktive Raum gesetzt. Strumpf, Päckchen und Grammophon haben eigene Aktionen. Ofen und Werkbank nutzen World-Anker; Altarkerzen schalten den vorhandenen Flammen-Cutout (kein öffentliches Control).
+- **Belege:** npm run typecheck grün; Browserprüfung folgt mit M2-Test.
