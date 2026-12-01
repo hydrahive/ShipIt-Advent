@@ -15,7 +15,7 @@ const specs = {
   snowman: { height: 1.85 },
   'deer-doe': { height: 1.12, yaw: -Math.PI / 2, largestComponent: true },
   'child-sled': { height: 1.0, yaw: -Math.PI / 2 },
-  'horse-sleigh': { height: 1.48 },
+  'horse-sleigh': { height: 1.48, yaw: -Math.PI / 2 }, // GLB-Längsachse +x → Fahrtrichtung +z
   'child-b': { height: 1.38 },
   reindeer: { height: 2.46, yaw: -Math.PI / 2, largestComponent: true },
 } satisfies Record<string, ModelSpec>;

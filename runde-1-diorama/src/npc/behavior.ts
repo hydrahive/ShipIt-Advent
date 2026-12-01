@@ -3,7 +3,7 @@ import type { buildCharacter } from '../world';
 
 export type Character = ReturnType<typeof buildCharacter>;
 
-export function createBehavior(character: Character, spot: Vector3, waypoints: Vector3[] = [], options?: { ambient: boolean; speed: number }) {
+export function createBehavior(character: Character, spot: Vector3, waypoints: Vector3[] = [], options?: { ambient: boolean; speed: number; steer?: (position: Vector3, direction: Vector3, dt: number) => void }) {
   const { root } = character;
   root.position.copy(spot);
   let next = 0;
@@ -37,9 +37,13 @@ export function createBehavior(character: Character, spot: Vector3, waypoints: V
         if (options?.ambient) direction.y = 0;
         const distance = direction.length();
         if (distance < .02) { next = (next + 1) % waypoints.length; rest = options?.ambient ? 0 : 2.2; }
-        else { root.position.addScaledVector(direction, Math.min(1, dt * (options?.speed ?? .7) / distance)); mode = 'walk'; }
+        else {
+          direction.multiplyScalar(Math.min(1, dt * (options?.speed ?? .7) / distance));
+          options?.steer?.(root.position, direction, dt);
+          if (direction.lengthSq() > 1e-8) { root.position.add(direction); mode = 'walk'; }
+        }
       } else direction.set(0, 0, 0);
-      if (Math.hypot(direction.x, direction.z) > .05) {
+      if (Math.hypot(direction.x, direction.z) > .0001) {
         const yaw = Math.atan2(direction.x, direction.z);
         const diff = Math.atan2(Math.sin(yaw - root.rotation.y), Math.cos(yaw - root.rotation.y));
         root.rotation.y += diff * MathUtils.damp(0, 1, 9, dt);

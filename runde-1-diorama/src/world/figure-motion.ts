@@ -71,9 +71,22 @@ vec3 figBend(vec3 p) {
 #endif
   vec3 hand = p - shoulder;
   float wave = side > 0.0 ? figureGesture.w : 0.0;
+#if FIGURE_PROFILE == 0 || FIGURE_PROFILE == 4
+  // NPC locomotion uses the resting arm silhouette. The broad geometric mask
+  // cannot distinguish a bent arm from torso/coat and can drive it upward.
+  float gestureWeight = 1.0 - smoothstep(.01, .20, effort);
+  wave *= gestureWeight;
+#else
+  float gestureWeight = 1.0;
+#endif
   hand.xy = figRotate(hand.xy, side * (-relax + wave * (2.26 + .18 * sin(t * 9.0))));
-  hand.yz = figRotate(hand.yz, side * w * effort * .38 - .115
-    - .88 * figureGesture.z - .53 * figureGesture.y - (side > 0.0 ? .29 * figureGesture.x : 0.0));
+#if FIGURE_PROFILE == 0 || FIGURE_PROFILE == 4
+  float armSwing = 0.0;
+#else
+  float armSwing = side * w * effort * .38;
+#endif
+  hand.yz = figRotate(hand.yz, armSwing - .115 * gestureWeight
+    - gestureWeight * (.88 * figureGesture.z + .53 * figureGesture.y + (side > 0.0 ? .29 * figureGesture.x : 0.0)));
   p = mix(p, shoulder + hand, arm);
   float hipY = .49 * h, kneeY = .252 * h;
   float swing = -side * w * effort * .42;
@@ -87,6 +100,10 @@ vec3 figBend(vec3 p) {
   float weight = 1.0 - smoothstep(.122, .237, y);
 #else
   float weight = (1.0 - smoothstep(.305, .495, y)) * smoothstep(.012, .075, abs(x));
+#endif
+#if FIGURE_PROFILE == 0 || FIGURE_PROFILE == 4
+  // Prevent a low, lateral NPC hand from being animated by the knee chain as well.
+  weight *= 1.0 - smoothstep(.19, .27, abs(x));
 #endif
   p.yz += (step - rest.yz) * weight;
   p.y = max(0.0, p.y);

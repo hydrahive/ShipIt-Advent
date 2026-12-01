@@ -22,7 +22,7 @@ interface Actor {
   waypoints?: Vector3[];
 }
 
-export function createNpcs(ctx: Ctx, anchors: Record<string, Vector3>): System {
+export function createNpcs(ctx: Ctx, anchors: Record<string, Vector3>): System & { forEachOutdoorPosition(visit: (position: Vector3) => void): void } {
   const { state, player, layout, events, interact, hud, audio } = ctx;
   const data = state.data;
   bindQuestList(ctx, { presents: '5 Geschenke verteilen', carrot: carrot.title, cinnamon: cinnamon.title });
@@ -186,6 +186,9 @@ export function createNpcs(ctx: Ctx, anchors: Record<string, Vector3>): System {
     }
   });
   return {
+    forEachOutdoorPosition(visit) {
+      for (const actor of actors) if (!actor.room) visit(actor.behavior.position);
+    },
     update(dt, t) {
       if (dialog && (dialog.expires <= performance.now() || player.position.distanceToSquared(dialog.spot) > 25)) closeDialog();
       if (state.current === 'pause') return;

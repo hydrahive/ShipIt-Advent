@@ -183,6 +183,43 @@ try {
   assert.equal(reset.carrying, null);
   for (const id of ['carrot', 'cinnamon', 'presents']) assert.equal(reset.flags[id], undefined);
   assert.deepEqual(errors, []);
+  // Eigene Spieluhr: exakt 3 s, unabhängig von der Hostlast und ohne Render-Schleife.
+  const traffic = await browser.newPage({ viewport: { width: 640, height: 360 } });
+  traffic.on('pageerror', e => errors.push(e.message));
+  try {
+    const manual = new URL(url); manual.searchParams.set('manualClock', '');
+    await traffic.goto(manual.href);
+    await traffic.waitForFunction(() => window.__SHIPIT__?.step);
+    const result = await traffic.evaluate(() => {
+      const api = window.__SHIPIT__;
+      api.go('flyin'); api.skipFlyin(); api.teleport(0, -20);
+      // Nur den überprüften Konflikt erzeugen: sonst kann ein Spaziergänger
+      // nach Frostberts Freigabe den Korridor erneut blockieren.
+      const scene = window.__SHIPIT_SCENE__;
+      const snow = scene.getObjectByName('character:snowman');
+      for (const npc of snow.parent.children) {
+        if (npc !== snow && npc.name.startsWith('character:')) npc.position.set(30, 0, -30);
+      }
+      for (const { id, kind } of api.villageLife()) {
+        if (kind === 'walker') scene.getObjectByName(id).position.set(29, 0, 28);
+      }
+      api.step(.05, false);
+      const get = () => api.villageLife().find(a => a.kind === 'carriage');
+      const before = get();
+      const [x, y, z] = before.position;
+      snow.position.set(x + 3.76 * Math.sin(before.yaw), y, z + 3.76 * Math.cos(before.yaw));
+      const walk = steps => { for (let i=0; i<steps; ++i) api.step(.05, false); };
+      const distance = (a,b) => Math.hypot(a[0]-b[0], a[2]-b[2]);
+      walk(60);
+      const after = get(), npc = snow.getWorldPosition(snow.position.clone()).toArray();
+      const clearance = Math.min(...api.villageLife().filter(a => a.kind === 'reindeer').map(a => distance(a.position,npc)));
+      snow.position.set(0,0,-13); walk(16);
+      return { clearance, shift: distance(before.position,after.position), resumed: distance(after.position,get().position), before, player: api.snapshot().position };
+    });
+    assert.ok(result.clearance > 1.2 && result.shift < .12 && result.resumed > .25, JSON.stringify(result));
+    console.log(`Gespann: nach 3 s NPC-Abstand ${result.clearance.toFixed(2)} m, Halt, nach Freigabe weiter`);
+  } finally { await traffic.close(); }
+  assert.deepEqual(errors, []);
   console.log('NPC OK · 0 Konsolen-, Seiten- und HTTP-Fehler');
 } catch (error) {
   if (page) {
