@@ -1,8 +1,7 @@
-// TEXT FOLGT (N33) – Titel und Absätze durch den Gruß des Auftraggebers ersetzen.
+// Grußtext des Auftraggebers, wörtlich aus N35 (docs/GESPRAECH.md).
 export const wunschzettel = {
-  title: 'Lieber Weihnachtsmann …',
+  title: 'Der goldene Stern',
   paragraphs: [
-    'Wenn draußen die Flocken fallen, wünschen wir dir und deinen Lieben ein warmes Zuhause, Zeit füreinander und ein bisschen Weihnachtszauber.',
-    'Frohe Weihnachten aus der Schneekugel!',
+    'Am Heiligabend, als die Welt ganz still wurde, schaute der Weihnachtsmann ein letztes Mal in seinen großen Sack. Zwischen all den bunten Päckchen lag ein kleiner, goldener Stern, der besonders hell leuchtete. „Das ist das wichtigste Geschenk“, schmunzelte er und ließ es sanft über die verschneiten Dächer rieseln: ein bisschen Zeit zum Durchatmen, Wärme fürs Herz und ganz viel Liebe für die Menschen, die uns wichtig sind. Frohe Weihnachten!',
   ],
 };

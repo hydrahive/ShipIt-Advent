@@ -99,10 +99,10 @@ try {
   await click(); assert.equal((await cabin()).candle, true);
   await aim('lamp'); await click(); assert.equal((await cabin()).lamp, false);
   await click(); assert.equal((await cabin()).lamp, true);
-  const scroll = page.getByRole('dialog', { name: 'Lieber Weihnachtsmann …' });
+  const scroll = page.getByRole('dialog', { name: 'Der goldene Stern' });
   await aim('wish'); assert.equal(await hint.textContent(), 'Wunschzettel lesen');
   await click(); await scroll.waitFor();
-  assert.match(await scroll.textContent(), /Frohe Weihnachten aus der Schneekugel/);
+  assert.match(await scroll.textContent(), /ganz viel Liebe für die Menschen, die uns wichtig sind\. Frohe Weihnachten!/);
   await screenshot('schriftrolle-desktop');
   await page.keyboard.press('Escape'); await scroll.waitFor({ state: 'hidden' });
   assert.equal((await snapshot()).lock, false);
