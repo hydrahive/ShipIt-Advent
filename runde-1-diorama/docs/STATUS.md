@@ -1,6 +1,6 @@
 # Status „Die Schneekugel“
 
-Stand: 2026-12-01 12:40 CET · Phase: **M2 inhaltlich erreicht**, Medienpaket v1 liegt vor
+Stand: 2026-12-01 20:30 CET · Phase: **M2 erreicht, R2-LOOK in Umsetzung** (Phasen 1–4 auf `main`, neue Flags bis zum Inhaltsstopp Mi 13:00 aus)
 
 | Meilenstein | Termin | Status |
 |---|---|---|
@@ -45,6 +45,38 @@ Build 10,5 MB, höchstens 178 Draw Calls auf Mittel (Grenze 300). Beleg: `_work/
 | L3 Screenshots und Trailer | ✅ v1 | `media/`: 3 Screenshots 1920×1080, `trailer.mp4` 60 s 1080p/30 fps mit Musik (14,5 MB); Neuaufnahme nach dem Freeze mit `tests/tools/media-capture.mjs` |
 | L4 KI-Nachweis | ✅ | `ai-log/*.md`, `AI_PROCESS.md`, Discord-Post-Entwurf `media/POST.md` |
 | L5 End-to-End | ✅ | `tests/e2e.mjs` + Protokolle |
+
+## R2-LOOK (Auftrag N15) – Stand 01.12. 20:30
+Alle Pakete liegen auf `main`, hinter Feature-Flags. Was ohne Flag wirkt, ist mit „live“ markiert.
+
+| Paket | Flag | Stand | Beleg |
+|---|---|---|---|
+| Phase 1 Almhütte (Licht R3, Material R3, Feuer, Sitzkamera) | `cabin` | ✅ technisch; Kritik R3 5/3/3/3/4 (Ziel 8 **verfehlt**); Feuer danach 1 → 9/10 | Lead #098, #102, #108 |
+| Phase 2 Übergang „Linse“ | `transition` | ✅ Glasdurchtritt 3 → 8/10 | Lead #085, #091 |
+| Phase 3 Dorf (Laternen, Fenster, Bodenschatten, Figurenlicht) | `dorfLook` | ✅ Figuren 3 → 5, Fenster 7, Erdung 7 | Lead #105, #110 |
+| Phase 3 Waldring (N24/N25 „Viereck“) | live | ✅ 4 Eckmassen → geschlossener Ring | Lead #088, #105 |
+| Phase 4 Filmlook | `filmlook` | ✅ +0,4 ms, Letterbox 2,39:1 nur beim Flug | Lead #091 |
+| Kugelschnee (N26) | `kugelSchnee` (an, live) | ✅ Schüttelhöhe 15 → 96 %, Rieseln 6 → 9/10 | Lead #108 |
+| Mühlen und Kahn (N26) | `kugelLeben` | ✅ 6–7/10, ohne Kosten | Lead #103 |
+| Tannen gesund (N22) | live | ✅ Grün 32 → 91 % | Lead #084 |
+| Dorfton klar | live | ✅ −25 dB → 0 dB bei 4 kHz | Lead #084 |
+| Gespann, Arm, Ausweichen (N27) | live | ✅ Gespann 10/9 | Lead #110 |
+| Dorfschnee D1 | `dorfSchnee` | ⛔ aus, ohne Verbesserung (4 → 4) | Lead #099 |
+
+**Technik mit allen Kandidaten-Flags** (Lead #101/#102, RTX 5060 Ti):
+- Mittel 113–162 FPS
+- 0 LINKFAIL
+- Hütte: erster Frame 5,8 s, Totale 236 von 240 Draw Calls
+- Dorf 157 Draw Calls
+- Build 11 MB
+- alle Suiten grün
+
+**Bekannte Mängel (offen, ehrlich):**
+- **Kritiknote ≥ 8 nicht erreicht:** Hütte 3–5, Dorf 4–6. Die Kritik hält das mit prozeduraler Geometrie ohne Fotoscans für nicht erreichbar.
+- **Figuren-Rückseiten (N27):** Nikolaus, Dorfbewohner und Rentier sind von hinten bzw. seitlich verwaschen (2–4/10). Drei Wege wurden erprobt (Material, Mehransicht, Projektion), keiner ist abnahmefähig (Lead #114).
+- **Armschwung beim Gehen** steif (2/10), dafür kein gehobener Arm mehr
+- **Vorschau-Trailer:** schwarze Hütten-Totale und schwarzes Rechteck im Finale, Ursache in Klärung (Lead #113)
+- Fensterkreuz-Schatten des Mondes nicht eindeutig sichtbar
 
 ## R9 – Realismus ehrlich
 Feste Kameras mit `tests/tools/r9-shots.mjs`, zwei Bildmodelle (Gemini mit Foto-Maßstab, GPT-4o mit Echtzeit-Spielgrafik-Maßstab).
