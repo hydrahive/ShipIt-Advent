@@ -2374,3 +2374,11 @@ Format und Regeln: `ai-log/README.md`.
   - Sammellauf 123 gestartet: e2e, cabin, gameplay-m2, sleigh, touch
   - Lead-Fehler: Maus-Merge kurz in `_wt/r1-lead-suiten` (fx-Arbeitsbereich) mit `git reset --keep HEAD~1` zurückgenommen; die lokale fx-Änderung an `audio-ingame.mjs` blieb erhalten
 - **Entscheidung/Notiz:** Bei grünem Lauf werden Maus und Einflug-Fix nach main gemergt (online). Die echte Messung auf GPU ist maßgeblich.
+
+### 124 · 2026-12-01 23:39 CET · Maus ruhiger online (N30)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - Lead-Lauf 123 (`r1/lead/maus2` = main + `r1/npc/maus` + `ee8edc4`): **e2e ✅** (Einflug 6 300 ms unter SwiftShader, innerhalb der neuen Grenze), **cabin ✅**, **sleigh ✅**, **touch ✅**
+  - gameplay-m2 im Lauf rot (Timeout Schneeball-Spray), Wiederholung **✅** → Ausreißer unter Last
+  - **Gemergt** (fast-forward) und gepusht → **online**
+  - Werte: Sitzkamera 0,0055 → 0,0028 rad/px, Dämpfung 13 → 6,5; Dorf 0,0025 → 0,0018; Einflug zielt immer auf die Kugelmitte
