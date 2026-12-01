@@ -4,47 +4,17 @@
 import * as THREE from 'three';
 import type { Built, Quality } from '../core/types';
 import {
-  INTERIORS, INTERIOR_Y, GLOBE_RADIUS,
+  INTERIORS, INTERIOR_Y,
 } from '../config/layout';
 
 const mat = (color: number, emissive = 0) => new THREE.MeshStandardMaterial({ color, emissive, roughness: 0.9 });
 
-/** Schreibtisch + Zimmer in ECHTEN Metern (wird in deskRoot mit DESK_SCALE gesetzt).
- *  Pflicht-Anker: 'globeCenter' = Kugelmittelpunkt in Tisch-Koordinaten (echte Meter). */
-export function buildDesk(_q: Quality): Built {
-  const root = new THREE.Group();
-  root.name = 'desk';
-  const top = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.05, 0.8), mat(0x6b4226));
-  top.position.y = 0.75;
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.07, 24), mat(0x4a2c17));
-  base.position.y = 0.775 + 0.035;
-  const candle = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.12, 12), mat(0xfff1d0, 0x332200));
-  candle.position.set(0.45, 0.835, 0.1);
-  const light = new THREE.PointLight(0xffb060, 3, 3, 1.5);
-  light.position.set(0.45, 0.93, 0.1);
-  const room = new THREE.Mesh(new THREE.BoxGeometry(6, 3, 6), new THREE.MeshStandardMaterial({ color: 0x2a1f1a, side: THREE.BackSide }));
-  room.position.y = 1.5;
-  root.add(top, base, candle, light, room);
-  return {
-    root,
-    anchors: { globeCenter: new THREE.Vector3(0, 0.775 + 0.07 + 0.15, 0) },
-    update: (_dt, t) => { light.intensity = 2.6 + Math.sin(t * 13) * 0.25 + Math.sin(t * 7.3) * 0.2; },
-  };
-}
-
-/** Glaskugel in DORF-Metern, Mittelpunkt (0,0,0) – die Engine setzt sie auf GLOBE_CENTER. Radius GLOBE_RADIUS. */
-export function buildGlobe(_q: Quality): Built {
-  const glass = new THREE.Mesh(
-    new THREE.SphereGeometry(GLOBE_RADIUS, 64, 48),
-    new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 1, roughness: 0.05, ior: 1.3, thickness: 2, transparent: true, opacity: 0.35, side: THREE.DoubleSide }),
-  );
-  glass.name = 'globe-glass';
-  glass.renderOrder = 10;
-  return { root: glass };
-}
+// Schreibtisch in echten Metern, Glas in Dorfmetern (Engine versetzt es zu GLOBE_CENTER).
+export { buildDesk } from './desk';
+export { buildGlobe } from './globe';
 
 // Außenwelt: Pflicht-Anker und Bodensampling, siehe village.ts.
-export { buildVillage, groundHeight } from './village';
+export { buildVillage, groundHeight, villageFog } from './village';
 
 /** Innenräume (gleiche Szene, y = INTERIOR_Y). Pflicht-Anker je Raum: 'inside:<id>' (Spawn hinter der Tür),
  *  'exit:<id>' (Tür innen), plus Interaktionspunkte z. B. 'fireplace:livingroom', 'tree:livingroom', 'oven:bakery'. */
