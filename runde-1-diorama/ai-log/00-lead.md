@@ -653,3 +653,24 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Ursache war vermutlich eine selbstgebaute Shell-Schleife, die 220-mal den Status abfragt, und ihr wiederholtes Lesen.
   - Regel für Briefings mit image_to_3d: höchstens 3 Einzelabfragen im Abstand von ≥ 60 s.
+
+### 038 · 2026-12-01 03:56 CET · Dossier B fertig committet und gemergt, Dossier A Umsetzungsstand nachgetragen (R8)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, grep
+- **Prompt/Auftrag:** Rückmeldung 85064958 (recherche): wieder nach 32 Iterationen pausiert, Text fertig, aber nicht committet
+- **Ergebnis:**
+  - Statt einer zweiten Fortsetzung hat der Lead den fertigen Stand selbst committet: `ddb5fd5` mit Trailer der Rolle schneekugel-recherche, Hinweis im Log 08#008.
+  - Merge → `af7ed29`. Dossier B: 497 Zeilen, Abschnitte 1–6, Quellen, Top-10 markiert (✅ 1/5/6/9 · 🟡 7/10 · ⏳ 2/3/4/8).
+  - Stichprobe der Belege stimmt: `figure-motion.ts:89` customProgramCacheKey, `:108` beginnormal_vertex.
+  - Dossier A hatte nur ⬜/🟨 in der Status-Spalte. Der Lead hat den Stand per grep belegt und nachgetragen:
+    - ✅ 1, 3, 4, 5, 6, 8, 9
+    - 🟨 2
+    - ⬜ 7 (Kaustik offen), 10 (Dispersion bewusst nicht)
+- **Belege:** `docs/recherche/A-kugel-physik.md:15-26`, `B-figuren-verhalten.md:17-32`
+- **Entscheidung/Notiz:**
+  - R8 ✅ (Physik: A, Verhalten/Design: B, mit Quellen, umgesetzte Punkte markiert).
+  - Offene Empfehlungen aus B, die schnell gehen:
+    - Nr. 2 (colorSpace/Anisotropie im Figuren-Loader)
+    - Nr. 4 (Kontaktschatten unter Figuren)
+    - Nr. 8 (Kopf-Look-At)
+  - Diese drei Punkte gehen nach 036b an schneekugel-world und sind ein Hebel für R9 beim Nikolaus.
