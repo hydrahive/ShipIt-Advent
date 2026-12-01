@@ -1778,3 +1778,25 @@ Format und Regeln: `ai-log/README.md`.
   - Die Sperre löst das Lastproblem (Last 30 → 10), verlängert aber die Wartezeit: 4–6 Läufe zu je 5–15 min
   - Gegenmaßnahmen: Aufträge kleiner schneiden, Suiten bündeln, Bilder vor Suiten; Suiten für mehrere Branches bündelt der Lead künftig vor dem Merge selbst
   - **Optimierung für später:** Die Sperre ist global, aber Bilder (r9-shots) und Suiten wären zu zweit parallel tragbar (Last ca. 10 bei einem Lauf). Erwägen: 2 Plätze (Semaphore) statt 1. Vorerst nicht geändert, damit die Messwerte stabil bleiben.
+
+### 094 · 2026-12-01 18:56 CET · Dorfschnee: Timeout, Shader-Fehler `patch` (Fix `4f84880` wartet in Sperre); Hütte gesamt + main; engine Teil 2 Hütten-Startzeit
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 0e84aa26 (schneekugel-engine): „Timeout nach 1800s“
+- **Ergebnis:**
+  - Commits:
+    - `86536f3` Schnee heller und strukturierter
+    - `4f84880` reservierten GLSL-Bezeichner ersetzt
+  - `schnee-r2`-Lauf:
+    - mit `dorfLook:1` **Shader-Fehler „'patch' : syntax error“** (`bilder-1.log`), `patch` ist in ESSL reserviert
+    - e2e, fx und sleigh deshalb Exit 1
+    - Einzelbewertung Ausgangsstand 4/10
+  - Lauf `schnee-r2-final` (PID 3206188, Stand mit Fix) wartet in der Sperre, Ergebnis nach `_work/dorf/schnee-r2-final/`
+  - `r1/huette-r3-gesamt` + main (Linse, Filmlook) gemergt: `85ea7c3`
+    - Konflikt in `r9-shots.mjs` gelöst: `pageUrl` aus main plus `manualClock` für `--cabin` aus Hütte R3 über `startUrl`
+    - `node --check` und Build grün
+  - Folgeauftrag f3715964 an engine:
+    - Teil 1: Bilder von `schnee-r2-final` auswerten, ohne aktives Warten
+    - Teil 2: Hütten-Startzeit 14,1 s (PMREM 1 481 ms, Schatten), zuerst Code-Analyse, dann 1 Sperrlauf
+- **Entscheidung/Notiz:**
+  - Ein Shader-Fehler durch reservierte Wörter muss im Build auffallen, nicht erst im Browser
+  - **Für später:** Wortliste (`patch`, `sample`, `input`, `output`, `filter`, `common`, `partition`, `active`, `resource` …) als grep im Build-Skript
