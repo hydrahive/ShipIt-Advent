@@ -1587,3 +1587,28 @@ Format und Regeln: `ai-log/README.md`.
   - Das Fensterkreuz schließe ich für Phase 1 ab, keine weitere Optikrunde. Die Technik hat Vorrang.
   - Kritik Hütte R3 erst nach grüner Technik, auf dem Gesamtstand
   - Worktrees von Tannen und Audio entfernt
+
+### 085 · 2026-12-01 18:19 CET · Linse und Filmlook: Einzelbewertung statt Paarvergleich; gemeinsame Testsperre
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 670c3c2f (schneekugel-fx)
+- **Ergebnis:**
+  - Linse:
+    - `60a3a21` Farbsaum als Randring und Dither, `92fb2fb` Sichtfeld am Ort
+    - Hütten-Totale 231
+    - GPU A/B Hütte p95 11,4 → 12,1 ms (+0,7) bei Last ca. 16, 0 LINKFAIL
+    - e2e rot: `flightMs` 4 533 bei Flag aus, Soll 3 500 ± 500
+  - Filmlook (`539c624` … `d65545d`):
+    - p95 Schreibtisch **+4,2 ms**, Dorf und Finale +0,3
+    - Korn auch verstärkt kaum sichtbar
+    - gpt-4o „Gleich“
+  - **Lead-Prüfung Linse:**
+    - Paarvergleich gpt-5: in beiden Reihenfolgen „B“, also Positionsbias, ohne Aussage
+    - **Einzelbewertung** (gleiche Frage, je Bild): Glasdurchtritt ohne Linse **3/10** („cheap wipe“), mit Linse **8/10** („purposeful pass through glass“); Anflug 6/6 („village inside the globe a bit soft“)
+  - Lead-e2e auf dem Linsen-Branch bei Last 31: `page.goto`-Timeout nach 10 s, schon vor dem Flug
+  - **Ursachenvermutung `flightMs`:** `app.ts:197` begrenzt `dt` auf 0,05 s. Unter Last läuft die Spielzeit langsamer als die Wanduhr, also kein Codefehler bei Flag aus (der Code-Pfad ist `LEGACY_SECONDS = 3.5`).
+- **Entscheidung/Notiz:**
+  - **Gemeinsame Testsperre** `tests/tools/mit-sperre.sh` (`flock` auf `/tmp/shipit-browser-test.lock`, `480cb53`) und Skill **`shipit-testlauf`**: Alle Browser- und GPU-Läufe laufen nacheinander, A/B in derselben Sperre, keine feste Lastgrenze mehr
+  - Ursache der Dauerlast 20–35: 4–5 Spezialisten mit gleichzeitigen Chromium-GPU-Läufen
+  - Die laufenden Aufträge (engine, world, npc, realismus) kennen die Sperre noch nicht; ab ihren nächsten Aufträgen Pflicht
+  - Folgeauftrag 85187667 an fx: Schärfe innen, Suiten und GPU unter Sperre; Filmlook-Kosten am Schreibtisch eingrenzen, Korn notfalls streichen
+  - **Regel für Bildurteile:** Wählt ein Modell bei vertauschten Seiten beide Male dieselbe Seite, gilt die Einzelbewertung
