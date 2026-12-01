@@ -144,7 +144,7 @@ try {
       const { peak, rms } = await render(1.2, (_, g) => playEffect(g.synth, g.sfx, name, 0.02));
       sfx.push({ name, peak, rms });
     }
-    const glass = (_, g) => playEffect(g.synth, g.sfx, 'glass', 0.02);
+    const glass = (_, g) => playEffect(g.synth, g.outsideMusic, 'glass', 0.02);
     const [open, filtered] = await Promise.all([render(0.7, glass), render(0.7, glass, 1)]);
     const panned = await render(0.7, (_, g) => playEffect(g.synth, g.sfx, 'bell', 0.02, { at: { x: -24 } }));
     const [leftPeak, rightPeak] = panned.channels.map(ch => ch.reduce((peak, x) => Math.max(peak, Math.abs(x)), 0));
@@ -174,7 +174,7 @@ try {
   assert.ok(measurements.leftPeak > 0.01 && measurements.rightPeak < 0.00001);
   console.log(`PANORAMA: Welt-X −24: links ${measurements.leftPeak.toFixed(5)}, rechts ${measurements.rightPeak.toFixed(5)}`);
   assert.ok(measurements.filtered < measurements.open * 0.25);
-  console.log(`LOWPASS (Glas): RMS ${measurements.open.toFixed(5)} → ${measurements.filtered.toFixed(5)}`);
+  console.log(`LOWPASS (Glas, Außenbus): RMS ${measurements.open.toFixed(5)} → ${measurements.filtered.toFixed(5)}`);
   assert.deepEqual(errors, []);
   console.log('OK: 9 Tracks, 18 SFX, 4 Ambiente-/Windbetten; keine Browserfehler.');
 } finally {

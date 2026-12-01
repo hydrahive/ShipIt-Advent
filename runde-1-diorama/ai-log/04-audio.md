@@ -134,3 +134,10 @@ Verworfene bzw. fehlgeschlagene Versuche (Prompts wörtlich):
 - **Prompt/Auftrag:** prompts/030-audio-kapelle.md; R7
 - **Ergebnis:** Drei aufeinanderfolgende Produktions-Audioläufe grün: 962,4 / 962,3 / 962,3 Hz, jeweils RMS 0,00000 und 0 AudioContexts nach M vor Klick, Kapellenbuffer gestartet, MP3-Fallback intakt. E2E: alle Stationen, Quest 5/5, keine Fehler. Typecheck/Build grün, dist 6 002 273 Bytes. Audiomodul: 18 SFX und vier Ambiente-/Windbetten signalführend. Hörabgleich offen. Lead-Vorschau 18104 unverändert, Branch-Vorschau 18246.
 - **Belege:** shipitgithub/_work/audio-kapelle/{test-audio-1,test-audio-2,test-audio-3,e2e-parallel,build,verify}.log; Implementierung im Commit mit Log-Trailer #018
+
+### 019 · 2026-12-01 17:44 CET · Dorfmix: Glasfilter vom Master auf Außenmusik verschoben
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; OfflineAudioContext
+- **Prompt/Auftrag:** prompts/059-audio-dorf-klar.md
+- **Ergebnis:** Vor Änderung bei .82/962,35 Hz in Musik, SFX und Ambiente jeweils −12,19 dB bei 2 kHz, −25,18 dB bei 4 kHz, −38,70 dB bei 8 kHz (bezogen auf 250 Hz). Neuer Außenbus nur für Desk-/Hütten-Schichten, auch im Crossfade. Rückflug setzt beim Öffnen ab dem inneren Endwert die Außenmusik wieder ein. Keine Änderungen an desk.ts.
+- **Belege:** shipitgithub/_work/audio-dorf-klar/offline-before.log; src/audio/{graph,index}.ts
