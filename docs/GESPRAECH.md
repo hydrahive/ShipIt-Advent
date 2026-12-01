@@ -342,3 +342,11 @@ In einzelne Punkte aufgeteilt (Stand in `runde-1-diorama/docs/STATUS.md`, Abschn
 - Lehmhülle `460093b` sofort zurückgenommen (`be739d5`, online), Testseite wieder auf dem Stand davor.
 - Befund: Die F2-Messung lief unter SwiftShader (Software-Rendering), der Nutzer sieht die Hütte auf echter GPU. Die Messung hat also nicht das gemessen, was der Nutzer sieht.
 - Neuer Auftrag 072b → realismus: Nachstellen auf echter GPU, Ursache an der Quelle, Gegenprobe vorher/nachher auf GPU. Bitte um Screenshot an den Auftraggeber.
+
+## N35 · 2026-12-02 ~02:00 CET · Auftraggeber
+> der text für die schrifftrolle :
+>
+> Am Heiligabend, als die Welt ganz still wurde, schaute der Weihnachtsmann ein letztes Mal in seinen großen Sack. Zwischen all den bunten Päckchen lag ein kleiner, goldener Stern, der besonders hell leuchtete. „Das ist das wichtigste Geschenk“, schmunzelte er und ließ es sanft über die verschneiten Dächer rieseln: ein bisschen Zeit zum Durchatmen, Wärme fürs Herz und ganz viel Liebe für die Menschen, die uns wichtig sind. Frohe Weihnachten!
+
+### A35 · Lead-Agent
+- Text wörtlich gesichert (`_work/n33/wunschzettel-text.txt`, 434 Zeichen). Er wird beim Merge von X3 (`r1/fx/schriftrolle`, Platzhalter in `src/config/wunschzettel.ts`) eingesetzt, sobald fx fertig ist; Layout-Prüfung mit dem echten Text auf Desktop und Handy hochkant.
