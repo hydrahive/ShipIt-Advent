@@ -1,3 +1,4 @@
+import { isolateCabinSpruceMaterials } from '../spruce';
 import { cabinWindow } from './window';
 import { cabinLights } from './lights';
 import * as T from 'three';
@@ -39,6 +40,7 @@ export function buildCabin(_q: Quality): CabinBuilt {
   });
   const lighting=cabinLights(root,fixtures,_q);
   const weather=cabinWindow(root);
+  isolateCabinSpruceMaterials(root);
   const result:CabinBuilt = {root,anchors,interactables,controls:lighting.controls,setQuality:lighting.setQuality,
     update(dt,t){fixtures.update(t);lighting.update(dt,t);weather(t);}};
   result.update?.(0,0);

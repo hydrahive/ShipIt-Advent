@@ -1,3 +1,4 @@
+import { loadStartTexture } from '../startTextures';
 import * as T from 'three';
 import { seed } from '../craft';
 import { walnut } from '../walnut';
@@ -23,9 +24,8 @@ function grain(wool:boolean) {
 }
 
 export function cabinStone() {
-  const loader=new T.TextureLoader();
   const get=(name:string,space:T.ColorSpace=T.NoColorSpace)=>{
-    const t=loader.load(`${import.meta.env.BASE_URL}textures/innen/stein-${name}.webp`);
+    const t=loadStartTexture(`${import.meta.env.BASE_URL}textures/innen/stein-${name}.webp`);
     t.colorSpace=space;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t;
   };
   return new T.MeshStandardMaterial({vertexColors:true,map:get('albedo',T.SRGBColorSpace),normalMap:get('normal'),

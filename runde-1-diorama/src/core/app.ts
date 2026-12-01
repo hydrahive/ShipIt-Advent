@@ -1,3 +1,4 @@
+import { prepareStartTextures } from '../world/startTextures';
 import { nightEnvironment } from '../world/nightEnvironment';
 import { villageContactName } from '../world/villageContact';
 import { cabinEnvironment } from '../world/cabin/environment';
@@ -33,7 +34,7 @@ import type { Ctx, GameState, MusicTrack } from './types';
 
 const playing = (state: GameState) => state === 'village' || state === 'interior' || state === 'sleigh' || state === 'finale';
 
-export function createApp(parent: HTMLElement) {
+export async function createApp(parent: HTMLElement) {
   applyFeatureOverrides();
   const events = createEvents(), state = createState(events);
   const debug = new URLSearchParams(location.search).has('debug');
@@ -98,6 +99,16 @@ export function createApp(parent: HTMLElement) {
     features: FEATURES, collision, interact, audio, hud: ui.hud, layout, player, debug };
   const cabin = FEATURES.cabin && FEATURES.desk ? buildCabin(quality.level) : undefined;
   const desk = cabin ?? buildDesk(quality.level), village = buildVillage(quality.level);
+  if (cabin) {
+    const loading = document.createElement('div');
+    loading.textContent = 'Die Almhütte wird vorbereitet …';
+    loading.setAttribute('role', 'status');
+    loading.style.cssText = 'position:absolute;inset:0;display:grid;place-items:center;background:#101927;color:#fff3d4;font:16px system-ui;z-index:10';
+    parent.append(loading);
+    try { await prepareStartTextures(cabin.root, renderer); }
+    catch (error) { console.warn('Hüttentexturen konnten nicht vollständig vorbereitet werden.', error); }
+    finally { loading.remove(); }
+  }
   const environmentStart = performance.now();
   const studyEnv = cabin ? cabinEnvironment(renderer, cabin) : studyEnvironment(renderer);
   const nightEnv = FEATURES.dorfLook ? nightEnvironment(renderer) : undefined;

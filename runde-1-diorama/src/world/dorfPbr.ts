@@ -1,3 +1,4 @@
+import { loadStartTexture } from './startTextures';
 import * as T from 'three';
 
 type Surface = 'fachwerk' | 'schindeldach-schnee' | 'kopfstein-schnee' | 'schnee' | 'fichtenrinde';
@@ -6,7 +7,7 @@ function map(name: Surface, channel: 'albedo' | 'normal' | 'roughness') {
   const key = `${name}-${channel}`;
   let texture = cache.get(key);
   if (!texture) {
-    texture = new T.TextureLoader().load(`${import.meta.env.BASE_URL}textures/dorf/${key}.webp`);
+    texture = loadStartTexture(`${import.meta.env.BASE_URL}textures/dorf/${key}.webp`);
     texture.colorSpace = channel === 'albedo' ? T.SRGBColorSpace : T.NoColorSpace;
     texture.wrapS = texture.wrapT = T.RepeatWrapping;
     texture.anisotropy = 4;
