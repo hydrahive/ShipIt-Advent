@@ -45,3 +45,10 @@ Agent: schneekugel-recherche / Recherche. Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** ai-log/prompts/050C-recherche-C.md
 - **Ergebnis:** `docs/recherche/C-filmlook.md` fertig (138 Zeilen): Kurzfazit, Empfehlungstabelle (11 Techniken: Tonemapping/LUT/Finish-Pass/BokehPass/Mini-DoF/FilmPass/Bloom-Candela/GTAOPass/SSAOPass/Brennweite/Dolly), 5 TS-Skizzen, 5 beschriebene Referenzbilder, 7 Quellen. Kernentscheidung: eigener Finish-Pass + Mini-DoF + LUT bleiben Mittel-Budget, GTAOPass/BokehPass nur Hoch.
 - **Belege:** Datei `docs/recherche/C-filmlook.md`, Commit folgt (dieser Lauf)
+
+### 010 · 2026-12-01 ~16:25 CET · R2-LOOK Phase 0, Dossier D geschrieben und committet
+- **Agent/Rolle:** schneekugel-recherche / Recherche
+- **Modell/Tool:** claude-sonnet-5 (Agent selbst), lokale Prüfung `node_modules/three/examples/jsm/{misc,math,lights}` + `src/world/desk.ts` (Haupt-Repo, Worktree ohne `node_modules`), 2 Web-Suchen ohne verwertbare Treffer (Suchmaschinen-CAPTCHAs/Fehltreffer, daher Fachwissen statt URL für Farbtemperatur/Frost)
+- **Prompt/Auftrag:** ai-log/prompts/050D-recherche-D.md
+- **Ergebnis:** `docs/recherche/D-almhuette-licht.md` fertig (148 Zeilen): Kurzfazit, Empfehlungstabelle (8 Techniken: Echtzeit-Punktlicht-Schatten/Lightmap/Kamin-Flacker/Fenster-Eisblumen/Fenster-Parallaxe/Glut-Partikel/Rauch/PBR-Blockhütte), 6 TS-Skizzen, 5 beschriebene Referenzbilder, 6 Quellen. Kernentscheidung: Kamin ohne Schatten als Hauptlicht (Mittel), Schatten nur Hoch, Lightmap für statische Geometrie.
+- **Belege:** Datei `docs/recherche/D-almhuette-licht.md`, Commit folgt (dieser Lauf)
