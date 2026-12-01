@@ -192,3 +192,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Linse: langsam anfahren, am Glas verzögern, in beide Richtungen.
 - **Ergebnis:** Schnittpunkt der Kamerabahn mit der Kugel; zwei Hermite-Segmente mit gleicher reduzierter Geschwindigkeit am Glas. Flag aus erhält Altverhalten; auf Niedrig bleibt ein kurzer gedämpfter Blitz. Audio-API nutzt bestehenden whoosh; Tiefpass der Fahrt öffnet am Ziel.
 - **Belege:** src/gameplay/desk.ts; src/config/features.ts; Tests erst unter Lastgrenze
+
+### 026 · 2026-12-01 17:44 CET · Schärfezug und Farbsaum im Finish-Pass
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Projizierter Kugelradius, Unschärfe außen und Brechung am Glas.
+- **Ergebnis:** Acht Taps nur in der unscharfen Zone, Wölbung/Farbsaum innerhalb derselben Passkette. Projektion und Audio bleiben maßstabsunabhängig. Keine zusätzlichen Targets/Assets.
+- **Belege:** src/fx/finish.ts

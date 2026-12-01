@@ -7,13 +7,15 @@ export function createFinish(ctx: Ctx) {
   const pass = new ShaderPass({
     uniforms: {
       tDiffuse: { value: null }, amount: { value: .22 }, strength: { value: .5 },
+      focus: { value: 0 }, cross: { value: 0 }, globeCenter: { value: new Vector2(.5, .5) }, globeRadius: { value: 1 },
       texel: { value: new Vector2(1, 1) }, warmth: { value: 1 }, frame: { value: 0 },
     },
     vertexShader: `varying vec2 uvScreen;
       void main() { uvScreen = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: `uniform sampler2D tDiffuse;
       uniform float amount, strength, warmth, frame;
-      uniform vec2 texel;
+      uniform float focus, cross, globeRadius;
+      uniform vec2 texel, globeCenter;
       varying vec2 uvScreen;
       float hash(vec2 p) {
         vec3 q = fract(vec3(p.xyx) * .1031);
@@ -23,9 +25,31 @@ export function createFinish(ctx: Ctx) {
       void main() {
         vec2 v = uvScreen * 2.0 - 1.0;
         vec2 offset = normalize(v + vec2(1e-6)) * texel * min(1.0, dot(v,v)) * (.42 * strength);
-        vec4 c = texture2D(tDiffuse, uvScreen);
-        c.r = texture2D(tDiffuse, uvScreen + offset).r;
-        c.b = texture2D(tDiffuse, uvScreen - offset).b;
+        vec2 uv = uvScreen;
+        vec2 aspect = vec2(texel.y / texel.x, 1.0);
+        vec2 delta = uvScreen - globeCenter;
+        float radius = length(delta * aspect);
+        if (cross > 0.0) {
+          float ring = 1.0 - smoothstep(.015, .27, abs(radius - globeRadius));
+          uv += delta * cross * (.065 * ring - .017 * min(1.0, radius));
+          offset += delta / max(.05, radius) * (.005 * cross * ring);
+        }
+        vec4 c = texture2D(tDiffuse, uv);
+        c.r = texture2D(tDiffuse, uv + offset).r;
+        c.b = texture2D(tDiffuse, uv - offset).b;
+        if (focus > 0.0 && radius > globeRadius * .90) {
+          float blur = focus * smoothstep(.90, 1.16, radius / globeRadius);
+          vec2 b = texel * (11.0 * focus);
+          vec3 soft = texture2D(tDiffuse, uv + b * vec2(.93,.31)).rgb
+            + texture2D(tDiffuse, uv + b * vec2(-.81,-.43)).rgb
+            + texture2D(tDiffuse, uv + b * vec2(.37,-.91)).rgb
+            + texture2D(tDiffuse, uv + b * vec2(-.22,.96)).rgb
+            + texture2D(tDiffuse, uv + b * vec2(-.73,.54)).rgb
+            + texture2D(tDiffuse, uv + b * vec2(.64,-.57)).rgb
+            + texture2D(tDiffuse, uv + b * vec2(-.12,-.36)).rgb
+            + texture2D(tDiffuse, uv + b * vec2(.41,.44)).rgb;
+          c.rgb = mix(c.rgb, soft * .125, blur);
+        }
 
         float luma = dot(c.rgb, vec3(.2126, .7152, .0722));
         float x = clamp(luma, 0.0, 1.0);
@@ -42,12 +66,37 @@ export function createFinish(ctx: Ctx) {
       }`,
   });
   const center = new Vector3().copy(ctx.layout.GLOBE_CENTER);
+  const projected = new Vector3();
   let time = 0;
   return {
     pass,
     update(dt: number) {
       const state = ctx.state.current === 'pause' ? ctx.state.previous : ctx.state.current;
       const radius = ctx.layout.GLOBE_RADIUS;
+      const flying = ctx.state.current === 'flyin' || ctx.state.current === 'flyout';
+      const radial = ctx.camera.position.distanceTo(center) / radius;
+      const u = pass.uniforms;
+      u.focus.value = 0; u.cross.value = 0;
+      if (flying && ctx.features.transition) {
+        u.focus.value = .90 * MathUtils.smoothstep(radial, 1.16, 1.55) * (1 - MathUtils.smoothstep(radial, 3.4, 5.2));
+        u.cross.value = 1 - MathUtils.smoothstep(Math.abs(radial - 1), .003, .13);
+        if (u.focus.value > 0 || u.cross.value > 0) {
+          ctx.camera.updateMatrixWorld();
+          projected.copy(center).applyMatrix4(ctx.camera.matrixWorldInverse);
+          const depth = -projected.z;
+          if (depth <= 0) u.focus.value = u.cross.value = 0;
+          else {
+            projected.applyMatrix4(ctx.camera.projectionMatrix);
+            u.globeCenter.value.set(.5 + .5 * projected.x, .5 + .5 * projected.y).clampScalar(-.5, 1.5);
+            const focal = .5 * ctx.camera.projectionMatrix.elements[5];
+            // Auf Abstand projizierte Silhouette. Beim Durchtritt ist die geometrische Silhouette
+            // außerhalb des Bilds; stattdessen läuft die Brechungswelle nach außen.
+            u.globeRadius.value = u.cross.value > 0 && radial <= 1.13 && u.focus.value === 0
+              ? MathUtils.lerp(.26, .76, 1 - MathUtils.smoothstep(radial, .90, 1.10))
+              : MathUtils.clamp(focal * radius / Math.sqrt(Math.max(1, depth * depth - radius * radius)), .02, 2);
+          }
+        }
+      }
       const warm = state === 'desk' || state === 'boot' ? 1
         : state === 'flyin' || state === 'flyout'
           ? MathUtils.clamp((ctx.camera.position.distanceTo(center) / radius - .8) / 1.7, 0, 1)
