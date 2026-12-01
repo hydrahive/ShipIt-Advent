@@ -799,3 +799,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 064 · Basis 9315991, vier optische Eckmassen
 - **Ergebnis:** Winkelabhängiger Kamm und drei unterschiedlich phasige Wellen statt separater Eckhügel. Alte Höhen im Kern, am Glasrand, auf Weiler-Pads und in Bach-/Aussichtsschutzbereichen.
 - **Belege:** src/world/outerTerrain.ts
+
+### 116 · 2026-12-01 18:11 CET · Kugelform: Drei versetzte Waldgürtel
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 064 · 360° Wald statt vier isolierter Haine
+- **Ergebnis:** Gestaffelte Winkel und Mindestabstand, Freihaltung von Bach, Wegen und Höfen. Bestehende instanzierte Kronen-/Stamm-Batches, Kollision nur innerhalb Walk-Radius. Verwehungen folgen dem Waldunterholz. Terrain-Shader unangetastet.
+- **Belege:** src/world/village.ts · scenery

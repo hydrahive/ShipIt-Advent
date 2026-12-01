@@ -1,4 +1,4 @@
-import { outerLanterns } from './outerPaths';
+import { outerLanterns, outerPaths } from './outerPaths';
 import { outerHouses } from "./outerHouses";
 import { buildBrook } from './brook';
 import { bridgeGround, brookBank, brookX, outerTerrain } from './outerTerrain';
@@ -6,7 +6,7 @@ import { snowTracks } from './snowTracks';
 import { snowRelief } from './snowRelief';
 import * as T from 'three';
 import type { Built, Quality } from '../core/types';
-import { BELL, BIG_TREE, FOREST, GLOBE_CENTER, GLOBE_RADIUS, GROUND_RADIUS, HAMLETS, HOUSES,
+import { BELL, BIG_TREE, FOREST, GLOBE_CENTER, GLOBE_RADIUS, GROUND_RADIUS, HAMLETS, HOUSES, BROOK, OVERLOOK,
   PLAZA, POND, SLED_HILL, SNOWMAN, STABLE, WALK_RADIUS } from '../config/layout';
 import { FEATURES } from '../config/features';
 import { ball, box, Cutouts, cylinder, felt, part, pose, seed, stamp } from './craft';
@@ -222,13 +222,28 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
     colliders.push({ type: 'cylinder', x, z, r: .8 * size, yMin: y, yMax: y + 6.4 * size });
   }
   const outerTrees: T.Object3D[] = [];
-  for (const [cx, cz, spread, count] of [[-48,-72,17,14], [39,-73,19,16], [65,13,13,11], [-39,78,15,12]]) {
-    for (let i=0;i<count;i++) {
-      const a=i*2.399+cx, r=spread*Math.sqrt((i+.5)/count), x=cx+Math.cos(a)*r, z=cz+Math.sin(a)*r;
-      if (Math.hypot(x,z)>105 || Math.abs(x-brookX(z))<9 || HAMLETS.some(h=>Math.hypot(x-h.x,z-h.z)<8)) continue;
-      const y=groundHeight(x,z), size=.70+rng()*.57;
-      outerTrees.push(pose(x,y,z,a,size));
-      colliders.push({type:'cylinder',x,z,r:.68*size,yMin:y-.12,yMax:y+5.9*size});
+  const ringRng = seed(2309);
+  function pathClear(x: number, z: number) {
+    return outerPaths.every(path => path.slice(1).every(([bx,bz], i) => {
+      const [ax,az] = path[i], dx = bx - ax, dz = bz - az;
+      const u = T.MathUtils.clamp(((x-ax)*dx + (z-az)*dz)/(dx*dx + dz*dz), 0, 1);
+      return Math.hypot(x-ax-u*dx, z-az-u*dz) > 4.1;
+    }));
+  }
+  // Three staggered, jittered belts guarantee azimuthal coverage. Reject
+  // near neighbors and keep the paths, house yards and the overlook open.
+  for (const [belt, radius, count] of [[0,91,65], [1,99,78], [2,107,96]] as const) {
+    for (let i=0; i<count; i++) {
+      const a = 2*Math.PI*(i + belt*.37 + (ringRng()-.5)*.81)/count;
+      const r = radius + 1.5*Math.sin(5*a + belt) + (ringRng()-.5)*3.9;
+      const x = r*Math.cos(a), z = r*Math.sin(a);
+      const nearWater = z > BROOK.fromZ-4 && z < BROOK.toZ+4 && Math.abs(x-brookX(z)) < BROOK.halfWidth+3.1;
+      if (r > 110 || nearWater || Math.hypot(x-OVERLOOK.x,z-OVERLOOK.z)<7.8 ||
+          HAMLETS.some(h=>Math.hypot(x-h.x,z-h.z)<h.size*4.7+2.2) || !pathClear(x,z) ||
+          outerTrees.some(o=>Math.hypot(x-o.position.x,z-o.position.z)<4.4)) continue;
+      const y = groundHeight(x,z), size = .64 + .14*belt + .38 * ringRng();
+      outerTrees.push(pose(x,y,z,ringRng()*Math.PI*2,size));
+      if (r < WALK_RADIUS) colliders.push({type:'cylinder',x,z,r:.68*size,yMin:y-.12,yMax:y+6.7*size});
     }
   }
   const grove = spruce(6.7,2.60,false,true,true);
@@ -259,10 +274,12 @@ function scenery(root: T.Group, colliders: NonNullable<Built['colliders']>) {
     root.add(mesh);
   }
   for (let i = 0; i < 74; i++) {
-    const a = i * 2.399, r = WALK_RADIUS - 4.4 + rng() * 6;
-    const x = r * Math.cos(a), z = r * Math.sin(a);
+    const tree = outerTrees[Math.floor(i * outerTrees.length / 74)];
+    const a = i * 2.399, offset = 1.5 + rng() * 1.5;
+    const x = tree.position.x + Math.cos(a) * offset, z = tree.position.z + Math.sin(a) * offset;
+    if (Math.hypot(x,z) > 111 || !pathClear(x,z)) continue;
     const o = pose(x, groundHeight(x, z), z, a);
-    o.scale.set(1 + rng() * 2.35, .32 + rng() * .7, .7 + rng() * 1.2);
+    o.scale.set(1 + rng() * 1.35, .29 + rng() * .52, .68 + rng() * .82);
     drifts.push(o);
   }
   root.add(stamp(ball(1), felt(0xf0f6ff), drifts));
