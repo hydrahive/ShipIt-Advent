@@ -500,3 +500,38 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 039
 - **Ergebnis:** Final Gemini/GPT-4o: Schreibtisch 7/6 (vorher 6/6), Kugel 5/6, Dorf 3/5, Nikolaus 4/4. Ziel mindestens GPT-4o 7 verfehlt. Vier Kameras 174/178/104/19 Calls, FX-Spitze auf Mittel 178, Build 9.396.723 Bytes. E2E Exit 0; FX zunächst Timeout beim Feuerwerksauslauf, dann unverändert Exit 0. Eigene PIDs beendet, beide Ports frei.
 - **Belege:** _work/r9/039-final/{bewertung.md,messung.json,dist.txt,e2e-1.log,fx-1.log,fx-2.log,server-cleanup.log}.
+
+### 068 · 2026-12-01 05:16 CET · Realismus: Vier Innenraum-PBR-Sätze
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Gemini 3 Pro Image Preview, Pillow
+- **Prompt/Auftrag:** 041, Basis 0287d35; Eichendielen, Kalkputz, Naturstein, dunkles Paneel
+- **Ergebnis:** Paneel-Erstversuch ohne Bild-URL, zweiter erfolgreich. Seamless und zentrale Differenzen, WebP q85. Quellen und Prompts registriert.
+- **Belege:** ai-log/prompts/041-innen-texturen.txt; public/textures/innen/
+
+### 069 · 2026-12-01 05:19 CET · Realismus: Wohnstube mit PBR und Winterblick
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, GPT-4o, Gemini
+- **Prompt/Auftrag:** 041 Schritt 2
+- **Ergebnis:** Meter-UVs auf Eichendielen, Kalkputz, Paneel und bogenförmigem Natursteinkamin. Fenster mit Nachtlandschaft und Mond; Zweig-Etagen ohne Außenschnee. Verträge und Kollider unverändert. Zwischenvergleich ohne Feuer: GPT-4o 4/10, Gemini 3/10, wie Basis.
+- **Belege:** _work/realismus/innen/{Vorher,Material}-Nikolaus-nah.png; src/world/{interiors,interiorPbr,interiorNight,spruce}.ts
+
+### 070 · 2026-12-01 05:20 CET · Realismus: Flackerndes Kaminlicht und Kanten-AO
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js, GPT-4o, Gemini
+- **Prompt/Auftrag:** 041 Schritt 3
+- **Ergebnis:** Kamin-Punktlicht mit Schatten nur auf Hoch; auf Mittel/Niedrig flackernder Lichtfleck, über Qualitäts-Event umschaltbar. Vertex-AO an Wand- und Bodenkanten. Naturstein, Nacht, Zweige und Kaminlicht in der Sichtprüfung erkennbar, mehrere Gegenstände bleiben stilisiert. Licht-Nahaufnahme GPT-4o 4/10, Gemini 3/10; keine bessere Note belegt.
+- **Belege:** _work/realismus/innen/{Licht-Nikolaus-nah,Licht-Wohnstube}.png; src/world/interiorPbr.ts und interiors.ts
+
+### 071 · 2026-12-01 05:21 CET · Realismus: PBR-Raumschale für drei weitere Räume
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Three.js
+- **Prompt/Auftrag:** 041 Schritt 4
+- **Ergebnis:** Bäckerei, Werkstatt und Kapelle nutzen dieselben Holz-, Putz- und Paneel-Sätze mit eigenen Tönungen. Möbel und Interaktionsgeometrie unverändert.
+- **Belege:** src/world/interiors.ts
+
+### 072 · 2026-12-01 05:30 CET · Realismus: Innenraumabnahme und Bildvergleich
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol, Playwright, GPT-4o, Gemini 2.5 Flash
+- **Prompt/Auftrag:** 041 · 52f4f31, 6ef2dbe, 2e86216, 82d6c8e
+- **Ergebnis:** R3 Innenräume vollständig im Spiel nachgewiesen. GPT-4o im Bildvergleich 4→4, Gemini 3→4; GPT-4o-Ziel offen. Typcheck/Build grün, e2e/npc/fx und später gameplay-m2 unter Lastgrenze mit Exit 0. Wohnstube 16/31/37, Bäckerei Mittel 26, dist 10511021 Byte. Kamin und Baum über das Gameplay aktiviert, Lichtpfade durch Qualitätswechsel geprüft. Server 18258 per PID beendet; Port frei, Lead-Port 18104 unberührt.
+- **Belege:** _work/realismus/innen/{raum,e2e,npc,fx,gameplay-m2-final}.log, bildanalyse.txt, {Vorher,Endstand}-Nikolaus-nah.png, Endstand-Wohnstube.png

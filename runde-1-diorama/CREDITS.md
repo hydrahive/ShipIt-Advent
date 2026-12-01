@@ -71,6 +71,24 @@ Automatisch erzeugt aus `ai-log/assets.jsonl` (`scripts/credits.py`). Jede Datei
 | `public/textures/realismus/walnut-normal.webp` | generate_image / Pillow / google/gemini-3-pro-image-preview | eigene Erzeugung (KI, Gemini 3 Pro Image) | KI-generiert; Normal und Roughness aus der Luminanz abgeleitet | `98a2938545ac` |
 | `public/textures/realismus/walnut-roughness.webp` | generate_image / Pillow / google/gemini-3-pro-image-preview | eigene Erzeugung (KI, Gemini 3 Pro Image) | KI-generiert; Normal und Roughness aus der Luminanz abgeleitet | `a4a32db3d633` |
 
+## KI-generiert; eiche-Albedo; albedo; nahtlos via seamless.py
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/textures/innen/eiche-albedo.webp` | generate_image / google/gemini-3-pro-image-preview | Eigene Erzeugung, keine Fremdaufnahme | KI-generiert; eiche-Albedo; albedo; nahtlos via seamless.py | `da482d1b2b03` |
+
+## KI-generiert; eiche-Albedo; normal; nahtlos via seamless.py
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/textures/innen/eiche-normal.webp` | Pillow / lokale Ableitung | Eigene Erzeugung, keine Fremdaufnahme | KI-generiert; eiche-Albedo; normal; nahtlos via seamless.py | `07ecbfb3d439` |
+
+## KI-generiert; eiche-Albedo; roughness; nahtlos via seamless.py
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/textures/innen/eiche-roughness.webp` | Pillow / lokale Ableitung | Eigene Erzeugung, keine Fremdaufnahme | KI-generiert; eiche-Albedo; roughness; nahtlos via seamless.py | `b5763f3e21f1` |
+
 ## KI-generiert; gemeinfreie Melodie, traditionell, harmonisiert von Michael Praetorius 1609; keine Fremdaufnahme
 
 | Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
@@ -95,6 +113,60 @@ Automatisch erzeugt aus `ai-log/assets.jsonl` (`scripts/credits.py`). Jede Datei
 |---|---|---|---|---|
 | `public/models/elf.glb` | image_to_3d / ComfyUI (good) | Eigene Erzeugung (KI), keine Fremdaufnahme | KI-generiert; google/gemini-3-pro-image-preview, Referenz elf.jpeg; Job 47d0e8cd-388e-4d1e-92ce-91d59175edf2 | `4bb3ac1e7577` |
 
+## KI-generiert; paneel-Albedo; albedo; nahtlos via seamless.py
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/textures/innen/paneel-albedo.webp` | generate_image / google/gemini-3-pro-image-preview | Eigene Erzeugung, keine Fremdaufnahme | KI-generiert; paneel-Albedo; albedo; nahtlos via seamless.py | `f1892b295443` |
+
+## KI-generiert; paneel-Albedo; normal; nahtlos via seamless.py
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/textures/innen/paneel-normal.webp` | Pillow / lokale Ableitung | Eigene Erzeugung, keine Fremdaufnahme | KI-generiert; paneel-Albedo; normal; nahtlos via seamless.py | `0e8e694ade64` |
+
+## KI-generiert; paneel-Albedo; roughness; nahtlos via seamless.py
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/textures/innen/paneel-roughness.webp` | Pillow / lokale Ableitung | Eigene Erzeugung, keine Fremdaufnahme | KI-generiert; paneel-Albedo; roughness; nahtlos via seamless.py | `7d9bcc922e82` |
+
+## KI-generiert; putz-Albedo; albedo; nahtlos via seamless.py
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/textures/innen/putz-albedo.webp` | generate_image / google/gemini-3-pro-image-preview | Eigene Erzeugung, keine Fremdaufnahme | KI-generiert; putz-Albedo; albedo; nahtlos via seamless.py | `c22996013b95` |
+
+## KI-generiert; putz-Albedo; normal; nahtlos via seamless.py
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/textures/innen/putz-normal.webp` | Pillow / lokale Ableitung | Eigene Erzeugung, keine Fremdaufnahme | KI-generiert; putz-Albedo; normal; nahtlos via seamless.py | `9d0947bc94c5` |
+
+## KI-generiert; putz-Albedo; roughness; nahtlos via seamless.py
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/textures/innen/putz-roughness.webp` | Pillow / lokale Ableitung | Eigene Erzeugung, keine Fremdaufnahme | KI-generiert; putz-Albedo; roughness; nahtlos via seamless.py | `fa0a7337f239` |
+
+## KI-generiert; stein-Albedo; albedo; nahtlos via seamless.py
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/textures/innen/stein-albedo.webp` | generate_image / google/gemini-3-pro-image-preview | Eigene Erzeugung, keine Fremdaufnahme | KI-generiert; stein-Albedo; albedo; nahtlos via seamless.py | `e02e443a35af` |
+
+## KI-generiert; stein-Albedo; normal; nahtlos via seamless.py
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/textures/innen/stein-normal.webp` | Pillow / lokale Ableitung | Eigene Erzeugung, keine Fremdaufnahme | KI-generiert; stein-Albedo; normal; nahtlos via seamless.py | `10b546f9cfc6` |
+
+## KI-generiert; stein-Albedo; roughness; nahtlos via seamless.py
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/textures/innen/stein-roughness.webp` | Pillow / lokale Ableitung | Eigene Erzeugung, keine Fremdaufnahme | KI-generiert; stein-Albedo; roughness; nahtlos via seamless.py | `b68612f51fa8` |
+
 ## gemeinfrei
 
 | Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
@@ -103,4 +175,3 @@ Automatisch erzeugt aus `ai-log/assets.jsonl` (`scripts/credits.py`). Jede Datei
 | `src/audio/scores/kling-gloeckchen.ts` | Web Audio / TypeScript / OpenAI ChatGPT | Public Domain (Melodie), Arrangement eigene Erzeugung | gemeinfrei (Kling, Glöckchen, Volksweise, 19. Jh.) | `ba5ce3006413` |
 | `src/audio/scores/o-tannenbaum.ts` | Web Audio / TypeScript / OpenAI ChatGPT | Public Domain (Melodie), Arrangement eigene Erzeugung | gemeinfrei (O Tannenbaum, Volksweise (Text: Ernst Anschütz), 1824) | `9483c4bbf183` |
 | `src/audio/scores/stille-nacht.ts` | Web Audio / TypeScript / OpenAI ChatGPT | Public Domain (Melodie), Arrangement eigene Erzeugung | gemeinfrei (Stille Nacht, Franz Xaver Gruber, 1818) | `a002ad902555` |
-
