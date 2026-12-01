@@ -293,3 +293,15 @@ Format und Regeln: `ai-log/README.md`.
   - `scripts/testseite.sh` → `Testseite läuft: http://127.0.0.1:18104/ (PID 2404271, Build: 77abe21)`
   - Pages `build.txt` → `Build: 77abe21 2026-12-01T00:56:49Z`, Run `success`
   - `node tests/audio-ingame.mjs` erneut → `AUDIO IM SPIEL OK`, Port 18230 danach frei
+
+### 020 · 2026-12-01 01:59 CET · M2 gestartet: Spezialisten schneekugel-npc und schneekugel-fx angelegt, Aufträge 020/021
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** `create_specialist` (Template frontend), `configure_specialist`, `ask_agent`
+- **Prompt/Auftrag:** Briefings wörtlich: `prompts/020-npc-dialoge-quests.md`, `prompts/021-fx-partikel-finale.md`
+- **Ergebnis:**
+  - neue Spezialisten `schneekugel-npc` (Rolle 03) und `schneekugel-fx` (Rolle 05, zusätzlich `generate_image`); Werkzeuge nachgerüstet
+  - es laufen jetzt drei Spezialisten parallel: world (017), npc (020), fx (021)
+- **Entscheidung/Notiz:**
+  - Ordnergrenzen: npc → `src/npc` + `gameplay/presents.ts`; fx → `src/fx` + `src/ui`; world → `src/world`.
+    Einziger gemeinsamer Punkt ist `src/core/app.ts` (je eine Zeile Verdrahtung). Dort sind beim Merge kleine Konflikte zu erwarten, der Lead löst sie.
+  - Schneebälle (H2), Teich (H3), Q-Beben-Gameplay und das Finale-Gameplay gehen nach dem Merge dieser drei an `schneekugel-engine`, damit sich die Gameplay-Dateien nicht überschneiden.
