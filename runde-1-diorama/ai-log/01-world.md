@@ -688,3 +688,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 053a
 - **Ergebnis:** Zwei schwach gekoppelt flackernde Bounce-Quellen an Decke und Herdstatt als im Briefing erlaubte Alternative zur Lade-Lightmap; keine neuen Schattenpässe. Neutral und Exposure unangetastet.
 - **Belege:** src/world/cabin/lights.ts; Typecheck Schritt 1.
+
+### 100 · 2026-12-01 16:38 CET · Realismus: Kaminfeuer und Schattenprofile
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 053a
+- **Ergebnis:** Drei gekreuzte HDR-Flammenkarten mit Noise, Glutbett und unregelmäßige Glutkanten. Wärmeres Feuer mit größerer Reichweite, Spot-Schatten auf Mittel/Hoch mit gedrosselter Bewegung, Cube-Schatten nur Hoch.
+- **Belege:** src/world/cabin/{fire,lights}.ts; Typecheck Schritt 2.
