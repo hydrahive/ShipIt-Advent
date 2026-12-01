@@ -53,7 +53,7 @@ Build 10,5 MB, höchstens 178 Draw Calls auf Mittel (Grenze 300). Beleg: `_work/
 | F1 | Fensterlandschaft und Christbaum beim Start unvollständig, nach Kugelbesuch in Ordnung | engine (071) | 🔄 beauftragt |
 | F2 | Spalten zwischen den Wandbalken | realismus (072b) | 🔄 erneut: erster Fix machte es schlimmer (N34), zurückgenommen; Messung jetzt auf echter GPU |
 | X1 | Ship-It-Papierschiff auf dem Bach | world (073) | 🔄 beauftragt |
-| X2 | Kakao: Marshmallow anstupsen, geht unter | npc (074) | 🔄 beauftragt |
+| X2 | Kakao: Marshmallow anstupsen, geht unter | npc (074, 074b) | 🔄 Funktion fertig, Tests grün; Versinken auf GPU noch deutlicher zeigen |
 | X3 | Wunschzettel → Schriftrolle mit Gruß (Text folgt) | fx (075) | 🔄 beauftragt |
 | X4 | Kerzenflamme schöner | fx (076, nach X3) | ⏳ geplant |
 

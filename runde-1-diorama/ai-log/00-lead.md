@@ -2466,3 +2466,15 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Der Text kommt beim Merge durch den Lead in `src/config/wunschzettel.ts`. Kein Titel „Lieber Weihnachtsmann …“: Der Text ist eine Erzählung, kein Brief. Ein Absatz, Anführungszeichen „…“ wie im Original.
   - Der Text ist fast dreimal so lang wie der Platzhalter. Deshalb Layout-Prüfung auf Desktop und Handy hochkant (Lesbarkeit, ggf. Scrollen in der Rolle).
+
+### 132 · 2026-12-02 00:34 CET · X2 Marshmallow: Funktion fertig, Bildbeleg fehlt → 074b
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 7db5084e (schneekugel-npc)
+- **Ergebnis:**
+  - `71fd189` und `9f3f3af` auf `r1/npc/marshmallow`:
+    - 5 Marshmallows, Klick oder Tippen stupst an, Sinken ca. 1,25 s, Plopp, Nachfüllen nach leerer Tasse
+    - cabin und e2e grün, 231 Draw Calls
+  - Sinkphase im Bild nur 2–3/10. Lead-Gegenprobe Detailbild (gpt-5): „none appear partly submerged … faint ripple“
+  - Die Bilder stammen aus `cabin.mjs:29` unter SwiftShader und genügen nach #130 nicht als Bildbeleg.
+  - Folgeauftrag 890f4070 (074b) → npc: GPU-Bildstreifen über die Sinkphase, ggf. deutlichere Animation, Ziel ≥ 7
+- **Entscheidung/Notiz:** Leere Tasse bis zum nächsten Klick, dann Nachfüllen: Wahl von npc, übernommen (der Spieler sieht, dass er alle versenkt hat).
