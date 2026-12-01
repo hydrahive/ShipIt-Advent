@@ -431,3 +431,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** 038 · Nachweis für R9 (Teil Nikolaus), 901d62f, f5dc4de, 6d49a53, ffe3b4f
 - **Ergebnis:** Nahaufnahme in unveränderter Third-Person-Wohnstube: Basis 4/10, Filter/PBR 4/10, Wollrelief mit Kontaktschatten 6/10, zusätzlicher Sheen 4/10 (verworfen). Keine dritte Variante. Dossier B Nr. 2–4 umgesetzt, Nr. 8 offen. Typcheck/Build grün; NPC Exit 0; E2E Timeout beim Landen, FX Timeout beim Abklingen des Feuerwerks, mehrere Teststarts wegen Last ≥ 12 ausgelassen. FX-Messmatrix Mittel: 162/165/98/23/116/125 Calls; dist 16.517.172 Byte. Eigener Preview-Prozess per PID beendet.
 - **Belege:** _work/realismus/figuren-look/{Vorher,Material,Wollrelief,Sheen,Nachher}-Nikolaus-nah.png; {npc-letzter,e2e-erster-lauf,fx-final,nachher}.log
+
+### 063 · 2026-12-01 04:53 CET · Realismus: Reproduzierbares R9-Protokoll und Vorherlauf
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 039
+- **Ergebnis:** Vier Aufnahmen auf 251b6a3 ohne Spieländerung, mit gleicher Qualität und festen Kameras, je zwei Bewertungsskalen. Vorher Schreibtisch 6/6, Kugel 6/6, Dorf 3/4, Nikolaus 6/3. Preview per PID in finally beendet.
+- **Belege:** _work/r9/2026-12-01_04-52-16-vorher/{bewertung.md,messung.json}.
