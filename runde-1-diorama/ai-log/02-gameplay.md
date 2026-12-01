@@ -434,3 +434,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 071: Starttexturen
 - **Ergebnis:** Die Dorfatmosphäre schrieb ihren Shader in die gemeinsamen Fichtenmaterialien. Der Dunstwert begann bei 1 und blieb nach dem Dorfbesuch bei 0,34 bzw. nach dem Rückflug bei 0. Die Hütte erhält pro Fichtenmaterial eine eigene Kopie vor dem Dorfbau. Ein Fehler im Textur-Warmup lässt den Start weiterlaufen.
 - **Belege:** Build und Typprüfung grün. GPU-Vergleich folgt.
+
+### 063 · 2026-12-02 00:48 CET · 071b: Fensterkacheln und Grünanteil geprüft
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 071: Starttexturen
+- **Ergebnis:** 32×32-Kacheln im Fensterbereich statt eines alleinigen Vollbildmittels. Grünwert misst den Grünüberschuss gegenüber Rot und dem Rot-Blau-Mittel, damit blaues Mondlicht nicht als fehlendes Grün zählt. Derselbe Test verwirft den 071-Altstand und besteht mit der Materialtrennung.
+- **Belege:** Alt 114,76/255 und 0,01→2,58 % Grün; neu 4,65/255 und 2,57→2,58 %. GPU 5763 ms, 22/22 Maps, cabin und e2e grün. GPT-5: Yes. The trees in the top and bottom images have the same color and texture.
