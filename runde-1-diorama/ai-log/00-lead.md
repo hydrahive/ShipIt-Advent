@@ -476,3 +476,12 @@ Format und Regeln: `ai-log/README.md`.
   - Build `dist` ca. 5,4 MB (davon Audio 3,45 MB)
 - **Abnahmelauf nacheinander** (`_work/qa/m2-real/final/run.log`): e2e, gameplay-m2, npc und fx grün. `audio-ingame` im Sammellauf rot (`Lowpass nach Einflug: 1215 Hz`, Grenze im Test des Audio-Spezialisten, Filter gleitet unter Last noch).
   Einzeln danach (Last 0,28) → `AUDIO IM SPIEL OK`. Bekannte Test-Unschärfe, kein Spielfehler. Der Audio-Spezialist soll die Messung in Folgeauftrag robuster machen (abwarten bis der Filter steht).
+
+### 030 · 2026-12-01 03:01 CET · Aufträge 029 (Kugel 1b) und 030 (Audio-Kapelle) vergeben, Testseite neu
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** `ask_agent`, `scripts/testseite.sh`
+- **Prompt/Auftrag:** wörtlich in `prompts/029-realismus-kugel-1b.md` (→ schneekugel-realismus, Auftrag d2943824) und `prompts/030-audio-kapelle.md` (→ schneekugel-audio)
+- **Ergebnis:**
+  - Der Befehl zu Commit, Merge, Push und Aufräumen wurde vom Lauf abgebrochen. Danach geprüft: Commits `ed2a6ae` und `d5ce740` waren gepusht (`main...origin/main` gleich), Worktrees und Branches aufgeräumt. Nur die Testseite fehlte.
+  - Neustart der Testseite → `Testseite läuft … Build: d5ce740`
+- **Entscheidung/Notiz:** Parallel laufen jetzt Figuren (027), Recherche B (aa45df74), Kugel 1b (029) und Audio-Kapelle (030), alle mit getrennten Dateibereichen.
