@@ -6,6 +6,7 @@ import { createDesk } from '../gameplay/desk';
 import { createHouses } from '../gameplay/houses';
 import { createPlayer } from '../gameplay/player';
 import { createSleigh } from '../gameplay/sleigh';
+import { createPresents } from '../gameplay/presents';
 import { createHud } from '../ui/hud';
 import { buildDesk, buildGlobe, buildInteriors, buildVillage } from '../world';
 import { createCollision } from './collision';
@@ -71,6 +72,7 @@ export function createApp(parent: HTMLElement) {
   const flight = createDesk(ctx, pivot, walker.cameraPose);
   const houses = createHouses(ctx, village, buildInteriors(quality.level), walker.place);
   const sleigh = createSleigh(ctx, village, walker.place);
+  const presents = createPresents(ctx, houses.anchors);
   const debugPanel = createDebug(ctx, parent, { ...controls, place: walker.place, skipFlyin: flight.skipFlyin, anchors: () => houses.anchors });
   events.on('state:change', ({ to, from }) => {
     const location = to === 'pause' ? from : to;
@@ -109,6 +111,7 @@ export function createApp(parent: HTMLElement) {
     walker.update(dt, ms / 1000);
     houses.update(dt, ms / 1000);
     sleigh.update(dt, ms / 1000);
+    presents.update(dt, ms / 1000);
     if (input.pressed('interact')) interact.trigger();
     const nearest = interact.nearest();
     ui.hud.setPrompt(!nearest ? null : typeof nearest.label === 'function' ? nearest.label() : nearest.label);

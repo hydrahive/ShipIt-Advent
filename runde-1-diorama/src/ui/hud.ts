@@ -88,10 +88,11 @@ export function createHud(parent: HTMLElement, camera: PerspectiveCamera, action
       const position = anchor();
       cameraSpace.copy(position).applyMatrix4(camera.matrixWorldInverse);
       projected.copy(position).project(camera);
-      bubble.hidden = game.hidden || cameraSpace.z >= 0 || Math.abs(projected.x) > 1 || Math.abs(projected.y) > 1;
+      const onScreen = cameraSpace.z < 0 && Math.abs(projected.x) <= 1 && Math.abs(projected.y) <= 1;
+      bubble.hidden = game.hidden;
       if (!bubble.hidden) {
-        bubble.style.left = `${Math.max(14, Math.min(86, (projected.x + 1) * 50))}%`;
-        bubble.style.top = `${Math.max(22, (1 - projected.y) * 50)}%`;
+        bubble.style.left = `${onScreen ? Math.max(19, Math.min(81, (projected.x + 1) * 50)) : 50}%`;
+        bubble.style.top = `${onScreen ? Math.max(30, Math.min(83, (1 - projected.y) * 50)) : 40}%`;
       }
     },
   };

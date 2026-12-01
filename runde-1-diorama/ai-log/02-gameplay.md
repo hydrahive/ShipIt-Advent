@@ -29,3 +29,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Drittes Teilstück: E am Schlitten, Ego-Flug und Ausstieg nach Landung.
 - **Ergebnis:** Setzt Sitz-Anker, Tempo, Mauslenkung, Kurvenneigung und Kuppelgrenze um. Erster Testkurs bei Höhe 8 m stieß erwartungsgemäß an den 14 m hohen Dorfbaum; korrigierter Kurs steigt über 16 m und lenkt vorwärts ab.
 - **Belege:** npm run build grün; Chromium-Smoke: Kuppelumlenkung bei ungefähr [-9,20; 17,21; -40,76], C+S-Landung, Ausstieg, 0 Konsolenfehler.
+
+### 005 · 2026-12-01 01:45 CET · Geschenke und drei NPC-Dialoge
+- **Agent/Rolle:** ChatGPT / Gameplay
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** Viertes Teilstück: Elf-Quest, fünf Abgaben und drei Dialoge.
+- **Ergebnis:** Seitliche Geschenkmarker neben den Türen vermeiden E-Konflikte. Bäckerin, Schneemann und Elf benutzen das World-Figuren-API; der Abschluss bleibt spielbar und sendet finale:start.
+- **Belege:** npm run build grün; Chromium-Smoke: 3 Dialoge, 5/5 Geschenke, Abschlusstoast, genau ein finale:start, 0 Konsolenfehler.
