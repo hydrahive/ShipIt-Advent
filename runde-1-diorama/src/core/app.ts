@@ -2,6 +2,7 @@ import { Color, DirectionalLight, Group, HemisphereLight, PerspectiveCamera, Sce
 import { createAudio } from '../audio';
 import { applyFeatureOverrides, FEATURES } from '../config/features';
 import * as layout from '../config/layout';
+import { createFx } from '../fx';
 import { createDesk } from '../gameplay/desk';
 import { createHouses } from '../gameplay/houses';
 import { createPlayer } from '../gameplay/player';
@@ -73,6 +74,7 @@ export function createApp(parent: HTMLElement) {
   const houses = createHouses(ctx, village, buildInteriors(quality.level), walker.place);
   const sleigh = createSleigh(ctx, village, walker.place);
   const presents = createPresents(ctx, houses.anchors);
+  const fx = createFx(ctx);
   const debugPanel = createDebug(ctx, parent, { ...controls, place: walker.place, skipFlyin: flight.skipFlyin, anchors: () => houses.anchors });
   events.on('state:change', ({ to, from }) => {
     const location = to === 'pause' ? from : to;
@@ -117,6 +119,7 @@ export function createApp(parent: HTMLElement) {
     ui.hud.setPrompt(!nearest ? null : typeof nearest.label === 'function' ? nearest.label() : nearest.label);
     if (deskRoot.visible) desk.update?.(dt, ms / 1000);
     if (pivot.visible) { globe.update?.(dt, ms / 1000); village.update?.(dt, ms / 1000); }
+    fx.update(dt, ms / 1000);
     renderer.render(scene, camera);
     ui.update(); debugPanel.update(realDt); input.endFrame();
   });

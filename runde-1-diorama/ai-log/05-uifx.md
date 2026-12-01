@@ -1,3 +1,17 @@
 # KI-Log: UI/FX
 
-Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+Format und Regeln: `ai-log/README.md`.
+
+### 001 · 2026-12-01 02:00 CET · Auftrag 021 begonnen
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Partikel, Post-Processing, Finale und Startscreen/HUD auf r1/fx/effekte.
+- **Ergebnis:** Basis gemäß Auftrag 3e71a45; Briefing nennt älteren Stand. Vorhandene node_modules verlinkt, keine Installation.
+- **Belege:** git worktree list; Architekturvertrag und Briefing 021
+
+### 002 · 2026-12-01 02:00 CET · Schneewirbel und Q-Beben
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Schüttelwolke für Schreibtisch und Dorf.
+- **Ergebnis:** Ein GPU-Points-Batch im Kugel-Pivot; 7,4 s, profilspezifische Dichte. Q nutzt vorhandene Glas- und Glocken-SFX; die Schreibtisch-Feder bleibt unverändert.
+- **Belege:** src/fx/snow.ts; npm run typecheck grün
