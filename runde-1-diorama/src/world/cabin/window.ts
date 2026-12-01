@@ -13,10 +13,10 @@ function frost() {
     c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke();
     if(depth>0) for(const side of [-1,1]) for(const f of [.33,.68]) branch(x+(u-x)*f,y+(v-y)*f,a+side*.92,length*.46,depth-1);
   }
-  for(let i=0;i<64;i++) {
-    const edge=i%4,d=rng()*13,b=rng()*256;
+  for(let i=0;i<41;i++) {
+    const edge=i%4,d=rng()*7,b=rng()*256;
     const [x,y,a]=[[b,d,Math.PI/2],[256-d,b,Math.PI],[b,256-d,-Math.PI/2],[d,b,0]][edge];
-    branch(x,y,a+(rng()-.5)*.8,8+rng()*31,2);
+    branch(x,y,a+(rng()-.5)*.8,5+rng()*20,2);
   }
   const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;
   return map;
@@ -30,7 +30,16 @@ export function cabinWindow(root:T.Group) {
     const x=p.getX(i)-.6,z=p.getZ(i)-13.6;p.setXYZ(i,x,ground(x,z),z);
   }
   slope.computeVertexNormals();
-  const snow=new T.Mesh(slope,new T.MeshStandardMaterial({color:0x9ebde1,roughness:.94}));outside.add(snow);
+  const snow=new T.Mesh(slope,new T.MeshStandardMaterial({color:0xa7c3e3,roughness:.80}));outside.add(snow);
+  snow.material.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec3 slopeP;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n slopeP=position;');
+    shader.fragmentShader='varying vec3 slopeP;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      float track=1.-smoothstep(.12,.49,abs(slopeP.x-1.6*sin(slopeP.z*.35)));
+      float grain=sin(slopeP.x*96.)*sin(slopeP.z*77.);
+      float fine=1.-smoothstep(.025,.12,length(fwidth(slopeP.xz)));
+      diffuseColor.rgb *= .93+.12*sin(slopeP.x*2.+slopeP.z)+.09*grain*fine-.25*track;
+      diffuseColor.rgb = mix(diffuseColor.rgb,vec3(.27,.44,.67),.39*smoothstep(3.,24.,-slopeP.z));`);
+  };
   const trees=spruce(2.6,.65,false,true,true), rng=seed(419);
   const forest=Array.from({length:28},(_,i)=>{
     const x=(rng()-.5)*13-1.1,z=-3.6-Math.floor(i/7)*3.35-rng()*3;
@@ -40,9 +49,9 @@ export function cabinWindow(root:T.Group) {
   const sky=new T.Mesh(new T.PlaneGeometry(41,28),new T.ShaderMaterial({
     vertexShader:'varying vec2 skyUV;void main(){skyUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:`varying vec2 skyUV;void main(){
-      vec3 sky=mix(vec3(.048,.080,.15),vec3(.006,.013,.043),smoothstep(.26,.76,skyUV.y));
-      float d=length((skyUV-vec2(.395,.600))*vec2(1.46,1.));
-      sky+=vec3(.65,.78,1.)*(2.*(1.-smoothstep(.0145,.016,d))+.10*exp(-d*38.));
+      vec3 sky=mix(vec3(.018,.035,.071),vec3(.004,.012,.030),smoothstep(.26,.76,skyUV.y));
+      float d=length((skyUV-vec2(.392,.435))*vec2(1.46,1.));
+      sky+=vec3(.65,.78,1.)*(12.*(1.-smoothstep(.0145,.016,d))+.10*exp(-d*38.));
       gl_FragColor=vec4(sky,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
@@ -50,9 +59,17 @@ export function cabinWindow(root:T.Group) {
   const geo=new T.BufferGeometry(), xyz=new Float32Array(105*3);
   geo.setAttribute('position',new T.BufferAttribute(xyz,3).setUsage(T.DynamicDrawUsage));
   const flakes=new T.Points(geo,new T.PointsMaterial({color:0xd9edff,size:.020*DESK_SCALE,transparent:true,opacity:.76,depthWrite:false}));
+  flakes.material.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
+      diffuseColor.a *= 1.-smoothstep(.15,.50,length(gl_PointCoord-.5));`);
+  };
   flakes.frustumCulled=false;outside.add(flakes);
   const seeds=Array.from({length:105},()=>[rng(),rng(),rng()]);
   const glass=new T.Mesh(new T.PlaneGeometry(windowPose.w,windowPose.h),new T.MeshBasicMaterial({map:frost(),transparent:true,depthWrite:false,opacity:.68}));
+  const reflection = new T.Mesh(new T.PlaneGeometry(windowPose.w-.015,windowPose.h-.015),
+    new T.MeshPhysicalMaterial({color:0x9ab5cc,metalness:.78,roughness:.19,transparent:true,opacity:.105,depthWrite:false}));
+  reflection.position.set(windowPose.x,windowPose.y,windowPose.z+.077);
+  reflection.name='cabin-window-reflection';root.add(reflection);
   glass.position.set(windowPose.x,windowPose.y,windowPose.z+.079);glass.name='cabin-window-frost';root.add(glass);
   return (t:number)=>{
     for(let i=0;i<seeds.length;i++) {

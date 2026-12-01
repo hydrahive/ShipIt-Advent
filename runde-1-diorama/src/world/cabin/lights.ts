@@ -25,8 +25,8 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
   root.add(moon, moon.target);
   // Diffuse bounce from the lit wooden reveal and floor. Direct moon still
   // traverses the actual aperture and its opaque timber cross.
-  const moonBounce = new T.PointLight(0x9fc6ff,1.12*DESK_SCALE**2,4.4*DESK_SCALE,2);
-  moonBounce.position.set(windowPose.x+.24,1.62,windowPose.z+.34);
+  const moonBounce = new T.PointLight(0x8dbdff,3.8*DESK_SCALE**2,4.4*DESK_SCALE,2);
+  moonBounce.position.set(windowPose.x+.48,1.57,windowPose.z+.74);
   root.add(moonBounce);
   Object.assign(moon.shadow.camera,{ left:-1.55*DESK_SCALE,right:1.55*DESK_SCALE,
     top:1.4*DESK_SCALE,bottom:-1.4*DESK_SCALE,near:.1*DESK_SCALE,far:4.7*DESK_SCALE });

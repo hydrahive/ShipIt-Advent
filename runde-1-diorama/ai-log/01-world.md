@@ -709,3 +709,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 053a
 - **Ergebnis:** Kalte volle Rechteck-Emissionsfläche entfernt; lokale Lichtquellen an Sims und Kerze nachgeführt. Figur nicht ohne Nachweis entfernt.
 - **Belege:** src/world/cabin/{environment,lights}.ts; Typecheck Schritt 4.
+
+### 103 · 2026-12-01 16:43 CET · Realismus: Fensterlicht und Außentiefe
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 053a
+- **Ergebnis:** Dunklerer Nachthimmel, Mond tiefer gesetzt, rundere Schneepartikel, feinere Eisblumen, dezente reale PMREM-Spiegelung; zusätzlicher kalter Bounce aus der Fensterlaibung feinjustiert.
+- **Belege:** _work/huette-r2/licht/nachher/.
