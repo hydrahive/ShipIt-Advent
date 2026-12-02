@@ -455,3 +455,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 077: Vulkan-Kaltstart
 - **Ergebnis:** SystemInfo erst nach dem Kaltstart abfragen: Die früh instrumentierte Serie blieb fehlerfrei, die spätere Gegenprobe reproduziert den Verlust 3/3 ohne Three.js und 3/3 im Spiel. Ohne Surface-Schalter, ohne Hütte, ohne PMREM sowie ohne Vorab-Uploads tritt der Verlust weiterhin auf. Der Aufnahmehelfer wartet auf Restaurierung und zwei Sekunden Ruhezeit; ein absichtlich ausgelöster Verlust in SwiftShader bestätigt den Pfad. Kein spekulativer Eingriff in src.
 - **Belege:** varianten.jsonl, browser-varianten.log und nachkontrolle/matrix.jsonl unter _work/kaltstart. Im Spiel invalid GPU state nach WaitForTokenInRange, kein belegter Prozessabsturz. GL/EGL fiel auf SwiftShader zurück; sichtbarer Browser nicht prüfbar.
+
+### 066 · 2026-12-02 02:34 CET · 078: GPU-Aufnahme wartet auf stabilen Kontext
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 078: Wettbewerbsmedien
+- **Ergebnis:** watchGpuPage vor jeder Navigation und waitForGpuPage mit manueller Uhr vor den Shots. Standbilder nutzen bei MEDIA_GPU=vulkan ebenfalls die NVIDIA-GPU.
+- **Belege:** node --check grün.
