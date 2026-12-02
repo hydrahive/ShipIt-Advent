@@ -469,3 +469,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 078: Wettbewerbsmedien
 - **Ergebnis:** Erster Lauf restaurierte den Kontext, wurde aber wegen Kaltstartfehlern vor Encoding abgebrochen. GPU-Prozess wird nun vor Navigation über SystemInfo initialisiert. Strikte Fehlerprüfung bleibt. PNG-Namen und Motive bleiben zur bestehenden Abgabe kompatibel.
 - **Belege:** Syntaxprüfungen grün; lauf.log dokumentiert die verworfene Probe.
+
+### 068 · 2026-12-02 02:40 CET · 078: Finalen GPU-Mediensatz registriert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 078: Wettbewerbsmedien
+- **Ergebnis:** Vier alte Dateien unter ihren bisherigen Namen ersetzt. Keine neuen Fremdassets, keine Flag-Overrides. Medienregister ausschließlich ergänzt und Credits im Worktree neu erzeugt.
+- **Belege:** Vulkan-Render mit 25,000 s, AAC, 750 Frames, 0 schwarze Frames; Gesamtbudget 23.451.598 Byte. Eine GPT-5-Teilnote 6/10 beim Fenster bleibt unter dem Ziel.
