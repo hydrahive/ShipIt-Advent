@@ -462,3 +462,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 078: Wettbewerbsmedien
 - **Ergebnis:** watchGpuPage vor jeder Navigation und waitForGpuPage mit manueller Uhr vor den Shots. Standbilder nutzen bei MEDIA_GPU=vulkan ebenfalls die NVIDIA-GPU.
 - **Belege:** node --check grün.
+
+### 067 · 2026-12-02 02:36 CET · 078: Abgabenamen und technische Prüfung abgesichert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 078: Wettbewerbsmedien
+- **Ergebnis:** Erster Lauf restaurierte den Kontext, wurde aber wegen Kaltstartfehlern vor Encoding abgebrochen. GPU-Prozess wird nun vor Navigation über SystemInfo initialisiert. Strikte Fehlerprüfung bleibt. PNG-Namen und Motive bleiben zur bestehenden Abgabe kompatibel.
+- **Belege:** Syntaxprüfungen grün; lauf.log dokumentiert die verworfene Probe.

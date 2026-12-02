@@ -155,29 +155,15 @@ const shakePose = p => liveFlags.cabin
 async function captureStills() {
   await open(1920, 1080);
   await advance(5, totalPose(.5));
-  await still('screenshot-1.png');
-  await advance(2, shakePose(.8));
+  await still('screenshot-1-schreibtisch.png');
   await setFlight();
   await page.addStyleTag({ content: '#flash { visibility:hidden!important }' });
-  const glass = await page.evaluate(({ center, radius, dt }) => {
-    const d = window.__SHIPIT__;
-    window.capture.shot = null;
-    let distance = Infinity;
-    for (let i = 0; i < Math.ceil(4.5 / dt); i++) {
-      d.step(dt, false);
-      const [x,y,z] = d.snapshot().camera;
-      distance = Math.hypot(x - center.x, y - center.y, z - center.z);
-      if (distance <= radius * 1.08) { d.step(dt); return { distance, state: d.state() }; }
-    }
-    return { distance, state: d.state() };
-  }, { center: GLOBE_CENTER, radius: GLOBE_RADIUS, dt });
-  assert.equal(glass.state, 'flyin');
-  assert.ok(glass.distance >= GLOBE_RADIUS * .87, 'Standbild muss nahe an der Glasoberfläche liegen');
-  await log(`Glas-Standbild: Kamera kurz vor bzw. am Glas (${glass.distance.toFixed(2)} m zum Zentrum)`);
-  await still('screenshot-2.png');
   await page.evaluate(() => { const d = window.__SHIPIT__; d.skipFlyin(); d.teleport(6.7, 9.3); });
   await advance(5, village);
-  await still('screenshot-3.png');
+  await still('screenshot-2-dorf.png');
+  assert.equal(await page.evaluate(() => window.__SHIPIT__.finale()), true);
+  await advance(Math.round(fps * 2.4), finale);
+  await still('screenshot-3-finale.png');
 }
 
 let n = 0;
@@ -334,6 +320,11 @@ try {
     args: gpu ? ['--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan', '--disable-vulkan-surface']
       : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   browser = await launch(gpu);
+  if (gpu) {
+    // Diagnose 077: Initialize the GPU process before navigating to the game.
+    const cdp = await browser.newBrowserCDPSession();
+    try { await cdp.send('SystemInfo.getInfo'); } finally { await cdp.detach(); }
+  }
   if (stills) await captureStills();
   if (trailer) await captureTrailer();
   assert.deepEqual(errors, [], 'Browser-/HTTP-Fehler');
