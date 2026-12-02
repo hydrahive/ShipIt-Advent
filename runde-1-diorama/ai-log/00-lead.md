@@ -2745,3 +2745,10 @@ Format und Regeln: `ai-log/README.md`.
     - Tests auch auf GPU
     - Umfang: 609 Commits, 75 Briefings, 148 Lead-Einträge, 72 Assets
 - **Entscheidung/Notiz:** Nach dem Tag `r1-abgabe` nur noch Doku; der Spielcode ist unverändert. Der Tag bleibt auf `bec96b4`, die Doku-Commits folgen auf main (Pages baut neu, Spiel identisch).
+
+### 150 · 2026-12-02 09:42 CET · N39: Rückblick Runde 1
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - `docs/RETRO-R1.md`: Gutes, Probleme mit Belegen, fehlende HydraHive-Werkzeuge, neue Regeln R-GPU bis R-Doku-Zahlen, Ablaufvorschläge
+  - Zahlen aus diesem Log: 19 Timeout-Erwähnungen, 5 Lead-Fehler, 25 Konflikt-Erwähnungen, 19 Wiederholungen unter Last
+- **Entscheidung/Notiz:** Die Regeln aus dem Rückblick gelten ab Runde 2; sie werden beim Start der Runde in `docs/workflows/` übernommen.
