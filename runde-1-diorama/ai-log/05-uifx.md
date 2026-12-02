@@ -458,3 +458,78 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** N33: Klick auf den Wunschzettel öffnet eine lesbare alte Schriftrolle.
 - **Ergebnis:** Vorhandenes Papier-Mesh als Raycast-Ziel; lokale Target-Erweiterung statt Konflikt an CabinTarget. Nativer Dialog blockiert Hintergrund-Eingaben, nicht die Spieluhr. CSS-Pergament ohne neue Assets; Gruß als N33-Platzhalter.
 - **Belege:** src/ui/wish-scroll.ts; src/config/wunschzettel.ts; npm run build
+
+### 064 · 2026-12-02 00:55 CET · Nachtrag 075: Der goldene Stern online
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Lead-Abnahme der Schriftrolle nachtragen.
+- **Ergebnis:** Laut Lead: Teständerung a0ee67f übernommen, Gruß des Auftraggebers „Der goldene Stern“ eingesetzt, Cabin/Touch/E2E grün und Einzelnoten Desktop/Handy je 9/10. Auf main und online mit 143a1ae.
+- **Belege:** Commits a0ee67f, 143a1ae; Lead-Rückmeldung
+
+### 065 · 2026-12-02 00:56 CET · 076: Tropfenflamme aus einem Shaderstreifen
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** N33: weiche, lebendige Kerzenflamme mit Docht und erhaltenem Fade.
+- **Ergebnis:** Kameragewandte Karte mit begrenzten HDR-Farben, blauem Fuß und weißem Kern; bestehender Kern wurde zur glühenden Dochtspitze. Seed-Noise statt Sinus, Fade multipliziert Höhe und Transparenz. Interaktions-ID und Hütten-Hitbox unverändert.
+- **Belege:** src/world/{candleFlame,desk}.ts; src/world/cabin/lights.ts
+
+### 066 · 2026-12-02 01:13 CET · 076: GPU-Aufnahme und Cabin-Test protokolliert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright
+- **Prompt/Auftrag:** Nahaufnahme vor/nach der Shaderflamme, identische Kamera und GPU.
+- **Ergebnis:** Cabin grün und GLSL-Check grün. Erster Vulkan-Lauf vor/nach ohne ersten Frame; Aufnahme versucht jetzt Kontext-Wiederanlauf. Nachläufe warteten noch auf die exklusive Testsperre. Keine Bildnote oder Draw-Call-Zahl ohne Messung.
+- **Belege:** _work/kerze/{run,cabin,vorher,nachher,bilder}.log
+
+### 067 · 2026-12-02 01:20 CET · 076: Kontur und Docht nach GPU-Sichtprobe verfeinert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; GPT-5
+- **Prompt/Auftrag:** Zu starker Bloom und überstrahlter Docht bei der ersten Einzelbewertung.
+- **Ergebnis:** HDR-Spitzen moderater, längerer blauer Fuß, weichere Kontur und transparente dunkle Dochtzone.
+- **Belege:** _work/kerze; src/world/candleFlame.ts
+
+### 068 · 2026-12-02 01:37 CET · 076: Main für Kerzen-Nachschärfung übernommen
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Aktuellen Main in den Kerzenbranch übernehmen.
+- **Ergebnis:** Beide Importe im Konflikt erhalten; Marshmallow unverändert.
+- **Belege:** src/world/desk.ts
+
+### 069 · 2026-12-02 01:38 CET · 076: Gelbband und blauer Fuß
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 076: Kerze nach Lead-Sichtprüfung nachschärfen.
+- **Ergebnis:** Kern maximal 1,52 linear; Gelbband zwischen warmem Kern und orangen Rand, Blau nur im unteren Bereich.
+- **Belege:** runde-1-diorama/src/world/candleFlame.ts
+
+### 070 · 2026-12-02 01:38 CET · 076: Gebogener Docht verbindet Wachs und Flamme
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Flamme direkt auf den dunklen Docht setzen.
+- **Ergebnis:** 4,8-mm-Zylinder mit gebogener Achse im vorhandenen Geometriebatch; Glut und schmaler Flammenfuß teilen exakt dieselbe Position.
+- **Belege:** src/world/{desk,candleFlame}.ts
+
+### 071 · 2026-12-02 01:38 CET · 076: Kerzenhalo gezielt verkleinert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 076: Kerze nach Lead-Sichtprüfung nachschärfen.
+- **Ergebnis:** Lichtintensität der Hüttenkerze halbiert und Dochtglut gedämpft; kein globaler Bloom-Eingriff, Fade unverändert.
+- **Belege:** runde-1-diorama/src/world/cabin/lights.ts
+
+### 072 · 2026-12-02 01:41 CET · 076: Einzelbild-Nachschliff der Silhouette
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 076: Kerze nach Lead-Sichtprüfung nachschärfen.
+- **Ergebnis:** Bewertung der ersten Nachschärfung 4/7; die Spitze wird sichtbar geneigt, der blaue Mantel am Docht stärker getrennt und die Blendung der oberen Flamme reduziert.
+- **Belege:** runde-1-diorama/src/world/candleFlame.ts
+
+### 073 · 2026-12-02 01:46 CET · 076: GPU-Bild und Grenzen der Kerzenabnahme
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; openai/gpt-5; Playwright
+- **Prompt/Auftrag:** Endstand auf Vulkan, Draw-Call-Budget und Cabin prüfen.
+- **Ergebnis:** 236 Draw Calls im ursprünglichen Hüttenbild, 235 vor dem Nachschliff, aktuell 237; 131 in der Nahaufnahme. Cabin Exit 0, GLSL und Build grün. Vulkan-Bilder vorhanden, Aufnahme-Suite Exit 1 wegen WebGL-Validierungsfehlern in mehreren Materialtypen. GPT-5: Realismus 3/10, Schönheit 7/10, Realismusziel nicht belegt.
+- **Belege:** _work/kerze/{vorher,final,nachschliff-final}; nachschliff-final/{gpu,cabin,run}.log
+
+> - Realism: 3/10. The flame is very stylized—symmetrical and static, with heavy uniform bloom, no visible wick or blue/white core, little gradient detail, and no flicker, smoke, or heat distortion.
+> - Beauty: 7/10. Warm color and glow create a cozy, pleasing look.
+>
+> If you want more realism: add a blue/white core at the base around a visible wick, animate flicker with noise-driven distortion, use a gradient from white→yellow→orange, soften and localize the bloom, add subtle smoke/heat shimmer, and let the light affect nearby surfaces with proper falloff.

@@ -107,8 +107,6 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
     }
   }
   setQuality(quality);
-  const candleCore = fixtures.core.material;
-  if (candleCore instanceof T.MeshBasicMaterial) candleCore.color.setRGB(3.8,3.05,1.9);
   const bulbMaterial=fixtures.bulb.material;
   if (bulbMaterial instanceof T.MeshBasicMaterial) bulbMaterial.color.setRGB(2.4,1.8,.93);
   const updateFire=fireVisual(root);
@@ -147,8 +145,10 @@ export function cabinLights(root: T.Group, fixtures: ReturnType<typeof buildCabi
       pos[i*3+1]=.24+p*.66;pos[i*3+2]=firePose.z+.18+(z-.5)*.21;
     }
     geo.attributes.position.needsUpdate=true;embers.material.opacity=f*.69;
-    fixtures.spark.intensity*=c*1.65;fixtures.flame.visible=fixtures.core.visible=c>.025;
-    fixtures.flame.scale.multiplyScalar(.47+.53*c);
+    fixtures.spark.intensity*=c*.825;fixtures.flame.visible=fixtures.core.visible=c>.025;
+    fixtures.flame.scale.y *= .47 + .53*c;
+    fixtures.flame.material.uniforms.glow.value = c;
+    if (fixtures.core.material instanceof T.MeshBasicMaterial) fixtures.core.material.color.setRGB(.85*c,.16*c,.025*c);
     fixtures.warm.intensity=.058*DESK_SCALE**2*l;lampPool.intensity=.112*DESK_SCALE**2*l;fixtures.bulb.visible=l>.025;fixtures.shadeMaterial.emissiveIntensity=.20*l;
   }};
 }
