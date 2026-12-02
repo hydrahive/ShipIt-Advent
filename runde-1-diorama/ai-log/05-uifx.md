@@ -514,3 +514,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** 076: Kerze nach Lead-Sichtprüfung nachschärfen.
 - **Ergebnis:** Lichtintensität der Hüttenkerze halbiert und Dochtglut gedämpft; kein globaler Bloom-Eingriff, Fade unverändert.
 - **Belege:** runde-1-diorama/src/world/cabin/lights.ts
+
+### 072 · 2026-12-02 01:41 CET · 076: Einzelbild-Nachschliff der Silhouette
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 076: Kerze nach Lead-Sichtprüfung nachschärfen.
+- **Ergebnis:** Bewertung der ersten Nachschärfung 4/7; die Spitze wird sichtbar geneigt, der blaue Mantel am Docht stärker getrennt und die Blendung der oberen Flamme reduziert.
+- **Belege:** runde-1-diorama/src/world/candleFlame.ts
