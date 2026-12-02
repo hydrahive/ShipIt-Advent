@@ -2559,3 +2559,28 @@ Format und Regeln: `ai-log/README.md`.
   - Gemergt `0222081`; e2e und cabin grün (`_work/lead-tests/137-boot`), gepusht, Testseite neu
   - Feinschliff 073b → world (88aae37b): Größe, Wasserkontakt, Albedo
 - **Entscheidung/Notiz:** Online trotz 6/10 im Dorf, weil der Kundenwunsch (Ship-It-Schiff erkennbar) mit 9/10 erfüllt ist und das Boot besser als das alte Schiffchen wirkt. Die Einbettung wird nachgeschliffen.
+
+### 138 · 2026-12-02 01:37 CET · F2 Fugen online (dunkle Hülle, GPU geprüft); X4 Kerze: Rest an fx
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldungen a3613f44 (realismus), 200ac9f8 (fx, Timeout)
+- **Ergebnis:**
+  - **F2** `6fa6004`, `8efa5cf`, `916ab22`:
+    - dunkle, unbeleuchtete Hülle (ohne Fog bzw. Tonemapping, depthWrite) tief hinter den Bohlen; Bohlenkanten an den Fugen gedämpft
+    - Rückwand-Durchsicht 15 → 0 px
+  - Lead-Gegenprobe GPU (Vulkan, Spielersicht 1920×1080 DPR 2, halbiert gestapelt in `_work/n33/f2-*`):
+
+    | Ansicht | main | Fix |
+    |---|---|---|
+    | Rückwand | 4/10 („bright/bluish slits … light leaking“) | **8/10** („natural shadowed grooves … no obvious light leaks“) |
+    | Totale | 6/10 | **8/10** („Light leaks … largely gone; walls feel solid“) |
+
+  - Starker Zoom (`rueckwand-main-oben-dunkel-unten.png`): Fix wirkt dort „flat black stripes“ 3/10, aus Spielersicht aber nicht.
+  - Gemergt `0053943`; cabin und e2e grün (`_work/lead-tests/138-fugen`); gepusht, Testseite neu
+  - **X4**:
+    - fx `b1285a6`, `127360a`, `0db4681` (Shader-Billboard `candleFlame.ts`) vor dem Timeout committet
+    - GPU-Bilder vorhanden
+    - Lead-Bewertung gpt-5: vorher Realismus 3, Schönheit 6 → final Realismus 4, Schönheit 7. Weiß geclippter Kern, kein Gelbband bzw. Blau, kein Docht, gleichmäßiger Halo.
+    - Rest an fx (7b305d9f)
+- **Entscheidung/Notiz:**
+  - F2 wird nach der Spielersicht abgenommen, nicht nach dem Extremzoom.
+  - Die schwarze Fugenwirkung im Zoom ist bekannt. Meldet der Nutzer sie, gibt es eine leichte Aufhellung der Hülle (z. B. 0x2a1f15).
