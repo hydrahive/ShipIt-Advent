@@ -533,3 +533,10 @@ Format und Regeln: `ai-log/README.md`.
 > - Beauty: 7/10. Warm color and glow create a cozy, pleasing look.
 >
 > If you want more realism: add a blue/white core at the base around a visible wick, animate flicker with noise-driven distortion, use a gradient from white→yellow→orange, soften and localize the bloom, add subtle smoke/heat shimmer, and let the light affect nearby surfaces with proper falloff.
+
+### 074 · 2026-12-02 02:46 CET · 079: Falschen Lichtball am Fenster isoliert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Vulkan; GPT-5
+- **Prompt/Auftrag:** Fensterlichtball auf derselben Kamera mit und ohne Reflexionsmesh vergleichen.
+- **Ergebnis:** Nur cabin-window-reflection ausgeblendet: Zweitball verschwindet, echter Mond bleibt. Glänzende Raum-PMREM-Reflexion entfernt, Frost und Außenwelt unverändert.
+- **Belege:** _work/feinschliff/vorher/{fenster,fenster-ohne-reflexion}.png; src/world/cabin/window.ts
