@@ -455,3 +455,31 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 077: Vulkan-Kaltstart
 - **Ergebnis:** SystemInfo erst nach dem Kaltstart abfragen: Die früh instrumentierte Serie blieb fehlerfrei, die spätere Gegenprobe reproduziert den Verlust 3/3 ohne Three.js und 3/3 im Spiel. Ohne Surface-Schalter, ohne Hütte, ohne PMREM sowie ohne Vorab-Uploads tritt der Verlust weiterhin auf. Der Aufnahmehelfer wartet auf Restaurierung und zwei Sekunden Ruhezeit; ein absichtlich ausgelöster Verlust in SwiftShader bestätigt den Pfad. Kein spekulativer Eingriff in src.
 - **Belege:** varianten.jsonl, browser-varianten.log und nachkontrolle/matrix.jsonl unter _work/kaltstart. Im Spiel invalid GPU state nach WaitForTokenInRange, kein belegter Prozessabsturz. GL/EGL fiel auf SwiftShader zurück; sichtbarer Browser nicht prüfbar.
+
+### 066 · 2026-12-02 02:34 CET · 078: GPU-Aufnahme wartet auf stabilen Kontext
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 078: Wettbewerbsmedien
+- **Ergebnis:** watchGpuPage vor jeder Navigation und waitForGpuPage mit manueller Uhr vor den Shots. Standbilder nutzen bei MEDIA_GPU=vulkan ebenfalls die NVIDIA-GPU.
+- **Belege:** node --check grün.
+
+### 067 · 2026-12-02 02:36 CET · 078: Abgabenamen und technische Prüfung abgesichert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 078: Wettbewerbsmedien
+- **Ergebnis:** Erster Lauf restaurierte den Kontext, wurde aber wegen Kaltstartfehlern vor Encoding abgebrochen. GPU-Prozess wird nun vor Navigation über SystemInfo initialisiert. Strikte Fehlerprüfung bleibt. PNG-Namen und Motive bleiben zur bestehenden Abgabe kompatibel.
+- **Belege:** Syntaxprüfungen grün; lauf.log dokumentiert die verworfene Probe.
+
+### 068 · 2026-12-02 02:40 CET · 078: Finalen GPU-Mediensatz registriert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 078: Wettbewerbsmedien
+- **Ergebnis:** Vier alte Dateien unter ihren bisherigen Namen ersetzt. Keine neuen Fremdassets, keine Flag-Overrides. Medienregister ausschließlich ergänzt und Credits im Worktree neu erzeugt.
+- **Belege:** Vulkan-Render mit 25,000 s, AAC, 750 Frames, 0 schwarze Frames; Gesamtbudget 23.451.598 Byte. Eine GPT-5-Teilnote 6/10 beim Fenster bleibt unter dem Ziel.
+
+### 069 · 2026-12-02 02:41 CET · 078: Medienabgabe und Bedienung dokumentiert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 078: Wettbewerbsmedien
+- **Ergebnis:** Dokumentation nennt die unveränderten Dateinamen, neue Aufnahmemotive und Standardflags. Der Discord-Entwurf nennt Hütte, Wunschzettel, Glasflug und Touch.
+- **Belege:** media-verify auf den eingecheckten Medien grün, siehe _work/medien-078/verify.log.

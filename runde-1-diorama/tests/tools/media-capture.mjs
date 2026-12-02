@@ -10,6 +10,7 @@ import { access, appendFile, mkdir, mkdtemp, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { watchGpuPage, waitForGpuPage } from './gpu-page.mjs';
 import { assertPortFree } from './port-guard.mjs';
 
 const project = fileURLToPath(new URL('../../', import.meta.url));
@@ -77,6 +78,7 @@ async function open(w, h) {
     let seed = 0x5ca1e;
     Math.random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
   });
+  if (useGpu) await watchGpuPage(page);
   await page.goto(`${url}/?debug&manualClock&ff=${encodeURIComponent(flags)}`, { waitUntil: 'networkidle' });
   assert.equal(await page.evaluate(() => window.__SHIPIT__.manualClock), true);
   const select = page.locator('#quality');
@@ -105,6 +107,16 @@ async function open(w, h) {
   await page.waitForFunction(() => !window.__SHIPIT__.flags.npcs || window.__SHIPIT_SCENE__.getObjectByName('model:santa'));
   liveFlags = await page.evaluate(() => window.__SHIPIT__.flags);
   await log(`Flags aktiv: ${JSON.stringify(liveFlags)}`);
+  if (useGpu) {
+    const events = await waitForGpuPage(page, { tick: () => advance(1) });
+    const gpu = await page.evaluate(() => {
+      const gl = window.__SHIPIT_TUNE__.renderer.getContext();
+      const ext = gl.getExtension('WEBGL_debug_renderer_info');
+      return ext && gl.getParameter(ext.UNMASKED_RENDERER_WEBGL);
+    });
+    assert.match(gpu ?? '', /NVIDIA.*Vulkan/, 'Keine echte NVIDIA/Vulkan-Aufnahme');
+    await log(`GPU stabil: ${gpu}; ${JSON.stringify(events)}`);
+  }
 }
 async function advance(n, camera = null) {
   await page.evaluate(({ n, dt, camera }) => {
@@ -143,29 +155,15 @@ const shakePose = p => liveFlags.cabin
 async function captureStills() {
   await open(1920, 1080);
   await advance(5, totalPose(.5));
-  await still('screenshot-1.png');
-  await advance(2, shakePose(.8));
+  await still('screenshot-1-schreibtisch.png');
   await setFlight();
   await page.addStyleTag({ content: '#flash { visibility:hidden!important }' });
-  const glass = await page.evaluate(({ center, radius, dt }) => {
-    const d = window.__SHIPIT__;
-    window.capture.shot = null;
-    let distance = Infinity;
-    for (let i = 0; i < Math.ceil(4.5 / dt); i++) {
-      d.step(dt, false);
-      const [x,y,z] = d.snapshot().camera;
-      distance = Math.hypot(x - center.x, y - center.y, z - center.z);
-      if (distance <= radius * 1.08) { d.step(dt); return { distance, state: d.state() }; }
-    }
-    return { distance, state: d.state() };
-  }, { center: GLOBE_CENTER, radius: GLOBE_RADIUS, dt });
-  assert.equal(glass.state, 'flyin');
-  assert.ok(glass.distance >= GLOBE_RADIUS * .87, 'Standbild muss nahe an der Glasoberfläche liegen');
-  await log(`Glas-Standbild: Kamera kurz vor bzw. am Glas (${glass.distance.toFixed(2)} m zum Zentrum)`);
-  await still('screenshot-2.png');
   await page.evaluate(() => { const d = window.__SHIPIT__; d.skipFlyin(); d.teleport(6.7, 9.3); });
   await advance(5, village);
-  await still('screenshot-3.png');
+  await still('screenshot-2-dorf.png');
+  assert.equal(await page.evaluate(() => window.__SHIPIT__.finale()), true);
+  await advance(Math.round(fps * 2.4), finale);
+  await still('screenshot-3-finale.png');
 }
 
 let n = 0;
@@ -256,30 +254,6 @@ const shots = [
 let timeline;
 async function captureTrailer() {
   await open(width, height);
-  if (useGpu) {
-    // ANGLE/Vulkan can lose the context while allocating the initial HDR,
-    // shadow and transmission buffers. Do not start the timeline until a
-    // real color frame has survived the warm-up and any restoration.
-    const deadline = Date.now() + 30_000;
-    let ready = false, lost = 0;
-    while (!ready && Date.now() < deadline) {
-      const state = await page.evaluate(({ shot, dt }) => {
-        const { renderer } = window.__SHIPIT_TUNE__, gl = renderer.getContext();
-        if (gl.isContextLost()) return 'lost';
-        window.capture.shot = shot;
-        window.__SHIPIT__.step(dt);
-        if (gl.isContextLost()) return 'lost';
-        const rgb = new Uint8Array(4);
-        gl.readPixels(gl.drawingBufferWidth >> 1, gl.drawingBufferHeight >> 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, rgb);
-        return rgb[0] + rgb[1] + rgb[2] > 0 ? 'ready' : 'empty';
-      }, { shot: totalPose(0), dt });
-      ready = state === 'ready';
-      lost += Number(state === 'lost');
-      if (!ready) await new Promise(resolve => setTimeout(resolve, 150));
-    }
-    assert.ok(ready, 'Vulkan lieferte nach dem Warm-up kein gültiges Farbbild');
-    await log(`Vulkan-Farbpuffer bereit; Kontextverlust bei ${lost} Warm-up-Proben`);
-  }
   const flight = liveFlags.transition ? 4.5 : 3.5;
   const scale = (frameCount / fps - flight) / shots.filter(s => !s.flight).reduce((sum, s) => sum + s.sec, 0);
   let end = 0, start = 0;
@@ -345,12 +319,13 @@ try {
   const launch = gpu => chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE ?? join(process.env.HOME, '.cache/ms-playwright/chromium-1248/chrome-linux64/chrome'),
     args: gpu ? ['--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan', '--disable-vulkan-surface']
       : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  browser = await launch(gpu && !stills);
-  if (stills) {
-    // Vulkan readback is reliable for the frame sequence, but headless page PNGs use SwiftShader.
-    await captureStills();
-    if (gpu && trailer) { await browser.close(); page = undefined; browser = await launch(true); }
+  browser = await launch(gpu);
+  if (gpu) {
+    // Diagnose 077: Initialize the GPU process before navigating to the game.
+    const cdp = await browser.newBrowserCDPSession();
+    try { await cdp.send('SystemInfo.getInfo'); } finally { await cdp.detach(); }
   }
+  if (stills) await captureStills();
   if (trailer) await captureTrailer();
   assert.deepEqual(errors, [], 'Browser-/HTTP-Fehler');
   if (trailer) { await log('FFmpeg kodiert Trailer'); await encode(); }

@@ -1,12 +1,12 @@
 # Discord-Post (Entwurf, Runde 1 „Diorama“)
 
-> Text zum Einfügen. Trailer und Screenshots hängen wir als Dateien an (`trailer.mp4`, `screenshot-1…3.png`).
+> Text zum Einfügen. Trailer und Screenshots hängen wir als Dateien an (`trailer.mp4`, `screenshot-1-schreibtisch.png`, `screenshot-2-dorf.png`, `screenshot-3-finale.png`).
 
 ---
 
 **❄ Die Schneekugel** – ein begehbares Weihnachts-Diorama im Browser
 
-Auf einem Schreibtisch im Kerzenlicht steht eine Schneekugel. Schüttel sie und flieg ohne Ladebildschirm durch das Glas ins Dorf.
+In einer Almhütte knistert das Feuer. Lies den Wunschzettel am Schreibtisch, schüttel die Schneekugel und flieg ohne Ladebildschirm durch das Glas ins winterliche Dorf.
 Dort bist du der Nikolaus:
 🎁 5 Geschenke verteilen · 🥕 dem Schneemann seine Nase zurückbringen · 🍪 Zimt für die Bäckerin · ⭐ 12 versteckte Sterne
 🦌 mit dem Rentierschlitten über die Dächer fliegen · 🎆 und am Ende leuchtet der große Baum.
@@ -22,4 +22,4 @@ Dort bist du der Nikolaus:
 
 Jeder Prompt, jede Entscheidung und jedes Asset ist im Repo protokolliert (`ai-log/`, `AI_PROCESS.md`).
 
-Steuerung: WASD · Maus · E interagieren · F Schneeball · V Perspektive · M Musik · Esc Pause. Am besten am Desktop mit Ton. 🔊
+Steuerung: WASD · Maus · E interagieren · F Schneeball · V Perspektive · M Musik · Esc Pause. Auf Handy und Tablet: Touch-Stick, Wischen zum Umschauen und Bildschirmtasten. Mit Ton spielen lohnt sich. 🔊
