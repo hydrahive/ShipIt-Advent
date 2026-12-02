@@ -2524,3 +2524,63 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - **Titel „Der goldene Stern“** vom Lead gewählt (Kernbild des Textes). Der Platzhalter „Lieber Weihnachtsmann …“ passte nicht zur Erzählung. Der Dialog braucht einen Titel für die Barrierefreiheit (aria-labelledby). Leicht änderbar in `wunschzettel.ts`.
   - Die Zeile „Ein Gruß aus der Schneekugel“ über dem Titel bleibt (fx-Entwurf).
+
+### 136 · 2026-12-02 01:19 CET · F1 und X2 online; zehn Suiten grün; F2 Rest an realismus
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldungen f1ff92f8 (engine), 890f4070 (npc), 9519ac73 (realismus, Timeout)
+- **Ergebnis:**
+  - **F1** (engine `fd87d32`, `b878fec`, `d2f2c3a` Revert der Eckfugen):
+    - Ursache: Gemeinsame Fichtenmaterialien (`spruce.ts:24`) bekamen den Dorf-Dunstshader (`villageAtmosphere.ts:18–44`, Startwert 1). Die Hütte hat jetzt eigene Kopien.
+    - GPU-Kachelmaximum 114,76 → 4,65/255, Grün 0,01 % → 2,57 % (Rückkehr 2,58 %)
+    - Lead-Gegenprobe `071b/fenster-gestapelt.png`, gpt-5: „no white or untextured trees in either image“
+    - Gemergt `132b35f`
+  - **X2** (npc `d2dcfc3`):
+    - Der GPU-Test von npc verlor unter manualClock den WebGL-Kontext (vom Lead 2× reproduziert).
+    - Lead-Aufnahme in Echtzeit ohne manualClock (`_work/npc/marshmallow/gpu-lead/kakao-gpu.mjs`): RTX 5060 Ti/Vulkan, kein Kontextverlust, 74 Draw Calls in der Nahansicht
+    - Streifen `gpu-lead/streifen.png`, gpt-5 **7/10**: „0.45 s: half-submerged/tilted … 0.70 s: disappeared … four remain“
+    - Konflikte `cabin-interaction.ts` (wish und cocoa im Hint-Anker) und `cabin/index.ts` (isolateCabinSpruceMaterials und marshmallow) von Hand gelöst; tsc sauber
+    - Gemergt `812e2af`
+  - **Sammellauf** `_work/lead-tests/136-n33` auf main + Merge, alle ✅:
+    - cabin (mit Schriftrolle OK und Kakao OK), e2e, npc, gameplay-m2, sleigh, fx, audio-ingame, touch
+    - start-texturen: GPU, 22/22 Maps, 5 744 ms
+    - Lead-Fehler: start-texturen braucht `SHIPIT_URL`, war im ersten Lauf ohne Vorschau gestartet (Invalid URL)
+  - **F2** (Timeout): GPU-Bilder main bzw. Lehmhülle vorhanden. Lead-Gegenprobe gestapelt (`_work/n33/fugen-main-oben-huelle-unten.png`), gpt-5: Die Lehmhülle zeigt „more obvious light leaking … bluish/white slits“ → N34 auf GPU bestätigt
+    - Rest-Auftrag a3613f44: dunkle Hülle committen, GPU-Beleg
+- **Entscheidung/Notiz:** GPU-Bildbelege mit manualClock sind instabil (Kontextverlust). Für Bildfolgen nimmt der Lead Echtzeit-Aufnahmen.
+
+### 137 · 2026-12-02 01:28 CET · X1 Papierschiff online; Feinschliff an world
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 39dba7f8 (schneekugel-world)
+- **Ergebnis:**
+  - world `55291b5`: GPU-Belege (RTX 5060 Ti/Vulkan); Draw Calls vorher = nachher (Dorf 236, Kugel 220, Hütte 228)
+  - Lead-Gegenprobe gpt-5:
+    - Ausschnitt **9/10** („faceted, origami-style hull … small red triangular pennant … recognizable: Yes“)
+    - Dorf-Nahaufnahme **6/10** („a bit too bright/cool … hover slightly with no contact line … looks large“)
+  - Gemergt `0222081`; e2e und cabin grün (`_work/lead-tests/137-boot`), gepusht, Testseite neu
+  - Feinschliff 073b → world (88aae37b): Größe, Wasserkontakt, Albedo
+- **Entscheidung/Notiz:** Online trotz 6/10 im Dorf, weil der Kundenwunsch (Ship-It-Schiff erkennbar) mit 9/10 erfüllt ist und das Boot besser als das alte Schiffchen wirkt. Die Einbettung wird nachgeschliffen.
+
+### 138 · 2026-12-02 01:37 CET · F2 Fugen online (dunkle Hülle, GPU geprüft); X4 Kerze: Rest an fx
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldungen a3613f44 (realismus), 200ac9f8 (fx, Timeout)
+- **Ergebnis:**
+  - **F2** `6fa6004`, `8efa5cf`, `916ab22`:
+    - dunkle, unbeleuchtete Hülle (ohne Fog bzw. Tonemapping, depthWrite) tief hinter den Bohlen; Bohlenkanten an den Fugen gedämpft
+    - Rückwand-Durchsicht 15 → 0 px
+  - Lead-Gegenprobe GPU (Vulkan, Spielersicht 1920×1080 DPR 2, halbiert gestapelt in `_work/n33/f2-*`):
+
+    | Ansicht | main | Fix |
+    |---|---|---|
+    | Rückwand | 4/10 („bright/bluish slits … light leaking“) | **8/10** („natural shadowed grooves … no obvious light leaks“) |
+    | Totale | 6/10 | **8/10** („Light leaks … largely gone; walls feel solid“) |
+
+  - Starker Zoom (`rueckwand-main-oben-dunkel-unten.png`): Fix wirkt dort „flat black stripes“ 3/10, aus Spielersicht aber nicht.
+  - Gemergt `0053943`; cabin und e2e grün (`_work/lead-tests/138-fugen`); gepusht, Testseite neu
+  - **X4**:
+    - fx `b1285a6`, `127360a`, `0db4681` (Shader-Billboard `candleFlame.ts`) vor dem Timeout committet
+    - GPU-Bilder vorhanden
+    - Lead-Bewertung gpt-5: vorher Realismus 3, Schönheit 6 → final Realismus 4, Schönheit 7. Weiß geclippter Kern, kein Gelbband bzw. Blau, kein Docht, gleichmäßiger Halo.
+    - Rest an fx (7b305d9f)
+- **Entscheidung/Notiz:**
+  - F2 wird nach der Spielersicht abgenommen, nicht nach dem Extremzoom.
+  - Die schwarze Fugenwirkung im Zoom ist bekannt. Meldet der Nutzer sie, gibt es eine leichte Aufhellung der Hülle (z. B. 0x2a1f15).

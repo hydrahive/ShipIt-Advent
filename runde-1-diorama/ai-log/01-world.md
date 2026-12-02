@@ -1125,3 +1125,44 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 069, Punkte 1 und 2
 - **Ergebnis:** Alte Far-Grenze 6400 = 8 m schneidet Himmel bei 25 m und entfernte Tannen weg. Durch Blickwinkel kommen seitliche Hanggrenzen hinzu. Hütte erhält 34 m Fernsicht, breiten Hang und durchgehende Himmelskuppel; Lehnziel schaut durch die Öffnung.
 - **Belege:** _work/huette-fenster-baum/vorher.log sowie Diagnosebilder.
+
+### 163 · 2026-12-02 00:12 CET · X1: Origami-Boot nach Wettbewerbsvorlage
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** Auftrag 073: Weißes Origami-Papierboot mit rotem Wimpel statt Holzboot. Fahrweg, Wenden und Schaukeln bleiben unverändert.
+- **Ergebnis:** Manuell gefaltete Polygonflächen nach Vorlage; Boot bleibt im vorhandenen Sammelmesh, ohne zusätzlichen Pass.
+- **Belege:** ai-log/prompts/073-papierschiff.md; docs/wettbewerb-aufgabe1.png
+
+### 164 · 2026-12-02 00:36 CET · X1: Gefaltetes Papierboot und bestehende Bachbewegung
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5; Three.js; Playwright
+- **Prompt/Auftrag:** Weißes Origami-Papierboot mit rotem Wimpel als gemeinsames Dorf-/Kugelmodell einsetzen.
+- **Ergebnis:** Scharf gefaltete Papierlagen, dunklere Überlappungen, roter Wimpel und maßstabsgefilterte Papierfasern im bisherigen Batch; moveBoat bytegleich. Build und E2E grün, 0 Konsolen-, Seiten- und HTTP-Fehler.
+- **Belege:** src/world/paperBoat.ts; src/world/ambientMotion.ts; _work/papierschiff/{build.log,e2e.log}
+
+### 165 · 2026-12-02 00:58 CET · X1: Papierboot auf NVIDIA/Vulkan abgenommen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Playwright, ANGLE/Vulkan (NVIDIA GeForce RTX 5060 Ti), Pillow, openai/gpt-5
+- **Prompt/Auftrag:** Is this recognizable as a white origami paper boat with a small red pennant? Rate 1–10
+- **Ergebnis:** Wörtliches GPT-5-Urteil: „9“. A/B von 8ce2f31 zu 9ae1681: Dorf 236→236, Kugel 220→220, Hütte 228→228 Draw Calls. Gleiche Bootsposition, Rotation und Kamera; Startlast 1,59. Der WebGL-Kontext des Kandidaten wurde nach Startverlust wiederhergestellt, bevor Bilder und Messdaten erfasst wurden. Kein neuer Build.
+- **Belege:** _work/papierschiff/gpu/{dorf-nachher,kugel-nachher,boot-ausschnitt}.png, messung.json, lauf-final.log, bewertung.txt; _work/papierschiff/e2e.log (vorhanden)
+### 163 · 2026-12-02 00:59 CET · Realismus: Versenkter Fugenabschluss
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 072b F2
+- **Ergebnis:** Dunkle, unbeleuchtete Abdeckung weiter hinter den Bohlen; Fenster bleibt offen. Der hellere Lehm wird nicht wieder eingeführt.
+- **Belege:** room.ts; GPU-Nachweis folgt.
+
+### 164 · 2026-12-02 01:20 CET · Realismus: Helle Kanten nach GPU-Sichtprüfung
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 072b F2
+- **Ergebnis:** Dunkle Hülle allein gewann den visuellen Vergleich nicht. Fugenabschluss ohne Fog/Tonemapping, feste Tiefenschreibung; die gerundeten Schultern an den Wandfugen erhalten lokale Kontaktabdunklung im vorhandenen Vertex-Farbkanal. Kein neuer Batch.
+- **Belege:** _work/balkenspalten2/rueckwand-main-oben-dunkel-unten.png und fix2-build.log.
+
+### 165 · 2026-12-02 01:25 CET · Realismus: F2: NVIDIA-Gegenprobe und Suites
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 072b F2
+- **Ergebnis:** NVIDIA RTX 5060 Ti Vulkan, sechs Stellen bei DPR 1/2 aufgenommen. Magenta-Durchsicht bei DPR 1 an der Rückwand 15→0, alle sechs final 0; Lehmhülle hatte ebenfalls 0, somit sind helle Kanten nicht mit Durchsicht gleichzusetzen. GPT-5 sieht die helleren Schlitze jetzt oben (main). Totale 229/236 Calls, cabin und e2e Exit 0. Port 18353 frei.
+- **Belege:** _work/balkenspalten2/{rueckwand-main-oben-dunkel-unten.png,bewertung-final.md,fugenmessung.txt,final-lauf.log,cabin.log,e2e.log}.

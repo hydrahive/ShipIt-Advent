@@ -486,3 +486,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Zu starker Bloom und überstrahlter Docht bei der ersten Einzelbewertung.
 - **Ergebnis:** HDR-Spitzen moderater, längerer blauer Fuß, weichere Kontur und transparente dunkle Dochtzone.
 - **Belege:** _work/kerze; src/world/candleFlame.ts
+
+### 068 · 2026-12-02 01:37 CET · 076: Main für Kerzen-Nachschärfung übernommen
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Aktuellen Main in den Kerzenbranch übernehmen.
+- **Ergebnis:** Beide Importe im Konflikt erhalten; Marshmallow unverändert.
+- **Belege:** src/world/desk.ts
