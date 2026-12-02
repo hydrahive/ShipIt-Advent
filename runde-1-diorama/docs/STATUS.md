@@ -50,10 +50,10 @@ Build 10,5 MB, höchstens 178 Draw Calls auf Mittel (Grenze 300). Beleg: `_work/
 ## N33-Punkte (Stand 02.12. 01:10)
 | Punkt | Inhalt | Rolle | Stand |
 |---|---|---|---|
-| F1 | Fensterlandschaft und Christbaum beim Start unvollständig, nach Kugelbesuch in Ordnung | engine (071, 071b) | 🔄 Texturen laden jetzt vorab; Fensterbäume beim Start noch weiß, Ursache in Arbeit |
-| F2 | Spalten zwischen den Wandbalken | realismus (072b) | 🔄 erneut: erster Fix machte es schlimmer (N34), zurückgenommen; Messung jetzt auf echter GPU |
+| F1 | Fensterlandschaft und Christbaum beim Start unvollständig, nach Kugelbesuch in Ordnung | engine (071, 071b) | ✅ online `132b35f` (Hüttenbäume ohne Dorfdunst, Maps vorab; GPU-Kachelabweichung 114,8 → 4,7/255) |
+| F2 | Spalten zwischen den Wandbalken | realismus (072b) | 🔄 auf GPU bestätigt; dunkle Hülle in Prüfung (Lehmhülle machte es heller) |
 | X1 | Ship-It-Papierschiff auf dem Bach | world (073) | 🔄 Modell gebaut (9ae1681), e2e grün; GPU-Bildbeleg folgt |
-| X2 | Kakao: Marshmallow anstupsen, geht unter | npc (074, 074b) | 🔄 Funktion fertig, Tests grün; Versinken auf GPU noch deutlicher zeigen |
+| X2 | Kakao: Marshmallow anstupsen, geht unter | npc (074, 074b) | ✅ online `812e2af` (GPU-Bildfolge 7/10) |
 | X3 | Wunschzettel → Schriftrolle mit Gruß „Der goldene Stern“ | fx (075) | ✅ online `143a1ae` (Desktop und Handy 9/10) |
 | X4 | Kerzenflamme schöner | fx (076) | 🔄 beauftragt |
 

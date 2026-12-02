@@ -2524,3 +2524,26 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - **Titel „Der goldene Stern“** vom Lead gewählt (Kernbild des Textes). Der Platzhalter „Lieber Weihnachtsmann …“ passte nicht zur Erzählung. Der Dialog braucht einen Titel für die Barrierefreiheit (aria-labelledby). Leicht änderbar in `wunschzettel.ts`.
   - Die Zeile „Ein Gruß aus der Schneekugel“ über dem Titel bleibt (fx-Entwurf).
+
+### 136 · 2026-12-02 01:19 CET · F1 und X2 online; zehn Suiten grün; F2 Rest an realismus
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldungen f1ff92f8 (engine), 890f4070 (npc), 9519ac73 (realismus, Timeout)
+- **Ergebnis:**
+  - **F1** (engine `fd87d32`, `b878fec`, `d2f2c3a` Revert der Eckfugen):
+    - Ursache: Gemeinsame Fichtenmaterialien (`spruce.ts:24`) bekamen den Dorf-Dunstshader (`villageAtmosphere.ts:18–44`, Startwert 1). Die Hütte hat jetzt eigene Kopien.
+    - GPU-Kachelmaximum 114,76 → 4,65/255, Grün 0,01 % → 2,57 % (Rückkehr 2,58 %)
+    - Lead-Gegenprobe `071b/fenster-gestapelt.png`, gpt-5: „no white or untextured trees in either image“
+    - Gemergt `132b35f`
+  - **X2** (npc `d2dcfc3`):
+    - Der GPU-Test von npc verlor unter manualClock den WebGL-Kontext (vom Lead 2× reproduziert).
+    - Lead-Aufnahme in Echtzeit ohne manualClock (`_work/npc/marshmallow/gpu-lead/kakao-gpu.mjs`): RTX 5060 Ti/Vulkan, kein Kontextverlust, 74 Draw Calls in der Nahansicht
+    - Streifen `gpu-lead/streifen.png`, gpt-5 **7/10**: „0.45 s: half-submerged/tilted … 0.70 s: disappeared … four remain“
+    - Konflikte `cabin-interaction.ts` (wish und cocoa im Hint-Anker) und `cabin/index.ts` (isolateCabinSpruceMaterials und marshmallow) von Hand gelöst; tsc sauber
+    - Gemergt `812e2af`
+  - **Sammellauf** `_work/lead-tests/136-n33` auf main + Merge, alle ✅:
+    - cabin (mit Schriftrolle OK und Kakao OK), e2e, npc, gameplay-m2, sleigh, fx, audio-ingame, touch
+    - start-texturen: GPU, 22/22 Maps, 5 744 ms
+    - Lead-Fehler: start-texturen braucht `SHIPIT_URL`, war im ersten Lauf ohne Vorschau gestartet (Invalid URL)
+  - **F2** (Timeout): GPU-Bilder main bzw. Lehmhülle vorhanden. Lead-Gegenprobe gestapelt (`_work/n33/fugen-main-oben-huelle-unten.png`), gpt-5: Die Lehmhülle zeigt „more obvious light leaking … bluish/white slits“ → N34 auf GPU bestätigt
+    - Rest-Auftrag a3613f44: dunkle Hülle committen, GPU-Beleg
+- **Entscheidung/Notiz:** GPU-Bildbelege mit manualClock sind instabil (Kontextverlust). Für Bildfolgen nimmt der Lead Echtzeit-Aufnahmen.
