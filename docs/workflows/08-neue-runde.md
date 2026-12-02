@@ -23,3 +23,10 @@ Wiederverwendbare Teile aus früheren Runden (Audio-Engine, Playwright-Skripte, 
 und nicht verlinkt, damit jede Runde für sich baubar bleibt. Die Kopie wird im Lead-Log mit Quell-Commit vermerkt.
 
 Die Abgabe-Termine sind in jeder Runde gleich (Mittwoch 23:59). Ausnahme ist **Runde 4: Dienstag 22.12., 23:59**.
+
+## Checkliste aus dem Rückblick R1
+Beim Anlegen der Runde übernimmt der Lead:
+1. `tests/tools/gpu-page.mjs`, `mit-sperre.sh`, Kaltstart-Rundgang und Kachelvergleich aus R1 (kopieren, Quell-Commit ins Lead-Log)
+2. Gerätematrix und Touch als Pflicht in `ZIEL.md`
+3. CC0-Recherche (Grab3D, Kenney, Quaternius, Poly Pizza) für Figuren und Requisiten **vor** dem Eigenbau
+4. Regeln R-GPU, R-Kachel, R-Kaltstart, R-Zuschnitt, R-Besitz, R-Regel-vorab, R-Kein-Teilen, R-Lead-Git, R-Zeit, R-Doku-Zahlen (Übersicht in `docs/RETRO-R1.md`)

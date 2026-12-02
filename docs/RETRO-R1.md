@@ -54,7 +54,7 @@ Stand: 02.12.2026, nach der Veröffentlichung. Grundlage sind die Zahlen aus `ru
 8. **Echte Uhrzeit im Kontext:** Bisher steht dort nur das Datum, und Uhrzeiten wurden geschätzt.
 9. **Gerätetests:** echte Mobilgeräte bzw. Safari, z. B. über Federation zu einem Gerät des Nutzers.
 
-## Neue Regeln (ab Runde 2)
+## Neue Regeln (ab Runde 2, übernommen am 02.12. in `docs/workflows/01, 02, 04, 05, 06, 08`)
 - **R-GPU:** Sichtbare Änderungen werden nur mit Bildern von echter GPU abgenommen, aufgenommen mit `tests/tools/gpu-page.mjs`. SwiftShader nur für Logik.
 - **R-Kachel:** Bildvergleiche per Kachel-Maximum, nie per Bildmittelwert.
 - **R-Kaltstart:** Nach jedem Merge ein Rundgang „wie der Nutzer“ auf GPU: frischer Start, Fenster, Wände, Startbild, Handy-Format.
@@ -65,6 +65,9 @@ Stand: 02.12.2026, nach der Veröffentlichung. Grundlage sind die Zahlen aus `ru
 - **R-Lead-Git:** Nie `git add -A`; nach `merge`/`--ff-only` den Rückgabewert prüfen; Assets nur über `scripts/ailog.sh asset`.
 - **R-Zeit:** Uhrzeiten nur aus `date`, nie schätzen.
 - **R-Doku-Zahlen:** Zahlen in POST, AI_PROCESS und README (Agenten, Commits, Modelle) per Skript aus den Quellen erzeugen, nicht von Hand.
+
+## Hinweis des Auftraggebers: fertige Modelle
+Den Nikolaus hätte man auch fertig nehmen können: https://grab3d.com/models/characters/santa-claus/ (CC0, geriggt mit Lauf- und Rennanimation). Grab3D steht jetzt als bevorzugte CC0-Quelle in `docs/workflows/04`, mit Budgethinweis (Originale 12–25 MB, 300k–800k Dreiecke, vor dem Einbau reduzieren).
 
 ## Ablauf verbessern
 - **Gerätematrix in ZIEL von Anfang an** (Desktop, Handy, Tablet; Chrome, Firefox, Safari). Touch war als COULD eingeplant, der erste echte Test war die Frau des Auftraggebers.

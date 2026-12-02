@@ -386,3 +386,10 @@ In einzelne Punkte aufgeteilt (Stand in `runde-1-diorama/docs/STATUS.md`, Abschn
 
 ### A39 · Lead-Agent
 - Rückblick mit Belegen in `docs/RETRO-R1.md` (Lead #150).
+
+## N40 · 2026-12-02 ~08:30 CET · Auftraggeber
+> ja übernimm die regeln ich habe schon einiges gefixt, den weihnachtsmann hätte man auch nehmen können, villeicht eine anlaufstelle für die zukunft https://grab3d.com/models/characters/santa-claus/?anim=walk&utm_source=chatgpt.com
+
+### A40 · Lead-Agent
+- Regeln aus `docs/RETRO-R1.md` in `docs/workflows/01, 02, 04, 05, 06, 08` übernommen; Skills `shipit-testlauf` und `bereich-schneekugel` aktualisiert (Lead #151).
+- Grab3D geprüft: Santa Claus CC0 1.0 (Lizenzseite), geriggt mit Walk/Run, GLB 12–25 MB, light/rigged 12–13 MB → als bevorzugte CC0-Quelle mit Budgethinweis aufgenommen.

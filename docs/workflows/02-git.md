@@ -57,6 +57,13 @@ Er blockiert:
 
 Bewusstes Umgehen geht nur mit `SHIPIT_SKIP_HOOKS=1`. Das braucht einen Grund im Commit-Text und einen Eintrag im Lead-Log.
 
+## Regeln für den Lead (R-Lead-Git, seit Rückblick R1)
+- **Nie `git add -A` bzw. `git add .`**: vorher `git status -s`, dann gezielt `git add <pfade>`.
+- Nach `git merge` bzw. `--ff-only` den **Rückgabewert prüfen**, bevor Log oder Nutzerbericht „online“ melden.
+- Merges nur im Haupt-Worktree `shipitgithub/`, nie in einem Rollen-Worktree.
+- Uhrzeiten in Logs, STATUS und Berichten nur aus `date` (R-Zeit), nie schätzen.
+- Zahlen in POST, AI_PROCESS und README (Agenten, Commits, Assets, Modelle) per Befehl aus den Quellen erheben (R-Doku-Zahlen): `list_specialists`, `git log`, `assets.jsonl`.
+
 ## Merge (nur Lead)
 1. Prüfen, dass auf dem Branch `npm run build` und `npm run typecheck` grün sind.
 2. Belege und Log-Einträge sind da, die Abnahme-IDs sind erfüllt.

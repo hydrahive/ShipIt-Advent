@@ -2752,3 +2752,25 @@ Format und Regeln: `ai-log/README.md`.
   - `docs/RETRO-R1.md`: Gutes, Probleme mit Belegen, fehlende HydraHive-Werkzeuge, neue Regeln R-GPU bis R-Doku-Zahlen, Ablaufvorschläge
   - Zahlen aus diesem Log: 19 Timeout-Erwähnungen, 5 Lead-Fehler, 25 Konflikt-Erwähnungen, 19 Wiederholungen unter Last
 - **Entscheidung/Notiz:** Die Regeln aus dem Rückblick gelten ab Runde 2; sie werden beim Start der Runde in `docs/workflows/` übernommen.
+
+### 151 · 2026-12-02 14:40 CET · N40: Regeln übernommen, Grab3D als CC0-Quelle
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - Abläufe ergänzt:
+
+    | Datei | Inhalt |
+    |---|---|
+    | `01` | Testinfrastruktur in M0, QA auf GPU, Medien nach dem Inhaltsstopp |
+    | `02` | R-Lead-Git, R-Zeit, R-Doku-Zahlen |
+    | `04` | Grab3D, CC0 vor Eigenbau, Budget, ailog.sh-Pflicht |
+    | `05` | R-Zuschnitt, R-Regel-vorab, R-Besitz, R-Kein-Teilen, Bildbeleg-Prüfung |
+    | `06` | R-GPU mit gpu-page, R-Kachel, R-Kaltstart, Gerätematrix, Prüfliste ab M1 |
+    | `08` | Checkliste für die neue Runde |
+
+  - Skills `shipit-testlauf` und `bereich-schneekugel` neu gefasst (für alle Runden)
+  - Grab3D-Prüfung per fetch_url:
+    - Modellseite: „Free Santa Claus 3D model, also rigged with walk and run … CC0“, Downloads GLB 25 MB, light 12 MB, rigged 13 MB
+    - Lizenzseite: „every model on Grab3D is dedicated to the public domain under CC0 1.0 … No attribution“; Hinweis: Viele Modelle sind KI-Entwürfe, Name nicht als Empfehlung verwenden
+- **Entscheidung/Notiz:**
+  - Downloads bleiben für Agenten gesperrt (`curl -o`). CC0-Dateien legt der Lead bzw. Auftraggeber ab, die Spezialisten melden die URL.
+  - Die Fixes des Auftraggebers liegen nicht in diesem Repo (origin/main = lokal, 94229be); vermutlich in HydraHive selbst.

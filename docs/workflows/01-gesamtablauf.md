@@ -41,3 +41,9 @@ Die Termine gelten für Runde 1. Runde 4 endet schon am Dienstag (siehe Infograf
 ## Statusmeldungen an den Auftraggeber
 Nach jedem Meilenstein, kurz: was ist fertig (IDs), was nicht, Blocker, Link auf die Testseite. Dieselbe Meldung kommt
 als Eintrag ins Lead-Log und in `STATUS.md`.
+
+## Ergänzungen aus dem Rückblick R1 (`docs/RETRO-R1.md`)
+- **M0 baut die Testinfrastruktur zuerst:** GPU-Seitenhelfer, Kachelvergleich, Kaltstart-Rundgang, Touch-Emulation, Testsperre. Erst danach Inhalte.
+- **QA-Rolle auf GPU:** ein Spezialist spielt nach jedem Merge den Kaltstart-Rundgang und vergleicht mit dem letzten Stand. Der Lead behält Planung, Prüfung und Merge.
+- **Medien erst nach dem Inhaltsstopp** aufnehmen (ein Durchgang, danach nur bei sichtbaren Änderungen neu).
+- **Fertige CC0-Modelle vor Eigenbau prüfen** ([04](04-assets-und-lizenzen.md)).
