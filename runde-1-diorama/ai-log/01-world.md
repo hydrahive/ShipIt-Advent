@@ -1132,3 +1132,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 072b F2
 - **Ergebnis:** Dunkle, unbeleuchtete Abdeckung weiter hinter den Bohlen; Fenster bleibt offen. Der hellere Lehm wird nicht wieder eingeführt.
 - **Belege:** room.ts; GPU-Nachweis folgt.
+
+### 164 · 2026-12-02 01:20 CET · Realismus: Helle Kanten nach GPU-Sichtprüfung
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 072b F2
+- **Ergebnis:** Dunkle Hülle allein gewann den visuellen Vergleich nicht. Fugenabschluss ohne Fog/Tonemapping, feste Tiefenschreibung; die gerundeten Schultern an den Wandfugen erhalten lokale Kontaktabdunklung im vorhandenen Vertex-Farbkanal. Kein neuer Batch.
+- **Belege:** _work/balkenspalten2/rueckwand-main-oben-dunkel-unten.png und fix2-build.log.
