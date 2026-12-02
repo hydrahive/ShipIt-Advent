@@ -2631,3 +2631,15 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Branch `r1/world/papierschiff2` bleibt als Nachweis bestehen, nicht gelöscht.
   - Kein weiterer Bootsauftrag vor der Abgabe: Der Kundenwunsch ist erfüllt, und zwei Versuche zur Einbettung haben das Dorfbild nicht verbessert.
+
+### 142 · 2026-12-02 02:28 CET · Sammellauf 141: alle zehn Suiten grün auf main (N33 vollständig)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - `_work/lead-tests/141-sammel` auf main 8eb508a, alle ✅ **im ersten Lauf, ohne Wiederholung**:
+    - cabin, e2e, npc, gameplay-m2, sleigh, fx, audio-ingame
+    - touch (Vorschau)
+    - start-texturen: GPU, 22/22 Maps, 5 775 ms, errors []
+  - Last 4–15
+  - Die Suiten `schriftzug` und `r9` gibt es nicht als `tests/*.mjs`. Die Liste im Lead-Kontext war veraltet. Schriftzug wird in e2e bzw. cabin geprüft, r9 ist ein Bildwerkzeug (`tests/tools/r9-shots.mjs`).
+  - Worktree `_wt/r1-world-papierschiff2` entfernt; Branch bleibt als Nachweis.
+- **Entscheidung/Notiz:** Die N33-Punkte F1, F2 und X1–X4 sind auf main abgeschlossen. Offen: Diagnose 077 (Vulkan-Kaltstart), danach Medien.
