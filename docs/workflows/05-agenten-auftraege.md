@@ -33,6 +33,8 @@ Das Briefing wird **vor** dem Absenden wörtlich nach `runde-N/ai-log/prompts/<N
   In R1 liefen 4 von 10 Nachtaufträgen in den Timeout.
 - Im Auftragstext steht immer: **„Nach jedem Schritt committen, Belege danach. Bei Zeitnot Teilstand committen und melden.“**
 - Bei Timeout prüft der Lead **zuerst** Branch, Worktree und `_work/<thema>/`, bevor er neu beauftragt. Nur der Rest wird neu vergeben.
+  Seit HydraHive #861 sichert ein Timeout den Zwischenstand. Ein mitgeliefertes `resume_token` setzt den **selben** Lauf fort (`ask_agent` mit `resume_token`), statt einen neuen zu starten.
+- Seit HydraHive #865 bekommt der Spezialist bei 80 % der Frist einen Hinweis. Er committet dann sofort und schreibt den Bericht.
 
 ## Übernahmeregel vorab (R-Regel-vorab)
 Bei kosmetischen bzw. subjektiven Punkten legt der Lead im Briefing die Zahl für eine Übernahme fest, z. B. „Dorf ≥ 7 oder Dorf ≥ 6 und Ausschnitt ≥ 8“.

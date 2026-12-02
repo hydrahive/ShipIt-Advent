@@ -393,3 +393,18 @@ In einzelne Punkte aufgeteilt (Stand in `runde-1-diorama/docs/STATUS.md`, Abschn
 ### A40 · Lead-Agent
 - Regeln aus `docs/RETRO-R1.md` in `docs/workflows/01, 02, 04, 05, 06, 08` übernommen; Skills `shipit-testlauf` und `bereich-schneekugel` aktualisiert (Lead #151).
 - Grab3D geprüft: Santa Claus CC0 1.0 (Lizenzseite), geriggt mit Walk/Run, GLB 12–25 MB, light/rigged 12–13 MB → als bevorzugte CC0-Quelle mit Budgethinweis aufgenommen.
+
+## N41 · 2026-12-02 14:44 CET · Auftraggeber
+> das ist gefixt worden aufgrund unseres projekt tests :
+>
+> PR	Inhalt	Commit
+> #859	analyze_image nimmt sein Modell wieder aus der zentralen Liste	17439f90
+> #861	Zeitüberschreitung sichert Zwischenstand, Auftrag lässt sich fortsetzen	f04e7ef4
+> #862	Werkzeug für Verbrauch und Kosten	32f30ddb
+> #864	Kostenanzeige an zwei Stellen war 10× zu niedrig (Nebenfund)	21a99223
+> #865	Hinweis an den Agenten, wenn 80 % seiner Frist um sind	23b89f3d
+> #866	Uhrzeit pro Nachricht, Prompt-Cache bleibt erhalten	4e600f0c
+
+### A41 · Lead-Agent
+- Geprüft: #859 (analyze_image ohne Modellangabe funktioniert), #866 (Zeitstempel = `date`). #861/#865 greifen beim nächsten langen Auftrag. #862: Werkzeug für den Lead noch nicht sichtbar.
+- Abläufe 02, 03, 05 und RETRO-R1 auf die Neuerungen angepasst (Lead #152).

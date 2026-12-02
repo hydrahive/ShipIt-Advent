@@ -66,3 +66,6 @@ Der Auftraggeber legt Screenshots in `shipitgithub/Screenshots/` ab (Freigabe zu
 3. ergänzt die Tabelle in `ki-nachweis/README.md` (Inhalt, sha256) und committet als `docs(rN): …`.
 
 Den Ordner `Screenshots/` selbst **nie** per `git add -A` mitnehmen. Vor jedem Commit `git status -s` prüfen.
+
+## Verbrauch und Kosten (seit HydraHive #862)
+Für den KI-Nachweis werden Token und Kosten je Agent und Modell **aus dem Verbrauchswerkzeug** übernommen (nicht geschätzt) und am Rundenende in `AI_PROCESS.md` und `media/POST.md` eingetragen. Ist das Werkzeug nicht verfügbar, liefert der Auftraggeber die Zahlen aus Dashboard bzw. Datamining. Hinweis: Vor #864 waren zwei Kostenanzeigen 10× zu niedrig; ältere Screenshots nicht verwenden.

@@ -61,7 +61,7 @@ Bewusstes Umgehen geht nur mit `SHIPIT_SKIP_HOOKS=1`. Das braucht einen Grund im
 - **Nie `git add -A` bzw. `git add .`**: vorher `git status -s`, dann gezielt `git add <pfade>`.
 - Nach `git merge` bzw. `--ff-only` den **Rückgabewert prüfen**, bevor Log oder Nutzerbericht „online“ melden.
 - Merges nur im Haupt-Worktree `shipitgithub/`, nie in einem Rollen-Worktree.
-- Uhrzeiten in Logs, STATUS und Berichten nur aus `date` (R-Zeit), nie schätzen.
+- Uhrzeiten in Logs, STATUS und Berichten nur aus `date` oder dem Zeitstempel der Nachricht (HydraHive #866), nie schätzen (R-Zeit).
 - Zahlen in POST, AI_PROCESS und README (Agenten, Commits, Assets, Modelle) per Befehl aus den Quellen erheben (R-Doku-Zahlen): `list_specialists`, `git log`, `assets.jsonl`.
 
 ## Merge (nur Lead)

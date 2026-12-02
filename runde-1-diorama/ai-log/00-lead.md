@@ -2774,3 +2774,13 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Downloads bleiben für Agenten gesperrt (`curl -o`). CC0-Dateien legt der Lead bzw. Auftraggeber ab, die Spezialisten melden die URL.
   - Die Fixes des Auftraggebers liegen nicht in diesem Repo (origin/main = lokal, 94229be); vermutlich in HydraHive selbst.
+
+### 152 · 2026-12-02 14:45 CET · N41: HydraHive-Fixes aus dem Rückblick geprüft und eingearbeitet
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - #859: `analyze_image` ohne Modellangabe auf `media/screenshot-1-schreibtisch.png` liefert eine Beschreibung → ✅
+  - #866: Zeitstempel der Nachricht „14:44 CET“ = `date` 14:44 → ✅
+  - #862: `find_tools` („Verbrauch Kosten Token …“, „usage cost report tokens“) findet kein Verbrauchswerkzeug → für den Projekt-Agenten noch nicht freigegeben bzw. sichtbar
+  - #861/#865: nicht testbar ohne langen Auftrag; Ablauf 05 beschreibt `resume_token` und den 80-%-Hinweis
+  - RETRO-R1: Tabelle „Umsetzung in HydraHive“; Ablauf 03: Verbrauch aus dem Werkzeug, alte Kostenscreenshots wegen #864 ungültig
+- **Entscheidung/Notiz:** Die Kostenfrage für R1 beantworte ich, sobald das Verbrauchswerkzeug für den Agenten freigegeben ist.
