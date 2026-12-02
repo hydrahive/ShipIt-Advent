@@ -27,13 +27,14 @@ export function candleFlame() {
         float width = .91 * sqrt(max(0., y)) * (1. - y);
         float edge = 1. - smoothstep(max(0., width - .115), width + .045, abs(x));
         float opacity = edge * smoothstep(.015,.13,y) * (1. - smoothstep(.86,.99,y)) * glow;
-        vec3 amber = mix(vec3(1.35,.27,.030), vec3(1.88,.84,.18), smoothstep(.16,.43,y));
-        float core = (1. - smoothstep(0., max(.08, width), abs(x))) * smoothstep(.13,.3,y) * (1. - smoothstep(.45,.83,y));
-        vec3 rgb = mix(amber, vec3(2.36,2.14,1.55), core);
-        rgb = mix(vec3(.13,.37,1.25), rgb, smoothstep(.16,.33,y));
-        // Am Docht ist die Flamme schwach: ein kühler Rand um den dunklen Fuß.
-        float hollow = (1. - smoothstep(.035,.18,abs(x))) * (1. - smoothstep(.10,.30,y));
-        opacity *= 1. - .76 * hollow;
+        float axial = 1. - smoothstep(.015, max(.035, width), abs(x));
+        float hot = axial * smoothstep(.17,.38,y) * (1. - smoothstep(.66,.93,y));
+        vec3 rgb = mix(vec3(1.02,.21,.019), vec3(1.38,.83,.082), smoothstep(.06,.68,hot));
+        rgb = mix(rgb, vec3(1.52,1.30,.72), smoothstep(.65,1.,hot));
+        float blue = (1. - smoothstep(.08,.22,y)) * .69;
+        rgb = mix(rgb, vec3(.09,.20,.63), blue);
+        float hollow = (1. - smoothstep(.015,.09,abs(x))) * (1. - smoothstep(.04,.23,y));
+        opacity *= 1. - .67 * hollow;
         gl_FragColor = vec4(rgb, opacity);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

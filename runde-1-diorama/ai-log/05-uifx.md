@@ -493,3 +493,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Aktuellen Main in den Kerzenbranch übernehmen.
 - **Ergebnis:** Beide Importe im Konflikt erhalten; Marshmallow unverändert.
 - **Belege:** src/world/desk.ts
+
+### 069 · 2026-12-02 01:38 CET · 076: Gelbband und blauer Fuß
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 076: Kerze nach Lead-Sichtprüfung nachschärfen.
+- **Ergebnis:** Kern maximal 1,52 linear; Gelbband zwischen warmem Kern und orangen Rand, Blau nur im unteren Bereich.
+- **Belege:** runde-1-diorama/src/world/candleFlame.ts
