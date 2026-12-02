@@ -507,3 +507,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Flamme direkt auf den dunklen Docht setzen.
 - **Ergebnis:** 4,8-mm-Zylinder mit gebogener Achse im vorhandenen Geometriebatch; Glut und schmaler Flammenfuß teilen exakt dieselbe Position.
 - **Belege:** src/world/{desk,candleFlame}.ts
+
+### 071 · 2026-12-02 01:38 CET · 076: Kerzenhalo gezielt verkleinert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 076: Kerze nach Lead-Sichtprüfung nachschärfen.
+- **Ergebnis:** Lichtintensität der Hüttenkerze halbiert und Dochtglut gedämpft; kein globaler Bloom-Eingriff, Fade unverändert.
+- **Belege:** runde-1-diorama/src/world/cabin/lights.ts
