@@ -479,3 +479,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** Nahaufnahme vor/nach der Shaderflamme, identische Kamera und GPU.
 - **Ergebnis:** Cabin grün und GLSL-Check grün. Erster Vulkan-Lauf vor/nach ohne ersten Frame; Aufnahme versucht jetzt Kontext-Wiederanlauf. Nachläufe warteten noch auf die exklusive Testsperre. Keine Bildnote oder Draw-Call-Zahl ohne Messung.
 - **Belege:** _work/kerze/{run,cabin,vorher,nachher,bilder}.log
+
+### 067 · 2026-12-02 01:20 CET · 076: Kontur und Docht nach GPU-Sichtprobe verfeinert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; GPT-5
+- **Prompt/Auftrag:** Zu starker Bloom und überstrahlter Docht bei der ersten Einzelbewertung.
+- **Ergebnis:** HDR-Spitzen moderater, längerer blauer Fuß, weichere Kontur und transparente dunkle Dochtzone.
+- **Belege:** _work/kerze; src/world/candleFlame.ts
