@@ -2643,3 +2643,25 @@ Format und Regeln: `ai-log/README.md`.
   - Die Suiten `schriftzug` und `r9` gibt es nicht als `tests/*.mjs`. Die Liste im Lead-Kontext war veraltet. Schriftzug wird in e2e bzw. cabin geprüft, r9 ist ein Bildwerkzeug (`tests/tools/r9-shots.mjs`).
   - Worktree `_wt/r1-world-papierschiff2` entfernt; Branch bleibt als Nachweis.
 - **Entscheidung/Notiz:** Die N33-Punkte F1, F2 und X1–X4 sind auf main abgeschlossen. Offen: Diagnose 077 (Vulkan-Kaltstart), danach Medien.
+
+### 143 · 2026-12-02 02:34 CET · 077: Kontextverlust kommt aus der Headless-Umgebung; Aufnahmehelfer gemergt; Medien → engine
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 60fcc251 (schneekugel-engine)
+- **Ergebnis:**
+  - engine `7fbf1aa`, `3285264`:
+
+    | Probe | Kontextverlust | Fehler |
+    |---|---|---|
+    | leere WebGL2-Seite, Headless-Vulkan | 3/3 (193–242 ms) | 0 |
+    | Spiel | 3/3 | je 36 |
+    | ohne `--disable-vulkan-surface` | gleich | gleich |
+    | Spiel ohne Hütte bzw. PMREM bzw. Vorab-Upload | Verlust weiter | 0 |
+    | SwiftShader | 0 | 0 |
+
+  - Chromium: „GPU state invalid after WaitForTokenInRange“
+  - → Der Verlust entsteht **ohne Spielcode** in der Headless-NVIDIA-Vulkan-Umgebung. Die 36 Shader-Fehler sind Folge des Verlusts während der Kompilierung, kein fehlerhafter Shader.
+  - Gemergt `e5e0c1d` (nur Testwerkzeuge: `tests/tools/gpu-page.mjs`, `gpu-kaltstart.mjs`), gepusht
+  - Auftrag c1981a89 (078) → engine: finale Medien vom fertigen main mit Aufnahmehelfer
+- **Entscheidung/Notiz:**
+  - Produktionsstart bleibt unverändert, wie engine empfiehlt.
+  - Für echte Nutzer gibt es keinen Beleg in beide Richtungen. Die Nutzermeldungen N33/N34 nannten keinen Startabsturz. Für die Endabnahme gilt „0 Konsolenfehler“ für die SwiftShader-Suiten und für GPU-Läufe nach Kontext-Wiederherstellung.
