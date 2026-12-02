@@ -2682,3 +2682,21 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Medien sofort übernommen: Sie sind deutlich besser als der alte Stand vom 01.12. und technisch gültig. Ein Neurender folgt nach 079, falls fx etwas behebt.
   - Inhaltsstopp 13:00 bleibt die Grenze für 079.
+
+### 145 · 2026-12-02 03:11 CET · 079: zweiter Mond im Fenster entfernt; Medien neu gerendert
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 5cd4090a (schneekugel-fx)
+- **Ergebnis:**
+  - fx `7713c41`: Die spiegelnde Scheibe (`window.ts:81–84`, MeshPhysical metalness .78) zeigte die Raum-PMREM als Lichtball im Außenbild. Entfernt, Frostschicht bleibt; isoliert per Gegenprobe. Draw Calls Fenster 43 → 42.
+  - fx-Bewertung 4/10 gilt für den allgemeinen Look. Lead-Gegenprobe gestapelt (`_work/n33/fenster-licht-vorher-oben-nachher-unten.png`): „TOP: 2 bright orbs … BOTTOM: 1 bright orb—the moon … still reads as glass“
+  - Dorf: bronzen wirkende Figuren nicht auf metalness zurückzuführen (GLB metallicFactor 0, `models.ts:137–144`); Himmelsnaht nicht reproduziert (`nightSky.ts:11–15` möglicher atan-Sprung). Nicht geändert.
+  - Gemergt `f42ec96`; cabin und e2e grün (`_work/lead-tests/145`)
+  - **Lead-Neurender** (`MEDIA_GPU=vulkan media-capture.mjs --dauer 25`, `_work/medien-145/lauf.log`): Capture OK
+    - media-verify ✅: 0 Schwarzframes, 23 447 813 Byte
+    - Trailer-Fensterblick 6,25 s gpt-5 **8/10** („1 (the moon) … second glowing ball: No“)
+    - Kontaktbogen: alle Frames 10/10 außer Einflug 5/10 wegen „black rectangle (thick bar across top)“. Nachgemessen: je 137 px oben und unten schwarz = Kinobalken 2,39:1 des Filmlooks (`finish.ts:133`), auch im vorigen Trailer identisch → gewollt, kein Fehler
+  - Commit `a7f7f55`: Medien, README, assets.jsonl, CREDITS (72 Assets)
+  - Lead-Fehler: Zuerst habe ich Asset-Einträge ohne sha256 bzw. bytes von Hand geschrieben (credits.py brach ab). Im noch nicht gepushten Commit durch Einträge über `scripts/ailog.sh asset` ersetzt.
+- **Entscheidung/Notiz:**
+  - Figurenmaterial im Dorf wird vor dem Inhaltsstopp nicht mehr angefasst: Die Ursache ist nicht isoliert, und das Risiko ist größer als der Nutzen.
+  - Die Kinobalken im Einflug bleiben (Filmlook N15).
