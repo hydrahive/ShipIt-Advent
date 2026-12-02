@@ -2700,3 +2700,8 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Figurenmaterial im Dorf wird vor dem Inhaltsstopp nicht mehr angefasst: Die Ursache ist nicht isoliert, und das Risiko ist größer als der Nutzen.
   - Die Kinobalken im Einflug bleiben (Filmlook N15).
+
+### 146 · 2026-12-02 07:22 CET · Korrektur: Uhrzeiten in STATUS und Nutzerberichten
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:** In STATUS.md stand „Stand 02.12. ~09:15“ (Medien) bzw. „~08:00“. Das waren Schätzungen des Leads, keine gemessenen Zeiten. Die Log-Einträge #144/#145 tragen die echten Zeiten (02:43 bzw. 03:11). STATUS auf 03:11 korrigiert.
+- **Entscheidung/Notiz:** Zeiten nur noch aus `date` übernehmen. Bis zum Inhaltsstopp (13:00) bleiben ca. 5,5 h.

@@ -47,13 +47,13 @@ Build 10,5 MB, höchstens 178 Draw Calls auf Mittel (Grenze 300). Beleg: `_work/
 | L4 KI-Nachweis | ✅ | `ai-log/*.md`, `AI_PROCESS.md`, Discord-Post-Entwurf `media/POST.md` |
 | L5 End-to-End | ✅ | `tests/e2e.mjs` + Protokolle |
 
-## Wettbewerbsmedien (Stand 02.12. ~09:15)
+## Wettbewerbsmedien (Stand 02.12. 03:11)
 - `media/trailer.mp4` 25 s, 1080p30, Musik; drei Standbilder 1920×1080, auf GPU vom Stand `f42ec96` (nach Fenster-Fix)
 - media-verify ✅: 0 Schwarzframes; Build + Medien 23,45 MB (< 40 MB)
 - Einzelbewertung gpt-5: Hütte 8, Finale 8, Dorf 6–7 (bronzen wirkende Figuren, offen); Trailer-Fensterblick 6 → **8** (zweiter Mond entfernt)
 - Einflug mit Kinobalken 2,39:1 (gewollter Filmlook `finish.ts:133`, kein Fehler)
 
-## N33-Punkte (Stand 02.12. 01:10)
+## N33-Punkte (Stand 02.12. 03:11, alle online)
 | Punkt | Inhalt | Rolle | Stand |
 |---|---|---|---|
 | F1 | Fensterlandschaft und Christbaum beim Start unvollständig, nach Kugelbesuch in Ordnung | engine (071, 071b) | ✅ online `132b35f` (Hüttenbäume ohne Dorfdunst, Maps vorab; GPU-Kachelabweichung 114,8 → 4,7/255) |
