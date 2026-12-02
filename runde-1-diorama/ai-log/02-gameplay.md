@@ -476,3 +476,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 078: Wettbewerbsmedien
 - **Ergebnis:** Vier alte Dateien unter ihren bisherigen Namen ersetzt. Keine neuen Fremdassets, keine Flag-Overrides. Medienregister ausschließlich ergänzt und Credits im Worktree neu erzeugt.
 - **Belege:** Vulkan-Render mit 25,000 s, AAC, 750 Frames, 0 schwarze Frames; Gesamtbudget 23.451.598 Byte. Eine GPT-5-Teilnote 6/10 beim Fenster bleibt unter dem Ziel.
+
+### 069 · 2026-12-02 02:41 CET · 078: Medienabgabe und Bedienung dokumentiert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 078: Wettbewerbsmedien
+- **Ergebnis:** Dokumentation nennt die unveränderten Dateinamen, neue Aufnahmemotive und Standardflags. Der Discord-Entwurf nennt Hütte, Wunschzettel, Glasflug und Touch.
+- **Belege:** media-verify auf den eingecheckten Medien grün, siehe _work/medien-078/verify.log.
