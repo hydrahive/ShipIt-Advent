@@ -448,3 +448,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 077: Vulkan-Kaltstart
 - **Ergebnis:** Frische Browserprofile, SystemInfo und rohe WebGL2-Gegenprobe. Das Aufnahmemodul beobachtet Kontextverlust und wartet auf einen stabilen Frame; Diagnosefehler bleiben sichtbar.
 - **Belege:** node --check grün; GPU-Matrix folgt.
+
+### 065 · 2026-12-02 02:33 CET · 077: Roh-WebGL reproduziert den NVIDIA-Kontextverlust
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Auftrag 077: Vulkan-Kaltstart
+- **Ergebnis:** SystemInfo erst nach dem Kaltstart abfragen: Die früh instrumentierte Serie blieb fehlerfrei, die spätere Gegenprobe reproduziert den Verlust 3/3 ohne Three.js und 3/3 im Spiel. Ohne Surface-Schalter, ohne Hütte, ohne PMREM sowie ohne Vorab-Uploads tritt der Verlust weiterhin auf. Der Aufnahmehelfer wartet auf Restaurierung und zwei Sekunden Ruhezeit; ein absichtlich ausgelöster Verlust in SwiftShader bestätigt den Pfad. Kein spekulativer Eingriff in src.
+- **Belege:** varianten.jsonl, browser-varianten.log und nachkontrolle/matrix.jsonl unter _work/kaltstart. Im Spiel invalid GPU state nach WaitForTokenInRange, kein belegter Prozessabsturz. GL/EGL fiel auf SwiftShader zurück; sichtbarer Browser nicht prüfbar.
