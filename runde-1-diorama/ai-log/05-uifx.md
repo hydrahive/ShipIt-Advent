@@ -500,3 +500,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** 076: Kerze nach Lead-Sichtprüfung nachschärfen.
 - **Ergebnis:** Kern maximal 1,52 linear; Gelbband zwischen warmem Kern und orangen Rand, Blau nur im unteren Bereich.
 - **Belege:** runde-1-diorama/src/world/candleFlame.ts
+
+### 070 · 2026-12-02 01:38 CET · 076: Gebogener Docht verbindet Wachs und Flamme
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Flamme direkt auf den dunklen Docht setzen.
+- **Ergebnis:** 4,8-mm-Zylinder mit gebogener Achse im vorhandenen Geometriebatch; Glut und schmaler Flammenfuß teilen exakt dieselbe Position.
+- **Belege:** src/world/{desk,candleFlame}.ts

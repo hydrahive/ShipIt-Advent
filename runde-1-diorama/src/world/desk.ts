@@ -232,7 +232,13 @@ function props(root: T.Group, cabin=false) {
     mesh.name='cabin-candle-wax'; mesh.castShadow=true; mesh.layers.enable(1);
   } else b.add(wax,0xf0cdab,candle.x,TABLE+.049,candle.z);
   b.add(ball(.009).scale(.35, 1.25, .48), 0xffe6c6, candle.x + .017, TABLE + .073, candle.z + .003);
-  b.add(cylinder(.0016, .002, .008, 6), 0x332333, candle.x, TABLE + .096, candle.z);
+  const wickBase = TABLE + (cabin ? .0858 : .093);
+  const wickHeight = .0048, wickBend = .00135;
+  const wick = new T.CylinderGeometry(.00058, .00086, wickHeight, 8, 4).translate(0, wickHeight / 2, 0);
+  const fibers = wick.attributes.position;
+  for (let i = 0; i < fibers.count; i++) fibers.setX(i, fibers.getX(i) + wickBend * (fibers.getY(i) / wickHeight) ** 2);
+  wick.computeVertexNormals();
+  b.add(wick, 0x211514, candle.x, wickBase, candle.z);
   // In the cabin keep the lamp on the near side of the globe from the seated eye.
   const lampX = cabin ? -.45 : -.267, lampZ = cabin ? .19 : -.133;
   b.add(cabin?lathe([[0,0],[.064,0],[.068,.004],[.065,.009],[.057,.015],[.035,.021],[.010,.018],[0,.018]]):cylinder(.062,.069,.015,20),0x26716d,lampX,TABLE+(cabin?0:.008),lampZ);
@@ -328,8 +334,8 @@ function props(root: T.Group, cabin=false) {
 
   const flame = candleFlame();
   flame.name = 'desk-candle-flame';
-  flame.position.set(candle.x, TABLE + .099, candle.z); root.add(flame);
-  const core = part(root, ball(.0014), new T.MeshBasicMaterial({ color: 0xfa701c }), candle.x, TABLE + .100, candle.z);
+  flame.position.set(candle.x + wickBend, wickBase + wickHeight, candle.z); root.add(flame);
+  const core = part(root, ball(.00067), new T.MeshBasicMaterial({ color: 0xe94e12 }), candle.x + wickBend, wickBase + wickHeight, candle.z);
   flame.userData.interact = 'candle';
   core.userData.cabinCandle = true;
   core.scale.set(.73, 1.1, .73);

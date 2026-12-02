@@ -24,7 +24,7 @@ export function candleFlame() {
       void main() {
         float y = wickUv.y;
         float x = 2. * wickUv.x - 1. - lean * y * y + .09 * y * (1. - y);
-        float width = .91 * sqrt(max(0., y)) * (1. - y);
+        float width = .91 * sqrt(max(0., y)) * (1. - y) * mix(.26, 1., smoothstep(.045,.28,y));
         float edge = 1. - smoothstep(max(0., width - .115), width + .045, abs(x));
         float opacity = edge * smoothstep(.015,.13,y) * (1. - smoothstep(.86,.99,y)) * glow;
         float axial = 1. - smoothstep(.015, max(.035, width), abs(x));
