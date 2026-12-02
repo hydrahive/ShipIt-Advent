@@ -78,10 +78,9 @@ export function cabinWindow(root:T.Group) {
   flakes.frustumCulled=false;outside.add(flakes);
   const seeds=Array.from({length:105},()=>[rng(),rng(),rng()]);
   const glass=new T.Mesh(new T.PlaneGeometry(windowPose.w,windowPose.h),new T.MeshBasicMaterial({map:frost(),transparent:true,depthWrite:false,opacity:.68}));
-  const reflection = new T.Mesh(new T.PlaneGeometry(windowPose.w-.015,windowPose.h-.015),
-    new T.MeshPhysicalMaterial({color:0x9ab5cc,metalness:.78,roughness:.19,transparent:true,opacity:.12,depthWrite:false}));
-  reflection.position.set(windowPose.x,windowPose.y,windowPose.z+.077);
-  reflection.name='cabin-window-reflection';root.add(reflection);
+  // Die Raum-PMREM auf einer glänzenden Scheibe spiegelt ihre gebackenen
+  // Lichtquellen als freistehende Kugeln in die Außenansicht. Die Frostschicht
+  // erhält die Scheibenwirkung, ohne einen zweiten Mond vorzutäuschen.
   glass.position.set(windowPose.x,windowPose.y,windowPose.z+.079);glass.name='cabin-window-frost';root.add(glass);
   return (t:number)=>{
     for(let i=0;i<seeds.length;i++) {

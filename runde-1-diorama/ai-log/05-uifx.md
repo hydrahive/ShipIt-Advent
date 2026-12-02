@@ -533,3 +533,17 @@ Format und Regeln: `ai-log/README.md`.
 > - Beauty: 7/10. Warm color and glow create a cozy, pleasing look.
 >
 > If you want more realism: add a blue/white core at the base around a visible wick, animate flicker with noise-driven distortion, use a gradient from white→yellow→orange, soften and localize the bloom, add subtle smoke/heat shimmer, and let the light affect nearby surfaces with proper falloff.
+
+### 074 · 2026-12-02 02:46 CET · 079: Falschen Lichtball am Fenster isoliert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Vulkan; GPT-5
+- **Prompt/Auftrag:** Fensterlichtball auf derselben Kamera mit und ohne Reflexionsmesh vergleichen.
+- **Ergebnis:** Nur cabin-window-reflection ausgeblendet: Zweitball verschwindet, echter Mond bleibt. Glänzende Raum-PMREM-Reflexion entfernt, Frost und Außenwelt unverändert.
+- **Belege:** _work/feinschliff/vorher/{fenster,fenster-ohne-reflexion}.png; src/world/cabin/window.ts
+
+### 075 · 2026-12-02 02:57 CET · 079: Vulkan-Sichtprobe und technische Abnahme
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright; GPT-5
+- **Prompt/Auftrag:** Fensterlichtball und Dorfstandbild prüfen.
+- **Ergebnis:** RTX 5060 Ti: Fenster 43→42 Draw Calls, Dorf 179→179. GPT-5 erkennt nach Entfernung keinen zweiten Lichtball, bewertet den stilisierten Fensterblick aber 4/10. Beide GPU-Läufe protokollieren Kaltstart-Kontextverlust mit Wiederherstellung und Validierungsmeldungen. Cabin, E2E, FX und Build grün. Dorf unverändert: matte Laufzeitmaterialien und GLB-MetallicFactor 0, Himmelsnaht nicht reproduziert.
+- **Belege:** _work/feinschliff/{vorher,nachher}/{fenster,dorf}.png; run.log; build.log
