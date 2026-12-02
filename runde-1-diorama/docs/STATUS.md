@@ -52,7 +52,7 @@ Build 10,5 MB, höchstens 178 Draw Calls auf Mittel (Grenze 300). Beleg: `_work/
 |---|---|---|---|
 | F1 | Fensterlandschaft und Christbaum beim Start unvollständig, nach Kugelbesuch in Ordnung | engine (071, 071b) | ✅ online `132b35f` (Hüttenbäume ohne Dorfdunst, Maps vorab; GPU-Kachelabweichung 114,8 → 4,7/255) |
 | F2 | Spalten zwischen den Wandbalken | realismus (072, 072b) | ✅ online `0053943` (dunkle Fugenhülle; GPU-Totale 6 → 8/10, keine Lichtlecks) |
-| X1 | Ship-It-Papierschiff auf dem Bach | world (073, 073b) | ✅ online `0222081` (Ausschnitt 9/10); Feinschliff Größe, Wasserkontakt, Helligkeit läuft |
+| X1 | Ship-It-Papierschiff auf dem Bach | world (073) | ✅ online `0222081` (Ausschnitt 9/10, Dorf 6/10); zwei Feinschliff-Varianten geprüft und verworfen (Dorf 6 bzw. 5) |
 | X2 | Kakao: Marshmallow anstupsen, geht unter | npc (074, 074b) | ✅ online `812e2af` (GPU-Bildfolge 7/10) |
 | X3 | Wunschzettel → Schriftrolle mit Gruß „Der goldene Stern“ | fx (075) | ✅ online `143a1ae` (Desktop und Handy 9/10) |
 | X4 | Kerzenflamme schöner | fx (076) | ✅ online `45ae0da` (Tropfenflamme mit Docht, Lichthof gedämpft; Schönheit 7/10, Realismus 3 → 4) |

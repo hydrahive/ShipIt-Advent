@@ -2617,3 +2617,17 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - X4 trotz Realismus < 6 übernommen: Der Kunde wünschte „ein wenig schöner“; Schönheit 7 und sichtbare Verbesserung (kleinerer Hof, Tropfenform). Ein fotorealistischer Docht ist bei dieser Bildgröße nicht sichtbar.
   - Die 35 Fehler bestehen auf main unverändert: kein Merge-Hindernis für X4, aber eine offene Frage für die Abnahme („0 Konsolenfehler“). Klärung durch 077.
+
+### 141 · 2026-12-02 02:11 CET · X1: Variante nur mit Maßstab und Farbe verworfen, main bleibt; Sammellauf 141
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung d1b61964 (schneekugel-world)
+- **Ergebnis:**
+  - `2463e99`, `c8fdcb5` auf `r1/world/papierschiff2`: 66 %, wärmeres Papier, leicht eingetaucht, ohne Bugwelle bzw. Reflex
+  - GPU gpt-5:
+    - Dorf **5/10** („seems to hover with no ripples/shadow … scale looks a bit large“)
+    - Ausschnitt **8/10**
+  - Regel (Dorf ≥ 7 oder Dorf ≥ 6 und Ausschnitt ≥ 8) **nicht erfüllt** → kein Merge. Online bleibt `0222081` (Dorf 6, Ausschnitt 9).
+  - Sammellauf 141 auf main gestartet (alle Suiten inkl. start-texturen mit Vorschau)
+- **Entscheidung/Notiz:**
+  - Branch `r1/world/papierschiff2` bleibt als Nachweis bestehen, nicht gelöscht.
+  - Kein weiterer Bootsauftrag vor der Abgabe: Der Kundenwunsch ist erfüllt, und zwei Versuche zur Einbettung haben das Dorfbild nicht verbessert.
