@@ -2593,3 +2593,27 @@ Format und Regeln: `ai-log/README.md`.
   - GPU: Dorf 6/10 („Scale and lighting are decent, but … wake/reflection looks unnatural“), Ausschnitt 7/10 (main 9). world empfiehlt selbst, nicht zu mergen.
   - Folgeauftrag d1b61964: Variante nur mit Maßstab und Farbe, Entscheidung nach Zahlen
 - **Entscheidung/Notiz:** Nicht gemergt, main bleibt. Die Regel für die Übernahme steht im Auftrag: Dorf ≥ 7 oder (Dorf ≥ 6 und Ausschnitt ≥ 8).
+
+### 140 · 2026-12-02 02:10 CET · X4 Kerze online; Vulkan-Kaltstartfehler betreffen auch main → Diagnose 077
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 7b305d9f (schneekugel-fx)
+- **Ergebnis:**
+  - fx `a44b9ee` (main übernommen), `78b06c9` Farben, `7d158ca` Docht, `66a9cb1` Halo, `0549e15` Spitze, `f95b1a3`; cabin, check:glsl und Build grün
+  - fx meldet: r9-shots unter Vulkan Exit 1 wegen „Shader Error 1282 VALIDATE_STATUS false“
+  - **Lead-Gegenprobe** (`_work/kerze/lead/`, Echtzeit, Vulkan):
+    - Kerzenbranch und **main** (0053943) zeigen beide 35 solche Fehler bei 613–644 ms
+    - Danach `webglcontextlost` bei 757 ms und `restored` bei 1 762 ms; danach normal
+    - → Kein Kerzenfehler, sondern Kaltstart unter Headless-Vulkan
+    - Minimale WebGL2-Seite im selben Setup brach ebenfalls ab
+  - Lead-Bewertung gpt-5, Nahaufnahme 1280×720 Ausschnitt:
+
+    | Stand | Realismus | Schönheit | Kommentar |
+    |---|---|---|---|
+    | main | 3/10 | 7/10 | „overexposed … bloom spreading 1–2 flame widths“ |
+    | Kerze | 4/10 | 7/10 | „small teardrop … slightly flared base … corona 30–50 %“ |
+
+  - Gemergt `45ae0da`; cabin und e2e grün, fx grün im zweiten Lauf (erster: Timeout 280 s, `timeout 500` grün); gepusht, Testseite neu
+  - Diagnose 077 → engine (60fcc251): Kontextverlust beim Vulkan-Kaltstart, Spiel oder Umgebung
+- **Entscheidung/Notiz:**
+  - X4 trotz Realismus < 6 übernommen: Der Kunde wünschte „ein wenig schöner“; Schönheit 7 und sichtbare Verbesserung (kleinerer Hof, Tropfenform). Ein fotorealistischer Docht ist bei dieser Bildgröße nicht sichtbar.
+  - Die 35 Fehler bestehen auf main unverändert: kein Merge-Hindernis für X4, aber eine offene Frage für die Abnahme („0 Konsolenfehler“). Klärung durch 077.

@@ -55,7 +55,7 @@ Build 10,5 MB, höchstens 178 Draw Calls auf Mittel (Grenze 300). Beleg: `_work/
 | X1 | Ship-It-Papierschiff auf dem Bach | world (073, 073b) | ✅ online `0222081` (Ausschnitt 9/10); Feinschliff Größe, Wasserkontakt, Helligkeit läuft |
 | X2 | Kakao: Marshmallow anstupsen, geht unter | npc (074, 074b) | ✅ online `812e2af` (GPU-Bildfolge 7/10) |
 | X3 | Wunschzettel → Schriftrolle mit Gruß „Der goldene Stern“ | fx (075) | ✅ online `143a1ae` (Desktop und Handy 9/10) |
-| X4 | Kerzenflamme schöner | fx (076) | 🔄 Tropfenflamme gebaut (Schönheit 7/10), Docht, Farbverlauf und Halo in Arbeit |
+| X4 | Kerzenflamme schöner | fx (076) | ✅ online `45ae0da` (Tropfenflamme mit Docht, Lichthof gedämpft; Schönheit 7/10, Realismus 3 → 4) |
 
 ## R2-LOOK (Auftrag N15) – Stand 02.12. 00:15
 Alle Pakete sind auf `main` **und online** (`7ca9743`: Flags an). Rückfall je Paket über `src/config/features.ts`.
