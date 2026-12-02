@@ -47,6 +47,12 @@ Build 10,5 MB, höchstens 178 Draw Calls auf Mittel (Grenze 300). Beleg: `_work/
 | L4 KI-Nachweis | ✅ | `ai-log/*.md`, `AI_PROCESS.md`, Discord-Post-Entwurf `media/POST.md` |
 | L5 End-to-End | ✅ | `tests/e2e.mjs` + Protokolle |
 
+## Wettbewerbsmedien (Stand 02.12. ~08:00)
+- `media/trailer.mp4` 25 s, 1080p30, Musik; drei Standbilder 1920×1080, alle auf GPU vom fertigen Stand (`31f6dbc`)
+- media-verify ✅: 0 Schwarzframes; Build + Medien 23,45 MB (< 40 MB)
+- Einzelbewertung gpt-5: Hütte 8, Dorf 7 (Lead-Gegenprobe 6: bronzene Figuren, Himmelsnaht), Finale 8; Trailer-Frames 6–8 (Fensterblick 6: überstrahlter Lichtball)
+- Feinschliff Fensterblick und Dorf-Material: Auftrag 079 (fx); danach Neurender durch den Lead
+
 ## N33-Punkte (Stand 02.12. 01:10)
 | Punkt | Inhalt | Rolle | Stand |
 |---|---|---|---|

@@ -2665,3 +2665,20 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Produktionsstart bleibt unverändert, wie engine empfiehlt.
   - Für echte Nutzer gibt es keinen Beleg in beide Richtungen. Die Nutzermeldungen N33/N34 nannten keinen Startabsturz. Für die Endabnahme gilt „0 Konsolenfehler“ für die SwiftShader-Suiten und für GPU-Läufe nach Kontext-Wiederherstellung.
+
+### 144 · 2026-12-02 02:43 CET · Finale Medien online; Feinschliff Fensterlicht und Dorf → fx
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung c1981a89 (schneekugel-engine)
+- **Ergebnis:**
+  - engine `71ec5a1`, `bdcfbaa` (Aufnahme mit gpu-page-Helfer), `7baa179` (Medien ersetzt, assets und CREDITS), `e037983` (README, POST)
+  - Trailer: H.264 1080p30, 750 Frames, 25,000 s, AAC 25,000 s; 6,1 MB statt 14,5 MB
+  - Einzelbewertung engine: 8 von 9 ≥ 7, Fensterblick 6
+  - **Lead-Gegenprobe** gpt-5:
+    - Standbild Hütte **8/10** („No obvious black areas, missing textures, wall gaps, or white untextured trees“ → F1 und F2 auch im Medienbild bestätigt)
+    - Dorf **6/10** („NPCs look like bronze statues … skybox banding and a vertical seam/glow on the left“)
+    - Fensterblick: „big glowing ball … point/omni light … no visible fixture … two moons“
+  - Gemergt `31f6dbc`; Build grün; media-verify auf main grün (23 451 598 Byte); gepusht; Testseite neu
+  - Auftrag 5cd4090a (079) → fx: Lichtball im Fenster, Figurenmaterial bzw. Himmelsnaht im Dorf (nur kleine, sichere Fixes)
+- **Entscheidung/Notiz:**
+  - Medien sofort übernommen: Sie sind deutlich besser als der alte Stand vom 01.12. und technisch gültig. Ein Neurender folgt nach 079, falls fx etwas behebt.
+  - Inhaltsstopp 13:00 bleibt die Grenze für 079.
