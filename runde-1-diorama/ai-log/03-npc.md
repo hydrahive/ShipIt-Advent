@@ -182,3 +182,24 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/069-huette-fenster-baum-maus.md, Punkt 3
 - **Ergebnis:** Auf main 8169a52 mit Standardflags prüfen cabin, Gameplay M2 und Schlitten erfolgreich. Der Sitzblick-Fix beseitigt die Blickabhängigkeit, aber E2E misst unter SwiftShader noch 6316,5 ms; Glasblitz erkannt und Dorf erreicht. Die Ursache der Wanduhrabweichung bleibt offen; weder identischer Wandparameter noch identische 91 Simulationsschritte erklären sie.
 - **Belege:** _work/npc/maus-einflug/{startblick-vorher,startblick-nachher,suiten,e2e,cabin,gameplay-m2,sleigh}.log; Sperrlast 10.07; zuerst Werkzeug-Timeout beim Sperrwarten.
+
+### 027 · 2026-12-02 00:13 CET · feat(r1): Marshmallows im Kabinenkakao anstupsen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/074-marshmallow.md
+- **Ergebnis:** Fünf gerundete Stücke schwimmen als Instanzen; Mausklick und Tippen lösen ein Stück mit kleinem Wellenring und vorhandenem Plopp aus. Während des Sinkens bleibt der nächste Klick wirkungslos; die leere Tasse meldet den Zustand und füllt sich erst bewusst beim nächsten Klick.
+- **Belege:** npm run typecheck und npm run build; tests/cabin.mjs ergänzt.
+
+### 028 · 2026-12-02 00:32 CET · fix(r1): Kräuselung beim Versinken deutlicher zeichnen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/074-marshmallow.md
+- **Ergebnis:** Zwei mitlaufende Lichtbögen bleiben auf die Kakaofläche begrenzt; das Stück kippt früher. Beide Suiten erneut grün (Startlast 15,23 / 13,33); 231 Draw Calls am Schreibtisch. GPT-5: vorher 8/10, nachher 9/10 im ersten Lauf; Sinkphase im finalen Vollbild 2/10 und im PIL-Detail 3/10, visuelles Ziel trotz sichtbarer Bewegung im Spiel nicht bestätigt.
+- **Belege:** _work/npc/marshmallow/{suiten-final.log,pil.log,cabin/0*-kakao-*.png}; keine neuen Medien-Assets.
+
+### 029 · 2026-12-02 00:54 CET · feat(r1): Marshmallow nach dem Stups sichtbar abtauchen lassen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/074-marshmallow.md
+- **Ergebnis:** Abfolge mit kurzem Dip, kleinem Rückfedern, Drehung und tieferem Eintauchen bei unveränderten 1,25 s. Kontrastreichere Wellen; undurchsichtige Kakaooberfläche verdeckt untergetauchte Geometrie über den Tiefentest. Optionaler Cabin-GPU-Modus überprüft NVIDIA/Vulkan und erfasst alle sechs Zeitpunkte.
+- **Belege:** _work/npc/marshmallow/gpu: Build grün, E2E grün, Cabin unter SwiftShader grün; Vulkan meldet RTX 5060 Ti, verliert aber den WebGL-Kontext vor dem ersten Frame (cabin-vulkan.log, gpu-lauf-cache.log).

@@ -1,3 +1,4 @@
+import { marshmallows } from './cabin/marshmallows';
 import { floorContact, lathe, steamRibbon } from './cabin/propsFinish';
 import { bevel, timberUV } from './cabin/propsWood';
 import * as T from 'three';
@@ -297,7 +298,7 @@ function props(root: T.Group, cabin=false) {
   }
   b.add(cylinder(.0405, .04, .002, 26), 0x613a31, cocoa.x, TABLE + .083, cocoa.z);
   if (!cabin) b.add(new T.TorusGeometry(.045, .0022, 6, 26).rotateX(-Math.PI / 2), 0xf3ddc2, cocoa.x, TABLE + .094, cocoa.z);
-  for (let i = 0; i < 3; i++) b.add(box(.009, .004, .008).rotateY(i), 0xefdbcd,
+  if (!cabin) for (let i = 0; i < 3; i++) b.add(box(.009, .004, .008).rotateY(i), 0xefdbcd,
     cocoa.x + (i - 1) * .015, TABLE + .085, cocoa.z + Math.sin(i * 2.4) * .02);
 
   // Zweig aus gefalteten, mehrfach gefiederten Filzkeilen.
@@ -365,7 +366,7 @@ export function buildCabinDesk(root: T.Group) {
     mesh.receiveShadow = true;
     if (mesh.name === 'walnut-pedestal') mesh.castShadow = true;
   }
-  return { ...fixtures, globeCenter: new T.Vector3(0, TABLE + BASE + RADIUS, 0) };
+  return { ...fixtures, marshmallow: marshmallows(desk, fixtures.cocoa), globeCenter: new T.Vector3(0, TABLE + BASE + RADIUS, 0) };
 }
 
 /** Schreibtisch in echten Metern; globeCenter ist vor der Engine-Translation lokal. */

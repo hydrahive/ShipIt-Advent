@@ -117,18 +117,19 @@ export interface Hud {
 }
 
 // ---------- Bauteile vom World-Builder ----------
-export type CabinTarget = 'fire' | 'window' | 'candle' | 'lamp' | 'globe';
+export type CabinTarget = 'fire' | 'window' | 'candle' | 'lamp' | 'globe' | 'cocoa';
 
 /** Anker in lokalen Hütten-Metern (wie globeCenter im Schreibtischbau). */
 export interface CabinApi {
   root: THREE.Object3D;
-  anchors: Record<'globeCenter' | 'fireplace' | 'window' | 'candle' | 'lamp' | 'globe', THREE.Vector3>;
+  anchors: Record<'globeCenter' | 'fireplace' | 'window' | 'candle' | 'lamp' | 'globe', THREE.Vector3> & Partial<Record<'cocoa', THREE.Vector3>>;
   interactables: THREE.Object3D[];
   controls: {
     setFire(on: boolean): void;
     setCandle(on: boolean): void;
     setLamp(on: boolean): void;
     fireLevel(): number;
+    marshmallow?: { tap(): boolean; status(): { floating: number; sinking: boolean; sunk: number } };
   };
 }
 
