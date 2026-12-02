@@ -16,8 +16,9 @@ const timestamp = new Date().toISOString().replaceAll(':', '-');
 const output = resolve(process.env.SHIPIT_SCREENSHOTS ?? join(dirname(gitDir), '_work', 'r9', timestamp));
 const port = Number(process.env.PROBE_PORT ?? 18289);
 const url = `http://127.0.0.1:${port}`;
-const cabinShots = process.argv.includes('--cabin');
-const cabinOn = process.argv.includes('--cabin-on');
+const candleOnly = process.argv.includes('--candle');
+const cabinShots = candleOnly || process.argv.includes('--cabin');
+const cabinOn = candleOnly || process.argv.includes('--cabin-on');
 const flightShots = process.argv.includes('--flight');
 const flightOnly = process.argv.includes('--flight-only');
 const filmOnly = process.argv.includes('--film');
@@ -30,6 +31,7 @@ const local = ([x,y,z]) => [x * 800, GLOBE_CENTER.y + (y-.995) * 800, z * 800];
 const cabinShot = (position,target,fov) => ({position:local(position),target:local(target),fov});
 const onlyDesk = process.argv.includes('--desk-only');
 const shots = {
+  'kerze-nah': cabinShot([.26,.907,.285],[.211,.874,.051],27),
   'k1-totale': cabinShot([.10,1.31,1.68],[.07,1.02,-.35],55),
   'k1-kamin': cabinShot([.94,1.12,.66],[.82,.48,-.55],49),
   'k1-kamin-aus': cabinShot([.94,1.12,.66],[.82,.48,-.55],49),
@@ -58,7 +60,9 @@ try {
     server.once('exit', code => { clearTimeout(timer); fail(new Error(`Preview beendet (${code})`)); });
   });
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE ?? join(process.env.HOME, '.cache/ms-playwright/chromium-1248/chrome-linux64/chrome'),
-    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+    args: process.env.R9_GPU === 'vulkan'
+      ? ['--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan', '--disable-vulkan-surface', '--ignore-gpu-blocklist']
+      : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
   page.setDefaultTimeout(45000);
   const errors = [], metrics = {};
@@ -73,7 +77,14 @@ try {
   if (cabinShots || snowOnly) startUrl.searchParams.set('manualClock', '');
   await page.goto(startUrl.href);
   if (cabinShots || snowOnly) await page.waitForFunction(() => window.__SHIPIT__?.manualClock);
-  if (cabinShots && !snowOnly) await page.evaluate(() => window.__SHIPIT__.step(.05));
+  if (candleOnly) {
+    await page.waitForFunction(() => {
+      const gl = window.__SHIPIT_TUNE__.renderer.getContext();
+      if (gl.isContextLost()) return false;
+      window.__SHIPIT__.step(.05);
+      return !gl.isContextLost() && window.__SHIPIT__.info().render.calls > 0;
+    }, null, { polling: 150 });
+  } else if (cabinShots && !snowOnly) await page.evaluate(() => window.__SHIPIT__.step(.05));
   if (!snowOnly) await page.waitForFunction(() => window.__SHIPIT__?.info().render.calls > 0);
   await page.selectOption('#quality', 'medium');
   async function setupCamera() {
@@ -237,6 +248,18 @@ try {
     await page.waitForFunction(() => window.__SHIPIT__.fxInfo().fireworks > 0);
     await capture('p4-finale');
     console.log('Filmlook:', JSON.stringify(await page.evaluate(() => window.__SHIPIT__.fxInfo().post)));
+  }
+  else if (candleOnly) {
+    await page.waitForLoadState('networkidle');
+    const gpu = await page.evaluate(() => {
+      const gl = window.__SHIPIT_TUNE__.renderer.getContext();
+      const info = gl.getExtension('WEBGL_debug_renderer_info');
+      return info && gl.getParameter(info.UNMASKED_RENDERER_WEBGL);
+    });
+    console.log('GPU:', gpu);
+    if (process.env.R9_GPU === 'vulkan') assert.ok(gpu?.includes('Vulkan') && !gpu.includes('SwiftShader'));
+    await capture('kerze-nah');
+    await capture('k1-totale');
   }
   else if (cabinShots) {
     for (const name of ['k1-totale','k1-kamin','k1-fenster']) await capture(name);

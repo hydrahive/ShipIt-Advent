@@ -472,3 +472,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** N33: weiche, lebendige Kerzenflamme mit Docht und erhaltenem Fade.
 - **Ergebnis:** Kameragewandte Karte mit begrenzten HDR-Farben, blauem Fuß und weißem Kern; bestehender Kern wurde zur glühenden Dochtspitze. Seed-Noise statt Sinus, Fade multipliziert Höhe und Transparenz. Interaktions-ID und Hütten-Hitbox unverändert.
 - **Belege:** src/world/{candleFlame,desk}.ts; src/world/cabin/lights.ts
+
+### 066 · 2026-12-02 01:13 CET · 076: GPU-Aufnahme und Cabin-Test protokolliert
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; Playwright
+- **Prompt/Auftrag:** Nahaufnahme vor/nach der Shaderflamme, identische Kamera und GPU.
+- **Ergebnis:** Cabin grün und GLSL-Check grün. Erster Vulkan-Lauf vor/nach ohne ersten Frame; Aufnahme versucht jetzt Kontext-Wiederanlauf. Nachläufe warteten noch auf die exklusive Testsperre. Keine Bildnote oder Draw-Call-Zahl ohne Messung.
+- **Belege:** _work/kerze/{run,cabin,vorher,nachher,bilder}.log
