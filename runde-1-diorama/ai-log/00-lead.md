@@ -2584,3 +2584,12 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - F2 wird nach der Spielersicht abgenommen, nicht nach dem Extremzoom.
   - Die schwarze Fugenwirkung im Zoom ist bekannt. Meldet der Nutzer sie, gibt es eine leichte Aufhellung der Hülle (z. B. 0x2a1f15).
+
+### 139 · 2026-12-02 01:46 CET · X1 Boot-Feinschliff: nicht übernommen; Variante nur mit Maßstab und Farbe → world
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 88aae37b (schneekugel-world)
+- **Ergebnis:**
+  - `r1/world/papierschiff2`: `7405877` (66 %, wärmeres Papier), `d396732` (Bugwelle, Kontaktkante), `b654524` (Schatten, Reflex), `1f707de`
+  - GPU: Dorf 6/10 („Scale and lighting are decent, but … wake/reflection looks unnatural“), Ausschnitt 7/10 (main 9). world empfiehlt selbst, nicht zu mergen.
+  - Folgeauftrag d1b61964: Variante nur mit Maßstab und Farbe, Entscheidung nach Zahlen
+- **Entscheidung/Notiz:** Nicht gemergt, main bleibt. Die Regel für die Übernahme steht im Auftrag: Dorf ≥ 7 oder (Dorf ≥ 6 und Ausschnitt ≥ 8).
