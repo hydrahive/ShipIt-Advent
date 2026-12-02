@@ -6,20 +6,16 @@
 
 **❄ Die Schneekugel** – ein begehbares Weihnachts-Diorama im Browser
 
-In einer Almhütte knistert das Feuer. Lies den Wunschzettel, stups die Marshmallows im Kakao an, schüttel die Schneekugel und flieg ohne Ladebildschirm durch das Glas ins winterliche Dorf.
-Dort bist du der Nikolaus:
-🎁 5 Geschenke verteilen · 🥕 dem Schneemann seine Nase zurückbringen · 🍪 Zimt für die Bäckerin · ⭐ 12 versteckte Sterne
-🦌 mit dem Rentierschlitten über die Dächer fliegen · 🎆 und am Ende leuchtet der große Baum.
+**1) Ergebnis:** https://hydrahive.github.io/ShipIt-Advent/runde-1/
+(Desktop mit Ton empfohlen, läuft auch auf Handy und Tablet)
 
-▶ **Spielen:** https://hydrahive.github.io/ShipIt-Advent/runde-1/
-📦 **Code und vollständiger KI-Nachweis:** https://github.com/hydrahive/ShipIt-Advent
+**2) Tools:** HydraHive2
 
-**Wie es gemacht ist:** Das Spiel hat ein Team aus KI-Agenten in HydraHive2 gebaut, ein Lead-Agent und zehn Spezialisten (Engine, Welt, Realismus, Figuren, Audio, Effekte, Kritik, Recherche, Endabnahme).
-- Texturen und Vorlagen: Gemini 3 Pro Image
-- 3D-Figuren: Bild→3D
-- Musik: Lyria, eigene Arrangements gemeinfreier Weihnachtslieder
-- Code: Three.js und TypeScript
+**3) Wie erstellt?**
+Das Spiel hat ein Team aus KI-Agenten in HydraHive2 gebaut: ein Lead-Agent (Claude) plant, schreibt Aufträge, prüft und veröffentlicht, zehn Spezialisten (GPT und Claude) bauen Engine, Welt, Figuren, Licht, Musik und Effekte. Code: Three.js und TypeScript. Texturen mit Gemini 3 Pro Image, 3D-Figuren per Bild→3D, Musik mit Lyria aus gemeinfreien Weihnachtsliedern.
+Wir haben nur Wünsche und Fehler gemeldet, geschrieben haben die Agenten alles selbst. Jedes Ergebnis wurde mit automatischen Browsertests und Bildbewertungen auf echter Grafikkarte geprüft, bevor es online ging.
 
-Jeder Prompt, jede Entscheidung und jedes Asset ist im Repo protokolliert (`ai-log/`, `AI_PROCESS.md`).
+In einer Almhütte knistert das Feuer: Wunschzettel lesen, Marshmallows im Kakao anstupsen, Schneekugel schütteln und durchs Glas ins Dorf fliegen. Dort bist du der Nikolaus: Geschenke verteilen, dem Schneemann die Nase bringen, Sterne suchen, mit dem Rentierschlitten über die Dächer fliegen.
 
-Steuerung: WASD · Maus · E interagieren · F Schneeball · V Perspektive · M Musik · Esc Pause. Auf Handy und Tablet: Touch-Stick, Wischen zum Umschauen und Bildschirmtasten. Mit Ton spielen lohnt sich. 🔊
+**4) KI-Nachweis:** https://github.com/hydrahive/ShipIt-Advent/tree/main/runde-1-diorama
+(609 Commits, jeder Auftrag an die Agenten wörtlich in `ai-log/prompts/`, Ablauf in `AI_PROCESS.md`)

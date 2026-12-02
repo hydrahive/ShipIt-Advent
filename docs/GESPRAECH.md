@@ -362,3 +362,17 @@ In einzelne Punkte aufgeteilt (Stand in `runde-1-diorama/docs/STATUS.md`, Abschn
 
 ### A37 · Lead-Agent
 - Als Freigabe gewertet: Freeze und Abgabe vorgezogen (Lead #147). Abschluss-Sammellauf, README, POST (zehn statt sieben Spezialisten), CHANGELOG, Tags `r1-freeze` und `r1-abgabe`, Release-Zip, Pages-Prüfung.
+
+## N38 · 2026-12-02 ~07:55 CET · Auftraggeber
+> da fehlt ncoh einiges das muss ich posten
+>
+> 1) Ergebnis: https://hydrahive.github.io/ShipIt-Advent/runde-1/
+>
+> 2) Tools: Hydrahive2
+>
+> 3) Wie erstellt?
+>
+> 4) KI-Nachweis: https://github.com/hydrahive/ShipIt-Advent/tree/main/runde-1-diorama
+
+### A38 · Lead-Agent
+- Post-Text in genau diesen vier Teilen in `media/POST.md`; `AI_PROCESS.md` korrigiert (Lead #149).

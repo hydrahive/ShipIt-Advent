@@ -2732,3 +2732,16 @@ Format und Regeln: `ai-log/README.md`.
   - Testseite auf `bec96b4`
   - Worktrees aufgeräumt; gemergte Branches gelöscht. `r1/realismus/huette-fenster-baum` und `r1/world/papierschiff2` bleiben als Nachweis verworfener Varianten.
 - **Entscheidung/Notiz:** Den Discord-Post sendet der Auftraggeber (Lead hat keinen Discord-Zugang).
+
+### 149 · 2026-12-02 07:49 CET · N38: Discord-Post in vier Teilen; AI_PROCESS korrigiert
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** N38 (Auftraggeber gibt die Post-Struktur vor: Ergebnis, Tools, Wie erstellt?, KI-Nachweis)
+- **Ergebnis:**
+  - `media/POST.md` auf die vier Teile umgebaut
+  - Text zu „Wie erstellt?“ aus assets.jsonl belegt: Gemini 3 Pro Image 25, image_to_3d/ComfyUI 12, Lyria 9
+  - `AI_PROCESS.md` korrigiert:
+    - sieben → zehn Rollen
+    - Prüfmodell GPT-5 statt Gemini 2.5 Flash bzw. GPT-4o (404 seit N13)
+    - Tests auch auf GPU
+    - Umfang: 609 Commits, 75 Briefings, 148 Lead-Einträge, 72 Assets
+- **Entscheidung/Notiz:** Nach dem Tag `r1-abgabe` nur noch Doku; der Spielcode ist unverändert. Der Tag bleibt auf `bec96b4`, die Doku-Commits folgen auf main (Pages baut neu, Spiel identisch).
