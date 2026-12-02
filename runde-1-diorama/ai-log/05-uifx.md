@@ -521,3 +521,15 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** 076: Kerze nach Lead-Sichtprüfung nachschärfen.
 - **Ergebnis:** Bewertung der ersten Nachschärfung 4/7; die Spitze wird sichtbar geneigt, der blaue Mantel am Docht stärker getrennt und die Blendung der oberen Flamme reduziert.
 - **Belege:** runde-1-diorama/src/world/candleFlame.ts
+
+### 073 · 2026-12-02 01:46 CET · 076: GPU-Bild und Grenzen der Kerzenabnahme
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** openai-codex/gpt-6.2-sol; openai/gpt-5; Playwright
+- **Prompt/Auftrag:** Endstand auf Vulkan, Draw-Call-Budget und Cabin prüfen.
+- **Ergebnis:** 236 Draw Calls im ursprünglichen Hüttenbild, 235 vor dem Nachschliff, aktuell 237; 131 in der Nahaufnahme. Cabin Exit 0, GLSL und Build grün. Vulkan-Bilder vorhanden, Aufnahme-Suite Exit 1 wegen WebGL-Validierungsfehlern in mehreren Materialtypen. GPT-5: Realismus 3/10, Schönheit 7/10, Realismusziel nicht belegt.
+- **Belege:** _work/kerze/{vorher,final,nachschliff-final}; nachschliff-final/{gpu,cabin,run}.log
+
+> - Realism: 3/10. The flame is very stylized—symmetrical and static, with heavy uniform bloom, no visible wick or blue/white core, little gradient detail, and no flicker, smoke, or heat distortion.
+> - Beauty: 7/10. Warm color and glow create a cozy, pleasing look.
+>
+> If you want more realism: add a blue/white core at the base around a visible wick, animate flicker with noise-driven distortion, use a gradient from white→yellow→orange, soften and localize the bloom, add subtle smoke/heat shimmer, and let the light affect nearby surfaces with proper falloff.
