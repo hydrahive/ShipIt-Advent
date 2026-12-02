@@ -1139,3 +1139,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag 072b F2
 - **Ergebnis:** Dunkle Hülle allein gewann den visuellen Vergleich nicht. Fugenabschluss ohne Fog/Tonemapping, feste Tiefenschreibung; die gerundeten Schultern an den Wandfugen erhalten lokale Kontaktabdunklung im vorhandenen Vertex-Farbkanal. Kein neuer Batch.
 - **Belege:** _work/balkenspalten2/rueckwand-main-oben-dunkel-unten.png und fix2-build.log.
+
+### 165 · 2026-12-02 01:25 CET · Realismus: F2: NVIDIA-Gegenprobe und Suites
+- **Agent/Rolle:** schneekugel-realismus / World-Realismus
+- **Modell/Tool:** openai-codex/gpt-6.2-sol + lokale Werkzeuge
+- **Prompt/Auftrag:** Auftrag 072b F2
+- **Ergebnis:** NVIDIA RTX 5060 Ti Vulkan, sechs Stellen bei DPR 1/2 aufgenommen. Magenta-Durchsicht bei DPR 1 an der Rückwand 15→0, alle sechs final 0; Lehmhülle hatte ebenfalls 0, somit sind helle Kanten nicht mit Durchsicht gleichzusetzen. GPT-5 sieht die helleren Schlitze jetzt oben (main). Totale 229/236 Calls, cabin und e2e Exit 0. Port 18353 frei.
+- **Belege:** _work/balkenspalten2/{rueckwand-main-oben-dunkel-unten.png,bewertung-final.md,fugenmessung.txt,final-lauf.log,cabin.log,e2e.log}.
