@@ -2547,3 +2547,15 @@ Format und Regeln: `ai-log/README.md`.
   - **F2** (Timeout): GPU-Bilder main bzw. Lehmhülle vorhanden. Lead-Gegenprobe gestapelt (`_work/n33/fugen-main-oben-huelle-unten.png`), gpt-5: Die Lehmhülle zeigt „more obvious light leaking … bluish/white slits“ → N34 auf GPU bestätigt
     - Rest-Auftrag a3613f44: dunkle Hülle committen, GPU-Beleg
 - **Entscheidung/Notiz:** GPU-Bildbelege mit manualClock sind instabil (Kontextverlust). Für Bildfolgen nimmt der Lead Echtzeit-Aufnahmen.
+
+### 137 · 2026-12-02 01:28 CET · X1 Papierschiff online; Feinschliff an world
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** Rückmeldung 39dba7f8 (schneekugel-world)
+- **Ergebnis:**
+  - world `55291b5`: GPU-Belege (RTX 5060 Ti/Vulkan); Draw Calls vorher = nachher (Dorf 236, Kugel 220, Hütte 228)
+  - Lead-Gegenprobe gpt-5:
+    - Ausschnitt **9/10** („faceted, origami-style hull … small red triangular pennant … recognizable: Yes“)
+    - Dorf-Nahaufnahme **6/10** („a bit too bright/cool … hover slightly with no contact line … looks large“)
+  - Gemergt `0222081`; e2e und cabin grün (`_work/lead-tests/137-boot`), gepusht, Testseite neu
+  - Feinschliff 073b → world (88aae37b): Größe, Wasserkontakt, Albedo
+- **Entscheidung/Notiz:** Online trotz 6/10 im Dorf, weil der Kundenwunsch (Ship-It-Schiff erkennbar) mit 9/10 erfüllt ist und das Boot besser als das alte Schiffchen wirkt. Die Einbettung wird nachgeschliffen.
