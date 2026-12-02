@@ -2705,3 +2705,20 @@ Format und Regeln: `ai-log/README.md`.
 - **Agent/Rolle:** Projekt-Agent / Lead
 - **Ergebnis:** In STATUS.md stand „Stand 02.12. ~09:15“ (Medien) bzw. „~08:00“. Das waren Schätzungen des Leads, keine gemessenen Zeiten. Die Log-Einträge #144/#145 tragen die echten Zeiten (02:43 bzw. 03:11). STATUS auf 03:11 korrigiert.
 - **Entscheidung/Notiz:** Zeiten nur noch aus `date` übernehmen. Bis zum Inhaltsstopp (13:00) bleiben ca. 5,5 h.
+
+### 147 · 2026-12-02 07:45 CET · Freigabe durch den Auftraggeber (N37): Freeze und Abgabe vorgezogen
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Prompt/Auftrag:** N37 „schaut alles sehr gut aus, ich wende wir sind fertig“
+- **Ergebnis:**
+  - Abschluss-Sammellauf `_work/lead-tests/147-abgabe` auf main 0a64917, alle ✅ **im ersten Durchgang**: cabin, e2e, npc, gameplay-m2, sleigh, fx, audio-ingame, touch, start-texturen (GPU)
+  - Build grün (GLSL-Check 111 Dateien); dist 11 245 270 Byte; mit Medien 23,45 MB
+  - Wettbewerbsvorgabe nachgelesen (`docs/wettbewerb-aufgabe1.png`, gpt-5): Pflicht sind „1) Ergebnis: Bild, Video, Datei oder Link · 2) KI-Nachweis: Chat-Link oder Screenshot“, Abgabe Mi 02.12. 23:59. Keine Trailerlänge vorgegeben.
+  - Korrekturen:
+    - `media/POST.md`: „sieben“ → „zehn Spezialisten“ (list_specialists: 10), Marshmallows erwähnt
+    - `README.md`: Almhütte mit allen Klickzielen, Einflug 4,5 s, Touch
+  - `CHANGELOG.md`: Eintrag `[r1-abgabe]`; `GESPRAECH.md`: N36, N37
+  - Tags `r1-freeze` und `r1-abgabe`; Release-Zip `_work/release/r1-2026-12-02.zip`
+- **Entscheidung/Notiz:**
+  - Freeze (20:00) und Abgabe (23:59) auf Wunsch des Auftraggebers vorgezogen. Die geplante Endabnahme durch `schneekugel-endabnahme` entfällt; ersetzt durch Sammellauf, Checkliste 07 und die laufende Nutzerprüfung.
+  - **Abweichung von ZIEL L3:** Trailer 25 s statt 60–90 s. Nicht vom Wettbewerb gefordert; der Auftraggeber hat den Stand freigegeben.
+  - Den Discord-Post schickt der Auftraggeber selbst (Text in `media/POST.md`, KI-Nachweis-Screenshots in `docs/ki-nachweis/`).

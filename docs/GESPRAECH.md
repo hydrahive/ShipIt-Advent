@@ -350,3 +350,15 @@ In einzelne Punkte aufgeteilt (Stand in `runde-1-diorama/docs/STATUS.md`, Abschn
 
 ### A35 · Lead-Agent
 - Text wörtlich gesichert (`_work/n33/wunschzettel-text.txt`, 434 Zeichen). Er wird beim Merge von X3 (`r1/fx/schriftrolle`, Platzhalter in `src/config/wunschzettel.ts`) eingesetzt, sobald fx fertig ist; Layout-Prüfung mit dem echten Text auf Desktop und Handy hochkant.
+
+## N36 · 2026-12-02 ~07:20 CET · Auftraggeber
+> guten morgen
+
+### A36 · Lead-Agent
+- Stand: N33 komplett online, Medien neu, alle Suiten grün; geschätzte Uhrzeiten in STATUS korrigiert (Lead #146).
+
+## N37 · 2026-12-02 ~07:25 CET · Auftraggeber
+> schaut alles sehr gut aus, ich wende wir sind fertig
+
+### A37 · Lead-Agent
+- Als Freigabe gewertet: Freeze und Abgabe vorgezogen (Lead #147). Abschluss-Sammellauf, README, POST (zehn statt sieben Spezialisten), CHANGELOG, Tags `r1-freeze` und `r1-abgabe`, Release-Zip, Pages-Prüfung.

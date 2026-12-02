@@ -1,19 +1,21 @@
 # ❄ Die Schneekugel
 
 Unser Beitrag zu **Runde 1 („Diorama“, Thema Weihnachten)** von *Ship It Adventure*.
-Auf einem Schreibtisch im Kerzenlicht steht eine Schneekugel. Man schüttelt sie und fliegt dann ohne Ladebildschirm
+In einer Almhütte steht auf dem Schreibtisch im Kerzenlicht eine Schneekugel. Man schüttelt sie und fliegt dann ohne Ladebildschirm
 durch das Glas in das Dorf darin. Dort spielt man den Nikolaus: Geschenke verteilen, mit den Leuten reden,
 Schlitten fliegen und am Ende das Fest erleben.
 
 **Spielen:** https://hydrahive.github.io/ShipIt-Advent/runde-1/
-(Chrome, Edge oder Firefox am Desktop, Ton an. Die Musik startet erst nach dem ersten Klick.)
+(Chrome, Edge oder Firefox am Desktop, Ton an. Die Musik startet erst nach dem ersten Klick. Auf Handy und Tablet mit Touch-Steuerung.)
 
 Das ganze Spiel haben KI-Agenten gebaut. Wie das ablief, steht in [`AI_PROCESS.md`](AI_PROCESS.md).
 Die Logs je Rolle liegen in [`ai-log/`](ai-log/).
 
 ## Ablauf
-1. **Schreibtisch:** Kamera mit der Maus drehen, **Schütteln** klicken, Schnee wirbelt in der Flüssigkeit.
-2. **Einflug:** etwa 3,5 s durch das Glas, mit Lichtblitz, ohne Ladebildschirm.
+1. **Almhütte:** Vom Schreibtisch aus mit der Maus umschauen. Anklicken lässt sich: Kamin (an/aus), Kerze (auspusten/anzünden),
+   Lampe, Fenster (hinauslehnen), **Kakaotasse** (Marshmallow anstupsen), **Wunschzettel** (Schriftrolle mit Weihnachtsgruß)
+   und die **Schneekugel** (schütteln, erneut klicken zum Hineinfliegen).
+2. **Einflug:** etwa 4,5 s durch das Glas, mit Linse und Lichtblitz, ohne Ladebildschirm.
 3. **Dorf:** Der Elf-Vorarbeiter gibt die Quest „5 Geschenke verteilen“. Dazu Nebenquests:
    - Karottennase für den Schneemann
    - Zimt für die Bäckerin

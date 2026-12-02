@@ -1,6 +1,6 @@
 # Status „Die Schneekugel“
 
-Stand: 2026-12-02 00:15 CET · Phase: **R2-LOOK online** (Freigabe Auftraggeber N32; alle Phasen-Flags an, Touch automatisch)
+Stand: 2026-12-02 07:50 CET · Phase: **Abgabe** (vom Auftraggeber freigegeben, N37; Tag `r1-abgabe`)
 
 | Meilenstein | Termin | Status |
 |---|---|---|
