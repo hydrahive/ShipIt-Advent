@@ -2784,3 +2784,18 @@ Format und Regeln: `ai-log/README.md`.
   - #861/#865: nicht testbar ohne langen Auftrag; Ablauf 05 beschreibt `resume_token` und den 80-%-Hinweis
   - RETRO-R1: Tabelle „Umsetzung in HydraHive“; Ablauf 03: Verbrauch aus dem Werkzeug, alte Kostenscreenshots wegen #864 ungültig
 - **Entscheidung/Notiz:** Die Kostenfrage für R1 beantworte ich, sobald das Verbrauchswerkzeug für den Agenten freigegeben ist.
+
+### 153 · 2026-12-02 14:46 CET · N42: Verbrauch und Kosten aus usage_report
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - `usage_report` 7d (installationsweit): 1 285,71 USD, 8 454 Aufrufe, 69,7 % Cache. Top-Sessions:
+    - Lead-Session `01a22ec0-ceb6…` 520,81 USD
+    - „till's Buddy“ 291,11 bzw. 162,29 USD (nicht Projekt)
+  - `usage_report` session (Lead): Ausgabe 1 625 088, Cache-Lesungen 593 339 793 (95,3 %), Eingabe 3 716
+  - `usage_report` today: nur die Lead-Session mit Kosten (58,99 USD, claude-opus-5-5) → Lead-Modell = Claude Opus 5.5
+  - gpt-6.2-sol: 2 628 Aufrufe (7d), 746 Mio. Eingabe, 1,07 Mio. Ausgabe, `cost_usd: null`
+  - Einzelne Spezialisten-Sessions sind nicht abfragbar: Die Report-IDs sind keine Session-IDs („Session nicht gefunden“).
+  - Eingetragen: `AI_PROCESS.md` (Tabelle Verbrauch), `docs/RETRO-R1.md`
+- **Entscheidung/Notiz:**
+  - Nur belegte Zahlen. Projektanteile, die nicht eindeutig zuzuordnen sind (Sonnet 25 USD), sind als „nicht sicher nur dieses Projekt“ markiert.
+  - Für Runde 2: Lead in neuer Session starten (Kostentreiber Kontext).

@@ -29,3 +29,15 @@ Code: Three.js, TypeScript und Vite. Getestet wird mit Playwright in Headless-Ch
 - Offene Ziele bleiben offen. Der Fotorealismus erreicht in der Bildanalyse je nach Modell und Ansicht etwa 4–7 von 10, nicht überall die angestrebten 7. Das ist in `docs/STATUS.md` so vermerkt.
 
 **Umfang bis zur Abgabe.** 609 Commits, 75 wörtlich abgelegte Briefings (`ai-log/prompts/`), 148 Einträge im Lead-Log (`ai-log/00-lead.md`), 72 registrierte Assets mit Prüfsumme (`CREDITS.md`). Jede Nutzermeldung steht wörtlich im Gesprächsprotokoll (`../docs/GESPRAECH.md`), auch die Fehler des Leads und ihre Korrekturen.
+
+**Verbrauch (HydraHive `usage_report`, abgefragt am 02.12.2026 14:45 CET, nach Fix #864).**
+
+| Teil | Modell | Aufrufe | Tokens | Kosten |
+|---|---|---|---|---|
+| Lead (diese Projekt-Session) | Claude Opus 5.5 | – | 1,63 Mio. Ausgabe, 593 Mio. aus dem Cache gelesen (95,3 % Cache-Treffer), 3 716 ungecachte Eingabe | **520,81 USD** |
+| Sechs Umsetzungs-Spezialisten | openai-codex/gpt-6.2-sol | 2 628 | 746 Mio. Eingabe, 1,07 Mio. Ausgabe | im System **ohne Preis** (kein Wert hinterlegt) |
+| Recherche-Spezialisten | Claude Sonnet 5 | 755 | 0,63 Mio. Ausgabe | 25,00 USD (7 Tage, nicht sicher nur dieses Projekt) |
+| Bilder, Musik, Bildanalyse | Gemini 3 Pro Image, Lyria, GPT-5 über OpenRouter | – | – | nicht im Bericht, siehe OpenRouter-Konto |
+| Bild→3D | lokales ComfyUI | – | – | keine API-Kosten |
+
+Mit Abstand der größte Kostenposten ist der Lead. Er hält den ganzen Projektverlauf im Kontext und liest ihn bei jedem Schritt erneut, fast vollständig aus dem Zwischenspeicher. Die Spezialisten verarbeiten mehr Tokens, sind aber ohne Preis erfasst.

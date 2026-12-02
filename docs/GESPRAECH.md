@@ -408,3 +408,9 @@ In einzelne Punkte aufgeteilt (Stand in `runde-1-diorama/docs/STATUS.md`, Abschn
 ### A41 · Lead-Agent
 - Geprüft: #859 (analyze_image ohne Modellangabe funktioniert), #866 (Zeitstempel = `date`). #861/#865 greifen beim nächsten langen Auftrag. #862: Werkzeug für den Lead noch nicht sichtbar.
 - Abläufe 02, 03, 05 und RETRO-R1 auf die Neuerungen angepasst (Lead #152).
+
+## N42 · 2026-12-02 14:45 CET · Auftraggeber
+> verbrauch sollte nun auch gehen
+
+### A42 · Lead-Agent
+- `usage_report` verfügbar. Lead-Session 520,81 USD (Claude Opus 5.5, 95,3 % Cache), GPT-Spezialisten ohne Preis im System, Medienmodelle nicht erfasst. Eingetragen in `AI_PROCESS.md` und `docs/RETRO-R1.md` (Lead #153).

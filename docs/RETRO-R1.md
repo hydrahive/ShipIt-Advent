@@ -59,12 +59,20 @@ Stand: 02.12.2026, nach der Veröffentlichung. Grundlage sind die Zahlen aus `ru
 |---|---|---|---|
 | 4. `analyze_image` mit aktueller Modellliste | #859 | 17439f90 | ✅ geprüft: Aufruf ohne Modellangabe liefert Ergebnis (vorher Standard gemini-2.5-flash → 404) |
 | 5. Zwischenstand bei Timeout, Auftrag fortsetzbar | #861 | f04e7ef4 | ⏳ greift beim nächsten Timeout (`resume_token` in `ask_agent` vorhanden) |
-| 1. Werkzeug für Verbrauch und Kosten | #862 | 32f30ddb | ⚠️ für den Projekt-Agenten noch nicht sichtbar (`find_tools` findet es nicht) → Freigabe für den Agenten prüfen |
+| 1. Werkzeug für Verbrauch und Kosten | #862 | 32f30ddb | ✅ seit 14:45 als `usage_report` verfügbar; Zahlen in `runde-1-diorama/AI_PROCESS.md` |
 | Nebenfund: Kostenanzeige an zwei Stellen 10× zu niedrig | #864 | 21a99223 | – (Oberfläche) |
 | 5. Hinweis bei 80 % der Frist | #865 | 23b89f3d | ⏳ greift beim nächsten langen Auftrag |
 | 8. Uhrzeit pro Nachricht, Prompt-Cache bleibt | #866 | 4e600f0c | ✅ Nachricht trägt „[Zeit: 2026-12-02 14:44 CET]“, deckungsgleich mit `date` |
 
 Offen aus der Wunschliste: 2. GPU-Browserdienst, 3. Bildvergleich-Werkzeug, 6. Testsperre als Plattformdienst, 7. Dateireservierung, 9. echte Geräte.
+
+## Verbrauch Runde 1 (usage_report, 02.12. 14:45)
+- Lead-Session (Claude Opus 5.5): **520,81 USD**; 1,63 Mio. Ausgabe-Tokens; 593 Mio. Cache-Lesungen (95,3 % Treffer); davon heute 58,99 USD.
+- GPT-Spezialisten (gpt-6.2-sol): 2 628 Aufrufe, 746 Mio. Eingabe- und 1,07 Mio. Ausgabe-Tokens. Im System ohne Preis.
+- Claude Sonnet 5 (Recherche): 25,00 USD in 7 Tagen.
+- Medienmodelle (OpenRouter) sind nicht im Bericht.
+- **Folgerung:** Der Lead-Kontext ist der Kostentreiber. Bestätigt die Regel „Lead-Kontext entlasten“: Prüfläufe, GPU-Aufnahmen und Bildbewertung an Spezialisten geben; den Lead für Runde 2 in einer **neuen Session** starten, mit `RETRO-R1.md` und den Abläufen als Übergabe statt des alten Verlaufs.
+- Offene Frage an HydraHive: Abfrage je Spezialisten-Session bzw. je Projekt (bisher nur Gesamt und aktuelle Session) und Preis für gpt-6.2-sol.
 
 ## Neue Regeln (ab Runde 2, übernommen am 02.12. in `docs/workflows/01, 02, 04, 05, 06, 08`)
 - **R-GPU:** Sichtbare Änderungen werden nur mit Bildern von echter GPU abgenommen, aufgenommen mit `tests/tools/gpu-page.mjs`. SwiftShader nur für Logik.
