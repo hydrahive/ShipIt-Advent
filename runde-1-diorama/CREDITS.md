@@ -14,12 +14,16 @@ Automatisch erzeugt aus `ai-log/assets.jsonl` (`scripts/credits.py`). Jede Datei
 |---|---|---|---|---|
 | `media/screenshot-1-schreibtisch.png` | Playwright / Chromium / In-Game WebGL | eigene Erzeugung aus Spielinhalten | Eigenes Rendering (Medienpaket 043) | `5c5c99ec3971` |
 | `media/screenshot-1-schreibtisch.png` | Playwright / Chromium Vulkan + FFmpeg / In-Game WebGL; Trailer-Musik Lyria | Eigene Aufnahme registrierter Spielinhalte; Musik und Logo siehe jeweilige Credits | Eigenes Rendering (Medienpaket 078, Spielstand bff5c66) | `872c20c53a52` |
+| `media/screenshot-1-schreibtisch.png` | Playwright / Chromium Vulkan + FFmpeg (tests/tools/media-capture.mjs --dauer 25) / In-Game WebGL; Trailer-Musik Lyria | Eigene Aufnahme registrierter Spielinhalte; Musik und Logo siehe jeweilige Credits | Eigenes Rendering (Medienpaket 145, Spielstand f42ec96) | `aa5ccd42e97d` |
 | `media/screenshot-2-dorf.png` | Playwright / Chromium / In-Game WebGL | eigene Erzeugung aus Spielinhalten | Eigenes Rendering (Medienpaket 043) | `ba866f67b9c9` |
 | `media/screenshot-2-dorf.png` | Playwright / Chromium Vulkan + FFmpeg / In-Game WebGL; Trailer-Musik Lyria | Eigene Aufnahme registrierter Spielinhalte; Musik und Logo siehe jeweilige Credits | Eigenes Rendering (Medienpaket 078, Spielstand bff5c66) | `46fcd9fa4b68` |
+| `media/screenshot-2-dorf.png` | Playwright / Chromium Vulkan + FFmpeg (tests/tools/media-capture.mjs --dauer 25) / In-Game WebGL; Trailer-Musik Lyria | Eigene Aufnahme registrierter Spielinhalte; Musik und Logo siehe jeweilige Credits | Eigenes Rendering (Medienpaket 145, Spielstand f42ec96) | `83658084a37b` |
 | `media/screenshot-3-finale.png` | Playwright / Chromium / In-Game WebGL | eigene Erzeugung aus Spielinhalten | Eigenes Rendering (Medienpaket 043) | `defa94bc22d5` |
 | `media/screenshot-3-finale.png` | Playwright / Chromium Vulkan + FFmpeg / In-Game WebGL; Trailer-Musik Lyria | Eigene Aufnahme registrierter Spielinhalte; Musik und Logo siehe jeweilige Credits | Eigenes Rendering (Medienpaket 078, Spielstand bff5c66) | `08bc99e119ef` |
+| `media/screenshot-3-finale.png` | Playwright / Chromium Vulkan + FFmpeg (tests/tools/media-capture.mjs --dauer 25) / In-Game WebGL; Trailer-Musik Lyria | Eigene Aufnahme registrierter Spielinhalte; Musik und Logo siehe jeweilige Credits | Eigenes Rendering (Medienpaket 145, Spielstand f42ec96) | `c5be47609a30` |
 | `media/trailer.mp4` | Playwright / Chromium + FFmpeg / In-Game WebGL; Musik Lyria | eigene Erzeugung aus Spielinhalten und registrierten Musikspuren | Eigenes Rendering (Medienpaket 043) | `5c1522ab7682` |
 | `media/trailer.mp4` | Playwright / Chromium Vulkan + FFmpeg / In-Game WebGL; Trailer-Musik Lyria | Eigene Aufnahme registrierter Spielinhalte; Musik und Logo siehe jeweilige Credits | Eigenes Rendering (Medienpaket 078, Spielstand bff5c66) | `0282758977f1` |
+| `media/trailer.mp4` | Playwright / Chromium Vulkan + FFmpeg (tests/tools/media-capture.mjs --dauer 25) / In-Game WebGL; Trailer-Musik Lyria | Eigene Aufnahme registrierter Spielinhalte; Musik und Logo siehe jeweilige Credits | Eigenes Rendering (Medienpaket 145, Spielstand f42ec96) | `48c82f467259` |
 
 ## Great Vibes, The Great Vibes Pro Project Authors, https://github.com/googlefonts/great-vibes
 

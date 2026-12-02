@@ -1,6 +1,6 @@
 # Die Schneekugel – Medienpaket R2-LOOK
 
-Die Tools rendern 20–30 Sekunden und drei saubere PNGs bei 1920×1080. Das Wettbewerbsset wurde vom fertigen Spielstand `bff5c66` mit Standardflags in NVIDIA/ANGLE-Vulkan aufgenommen.
+Die Tools rendern 20–30 Sekunden und drei saubere PNGs bei 1920×1080. Das Wettbewerbsset wurde vom fertigen Spielstand `f42ec96` mit Standardflags in NVIDIA/ANGLE-Vulkan aufgenommen.
 
 ```sh
 npm run build
