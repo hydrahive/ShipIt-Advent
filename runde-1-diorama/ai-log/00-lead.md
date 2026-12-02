@@ -2722,3 +2722,13 @@ Format und Regeln: `ai-log/README.md`.
   - Freeze (20:00) und Abgabe (23:59) auf Wunsch des Auftraggebers vorgezogen. Die geplante Endabnahme durch `schneekugel-endabnahme` entfällt; ersetzt durch Sammellauf, Checkliste 07 und die laufende Nutzerprüfung.
   - **Abweichung von ZIEL L3:** Trailer 25 s statt 60–90 s. Nicht vom Wettbewerb gefordert; der Auftraggeber hat den Stand freigegeben.
   - Den Discord-Post schickt der Auftraggeber selbst (Text in `media/POST.md`, KI-Nachweis-Screenshots in `docs/ki-nachweis/`).
+
+### 148 · 2026-12-02 07:47 CET · Abgabe veröffentlicht und geprüft
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:**
+  - Tags `r1-freeze` und `r1-abgabe` (annotiert) auf `bec96b4`, gepusht
+  - Pages-Lauf 46827182068 erfolgreich. Die Live-Seite https://hydrahive.github.io/ShipIt-Advent/runde-1/ liefert `index-DFxfxUMv.js`, identisch mit dem lokalen Abgabe-Build (fetch_url, HTTP 200).
+  - Release-Zip `_work/release/r1-2026-12-02.zip` (10 345 821 Byte, Ordner `schneekugel/`)
+  - Testseite auf `bec96b4`
+  - Worktrees aufgeräumt; gemergte Branches gelöscht. `r1/realismus/huette-fenster-baum` und `r1/world/papierschiff2` bleiben als Nachweis verworfener Varianten.
+- **Entscheidung/Notiz:** Den Discord-Post sendet der Auftraggeber (Lead hat keinen Discord-Zugang).
