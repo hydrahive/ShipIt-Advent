@@ -414,3 +414,10 @@ In einzelne Punkte aufgeteilt (Stand in `runde-1-diorama/docs/STATUS.md`, Abschn
 
 ### A42 · Lead-Agent
 - `usage_report` verfügbar. Lead-Session 520,81 USD (Claude Opus 5.5, 95,3 % Cache), GPT-Spezialisten ohne Preis im System, Medienmodelle nicht erfasst. Eingetragen in `AI_PROCESS.md` und `docs/RETRO-R1.md` (Lead #153).
+
+## N43 · 2026-12-06 18:23 CET · Auftraggeber
+> [Bild: 2_minigame.png — Fahrplan Ship It Adventure, Runde 2 „Minigame · Thema Nikolaus“, Abgabe Mi 09.12. 23:59]
+> nachste aufgabe, schon mal zur info
+
+### A43 · Lead-Agent
+- Ordner `runde-2-minigame/` mit `scripts/neue-runde.sh` angelegt, Auftrag wörtlich samt Bild und sha256 in `docs/AUFTRAG.md` abgelegt (Lead #154). Noch keine Umsetzung, erst die Ideenauswahl.

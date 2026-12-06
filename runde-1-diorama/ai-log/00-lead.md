@@ -2799,3 +2799,11 @@ Format und Regeln: `ai-log/README.md`.
 - **Entscheidung/Notiz:**
   - Nur belegte Zahlen. Projektanteile, die nicht eindeutig zuzuordnen sind (Sonnet 25 USD), sind als „nicht sicher nur dieses Projekt“ markiert.
   - Für Runde 2: Lead in neuer Session starten (Kostentreiber Kontext).
+
+### 154 · 2026-12-06 18:24 CET · N43: Auftrag Runde 2 „Minigame · Nikolaus“ eingegangen
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Ergebnis:** `runde-2-minigame/` angelegt; `docs/AUFTRAG.md` (Transkript plus Bild `auftrag-2_minigame.png`, sha256 15571e50cd8c165235c1c35eea1c3358ed8bb998f216468b8fb9da9226e7f902)
+- **Entscheidung/Notiz:**
+  - Abgabe Mi 09.12. 23:59; „schnellste passende Abgabe“ +1 Punkt
+  - Neu gegenüber R1: kurz, handytauglich, Wiederspielwert
+  - Umsetzung erst nach Ideenwahl durch den Auftraggeber
