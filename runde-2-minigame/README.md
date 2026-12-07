@@ -18,7 +18,7 @@ Unser Beitrag zu Runde 2 („Minigame“, Thema Nikolaus) von *Ship It Adventure
 
 | Päckchen | Spiel und Bedienung | Bestwert |
 |---|---|---|
-| Rot | **Nikolaus-Schiebepuzzle:** Schiebe im 3×3-Feld ein Teil neben der Lücke per Klick, Tipp oder Wisch hinein. Das vollständige Bild löst eine kleine Nikolaus-Animation aus; „Nächstes Bild“ wechselt das Motiv. | Bestzeit und Zugrekord je Motiv |
+| Rot | **Nikolaus-Schiebepuzzle:** Schiebe im 3×3-Feld ein Teil neben der Lücke per Klick, Tipp oder Wisch hinein. Das vollständige Bild löst eine kleine Nikolaus-Animation aus; „Nächstes Bild“ wechselt zwischen den vier Nikolaus- und Wintermotiven. | Bestzeit und Zugrekord je Motiv |
 | Grün | **Nikolaus-Memory:** Decke zwei Karten per Klick oder Tipp auf. Finde alle acht Weihnachtspaare mit möglichst wenigen Zügen. | Wenigste Züge |
 | Blau | **Kerzen-Melodie (Lichter-Simon):** Starte und tippe die Kerzen in der vorgespielten Reihenfolge an. Pro Runde kommt ein zufälliger Ton hinzu; unter den ersten vier Tönen kommt jede Kerze einmal vor, danach sind Wiederholungen möglich. | Längste richtig wiederholte Folge; Stern und Bestwert ab drei Tönen |
 | Gold | **Geschenke fangen:** Bewege den Sack mit Maus oder Finger, fange Nikolaus’ Geschenke und weiche der Kohle aus. | Gefangene Geschenke; Stern und Bestwert ab fünf |
@@ -48,11 +48,12 @@ Auch ohne Eingabe flackern die Kerzen, fällt Schnee, bewegt sich die schlafende
 
 - **Maus:** Über ein Päckchen fahren, um es hervorzuheben; klicken zum Öffnen. Mausbewegungen ändern leicht den Blickwinkel.
 - **Touch:** Titelkarte und Päckchen antippen, in den Spielen tippen oder wischen. Päckchen und mehrere Raumziele geben nach etwa acht Sekunden ohne Eingabe einen kurzen Hinweis-Puls. Auf Geräten mit Bewegungssensor ist leichtes Kippen möglich, sofern der Browser es erlaubt.
-- **Zurück in die Stube:** ✕ im Panel, **Esc** oder im Panel nach unten wischen. Der Stumm-Schalter bleibt auch beim Spielen erreichbar.
+- **Tastatur:** Die Titelkarte lässt sich mit **Enter** schließen; in Panels erreichst du Schaltflächen mit **Tab**.
+- **Zurück in die Stube:** ✕ im Panel, **Esc** oder im Panel außerhalb der Spielbedienelemente nach unten wischen. Der Stumm-Schalter bleibt auch beim Spielen erreichbar.
 
 ## Qualitätsstufen
 
-**Niedrig**, **Mittel** und **Hoch** ändern die maximale Pixelratio, Schattenauflösung, Partikelmenge und Nachbearbeitung. Niedrig behält Schatten, reduziert aber die Auflösung und spart Effekte. Auf Handys, Tablets mit grobem Zeiger und kleinen Fenstern startet das Spiel automatisch auf Niedrig, sonst auf Hoch. Über den Qualitätsknopf wechseln oder beim Start `?q=low`, `?q=medium` oder `?q=high` an die URL hängen.
+**Niedrig**, **Mittel** und **Hoch** ändern die maximale Pixelratio, Schattenauflösung, Partikelmenge und Nachbearbeitung. Niedrig behält Schatten, reduziert aber die Auflösung und spart Effekte. Ohne gespeicherte Wahl startet das Spiel bei Touch oder in kleinen Fenstern auf Niedrig, sonst auf Hoch. Der Qualitätsknopf speichert die Wahl; `?q=low`, `?q=medium` oder `?q=high` in der URL hat Vorrang.
 
 ## Gerätematrix
 
