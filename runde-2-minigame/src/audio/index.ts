@@ -89,12 +89,12 @@ export function createAudio(): RoomAudio {
   }
 
   function sfx(name: SfxName | RoomSfxName, opts?: Parameters<Audio['sfx']>[1]) {
-  // Vor dem Nutzerklick keine verspätete Warteschlange für Transienten.
-  if (!graph || !context || context.state !== 'running' || muted) return;
-  const t = context.currentTime;
-  if (t - (lastEffect.get(name) ?? -Infinity) < 0.055) return;
-  lastEffect.set(name, t);
-  playEffect(graph.synth, graph.sfx, name, t + 0.008, opts);
+    // Vor dem Nutzerklick keine verspätete Warteschlange für Transienten.
+    if (!graph || !context || context.state !== 'running' || muted) return;
+    const t = context.currentTime;
+    if (t - (lastEffect.get(name) ?? -Infinity) < 0.055) return;
+    lastEffect.set(name, t);
+    playEffect(graph.synth, graph.sfx, name, t + 0.008, opts);
   }
 
   return {

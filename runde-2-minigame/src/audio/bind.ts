@@ -1,5 +1,56 @@
-// Audio-Verdrahtung (Besitz: r2/audio). Lead-Stub mit Vertrag.
-// bindAudio(ctx) hört auf ctx.events (present:*, game:win, room:tap, state:change, music:toggle) und steuert ctx.audio.
 import type { Ctx } from '../core/types';
+import { mountSoundToggle } from '../ui/sound-toggle';
+import type { RoomSfxName } from './sfx';
+import { unit } from './synth';
 
-export function bindAudio(_ctx: Ctx): void {}
+// Eigene Raumklänge, ohne den gemeinsamen SfxName-Vertrag der Spiele zu erweitern.
+function playRoomDetail(audio: Ctx['audio'], name: RoomSfxName) {
+  if ('roomSfx' in audio && typeof audio.roomSfx === 'function') audio.roomSfx(name);
+  else audio.sfx('click');
+}
+
+export function bindAudio(ctx: Ctx): void {
+  const { audio, events } = ctx;
+  events.on('music:toggle', ({ muted }) => audio.setMuted(muted));
+  mountSoundToggle(ctx);
+  audio.music('livingroom');
+  audio.ambience('fire', .52);
+
+  events.on('present:open', () => {
+    audio.sfx('whoosh', { volume: .42 });
+    // Schleife öffnet sich ab 265 ms (Transition). Dieselbe Frame-Zeit wie die Animation.
+    let elapsed = 0;
+    const stop = ctx.onFrame(dt => {
+      if (ctx.state.current !== 'opening') { stop(); return; }
+      elapsed += dt;
+      if (elapsed < .265) return;
+      stop();
+      audio.sfx('chime', { volume: .42 });
+    });
+  });
+  events.on('present:opened', () => audio.setLowpass(1));
+  events.on('present:closed', () => audio.setLowpass(0));
+  events.on('game:win', () => audio.sfx('star', { volume: .78 }));
+
+  events.on('room:tap', ({ id }) => {
+    const [target, detail] = id.split(':', 2);
+    switch (target) {
+      case 'window': audio.sfx('sleighbells', { volume: .55 }); break;
+      case 'candle':
+        if (detail === 'out' || detail === 'on') {
+          playRoomDetail(audio, detail === 'out' ? 'candleOut' : 'candleOn');
+        } else audio.sfx('click');
+        break;
+      case 'ornament': {
+        const value = Number(detail);
+        const pitch = .78 * 1.65 ** (Number.isFinite(value) ? unit(value) : .5);
+        audio.sfx('glass', { pitch, volume: .57 });
+        break;
+      }
+      case 'fireplace': audio.sfx('fire', { volume: .73 }); break;
+      case 'boot': audio.sfx('pop', { pitch: .52, volume: .6 }); break;
+      case 'cat': playRoomDetail(audio, detail === 'look' ? 'catLook' : 'catPurr'); break;
+      default: audio.sfx('click');
+    }
+  });
+}
