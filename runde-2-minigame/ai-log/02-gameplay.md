@@ -50,3 +50,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/011-gameplay-memory.md
 - **Ergebnis:** 4×4-Deck mit eigenen Inline-SVGs, Kartenflip, Zählern und Spiel-Neustart. CC0-Websuche (Grab3D, Kenney, Quaternius, Poly Pizza) ohne passendes einheitliches Kartenset; keine externen Assets verwendet.
 - **Belege:** src/games/memory/{index.ts,memory.css,motifs.ts}; Browserbelege folgen.
+
+### 008 · 2026-12-07 12:56 CET · Memory-Tests für Touch und GPU
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/011-gameplay-memory.md
+- **Ergebnis:** Tests für echte Paare und Fehlversuche, Zugzählung, Debug und echten Sieg, Neustart, gespeicherten Bestwert und Panelgrenzen. GPU-Modus unterstützt offene und gelöste Bilder.
+- **Belege:** tests/memory.mjs; Laufbelege folgen.
