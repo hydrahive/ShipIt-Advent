@@ -22,7 +22,7 @@ export function createBreath(ctx: Ctx, world: World): void {
       const side = Math.abs(u - .5) * 2;
       const wisps = Math.sin(17 * u + 8 * v) * Math.sin(19 * v - 4 * u) * .17
         + Math.sin(41 * v + 31 * u) * .045;
-      const rim = .15 + .85 * Math.pow(v, 1.28) + .19 * side ** 3;
+      const rim = .19 + .81 * Math.pow(v, 1.28) + .19 * side ** 3;
       const grain = .93 + .07 * Math.sin(313 * u + 151 * v) * Math.sin(73 * u - 227 * v);
       fog[i] = Math.round(255 * rim * (.76 + wisps * .75) * grain);
       image.data.set([255, 255, 255, fog[i]], 4 * i);

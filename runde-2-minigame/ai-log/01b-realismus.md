@@ -180,3 +180,10 @@
 - **Prompt/Auftrag:** 030-realismus-hauch-sterne.md: drei Sterne im Handy-Vollbild, Desktop bleibt unverändert.
 - **Ergebnis:** Hochformat: etwas höher und weiter vorn, größer, stärker emissiv, mit weichem Sprite-Halo; keine echten Lichter.
 - **Belege:** GPU- und Logiknachweise folgen.
+
+### 023 · 2026-12-07 15:36 CET · Hauch: Herz auf freier Scheibe (Versuch 2)
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** OpenAI (exakte Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** 030-realismus-hauch-sterne.md: Herz vollständig per Touch zeichnen, Gesamtbild.
+- **Ergebnis:** V1 Desktop 3/3 Herz (9,9,9), Handy nur 1/3 Herz (zweimal Smiley), Median 7: Spitze hinter Stiefel bzw. am Bildrand. V2 nutzt die freie obere linke Scheibe und hebt dort den Grundhauch minimal an.
+- **Belege:** V1: _work/qa/r2-hauch-sterne/v1/{desktop,handy}-herz.png; V2 folgt.

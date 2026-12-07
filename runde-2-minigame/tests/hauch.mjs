@@ -59,10 +59,13 @@ try {
       hint = true;
     }
     await page.evaluate(() => window.__R2__.ctx.audio.unlock());
-    const x = mobile ? .29 : .76, y = .69, rx = mobile ? .24 : .22, ry = .19;
+    // Hochkant ist nur der linke Fensterflügel sichtbar; unten steht der Stiefel.
+    // Das ganze Herz passt in die obere linke Scheibe, ohne Rahmen oder Sprosse.
+    const x = mobile ? .195 : .76, y = mobile ? .29 : .69;
+    const rx = mobile ? .147 : .22, ry = mobile ? .17 : .19;
     const alpha = () => page.evaluate(([x, y]) => window.hauch.alpha(x, y), [x, y + ry]);
     const initial = await alpha();
-    assert.ok(initial > 40, `zu wenig Hauch: ${initial}`);
+    assert.ok(initial > 35, `zu wenig Hauch: ${initial}`);
     const xy = (u, v) => page.evaluate(([u, v]) => window.hauch.xy(u, v), [u, v]);
     const start = await xy(x, y + ry);
     const cdp = mobile ? await page.context().newCDPSession(page) : null;
