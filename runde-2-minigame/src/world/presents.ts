@@ -141,8 +141,32 @@ export function createPresent(id: GameId, spec: Spec, tagPrint = senderTag()): P
   }), gold);
   star.name = 'stern'; star.position.set(0, h + w * .46, d * .60);
   star.visible = false; star.raycast = () => {}; root.add(star);
+
+  // Weicher Bernsteinschein (kein Licht). Das dunkle Gold am inneren Rand
+  // trennt die Spitzen vom kleinteiligen Geäst und von hellen Schleifen.
+  const glow = document.createElement('canvas'); glow.width = glow.height = 64;
+  const g = glow.getContext('2d')!;
+  const gradient = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gradient.addColorStop(0, 'rgba(80,38,10,.88)');
+  gradient.addColorStop(.58, 'rgba(57,24,7,.90)');
+  gradient.addColorStop(.77, 'rgba(168,89,29,.42)');
+  gradient.addColorStop(1, 'rgba(215,131,39,0)');
+  g.fillStyle = gradient; g.fillRect(0, 0, 64, 64);
+  const glowTexture = new THREE.CanvasTexture(glow);
+  glowTexture.colorSpace = THREE.SRGBColorSpace;
+  const starGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture, depthWrite: false, toneMapped: false }));
+  starGlow.scale.setScalar(w * 1.02); starGlow.position.z = -.025;
+  starGlow.visible = false; starGlow.raycast = () => {}; star.add(starGlow);
+
   const eye = new THREE.Vector3();
   star.onBeforeRender = (_renderer, _scene, camera) => {
+    const portrait = (camera as THREE.PerspectiveCamera).aspect < .8;
+    star.scale.setScalar(portrait ? 1.62 : 1);
+    // Das hintere gelbe Päckchen steht unter ausladenden Zweigen. Den Stern
+    // vor die Nadeln setzen, nicht über die Geometrie hinweg rendern.
+    const forward = id === 'catch' ? .23 : 0;
+    star.position.set(0, h + w * (portrait ? .64 : .46), d * (portrait ? .91 : .60) + forward);
+    starGlow.visible = portrait;
     // Dezentes Pendeln um die Blickrichtung; die fünf Zacken bleiben auch hochkant lesbar.
     root.worldToLocal(eye.setFromMatrixPosition(camera.matrixWorld)).sub(star.position);
     const phase = performance.now() * .0024 + dx * 10;
@@ -150,7 +174,7 @@ export function createPresent(id: GameId, spec: Spec, tagPrint = senderTag()): P
     star.rotation.x = -.12;
     star.rotation.z = Math.sin(phase + .5) * .06;
     star.updateMatrixWorld();
-    gold.emissiveIntensity = 1.05 + .20 * Math.pow(.5 + .5 * Math.sin(phase + 1), 4);
+    gold.emissiveIntensity = (portrait ? 1.57 : 1.05) + .20 * Math.pow(.5 + .5 * Math.sin(phase + 1), 4);
   };
 
   const haloMat = new THREE.ShaderMaterial({

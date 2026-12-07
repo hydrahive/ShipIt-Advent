@@ -166,3 +166,38 @@
   - Finaler Build, Lauf 2: „Am Weihnachtsbaum brennen Kerzen und die Lichter/der Schmuck leuchten. In der Luft schweben funkelnde Schneeflocken bzw. Lichtpunkte umher.“
   - Finaler Build, Lauf 3: „Am Weihnachtsbaum brennen die Kerzen und der Baum leuchtet. In der Luft schweben funkelnde Schneeflocken bzw. Glitzerpartikel.“
 - **32×32-Kachelmaximum:** Handyfinale Basis ↔ final: gesamt 24,7/255, Baumausschnitt 26,1/255 (bewegte Szene). Desktop-Fensterausschnitt vor ↔ nach dem Zeichnen: 49,4/255.
+
+### 021 · 2026-12-07 15:24 CET · Hauch: klarer Fingerstrich mit Kondenskante (Versuch 1)
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** OpenAI (exakte Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** 030-realismus-hauch-sterne.md: Hauch im Vollbild; Vorab-Regel je Format.
+- **Ergebnis:** Breiter klarer Kern, örtliche Kondenskante, 12 s Rückkehr; GPU-Test in beiden Formaten.
+- **Belege:** GPU- und Logiknachweise folgen.
+
+### 022 · 2026-12-07 15:25 CET · Sterne: helle Silhouetten im Hochformat (Versuch 1)
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** OpenAI (exakte Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** 030-realismus-hauch-sterne.md: drei Sterne im Handy-Vollbild, Desktop bleibt unverändert.
+- **Ergebnis:** Hochformat: etwas höher und weiter vorn, größer, stärker emissiv, mit weichem Sprite-Halo; keine echten Lichter.
+- **Belege:** GPU- und Logiknachweise folgen.
+
+### 023 · 2026-12-07 15:36 CET · Hauch: Herz auf freier Scheibe (Versuch 2)
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** OpenAI (exakte Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** 030-realismus-hauch-sterne.md: Herz vollständig per Touch zeichnen, Gesamtbild.
+- **Ergebnis:** V1 Desktop 3/3 Herz (9,9,9), Handy nur 1/3 Herz (zweimal Smiley), Median 7: Spitze hinter Stiefel bzw. am Bildrand. V2 nutzt die freie obere linke Scheibe und hebt dort den Grundhauch minimal an.
+- **Belege:** V1: _work/qa/r2-hauch-sterne/v1/{desktop,handy}-herz.png; V2 folgt.
+
+### 024 · 2026-12-07 15:36 CET · Sterne: Geäst räumen und Kontur stärken (Versuch 2)
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** OpenAI (exakte Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** 030-realismus-hauch-sterne.md: 3/3 im Handybild, Desktop weiter drei Sterne.
+- **Ergebnis:** V1 Zählung Handy 4/3/3, Desktop 2. V2 zieht den verdeckten Catch-Stern auch am Desktop vor die Zweige; Hochformat bekommt markantere Goldkontur.
+- **Belege:** V1: _work/qa/r2-hauch-sterne/v1/{desktop,handy}-sterne.png; V2 folgt.
+
+### 025 · 2026-12-07 15:46 CET · Vorab-Regel: Hauch verwerfen, Sterne übernehmen
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** openai/gpt-5 via analyze_image
+- **Prompt/Auftrag:** Wörtlich: „Ist auf der Fensterscheibe etwas mit dem Finger in den Beschlag gezeichnet? Wenn ja, was? Wie gut erkennbar (1–10)?“ / „Wie viele goldene Sterne siehst du über den Päckchen?“
+- **Ergebnis:** V2 Hauch Desktop: „Ja – ein Herz. Erkennbarkeit: etwa 8/10.“ / „Ja – ein Herz. Erkennbarkeit: 8/10.“ / „Ja – ein Herz. Erkennbarkeit: 9/10.“ Handy: „Ja – ein Herz, durchstoßen von einem Pfeil. Erkennbarkeit: ca. 7/10.“ / „Ja – ein Smiley-Gesicht. Erkennbarkeit: ca. 6/10.“ / „Nein, ich sehe keine Fingerzeichnung im Beschlag auf der Fensterscheibe. Erkennbarkeit: 0/10.“ Damit Handy 1/3, Median 6: beide Hauch-Versuche verwerfen. V2 Sterne: Handy 3× „Drei.“; Desktop „Drei.“; übernehmen.
+- **Belege:** GPU RTX 5060 Ti/Vulkan, _work/qa/r2-hauch-sterne/{v1,v2}; V2 Desktop 183/186 Calls (ohne/mit 3 Sternen), Handy 139/145. Beide GPU-Skripte Exit 0.
