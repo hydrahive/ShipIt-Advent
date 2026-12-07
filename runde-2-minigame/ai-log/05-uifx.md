@@ -191,3 +191,21 @@ Ausschnitt: „Realismus: 3/10 – deutlich als 3D/CGI erkennbar (vereinfachte G
 - **Prompt/Auftrag:** prompts/041-fx-c-r019.md
 - **Ergebnis:** Versuch 1 misst unverändertes V2 auf Zweig 1b4e684 gegen das Lead-Bild d19cd1d, ohne Noten-Gate.
 - **Belege:** _work/qa/r2-r019/c/v1/
+
+### 022 · 2026-12-07 17:24 CET · R019: Checkliste und verblindeter Vergleich bestanden
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** Chromium/Vulkan und analyze_image openai/gpt-5
+- **Prompt/Auftrag:** prompts/041-fx-c-r019.md
+- **Ergebnis:** Versuch 1: Checkliste 4/4; Nachher 2/3 (B in allen drei Durchgängen, daher möglicher Seitenbias); 184 Calls, 60,02 FPS, errors []. Build, E2E und Puzzle grün. Unverändertes V2, kein zweiter Versuch.
+- **Belege:** _work/qa/r2-r019/c/v1/ (Neutralbilder, fünf GPU-Nahaufnahmen, ab/schluessel.json, messung.json, build.log, suiten.log)
+
+Checkliste, gpt-5 wörtlich:
+- `anhaenger.png` (Collage aus fünf GPU-Aufnahmen, QA-Kamerafahrt): „Ja: Für Till / Von: Nikolaus; Für Bibi / Von: Nikolaus; Für Hydra / Von: Nikolaus; Für alle / Von: Nikolaus; Von: Nikolaus / Von: Nikolaus.“
+- `desktop-neutral.png`, Ziegel: „Ja. Die Ziegel wirken gleichmäßig skaliert, ohne auffällige Musterwiederholung oder Verzerrung.“
+- `desktop-neutral.png`, Dielen/Teppich: „Ja – sowohl die Holzdielen variieren in Farbe/Maserung und Stößen als auch der Teppich im Muster und in der Beleuchtung, ohne offensichtliche gleichförmig gekachelte Wiederholung.“
+- `desktop-neutral.png`, Papiere: „Ja, die Geschenke haben unterschiedlich farbiges und gemustertes Papier (z.B. blau gepunktet, rot gepunktet, grün), sodass man sie gut unterscheiden kann.“
+
+Verblindet, „Welches Bild ist realistischer, gemütlicher und bewohnter? Antworte nur mit ‚A‘ oder ‚B‘ und einem Satz.“:
+1. „B – das wärmere Kaminlicht mit stärkerem Lichtabfall, stimmigere Schatten und die Katze auf dem Teppich machen die Szene realistischer, gemütlicher und bewohnter.“ (Vorher)
+2. „B – durch realistischere Materialien und wärmeres, stimmigeres Licht wirkt der Raum gemütlicher und bewohnter.“ (Nachher)
+3. „B – wärmeres Licht, glaubhaftere Materialien und die Katze am Kamin lassen den Raum realistischer, gemütlicher und bewohnter wirken.“ (Nachher)
