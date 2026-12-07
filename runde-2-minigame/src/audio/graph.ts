@@ -16,5 +16,5 @@ export function createGraph(ctx: BaseAudioContext, muted = false, lowpass = 0) {
     node.connect(out);
     return node;
   }
-  return { master, outsideLowpass, outsideMusic: bus(0.82, outsideLowpass), music: bus(0.82), sfx: bus(0.74), ambience: bus(0.78), synth: new Synth(ctx) };
+  return { master, outsideLowpass, outsideMusic: bus(0.82, outsideLowpass), music: bus(0.82), sfx: bus(0.74), ambience: bus(0.78, outsideLowpass), synth: new Synth(ctx) };
 }
