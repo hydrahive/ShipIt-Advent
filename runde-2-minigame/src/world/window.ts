@@ -105,15 +105,15 @@ function landscape(parent: THREE.Object3D) {
   hills(x => low(x + .47) - .22, -.31, 0x9caec9, 0x506286);
 }
 
-function nikolausBoot(parent: THREE.Object3D, x: number, direction: number, scale: number) {
+function nikolausBoot(parent: THREE.Object3D, ctx: Ctx, x: number, direction: number, scale: number) {
   const boot = new THREE.Group(); boot.name = 'nikolausstiefel';
   boot.position.set(x, -.727, .188);
   boot.rotation.y = direction;
   boot.scale.setScalar(scale);
   parent.add(boot);
-  const red = new THREE.MeshStandardMaterial({ color: 0x971f1c, bumpMap: surface('kalkputz-relief', false), bumpScale: .024, roughness: .68 });
+  const red = new THREE.MeshStandardMaterial({ color: 0xaa2621, emissive: 0xc13a24, emissiveIntensity: 0, bumpMap: surface('kalkputz-relief', false), bumpScale: .024, roughness: .68 });
   const sole = new THREE.MeshStandardMaterial({ color: 0x38201c, roughness: .87 });
-  const fur = new THREE.MeshStandardMaterial({ color: 0xf3e7d2, roughness: 1 });
+  const fur = new THREE.MeshStandardMaterial({ color: 0xf3e7d2, emissive: 0xe9a475, emissiveIntensity: 0, roughness: 1 });
   const inner = new THREE.MeshStandardMaterial({ color: 0x412b25, roughness: .92 });
   const shape = new THREE.Shape();
   shape.moveTo(-.096, .022); shape.bezierCurveTo(-.16, .025, -.16, .101, -.089, .111);
@@ -140,6 +140,44 @@ function nikolausBoot(parent: THREE.Object3D, x: number, direction: number, scal
     dummy.updateMatrix(); fluff.setMatrixAt(i, dummy.matrix);
   }
   boot.add(fluff);
+  // Farbakzent und leicht abgeflachte Schale mit grünem Stielansatz in einem Mesh.
+  const peel = new THREE.SphereGeometry(.055, 20, 12);
+  const vertexColors = [];
+  const oranges = [new THREE.Color(0xf79a26), new THREE.Color(0xec7e19), new THREE.Color(0x697733)];
+  const vertices = peel.getAttribute('position');
+  for (let i = 0; i < vertices.count; i++) {
+    const y = vertices.getY(i);
+    const c = oranges[y > .052 ? 2 : i % 4 === 0 ? 1 : 0];
+    vertexColors.push(c.r, c.g, c.b);
+  }
+  peel.setAttribute('color', new THREE.Float32BufferAttribute(vertexColors, 3));
+  const fruit = new THREE.Mesh(peel, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .72 }));
+  fruit.name = 'mandarine';
+  fruit.scale.y = .82;
+  fruit.position.set(.038, .319, 0);
+  fruit.raycast = () => {};
+  boot.add(fruit);
+
+  let hovered = false, now = 0, tappedAt = -Infinity;
+  ctx.picker.register({
+    id: 'boot', object: boot, priority: 0,
+    enabled: () => ctx.state.current === 'room',
+    hover: on => { hovered = on; },
+    tap: () => { tappedAt = now; ctx.events.emit('room:tap', { id: 'boot' }); },
+  });
+  return (t: number, hint: number) => {
+    now = t;
+    const age = Math.min(1, t - tappedAt);
+    const wobble = Math.exp(-5.3 * age) * Math.sin(23 * age) * (1 - age);
+    boot.rotation.set(-.24 * wobble, direction, .40 * wobble);
+    const flight = THREE.MathUtils.clamp((age - .04) / .86, 0, 1);
+    const lift = 4 * flight * (1 - flight);
+    fruit.position.set(.038 - .10 * Math.sin(Math.PI * flight) * flight, .319 + .245 * lift, .040 * lift);
+    fruit.rotation.z = lift * 1.8;
+    const highlight = ctx.state.current === 'room' ? Math.max(Number(hovered), hint) : 0;
+    red.emissiveIntensity = .32 * highlight;
+    fur.emissiveIntensity = .16 * highlight;
+  };
 }
 
 export function createWindow(parent: THREE.Object3D, ctx: Ctx) {
@@ -163,8 +201,7 @@ export function createWindow(parent: THREE.Object3D, ctx: Ctx) {
   box(root, oak, w + .29, .064, .334, 0, -h / 2 - .019, .096, true);
   box(root, bevel, w + .32, .026, .348, 0, -h / 2 + .012, .095);
   batchDetails(root, [oak, bevel]);
-  nikolausBoot(root, -.41, -.33, 1.0);
-  nikolausBoot(root, -.11, .38, .82);
+  const boots = [nikolausBoot(root, ctx, -.41, -.33, 1.0), nikolausBoot(root, ctx, -.11, .38, .82)];
 
   // Die Flocken bleiben hinter Rahmen/Laibung; bei niedriger Qualität wird nur der erste Teil gerendert.
   const rand = randomSource(2026);
@@ -191,7 +228,8 @@ export function createWindow(parent: THREE.Object3D, ctx: Ctx) {
   });
   const snow = new THREE.Points(geo, mat); snow.frustumCulled = false; root.add(snow);
   const viewport = new THREE.Vector2();
-  return (t: number) => {
+  return (t: number, hint: number) => {
+    for (const tick of boots) tick(t, hint);
     const count = ctx.quality.level === 'low' ? 77 : ctx.quality.level === 'medium' ? 122 : flakes.length;
     geo.setDrawRange(0, count);
     mat.uniforms.uHeight.value = ctx.renderer.getDrawingBufferSize(viewport).y;

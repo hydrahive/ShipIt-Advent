@@ -1,8 +1,9 @@
 import * as THREE from 'three';
+import type { Ctx } from '../core/types';
 import { box, surface, timber } from './materials';
 
 /** Backstein und Kalkstein um eine tiefe Nische; nur das indirekte Glimmen ist ein echtes Licht. */
-export function createFireplace(parent: THREE.Object3D) {
+export function createFireplace(parent: THREE.Object3D, ctx: Ctx) {
   const root = new THREE.Group();
   root.name = 'kamin';
   // In der rechten hinteren Ecke, leicht zur Kamera eingedreht (rechte Seitenwand wäre außerhalb des Bilds).
@@ -105,10 +106,84 @@ export function createFireplace(parent: THREE.Object3D) {
   const glow = new THREE.PointLight(0xff9548, 4.0, 4.0, 2);
   glow.position.set(0, .26, .44);
   root.add(glow);
-  return (t: number) => {
+  const freshLog = new THREE.Mesh(log, bark);
+  freshLog.name = 'kamin-scheit';
+  freshLog.visible = false;
+  root.add(freshLog);
+
+  // Funken und Rauch teilen sich einen Draw Call. Gezündet wird hinter der Bogenkante.
+  const drift = 12, burst = 16, smoke = 6;
+  const positions = new THREE.BufferAttribute(new Float32Array((drift + burst + smoke) * 3), 3).setUsage(THREE.DynamicDrawUsage);
+  const style = positions.clone(); // Größe in Metern, Deckkraft, Rauchanteil
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', positions);
+  geo.setAttribute('aStyle', style);
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: { uHeight: { value: 720 } },
+    vertexShader: `attribute vec3 aStyle; varying vec2 vStyle; uniform float uHeight;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = clamp(aStyle.x * uHeight * projectionMatrix[1][1] / (-2. * mv.z), 1., 28.);
+        vStyle = aStyle.yz;
+      }`,
+    fragmentShader: `varying vec2 vStyle;
+      void main() {
+        float r = length(gl_PointCoord - .5);
+        vec3 spark = mix(vec3(2.9, 1.25, .26), vec3(1.7, .33, .045), smoothstep(.06, .5, r));
+        gl_FragColor = vec4(mix(spark, vec3(.24, .20, .17), vStyle.y), (1. - smoothstep(.10, .5, r)) * vStyle.x);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  });
+  const particles = new THREE.Points(geo, mat);
+  particles.name = 'kamin-funken-rauch';
+  particles.frustumCulled = false;
+  particles.raycast = () => {}; // Nur der Kamin selbst ist ein Klickziel.
+  root.add(particles);
+
+  const viewport = new THREE.Vector2();
+  let hovered = false, now = 0, tappedAt = -Infinity;
+  ctx.picker.register({
+    id: 'fireplace', object: root, priority: 0,
+    enabled: () => ctx.state.current === 'room',
+    hover: on => { hovered = on; },
+    tap: () => { tappedAt = now; ctx.events.emit('room:tap', { id: 'fireplace' }); },
+  });
+  return (t: number, hint: number) => {
+    now = t;
+    const age = t - tappedAt;
+    const heat = Math.max(0, 1 - age / 1.2);
+    const highlight = ctx.state.current === 'room' ? Math.max(Number(hovered), hint) : 0;
+    // Ein Scheit bleibt auf dem Stapel; wiederholtes Nachlegen erzeugt keine neuen Objekte.
+    const slide = 1 - (1 - Math.min(1, age / .46)) ** 3;
+    freshLog.visible = Number.isFinite(tappedAt);
+    if (freshLog.visible) {
+      freshLog.position.set(.085 * (1 - slide), .25 + .16 * (1 - slide), .08 + .055 * slide);
+      freshLog.rotation.set(.16 + .6 * (1 - slide), .12, 1.63 - .38 * (1 - slide));
+    }
+
+    const low = ctx.quality.level === 'low';
+    mat.uniforms.uHeight.value = ctx.renderer.getDrawingBufferSize(viewport).y;
+    for (let i = 0; i < positions.count; i++) {
+      const isSmoke = i >= drift + burst, isBurst = i >= drift && !isSmoke;
+      const seed = i * 2.39996;
+      const phase = ((t * (.67 + i % 4 * .081)) + i * .38197) % 1;
+      const flight = isBurst ? (age - .16 - i % 4 * .038) / (.52 + i % 5 * .063) : phase;
+      const p = THREE.MathUtils.clamp(flight, 0, 1);
+      const fade = flight < 0 || flight >= 1 || (low && i % 2 !== 0) ? 0 :
+        (1 - p) * Math.min(1, p * 16);
+      const x = Math.sin(seed) * (isBurst ? .055 + .23 * p : .135) + .038 * Math.sin(seed + p * 6) * p;
+      const y = isSmoke ? .41 + p * .25 : .21 + p * (isBurst ? .60 - .18 * p : .42);
+      positions.setXYZ(i, x, y, isSmoke ? .04 : .131 + Math.cos(seed) * .026);
+      style.setXYZ(i, isSmoke ? .050 + .09 * p : .018 + (i % 4) * .004,
+        fade * (isSmoke ? .13 : isBurst ? .98 : .80), Number(isSmoke));
+    }
+    positions.needsUpdate = style.needsUpdate = true;
     flameMat.uniforms.uTime.value = t;
     const flicker = .53 * Math.sin(t * 5.2) + .27 * Math.sin(t * 12.7) + .13 * Math.sin(t * 19.1);
-    glow.intensity = 4.0 + .28 * flicker;
-    emberMat.emissiveIntensity = .68 + .15 * flicker;
+    glow.intensity = 4.0 + .28 * flicker + 1.9 * heat + .50 * highlight;
+    emberMat.emissiveIntensity = .68 + .15 * flicker + .58 * heat + .33 * highlight;
   };
 }
