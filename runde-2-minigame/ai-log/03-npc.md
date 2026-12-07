@@ -155,3 +155,12 @@ Wörtliche Einzelbewertungen (`openai/gpt-5`):
 2: Realismus: 6, Stimmung: 9. „Weniger realistisch sind die gleichförmigen Holz- und Ziegel-Texturen, die künstlich wirkenden Tannennadeln und das simple Kaminfeuer.“
 3: Realismus: 6, Stimmung: 9. „Flache bzw. wiederholende Texturen (Boden, Kamin), einfache Tannennadeln und das künstlich wirkende Feuer verraten klar einen 3D‑Render.“
 - **Belege:** _work/qa/r2-real/d/v1/: 188 Calls, 60,16 FPS, errors []; Kachel-Maximum 103,4/255; Realismus-Schwelle verfehlt.
+
+### 018 · 2026-12-07 17:05 CET · 036 · Versuch 2: Abnahme und Nichtübernahme
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai/gpt-5
+- **Prompt/Auftrag:** Wie realistisch ist die Szene 1–10, was fällt auf? Antworte mit „Realismus: X“, „Stimmung: Y“ (1–10) und 3 Sätzen.
+- **Ergebnis:** 1: Realismus: 6, Stimmung: 9. „Die Szene wirkt wie ein sauberer 3D‑Render: Materialien sind teils plastikhaft, das Kaminfeuer und die Kerzenflammen sind stilisiert und werfen keine flackernden, weichen Schatten.“
+2: Realismus: 6, Stimmung: 9. „Die Szene wirkt wie ein hochwertiges 3D-Render; Details wie Kaminfeuer und Geschenke überzeugen, aber Tannennadeln und der schlafende Kater wirken leicht plastik-/spielzeughaft.“
+3: Realismus: 6, Stimmung: 9. „Die Szene wirkt klar als 3D-Render: Materialien sind zu glatt/gleichmäßig (Baum, Boden, Kamin), und Kerzen sowie Feuer erzeugen kaum glaubhafte Schatten oder Reflexionen.“
+- **Belege:** _work/qa/r2-real/d/v2/: 188 Calls, 60,13 FPS, errors []; Kachel-Maximum 105,8/255. Ausschnitt Katze 2/10, Baum 6/10. Build, e2e, katze (Logik), finale, simon, puzzle, GPU-Kaltstart grün; baum-leben zweimal rot bei Pendelprüfung (:103; 1500 ms); katze (GPU) rot wegen MeshDepthMaterial VALIDATE_STATUS. Nicht übernehmen: beide Realismus-Mediane unter Schwelle, zusätzlich Baumtest rot.
