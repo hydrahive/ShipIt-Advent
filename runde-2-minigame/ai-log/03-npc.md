@@ -71,3 +71,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/022-npc-spieluhr.md
 - **Ergebnis:** SwiftShader-Desktop zeigte nur sechs Schläge in 4 s: begrenztes Animations-dt verlangsamte die Melodie. Noten nun nach Echtzeit; bei Aussetzern keine nachgeholten Mehrfachschläge.
 - **Belege:** src/life/music-box.ts; erneuter Browserlauf folgt.
+
+### 011 · 2026-12-07 14:22 CET · Browser-Messung am tatsächlichen Tap
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/022-npc-spieluhr.md
+- **Ergebnis:** Notenzähler direkt im Tap-Ereignis einfrieren, Schaltklicks mit menschlichem Abstand auslösen, Ansichten und Draw Calls bei geöffneter Spieluhr zusätzlich erfassen.
+- **Belege:** tests/raum-leben2.mjs

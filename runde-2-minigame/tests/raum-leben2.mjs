@@ -34,8 +34,11 @@ try {
       const puzzle = world.presents.find(p => p.id === 'puzzle');
       const glass = scene.getObjectByName('nikolaus-fensterziel');
       const slide = scene.getObjectByName('nikolaus-schlitten');
-      const taps = [], sfx = [], opens = [];
-      ctx.events.on('room:tap', p => taps.push(p.id));
+      const taps = [], sfx = [], opens = [], bellCountsAtTap = [];
+      ctx.events.on('room:tap', p => {
+        taps.push(p.id);
+        if (p.id === 'musicbox') bellCountsAtTap.push(sfx.filter(n => n.name === 'bell').length);
+      });
       ctx.events.on('present:open', p => opens.push(p.id));
       const originalSfx = audio.sfx;
       audio.sfx = (name, opts) => {
@@ -57,15 +60,11 @@ try {
         return point(bulbs, matrix.elements[12], matrix.elements[13], matrix.elements[14]);
       };
       const gl = ctx.renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
-      window.life2 = { lid, figure, crank, bulbs, taps, sfx, opens, puzzle, slide, calls: { closed: 0, open: 0 } };
-      ctx.onFrame(() => {
-        if (ctx.state.current !== 'room') return;
-        const calls = window.life2.calls, phase = figure.visible ? 'open' : 'closed';
-        calls[phase] = Math.max(calls[phase], ctx.renderer.info.render.calls);
-      });
+      window.life2 = { lid, figure, crank, bulbs, taps, sfx, opens, slide, bellCountsAtTap };
       return { musicbox: point(box, 0, .13, .117), lights: bulbPoint(4),
         glass: point(glass, -.25, .02, 0), puzzle: point(puzzle.root, 0, .1, 0),
-        window: [point(lights, -.77, .83, 0), point(lights, .77, -.78, 0)], lamps: bulbs.count,
+        window: [point(lights, -.77, .83, 0), point(lights, .77, -.78, 0)],
+        box: [point(box, -.32, .41, 0), point(box, .31, -.09, .08)], lamps: bulbs.count,
         calls: ctx.renderer.info.render.calls, renderer: ext && gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) };
     });
     for (const [name, { x, y }] of Object.entries({ musicbox: setup.musicbox, lights: setup.lights, glass: setup.glass, puzzle: setup.puzzle })) {
@@ -77,9 +76,11 @@ try {
       assert.doesNotMatch(setup.renderer, /SwiftShader|llvmpipe/);
       assert(startupErrors.every(e => restore.some(ev => ev.kind === 'restored') && /VALIDATE_STATUS/.test(e)), startupErrors.join('\n'));
     } else assert.deepEqual(startupErrors, []);
-    const [a, b] = setup.window;
-    const x = Math.max(0, Math.floor(a.x) - 7), y = Math.max(0, Math.floor(a.y) - 7);
-    const clip = { x, y, width: Math.min(width, Math.ceil(b.x) + 7) - x, height: Math.min(height, Math.ceil(b.y) + 7) - y };
+    const crop = ([a, b]) => {
+      const x = Math.max(0, Math.floor(a.x) - 7), y = Math.max(0, Math.floor(a.y) - 7);
+      return { x, y, width: Math.min(width, Math.ceil(b.x) + 7) - x, height: Math.min(height, Math.ceil(b.y) + 7) - y };
+    };
+    const clip = crop(setup.window);
     const shot = async (name, clip) => { if (gpu) await page.screenshot({ path: join(out, `${label}-${name}.png`), clip }); };
     const tap = ({ x, y }) => page.touchscreen.tap(x, y);
     const taps = () => page.evaluate(() => window.life2.taps);
@@ -95,27 +96,30 @@ try {
     await page.waitForTimeout(500);
     const opened = await page.evaluate(() => {
       const { lid, figure, crank } = window.life2;
-      return { lid: -lid.rotation.x, figure: figure.visible, spin: figure.rotation.y, crank: -crank.rotation.x };
+      return { lid: -lid.rotation.x, figure: figure.visible, spin: figure.rotation.y, crank: -crank.rotation.x, calls: window.__R2__.ctx.renderer.info.render.calls };
     });
     assert(opened.lid > 0 && opened.figure && opened.spin > 0 && opened.crank > 0, JSON.stringify(opened));
     await shot('spieluhr-offen');
+    await shot('spieluhr-detail', crop(setup.box));
     await page.waitForTimeout(Math.max(0, 4000 - (Date.now() - started)));
     const bells = () => page.evaluate(() => window.life2.sfx.filter(n => n.name === 'bell'));
     const firstBells = await bells();
     assert(firstBells.length >= 8 && firstBells.filter(n => n.sources > 0).length >= 8, JSON.stringify(firstBells));
     await tap(setup.musicbox);
     await page.waitForFunction(() => Math.abs(window.life2.lid.rotation.x) < .001 && !window.life2.figure.visible);
-    assert.equal((await bells()).length, firstBells.length, 'Stoppt weitere Töne beim zweiten Tap');
+    const stoppedAt = await page.evaluate(() => window.life2.bellCountsAtTap[1]);
+    assert.equal((await bells()).length, stoppedAt, 'Stoppt weitere Töne beim zweiten Tap');
     await tap(setup.musicbox);
     await page.waitForFunction(() => window.life2.figure.visible);
     await page.waitForFunction(() => !window.life2.figure.visible && Math.abs(window.life2.lid.rotation.x) < .001,
       null, { timeout: 14000 });
-    const fullBells = (await bells()).length - firstBells.length;
+    const fullBells = (await bells()).length - stoppedAt;
     assert.equal(fullBells, 18);
 
     for (const mode of ['funkeln', 'lauf', 'aus', 'warm']) {
       await tap(setup.lights);
       assert.equal((await taps()).at(-1), `lights:${mode}`);
+      await page.waitForTimeout(100); // Reale Tap-Abstände; die Audio-Engine entprellt 55 ms.
       if (mode === 'aus') {
         await page.waitForFunction(() => Math.max(...window.life2.bulbs.instanceColor.array) < .15);
         assert(warm > 2);
@@ -140,11 +144,11 @@ try {
     assert.deepEqual(sequence, ['musicbox', 'musicbox', 'musicbox', 'lights:funkeln', 'lights:lauf', 'lights:aus', 'lights:warm', 'window']);
     assert.deepEqual(await page.evaluate(() => window.life2.opens), ['puzzle']);
     assert.deepEqual([...errors, ...pageErrors], []);
-    if (label === 'desktop') assert(setup.calls < 200);
+    if (label === 'desktop') assert(Math.max(setup.calls, opened.calls) < 200);
     console.log(JSON.stringify({ format: `${width}×${height}`, taps: sequence, deckelNach500ms: +opened.lid.toFixed(3),
       sfxIn4s: firstBells.length, tatsaechlichVertont: firstBells.filter(n => n.sources > 0).length, sfxGanzerLauf: fullBells,
       lampen: setup.lamps, klicks: clicks.length, stoppt: true, autoSchliesst: true, fensterTap: true, puzzleTap: true,
-      renderer: setup.renderer, calls: setup.calls, startupEvents: restore.map(e => e.kind), errors }));
+      renderer: setup.renderer, calls: { closed: setup.calls, open: opened.calls }, startupEvents: restore.map(e => e.kind), errors }));
     await page.close();
   }
 } finally { await browser?.close(); srv.stop(); }
