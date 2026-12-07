@@ -104,3 +104,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/017-gameplay-stiefel.md (main 567c346)
 - **Ergebnis:** Inline-SVG ohne Fremd-Assets; CC0-Recherche ohne passenden 2D-Treffer. Echter Päckchen-Tap, 10 Würfe mit 8 Treffern und 2 Fehlwürfen; 8 sichtbar gestapelt. Stern nach Schließen und Neuladen sichtbar, Bestwert 8 bleibt nach Debug-Runde mit 7 erhalten. Maus und Leertaste geprüft, 0 Konsolenfehler und ohne Scrollen. Typecheck, Build, E2E, Puzzle und Memory bestanden. GPU RTX 5060 Ti/Vulkan, Spielbilder je 9/10 (Pendel/Stiefel/Anleitung klar, Anhänger klein), Ergebnisbilder je 10/10 (gefüllter Stiefel, Sterne und Ergebnis klar). Standard-Kaltstart traf den Schlittenflug, Vergleich ohne aktiven Flug bestanden: Kachel-Maxima Desktop 21,7/40,0, Handy 1,0/20,0 (Messung/Grenze).
 - **Belege:** src/games/boots/{index.ts,art.ts,style.css}; tests/stiefel.mjs; _work/qa/r2-gameplay-stiefel/{stiefel.log,abnahme.log,desktop-stiefel.png,handy-stiefel.png,desktop-stiefel-voll.png,handy-stiefel-voll.png,kaltstart.log,kaltstart-ruhig.log}
+
+### 016 · 2026-12-07 14:16 CET · Bildfolge und Nikolaus-Jubel im Schiebepuzzle
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/024-gameplay-polish.md
+- **Ergebnis:** Vier vorhandene Bildmotive mit Titel, Zähler und Motivpunkten; nach dem Sieg Überblendung zum nächsten Raster. Eckteil, Lichtstreif, winkender Nikolaus und Ergebnis; reduzierte Bewegung berücksichtigt. Keine neuen Assets.
+- **Belege:** src/games/puzzle/{index.ts,celebration.ts,puzzle.css}; GPU-Belege folgen.

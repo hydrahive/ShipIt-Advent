@@ -30,22 +30,30 @@ export const puzzle: GameDef = {
       </dl>
       <div class="pz-stage">
         <div class="pz-board" role="group" aria-label="Schiebepuzzle, drei mal drei">
-          <div class="pz-full" aria-hidden="true"></div>${celebration}
+          <div class="pz-full" aria-hidden="true"></div>
+          <div class="pz-previous" aria-hidden="true"></div>${celebration}
         </div>
       </div>
-      <div class="pz-controls">
+      <footer class="pz-footer">
+        <div class="pz-picture-info" aria-live="polite">
+          <strong class="pz-caption"></strong>
+          <span class="pz-count"></span><span class="pz-dots" aria-hidden="true"></span>
+        </div>
+        <div class="pz-controls">
         <button type="button" class="pz-peek" aria-pressed="false" disabled>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
-          Vorschau
+          Vorlage ansehen
         </button>
-        <button type="button" class="pz-again" hidden>Nochmal (neues Bild)</button>
-        <span class="pz-caption"></span>
-      </div>
+        <button type="button" class="pz-again" hidden>Nächstes Bild</button>
+        </div>
+      </footer>
       <p class="pz-sr" role="status"></p>`;
     el.append(root);
     const get = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
     const boardEl = get('.pz-board'), peek = get<HTMLButtonElement>('.pz-peek'), again = get<HTMLButtonElement>('.pz-again');
-    const caption = get('.pz-caption'), cheer = get('.pz-cheer'), status = get('.pz-sr');
+    const caption = get('.pz-caption'), count = get('.pz-count'), dots = get('.pz-dots');
+    const cheer = get('.pz-cheer'), missing = get('.pz-missing'), status = get('.pz-sr');
+    const motionReduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     const movesEl = get('.pz-moves'), timeEl = get('.pz-time'), bestEl = get('.pz-best');
     const bestMovesEl = get('.pz-best-moves');
     const tiles = GOAL.slice(0, EMPTY).map(tile => {
@@ -62,7 +70,8 @@ export const puzzle: GameDef = {
     const manifest = loadPictures(lifecycle.signal).finally(() => clearTimeout(manifestTimer));
     let board: number[], moves = 0, start: number | null = null, elapsed = 0;
     let solved = false, disposed = false, previewing = false;
-    let previewTimer = 0, cheerTimer = 0;
+    let previewTimer = 0, cheerTimer = 0, resultTimer = 0;
+    let loading = true;
     let pointer: { id: number; x: number; y: number; tile: number | null } | null = null;
 
     function updateClock() {
@@ -82,7 +91,7 @@ export const puzzle: GameDef = {
         const button = tiles[tile];
         button.style.transform = `translate(${(pos % 3) * 100}%, ${Math.floor(pos / 3) * 100}%)`;
         button.setAttribute('aria-label', `Teil ${tile + 1}, Reihe ${Math.floor(pos / 3) + 1}, Spalte ${pos % 3 + 1}`);
-        button.setAttribute('aria-disabled', String(solved || distance(pos, gap) !== 1));
+        button.setAttribute('aria-disabled', String(loading || solved || distance(pos, gap) !== 1));
       });
       movesEl.textContent = String(moves);
     }
@@ -94,7 +103,7 @@ export const puzzle: GameDef = {
       if (show) previewTimer = window.setTimeout(() => showPreview(false), 1600);
     }
     function move(tile: number): boolean {
-      if (solved || previewing || tile === EMPTY || !slide(board, tile)) return false;
+      if (loading || solved || previewing || tile === EMPTY || !slide(board, tile)) return false;
       start ??= performance.now();
       moves++;
       updateClock();
@@ -102,14 +111,19 @@ export const puzzle: GameDef = {
         solved = true;
         elapsed = Math.max(1, Math.round(elapsed));
         peek.disabled = true;
-        // Erst das letzte Teil gleiten lassen, dann Raster ausblenden und Nikolaus hereinlassen.
+        // Nach dem letzten Zug fliegt das fehlende Eckteil ein; dann glänzt das ganze Bild.
         boardEl.classList.add('pz-finishing');
+        missing.hidden = motionReduced();
         cheerTimer = window.setTimeout(() => {
+          missing.hidden = true;
           boardEl.classList.add('pz-solved');
           cheer.hidden = false;
-          again.hidden = false;
           api.audio.sfx('bell');
-        }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 135);
+        }, motionReduced() ? 0 : 510);
+        resultTimer = window.setTimeout(() => {
+          again.hidden = false;
+          boardEl.classList.add('pz-result');
+        }, motionReduced() ? 0 : 2250);
         api.win({ moves, ms: elapsed });
         updateBest();
         status.textContent = `Wunderbar gelöst! ${moves} ${moves === 1 ? 'Zug' : 'Züge'} in ${time(elapsed)}.`;
@@ -120,7 +134,8 @@ export const puzzle: GameDef = {
     async function showPicture() {
       const pictures = await manifest;
       if (disposed) return;
-      const index = pictures.length ? nextIndex('bilder', pictures.length) : 0;
+      let total = pictures.length;
+      let index = pictures.length ? nextIndex('bilder', pictures.length) : 0;
       let picture: (typeof pictures)[number] | undefined = pictures[index];
       if (picture) {
         const image = new Image();
@@ -134,21 +149,32 @@ export const puzzle: GameDef = {
         if (!ready) picture = undefined;
       }
       if (!picture) {
-        const fallback = nextIndex('canvas', fallbackCount);
-        picture = placeholder(fallback);
-        rememberNext('canvas', fallback);
+        total = fallbackCount;
+        index = nextIndex('canvas', total);
+        picture = placeholder(index);
+        rememberNext('canvas', index);
       }
       boardEl.style.setProperty('--pz-picture', `url(${JSON.stringify(picture.file)})`);
       boardEl.classList.remove('pz-loading');
       caption.textContent = picture.title;
-      peek.disabled = solved;
+      count.textContent = `Bild ${index + 1} von ${total}`;
+      dots.replaceChildren(...Array.from({ length: total }, (_, i) => {
+        const dot = document.createElement('i');
+        dot.classList.toggle('pz-current', i === index);
+        return dot;
+      }));
+      loading = false;
+      render();
+      peek.disabled = false;
     }
     function begin() {
       showPreview(false);
+      if (solved) boardEl.style.setProperty('--pz-previous', boardEl.style.getPropertyValue('--pz-picture'));
+      loading = true;
       solved = false; moves = 0; start = null; elapsed = 0;
-      cheer.hidden = again.hidden = peek.disabled = true;
-      status.textContent = ''; caption.textContent = '';
-      boardEl.classList.remove('pz-finishing', 'pz-solved');
+      cheer.hidden = again.hidden = missing.hidden = peek.disabled = true;
+      status.textContent = '';
+      boardEl.classList.remove('pz-finishing', 'pz-solved', 'pz-result');
       boardEl.classList.add('pz-loading');
       boardEl.style.removeProperty('--pz-picture');
       board = shuffle();
@@ -186,7 +212,7 @@ export const puzzle: GameDef = {
     action(again, begin);
     boardEl.addEventListener('pointerdown', event => {
       event.stopPropagation();
-      if (solved || previewing || !event.isPrimary || event.button !== 0) return;
+      if (loading || solved || previewing || !event.isPrimary || event.button !== 0) return;
       const tile = (event.target as Element).closest<HTMLElement>('.pz-tile');
       (tile ?? boardEl).setPointerCapture(event.pointerId);
       pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, tile: tile ? Number(tile.dataset.tile) : null };
@@ -206,7 +232,7 @@ export const puzzle: GameDef = {
     });
     const debug = {
       solve() {
-        if (disposed || solved) return false;
+        if (disposed || loading || solved) return false;
         showPreview(false);
         board = [...GOAL]; slide(board, EMPTY - 1);
         boardEl.classList.add('pz-resetting');
@@ -222,7 +248,7 @@ export const puzzle: GameDef = {
     begin();
     return { destroy() {
       disposed = true; lifecycle.abort();
-      clearInterval(clock); clearTimeout(previewTimer); clearTimeout(cheerTimer);
+      clearInterval(clock); clearTimeout(previewTimer); clearTimeout(cheerTimer); clearTimeout(resultTimer);
       if (debugWindow.__R2_DEBUG__ === debug) delete debugWindow.__R2_DEBUG__;
       root.remove();
     } };

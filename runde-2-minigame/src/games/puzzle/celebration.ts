@@ -1,5 +1,6 @@
 // Kleine, frei gezeichnete SVG-UI-Figur; kein Fremd-Asset und keine Emoji-Abhängigkeit.
 export const celebration = `
+<span class="pz-missing" aria-hidden="true" hidden></span>
 <div class="pz-cheer" hidden>
   <span class="pz-sparks" aria-hidden="true"><i>✦</i><i>♥</i><i>✧</i><i>♥</i><i>✦</i></span>
   <svg class="pz-nikolaus" aria-hidden="true" viewBox="0 0 124 118">
