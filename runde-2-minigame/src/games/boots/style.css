@@ -1,0 +1,49 @@
+.stiefel-game { display: grid; gap: 8px; width: 100%; }
+.stiefel-hud {
+  display: flex; justify-content: space-between; align-items: center; gap: 4px;
+  min-height: 36px; padding-inline: 8px; border: 1px solid #e0c498; border-radius: 9px;
+  background: #fff7e5; color: #563824; font-variant-numeric: tabular-nums;
+  font-size: clamp(12px, 3vw, 14px);
+}
+.stiefel-hud b { margin-inline-start: 2px; }
+.stiefel-field {
+  position: relative; isolation: isolate; overflow: hidden;
+  aspect-ratio: 1; border-radius: 10px; background: #182638;
+}
+.stiefel-art { display: block; width: 100%; height: 100%; }
+.stiefel-drop {
+  position: absolute; inset: 0; display: grid; place-items: end center;
+  width: 100%; border: 0; padding: 0 0 5px; background: transparent;
+  color: #fff1d2; font: inherit; font-weight: 650; cursor: pointer; touch-action: manipulation;
+}
+.stiefel-drop span { padding: 2px 12px; border: 1px solid #e8bc847a; border-radius: 24px; background: #293746; }
+.stiefel-drop[aria-disabled='true'] span { opacity: .52; }
+.stiefel-lined-up .stiefel-drop span { background: #f5d399; color: #492e32; }
+.stiefel-drop:focus-visible { outline: 2px solid #fbd48f; outline-offset: -3px; border-radius: 10px; }
+.stiefel-end {
+  position: absolute; inset: 0; display: grid; justify-items: center; align-items: start;
+  box-sizing: border-box; padding: 12% 10px 0; background: #141d2e42;
+}
+.stiefel-end[hidden], .stiefel-drop[hidden] { display: none; }
+.stiefel-card {
+  padding: 10px 14px; border: 1px solid #e0c498; border-radius: 12px;
+  background: #fff6e2; box-shadow: 0 7px 25px #10162b88; text-align: center;
+}
+.stiefel-result { margin: 0; font: bold clamp(16px, 4vw, 21px)/1.2 Georgia, serif; }
+.stiefel-record { margin: 4px 0 8px; }
+.stiefel-again {
+  min-height: 44px; padding: 3px 20px; border: 1px solid #7d2633; border-radius: 8px;
+  color: #fff9e6; background: #8e2c3c; font: inherit; font-weight: bold; cursor: pointer;
+}
+.stiefel-again:focus-visible { outline: 2px solid #8e2c3c; outline-offset: 3px; }
+.stiefel-feedback {
+  position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+}
+.stiefel-spark { opacity: 0; }
+.stiefel-full .stiefel-boot { animation: stiefel-hop .63s ease-in-out; }
+.stiefel-full .stiefel-spark { opacity: 1; animation: stiefel-stars .7s ease-out; }
+@keyframes stiefel-hop { 40% { transform: translateY(-13px); } 75% { transform: translateY(3px); } }
+@keyframes stiefel-stars { from { opacity: 0; transform: translateY(17px); } }
+@media (prefers-reduced-motion: reduce) {
+  .stiefel-full .stiefel-boot, .stiefel-full .stiefel-spark { animation: none; }
+}
