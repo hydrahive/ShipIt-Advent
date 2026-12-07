@@ -20,3 +20,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/002-world-stube.md, 003-realismus-baum.md, 004-uifx-uebergang.md, 005-gameplay-puzzle.md (wörtlich)
 - **Ergebnis:** Worktrees _wt/r2-world-stube, r2-realismus-baum, r2-uifx-uebergang, r2-gameplay-puzzle auf a4e6a96; Besitz getrennt (world/** ohne tree.ts | world/tree.ts | transition+fx+ui | games/puzzle+common)
 - **Belege:** git worktree list; Commit a4e6a96 (Baum-Vertrag)
+
+### 003 · 2026-12-07 11:51 CET · Puzzlebilder (4) erzeugt und registriert
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** generate_image google/gemini-3-pro-image-preview
+- **Prompt/Auftrag:** prompts/006-lead-puzzlebilder.md (wörtlich)
+- **Ergebnis:** public/puzzle/{dorf,schlitten,stiefel,kamin}.webp 768² (99–138 KB) + bilder.json; Bewertung an schneekugel-kritik vergeben (104f0d0c)
+- **Belege:** assets.jsonl 4 Zeilen mit sha256; Branch r2/lead/puzzlebilder, Merge erst nach Bewertung
