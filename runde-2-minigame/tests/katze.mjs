@@ -57,7 +57,11 @@ try {
       const f = window.catQA.frames;
       return f.some(r => r[1] > 1.035) && f.some(r => r[1] < .965) && f.some(r => Math.abs(r[2]) > .12)
         && f.some(r => r[3] > .06);
-    }, null, { timeout: 9500 });
+    }, null, { timeout: 16000 }).catch(async e => {   // Ohr zuckt 0,42 s je 6,4 s; bei niedriger Bildrate selten getroffen
+      const f = await page.evaluate(() => window.catQA.frames);
+      const ext = i => [Math.min(...f.map(r => r[i])), Math.max(...f.map(r => Math.abs(r[i])))];
+      throw new Error(`Eigenbewegung unvollständig: frames=${f.length} atem=${ext(1)} ohr=${ext(2)} schwanz=${ext(3)} · ${e.message}`);
+    });
     if (output) {
       if (!isMobile) {
         await page.mouse.move(info.x, info.y);

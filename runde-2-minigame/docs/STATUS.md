@@ -5,7 +5,7 @@
 | M0 Setup, ZIEL, PLAN, ARCHITEKTUR, Werkzeuge, Tag `r2-m0` | Mo 07.12. vormittags | ✅ 07.12. (siehe Lead-Log) |
 | M1 Durchstich: Stube, Baum, 1 Päckchen mit Zoom, Schiebepuzzle | Mo 07.12. abends | ✅ 07.12. 12:45, Tag `r2-m1` (QA GPU: T1 T7 S1 S2 S4 P1 P2 G1 ✅) |
 | Testseite für Auftraggeber (Port 18104) + Prüfliste | Di 08.12. vormittags | ✅ vorgezogen 07.12. (lokal, Stand `r2-m1`) |
-| M2 MVP: alle MUST | Di 08.12. abends | ⏳ |
+| M2 MVP: alle MUST | Di 08.12. abends | ✅ Spiele/Leben/Audio 07.12. 13:50 (QA GPU 019: S3 L1 L2 L3 N1 G2 G3 G4 G6 A1 A2 ✅), Tag `r2-m2` |
 | Feature-Freeze | Mi 09.12. 12:00 | ⏳ |
 | Abgabematerial (Post, KI-Nachweis, Trailer) | Mi 09.12. 18:00 | ⏳ |
 | Abgabe | Mi 09.12. 23:59 | ⏳ |
@@ -19,9 +19,18 @@
 | 07.12. | Puzzle-Schlittenbild verworfen (Anatomie), Reservebild „Rentier“ genommen | Übernahmeregel vorab, prompts/006 |
 | 07.12. | Baum-Versuch 2 nicht übernommen (Median 6 < 7) | R-Regel-vorab; Branch r2/realismus/baum2 bleibt als Nachweis |
 | 07.12. | Autonomie (N45): keine Downloads, CC0 nur optional | Auftraggeber 11:55 |
+| 07.12. | G5 „Stiefel füllen“ doch umgesetzt (Zeit da), boots-Päckchen = Spiel; Finale (G7) über `finale:start` nach dem letzten Stern | M2 schneller als geplant |
+| 07.12. | Simon-Stern ab Folge 3, Fangen ab 5, Stiefel ab 5 Treffern (sonst nur Ergebnis) | Stern = „geschafft“, nicht „angeklickt“ |
+| 07.12. | Leben im Raum: 6 MUST umgesetzt (Schlitten, Kerzen, Kugeln, Kamin, Katze, Stiefel); SHOULD 7–9 offen | L1 erfüllt |
 
-## Offen für M2 (Reihenfolge)
-1. Audio (Briefing 008 liegt bereit) · 2. Schlitten mit Nikolaus am Fenster, L3/N1 (009 bereit) · 3. Memory, Simon, Fangen (G2–G4) · 4. Leben im Raum MUST 2–6 (Kerzen, Kugeln, Kamin, Katze, Stiefel) · 5. Fortschritt/Stern/Finale (G6/G7) · 6. Handy-Look (QA: Kachelmuster, flaches Licht auf low), Baum-Realismus · 7. Titelkarte N4
+## Offen nach M2 (Reihenfolge)
+1. Handy-Look (Kachelmuster Wand/Decke, flaches Licht auf low) · 2. Titelkarte N4 + Schlusskarte · 3. Stern am Päckchen größer/heller (gpt-5 übersieht ihn im Gesamtbild) · 4. Finale auf Handy deutlicher (gpt-5 nennt Glitzerschnee dort nicht) · 5. Texte: „weiche der Kohle aus“, Bestwert-Einheit im Memory · 6. SHOULD-Leben (Spieluhr, Lichterkette, Fensterhauch) · 7. T4/T6 Qualität + Gerätematrix · 8. Abgabematerial
 
-## Prüfliste für den Auftraggeber (Testseite)
-1. Öffnet die Stube ohne Fehler (Fenster, Wände, Boden)? 2. Glühen die fünf Päckchen beim Darüberfahren bzw. Antippen? 3. Rotes Päckchen: Packt es sich sichtbar aus und wächst das Puzzle heraus? 4. Puzzle per Finger lösbar, kommt der kleine Nikolaus? 5. Schließen per ✕, Esc oder Wisch: Zoomt es zurück? 6. Handy hochkant: sind Baum und alle Päckchen im Bild? 7. Andere Päckchen zeigen „Bald geht es hier los“ (gewollt).
+## Prüfliste für den Auftraggeber (Testseite, Stand M2)
+1. Öffnet die Stube ohne Fehler (Fenster, Wände, Boden)? Nach dem ersten Tippen: leise Musik + Kaminknistern, Stumm-Knopf unten rechts.
+2. Fliegt nach ein paar Sekunden der Nikolaus mit Schlitten am Fenster vorbei? Fenster antippen → er kommt sofort und winkt.
+3. Raum antippen: Kerze am Baum (aus/an), Christbaumkugel (schwingt, klingt), Kamin (Scheit, Funken), Stiefel am Fenster (Mandarine hüpft), Katze auf dem Teppich (streckt sich, schnurrt; 3× → schaut zum Fenster).
+4. Die fünf Päckchen: rot = Schiebepuzzle, grün = Memory, blau = Kerzen-Melodie (die echten Baumkerzen blinken mit), gold = Geschenke fangen, weiß = Stiefel füllen.
+5. Jedes Spiel: verstanden in 5 s? Ergebnis, Bestwert, „Nochmal“? Danach goldener Stern auf dem Päckchen (auch nach Neuladen).
+6. Alle fünf geschafft → Baum strahlt auf, goldener Schnee.
+7. Handy hochkant: Baum, Päckchen, Katze und halbes Fenster im Bild (Kamin bewusst nicht).
