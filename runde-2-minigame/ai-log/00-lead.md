@@ -243,3 +243,10 @@ Format und Regeln: `ai-log/README.md`.
 
   - Verbrauch laut `usage_report` (heute, 18:20 CET, alle Sessions des Tages, Rohdaten `_work/abgabe-r2/usage-1820.json`): 1992 LLM-Aufrufe, 1 784 988 Ausgabe-Tokens, Cache-Treffer 70,4 %, Kosten 111,07 USD (ohne openai-codex, dort weist die Plattform keine Kosten aus). Je Modell: opus-5-5 721 Aufrufe / 81,79 USD; fable-5-2 67 / 22,48 USD; sonnet-5-5 80 / 4,54 USD; sonnet-5 47 / 2,25 USD; openai-codex/gpt-6.2-sol 1077 / keine Angabe.
   - Gemeinsamer Abgleich mit 08f2044c: Probe-Merge `r2/media/neu` (07a11e8) + `r2/docs/protokoll` ist konfliktfrei. Der Check meldet dort aber ❌ (c), weil die 16 neu aufgenommenen Screenshots noch die alten sha256 im Register haben. Die Neu-Registrierung (`scripts/ailog.sh asset`, alte Zeilen `status: verworfen`) gehört zum Besitz media/ von 08f2044c. Nach dessen Merge wird `protokoll-check.sh` erneut ausgeführt.
+
+### 022 · 2026-12-07 18:30 CET · Soundtrack-Paket (Auftraggeber 18:12, N52)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude Opus 5.5; generate_music google/lyria-3-pro-preview (14×); ffmpeg; ask_agent
+- **Prompt/Auftrag:** prompts/046-audio-soundtrack-lyria.md (Prompts wörtlich + Briefing 046b)
+- **Ergebnis:** 14 Lyria-Kandidaten selbst erzeugt (18:15–18:23), 7 per vorab festgelegter Messregel gewählt, −18 LUFS, nahtloser Loop, 5.514.550 B; Assets registriert, GESPRAECH N52/A52, Commits 4c88eeb + 5c1b36d auf r2/audio/soundtrack (Worktree _wt/r2-audio-soundtrack). Einbau/Tests/HOERPROBE an schneekugel-audio (bf1ac5b1, Port 18252). Reihenfolge: Merge Soundtrack → danach Trailer-Neuaufnahme (Auftrag 08f2044c fortsetzen), Medien-Auftrag fac18633 darf Trailer bis dahin nicht als final melden.
+- **Belege:** _work/r2-soundtrack/{roh,kand,out}/; ai-log/04-audio.md#005
