@@ -14,7 +14,15 @@ SKIP = ('node_modules/', 'dist/', '_work/', '_wt/')
 SKIP_IN = ('/ai-log/prompts/',)  # Briefings sind wörtliche Ablagen, ihre Links gelten im Ziel-Kontext
 LINK = re.compile(r'(?<!\\)!?\[(?:[^\]\\]|\\.)*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)')
 HTML = re.compile(r'''(?:src|href)\s*=\s*["']([^"']+)["']''')
-FENCE = re.compile(r'^(```|~~~)')
+FENCE = re.compile(r'^(`{3,}|~{3,})')  # Codezaun; Länge zählt (CommonMark: schließt nur gleicher Typ, ≥ gleiche Länge)
+
+def fence_step(open_fence, stripped):
+    m = FENCE.match(stripped)
+    if not m: return open_fence
+    f = m.group(1)
+    if open_fence is None: return f
+    if f[0] == open_fence[0] and len(f) >= len(open_fence) and stripped.strip() == f: return None
+    return open_fence
 
 def slug(h):
     h = re.sub(r'[`*_~\[\]]|<[^>]+>', '', h.strip()).lower()
@@ -29,10 +37,11 @@ def anchors(path, cache={}):
         except OSError:
             text = ''
         infence = False
+        infence = None
         for line in text.splitlines():
-            if FENCE.match(line):
-                infence = not infence
-            if infence:
+            was = infence
+            infence = fence_step(infence, line.strip())
+            if was is not None or infence is not None:
                 continue
             m = re.match(r'^#{1,6}\s+(.*?)\s*#*\s*$', line)
             if m:
@@ -53,11 +62,11 @@ def files(args):
 def main():
     dead, ok, ext = [], 0, 0
     for md in files(sys.argv[1:]):
-        infence = False
+        infence = None
         for no, line in enumerate(open(md, encoding='utf-8'), 1):
-            if FENCE.match(line.strip()):
-                infence = not infence
-            if infence:
+            was = infence
+            infence = fence_step(infence, line.strip())
+            if was is not None or infence is not None:
                 continue
             line = re.sub(r'`[^`]*`', '', line)  # Inline-Code ist kein Link
             for target in LINK.findall(line) + HTML.findall(line):
