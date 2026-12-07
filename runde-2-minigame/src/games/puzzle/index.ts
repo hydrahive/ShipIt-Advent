@@ -1,14 +1,205 @@
-// Schiebepuzzle 3×3 (Besitz: r2/gameplay). Lead-Platzhalter: nur Vertrag, Spiel kommt in M1.
 import type { GameDef } from '../../core/types';
+import { distance, EMPTY, GOAL, isSolved, shuffle, slide } from './board';
+import { celebration } from './celebration';
+import { fallbackCount, loadPictures, nextIndex, placeholder, rememberNext } from './pictures';
+import './puzzle.css';
+
+const hint = 'Tippe ein Teil neben der Lücke an oder schiebe es mit dem Finger hinein.';
+const time = (ms: number) => {
+  const seconds = Math.floor(ms / 1000);
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+};
 
 export const puzzle: GameDef = {
   id: 'puzzle',
   title: 'Nikolaus-Schiebepuzzle',
-  hint: 'Tippe ein Teil neben der Lücke an, bis das Bild wieder stimmt.',
+  hint,
   mount(el, api) {
-    el.innerHTML = `<p style="font:20px system-ui;text-align:center">${this.hint}</p>`;
-    const b = document.createElement('button'); b.textContent = 'Gelöst (Platzhalter)';
-    b.onclick = () => api.win({ moves: 0, ms: 0 }); el.append(b);
-    return { destroy() { el.replaceChildren(); } };
+    const root = document.createElement('section');
+    root.className = 'pz';
+    root.setAttribute('aria-label', this.title);
+    root.innerHTML = `
+      <header class="pz-head">
+        <p class="pz-title">Nikolaus-Schiebepuzzle</p>
+        <p class="pz-hint">${hint}</p>
+      </header>
+      <dl class="pz-stats">
+        <div><dt>Züge</dt><dd class="pz-moves">0</dd></div>
+        <div><dt>Zeit</dt><dd class="pz-time">0:00</dd></div>
+        <div><dt>Bestzeit</dt><dd class="pz-best">–</dd></div>
+      </dl>
+      <div class="pz-stage">
+        <div class="pz-board" role="group" aria-label="Schiebepuzzle, drei mal drei">
+          <div class="pz-full" aria-hidden="true"></div>${celebration}
+        </div>
+      </div>
+      <div class="pz-controls">
+        <button type="button" class="pz-peek" aria-pressed="false" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+          Vorschau
+        </button>
+        <button type="button" class="pz-again" hidden>Nochmal (neues Bild)</button>
+        <span class="pz-caption"></span>
+      </div>
+      <p class="pz-sr" role="status"></p>`;
+    el.append(root);
+    const get = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+    const boardEl = get('.pz-board'), peek = get<HTMLButtonElement>('.pz-peek'), again = get<HTMLButtonElement>('.pz-again');
+    const caption = get('.pz-caption'), cheer = get('.pz-cheer'), status = get('.pz-sr');
+    const movesEl = get('.pz-moves'), timeEl = get('.pz-time'), bestEl = get('.pz-best');
+    const tiles = GOAL.slice(0, EMPTY).map(tile => {
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'pz-tile'; button.dataset.tile = String(tile);
+      button.style.backgroundPosition = `${(tile % 3) * 50}% ${Math.floor(tile / 3) * 50}%`;
+      // Klick mit Tastatur/Assistenztechnik; Pointer-Eingaben laufen gemeinsam über pointerup.
+      button.addEventListener('click', event => { if (event.detail === 0) move(tile); });
+      boardEl.append(button);
+      return button;
+    });
+    const lifecycle = new AbortController();
+    const manifestTimer = window.setTimeout(() => lifecycle.abort(), 700);
+    const manifest = loadPictures(lifecycle.signal).finally(() => clearTimeout(manifestTimer));
+    let board: number[], moves = 0, start: number | null = null, elapsed = 0;
+    let solved = false, disposed = false, previewing = false;
+    let previewTimer = 0, cheerTimer = 0;
+    let pointer: { id: number; x: number; y: number; tile: number | null } | null = null;
+
+    function updateClock() {
+      if (!solved && start !== null) elapsed = performance.now() - start;
+      timeEl.textContent = time(elapsed);
+    }
+    function updateBest() {
+      const best = api.best();
+      bestEl.textContent = best?.ms == null ? '–' : time(best.ms);
+      if (best?.moves != null) bestEl.append(Object.assign(document.createElement('small'), { textContent: ` · ${best.moves} Z` }));
+    }
+    function render() {
+      const gap = board.indexOf(EMPTY);
+      board.forEach((tile, pos) => {
+        if (tile === EMPTY) return;
+        const button = tiles[tile];
+        button.style.transform = `translate(${(pos % 3) * 100}%, ${Math.floor(pos / 3) * 100}%)`;
+        button.setAttribute('aria-label', `Teil ${tile + 1}, Reihe ${Math.floor(pos / 3) + 1}, Spalte ${pos % 3 + 1}`);
+        button.setAttribute('aria-disabled', String(solved || distance(pos, gap) !== 1));
+      });
+      movesEl.textContent = String(moves);
+    }
+    function showPreview(show: boolean) {
+      clearTimeout(previewTimer);
+      previewing = show;
+      boardEl.classList.toggle('pz-previewing', show);
+      peek.setAttribute('aria-pressed', String(show));
+      if (show) previewTimer = window.setTimeout(() => showPreview(false), 1600);
+    }
+    function move(tile: number): boolean {
+      if (solved || previewing || tile === EMPTY || !slide(board, tile)) return false;
+      start ??= performance.now();
+      moves++;
+      updateClock();
+      if (isSolved(board)) {
+        solved = true;
+        elapsed = Math.max(1, Math.round(elapsed));
+        peek.disabled = true;
+        // Erst das letzte Teil gleiten lassen, dann Raster ausblenden und Nikolaus hereinlassen.
+        boardEl.classList.add('pz-finishing');
+        cheerTimer = window.setTimeout(() => {
+          boardEl.classList.add('pz-solved');
+          cheer.hidden = false;
+          again.hidden = false;
+          api.audio.sfx('bell');
+        }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 135);
+        api.win({ moves, ms: elapsed });
+        updateBest();
+        status.textContent = `Wunderbar gelöst! ${moves} Züge in ${time(elapsed)}.`;
+      }
+      render();
+      return true;
+    }
+    async function showPicture() {
+      const pictures = await manifest;
+      if (disposed) return;
+      const index = pictures.length ? nextIndex('bilder', pictures.length) : 0;
+      let picture: (typeof pictures)[number] | undefined = pictures[index];
+      if (picture) {
+        const image = new Image();
+        image.src = picture.file;
+        let timer = 0;
+        const ready = await Promise.race([image.decode().then(() => true, () => false),
+          new Promise<boolean>(resolve => { timer = window.setTimeout(() => resolve(false), 850); })]);
+        clearTimeout(timer);
+        if (disposed) return;
+        rememberNext('bilder', index);
+        if (!ready) picture = undefined;
+      }
+      if (!picture) {
+        const fallback = nextIndex('canvas', fallbackCount);
+        picture = placeholder(fallback);
+        rememberNext('canvas', fallback);
+      }
+      boardEl.style.setProperty('--pz-picture', `url(${JSON.stringify(picture.file)})`);
+      boardEl.classList.remove('pz-loading');
+      caption.textContent = picture.title;
+      peek.disabled = solved;
+    }
+    function begin() {
+      showPreview(false);
+      solved = false; moves = 0; start = null; elapsed = 0;
+      cheer.hidden = again.hidden = peek.disabled = true;
+      status.textContent = ''; caption.textContent = '';
+      boardEl.classList.remove('pz-finishing', 'pz-solved');
+      boardEl.classList.add('pz-loading');
+      boardEl.style.removeProperty('--pz-picture');
+      board = shuffle();
+      boardEl.classList.add('pz-resetting');
+      render();
+      boardEl.getBoundingClientRect();
+      boardEl.classList.remove('pz-resetting');
+      updateClock(); updateBest();
+      void showPicture();
+    }
+    peek.addEventListener('click', () => showPreview(!previewing));
+    again.addEventListener('click', begin);
+    boardEl.addEventListener('pointerdown', event => {
+      event.stopPropagation();
+      if (solved || previewing || !event.isPrimary || event.button !== 0) return;
+      const tile = (event.target as Element).closest<HTMLElement>('.pz-tile');
+      (tile ?? boardEl).setPointerCapture(event.pointerId);
+      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, tile: tile ? Number(tile.dataset.tile) : null };
+    });
+    boardEl.addEventListener('pointermove', event => { if (pointer?.id === event.pointerId) event.stopPropagation(); });
+    boardEl.addEventListener('lostpointercapture', event => { if (pointer?.id === event.pointerId) pointer = null; });
+    boardEl.addEventListener('pointerup', event => {
+      if (pointer?.id !== event.pointerId) return;
+      event.stopPropagation();
+      const { x, y, tile } = pointer;
+      pointer = null;
+      const dx = event.clientX - x, dy = event.clientY - y;
+      if (Math.hypot(dx, dy) < 14) { if (tile !== null) move(tile); return; }
+      const gap = board.indexOf(EMPTY), horizontal = Math.abs(dx) > Math.abs(dy);
+      const from = gap - (horizontal ? Math.sign(dx) : Math.sign(dy) * 3);
+      if (from >= 0 && from < board.length && distance(from, gap) === 1 && (tile === null || board[from] === tile)) move(board[from]);
+    });
+    const debug = {
+      solve() {
+        if (disposed || solved) return false;
+        showPreview(false);
+        board = [...GOAL]; slide(board, EMPTY - 1);
+        boardEl.classList.add('pz-resetting');
+        render();
+        tiles[EMPTY - 1].getBoundingClientRect(); // Startposition vor der CSS-Transition anwenden.
+        boardEl.classList.remove('pz-resetting');
+        return move(EMPTY - 1);
+      },
+    };
+    const debugWindow = window as Window & { __R2_DEBUG__?: typeof debug };
+    debugWindow.__R2_DEBUG__ = debug;
+    const clock = window.setInterval(updateClock, 200);
+    begin();
+    return { destroy() {
+      disposed = true; lifecycle.abort();
+      clearInterval(clock); clearTimeout(previewTimer); clearTimeout(cheerTimer);
+      if (debugWindow.__R2_DEBUG__ === debug) delete debugWindow.__R2_DEBUG__;
+      root.remove();
+    } };
   },
 };

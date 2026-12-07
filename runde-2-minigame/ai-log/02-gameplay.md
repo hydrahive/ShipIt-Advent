@@ -8,3 +8,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/005-gameplay-puzzle.md
 - **Ergebnis:** Legal gemischtes Brett mit Paritätsprüfung, getrennte Rekorde für Züge/Zeit/Punkte.
 - **Belege:** src/games/puzzle/board.ts; src/games/common/progress.ts
+
+### 002 · 2026-12-07 11:54 CET · Spielpanel und Nikolaus-Jubel
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/005-gameplay-puzzle.md
+- **Ergebnis:** DOM/CSS-Panel, Tap/Wisch, Timer, Bestwerte, Vorschau, Rotation, Canvas-Fallback, winkender Nikolaus. CC0-Suche (Grab3D, Kenney, Quaternius, Poly Pizza) ohne passenden 2D-Treffer; keine Fremd-Assets.
+- **Belege:** src/games/puzzle/{index.ts,pictures.ts,celebration.ts,puzzle.css}
