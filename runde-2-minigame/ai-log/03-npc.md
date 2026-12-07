@@ -50,3 +50,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/022-npc-spieluhr.md
 - **Ergebnis:** CC0-Kataloge Grab3D, Kenney, Quaternius und Poly Pizza vorab auf passende Requisiten geprüft; kein passendes Ergebnis verwendet. Hocker, Holzkästchen, Messingkurbel und Mitra-Nikolaus sind vollständig prozedural. Stille Nacht, Franz Xaver Gruber (1818), eigener kurzer Glockensatz über SFX (kein Download).
 - **Belege:** src/life/music-box.ts, src/life/music-box-model.ts; QA folgt.
+
+### 008 · 2026-12-07 14:18 CET · Fenster-Lichterkette
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/022-npc-spieluhr.md
+- **Ergebnis:** 36 prozedurale, instanzierte HDR-Lämpchen; zwei sichtbare Meshes, keine echten Lichter. Vier Modi warm/funkeln/lauf/aus, Kabeltreffer statt einer Fläche über Glas und Hover/Touch-Puls.
+- **Belege:** src/life/fairy-lights.ts; QA folgt.
