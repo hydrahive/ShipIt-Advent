@@ -173,3 +173,10 @@
 - **Prompt/Auftrag:** 030-realismus-hauch-sterne.md: Hauch im Vollbild; Vorab-Regel je Format.
 - **Ergebnis:** Breiter klarer Kern, örtliche Kondenskante, 12 s Rückkehr; GPU-Test in beiden Formaten.
 - **Belege:** GPU- und Logiknachweise folgen.
+
+### 022 · 2026-12-07 15:25 CET · Sterne: helle Silhouetten im Hochformat (Versuch 1)
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** OpenAI (exakte Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** 030-realismus-hauch-sterne.md: drei Sterne im Handy-Vollbild, Desktop bleibt unverändert.
+- **Ergebnis:** Hochformat: etwas höher und weiter vorn, größer, stärker emissiv, mit weichem Sprite-Halo; keine echten Lichter.
+- **Belege:** GPU- und Logiknachweise folgen.
