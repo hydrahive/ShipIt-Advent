@@ -78,3 +78,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/020-world-handylook.md
 - **Ergebnis:** Versuch 1: Handy 8/8/8; Muster 0 ja, Licht flach 1 ja. Desktop 8, ungültige Doppelnote 6/9, 7: Übernahme noch nicht belegt. Versuch 2 setzt stärker ortsgebundene Wärme und sichtbar unregelmäßige Putzlasur ein und bricht mit Längsmaserung das Kacheln der Sockelbohlen.
 - **Belege:** GPU Versuch 1: _work/qa/020-world-handylook/versuch-1/ (Kaltstart Exit 0, 171/127 Calls); Messung Versuch 2 folgt.
+
+### 012 · 2026-12-07 14:35 CET · GPU-Abnahme: Versuch 2 nicht zur Übernahme empfohlen
+- **Agent/Rolle:** schneekugel-world / 3D
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Playwright / Vulkan / openai/gpt-5
+- **Prompt/Auftrag:** prompts/020-world-handylook.md
+- **Ergebnis:** Basis: Median Handy 7, Desktop 8. Versuch 1: Handy 8, Desktop-Dreiermedian wegen Doppelnote 6/9 nicht bestimmbar. Versuch 2: Handy 7, Desktop 8, am Handy 0/3 Muster-ja und 0/3 Licht-flach-ja. Beste belastbare Variante bleibt committet, nicht übernehmen: Handy-Mindestmedian 8 nicht erreicht.
+- **Belege:** shipitgithub/_work/qa/020-world-handylook/: Versuch 2 Kaltstart Exit 0, Calls Desktop/Handy 171/127; Handy 60 FPS im Raum, 57,96 FPS beim Öffnen, 1251 ms bis zum Spiel. Build, e2e, Puzzle Exit 0. Start/Rückkehr Handy Kachel 7,3/20, Desktop 30,9/35; Handy A/B Kachel 43,0 nur informativ. Chromium: Desktop, Handy, Tablet; kein Firefox-/Safari-Beleg. S1 visuell nicht abgenommen, S5 Kaltstart belegt.
