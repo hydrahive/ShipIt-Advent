@@ -2,17 +2,8 @@ import type { MusicTrack } from '../core/types';
 
 export type LocationTrack = Exclude<MusicTrack, 'gramophone'>;
 
-// Nur mitgelieferte Dateien anfragen. Orte ohne Asset behalten ihre Partitur.
-export const musicFiles: Partial<Record<LocationTrack, string>> = {
-  desk: 'desk.mp3',
-  village: 'village.mp3',
-  sleigh: 'sleigh.mp3',
-  bakery: 'bakery.mp3',
-  livingroom: 'livingroom.mp3',
-  chapel: 'chapel.mp3', // Es ist ein Ros entsprungen (Praetorius 1609), Lyria: Orgel + wortloser Chor
-  workshop: 'workshop.mp3',
-  finale: 'finale.mp3',
-};
+// Runde 2 liefert nur Synth-Partituren. Ohne registrierte Assets kein Fetch.
+export const musicFiles: Partial<Record<LocationTrack, string>> = {};
 
 export function createMusicFiles(context: AudioContext) {
   const buffers = new Map<string, AudioBuffer>();

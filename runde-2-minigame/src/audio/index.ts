@@ -4,7 +4,7 @@ import { createMusicFiles, type LocationTrack } from './files';
 import { createGraph, cutoff } from './graph';
 import { playNote, scheduleWindow, trackInput, type Score } from './score';
 import { scores } from './scores';
-import { playEffect } from './sfx';
+import { playEffect, type RoomSfxName } from './sfx';
 import { unit } from './synth';
 
 const FADE = 1.5;
@@ -13,7 +13,9 @@ const TIMER_MS = 40;
 
 type Layer = ReturnType<typeof trackInput> & { score: Score; buffer?: AudioBuffer; start: number; cursor: number; end: number };
 
-export function createAudio(): Audio {
+type RoomAudio = Audio & { roomSfx(name: RoomSfxName): void };
+
+export function createAudio(): RoomAudio {
   let muted = false;
   let lowpass = 0;
   let wind = 0;
@@ -29,7 +31,7 @@ export function createAudio(): Audio {
   let beds: ReturnType<typeof createBeds> | undefined;
   let timer: number | undefined;
   const retiring: Layer[] = [];
-  const lastEffect = new Map<SfxName, number>();
+  const lastEffect = new Map<SfxName | RoomSfxName, number>();
 
   function tick() {
     if (!context || context.state !== 'running' || !graph) return;
@@ -44,9 +46,10 @@ export function createAudio(): Audio {
       }
       const start = t + 0.025;
       // Der Bus gehört der einzelnen Schicht und bleibt beim Crossfade unverändert.
-      const input = trackInput(context, wanted === 'desk' ? graph.outsideMusic : graph.music, score);
+      const inRoom = wanted === 'livingroom';
+      const input = trackInput(context, inRoom || wanted === 'desk' ? graph.outsideMusic : graph.music, score);
       input.gain.gain.value = 0;
-      glide(input.gain.gain, 1, start, layer ? FADE : 0.24);
+      glide(input.gain.gain, inRoom ? 0.32 : 1, start, layer ? FADE : 0.24);
       let source: AudioBufferSourceNode | undefined;
       if (buffer) {
         source = context.createBufferSource();
@@ -85,6 +88,15 @@ export function createAudio(): Audio {
     tick();
   }
 
+  function sfx(name: SfxName | RoomSfxName, opts?: Parameters<Audio['sfx']>[1]) {
+    // Vor dem Nutzerklick keine verspätete Warteschlange für Transienten.
+    if (!graph || !context || context.state !== 'running' || muted) return;
+    const t = context.currentTime;
+    if (t - (lastEffect.get(name) ?? -Infinity) < 0.055) return;
+    lastEffect.set(name, t);
+    playEffect(graph.synth, graph.sfx, name, t + 0.008, opts);
+  }
+
   return {
     async unlock() {
       if (!context) {
@@ -105,14 +117,8 @@ export function createAudio(): Audio {
       }
       tick();
     },
-    sfx(name, opts) {
-      // Vor dem Nutzerklick keine verspätete Warteschlange für Transienten.
-      if (!graph || !context || context.state !== 'running' || muted) return;
-      const t = context.currentTime;
-      if (t - (lastEffect.get(name) ?? -Infinity) < 0.055) return;
-      lastEffect.set(name, t);
-      playEffect(graph.synth, graph.sfx, name, t + 0.008, opts);
-    },
+    sfx,
+    roomSfx: name => sfx(name),
     music,
     ambience(name, gain = 1) {
       const next = unit(gain);

@@ -9,7 +9,32 @@ const bronze: Modes = [[0.50, 0.20, .120], [1, 0.50, .097], [1.20, 0.17, .061], 
 const glassModes: Modes = [[1, .61, .060], [1.58, .36, .038], [2.18, .24, .024], [2.82, .17, .013], [3.51, .12, .010]];
 const steel: Modes = [[1, .48, .029], [1.27, .33, .021], [1.83, .48, .015], [2.54, .31, .010], [3.12, .13, .006]];
 
-export const effects: Record<SfxName, (v: Voice) => void> = {
+export type RoomSfxName = 'candleOut' | 'candleOn' | 'catPurr' | 'catLook';
+
+const effects: Record<SfxName | RoomSfxName, (v: Voice) => void> = {
+  candleOut: v => {
+    v.noise(0, .28, .24, 980, 490, .061); // Atem
+    v.noise(.085, .15, .16, 4900, 1700, .017); // Docht zischt
+  },
+  candleOn: v => {
+    v.noise(0, .037, .29, 3400, 1150, .002); // Streichholzstreifer
+    v.noise(.035, .053, .17, 2000, 500, .004);
+    v.noise(.078, .16, .14, 4600, 1600, .013);
+  },
+  catPurr: v => {
+    // Sanft modulierte tiefe Pulse; Obertöne sind auch auf Handy-Lautsprechern hörbar.
+    for (let i = 0; i < 21; i++) {
+      const t = i * .041;
+      const level = Math.sin(Math.PI * (i + 1) / 22);
+      v.tone(t, .077, .052 * level, 114, 94, 'triangle');
+      v.noise(t, .053, .041 * level, 260, 145, .013);
+    }
+  },
+  catLook: v => {
+    v.tone(0, .14, .12, 323, 482, 'triangle', .17);
+    v.tone(.086, .24, .085, 470, 240, 'triangle', .24);
+    v.noise(.12, .17, .043, 1160, 590, .024);
+  },
   bell: v => v.strike(0, 665, .32, bronze),
   chime: v => [[0, 1640, .22], [.036, 1936, .13], [.083, 1415, .15]].forEach(([t, f, level]) => v.strike(t, f, level, bronze)),
   glass: v => {
@@ -97,7 +122,7 @@ class Voice {
   }
 }
 
-export function playEffect(synth: Synth, out: AudioNode, name: SfxName, at: number, opts?: Options) {
+export function playEffect(synth: Synth, out: AudioNode, name: SfxName | RoomSfxName, at: number, opts?: Options) {
   const volume = unit(opts?.volume ?? 1);
   if (!volume) return;
   const rawPitch = opts?.pitch ?? 1;
