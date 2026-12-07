@@ -369,3 +369,10 @@ TZ=Europe/Berlin date '+%Y-%m-%d %H:%M:%S %Z'
 ```
 
 16 Suiten + zwei Toolsuiten = 18 Browser-Suiten, Build separat (19 Schritte im Lead-Lauf); 9 Raumzieltypen bestätigt durch Vergleich der neun emittierenden Dateien und der IDs in `ARCHITEKTUR.md`. Paketversionen Three.js 0.187.0 und Vite 8.4.0, `dist/` 1.639.853 Byte. Abgabe: 16 PNG-Dateien technisch geprüft, GPU-Herkunft protokolliert in 024–026; Trailer `40.000000` s mit Ton; Post 1033/823 Zeichen. K1: Rollenlogs vorhanden; Register per Python (`json.loads`, Format `[0-9a-f]{64}`, `hashlib.sha256(Path(...).read_bytes()).hexdigest()`, Vergleich mit den Credits-Zeilen) geprüft: 31 JSONL-Einträge, 29 aktiv, keine Abweichung und kein aktiver Eintrag fehlt in Credits. `AI_PROCESS.md` bleibt der dort als solcher beschriftete Skript-Snapshot (nicht im Besitz); für einen neuen Snapshot nach den parallelen Merges ist der Lead zuständig. K2: Abgabematerial und lokale Pages-Struktur geprüft; öffentliche Version weiterhin nicht freigegeben. Keine Downloads, Installation, Änderung an der Auftraggeber-Testseite, Push oder Merge.
+
+### 028 · 2026-12-07 18:12 CET · 044 – Neue GPU-Screenshots
+- **Agent/Rolle:** schneekugel-engine / Engine
+- **Modell/Tool:** Playwright Chromium / ANGLE Vulkan
+- **Prompt/Auftrag:** Lead-Briefing 044
+- **Ergebnis:** 94e8751 im separaten, losgelösten Worktree gebaut; 16 neue GPU-PNGs unter geteilter Sperre. NVIDIA GeForce RTX 5060 Ti; Stube 182 Draw Calls Desktop, 149 Handy. Testseite 18104 und ihr dist unverändert.
+- **Belege:** media/{01–08,h1–h8}-*.png; media-verify.mjs --nur-screenshots erfolgreich (1920×1080 und 1170×2532).
