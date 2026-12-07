@@ -22,3 +22,40 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/004-uifx-uebergang.md
 - **Ergebnis:** Build (mit tsc und GLSL-Check) sowie Touch-e2e grün. Echtzeit auf RTX 5060 Ti: Desktop High 1224/1227 ms; Handy-Format Medium 1231/1229 ms; jeweils 60 FPS, P95-Framezeit 17 ms. X, Esc, Touch-Wisch und Tap daneben geprüft. Zweite Eingabe während opening öffnet kein zweites Panel. Blur und Low-Fallback getrennt geprüft. World-Update lief 36-mal/46-mal während game; der statische Graybox-Hintergrund zeigt aber noch keine Weltanimation (Kachel-Maximum offen zu offen 0,0). T7 vollständig erst mit allen echten Spielen.
 - **Belege:** Workspace _work/qa/r2-uifx-uebergang/{desktop-*.jpg,handy-*.jpg,echtzeit.mjs,echtzeit.json,kaltstart.json,kaltstart/}; 9+9 GPU-Echtzeitbilder, ohne manualClock. Kaltstart vs. Rückkehr: Kachel-Maximum Desktop/Handy 0,0/255. Einzelbewertung desktop-04-licht.jpg: „8 – Das geöffnete Päckchen mit warmem, ausströmendem Licht ist gut erkennbar; klare zentrale Platzierung und Lichtstrahl, nur leichte Überstrahlung nimmt etwas Detail.“ Handy-Panel Medium: 8/10 (klarer Titel und gute Abhebung); Handy-Low: 9/10 (klar, dunkel statt unscharf, nichts abgeschnitten).
+
+### 004 · 2026-12-07 14:17 CET · Titelkarte und Nikolaus-Gruß
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/021-uifx-titel.md
+- **Ergebnis:** CC0-Kataloge per Websuche geprüft; Grab3D Santa Claus ist eine 3D-Figur mit Zipfelmütze. Für die verlangte selbst gezeichnete 2D-Silhouette mit Bischofsmitra keine Fremdasset-Übernahme. Karten mit eigenem, lokal eingebettetem SVG und Systemschrift.
+- **Belege:** src/ui/{cards.ts,cards.css,nikolaus.svg}; GPU-Belege folgen.
+
+### 005 · 2026-12-07 14:19 CET · Qualitätsregler
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/021-uifx-titel.md
+- **Ergebnis:** 44-px-Schalter links neben Audio, Auswahlmenü mit drei deutschen Stufen, Speicherung und URL-Priorität; im Spiel ausgeblendet. Nutzt bestehende Qualitätsprofile, Partikel und Post-FX.
+- **Belege:** src/ui/quality-control.{ts,css}; GPU-Belege folgen.
+
+### 006 · 2026-12-07 14:21 CET · GPU-Abnahme vorbereitet
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/021-uifx-titel.md
+- **Ergebnis:** Echtzeitprüfung von Auto-Wahl, Grafikstufen, Karten, echtem Finale nach letztem Spiel und Bilddifferenzen.
+- **Belege:** tests/quality.mjs; Lauf folgt unter Browser-Sperre auf Port 18261.
+
+### 007 · 2026-12-07 14:34 CET · GPU-Abnahme N4, T4 und G7
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen); analyze_image openai/gpt-5; Chromium/Vulkan RTX 5060 Ti
+- **Prompt/Auftrag:** prompts/021-uifx-titel.md. Titelbilder: „Welches Fest bzw. welche Figur ist das Thema dieses Bildes? Antworte kurz.“ Finale: „Was steht auf der Karte, und ist der Baum sichtbar?“
+- **Ergebnis:** Titel passt bei 360×640, 390×844 und 1280×720. Enter und Touch starten Audio; gemessen 380 ms Fade / 421 ms bis Dialog entfernt. Auf beiden Formaten je Niedrig/Mittel/Hoch: Pixelratio 1/1,5/2, Schatten aus/an/an, 77/122/174 Fensterflocken, Post-FX aus/an/an. Auto Handy low, Desktop high. Echter Finale-Pfad: vier Spiele als erledigt vorbereitet, Puzzle gelöst und geschlossen, genau ein Event in room, Stern-Emission 0→5,92 und 100 statt 0 Finale-Flocken. Karten-Tap und Ablauf nach 8 s geprüft.
+- **Belege:** `shipitgithub/_work/qa/r2-uifx-titel/`: GPU-Bilder im Basisordner, `quality.log`, `nachmessung.log`, `build.log`, `regression.log`, `kaltstart/`. GPU-Stufen Kachel-Maxima in Nachmessung: 84,7 / 33,1 / 68,1 von 255 (Low↔Medium / Medium↔High / Low↔High); Echtzeit, Szenenanimation trägt zur Differenz bei. Desktop maximal 171 Draw Calls. Build, E2E (1640 ms, Stern, errors:[]) und Puzzle (200/200) grün. Kaltstart/Rückkehr: Desktop 32,5 ≤ 34,9, Handy 6,8 ≤ 20,0; keine Anwendungsfehler.
+- **gpt-5 wörtlich, Desktop und Handy mit Text:** „Nikolausabend – Sankt Nikolaus.“
+- **gpt-5 wörtlich, Desktop und Handy ohne Text:** „Sankt Nikolaus (Nikolaustag).“
+- **gpt-5 wörtlich, Handy-Finale:**
+
+  > Auf der Karte steht:
+  > "Frohen Nikolausabend! – Dein Nikolaus
+  > Alle fünf Päckchen geschafft"
+  >
+  > Ja, der Weihnachtsbaum ist klar sichtbar – geschmückt, mit Geschenken darunter.

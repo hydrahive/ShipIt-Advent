@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ffebbc"/><stop offset="1" stop-color="#b87b40"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#9d582f" stop-opacity=".5"/><stop offset="1" stop-color="#9d582f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="120" cy="120" r="120" fill="url(#halo)"/>
+  <circle cx="120" cy="120" r="100" fill="none" stroke="#e9b97b" stroke-opacity=".38"/>
+  <circle cx="120" cy="120" r="93" fill="none" stroke="#e9b97b" stroke-opacity=".34" stroke-dasharray="1 5"/>
+  <path fill="#edc183" d="M56 52q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8ZM43 97q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5ZM186 45q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6ZM196 116q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7Z"/>
+  <!-- Bischofsmitra, Mantel und Lockenbart als geschnittene Kontur -->
+  <path d="M116 29 86 55q-6 15-3 32l4 14q-7 14 2 24l-12 5q-26 12-29 44 31 27 68 27 39 0 61-20l-8-21q-5-24-26-33 11-11 4-25l5-16q2-9-5-31Z" fill="#491e20" stroke="url(#gold)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M116 29 86 55q-6 15-3 32 33 11 69-1 2-9-5-31Z" fill="#923e3b" stroke="url(#gold)" stroke-width="2"/>
+  <path d="M116 48v29m-9-19h18M86 82q30 10 63-1" fill="none" stroke="#f2cb8e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M91 96q11-7 21-1 4-4 9 0 15-6 23 0l3 13q6 8-2 14 4 9-6 13-1 10-11 12-4 10-14 10-8-1-11-8-10 0-12-11-11-3-7-12-9-5-3-14Z" fill="url(#gold)"/>
+  <path d="M98 103q5-4 9 0m18 0q5-4 9 0m-16 7q-6-5-13 3-4 5-9 3 6 6 14 2l8-5 8 5q8 4 14-2-5 2-9-3-7-8-13-3Zm-16 17q2 6 9 8m16-2q3-1 5-5m-18 17q4 1 7-3" fill="none" stroke="#63362b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M76 137q13 28 40 39 25-11 37-39m-37 39v22m-44-35-7 24m87-22 8 23" fill="none" stroke="#d5a469" stroke-width="2"/>
+  <!-- Bischofsstab und Päckchen -->
+  <path d="M174 193V92c0-22 26-21 26-5 0 11-15 13-15 4 0-4 4-5 6-4" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M62 164h40v29H62zM59 159h46v9H59z" fill="#6d3131" stroke="#ecbe81" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M82 192v-32m0 0c-21-1-15-17-6-9l6 9c20-1 15-17 6-9Z" fill="none" stroke="#f3d09c" stroke-width="2" stroke-linejoin="round"/>
+</svg>
