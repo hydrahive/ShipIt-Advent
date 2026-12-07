@@ -66,3 +66,28 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/027-fx-matrix.md
 - **Ergebnis:** Fünf frische Chromium-Kontexte mit echter Eingabe, HUD-/Päckchenprojektion, Kachel-Rückkehr, Framezählung und reproduzierbarer Markdown-Tabelle. Keine App-Änderung.
 - **Belege:** tests/t6-matrix.mjs; Lauf auf Code b429f6c folgt.
+
+### 009 · 2026-12-07 14:57 CET · T6-Gerätematrix auf Main-Code b429f6c bestanden
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen); Chromium/Vulkan RTX 5060 Ti; analyze_image openai/gpt-5
+- **Prompt/Auftrag:** prompts/027-fx-matrix.md; GPU-Bildfrage: „Ist etwas abgeschnitten oder fehlerhaft, und ist der Weihnachtsbaum mit Päckchen gut im Bild?“
+- **Ergebnis:** Alle fünf Formate OK, 107,2 s, Exit 0. Desktop high, Touch inkl. beider Tabletlagen low (pointer coarse); 60,1–60,2 FPS, max. 183 Draw Calls, keine Fehler nach GPU-Bereitschaft. HUD ohne Überlappungen; Puzzle in allen Formaten per Klick/Tap ohne Fallback geöffnet, ohne Scrollen. Alle Rückkehr-Kacheln unter der Grenze. Build, E2E und Puzzle bestanden. Firefox/Safari-WebKit gemäß 026 nicht vorhanden. Keine App-Datei geändert.
+- **Belege:** `shipitgithub/_work/qa/r2-t6-matrix/b429f6c/{matrix.md,run.log,*-titel.png,*-start.png,*-offen.png,*-rueckkehr.png}`. GPT-5 `handy-quer-start.png` wörtlich:
+
+> Kurzcheck:
+> - Nichts Wichtiges ist abgeschnitten. Baum inkl. Stern und alle Päckchen sind komplett und klar im Bild.
+> - Keine offensichtlichen Fehler/Artefakte; Belichtung und Schärfe wirken stimmig.
+>
+> Kleine Optimierungsideen (optional):
+> - Unten rechts die UI‑Symbole wegschneiden.
+> - Etwas vom leeren linken Rand beschneiden oder die Kamera minimal nach rechts/oben, damit der Baum noch zentraler wirkt und der Stern etwas mehr „Luft“ nach oben hat.
+>
+> Fazit: Ja, der Weihnachtsbaum mit den Päckchen ist gut im Bild.
+
+GPT-5 `tablet-start.png` wörtlich:
+
+> Nichts Wichtiges ist abgeschnitten oder fehlerhaft. Der Weihnachtsbaum samt Päckchen ist vollständig und gut sichtbar im Bild.
+>
+> Wenn du noch optimieren willst:
+> - Kamera etwas tiefer oder näher heran, damit weniger Decke und mehr Baum/Päckchen im Bild sind.
+> - Leicht nach rechts schwenken oder enger zuschneiden, um den Baum zentraler zu platzieren.
