@@ -155,3 +155,10 @@ Neutral, drei getrennte Bewertungen (wörtlicher Auszug):
 3. „Realismus: 5 · Stimmung: 9“ — „Man erkennt deutlich einen 3D‑Render: sehr saubere Kanten und wiederholte, glatte Materialien, vor allem an Kamin, Boden und Geschenken.“
 
 Ausschnitt: „Realismus: 3/10 – klar computergeneriert/stylisiert (3D-Render), einfache Texturen und Flammen.“
+
+### 018 · 2026-12-07 16:57 CET · Materialversuch 2: Brennspuren und Papierfasern
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/035-fx-materialien.md
+- **Ergebnis:** Kaminatlas mit individuellen Steinen, Mörtelrelief und Rauheit; variierende Dielenbreiten, kontraststärkere Maserung, Papierfasern und besser lesbare Signatur.
+- **Belege:** src/world/art/{surfaces,gift-print}.ts und src/world/presents.ts; GPU-Messung folgt.

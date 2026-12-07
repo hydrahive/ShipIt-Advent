@@ -102,11 +102,15 @@ export function senderTag(text = 'Von: Nikolaus') {
   const warm = p.createLinearGradient(0, 0, 510, 288);
   warm.addColorStop(0, '#f7e6bf'); warm.addColorStop(1, '#dfc79c');
   p.fillStyle = warm; p.fillRect(0, 0, 512, 288);
+  for (let y = 0; y < 288; y += 3) {
+    p.fillStyle = y % 9 === 0 ? 'rgba(125,69,34,.10)' : 'rgba(255,251,232,.16)';
+    for (let x = (y * 17) % 31; x < 512; x += 31) p.fillRect(x, y, 4 + (x * y) % 12, 1);
+  }
   p.lineWidth = 3; p.strokeStyle = '#a47a51'; p.strokeRect(15, 15, 482, 258);
   p.fillStyle = '#36251b';
   p.textBaseline = 'middle';
   p.font = 'italic bold 76px Georgia, serif'; p.fillText(text, 46, 112, 420);
-  p.font = 'bold 43px Georgia, serif'; p.fillText('Von: Nikolaus', 48, 194);
+  p.font = 'bold 52px Georgia, serif'; p.fillText('Von: Nikolaus', 48, 194);
   p.strokeStyle = '#883d32'; p.lineWidth = 4;
   p.beginPath(); p.moveTo(292, 232); p.bezierCurveTo(340, 250, 416, 234, 464, 217); p.stroke();
   p.fillStyle = '#8c6b47'; p.beginPath(); p.arc(35, 38, 10, 0, Math.PI * 2); p.fill();

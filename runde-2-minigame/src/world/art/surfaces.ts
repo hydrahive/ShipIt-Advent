@@ -26,14 +26,19 @@ export function floorMaterial(): THREE.MeshStandardMaterial {
   // Ein Atlas über die komplette Bodenfläche: 30 Längsbahnen, ungleich verlegte Stirnfugen,
   // eigene Grundtöne sowie gebogene Früh-/Spätholzlinien je Brett statt Kachel-Repeat.
   const w = 1536, h = 1024, lanes = 30;
+  const widths = Array.from({ length: lanes }, (_, i) => .70 + sample(i, 61) * .60);
+  const total = widths.reduce((a, b) => a + b, 0);
   const detail = new Uint8ClampedArray(w * h * 4);
   const map = raster(w, h, true, rgb => {
+    let left = 0;
     for (let lane = 0; lane < lanes; lane++) {
+      const laneWidth = widths[lane] * w / total;
+      const right = left + laneWidth;
       let start = -sample(lane, 50) * 370;
       for (let board = 0; start < h; board++) {
         const id = lane * 19 + board;
         const end = start + 210 + sample(id, 4) * 220;
-        const tint = (sample(id, 8) - .5) * 28;
+        const tint = (sample(id, 8) - .5) * 36;
         const phase = sample(id, 12) * 6.28;
         const knotX = .20 + sample(id, 25) * .60;
         const knotY = .16 + sample(id, 31) * .68;
@@ -42,20 +47,20 @@ export function floorMaterial(): THREE.MeshStandardMaterial {
           const v = (y + .5 - start) / (end - start);
           const bend = .035 * Math.sin(v * 7 + phase) + .021 * Math.sin(v * 17 + phase * 2);
           const nearKnot = hasKnot ? Math.exp(-Math.pow((v - knotY) * 9, 2)) : 0;
-          for (let x = Math.ceil(lane * w / lanes); x < (lane + 1) * w / lanes; x++) {
-            const u = (x + .5) * lanes / w - lane;
-            const edge = Math.min(u * w / lanes, (1 - u) * w / lanes, y + .5 - start, end - y - .5);
+          for (let x = Math.max(0, Math.ceil(left - .5)); x < Math.min(w, right - .5); x++) {
+            const u = (x + .5 - left) / laneWidth;
+            const edge = Math.min(u * laneWidth, (1 - u) * laneWidth, y + .5 - start, end - y - .5);
             const k = (u - knotX) * 4;
             const grain = u + bend + nearKnot * .18 * k / (.2 + k * k);
             const rings = Math.sin(grain * 55 + phase) + .52 * Math.sin(grain * 143 + phase * 3);
             const pore = sample(x, y);
             const knot = nearKnot * Math.exp(-k * k * 14);
             const variation = tint + rings * 5 + (pore - .5) * 8 - knot * 39;
-            const bevel = THREE.MathUtils.smoothstep(edge, .1, 1.65);
+            const bevel = THREE.MathUtils.smoothstep(edge, -.15, 1.52);
             const j = (y * w + x) * 4;
-            rgb[j] = 63 + (92 + variation) * bevel;
-            rgb[j + 1] = 42 + (65 + variation * .82) * bevel;
-            rgb[j + 2] = 30 + (42 + variation * .65) * bevel;
+            rgb[j] = 73 + (85 + variation) * bevel;
+            rgb[j + 1] = 46 + (63 + variation * .82) * bevel;
+            rgb[j + 2] = 31 + (43 + variation * .65) * bevel;
             rgb[j + 3] = 255;
             detail[j] = (146 + rings * 13 + pore * 16 - knot * 42) * bevel;
             detail[j + 1] = THREE.MathUtils.lerp(247, 188 - tint + rings * 17 + pore * 18, bevel);
@@ -64,6 +69,7 @@ export function floorMaterial(): THREE.MeshStandardMaterial {
         }
         start = end;
       }
+      left = right;
     }
   });
   // Rot = Höhe (bumpMap), Grün = Rauheit (roughnessMap), beide linear.
@@ -97,15 +103,57 @@ export function rugMaterial(): THREE.MeshStandardMaterial {
   });
 }
 
+// Durchgehender Läuferverband mit ausreichend großer Periode für den gesamten Kamin.
+const brickColumns = 16, brickCourses = 32;
+const brickWidth = .24, courseHeight = .078;
+
 export function brickMaterial(): THREE.MeshStandardMaterial {
+  const size = 1024;
+  const detail = new Uint8ClampedArray(size * size * 4);
+  const map = raster(size, size, true, rgb => {
+    const palette = Array.from({ length: brickCourses }, (_, row) =>
+      Array.from({ length: brickColumns }, (_, col) => ({
+        tint: (sample(col + 13, row) - .5) * 48,
+        fired: (sample(col + 47, row) - .5) * 29,
+        width: .037 + sample(col + 21, row) * .036,
+      })));
+    for (let y = 0; y < size; y++) {
+      const v = ((size - y - .5) / size) * brickCourses;
+      const row = Math.floor(v);
+      for (let x = 0; x < size; x++) {
+        const u = (x + .5) * brickColumns / size + (row % 2) * .5;
+        const index = Math.floor(u);
+        const brick = palette[row][index % brickColumns];
+        const grain = sample(x, y) - .5;
+        const largeGrain = sample(x >> 2, y >> 2) - .5;
+        const vy = v - row;
+        const ux = u - index;
+        const joint = Math.min(Math.min(ux, 1 - ux) * 2.9, Math.min(vy, 1 - vy));
+        const bevel = THREE.MathUtils.smoothstep(joint + largeGrain * .062, brick.width, brick.width + .074);
+        // Poren, Schrumpfrillen und beidseitig ungleichmäßig gebrannte Kanten.
+        const striae = Math.sin(vy * 62 + Math.sin(ux * 11) * 1.3) * Math.sin(ux * 4 + brick.fired);
+        const mottling = grain * 15 + largeGrain * 17 + striae * 4 - 15 * (1 - vy) ** 3;
+        const pit = grain < -.45 && largeGrain < -.19 ? 25 : 0;
+        const solid = brick.tint + mottling - pit;
+        const j = (y * size + x) * 4;
+        rgb[j] = THREE.MathUtils.lerp(106 + grain * 20, 161 + solid, bevel);
+        rgb[j + 1] = THREE.MathUtils.lerp(94 + grain * 20, 88 + solid * .75 + brick.fired, bevel);
+        rgb[j + 2] = THREE.MathUtils.lerp(78 + grain * 18, 62 + solid * .64 + brick.fired * .68, bevel);
+        rgb[j + 3] = 255;
+        detail[j] = 44 + grain * 14 + (116 + striae * 8 + largeGrain * 30 - pit) * bevel;
+        detail[j + 1] = 245 - (52 + brick.tint * .6) * bevel;
+        detail[j + 2] = 255; detail[j + 3] = 255;
+      }
+    }
+  });
+  const relief = raster(size, size, false, pixels => pixels.set(detail));
+  map.wrapS = map.wrapT = relief.wrapS = relief.wrapT = THREE.RepeatWrapping;
   return new THREE.MeshStandardMaterial({
-    map: surface('ziegel'), bumpMap: surface('ziegel-relief', false), bumpScale: .009,
-    roughness: .93, vertexColors: true,
+    map, bumpMap: relief, roughnessMap: relief, bumpScale: .015, roughness: .97, vertexColors: true,
   });
 }
 
-/** Ein Atlas enthält vier Ziegellängen und acht Lagen: .24 m × .085 m je Stein inklusive Fuge.
- * Fassadenhöhe am ganzen Kamin gleich phasen; die Seiten rollen das Raster über die Ecke weiter. */
+/** UV je Fläche nach Bauteilmaßen. Vorderseite ist die durchgehende Bezugsebene für alle vier Boxen. */
 export function fitBrickUv(mesh: THREE.Mesh): void {
   if (!(mesh.geometry instanceof THREE.BoxGeometry)) return;
   const { width, depth } = mesh.geometry.parameters;
@@ -115,8 +163,8 @@ export function fitBrickUv(mesh: THREE.Mesh): void {
     const x = position.getX(i), y = position.getY(i), z = position.getZ(i);
     const side = normal.getX(i), cap = normal.getY(i), rear = normal.getZ(i) < 0;
     const along = side ? side * (width / 2 + depth / 2 - z) : rear ? width + depth - x : x;
-    uv.setXY(i, (along + mesh.position.x + .12) / .96,
-      (mesh.position.y + (cap ? z : y) - .035) / .68);
+    uv.setXY(i, (along + mesh.position.x + .12) / (brickColumns * brickWidth),
+      (mesh.position.y + (cap ? z : y) - .035) / (brickCourses * courseHeight));
     const shade = .95 + .05 * Math.sin((x + mesh.position.x) * 5 + y * 4 + z * 2);
     colors.set([shade, shade * .988, shade * .975], i * 3);
   }

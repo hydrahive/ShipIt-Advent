@@ -69,7 +69,7 @@ export function createPresent(id: GameId, spec: Spec, tagPrint = senderTag(recip
   root.rotation.y = angle;
   const print = wrapping(id, spec.color);
   const paper = new THREE.MeshStandardMaterial({
-    map: print.map, bumpMap: print.relief, roughnessMap: print.relief, bumpScale: .0045,
+    map: print.map, bumpMap: print.relief, roughnessMap: print.relief, bumpScale: .006,
     roughness: .92, emissive: 0xffffff, emissiveIntensity: .27,
   });
   paper.emissiveMap = paper.map;
@@ -123,7 +123,7 @@ export function createPresent(id: GameId, spec: Spec, tagPrint = senderTag(recip
   }
   grouped(bow, satin, bows, true);
 
-  const tag = new THREE.Mesh(new THREE.PlaneGeometry(w * .47, w * .47 * 288 / 512), new THREE.MeshStandardMaterial({
+  const tag = new THREE.Mesh(new THREE.PlaneGeometry(w * .49, w * .49 * 288 / 512), new THREE.MeshStandardMaterial({
     map: tagPrint, roughness: .94, side: THREE.DoubleSide,
   }));
   tag.name = 'geschenkanhaenger';
