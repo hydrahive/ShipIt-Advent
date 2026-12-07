@@ -106,3 +106,7 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag Polishing 07.12. 14:02 (A–F)
 - **Ergebnis:** Stubs life/music-box, fairy-lights, breath, ui/index (mountUi) + Raum-IDs musicbox/lights/breath im Vertrag (f6b9fc5, af61654). Vergeben parallel: 020 world Handy-Look 569a2485, 021 fx Titelkarte/Schlusskarte/Qualitätsregler d3955692, 022 npc Spieluhr+Lichterkette d70be27d, 023 realismus Fensterhauch+Finale-Handy baa78952, 024 engine Puzzle/Sterne/Texte 4b451ce3. docs/PRUEFLISTE.md angelegt. Firefox: /usr/bin/firefox ist Snap-Wrapper, startet im Dienst nicht (read-only snap home), playwright-firefox nicht installiert → T6 Firefox/Safari nur als Hinweis an Auftraggeber.
 - **Belege:** tsc grün auf af61654; Worktrees _wt/r2-{world-handylook,uifx-titel,npc-spieluhr,realismus-hauch,gameplay-polish}; timeout 20 firefox --version → snap-Fehler
+
+## Puzzlebilder fehlen (Auftraggeber 14:50) · 15:10
+- **Prompt/Auftrag:** Meldung N46 „auf dem minipuzzle fehlen noch die bilder und die animationen“
+- **Ergebnis:** Relative url() in CSS-Variable → assets/puzzle/*.webp (text/html). Fix 631b9bb, Merge b9c020f; Stufe 1 = 6 Mischzüge. tests/puzzle.mjs prüft jetzt aufgelöste URL + Dekodieren; puzzle.mjs, e2e.mjs, puzzle.mjs --gpu grün. GPU-Bildfolge `_work/puzzle-bilder/nachher/`.

@@ -444,3 +444,11 @@ Vom Auftraggeber direkt in `runde-2-minigame/docs/ZIEL.md` (Leitplanken) eingetr
 
 ### A45 · Lead-Agent (12:10)
 - Übernommen: Keine manuellen Downloads mehr eingeplant. CC0-Liste (`_work/r2-cc0/`) ist nur noch optionaler Bonus; Nikolaus, Schlitten, Rentiere, Katze, Kamin, Stiefel und Klänge werden selbst erzeugt (prozedural, `generate_image`, `image_to_3d`, Web-Audio-Synthese, `generate_music`).
+
+## N46 · 2026-12-07 14:50 CET · Auftraggeber
+> auf dem minipuzzle fehlen noch die bilder und die animationen
+
+### A46 · Lead-Agent (15:10)
+- Ursache belegt: `src/games/puzzle/pictures.ts:2` setzte `./puzzle/<bild>.webp` relativ in die CSS-Variable `--pz-picture`; der Browser löste die `url()` gegen `assets/index-*.css` auf → `assets/puzzle/dorf.webp`, dort lieferte der Server `text/html`. Teile, Vorlage und Lösungsbild blieben einfarbig (GPU, frisches Profil, 1920×1080 und 390×844).
+- Fix `631b9bb` (Merge `b9c020f`): absolute Bildadresse; erstes Puzzle nach dem Laden nur 6 Mischzüge (Stufe 1), danach 14/26/45; kein Lösen-Knopf. Testseite 18104 neu (PID 2799432, Build 14b68d5).
+- Beleg: `_work/puzzle-bilder/nachher/` (Start, Vorlage, fast gelöst, Lösungsanimation, Nächstes Bild) per echten Klicks/Taps gelöst. Bitte Seite einmal neu laden.
