@@ -160,3 +160,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** ai-log/prompts/031-engine-media.md
 - **Ergebnis:** Exklusive GPU-Echtzeitaufnahme mit festem Szenenablauf; originale Spielsynthese offline; technische Prüfung für Medien.
 - **Belege:** tests/tools/media-{capture,verify}.mjs, media/README.md; Browserlauf wartet auf Sperre.
+
+### 024 · 2026-12-07 15:34 CET · GPU-Screenshots der Abgabe
+- **Agent/Rolle:** schneekugel-engine / Engine
+- **Modell/Tool:** Playwright Chromium, NVIDIA/Vulkan
+- **Prompt/Auftrag:** ai-log/prompts/031-engine-media.md
+- **Ergebnis:** Je acht PNGs für Desktop und Handy erzeugt. Fünf Spiele im Spielzustand und Finale nach Abschluss aller Spiele.
+- **Belege:** screenshots.log und screenshots-verify.log in _work/qa/r2-media; 183 Desktop- und 139 Handy-Draw-Calls, keine Fehler im Capture.
