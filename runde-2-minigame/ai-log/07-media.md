@@ -208,3 +208,87 @@ Kurzer Folgeauftrag zu 031 (Lead-Briefing 044 hier wörtlich): Medien für den n
 **Noch kein Bericht** – Auftrag läuft (Status `running`). Wird nachgetragen, nichts rekonstruiert.
 
 - **Belege:** sessions.db agent_delegations `01a2517a-ee8f-71fc-9ccb-8508fac18633` (nur lesend); 02-gameplay.md #022–#026 (Einträge der Engine während 031), 00-lead.md #016, media/README.md
+
+### 006 · 2026-12-07 18:33 CET · Nachtrag zu 005: Bericht Folgeauftrag 044 (fac18633, beendet 18:24 CET)
+- **Agent/Rolle:** schneekugel-engine / Medien; nachgetragen vom Projekt-Agent / Lead (Auftrag ee2dcff4)
+- **Modell/Tool:** openai-codex/gpt-6.2-sol (Plattform, siehe 005)
+- **Prompt/Auftrag:** wie 005
+- **Ergebnis:** Status `incomplete`. Bericht wörtlich (Berichtsablage, Langfassung):
+
+````markdown
+## Ergebnis
+
+Auf `r2/media/neu` (`52f5f6a8d2681134078e2b419e8be3933f7d3de9`) liegen 16 neue GPU-Screenshots und ein 40-Sekunden-Trailer mit Musik vom Spielstand `94e8751`. Die technische Medienprüfung und der SHA-256-Abgleich waren für alle 17 Dateien erfolgreich. Die beiden GPT-5-Antworten stehen wörtlich im Gameplay-Log; sie melden keine groben Darstellungsfehler, aber kleinere sichtbare Auffälligkeiten. Spielcode, geschützte Dokumentation und die laufende Testseite auf Port 18104 blieben unverändert; nichts wurde installiert, gepusht oder gemergt.
+
+## Belege
+
+- **Build und Aufnahme:** `npm run build` lief im separaten, losgelösten Worktree `_wt/r2-media-neu`. Das unveränderte Aufnahmeskript lief auf Port 18273 mit geteilter Sperre für Screenshots und exklusiver Sperre für den Trailer (`SHIPIT_LOCK_WAIT=1800`). Beide Formate wurden mit NVIDIA GeForce RTX 5060 Ti über ANGLE/Vulkan aufgenommen. Die Stube hatte 182 Draw Calls am Desktop und 149 im Handyformat.
+- **Prüfung:** `MEDIA_OUT=media node tests/tools/media-verify.mjs` endete erfolgreich. Die vollständige Ausgabe steht in `_work/r2-media-neu/media-verify.log`.
+- **Register:** `ai-log/assets.jsonl:32–48` enthält die 17 neuen Einträge. Pfad, Dateigröße und SHA-256 stimmen jeweils mit der Datei überein. Da das Register keinen Status `ersetzt` kennt, blieben die alten Zeilen unverändert. `media/README.md:3` nennt `94e8751`.
+- **Commits:** `07a11e8` Screenshots, `911f6a7` Trailer, `1c5b3a3` Medienprüfung, `5ac3521` Prüfsummen, `8e83043` Medien-README, `52f5f6a` Bildbewertungen. Alle sechs haben `Agent:`- und `Modell:`-Trailer. Der parallel auf dem Branch entstandene Lead-Commit `638596c` blieb unangetastet und gehört nicht zu diesen sechs Medien-Commits.
+
+**Dateigrößen** (`media/`, in Byte):
+
+| Desktop · 1920 × 1080 | Byte | Handy · 1170 × 2532 | Byte |
+|---|---:|---|---:|
+| `01-titel.png` | 2.249.109 | `h1-titel.png` | 1.681.434 |
+| `02-stube.png` | 2.174.433 | `h2-stube.png` | 1.516.754 |
+| `03-puzzle.png` | 1.999.087 | `h3-puzzle.png` | 2.035.369 |
+| `04-memory.png` | 1.633.591 | `h4-memory.png` | 1.358.829 |
+| `05-simon.png` | 1.567.388 | `h5-simon.png` | 1.471.296 |
+| `06-catch.png` | 1.726.605 | `h6-catch.png` | 963.765 |
+| `07-stiefel.png` | 2.101.384 | `h7-stiefel.png` | 1.050.052 |
+| `08-finale.png` | 2.195.681 | `h8-finale.png` | 1.714.835 |
+
+**`trailer.mp4` – ffprobe-Ausgabe, kompakt:**
+
+```json
+{
+  "streams": [
+    {"codec_name":"h264","codec_type":"video","width":1920,"height":1080,"pix_fmt":"yuv420p","r_frame_rate":"25/1","duration":"40.000000","nb_frames":"1000"},
+    {"codec_name":"aac","codec_type":"audio","sample_rate":"48000","channels":2,"r_frame_rate":"0/0","duration":"40.000000","nb_frames":"1876"}
+  ],
+  "format":{"duration":"40.000000","size":"14095222"}
+}
+```
+
+Zusatzprüfung: **−15,7 LUFS**, `+faststart`. Die Tonspur nutzt die Celesta-Fassung von „Stille Nacht“ aus dem Spielsynthesizer.
+
+**GPT-5-Einzelbewertungen**, je ein Aufruf mit „Was zeigt dieses Bild? Gibt es Darstellungsfehler?“ (`ai-log/02-gameplay.md:408–442`):
+
+`02-stube.png` – wörtlich:
+
+> - Das Bild zeigt eine gemütliche, stilisierte Weihnachtsstube: ein geschmückter Tannenbaum mit Kerzen und Kugeln, Geschenke auf einem Teppich, eine schlafende Katze, Kamin mit Feuer und drei Strümpfen, Fenster mit Lichterkette und verschneiter Landschaft/Mond draußen, Lesesessel mit Decke, Beistelltisch mit Tasse und Plätzchen, Bücherregal, Kranz und Bilder.
+>
+> - Offensichtliche Darstellungsfehler sehe ich nicht. Kleinere Unstimmigkeiten/typische Render‑Eigenheiten:
+>   - Kaum/keine Spiegelungen im Fenster (z. B. keine Reflexion der Lichter oder des Feuers).
+>   - Licht und Schatten nicht ganz konsistent: Baumkerzen und Kamin erzeugen sehr weiche bzw. teilweise fehlende Schlagschatten; gleichzeitig ist es draußen Mondnacht, aber sehr hell.
+>   - Kontakt‑Schatten sind schwach, wodurch einzelne Objekte minimal „schwebend“ wirken (z. B. Geschenke auf dem Teppich, Stiefel auf dem Sims).
+>   - Flammen von Kamin und Kerzen wirken dupliziert/stilisiert.
+>   - Lichterkette am Fenster hat kein sichtbares Kabel.
+>
+> Insgesamt wirkt die Szene stimmig; die Punkte oben sind eher Stil/Beleuchtung als harte Fehler.
+
+`h2-stube.png` – wörtlich:
+
+> Es ist eine gemütliche Weihnachtsszene in einem Wohnzimmer:
+> - Geschmückter Tannenbaum mit Stern, Kugeln und Kerzen
+> - Mehrere verpackte Geschenke darunter
+> - Schlafende Katze auf dem Teppich
+> - Sessel, Bücherregal, kleines Beistelltischchen
+> - Fenster mit Lichterkette; draußen winterliche Landschaft mit Mond; Weihnachtsstrumpf auf der Fensterbank
+> - Kleiner Plattenspieler/Radio auf einem Ständer
+>
+> Darstellungsfehler: keine groben. Allenfalls Kleinigkeiten wie leichtes Aliasing an der Lichterkette, einzelne Kerzen/Schmuck, die minimal „schweben“ bzw. Äste schneiden, die Katze, die etwas in den Teppich einsinkt, und es fehlt ein klar erkennbarer Baumständer.
+
+## Offene Punkte
+
+Der öffentliche Link aus dem Post-Entwurf liefert HTTP 404. Die bestehende lokale Testseite antwortet weiterhin mit HTTP 200; sie wurde nicht als Ersatz für den öffentlichen Link gewertet.
+
+| Punkt | Stand | Beleg |
+|---|---|---|
+| S5 | ❌ | GPU-Titel- und Stubenbilder in beiden Formaten aufgenommen. Die zwei Einzelprüfungen bestätigen die gemütliche Wirkung, nennen aber sichtbare Auffälligkeiten; ein vollständig visuell geprüfter, fehlerfreier Kaltstart ist nicht belegt (`ai-log/02-gameplay.md:408–442`). |
+| K2 | ❌ | Post-Entwurf (`media/POST.md:9–12`), 16 geprüfte GPU-Screenshots und 40-Sekunden-Trailer liegen vor. Der öffentliche Link zur spielbaren Version lieferte bei `HEAD` HTTP 404. |
+````
+
+- **Belege:** sessions.db agent_delegations `01a2517a-ee8f-71fc-9ccb-8508fac18633`; Commits auf `r2/media/neu` (5ac3521, 8e83043, 52f5f6a)
