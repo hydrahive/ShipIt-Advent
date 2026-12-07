@@ -71,3 +71,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Prüfung Bericht schneekugel-endabnahme 35ae759f (prompts/010)
 - **Ergebnis:** Behoben: (hoch) S4 – alle 5 Päckchen glühen/öffnen; noch fehlende Spiele zeigen Lead-Platzhalter src/games/soon (M2 ersetzt), boots-Flag an (G5 COULD → sonst Finale). (mittel) kaltstart.mjs: Exit-Code 1 bei Fehler/Grenze; Kachelgrenze = max(20, Rauschboden zweier Startbilder + 5) wegen Kaminflammen (QA maß 11–27/255 im selben Zustand). Draw Calls über alle Pässe (info.autoReset=false, Reset im Loop) → 161 Desktop/95 Handy (T5 < 200). ausschnitt.mjs prüft Fenster ≥ 50 % sichtbar. assets.jsonl: stiefel v1 + schlitten v1 status=verworfen, CREDITS neu (12 aktive, 0 Abweichungen). (niedrig) ‚1 Zug‘. Offen für M2: Handy-Look (Kachelmuster, flaches Licht auf low), Baum 6/10, Debug-Hook im Build, iOS-Kippfreigabe, Päckchen-Innenseite, Puzzle-Lücke.
 - **Belege:** _work/qa/r2-m1-fix/: build grün; tests.log e2e=0 puzzle=0 aus=0; kaltstart.log rc=0, desktop 161 Calls/145k Tris, errors [], Kachel 26,2 bei Rauschboden 27,3 (Grenze 32,3); handy 95 Calls, Kachel 1,7; GPU-Bild handy-offen.png: Panel ‚Nikolaus-Memory‘ mit Platzhalter, keine Fehler
+
+### 010 · 2026-12-07 12:40 CET · Tag r2-m1, Testseite 18104
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** git, scripts/testseite.sh
+- **Prompt/Auftrag:** M1 abgeschlossen
+- **Ergebnis:** Tag r2-m1 auf 99edbe2; Testseite runde-2-minigame auf 127.0.0.1:18104 (PID 2648718). Vorher lief auf 18104 ein vergessener vite preview (PID 2608679, 12:01) aus dem gelöschten Worktree r2-uifx-uebergang (Spezialist schneekugel-fx) → per PID beendet. Hinweis für Briefings: Spezialisten nie 18104 belegen.
+- **Belege:** python urllib: 200, Titel ‚Nikolausabend‘ enthalten; /proc/<pid>/cwd = shipitgithub/runde-2-minigame
