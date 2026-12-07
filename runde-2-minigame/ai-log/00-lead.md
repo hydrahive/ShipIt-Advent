@@ -92,3 +92,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Berichte 316e7371 bf3ff454 1d06f751 09685f69 0aa93e1a e4426e60 7fa09a93 cad84dd2 9b0b0dd5
 - **Ergebnis:** Merges: Memory f707e86, Audio 1c06ba2 (+Pegelprobe tests/audio.mjs 86392cc), Simon 94dd376, Schlitten 1790d80, Fangen bce3eed, Katze f7b88ef, Stiefel-Spiel G5 aad3a36, Baum-Leben a349cb5, Kamin/Stiefel cccbfb0. Lead-Fix 2beb20b: Simon-Spy zählte Auspack-Chime (pitch null) nach Audio-Merge; kaltstart.mjs nahm Schlitten-Vorbeiflug (L3 gewollt) auf → Kachel 92,3/20,1 → wartet jetzt Flugende ab. Finale-Ereignis 0994989 (G7, app.ts). Zuordnungsfehler Lead: G5-Auftrag trug Abnahme-ID G2 → Kern meldete unvollständig, sachlich G5 belegt. Vergeben: Finale-Baum 656bcd91 (018), QA M2 3c5f811b (019).
 - **Belege:** Eigene Bildprüfung gpt-5: Memory handy-offen (16 Karten, Zugzähler, nichts abgeschnitten), Simon handy (4 Kerzen, grüne leuchtet, Nikolaus-Icon), Fangen handy (Nikolaus auf Dach, Geschenk, Sack, 3 Herzen), Stiefel handy, Schlitten desktop-flug-2 (7–8/10 deutlich); main-Suiten _work/qa/r2-m2-merge1..3: e2e/memory/simon/katze/fangen/puzzle ok
+
+### 013 · 2026-12-07 14:01 CET · M2 abgeschlossen: Finale gemergt, Gesamtlauf, Tag r2-m2, Testseite
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude Opus 5.5, git, playwright (SwiftShader + Vulkan), scripts/testseite.sh
+- **Prompt/Auftrag:** Berichte b09b0298 (Finale), QA 019 Teil A/B (Auswertung Lead nach Fristablauf)
+- **Ergebnis:** Merge Finale 5e99309 (G7: 13→15 Kerzen, Stern 5,9, Goldschnee +1 Call). Gesamtlauf 5e99309 (_work/qa/r2-m2-final/tests.log): build 0, e2e memory simon fangen stiefel baum-leben raum-leben finale puzzle audio ausschnitt kaltstart = 0; katze 1 (flaky, Ohr-Zyklus vs. 9,5-s-Timeout) → Fix 5c6764a, danach 3/3 grün. Kaltstart GPU memory: Desktop 171 Calls, Kachel 32,5 < 34,7, Handy 104 Calls, 6,8 < 20, 0 Fehler. dist 1 610 983 B. Worktrees der 10 gemergten Branches entfernt. Tag r2-m2, Testseite 18104 neu (PID-Datei).
+- **Belege:** _work/qa/r2-m2-final/{tests.log,kalt.log,katze-ok-*.log}; _work/qa/r2-m2-abnahme/**
