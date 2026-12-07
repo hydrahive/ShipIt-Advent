@@ -78,3 +78,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** M1 abgeschlossen
 - **Ergebnis:** Tag r2-m1 auf 99edbe2; Testseite runde-2-minigame auf 127.0.0.1:18104 (PID 2648718). Vorher lief auf 18104 ein vergessener vite preview (PID 2608679, 12:01) aus dem gelöschten Worktree r2-uifx-uebergang (Spezialist schneekugel-fx) → per PID beendet. Hinweis für Briefings: Spezialisten nie 18104 belegen.
 - **Belege:** python urllib: 200, Titel ‚Nikolausabend‘ enthalten; /proc/<pid>/cwd = shipitgithub/runde-2-minigame
+
+### 011 · 2026-12-07 12:53 CET · M2 Start: Vertrag, Briefings 011–016, Welle 1 vergeben
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude Opus 5.5, git
+- **Prompt/Auftrag:** Auftrag M2 (07.12. 12:41)
+- **Ergebnis:** Vertrag b7e29ba: World.candles + GameApi.candle (Simon nutzt echte Baumkerzen), Raum-IDs in ARCHITEKTUR, Stubs memory/simon/catch + life/sleigh+cat (R-Besitz, parallel ohne Konflikt). Briefings 011 Memory, 012 Simon, 013 Baum-Leben, 014 Kamin/Stiefel, 015 Fangen, 016 Katze; Nachträge 008/009. Vergeben (max. 5 parallel): audio bf3ff454, npc-schlitten 09685f69, memory 316e7371, simon 1d06f751, fangen 0aa93e1a. Welle 2: 013, 014, 016.
+- **Belege:** tsc + build grün auf b7e29ba; Worktrees _wt/r2-{audio-grundlage,npc-schlitten,gameplay-memory,gameplay-simon,gameplay-fangen,realismus-leben,world-leben}
