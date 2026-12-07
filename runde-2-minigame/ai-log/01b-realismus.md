@@ -119,3 +119,10 @@
 - **Prompt/Auftrag:** prompts/023-realismus-hauch.md
 - **Ergebnis:** GPU-Aufnahme auf 390×844 Low bei +3 s und genau einen Schneepass festgelegt.
 - **Belege:** tests/finale.mjs
+
+### 016 · 2026-12-07 14:18 CET · Fensterhauch auf separater Scheibenebene
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** OpenAI, Canvas
+- **Prompt/Auftrag:** prompts/023-realismus-hauch.md
+- **Ergebnis:** Weich auslaufender Wischpinsel, Wiedereinbeschlagen in 12 s, Touch-Hinweis und Tap weiterhin beim Schlitten. Unveränderte Basis: strikte Handy-Bildbewertung 0/3.
+- **Belege:** src/life/breath.ts; _work/qa/r2-realismus-hauch/vorher/handy-3s.png
