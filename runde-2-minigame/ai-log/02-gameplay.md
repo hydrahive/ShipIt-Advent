@@ -376,3 +376,10 @@ TZ=Europe/Berlin date '+%Y-%m-%d %H:%M:%S %Z'
 - **Prompt/Auftrag:** Lead-Briefing 044
 - **Ergebnis:** 94e8751 im separaten, losgelösten Worktree gebaut; 16 neue GPU-PNGs unter geteilter Sperre. NVIDIA GeForce RTX 5060 Ti; Stube 182 Draw Calls Desktop, 149 Handy. Testseite 18104 und ihr dist unverändert.
 - **Belege:** media/{01–08,h1–h8}-*.png; media-verify.mjs --nur-screenshots erfolgreich (1920×1080 und 1170×2532).
+
+### 029 · 2026-12-07 18:23 CET · 044 – Neuer GPU-Trailer
+- **Agent/Rolle:** schneekugel-engine / Engine
+- **Modell/Tool:** Playwright Chromium / ANGLE Vulkan / OfflineAudioContext / FFmpeg
+- **Prompt/Auftrag:** Lead-Briefing 044
+- **Ergebnis:** Trailer von 94e8751 mit der Celesta-Fassung von Stille Nacht aus dem Spielsynthesizer neu aufgenommen; exklusive Sperre mit SHIPIT_LOCK_WAIT=1800 nach 502 s erhalten. Rauminteraktionen im Aufnahmelog: ornament und cat.
+- **Belege:** media/trailer.mp4; Aufnahme auf Port 18273, NVIDIA GeForce RTX 5060 Ti.
