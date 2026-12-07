@@ -1,3 +1,24 @@
 # KI-Log: NPC/Narrative (Runde 2)
 
 Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+
+### 001 · 2026-12-07 12:55 CET · Prozedurales Nikolaus-Gespann
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/009-npc-schlitten.md (inkl. M2)
+- **Ergebnis:** CC0-Kataloge recherchiert (Grab3D, Kenney, Quaternius, Poly Pizza); ohne Import oder Download aus eigener Three.js-Geometrie: Nikolaus, Sack, goldene Kufen und zwei animierbare Rentiere. Farb- und Lichtabstufung in Vertex-Farben; je beweglichem Teil ein Batch.
+- **Belege:** src/life/sleigh-model.ts; kein externes Asset.
+
+### 002 · 2026-12-07 12:56 CET · Fensterinteraktion und Flugbahn
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/009-npc-schlitten.md (inkl. M2)
+- **Ergebnis:** Zeitgesteuerter 7-s-Flug, Fenster-Raycast mit Hover und Touch-Puls, sofortiger Start und Winkbewegung beim Tap, Glitzerschweif.
+- **Belege:** src/life/sleigh.ts; GPU- und Logikbelege folgen.
+
+### 003 · 2026-12-07 13:07 CET · GPU-Abnahme und Fenster-Tap
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** Playwright, Chromium ANGLE/Vulkan (RTX 5060 Ti), openai/gpt-5
+- **Prompt/Auftrag:** Wer fliegt hier am Fenster vorbei?
+- **Ergebnis:** Desktop: „Der Weihnachtsmann – in seinem Schlitten, gezogen von Rentieren.“ Handy: „Der Weihnachtsmann – mit Schlitten und Rentieren.“ Ausschnitte: „Der Weihnachtsmann – im Schlitten mit Rentieren.“ / „Der Weihnachtsmann (Santa Claus) im Schlitten.“
+- **Belege:** _work/qa/npc-schlitten/desktop-flug-{1,2,3}.png (1280×720) und handy-flug-{1,2,3}.png (390×844), dazu Winken und probe.mjs. Draw Calls (Ruhe / autonom / mit Winken): 162/174/175 Desktop, 95/109/108 Handy. 7,00/7,02 s Flug; 0,058/0,038 s bis zum Start nach echtem Tap, room:tap id window, Winkarm >1 rad, keine Browserfehler. intervall.log: 6,011 s Erststart, 38,699 s Startabstand, Touch-Puls 8,011 s. Kachel-Maximum Start/Flug (32×32): 99,07/255 Desktop und 49,19/255 Handy, beide im Fenster. typecheck/build/e2e/puzzle grün.
