@@ -50,3 +50,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/046-audio-soundtrack-lyria.md # Briefing 046b, Testpunkte
 - **Ergebnis:** Browserprobe misst Schicht-RMS, beide Fade-Rampen, Tiefpass, Effekte und Master-Mute. Statischer Unterordner, alle Szenen, 404/Decode/Synth-Varianten und Dateien im Build geprüft; GPU-Lauf exportiert Echtzeitdaten.
 - **Belege:** tests/audio{,-files}.mjs
+
+### 008 · 2026-12-07 18:38 CET · Höranleitung für die sieben Titel
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/046-audio-soundtrack-lyria.md # Briefing 046b, Hörprobe
+- **Ergebnis:** Vorlagen mit Urhebern/Fassungen, Track-Werte, Päckchen-Zuordnung und Synth-Vergleich beschrieben; Melodietreue bleibt Hörurteil.
+- **Belege:** docs/HOERPROBE.md, ai-log/prompts/046-roh/kandidaten.txt
