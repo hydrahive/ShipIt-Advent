@@ -108,3 +108,45 @@ Wörtliche Begründungen (jeweils Lauf 1):
 - A Handy: „Sehr gemütlich dank warmem Licht, geschmücktem Baum, Geschenken und schlafender Katze. Die Realitätsnähe ist ordentlich durch stimmige Schatten und Proportionen, aber Materialien (Baumnadeln, Kerzen, Geschenkpapiere) wirken etwas glatt und videogamehaft. Insgesamt eine harmonische Komposition mit kleiner Künstlichkeit, die die Photorealität begrenzt.“
 - A Desktop: „Sehr gemütlich dank warmem Kaminlicht, geschmücktem Baum, Geschenken und schlafender Katze. Realismus mittel – klar erkennbare 3D-Optik durch vereinfachte Geometrie und saubere Kanten. Einige Texturen wirken gekachelt; die deutliche Lichtquelle vom Kamin verhindert jedoch völlige Flachheit.“
 - **Belege:** shipitgithub/_work/qa/025-world-realismus/; Build, e2e, Puzzle Exit 0; GPU NVIDIA GeForce RTX 5060 Ti/Vulkan, Kaltstart Exit 0 beidseitig, Desktop/Handy 183/116 (Baseline) und 183/139 (A), Handy 60,00 FPS in beiden Ständen. A Rückkehr Kachel-Maximum Desktop 29,4/35,4, Handy 7,0/20; Baseline→A Kachel-Maximum Handy 43,0, Desktop 42,6 (informativ). S1: src/world/index.ts:44–57, src/core/app.ts:23–26, src/fx/post.ts:43–47 und :73, src/core/rig.ts:6–16; a/*-bewertung.png. S5: a/{desktop,handy}-{start,offen,rueckkehr}.png und a-kaltstart.log; keine eindeutigen Renderfehler in der Sichtprüfung. Kamin-Glow und vereinfachte Materialien bleiben, Tischbein nicht geändert.
+
+### 014 · 2026-12-07 15:32 CET · Versuch 1: Kontakt-AO und gedämpfter Kaminsockel
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/029-world-feinschliff.md
+- **Ergebnis:** Elf weiche Auflageflächen in einem InstancedMesh; direktes Kaminlicht und Sockel-Albedo reduziert, animierte Flamme unverändert.
+- **Belege:** GPU-Rundgang und Bewertung nach Commit; Baseline 467e867: Median Handy/Desktop 8/8, 139/183 Calls.
+
+### 015 · 2026-12-07 15:46 CET · Versuch 2: wärmerer Raum bei mattem Sockel
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/029-world-feinschliff.md
+- **Ergebnis:** Versuch 1: Handy 6/9 (keine Gesamtnote), 7, 7; Desktop 8, 8, 7; 184/140 Calls, Kaltstart 0, 60 FPS. Zweiter Versuch: stärkeres, höheres Fülllicht und sichtbarere Auflage-AO.
+- **Belege:** shipitgithub/_work/qa/r2-world-fein/{baseline,v1,v2}/
+
+### 016 · 2026-12-07 15:47 CET · GPU-Teilabnahme: nicht übernehmen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Playwright Vulkan; analyze_image openai/gpt-5
+- **Prompt/Auftrag:** prompts/029-world-feinschliff.md, P-E wörtlich aus 020, pro Format drei Aufrufe
+- **Ergebnis:** Baseline Handy 8/7/8, Desktop 8/8/8; V1 Handy keine Einzelnote (6/10 + 9/10), 7, 7; Desktop 8/8/7. Zusatzfrage V1 bestätigt Kontaktschatten und nicht überstrahlten Sockel. V2 nur gebaut; Sperre/Zeitfenster lassen Abnahme und Logiksuiten offen.
+- **Belege:** shipitgithub/_work/qa/r2-world-fein/{baseline,v1}/{handy-bewertung.png,desktop-bewertung.png,bewertung.txt,messtest.log,kaltstart.log}. Baseline/V1 Calls Desktop 183/184, Handy 139/140; je 60 FPS und Kaltstart 0.
+
+### 017 · 2026-12-07 15:49 CET · Vorab-Regel für den GPU-Folgeauftrag 029, Versuch 2
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Playwright Vulkan; analyze_image openai/gpt-5
+- **Prompt/Auftrag:** 029-world-feinschliff.md; P-E unverändert aus 020-world-handylook.md
+- **Ergebnis:** Vor der Messung festgelegt: Ein Lauf ohne EINE Gesamtnote „Note: X“ wird genau einmal wiederholt; die Wiederholung zählt, das Original wird wörtlich mitprotokolliert. Ist auch die Wiederholung ungültig, fehlt eine gültige Dreierserie. V1 bleibt wegen der zwei Handy-Noten 7 abgelehnt; kein Versuch 3.
+- **Belege:** V2 ed3305e. Handy 390×844 low / Desktop 1280×720 high, nach Schlittenflug, Titel aus, je 3 P-E. Beide Mediane ≥ 8 und ≥ Baseline (8/8); Handy Muster-nein ≥ 2/3; Kaltstart 0; Desktop ≤ 200 Calls (T5 strikt < 200); Handy ≥ 30 GPU-FPS. Danach e2e + Puzzle. SHIPIT_LOCK_WAIT=2400, Bewertungsscreenshots geteilt, Kaltstart/FPS exklusiv, Logiksuiten nach Standard exklusiv.
+
+### 018 · 2026-12-07 15:56 CET · GPU-Folgeauftrag 029: Versuch 2 übernehmen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Playwright Vulkan auf NVIDIA GeForce RTX 5060 Ti; analyze_image openai/gpt-5; SwiftShader für Logik
+- **Prompt/Auftrag:** prompts/029-world-feinschliff.md (Lead-Repo); unverändertes P-E aus 020, Zusatzfrage aus 029; Wiederholungsregel siehe 017
+- **Ergebnis:** JA: ed3305eb34dfa00b83e2a229029a82d4fd362646 (gemessener Code; bis zum Ergebnis-Commit nur Logänderungen). Handy „Note: 8“, „Note: 7“, „Note: 8“ → Median 8, Muster-nein 3/3, Licht flach ja/nein/nein. Desktop „Note: 8“, „Note: 8“, „Note: 8“ → Median 8, Muster-ja 3/3, Licht flach nein/nein/nein. Keine Wiederholung: sechs gültige Gesamtnoten; Desktop 2 nennt zusätzlich Teilaspekte in der Begründung. Baseline 467e867: 8/7/8 und 8/8/8, Mediane 8/8. V1 bleibt abgelehnt; kein Versuch 3.
+- **Belege:** shipitgithub/_work/qa/r2-world-fein/v2/: bilder.log (geteilter Lauf nach 138 s Sperrwartezeit), {desktop,handy}-bewertung.png, bewertung.txt (alle Antworten wörtlich), kaltstart.log (Desktop/Handy 184/140 Calls, Rückkehr-Kachel 40,9/53,4 bzw. 7,2/20, keine Konsolenfehler), fps.log (Handy Raum, 301 Frames in 5016,4 ms = 60,00 FPS), exits (Build, Kaltstart, FPS, e2e, Puzzle je 0). e2e: 2237 ms, Stern sichtbar; Puzzle: 200/200 Mischungen, Touch, Motivwechsel und Persistenz; je 0 Konsolenfehler. R-Kachel Baseline→V2 informativ: Desktop 113,9/255, Handy 3,8/255 (ab-kachel.log).
+
+Desktop-Zusatzfrage, wörtliche Antwort:
+
+> - Beistelltisch, Stiefel und Päckchen haben sichtbare Kontaktschatten und stehen glaubhaft auf ihrem Untergrund – sie wirken nicht schwebend.
+> - Der Kaminsockel ist stark aufgehellt, aber nicht überstrahlt; Struktur/Details bleiben erkennbar.
+
+S1: GPU-Bewertungsbilder, beide Mediane 8; `src/world/index.ts:24–29,45–59,100` (weiche Schatten, PBR-Texturen, Kontakt-AO), `src/core/app.ts:23–26` (ACES/PCF), `src/fx/post.ts:41–50,72–75` (Bloom ab Medium, auf Low absichtlich aus), `src/core/rig.ts:6–31` (Kamerastandpunkt, Maus/Kipp-Parallax). T5: GPU-`renderer.info.render.calls` auf beiden Formaten <200.
