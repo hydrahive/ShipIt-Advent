@@ -178,3 +178,11 @@ Wörtliche Einzelbewertungen (`openai/gpt-5`):
 - **Prompt/Auftrag:** R019: Kugelauslenkung ohne Änderung der Assertion wiederherstellen.
 - **Ergebnis:** Instrumentiert: exakter Zielindex 22 bewegt sich; nur ~3,7 FPS und 1,75 px Peak beobachtet. Wallclock-Phase übersprang den frühen Pendelausschlag. Pendelzeit auf max. 90 ms pro Frame begrenzt, realer Nebenkugel-Debounce bleibt unverändert.
 - **Belege:** _work/qa/r2-r019/d/diagnose/alle.log; Baumtest unverändert.
+
+### 021 · 2026-12-07 17:28 CET · 042 · R019 bestanden mit Versuch 1
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai/gpt-5, Playwright/Vulkan
+- **Prompt/Auftrag:** Welches Bild ist realistischer, gemütlicher und bewohnter? Antworte nur mit ‚A‘ oder ‚B‘ und einem Satz.
+- **Ergebnis:** Checkliste: „Ja, die Nadeln rechts wirken feiner und natürlicher als links, mit mehr Details und weicherer Struktur.“ / „Ja, durch das Fell wirkt die rechte Katze insgesamt weicher und weniger kantig als die linke.“ / „Ja, durch das Fenster sind schneebedeckte Bäume zu erkennen.“
+Blindurteile B/B/B, Schlüssel A/B/B → Nachher 2/3, alle Antworten rechts (Positionsbias möglich). Technik: 188 Calls, 60,02 FPS, errors []; build, baum-leben, katze, finale, simon, e2e, puzzle grün. Bestanden; kein zweiter Versuch.
+- **Belege:** _work/qa/r2-r019/d/v1/{bewertung.txt,ab/schluessel.json,messung.json,suiten.txt}; gemessener Code c5fc9c7.
