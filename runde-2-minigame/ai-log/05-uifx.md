@@ -177,3 +177,10 @@ Neutral, drei getrennte Bewertungen (wörtlicher Auszug):
 3. „Realismus: 6 · Stimmung: 9“ — „Gleichmäßige Holztexturen, harte Kanten am Kamin und sehr „saubere“ Geschenke verraten das Render; auch der Schnee draußen und der schlafende Kater sind etwas zu simpel modelliert.“
 
 Ausschnitt: „Realismus: 3/10 – deutlich als 3D/CGI erkennbar (vereinfachte Geometrie, gleichmäßige Texturen, stilisierte Flammen, wenig feine Details).“
+
+### 020 · 2026-12-07 17:07 CET · GPU-Laufzeitbeleg für alle fünf Päckchen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** Chromium/Vulkan und Canvas-2D-Instrumentierung
+- **Prompt/Auftrag:** prompts/035-fx-materialien.md
+- **Ergebnis:** Die fünf gerenderten Päckchen nutzen fünf separate Anhänger-Canvases, Papierdrucke und Knitterkarten. Je Anhänger wurden Soll-Empfänger und die Zeile „Von: Nikolaus“ in fillText nachgewiesen; der Glühzustand lässt sich bei allen fünf setzen. Nikolausstiefel und Seitentitel vorhanden.
+- **Belege:** _work/qa/r2-real/c/versuch-2/anhaenger-check.log; Entscheidung unverändert.
