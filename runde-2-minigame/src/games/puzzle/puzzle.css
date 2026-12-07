@@ -13,6 +13,9 @@
 .pz * { box-sizing: border-box; }
 .pz [hidden] { display: none !important; }
 .pz-head p { margin: 0; }
+/* Titel und Hinweis zeigt das Panel (ARCHITEKTUR „Spiele“); Kopf bleibt für Screenreader im DOM. */
+.r2-game-host .pz-head { display: none; }
+.r2-game-host .pz { grid-template-rows: auto minmax(0, 1fr) auto; }
 .pz-title {
   font: 700 clamp(21px, 5.7vw, 35px)/1.07 Georgia, serif;
   letter-spacing: -.025em;

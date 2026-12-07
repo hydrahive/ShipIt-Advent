@@ -14,7 +14,9 @@
   pointer-events: none;
 }
 .r2-panel {
-  --board: min(460px, calc(100vw - 46px), calc(100dvh - 156px));
+  /* Vertrag (ARCHITEKTUR): Panel zeigt Titel+Hinweis; Spiel bekommt Brett (--board) + Bedienleiste (--game-extra). */
+  --game-extra: 104px;
+  --board: min(460px, calc(100vw - 46px), calc(100dvh - 160px - var(--game-extra)));
   box-sizing: border-box;
   position: relative;
   display: grid;
@@ -59,7 +61,7 @@
 .r2-game-host {
   position: relative;
   width: 100%;
-  aspect-ratio: 1;
+  height: calc(var(--board) + var(--game-extra));
   min-width: 0;
   min-height: 0;
 }

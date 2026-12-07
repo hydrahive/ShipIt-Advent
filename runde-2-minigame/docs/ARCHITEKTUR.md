@@ -36,6 +36,7 @@ Fester Standpunkt `CAMERA_HOME`, Parallax ±0,18 m (Maus/Kippen). `focus(pose, m
 ## Spiele (`GameDef`)
 `mount(el, api)` in ein DOM-Element (2D-Panel, scharf). `api.win(result)` einmal je Lösung, `api.best()`, `api.close()`.
 Jedes Spiel stellt für Tests `window.__R2_DEBUG__.solve()` bereit, solange es offen ist (wird bei `destroy` entfernt).
+Titel (`def.title`) und Hinweis (`def.hint`) zeigt das Panel – das Spiel zeigt sie nicht noch einmal. Das Spiel-Element ist `--board` breit und `--board + --game-extra` hoch (Standard 104 px für Werte- und Knopfleiste); ein Spiel mit mehr Leiste setzt `--game-extra` auf `.r2-panel` über `el.closest`.
 Kein Spiel greift auf `three` oder die Szene zu. Größe: muss in 360×640 und 1280×720 ohne Scrollen passen (P4).
 
 ## Render-Budget

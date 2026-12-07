@@ -37,3 +37,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Prüfung Bericht schneekugel-realismus d69017f4; Folgebriefing prompts/007-realismus-baum2.md
 - **Ergebnis:** Merge b92f5d4 (b351bb4…0ce669a): 15 Kerzen, 2 Lichter (low 1), 35 Calls/118k Tris. Eigene Stichprobe baum-detail.png: Realismus 4/10 (‚Äste in regelmäßigen Etagen um glatten Stamm … überbelichteter Lichtfleck … harte Schatten‘) → Folgeauftrag 1018175d mit festem Messaufbau, Übernahme Median ≥ 6 und ≥ vorher+2. Realismus-Log übernommen als ai-log/01b-realismus.md (#001–#007).
 - **Belege:** main nach Merge: build grün, e2e ok loadMs 809 calls 34 errors []
+
+### 005 · 2026-12-07 12:12 CET · Merge Gameplay Puzzle (005) + Integrationsfix Panel-Layout
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude Opus 5.5, git, playwright (SwiftShader, Layout)
+- **Prompt/Auftrag:** Prüfung Bericht schneekugel-engine 47584149
+- **Ergebnis:** Merge 3aa9333 (f8cd80c…c1b58bc). Nach Merge mit UI/FX-Panel scheiterte tests/puzzle.mjs (‚Panel samt quadratischem Feld muss ohne Scrollen passen‘): Brett nur 138/281/157 px (360×640/1280×720/390×844), weil Panel-Host quadratisch und Spiel Titel+Hinweis doppelt zeigte. Fix (Lead, Vertrag): Host = --board + --game-extra (104 px), Spiel blendet eigenen Kopf im Panel aus, Grid-Zeilen angepasst → Brett 310/420/335 px, scrollHeight = Viewport. ARCHITEKTUR.md ‚Spiele‘ ergänzt.
+- **Belege:** e2e ok (loadMs 806, errors []); puzzle.mjs: 200/200 lösbar, Touch 360×640 3 Taps + 1 Wisch, Vorschau, Sieg, Nochmal, Schließen bestanden
