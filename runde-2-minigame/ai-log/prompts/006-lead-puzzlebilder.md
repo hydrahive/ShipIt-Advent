@@ -15,3 +15,9 @@ Volltext: _work/assets/r2-puzzle/BEWERTUNG.md.
 3. stiefel (v2): Cozy painterly storybook illustration, square composition: Saint Nicholas (kind old man, long white beard, red coat with white fur trim, red hat) large in the foreground, kneeling at a wooden windowsill at night and filling a row of children's boots with tangerines, walnuts and gingerbread, frosty window with snowy village outside, a candle glowing, warm light, his face clearly visible and friendly, rich detail across the whole image, no text, no letters
 2. schlitten (v2): Cozy painterly storybook illustration, square composition: close view of Saint Nicholas (white beard, red coat with white fur trim, red hat) waving happily from a red wooden sleigh full of presents, pulled by two reindeer seen from the side with clearly drawn legs and leather harness, flying low over snowy fir treetops under a big full moon, gentle snowfall, Saint Nicholas fills about a third of the image, rich detail across the whole image, no text, no letters
 5. rentier (Reserve): Cozy painterly storybook illustration, square composition: Saint Nicholas (white beard, red coat with white fur trim, red hat) feeding a carrot to a friendly reindeer in a snowy forest clearing at dusk, a small wooden cabin with glowing windows behind, a robin on a branch, lantern light, gentle snowfall, rich detail across the whole image, no text, no letters
+
+## Bewertung Runde 2 (schneekugel-kritik, 57ef51b3, 12:06) und Entscheidung Lead
+- stiefel v2: GPT-5 8 / eigene 7, Nikolaus 50–60 % der Fläche, keine Fehler → **übernommen** (ersetzt v1).
+- rentier: **übernommen** (Reserve rückt nach).
+- schlitten v2: **abgelehnt** – im 3×-Ausschnitt fehlt dem rechten Rentier mindestens ein Vorderbein (GPT-5 und Sonnet übereinstimmend). schlitten v1/v2 nicht im Spiel.
+- Ergebnis: 4 Bilder dorf, stiefel, kamin, rentier (G1 ≥ 4). Die Zeilen von stiefel v1 und schlitten v1 in assets.jsonl bleiben als Historie; Dateien ersetzt bzw. entfernt.
