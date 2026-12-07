@@ -98,3 +98,10 @@ GPT-5 `tablet-start.png` wörtlich:
 - **Prompt/Auftrag:** prompts/032-fx-pages.md
 - **Ergebnis:** Workflow baut beide Runden; Übersichtsseite verlinkt auf Nikolausabend. Zusammenstellung ist mit dem lokalen Test teilbar.
 - **Belege:** .github/workflows/pages.yml, .github/pages-index.html, .github/pages-assemble.sh; kein Push/Deploy.
+
+### 011 · 2026-12-07 15:25 CET · Pages-Unterpfad als Browsersuite abdecken
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/032-fx-pages.md
+- **Ergebnis:** Lokaler Node-Server mit Pages-Präfix; Browser prüft Navigation, Rendering und die echte Puzzlebild-Anfrage.
+- **Belege:** runde-2-minigame/tests/pages-base.mjs; SwiftShader-Logiklauf und Vulkan-Bildmodus.
