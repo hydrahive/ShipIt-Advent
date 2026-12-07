@@ -126,3 +126,93 @@ GPT-5 `tablet-start.png` wörtlich:
 - **Prompt/Auftrag:** prompts/032-fx-pages.md
 - **Ergebnis:** Beide lokalen Builds, pages-base (SwiftShader + Vulkan), E2E und Puzzle bestanden. Pages: 183 Draw Calls, dorf.webp HTTP 200 image/webp (768 px), 0 Konsolen-/Seiten-/HTTP-Fehler. 12 aktive Assets gegen Dateihashes und Credits geprüft; AI_PROCESS.md nicht im Worktree (Abgaberolle).
 - **Belege:** shipitgithub/_work/qa/r2-pages/final/pages-base-puzzle.png. GPT-5: „Das Puzzlebild ist vollständig sichtbar, füllt die Fläche und die Bildränder sind sauber. Alle Texturen wirken korrekt geladen; keine lila/fehlenden Texturen. Keine abgeschnittenen Bedienelemente (der Lautsprecher-Button unten rechts ist vollständig sichtbar) und keine sonstigen sichtbaren Fehler.“
+
+### 015 · 2026-12-07 16:52 CET · Kamin, Dielen und Wollteppich
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/035-fx-materialien.md
+- **Ergebnis:** Kamin-UV nach Bauteilmaßen, einzelner Dielenatlas mit grünem Rauheitskanal, Wollfasern als Tangentennormalmap; rein prozedural, keine neuen Draw Calls vorgesehen.
+- **Belege:** src/world/art/surfaces.ts; GPU-Messung folgt.
+
+### 016 · 2026-12-07 16:53 CET · Etiketten und Geschenkpapier
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/035-fx-materialien.md
+- **Ergebnis:** Empfänger nach Spiel-ID, Signatur überall, fünf vorhandene Motive in eigenen Rapporten und fünf individuelle Knitter-/Rauheitskarten. Stern und Klickglühen unverändert.
+- **Belege:** src/world/art/gift-print.ts und src/world/presents.ts; GPU-Messung folgt.
+
+### 017 · 2026-12-07 16:56 CET · Realismus C – Versuch 1 nicht bestanden
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** Chromium/Vulkan und analyze_image openai/gpt-5
+- **Prompt/Auftrag:** prompts/035-fx-materialien.md
+- **Ergebnis:** Baseline 5/6/6 → 6, Versuch 1: 4/5/5 → 5, Stimmung 9/9/9 → 9. Build, E2E und Puzzle grün, keine Fehler, RTX 5060 Ti: 184 Calls / 60,19 FPS. Nicht übernehmen. Kachelmaximum 26,93/255 bei (1312, 960), animierte Szene.
+- **Belege:** _work/qa/r2-real/c/versuch-1/ (Gesamtbild, Ausschnitt, messung.json, suiten.log).
+
+Neutral, drei getrennte Bewertungen (wörtlicher Auszug):
+
+1. „Realismus: 4 · Stimmung: 9“ — „Deutlich als 3D-Render erkennbar: einfache Geometrie und glatte, gleichmäßig glänzende Materialien (Boden, Ziegel, Geschenke) sowie die sehr glatte Katze.“
+2. „Realismus: 5 · Stimmung: 9“ — „Kerzen am Baum ohne Ruß, Wachstropfen oder Rauch sowie sehr gleichmäßige Oberflächen (Teppich, Holz) verraten die 3D‑Szene.“
+3. „Realismus: 5 · Stimmung: 9“ — „Man erkennt deutlich einen 3D‑Render: sehr saubere Kanten und wiederholte, glatte Materialien, vor allem an Kamin, Boden und Geschenken.“
+
+Ausschnitt: „Realismus: 3/10 – klar computergeneriert/stylisiert (3D-Render), einfache Texturen und Flammen.“
+
+### 018 · 2026-12-07 16:57 CET · Materialversuch 2: Brennspuren und Papierfasern
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/035-fx-materialien.md
+- **Ergebnis:** Kaminatlas mit individuellen Steinen, Mörtelrelief und Rauheit; variierende Dielenbreiten, kontraststärkere Maserung, Papierfasern und besser lesbare Signatur.
+- **Belege:** src/world/art/{surfaces,gift-print}.ts und src/world/presents.ts; GPU-Messung folgt.
+
+### 019 · 2026-12-07 17:04 CET · Realismus C – Versuch 2 und Entscheidung
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** Chromium/Vulkan und analyze_image openai/gpt-5
+- **Prompt/Auftrag:** prompts/035-fx-materialien.md
+- **Ergebnis:** Baseline 5/6/6 → 6, Versuch 2: 5/6/6 → 6, Stimmung 9/9/9 → 9. Build, E2E und Puzzle grün, keine Fehler, RTX 5060 Ti: 184 Calls / 60,12 FPS. Bester Stand 8c7f75e bleibt auf dem Branch: nicht übernehmen (Median 6 statt ≥7; zwei Versuche ausgeschöpft). Kachelmaximum 38,30/255 bei (1568, 640), animierte Szene.
+- **Belege:** _work/qa/r2-real/c/versuch-2/ (Gesamtbild, Ausschnitt, messung.json, suiten.log).
+
+Neutral, drei getrennte Bewertungen (wörtlicher Auszug):
+
+1. „Realismus: 5 · Stimmung: 9“ — „Deutlich stilisierter 3D-Look: gleichmäßige Oberflächen und simple Flammen, kaum Mikrodetails und realistische Materialreflexe.“
+2. „Realismus: 6 · Stimmung: 9“ — „Der Stil wirkt klar gerendert: gleichförmige Tannennadeln, sehr glatte Materialien und fehlende Fensterreflexionen mindern die Glaubwürdigkeit.“
+3. „Realismus: 6 · Stimmung: 9“ — „Gleichmäßige Holztexturen, harte Kanten am Kamin und sehr „saubere“ Geschenke verraten das Render; auch der Schnee draußen und der schlafende Kater sind etwas zu simpel modelliert.“
+
+Ausschnitt: „Realismus: 3/10 – deutlich als 3D/CGI erkennbar (vereinfachte Geometrie, gleichmäßige Texturen, stilisierte Flammen, wenig feine Details).“
+
+### 020 · 2026-12-07 17:07 CET · GPU-Laufzeitbeleg für alle fünf Päckchen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** Chromium/Vulkan und Canvas-2D-Instrumentierung
+- **Prompt/Auftrag:** prompts/035-fx-materialien.md
+- **Ergebnis:** Die fünf gerenderten Päckchen nutzen fünf separate Anhänger-Canvases, Papierdrucke und Knitterkarten. Je Anhänger wurden Soll-Empfänger und die Zeile „Von: Nikolaus“ in fillText nachgewiesen; der Glühzustand lässt sich bei allen fünf setzen. Nikolausstiefel und Seitentitel vorhanden.
+- **Belege:** _work/qa/r2-real/c/versuch-2/anhaenger-check.log; Entscheidung unverändert.
+
+### 021 · 2026-12-07 17:19 CET · R019: vorhandenen Materialstand zuerst messen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT; Chromium/Vulkan; openai/gpt-5
+- **Prompt/Auftrag:** prompts/041-fx-c-r019.md
+- **Ergebnis:** Versuch 1 misst unverändertes V2 auf Zweig 1b4e684 gegen das Lead-Bild d19cd1d, ohne Noten-Gate.
+- **Belege:** _work/qa/r2-r019/c/v1/
+
+### 022 · 2026-12-07 17:24 CET · R019: Checkliste und verblindeter Vergleich bestanden
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** Chromium/Vulkan und analyze_image openai/gpt-5
+- **Prompt/Auftrag:** prompts/041-fx-c-r019.md
+- **Ergebnis:** Versuch 1: Checkliste 4/4; Nachher 2/3 (B in allen drei Durchgängen, daher möglicher Seitenbias); 184 Calls, 60,02 FPS, errors []. Build, E2E und Puzzle grün. Unverändertes V2, kein zweiter Versuch.
+- **Belege:** _work/qa/r2-r019/c/v1/ (Neutralbilder, fünf GPU-Nahaufnahmen, ab/schluessel.json, messung.json, build.log, suiten.log)
+
+Checkliste, gpt-5 wörtlich:
+- `anhaenger.png` (Collage aus fünf GPU-Aufnahmen, QA-Kamerafahrt): „Ja: Für Till / Von: Nikolaus; Für Bibi / Von: Nikolaus; Für Hydra / Von: Nikolaus; Für alle / Von: Nikolaus; Von: Nikolaus / Von: Nikolaus.“
+- `desktop-neutral.png`, Ziegel: „Ja. Die Ziegel wirken gleichmäßig skaliert, ohne auffällige Musterwiederholung oder Verzerrung.“
+- `desktop-neutral.png`, Dielen/Teppich: „Ja – sowohl die Holzdielen variieren in Farbe/Maserung und Stößen als auch der Teppich im Muster und in der Beleuchtung, ohne offensichtliche gleichförmig gekachelte Wiederholung.“
+- `desktop-neutral.png`, Papiere: „Ja, die Geschenke haben unterschiedlich farbiges und gemustertes Papier (z.B. blau gepunktet, rot gepunktet, grün), sodass man sie gut unterscheiden kann.“
+
+Verblindet, „Welches Bild ist realistischer, gemütlicher und bewohnter? Antworte nur mit ‚A‘ oder ‚B‘ und einem Satz.“:
+1. „B – das wärmere Kaminlicht mit stärkerem Lichtabfall, stimmigere Schatten und die Katze auf dem Teppich machen die Szene realistischer, gemütlicher und bewohnter.“ (Vorher)
+2. „B – durch realistischere Materialien und wärmeres, stimmigeres Licht wirkt der Raum gemütlicher und bewohnter.“ (Nachher)
+3. „B – wärmeres Licht, glaubhaftere Materialien und die Katze am Kamin lassen den Raum realistischer, gemütlicher und bewohnter wirken.“ (Nachher)
+
+### 023 · 2026-12-07 17:33 CET · R019: GPU-Kaltstart und Kamera-Parallax belegen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** Chromium/Vulkan (RTX 5060 Ti)
+- **Prompt/Auftrag:** prompts/041-fx-c-r019.md
+- **Ergebnis:** Kaltstart und Rückkehr aus Puzzle ohne Konsolenfehler. Kachel-Maxima Desktop 45,1/53,0 und Handy 4,4/20,0 (Messwert/Grenze). GPU-Kamera reagiert auf Maus und simulierte Geräteorientierung: x 0,200 → 0,325 → 0,204 → 0,075 m, z konstant 2,300 m. Vorher/Nachher Kachel-Maximum 37,3/255 (32 × 32; animierte Szene).
+- **Belege:** _work/qa/r2-r019/c/v1/{kaltstart/lauf.log,parallax.log,kachel-vorher-nachher.log}

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { GameId, PresentHandle } from '../core/types';
-import { senderTag, wrapping } from './art/gift-print';
+import { recipients, senderTag, wrapping } from './art/gift-print';
 
 interface Spec { position: readonly number[]; size: readonly number[]; color: number; ribbon: number }
 type Block = [w: number, h: number, d: number, x: number, y: number, z: number];
@@ -61,14 +61,16 @@ function starShape(radius: number) {
   return s;
 }
 
-export function createPresent(id: GameId, spec: Spec, tagPrint = senderTag()): PresentHandle {
+export function createPresent(id: GameId, spec: Spec, tagPrint = senderTag(recipients[id])): PresentHandle {
   const [w, h, d] = spec.size;
   const root = new THREE.Group(); root.name = `present-${id}`;
   const [dx, dz, angle] = placement[id];
   root.position.set(spec.position[0] + dx, spec.position[1] + .005, spec.position[2] + dz);
   root.rotation.y = angle;
+  const print = wrapping(id, spec.color);
   const paper = new THREE.MeshStandardMaterial({
-    map: wrapping(id, spec.color), roughness: .66, emissive: 0xffffff, emissiveIntensity: .27,
+    map: print.map, bumpMap: print.relief, roughnessMap: print.relief, bumpScale: .006,
+    roughness: .92, emissive: 0xffffff, emissiveIntensity: .27,
   });
   paper.emissiveMap = paper.map;
   const satin = new THREE.MeshPhysicalMaterial({
@@ -121,9 +123,10 @@ export function createPresent(id: GameId, spec: Spec, tagPrint = senderTag()): P
   }
   grouped(bow, satin, bows, true);
 
-  const tag = new THREE.Mesh(new THREE.PlaneGeometry(w * .47, w * .47 * 288 / 512), new THREE.MeshStandardMaterial({
+  const tag = new THREE.Mesh(new THREE.PlaneGeometry(w * .49, w * .49 * 288 / 512), new THREE.MeshStandardMaterial({
     map: tagPrint, roughness: .94, side: THREE.DoubleSide,
   }));
+  tag.name = 'geschenkanhaenger';
   const tagY = lidH * .37, tagZ = lidZ + d * .525 + .005;
   tag.position.set(-w * .25, tagY, tagZ); tag.rotation.set(-.31, .045, .15); lid.add(tag);
   const cordCurve = new THREE.CatmullRomCurve3([
