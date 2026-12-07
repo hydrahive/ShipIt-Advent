@@ -164,3 +164,10 @@ Wörtliche Einzelbewertungen (`openai/gpt-5`):
 2: Realismus: 6, Stimmung: 9. „Die Szene wirkt wie ein hochwertiges 3D-Render; Details wie Kaminfeuer und Geschenke überzeugen, aber Tannennadeln und der schlafende Kater wirken leicht plastik-/spielzeughaft.“
 3: Realismus: 6, Stimmung: 9. „Die Szene wirkt klar als 3D-Render: Materialien sind zu glatt/gleichmäßig (Baum, Boden, Kamin), und Kerzen sowie Feuer erzeugen kaum glaubhafte Schatten oder Reflexionen.“
 - **Belege:** _work/qa/r2-real/d/v2/: 188 Calls, 60,13 FPS, errors []; Kachel-Maximum 105,8/255. Ausschnitt Katze 2/10, Baum 6/10. Build, e2e, katze (Logik), finale, simon, puzzle, GPU-Kaltstart grün; baum-leben zweimal rot bei Pendelprüfung (:103; 1500 ms); katze (GPU) rot wegen MeshDepthMaterial VALIDATE_STATUS. Nicht übernehmen: beide Realismus-Mediane unter Schwelle, zusätzlich Baumtest rot.
+
+### 019 · 2026-12-07 17:07 CET · 036 · Baumtest gegen die Basis verglichen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Bei zustandsbasierter Pendelprüfung noch Basisgegenprobe zur Einordnung ausführen.
+- **Ergebnis:** Unveränderte Suite: Basis d257162 grün, Versuch 1 sowie Versuch 2 im Wartezustand für >2,5 px Kugelauslenkung rot. Keine Tests abgeschwächt. Schlussfolgerung: Nichtübernahme bestätigt, genaue Ursache der Regression nicht isoliert.
+- **Belege:** _work/qa/r2-real/d/baseline-baum-leben.log, v1/baum-leben-diagnose.log, v2/baum-leben{-wiederholung,}.log.
