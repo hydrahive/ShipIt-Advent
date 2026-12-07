@@ -13,10 +13,13 @@ export function createPicker(canvas: HTMLCanvasElement, camera: THREE.Camera, ev
   function pick(ev: PointerEvent): { item: Pickable; point: THREE.Vector3 } | null {
     const r = canvas.getBoundingClientRect();
     ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+    // Simulation und Eingabe laufen auch dann, wenn der Renderer einen Frame auslässt.
+    camera.updateWorldMatrix(true, false);
     ray.setFromCamera(ndc, camera);
     let best: { item: Pickable; point: THREE.Vector3; d: number } | null = null;
     for (const item of items) {
       if (item.enabled && !item.enabled()) continue;
+      item.object.updateWorldMatrix(true, true);
       const hit = ray.intersectObject(item.object, true)[0];
       if (!hit) continue;
       if (!best || item.priority > best.item.priority || (item.priority === best.item.priority && hit.distance < best.d))

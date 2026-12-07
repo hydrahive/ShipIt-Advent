@@ -186,3 +186,10 @@ Wörtliche Einzelbewertungen (`openai/gpt-5`):
 - **Ergebnis:** Checkliste: „Ja, die Nadeln rechts wirken feiner und natürlicher als links, mit mehr Details und weicherer Struktur.“ / „Ja, durch das Fell wirkt die rechte Katze insgesamt weicher und weniger kantig als die linke.“ / „Ja, durch das Fenster sind schneebedeckte Bäume zu erkennen.“
 Blindurteile B/B/B, Schlüssel A/B/B → Nachher 2/3, alle Antworten rechts (Positionsbias möglich). Technik: 188 Calls, 60,02 FPS, errors []; build, baum-leben, katze, finale, simon, e2e, puzzle grün. Bestanden; kein zweiter Versuch.
 - **Belege:** _work/qa/r2-r019/d/v1/{bewertung.txt,ab/schluessel.json,messung.json,suiten.txt}; gemessener Code c5fc9c7.
+
+### 022 · 2026-12-07 18:53 CET · 046 · Picker unabhängig vom Renderframe
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Tap auf überlappendes Puzzle muss die Katze überstimmen; Ursache instrumentiert, Tests unverändert.
+- **Ergebnis:** Die Picker-Probe traf die Katze bei alter Puzzle-Weltmatrix und fand drei Puzzle-Schnittpunkte nach Aktualisierung derselben Geometrie. Kamera und aktive Klickziele synchronisieren nun ihre Weltmatrizen vor dem Raycast, auch wenn app.ts einen Renderframe auslässt.
+- **Belege:** _work/qa/r2-fix046/picker-probe.log
