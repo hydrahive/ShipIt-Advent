@@ -78,3 +78,10 @@
 - **Prompt/Auftrag:** prompts/018-realismus-finale.md
 - **Ergebnis:** Eigener Points-Pass mit Fade, Kerzen von unten nach oben, Stern dauerhaft im laufenden Raum heller. Kern und Audio unverändert, keine externen Assets.
 - **Belege:** src/world/tree-finale.ts, src/world/tree-decor.ts und src/world/tree-candles.ts
+
+### 012 · 2026-12-07 13:29 CET · Abnahmeprüfung für Finale und Fortschritt
+- **Agent/Rolle:** schneekugel-realismus / Baum
+- **Modell/Tool:** OpenAI (exakte Modell-ID nicht ausgewiesen), Playwright
+- **Prompt/Auftrag:** prompts/018-realismus-finale.md
+- **Ergebnis:** Logik- und GPU-Modus mit Staffelung, Abklingen, Touch-Päckchen und Persistenz. Build inkl. tsc und GLSL-Check grün.
+- **Belege:** tests/finale.mjs; _work/qa/r2-realismus-finale/build.log

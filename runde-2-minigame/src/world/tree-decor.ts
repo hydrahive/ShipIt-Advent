@@ -153,17 +153,17 @@ export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: num
   }
 
   let wasSparkling = false;
-  function update(hint: number, sparkle: number, starGlow: number, age: number) {
+  function update(hint: number, sparkle: number, starGlow: number, finaleAge: number) {
     star.material.emissiveIntensity = starGlow;
     glass.emissiveIntensity = .13 * sparkle;
-    lametta.material.emissiveIntensity = .53 + sparkle * (1.55 + .52 * Math.sin(age * 5));
+    lametta.material.emissiveIntensity = .53 + sparkle * (1.55 + .52 * Math.sin(finaleAge * 5));
     const now = performance.now();
     let moved = false, tinted = false;
     for (const [i, s] of states.entries()) {
       const glow = ctx.state.current === 'room' && s.hovered ? 1 : hint;
       if (glow !== s.glow || sparkle > 0 || wasSparkling) {
         s.glow = glow;
-        const glint = sparkle * Math.max(0, Math.sin(age * 6 + i * 2.4)) ** 4;
+        const glint = sparkle * Math.max(0, Math.sin(finaleAge * 6 + i * 2.4)) ** 4;
         balls.setColorAt(i, color.copy(s.baseColor).lerp(glowColor, .34 * glow + .28 * glint)
           .multiplyScalar(1 + .42 * glow + .58 * glint));
         tinted = true;
