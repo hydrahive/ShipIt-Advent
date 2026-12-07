@@ -150,3 +150,10 @@ Desktop-Zusatzfrage, wörtliche Antwort:
 > - Der Kaminsockel ist stark aufgehellt, aber nicht überstrahlt; Struktur/Details bleiben erkennbar.
 
 S1: GPU-Bewertungsbilder, beide Mediane 8; `src/world/index.ts:24–29,45–59,100` (weiche Schatten, PBR-Texturen, Kontakt-AO), `src/core/app.ts:23–26` (ACES/PCF), `src/fx/post.ts:41–50,72–75` (Bloom ab Medium, auf Low absichtlich aus), `src/core/rig.ts:6–31` (Kamerastandpunkt, Maus/Kipp-Parallax). T5: GPU-`renderer.info.render.calls` auf beiden Formaten <200.
+
+### 019 · 2026-12-07 16:51 CET · 033 · Vorab-Regel Paket A und Quellenprüfung
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5; Three.js; CanvasTexture
+- **Prompt/Auftrag:** Lead-Briefing prompts/033-world-raum-bewohnt.md; neutrale Frage unverändert
+- **Ergebnis:** Basis d257162 (Realismus 6, Stimmung 9, Desktop 184 Calls, Handy 60,07 FPS). Übernahme nur ab Realismus 7/Stimmung 8, +≤10 und ≤200 Calls (T5 <200), ≥55 FPS, errors: [], Build/e2e/Puzzle grün. Maximal zwei Versuche. CC0-Suche (Grab3D, Kenney, Quaternius, Poly Pizza) lieferte kein einheitliches Set für diese Stube; keine externen Dateien. Geometrien und Canvas-Motive prozedural, vorhandene Eichenmaps wiederverwendet.
+- **Belege:** shipitgithub/_work/qa/r2-real/baseline/{messung.json,bewertung.txt}; eigener Port 18281
