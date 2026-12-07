@@ -32,7 +32,7 @@ export function catModel() {
     function oval(at: XYZ, size: XYZ, paint: Parameters<typeof add>[1], rz = 0, ry = 0) {
       add(new T.SphereGeometry(1, 32, 18), paint, g => g.scale(...size).rotateZ(rz).rotateY(ry).translate(...at));
     }
-    function tube(path: XYZ[], r: number, hex: number) {
+    function tube(hex: number, path: XYZ[], r: number) {
       add(new T.TubeGeometry(spline(path), 8, r, 5), colour(hex));
     }
     function ear(side: number, x = 0, y = 0) {
