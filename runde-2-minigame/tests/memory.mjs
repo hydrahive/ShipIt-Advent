@@ -15,6 +15,19 @@ const open = async page => {
   await page.evaluate(() => window.__R2__.open('memory'));
   await page.waitForFunction(() => window.__R2__.ctx.state.current === 'game');
 };
+const tapPresent = async page => {
+  const { x, y } = await page.evaluate(() => {
+    const { world, ctx } = window.__R2__;
+    const present = world.presents.find(present => present.id === 'memory');
+    const p = present.root.getWorldPosition(ctx.camera.position.clone());
+    p.y += 0.1;
+    p.project(ctx.camera);
+    return { x: (p.x + 1) / 2 * innerWidth, y: (1 - p.y) / 2 * innerHeight };
+  });
+  await page.touchscreen.tap(x, y);
+  await page.waitForFunction(() => window.__R2__.ctx.state.current === 'game');
+  await page.getByRole('heading', { name: 'Nikolaus-Memory' }).waitFor();
+};
 const load = async (page, quality) => {
   await page.goto(`${srv.url}?q=${quality}`);
   await page.waitForFunction(() => window.__SHIPIT_TUNE__?.renderer.info.render.calls > 0);
@@ -152,13 +165,18 @@ try {
       plays: JSON.parse(localStorage.getItem('nikolausabend.v1')).memory.plays,
     })), { done: true, plays: 2 });
     await close(page);
+    const starVisible = () => page.evaluate(() => window.__R2__.world.presents
+      .find(present => present.id === 'memory').root.getObjectByName('stern').visible);
+    assert(await starVisible(), 'Memory-Päckchen zeigt nach dem Sieg seinen Stern');
     await load(page, 'low');
-    await open(page);
+    assert(await starVisible(), 'Stern bleibt nach Neuladen sichtbar');
+    await tapPresent(page);
     assert.equal(await page.locator('.mem-best').textContent(), '8 Züge');
     await close(page);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ ok: true, touch: '390×844', cards: 16, svgPairs: pairs.size,
       mismatchReturned: true, doubleTapIgnored: true, thirdCardBlocked: true, debugMoves: 9, realWinMoves: 8,
-      replayShuffled: true, solvedReports: 2, bestPersisted: true, debugCleanedUp: true, views, errors }));
+      replayShuffled: true, solvedReports: 2, bestPersisted: true, starPersisted: true, presentTapped: true,
+      debugCleanedUp: true, views, errors }));
   }
 } finally { await browser?.close(); srv.stop(); }
