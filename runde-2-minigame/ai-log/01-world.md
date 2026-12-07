@@ -85,3 +85,26 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/020-world-handylook.md
 - **Ergebnis:** Basis: Median Handy 7, Desktop 8. Versuch 1: Handy 8, Desktop-Dreiermedian wegen Doppelnote 6/9 nicht bestimmbar. Versuch 2: Handy 7, Desktop 8, am Handy 0/3 Muster-ja und 0/3 Licht-flach-ja. Beste belastbare Variante bleibt committet, nicht übernehmen: Handy-Mindestmedian 8 nicht erreicht.
 - **Belege:** shipitgithub/_work/qa/020-world-handylook/: Versuch 2 Kaltstart Exit 0, Calls Desktop/Handy 171/127; Handy 60 FPS im Raum, 57,96 FPS beim Öffnen, 1251 ms bis zum Spiel. Build, e2e, Puzzle Exit 0. Start/Rückkehr Handy Kachel 7,3/20, Desktop 30,9/35; Handy A/B Kachel 43,0 nur informativ. Chromium: Desktop, Handy, Tablet; kein Firefox-/Safari-Beleg. S1 visuell nicht abgenommen, S5 Kaltstart belegt.
+
+### 013 · 2026-12-07 14:54 CET · Versuch A erfüllt die Realismus-Regel 025
+- **Agent/Rolle:** schneekugel-world / 3D
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Playwright / Vulkan / openai/gpt-5
+- **Prompt/Auftrag:** prompts/025-world-realismus.md; P-E wörtlich aus prompts/020-world-handylook.md
+- **Ergebnis:** A (efa9199) besteht die Vorab-Regel gegen 46430ff; kein B. Offizielle Bilder erst nach beobachtetem Ende des natürlichen Schlittenflugs, WebDriver/Titel aus, Handy 390×844 low und Desktop 1280×720 high. Die vorherigen Kaltstartbilder sind nur Sicht-/Rückkehrbelege, keine Entscheidungsbilder. Je Bild fünf Einzelaufrufe mit unverändertem P-E.
+
+| Bild | Wörtliche Noten (Präfix „Note:“) | Muster W1–W5 | Flach W1–W5 | Median |
+|---|---|---|---|---:|
+| baseline/handy-bewertung.png | 7; Realitätsnähe 5/10, Gemütlichkeit 9/10; 7; 8; 7 | ja/ja/ja/ja/ja | ja/ja/ja/ja/ja | 7 |
+| baseline/desktop-bewertung.png | 7; 7; 8; 7; 7 | ja/ja/ja/ja/ja | nein/nein/nein/nein/nein | 7 |
+| a/handy-bewertung.png | 8; 8; 8; 8; 8 | nein/nein/nein/nein/nein | nein/nein/ja/ja/nein | 8 |
+| a/desktop-bewertung.png | 8; 8; 8; 8; 8 | ja/ja/nein/ja/ja | nein/nein/nein/nein/nein | 8 |
+
+Die Baseline-Doppelnote ist keine gültige Einzelnote. Nicht ersetzt: Der Median ist unabhängig vom fünften numerischen Wert 7, da drei Antworten exakt 7 lauten.
+
+Wörtliche Begründungen (jeweils Lauf 1):
+
+- Baseline Handy: „Die Szene wirkt sehr gemütlich durch warmes Holz, den geschmückten Baum, Geschenke und die schlafende Katze. Die Realitätsnähe leidet jedoch unter klar erkennbaren Texturwiederholungen und teils glatten, wenig differenzierten Materialien. Außerdem ist das Licht recht gleichmäßig, wodurch Tiefe und Kontrast fehlen.“
+- Baseline Desktop: „Die Szene wirkt stimmungsvoll und sehr gemütlich durch Kaminfeuer, Lichterbaum und die schlafende Katze. Für Realitätsnähe mindern wiederholende Texturen an Wand/Decke, etwas saubere Kanten und das etwas künstliche Feuer den Eindruck. Das Licht ist angenehm warm und setzt Schatten, könnte aber mit mehr Variation und Materialreaktionen noch glaubwürdiger sein.“
+- A Handy: „Sehr gemütlich dank warmem Licht, geschmücktem Baum, Geschenken und schlafender Katze. Die Realitätsnähe ist ordentlich durch stimmige Schatten und Proportionen, aber Materialien (Baumnadeln, Kerzen, Geschenkpapiere) wirken etwas glatt und videogamehaft. Insgesamt eine harmonische Komposition mit kleiner Künstlichkeit, die die Photorealität begrenzt.“
+- A Desktop: „Sehr gemütlich dank warmem Kaminlicht, geschmücktem Baum, Geschenken und schlafender Katze. Realismus mittel – klar erkennbare 3D-Optik durch vereinfachte Geometrie und saubere Kanten. Einige Texturen wirken gekachelt; die deutliche Lichtquelle vom Kamin verhindert jedoch völlige Flachheit.“
+- **Belege:** shipitgithub/_work/qa/025-world-realismus/; Build, e2e, Puzzle Exit 0; GPU NVIDIA GeForce RTX 5060 Ti/Vulkan, Kaltstart Exit 0 beidseitig, Desktop/Handy 183/116 (Baseline) und 183/139 (A), Handy 60,00 FPS in beiden Ständen. A Rückkehr Kachel-Maximum Desktop 29,4/35,4, Handy 7,0/20; Baseline→A Kachel-Maximum Handy 43,0, Desktop 42,6 (informativ). S1: src/world/index.ts:44–57, src/core/app.ts:23–26, src/fx/post.ts:43–47 und :73, src/core/rig.ts:6–16; a/*-bewertung.png. S5: a/{desktop,handy}-{start,offen,rueckkehr}.png und a-kaltstart.log; keine eindeutigen Renderfehler in der Sichtprüfung. Kamin-Glow und vereinfachte Materialien bleiben, Tischbein nicht geändert.
