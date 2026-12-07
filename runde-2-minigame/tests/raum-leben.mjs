@@ -58,7 +58,12 @@ try {
       const x = Math.max(0, Math.floor(p.x)), y = Math.max(0, Math.floor(p.y));
       return { x, y, width: Math.min(innerWidth, Math.ceil(q.x)) - x, height: Math.min(innerHeight, Math.ceil(q.y)) - y };
     };
-    window.__roomLifeTest = { taps, sfx, fire, boot, light, fruit, particles, log };
+    const trace = { peakTilt: 0, peakPeelY: 0 };
+    ctx.onFrame(() => {
+      trace.peakTilt = Math.max(trace.peakTilt, Math.abs(boot.rotation.z));
+      trace.peakPeelY = Math.max(trace.peakPeelY, fruit.position.y);
+    });
+    window.__roomLifeTest = { taps, sfx, fire, boot, light, fruit, particles, log, trace };
     return {
       fireplace: point(fire, [0, .34, .18]), boot: point(boot, [.03, .23, .06]),
       fireClip: clip(fire, [-.45, .78, .23], [.45, .08, .23]),
@@ -69,9 +74,9 @@ try {
   }, checkAudio);
 
   const sample = () => page.evaluate(() => {
-    const { taps, sfx, boot, light, fruit, log, particles } = window.__roomLifeTest;
+    const { taps, sfx, light, log, particles, trace } = window.__roomLifeTest;
     return { taps, sfx, intensity: light.intensity, log: log.visible, logY: log.position.y,
-      tilt: boot.rotation.z, peelY: fruit.position.y, sparkY: particles.geometry.getAttribute('position').getY(0),
+      tilt: trace.peakTilt, peelY: trace.peakPeelY, sparkY: particles.geometry.getAttribute('position').getY(0),
       calls: window.__R2__.ctx.renderer.info.render.calls };
   });
   const tap = async ({ x, y }) => {
@@ -83,7 +88,6 @@ try {
   await shot('funken-b', setup.fireClip);
   assert.notEqual((await sample()).sparkY, setup.idleY, 'Funken bewegen sich ohne Eingabe');
 
-  if (checkAudio) await page.evaluate(() => window.__R2__.ctx.audio.unlock());
   await tap(setup.fireplace);
   await page.waitForFunction(() => window.__roomLifeTest.log.visible && window.__roomLifeTest.light.intensity > 5);
   const fire = await sample();
@@ -93,14 +97,13 @@ try {
 
   await shot('stiefel-ruhe', setup.bootClip);
   await tap(setup.boot);
-  await page.waitForFunction(() => window.__roomLifeTest.fruit.position.y > .38);
+  await page.waitForFunction(() => window.__roomLifeTest.trace.peakPeelY > .38 && window.__roomLifeTest.trace.peakTilt > .001);
   const boot = await sample();
   assert.deepEqual(boot.taps, ['fireplace', 'boot']);
   if (checkAudio) {
     assert.deepEqual(boot.sfx.map(effect => effect.name), ['fire', 'pop']);
     assert(boot.sfx.every(effect => effect.sources > 0), 'Beide Effekte starten Web-Audio-Quellen');
   }
-  assert(Math.abs(boot.tilt) > .001, 'Stiefel wackelt');
   await page.waitForTimeout(140);
   await shot('stiefel-mandarine', setup.bootClip);
   await page.waitForFunction(() => {
@@ -124,9 +127,35 @@ try {
   await tap(setup.fireplace);
   await page.waitForFunction(() => window.__R2__.ctx.state.current === 'game');
   assert.deepEqual((await sample()).taps, ['fireplace', 'boot']);
+  // L4: separater Desktop-Hover und Hochkant-Kaltstart ohne Eingabe bis zum Puls.
+  let hoverAndPulse;
+  if (!gpu) {
+    await page.reload();
+    await page.waitForFunction(() => window.__SHIPIT_TUNE__?.renderer.info.render.calls > 0);
+    await page.mouse.move(setup.boot.x, setup.boot.y);
+    const cursor = await page.evaluate(() => window.__R2__.ctx.canvas.style.cursor);
+    assert.equal(cursor, 'pointer');
+    await page.waitForFunction(() => window.__R2__.ctx.scene.getObjectByName('nikolausstiefel').children[0].material.emissiveIntensity > .25);
+    await page.mouse.move(setup.fireplace.x, setup.fireplace.y);
+    await page.waitForFunction(() => window.__R2__.ctx.scene.getObjectByName('kamin').children.find(o => o.isPointLight).intensity > 4.35);
+    await page.mouse.move(640, 100);
+    await page.waitForFunction(() => window.__R2__.ctx.scene.getObjectByName('nikolausstiefel').children[0].material.emissiveIntensity === 0);
+    const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    phone.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+    phone.on('pageerror', e => errors.push(e.message));
+    await phone.goto(srv.url + '?q=low');
+    await phone.waitForFunction(() => window.__SHIPIT_TUNE__?.renderer.info.render.calls > 0);
+    const pulseStart = performance.now();
+    const bootGlow = () => window.__R2__.ctx.scene.getObjectByName('nikolausstiefel').children[0].material.emissiveIntensity;
+    assert.equal(await phone.evaluate(bootGlow), 0);
+    await phone.waitForFunction(bootGlow, null, { timeout: 20000 });
+    const touchPulseMs = Math.round(performance.now() - pulseStart);
+    await phone.waitForFunction(() => window.__R2__.ctx.scene.getObjectByName('nikolausstiefel').children[0].material.emissiveIntensity < .00001);
+    hoverAndPulse = { cursor, touchPulseMs };
+  }
   const relevantErrors = errors.filter(e => !gpu || !/VALIDATE_STATUS/.test(e));
   assert.deepEqual(relevantErrors, []);
   console.log(JSON.stringify({ ok: true, gpu, calls: { start: setup.calls, afterTap: activeCalls },
     events: boot.taps, ...(checkAudio ? { sfx: boot.sfx } : {}), giftWinsOverlap: 'puzzle', sparksMoveWithoutInput: true,
-    lightAfterTap: fire.intensity, bootTilt: boot.tilt, fruitHeight: boot.peelY, errors: relevantErrors }));
+    lightAfterTap: fire.intensity, bootTilt: boot.tilt, fruitHeight: boot.peelY, hoverAndPulse, errors: relevantErrors }));
 } finally { await browser?.close(); srv.stop(); }

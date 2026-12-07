@@ -76,7 +76,7 @@ export function createWorld(ctx: Ctx): World {
   ctx.canvas.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; idle = 0; });
   return { presents, candles: tree.candles, update(dt, t) {
     idle = touch && ctx.state.current === 'room' ? idle + dt : 0;
-    const hint = .8 * Math.sin(Math.PI * THREE.MathUtils.clamp((idle - 8) / .85, 0, 1));
+    const hint = idle > 8 && idle < 8.85 ? .8 * Math.sin(Math.PI * (idle - 8) / .85) : 0;
     tree.update(dt, t);
     tickFire(t, hint);
     tickWindow(t, hint);
