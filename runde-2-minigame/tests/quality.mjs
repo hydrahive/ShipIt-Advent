@@ -15,9 +15,9 @@ const views = [
   { name: 'handy', width: 390, height: 844, touch: true, dpr: 3, auto: 'low' },
 ];
 const levels = [
-  { level: 'low', label: 'Niedrig', ratio: 1, shadows: false, snow: 77, post: false },
-  { level: 'medium', label: 'Mittel', ratio: 1.5, shadows: true, snow: 122, post: true },
-  { level: 'high', label: 'Hoch', ratio: 2, shadows: true, snow: 174, post: true },
+  { level: 'low', label: 'Niedrig', ratio: 1, shadows: true, shadowMap: 512, snow: 77, post: false },
+  { level: 'medium', label: 'Mittel', ratio: 1.5, shadows: true, shadowMap: 1024, snow: 122, post: true },
+  { level: 'high', label: 'Hoch', ratio: 2, shadows: true, shadowMap: 1024, snow: 174, post: true },
 ];
 const stats = page => page.evaluate(async () => {
   const { ctx } = window.__R2__;
@@ -37,7 +37,9 @@ const stats = page => page.evaluate(async () => {
     if (obj.isPoints && obj.geometry.hasAttribute('aBrightness')) particles.push(obj);
   });
   if (particles.length !== 1) throw Error(`Fensterschnee nicht eindeutig: ${particles.length}`);
-  return { level: ctx.quality.level, ratio: renderer.getPixelRatio(), shadows: renderer.shadowMap.enabled,
+  let shadowMap = 0;   // Größe der Schattenkarte des Keylights (025: low = 512, sonst 1024)
+  scene.traverse(obj => { if (obj.isDirectionalLight && obj.castShadow) shadowMap = obj.shadow.mapSize.x; });
+  return { level: ctx.quality.level, ratio: renderer.getPixelRatio(), shadows: renderer.shadowMap.enabled, shadowMap,
     snow: particles[0].geometry.drawRange.count, post, calls: renderer.info.render.calls };
 });
 const finaleStats = page => page.evaluate(() => {
