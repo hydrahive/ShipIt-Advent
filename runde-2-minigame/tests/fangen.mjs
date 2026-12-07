@@ -39,6 +39,11 @@ function watchErrors(page) {
   return errors;
 }
 async function checkFit(page) {
+  // Nach Viewport-Wechsel erst den Canvas-Resize (ResizeObserver/RAF) abwarten.
+  await page.waitForFunction(() => {
+    const canvas = document.querySelector('.catch-field canvas');
+    return canvas && canvas.width === Math.round(canvas.clientWidth * devicePixelRatio);
+  });
   const fit = await page.evaluate(() => {
     const panel = document.querySelector('.r2-panel');
     const rect = panel.getBoundingClientRect();
