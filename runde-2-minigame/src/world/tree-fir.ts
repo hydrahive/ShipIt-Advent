@@ -35,7 +35,6 @@ export function addFir(root: THREE.Group, height: number): FirBough[][] {
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.013, .066, 2.08, 10), bark);
   trunk.position.y = 1.07;
   trunk.rotation.z = .012;
-  trunk.castShadow = true;
   root.add(trunk);
 
   const stand = new THREE.LatheGeometry([
