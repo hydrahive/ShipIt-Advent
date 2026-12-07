@@ -64,3 +64,10 @@
 - **Prompt/Auftrag:** prompts/013-realismus-leben.md
 - **Ergebnis:** Instanzierte Kugeln, Kappen und Ösen pendeln gemeinsam; individuelle Trefferflächen und Touch-Hinweispuls nach 8 s.
 - **Belege:** npm run build; Laufbeleg folgt.
+
+### 010 · 2026-12-07 13:24 CET · Baumleben: Touch-, Audio- und GPU-Belege
+- **Agent/Rolle:** schneekugel-realismus / Baum
+- **Modell/Tool:** OpenAI, Playwright, NVIDIA RTX 5060 Ti/Vulkan, openai/gpt-5 für Bildbewertung
+- **Prompt/Auftrag:** prompts/013-realismus-leben.md
+- **Ergebnis:** Baumtest: candle:out, candle:on, ornament:0.40, Simon-Flash bei ausgeschalteter Kerze, selbstständiges Wiederanzünden nach 20103 ms, Touch-Glühen, 8-s-Hinweis und Päckchenvorrang bestanden, 0 Fehler. Build/e2e/puzzle grün. Desktop GPU High 161 → 161 Draw Calls (Rauch 162). Audio im lokalen Integrationsstand 567c346 mit echten Taps: SFX-RMS 0.02648 / 0.01982 / 0.04162 bei 0 Konsolenfehlern. GPU-Kaltstart dieses Integrationsstands ohne Fehler nach Stabilisierung, aber Start↔Rückkehr außerhalb der Kachelgrenze (Desktop 92.9 bei x960 y160; Handy 20.1 bei x352 y320); kein T8-Pass beansprucht.
+- **Belege:** tests/baum-leben.mjs; _work/qa/baum-leben/{logic.log,e2e.log,puzzle.log,gpu.log,integration-audio.log,integration-kaltstart.log,gpu/*.png}; Kachelmax (Gesamt/ROI): Flackern 29.4/3.8, Kerze an→aus 67.6/65.6, Rauch 25.3/10.8, Kugelpendel 26.2/17.2. Einzelbewertung: Rauch 4/5 und 5/5, S-förmiger grauer Faden über Docht ohne Flamme; Kugel je 4/5, mit goldener Kappe erkennbar, Aufhängung kaum sichtbar.
