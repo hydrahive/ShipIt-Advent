@@ -437,3 +437,10 @@ Zeitraum laut Lead-Auftrag vom 07.12. 11:37 CET; die einzelnen Uhrzeiten liegen 
 ### A44 · Lead-Agent (07.12. ab 11:37 CET)
 - Konzept „Nikolausabend“ in `runde-2-minigame/docs/ZIEL.md` festgeschrieben (Abnahme-IDs T, S, L, N, P, G, A, K); Plan, Rollen und Liste „Leben im Raum“ in `runde-2-minigame/docs/PLAN.md`.
 - M0: Werkzeuge aus R1 kopiert, Tag `r2-m0`; M1 (Stube, ein Päckchen mit Zoom, Schiebepuzzle) gestartet. Nachweis im Lead-Log R2.
+
+## N45 · 2026-12-07 11:55 CET · Auftraggeber
+Vom Auftraggeber direkt in `runde-2-minigame/docs/ZIEL.md` (Leitplanken) eingetragen, Zitat dort wörtlich:
+> ich greife nicht ein, wenn das nicht geht projekt gescheitert
+
+### A45 · Lead-Agent (12:10)
+- Übernommen: Keine manuellen Downloads mehr eingeplant. CC0-Liste (`_work/r2-cc0/`) ist nur noch optionaler Bonus; Nikolaus, Schlitten, Rentiere, Katze, Kamin, Stiefel und Klänge werden selbst erzeugt (prozedural, `generate_image`, `image_to_3d`, Web-Audio-Synthese, `generate_music`).

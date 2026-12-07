@@ -27,6 +27,7 @@ Jeder Spezialisten-Auftrag nennt die IDs, die er erfüllen muss. Ein Punkt gilt 
 - Wiederverwendbares aus R1 wird **kopiert** (Audio-Engine, `gpu-page.mjs`, `mit-sperre.sh`, Kaltstart, Kachelvergleich, Qualitätsstufen); Quell-Commit ins Lead-Log.
 - CC0-Recherche (Grab3D, Kenney, Quaternius, Poly Pizza) vor jedem Eigenbau. Keine Marken/geschützten Figuren. Jede Quelle → `CREDITS.md`.
 - Regeln aus `docs/RETRO-R1.md`: R-GPU, R-Kachel, R-Kaltstart, R-Zuschnitt, R-Besitz, R-Regel-vorab, R-Kein-Teilen, R-Lead-Git, R-Zeit, R-Doku-Zahlen.
+- **Autonomie (Auftraggeber, 07.12. 11:55: „ich greife nicht ein, wenn das nicht geht projekt gescheitert“):** Keine manuellen Schritte für den Auftraggeber, nichts blockiert auf Downloads. Alles wird selbst erzeugt (prozedural, `generate_image`, `image_to_3d`, `generate_music`). CC0-Dateien (Grab3D u. a.) sind nur optionaler Bonus. Blocker löst der Lead selbst oder entscheidet er; er meldet sie nur nachträglich.
 - Lead-Kontext schlank halten; GPU-Aufnahmen und Bildbewertung an Spezialisten.
 
 ## Abnahme-Punkte
