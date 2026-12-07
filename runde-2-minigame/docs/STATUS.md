@@ -6,6 +6,7 @@
 | M1 Durchstich: Stube, Baum, 1 Päckchen mit Zoom, Schiebepuzzle | Mo 07.12. abends | ✅ 07.12. 12:45, Tag `r2-m1` (QA GPU: T1 T7 S1 S2 S4 P1 P2 G1 ✅) |
 | Testseite für Auftraggeber (Port 18104) + Prüfliste | Di 08.12. vormittags | ✅ vorgezogen 07.12. (lokal, Stand `r2-m1`) |
 | M2 MVP: alle MUST | Di 08.12. abends | ✅ Spiele/Leben/Audio 07.12. 13:50 (QA GPU 019: S3 L1 L2 L3 N1 G2 G3 G4 G6 A1 A2 ✅), Tag `r2-m2` |
+| Polishing (Handy-Look, Titelkarte, Spieluhr/Lichterkette/Hauch, Puzzle, T4/T6) | Mo 07.12. | ✅ 15:15, main 7010d8c (Lead 015) |
 | Feature-Freeze | Mi 09.12. 12:00 | ⏳ |
 | Abgabematerial (Post, KI-Nachweis, Trailer) | Mi 09.12. 18:00 | ⏳ |
 | Abgabe | Mi 09.12. 23:59 | ⏳ |
@@ -22,9 +23,14 @@
 | 07.12. | G5 „Stiefel füllen“ doch umgesetzt (Zeit da), boots-Päckchen = Spiel; Finale (G7) über `finale:start` nach dem letzten Stern | M2 schneller als geplant |
 | 07.12. | Simon-Stern ab Folge 3, Fangen ab 5, Stiefel ab 5 Treffern (sonst nur Ergebnis) | Stern = „geschafft“, nicht „angeklickt“ |
 | 07.12. | Leben im Raum: 6 MUST umgesetzt (Schlitten, Kerzen, Kugeln, Kamin, Katze, Stiefel); SHOULD 7–9 offen | L1 erfüllt |
+| 07.12. | Handy-Look 020 nach Vorab-Regel nicht übernommen (Median 7); als Ausgangsstand 025 mit neuer Regel gegen main übernommen (7→8 Handy und Desktop) | R-Regel-vorab |
+| 07.12. | Niedrig-Stufe mit 512er-Schatten statt ohne Schatten (Licht nicht flach, 60 FPS Handy-Format GPU) | Auftraggeber: realitätsnah |
+| 07.12. | Tablets starten automatisch auf Niedrig (Chromium meldet pointer: coarse) – bewusst so gelassen | Leistung auf Tablets unbekannt, Knopf erlaubt Hoch |
 
-## Offen nach M2 (Reihenfolge)
-1. Handy-Look (Kachelmuster Wand/Decke, flaches Licht auf low) · 2. Titelkarte N4 + Schlusskarte · 3. Stern am Päckchen größer/heller (gpt-5 übersieht ihn im Gesamtbild) · 4. Finale auf Handy deutlicher (gpt-5 nennt Glitzerschnee dort nicht) · 5. Texte: „weiche der Kohle aus“, Bestwert-Einheit im Memory · 6. SHOULD-Leben (Spieluhr, Lichterkette, Fensterhauch) · 7. T4/T6 Qualität + Gerätematrix · 8. Abgabematerial
+## Offen nach Polishing (Reihenfolge)
+1. Sterne über Päckchen im Handy-Gesamtbild nur 2/3 erkannt · 2. Hauch-Zeichnung im Vollbild dezent (Herz 6/10 im Ausschnitt) · 3. Kontaktschatten Beistelltisch/Stiefel/Päckchen, Kaminsockel überstrahlt · 4. Desktop-Draw-Calls 183/200 (Reserve 17) · 5. Abgabematerial (Post, KI-Nachweis, Trailer)
+
+Ausführliche Prüfliste für den Auftraggeber: `docs/PRUEFLISTE.md`.
 
 ## Prüfliste für den Auftraggeber (Testseite, Stand M2)
 1. Öffnet die Stube ohne Fehler (Fenster, Wände, Boden)? Nach dem ersten Tippen: leise Musik + Kaminknistern, Stumm-Knopf unten rechts.

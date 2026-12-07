@@ -110,3 +110,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 ## Puzzlebilder fehlen (Auftraggeber 14:50) · 15:10
 - **Prompt/Auftrag:** Meldung N46 „auf dem minipuzzle fehlen noch die bilder und die animationen“
 - **Ergebnis:** Relative url() in CSS-Variable → assets/puzzle/*.webp (text/html). Fix 631b9bb, Merge b9c020f; Stufe 1 = 6 Mischzüge. tests/puzzle.mjs prüft jetzt aufgelöste URL + Dekodieren; puzzle.mjs, e2e.mjs, puzzle.mjs --gpu grün. GPU-Bildfolge `_work/puzzle-bilder/nachher/`.
+
+### 015 · 2026-12-07 15:17 CET · Polishing abgeschlossen: Merges 020–027, Endlauf, Bildbewertung
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude Opus 5.5, git, playwright (SwiftShader + Vulkan), analyze_image openai/gpt-5
+- **Prompt/Auftrag:** Berichte baa78952 (023), d70be27d (022), d3955692 (021), 4b451ce3 (024), 569a2485 (020), 8414ebd3 (025), a7a4d615 (026), 554755b5 (027)
+- **Ergebnis:** Merges: 023 Hauch/Finale-Handy 6295ed5, 022 Spieluhr/Lichterkette 6fb26f5, 021 Titel/Schluss/Qualitätsregler 46430ff, 024 Puzzle/Sterne/Texte b429f6c, 025 (= 020 v2) Handy-Look 4cb7317, 027 Matrix 14b68d5; b9c020f Puzzle-Bildpfad-Fix. 020 allein nicht übernommen (Handy-Median 7), 025 neue Regel erfüllt (Baseline 7/7 → 8/8, Muster nein 5/5, flach nein 3/5). 026 Endabnahme konnte keinen Code schreiben → 027 an fx. Lead-Fix 7010d8c: quality.mjs erwartet low Schatten 512. Endlauf 14b68d5: 17 Suiten, stiefel/raum-leben2 im Serienlauf rot (Last), einzeln grün; quality nach Fix grün. Bildbewertung Endstand 3× gpt-5: Handy 8/8/8, Desktop 8/8/8, Muster nein 6/6, flach nein 6/6. N4 ohne Schrift: ‚Nikolaus – der Nikolaustag.‘ Testseite 18104 nach jedem Merge per PID-Datei neu.
+- **Belege:** _work/qa/r2-polish-final/{tests.log,tests2.log,rl2-b.log,stiefel-b.log,quality-c.log,kalt2.log,matrix/matrix.md}; kalt2: Desktop 183 Calls Kachel 30,2<35,3, Handy 139 Calls 7,0<20, errors []; matrix 5/5 OK 60 FPS; dist 1 636 468 B
