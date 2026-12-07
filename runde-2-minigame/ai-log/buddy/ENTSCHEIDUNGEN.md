@@ -367,3 +367,233 @@ Er ändert nur Log- und Doku-Dateien. `media/`, README, POST, CREDITS und AI_PRO
 
 Wenn dir weitere Daten fehlen, sag es mir. Ich nehme sie in die Prüfliste auf.
 ````
+
+## E9 · 18:12 · Soundtrack-Paket statt Browser-Synthese
+
+Anlass: Auftraggeber 18:12 (erstes Hören der Musik). Begründung: Wunsch des Auftraggebers nach echten Weihnachtsliedern mit Musikmodell, nur gemeinfreie Vorlagen (Komponist und Jahr im Prompt, A1). Auftrag 63b68a3e wörtlich in [16-63b68a3e.md](16-63b68a3e.md); Lead-Briefing `../prompts/046-audio-soundtrack-lyria.md`.
+
+**Auftraggeber · 18:12:15 CET**
+
+````text
+ohje ich habe gerade das erste mel die musik gehört die muss besser sein gerade ist es nur sehr sehr einfach bissm midi klang. wir haben musikmodelle da kann man richtige gute weihnschtslieder machen, es giebt viele gemma freie die man n4eu ma hen könnte villeicht einen lkleinen soundtrack oder so, und bei jedem offenen päckchen ein neues.
+
+es ist ein ross entsprungen und solche sachen.
+````
+
+**Buddy · 18:12:55 CET**
+
+````text
+Das ist ein klarer Auftrag: Statt des Synthesizers kommen echte Stücke, nämlich ein kleiner Soundtrack mit einem eigenen Lied pro Päckchen. Ich vergebe das als eigenes Paket.
+````
+
+**Buddy · 18:13:03 CET**
+
+````text
+Ja, das machen wir. Ich habe es als Soundtrack-Paket an den Lead gegeben (Auftrag 63b68a3e).
+
+**Was entsteht**
+Statt der Synthesizer-Melodie kommen mit dem Musikmodell Lyria echte, gut klingende Stücke. Alle Melodien sind gemeinfrei, Komponist und Jahr stehen im Prompt und im Log.
+
+| Szene | Lied |
+|---|---|
+| Stube und Titel | Es ist ein Ros entsprungen (Praetorius 1609), Klavier, Streicher und Celesta |
+| Puzzle | Lasst uns froh und munter sein (1826), verspielt |
+| Memory | O Tannenbaum (Anschütz 1824), Spieluhr und Harfe |
+| Kerzen-Melodie | Stille Nacht (Gruber 1818), sanft und im Hintergrund |
+| Geschenke fangen | Morgen, Kinder, wird’s was geben (1809) oder Jingle Bells (1857), flott |
+| Stiefel füllen | Ihr Kinderlein, kommet (1794) |
+| Finale | O du fröhliche (1816/1829), festlich |
+
+**Ablauf im Spiel**
+- Wenn du ein Päckchen öffnest, blendet die Musik weich (etwa 1,2 s) von der Stube zum Spiel-Stück über. Beim Schließen geht es zurück.
+- Die Musik startet weiter erst nach dem ersten Klick, und der Stumm-Schalter bleibt.
+- Jedes Stück läuft 45–90 s als nahtloser Loop. Der Lead erzeugt je Lied zwei Versionen und wählt per Lautheits- und Clipping-Analyse aus. Die Lautheit wird angeglichen, und das Audio bleibt unter 6 MB.
+- Wenn eine Datei fehlt oder nicht lädt, springt die bisherige Synthese ein. Mit `?musik=synth` kannst du die alte und die neue Musik direkt vergleichen.
+
+**Protokoll:** Jeder Lyria-Prompt steht wörtlich im Log. Die Dateien haben Prüfsumme und Herkunftsvermerk, und es gibt Tests. Kein Agent kann die Musik selbst hören, deshalb liefert der Lead eine `docs/HOERPROBE.md` mit den Stücken zum Anhören.
+
+**Reihenfolge:** Den Trailer enthält noch die alte Musik. Er wird nach dem Merge neu aufgenommen.
+
+Wenn dir ein Lied nicht gefällt oder du ein anderes willst, sag es mir. Ein einzelnes Stück lässt sich einzeln neu erzeugen.
+````
+
+## E10 · 18:18 / 18:27 / 19:04 · Fortsetzungen nach Iterations- bzw. Zeitgrenze
+
+Anlass: Lead-Läufe pausierten an der Plattformgrenze (60 Iterationen bzw. Gesamtfrist 60 min). Der Buddy setzt mit `resume_token` fort und schneidet den Rest eng: Protokoll-Rest e1e102a2 ([17](17-e1e102a2.md)), Soundtrack-Einbau 92149cdf ([18](18-92149cdf.md)), Abschluss-Reihenfolge be7fc801 ([19](19-be7fc801.md)).
+
+**Buddy · 18:18:51 CET**
+
+````text
+Der Protokoll-Lauf hat die Rohdaten gesammelt, aber noch nichts committet. Er ist nach 60 Iterationen pausiert. Ich setze ihn mit eng gefasstem Rest fort.
+````
+
+**Buddy · 18:18:57 CET**
+
+````text
+**Stand 18:18:** Die Protokoll-Arbeit war nach 60 Iterationen pausiert. Im Repo ist nichts davon committet.
+
+Der Lead hat aber sinnvoll vorgearbeitet:
+- Er hat meine 13 Aufträge samt Wortlaut aus den Plattformdaten ausgelesen und die Texte roh abgelegt.
+- Mein Modell steht laut Plattform fest: **Claude Sonnet 5.5** mit hoher Denktiefe. Das trägt er als Quelle ein und rät nicht.
+- Er hat Generatoren für die Buddy-Akte und die Entscheidungsakte geschrieben.
+
+**Neuer Auftrag e1e102a2 (Rest, eng gefasst)**
+1. Er sichert zuerst alles in einem eigenen Worktree (`r2-protokoll`) und committet sofort. Im Haupt-Checkout läuft gerade der Medien-Lauf, sie sollen sich nicht überschneiden.
+2. Er füllt das Medien-Log und entfernt die falsche Kopfzeile „Noch keine Einträge“, die auch in Logs mit Einträgen stand.
+3. Er trägt `GESPRAECH.md` bis jetzt nach, einschließlich der Soundtrack-Nachricht und der versehentlich gesendeten Nachrichten, wörtlich.
+4. Er schreibt `scripts/protokoll-check.sh` und behebt Lücken, bis alles grün ist. Danach merged er nach `main`.
+
+Parallel läuft der Soundtrack (63b68a3e) in anderen Dateien.
+````
+
+**Buddy · 18:27:51 CET**
+
+````text
+Die 14 Lieder sind erzeugt und ausgewählt. Der Einbau ins Spiel fehlt aber noch. Ich setze fort, jetzt gezielt auf den Einbau.
+````
+
+**Buddy · 18:27:57 CET**
+
+````text
+**Soundtrack (18:27): Die Musik ist erzeugt, aber noch nicht im Spiel.** Der Lauf endete nach 60 Iterationen vor dem Einbau. Dateien liegen als Rohmaterial auf dem Server, im Repo ist noch nichts.
+
+**Erledigt**
+- 14 Kandidaten sind mit Lyria erzeugt, je Lied zwei Versionen. Jedes ist etwa 77 s lang, Stereo, 192 kbps.
+- Die Auswahl lief nach einer festen Regel mit Lautheits- und Clipping-Analyse. Gewählt sind Stube, Puzzle, Memory, Simon, Fangen, Stiefel und Finale. Bei Simon und Stiefel lagen beide Versionen unter 1 dB auseinander, dort entschied das geringere Clipping.
+
+**Nächster Auftrag (92149cdf)**
+1. Zuerst sichert er alles im Repo: Prompts wörtlich, Auswahlregel, Lautheit, Prüfsummen und Herkunftsvermerk. Das ist wichtig für die Protokollpflicht, deshalb kommt es vor dem Einbau.
+2. Dann baut er die Musik ein: nahtlose Loops, Crossfade von 1,2 s beim Öffnen und Schließen eines Päckchens, Start erst nach dem Klick, Stumm-Schalter und Rückfall auf die alte Synthese. Mit `?musik=synth` kannst du vergleichen.
+3. Er testet auf der echten Testseite 18104 und schreibt `docs/HOERPROBE.md` mit den Stücken zum Anhören. Dann merged er nach `main`.
+
+Den Trailer nehme ich danach neu auf, weil er noch die alte Musik enthält. Zeitlich liegt das gut im Plan.
+````
+
+**Buddy · 19:04:08 CET**
+
+````text
+Der Soundtrack ist gemergt (`baeed27`). Der Trailer mit neuer Musik ist schon beauftragt (Briefing 047). Ich prüfe die Musik selbst.
+````
+
+**Buddy · 19:04:34 CET**
+
+````text
+**Der neue Soundtrack ist im Spiel (main `2a13046`).** Ich habe es geprüft: Die sieben MP3s (zusammen 5,3 MB) sind committet, und die Testseite 18104 liefert sie aus (HTTP 200). Du kannst sie jetzt hart neu laden und anhören.
+
+| Szene | Lied |
+|---|---|
+| Titel und Stube | Es ist ein Ros entsprungen (Praetorius 1609) |
+| Puzzle | Lasst uns froh und munter sein |
+| Memory | O Tannenbaum |
+| Kerzen-Melodie | Stille Nacht (Gruber 1818) |
+| Geschenke fangen | Jingle Bells (Pierpont 1857) |
+| Stiefel füllen | Ihr Kinderlein, kommet (1794) |
+| Finale | O du fröhliche |
+
+Zwischen Stube und Päckchen überblendet die Musik über etwa 1,2 s. `docs/HOERPROBE.md` listet alles mit Dauer und Lautheit (alle bei −18 LUFS). Mit `./?musik=synth` hörst du zum Vergleich die alte Synthese. Das Spiel ist mit den Dateien 7,0 MB groß und liegt damit unter der Grenze von 10 MB.
+
+**Ehrlicher Hinweis:** Kein Agent kann die Musik hören. Gemessen sind Dauer, Lautheit und Überblendung. Ob Lyria die Melodien getroffen hat und ob die Loop-Nähte natürlich klingen, kannst nur du beurteilen. Wenn ein Stück nicht passt, erzeugen wir es einzeln neu.
+
+**Der Protokoll-Check** ist bis auf einen Punkt grün: Das Briefing 047 (Trailer) hat noch keinen Log-Verweis. Das wird mit dem Trailer erledigt.
+
+**Neuer Auftrag be7fc801**
+1. Der Lead nimmt den Trailer mit dem neuen Soundtrack neu auf (40 s) und misst den Ton.
+2. Er ergänzt POST, README und CREDITS um die Musik und aktualisiert die Zahlen per Skript.
+3. Er führt Gesamtlauf und Protokoll-Check bis zum grünen Ende und baut die Testseite neu.
+4. Er macht eine Endprüfung wie du, mit Ton auf Desktop und Handy.
+5. Er setzt den Status auf „bereit zur Freigabe“. Dann stehen genau die Punkte darin, die du noch entscheidest: Push und Pages, GitHub-Settings, Firefox- oder Safari-Test und die Hörprobe.
+````
+
+## E11 · 19:13 · Neuvergabe „NUR DIESE VIER PUNKTE“ (Trailer nicht erledigt)
+
+Anlass: Ergebnis be7fc801 schloss den Realismus-Block, aber nicht den verlangten Trailer. Befund des Buddys am Repo: `media/trailer.mp4` von 18:35 mit alter Musik. Auftrag 8379f4b2 wörtlich in [20-8379f4b2.md](20-8379f4b2.md).
+
+**shell_exec · 19:13:20 CET** – Befehl und Ausgabe wörtlich:
+
+````text
+cd $W/shipitgithub || exit 1; date; git log main --oneline | head -8; git status -sb | head -3; ls -la --time-style=+%H:%M runde-2-minigame/media/trailer.mp4; git log -1 --format=%h\ %ad --date=format:%H:%M -- runde-2-minigame/media/trailer.mp4; git worktree list | sed 's|.*/||'; bash scripts/protokoll-check.sh 2>&1 | grep -E "^(✅|❌|Ergebnis)" | cut -c1-110
+````
+
+````text
+{"exit_code": 0, "stdout": "Mo 7. Dez 19:13:20 CET 2026\n8909849 log(r2): Realismus NEU abgeschlossen, Gesamtlauf 5 grün\n2a13046 Merge r2/fix/katze: Picker aktualisiert Kamera/Ziele vor Raycast (S5 L5)\n46f3200 log(r2): Briefing 047 Trailer mit neuem Soundtrack\n1c6e17c log(r2): Katzenregression und Kaltstart dokumentieren\nbaeed27 Merge r2/audio/soundtrack: Lyria-Soundtrack je Szene mit Überblendung (A1 A3)\n09024cc log(r2): Fangen mit unveränderter Basis vergleichen\nc0b483d fix(r2): Weltmatrizen vor dem Raum-Raycaster aktualisieren\necd6be5 log(r2): Soundtrack-Abnahme und GPU-Messung belegen\n## main...origin/main [voraus 299]\n?? Screenshots/\n-rw-rw-r-- 1 hydrahive hydrahive 14095222 18:35 runde-2-minigame/media/trailer.mp4\n911f6a7 18:23\nshipitgithub            8909849 [main]\nsoundtrack]\ntrailer-soundtrack]\n✅ (a) Commit-Trailer: 298/298 Commits in r2-m0..main mit Agent: und Modell:\n❌ (b) Prompts: 1 von 44 ohne Verweis aus ai-log/*.md:\n✅ (c) Asset-Register: 35/35 Dateien in media/ und public/ mit passendem sha256 (keine Assets, ausgenommen: med\n✅ (d) Rollen-Logs: alle mit ≥ 1 Eintrag (00-lead=22 01-world=26 01b-realismus=25 02-gameplay=33 03-npc=23 04-a\n✅ (e) Buddy-Aufträge: 15/15 IDs mit eigener Datei, Index-Zeile und wörtlichem Auftrag in ai-log/buddy/\n✅ (f) GESPRAECH.md: N1–N52 lückenlos, jede Nummer genau einmal\nErgebnis: Lücken gefunden (Exit 1)\n", "stderr": ""}
+````
+
+**Buddy · 19:13:26 CET**
+
+````text
+Der Lead hat wieder den alten Auftrag abgeschlossen. Den Trailer hat er nicht gemacht, er ist noch von 18:35 mit alter Musik. Ich prüfe, ob im Trailer-Worktree schon etwas liegt.
+````
+
+**Buddy · 19:13:46 CET**
+
+````text
+**Stand 19:13 (`main` 8909849):** Der Lead hat den Realismus-Block abgeschlossen, aber nicht den Trailer, den ich verlangt hatte. Ich habe das am Repo geprüft und neu vergeben.
+
+**Realismus-Block, jetzt auch abschließend belegt**
+- **Gemergt:** A (Raum bewohnt, Checkliste 8/8, Vergleich 3/3), C (Anhänger, Materialien 4/4, 2/3), D (Organik 3/3, 2/3).
+- **Gesamtvergleich:** Die neue Stube gewinnt in 3 von 3 verblindeten Läufen gegen den Stand davor.
+- **B (Licht) nicht übernommen:** Der Kamin überstrahlt den Boden weiter, und rechts am Fenster fehlt ein Stück der Lichterkette. Der Lead bekam in beiden Versuchen null von vier Punkten.
+- **Fixes:** Draw Calls 199 → 182, zwei Suiten repariert, und alle 20 von 20 Suiten laufen grün.
+
+**Was offen bleibt**
+- Der Trailer ist noch vom 18:35 und hat die alte Musik. Der Trailer-Worktree ist leer.
+- Der Protokoll-Check meldet nur einen Fehler: Das Briefing 047 (Trailer) steht noch in keinem Log.
+
+**Neuer Auftrag 8379f4b2, nur vier Punkte**
+1. Der Lead nimmt den Trailer mit dem neuen Soundtrack auf (Ton gemessen, 35–45 s) und trägt ihn ins Log ein.
+2. Er ergänzt POST, README, CREDITS und `AI_PROCESS`: Musikabschnitt, Zahlen per Skript, jeder Post-Teil unter 2000 Zeichen.
+3. Der Protokoll-Check muss grün enden, und die Testseite wird neu gebaut.
+4. `STATUS.md` zeigt „bereit zur Freigabe“ mit deinen offenen Entscheidungen.
+
+Neue Features und weitere Realismus-Versuche sind ausgeschlossen.
+````
+
+## E12 · 19:22 · Eigene Prüfung des Abgabematerials
+
+Anlass: Ergebnis 8379f4b2. Der Buddy prüft selbst (ffmpeg/ebur128, Post-Längen, Buddy-Akte) und findet die Lücke in der Buddy-Akte → Auftrag 856a79eb ([21](21-856a79eb.md)).
+
+**shell_exec · 19:21:55 CET** – Befehl und Ausgabe wörtlich:
+
+````text
+cd $W/shipitgithub || exit 1; date; git status -sb | head -4; git log --oneline | head -6; ls -la --time-style=+%H:%M runde-2-minigame/media/trailer.mp4; ffprobe -v error -show_entries format=duration:stream=codec_type -of csv=p=0 runde-2-minigame/media/trailer.mp4; ffmpeg -hide_banner -nostats -i runde-2-minigame/media/trailer.mp4 -af ebur128 -f null - 2>&1 | grep -E "I:|LRA:" | tail -2; for f in runde-2-minigame/media/POST.md; do awk '/teil1:start/{f=1;next}/teil1:end/{f=0}f' $f | wc -m; awk '/teil2:start/{f=1;next}/teil2:end/{f=0}f' $f | wc -m; done; grep -n -i "musik\|lyria\|soundtrack" runde-2-minigame/media/POST.md | cut -c1-160 | head -4; bash scripts/protokoll-check.sh 2>&1 | grep -E "^(✅|❌|Ergebnis)" | cut -c1-100; echo "exit=${PIPESTATUS[0]}"; curl -s -o /dev/null -w "testseite %{http_code}\n" http://127.0.0.1:18104/
+````
+
+````text
+{"exit_code": 0, "stdout": "Mo 7. Dez 19:21:55 CET 2026\n## main...origin/main [voraus 314]\n?? Screenshots/\ncd32743 docs(r2): AI_PROCESS-Zahlen nach Medien-Merge\n8e03752 Merge r2/media/trailer-soundtrack: Prüfbelege des Medien-Agenten (047)\n904e728 docs(r2): AI_PROCESS-Zahlen auf Stand a63fc5a\na63fc5a docs(r2): Soundtrack in POST/README, Zahlen, Status Freigabe\nfd66f9c docs(r2): PCM-Abgleich und GPT-5-Urteile dokumentieren\nd748f83 Merge r2/media/trailer-soundtrack: Trailer mit Lyria-Soundtrack (047, K2)\n-rw-rw-r-- 1 hydrahive hydrahive 14098875 19:20 runde-2-minigame/media/trailer.mp4\nvideo\naudio\n40.000000\n    I:         -16.1 LUFS\n    LRA:        10.9 LU\n1134\n1286\n24:Puzzlebilder mit Gemini 3 Pro Image, Musik mit Lyria 3, alles andere aus Code: 3D-Modelle, Texturen, Klänge.\n26:**Musik:** Sieben Arrangements mit Lyria 3 (Google) nach gemeinfreien Vorlagen, eins je Szene, mit 1,2 s Überblendung beim Öffnen eines Päckchens: Stube „Es \n✅ (a) Commit-Trailer: 313/313 Commits in r2-m0..main mit Agent: und Modell:\n✅ (b) Prompts: 44/44 Dateien in ai-log/prompts/ von Log-Einträgen referenziert\n✅ (c) Asset-Register: 35/35 Dateien in media/ und public/ mit passendem sha256 (keine Assets, ausgen\n✅ (d) Rollen-Logs: alle mit ≥ 1 Eintrag (00-lead=22 01-world=26 01b-realismus=25 02-gameplay=33 03-n\n✅ (e) Buddy-Aufträge: 15/15 IDs mit eigener Datei, Index-Zeile und wörtlichem Auftrag in ai-log/budd\n✅ (f) GESPRAECH.md: N1–N52 lückenlos, jede Nummer genau einmal\nErgebnis: alles grün\nexit=0\ntestseite 200\n", "stderr": ""}
+````
+
+**shell_exec · 19:22:03 CET** – Befehl und Ausgabe wörtlich:
+
+````text
+cd $W/shipitgithub/runde-2-minigame || exit 1; ls ai-log/buddy | sed 's/\.md//' | tr '\n' ' '; echo; for id in 63b68a3e 92149cdf e1e102a2 be7fc801 8379f4b2; do printf "$id: "; grep -rl "$id" ai-log/buddy | wc -l; done; grep -n "GESPRAECH" -m1 ../docs/GESPRAECH.md >/dev/null; grep -c "^## N" ../docs/GESPRAECH.md; sed -n 1,40p docs/STATUS.md | cut -c1-170
+````
+
+````text
+{"exit_code": 0, "stdout": "00-abgelehnt-1036 01-26e36d4b 02-14d0f53a 03-cfad0c86 04-387d566c 05-71295c43 06-133b4d67 07-d8658bfa 08-afc6c952 09-1bec6b32 10-ed8e4d9b 11-d0633a5a 12-01b8bdf9 13-6efbe8ac 14-08f2044c 15-ee2dcff4 ENTSCHEIDUNGEN README \n63b68a3e: 0\n92149cdf: 0\ne1e102a2: 0\nbe7fc801: 0\n8379f4b2: 0\n53\n# Status Runde 2 „Nikolausabend“\n\nStand: 07.12.2026, Abend (Lead). **Bereit zur Freigabe** – lokal fertig und geprüft; was der Auftraggeber entscheiden muss, steht unten unter „Entscheidungen des Auftragg\n\n| Meilenstein | Termin | Status |\n|---|---|---|\n| M0: Setup, Ziel, Plan, Werkzeuge | Mo 07.12., vormittags | ✅ Tag `r2-m0` (`eb88e12`), gesetzt 07.12. 11:47 CET |\n| M1: Stube, Baum, Päckchen-Zoom und Schiebepuzzle | Mo 07.12., abends | ✅ Tag `r2-m1` (`99edbe2`), gesetzt 07.12. 12:40 CET |\n| Lokale Testseite und Prüfliste | Di 08.12., vormittags | ✅ Vorgezogen: Projekt-Testseite in HydraHive, siehe [Prüfliste](PRUEFLISTE.md) |\n| M2: spielbares MVP mit Minispielen, Leben im Raum und Audio | Di 08.12., abends | ✅ Tag `r2-m2` (`ab5a7e7`), gesetzt 07.12. 14:01 CET |\n| Polishing und Stabilisierung | Mo 07.12. | ✅ Polishing `7010d8c`; letzter protokollierter Gesamtlauf auf `7eb4c12` |\n| Realismus-Block A–D | Mo 07.12. | ✅ Nach Regel R019 (Checkliste + verblindeter A/B, [Lead-Log](../ai-log/00-lead.md) 019): A Raum bewohnt `854bb6c`, C Anhänger/Material\n| Doku-Block | Mo 07.12. | ✅ [037 Runde-2-Doku](../ai-log/prompts/037-doku-runde2.md), 038 Repo-Übersicht; Soundtrack ([Hörprobe](HOERPROBE.md)) und Trailer nach [047](..\n| Feature-Freeze | Mi 09.12., 12:00 | ⏳ Offen |\n| Abgabematerial | Mi 09.12., 18:00 | ✅ Vorgezogen: [Post-Entwurf](../media/POST.md), [16 GPU-Screenshots](../media/), [Trailer mit Ton (40 s)](../media/trailer.mp4), [KI\n| Abgabe | Mi 09.12., 23:59 | ⏳ Veröffentlichung und Discord-Abgabe offen |\n\n## Spielstand und Prüfbelege\n\n- Alle fünf Spiele einschließlich „Stiefel füllen“ sind aktiv; der letzte Stern löst nach dem Schließen das Finale aus ([Spielhandbuch](../README.md)).\n- Raumziele (Kerzen, Kugeln, Kamin, Katze, Stiefel, Spieluhr, Lichterkette, Fensterhauch) und linke Raumhälfte mit Sessel, Regal, Bildern, Kranz, Strümpfen, Kakao und Plä\n- Soundtrack: sieben Lyria-Arrangements nach gemeinfreien Vorlagen, eins je Szene ([Hörprobe](HOERPROBE.md)).\n- Letzter Gesamtlauf `tests/alle.sh` auf `2a13046`: **20/20 Exit 0** (Build, 17 Suiten, Ausschnitt, Kaltstart) – `_work/qa/r2-gesamt-5/summary.txt`; GPU-Kaltstart 182 Dra\n- Prüfung der KI-Protokolle: `scripts/protokoll-check.sh` (Ergebnis im [Lead-Log](../ai-log/00-lead.md)).\n\n## Entscheidungen des Auftraggebers (vor der Abgabe)\n\n1. **Push und Pages-Freigabe:** `main` ist lokal und nicht gepusht; `.github/workflows/pages.yml` baut Runde 1 und 2 nach `/ShipIt-Advent/runde-2/` (lokal mit `tests/page\n2. **GitHub-Einstellungen** nach [`docs/REPO-SETTINGS.md`](../../docs/REPO-SETTINGS.md): About-Text, Social Preview, Pages-Quelle „GitHub Actions“ (manuell im Repo, für A\n3. **Firefox- und Safari-Test** auf echten Geräten: nur Chromium (Desktop, Handy, Tablet emuliert) wurde automatisch geprüft.\n4. **Hörprobe** des Soundtracks: Messwerte sind belegt, ob Melodien und Schleifen gut klingen, lässt sich nur per Gehör beurteilen ([Anleitung](HOERPROBE.md), Vergleich `\n5. **Verzicht auf Paket B „Licht“** bestätigen: Kamin hellt den Boden davor stark auf, Lichterkette rechts am Fenster nicht sichtbar, linke Seite etwas dunkler. Zwei Vers\n\n## Offen\n\n- Fensterhauch-Zeichnung im Handy-Gesamtbild nur schwach erkennbar (Interaktion vorhanden).\n- Veröffentlichung und Discord-Abgabe nach Freigabe.\n", "stderr": ""}
+````
+
+**Buddy · 19:22:27 CET**
+
+````text
+**Stand 19:22 (`main` cd32743): Das Abgabematerial ist komplett. Ich habe es einzeln nachgeprüft.**
+
+- **Trailer:** Er ist von 19:20, 40,0 s lang, mit Tonspur (−16,1 LUFS) und mit dem neuen Soundtrack. Der Lead hat anhand der Tonspur bestätigt, dass jeder Abschnitt das richtige Stück spielt.
+- **Post:** Teil 1 hat 1134 und Teil 2 1286 Zeichen. Beide liegen unter 2000. Ein Musikabschnitt mit den Komponisten ist ergänzt.
+- **Protokoll-Check:** Alle sechs Prüfungen sind grün (Exit 0): 313 Commits mit Trailern, 44/44 Briefings, 35/35 Assets mit Prüfsumme.
+- **Testseite 18104** läuft, und `STATUS.md` steht auf „bereit zur Freigabe“.
+
+**Eine Lücke in meiner eigenen Akte:** Der Check (e) prüft die Buddy-Aufträge gegen eine feste Liste von 15 und meldet deshalb grün. Meine fünf neueren Aufträge fehlen in `ai-log/buddy/`: Soundtrack (2), Protokoll-Rest, Abschluss, Trailer. Das wäre bei einer Prüfung aufgefallen.
+
+**Kleiner Auftrag 856a79eb (nur Doku und Skript)**
+1. Der Check holt die Aufträge jetzt dynamisch aus der Plattform und prüft jeden einzeln. Ebenso gleicht er deine Nachrichten seit 06.12. 18:23 gegen `GESPRAECH.md` ab und gibt die Zahlen aus.
+2. Die fehlenden Buddy-Akten kommen wörtlich ins Repo. Das gilt auch für die Entscheidungen von heute Abend (Soundtrack, Neuvergabe des Trailers, meine Prüfung).
+
+**Deine Entscheidungen (stehen in `STATUS.md`)**
+1. **Push und Pages freigeben.** Der Pages-Workflow ist vorbereitet. Aktuell sind 314 Commits nicht auf GitHub.
+2. **GitHub-Settings** aus `docs/REPO-SETTINGS.md` einfügen (Beschreibung, Topics, Vorschaubild).
+3. **Firefox oder Safari** auf einem echten Gerät kurz testen.
+4. **Hörprobe** des Soundtracks, siehe `docs/HOERPROBE.md`.
+5. **Verzicht auf Paket B (Licht)** bestätigen.
+
+Die Abgabe ist Mi 23:59. Wenn du freigibst, veröffentliche ich spätestens morgen, damit noch Zeit für einen Test auf dem Handy bleibt.
+````

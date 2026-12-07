@@ -560,3 +560,11 @@ Unmittelbar nach N50 eingefügt, wörtlich (Tabellen als Text, wie im Chat angek
 - Soundtrack-Paket, Briefing `runde-2-minigame/ai-log/prompts/046-audio-soundtrack-lyria.md`, Branch `r2/audio/soundtrack`: je Szene ein Lyria-Stück (google/lyria-3-pro-preview) aus einer gemeinfreien Melodie, Komponist und Jahr in jedem Prompt. Stube/Titel „Es ist ein Ros entsprungen“ (Praetorius 1609), Puzzle „Lasst uns froh und munter sein“ (1826), Memory „O Tannenbaum“ (Anschütz 1824), Kerzen „Stille Nacht“ (Gruber 1818), Fangen „Jingle Bells“ (Pierpont 1857), Stiefel „Ihr Kinderlein, kommet“ (Schulz 1794), Finale „O du fröhliche“ (1816/1829).
 - Je Stück 2 Kandidaten (14 Aufrufe 18:15–18:23), Auswahl per ffmpeg-Messung (Naht, Clipping, Stille), Lautheit −18 LUFS, nahtloser Loop. Beim Öffnen eines Päckchens Überblendung auf das Spiel-Stück, beim Schließen zurück. Synthese bleibt als Rückfall und zum Vergleich: `?musik=synth`.
 - Hörprobe für den Auftraggeber: `runde-2-minigame/docs/HOERPROBE.md`. Danach wird der Trailer mit der neuen Musik neu aufgenommen.
+
+## Nachtrag zu N52 · Rohfassung aus dem Chatverlauf (eingetragen 07.12. 19:26 CET)
+Beim dynamischen Abgleich (`scripts/protokoll-check.sh` (g), Lead 021) mit dem gespeicherten HydraHive-Chatverlauf (18:12:15 CET) fiel auf: N52 war oben geglättet wiedergegeben. N52 bleibt unverändert, hier die Nachricht zeichengleich:
+
+**07.12. 18:12 CET**
+> ohje ich habe gerade das erste mel die musik gehört die muss besser sein gerade ist es nur sehr sehr einfach bissm midi klang. wir haben musikmodelle da kann man richtige gute weihnschtslieder machen, es giebt viele gemma freie die man n4eu ma hen könnte villeicht einen lkleinen soundtrack oder so, und bei jedem offenen päckchen ein neues.
+>
+> es ist ein ross entsprungen und solche sachen.
