@@ -78,3 +78,43 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/022-npc-spieluhr.md
 - **Ergebnis:** Notenzähler direkt im Tap-Ereignis einfrieren, Schaltklicks mit menschlichem Abstand auslösen, Ansichten und Draw Calls bei geöffneter Spieluhr zusätzlich erfassen.
 - **Belege:** tests/raum-leben2.mjs
+
+### 012 · 2026-12-07 14:30 CET · Abnahme: Spieluhr und Lichterkette
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** Playwright, Chromium ANGLE/Vulkan (NVIDIA RTX 5060 Ti), openai/gpt-5
+- **Prompt/Auftrag:** prompts/022-npc-spieluhr.md; Bildfrage: Welche Gegenstände reagieren gerade bzw. leuchten?
+- **Ergebnis:** SwiftShader und Vulkan in 1280×720 und 390×844: Deckel nach 0,5 s 1,798/1,798 rad (SwiftShader), 1,93/1,93 rad (Vulkan); 10/11 bzw. 11/11 SFX mit gestarteten Oszillatoren in 4 s; 18 je vollständigem Lauf, Stop/Auto-Schließen sowie Figur und Kurbel bestätigt. 36 Lämpchen; funkeln → lauf → aus → warm, jeder Tap vertont. Fensterscheibe startet den Schlitten, Puzzle öffnet weiterhin. 0 Konsolenfehler nach GPU-Bereitschaft; Desktop einmal Kontext wiederhergestellt. typecheck/build/e2e/puzzle erfolgreich.
+- **Belege:** shipitgithub/_work/qa/npc-spieluhr/raum-leben2.log; Vulkan Desktop 182/185, Handy 115/118 Draw Calls (geschlossen/offen). GPU-Bilder: {desktop,handy}-{start,spieluhr-offen,spieluhr-detail,fenster-warm,fenster-aus,paeckchen-offen,rueckkehr}.png. Fenster-Kachel-Maxima (32×32): 28,6/255 Desktop und 5,2/255 Handy; kachel.log.
+
+Wörtliche Einzelbewertungen (`openai/gpt-5`):
+
+**Desktop, Spieluhr offen:**
+> - Die Kerzen am Weihnachtsbaum
+> - Die Lichterkette am Fenster
+> - Das Kaminfeuer
+> - Der Mond draußen
+> - Der Ring im roten Etui (funkelt)
+
+**Handy, Spieluhr offen:**
+> Die Kerzen und der Stern an der Baumspitze leuchten.
+
+**Desktop, Spieluhr-Detail:**
+> - Die geöffnete Box in der Mitte (roter Innenraum/kleines Figürchen) leuchtet.
+> - Rechts leuchten die runden Lampen am Spiegelrand.
+
+**Handy, Spieluhr-Detail:**
+> - Der Becher im geöffneten Holzkästchen
+> - Die Lichterkette am rechten Fensterrahmen
+
+**Desktop, Fenster warm:**
+> Die Lichterkette am Fensterrahmen – und draußen der Mond leuchtet.
+
+**Desktop, Fenster aus:**
+> Nur der Mond leuchtet.
+
+**Handy, Fenster warm:**
+> - Die Lichterkette am Fensterrahmen
+> - Der Mond draußen
+
+**Handy, Fenster aus:**
+> Der Mond draußen und der rote Weihnachtsstrumpf auf der Fensterbank leuchten.
