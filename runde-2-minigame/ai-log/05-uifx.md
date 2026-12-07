@@ -126,3 +126,10 @@ GPT-5 `tablet-start.png` wörtlich:
 - **Prompt/Auftrag:** prompts/032-fx-pages.md
 - **Ergebnis:** Beide lokalen Builds, pages-base (SwiftShader + Vulkan), E2E und Puzzle bestanden. Pages: 183 Draw Calls, dorf.webp HTTP 200 image/webp (768 px), 0 Konsolen-/Seiten-/HTTP-Fehler. 12 aktive Assets gegen Dateihashes und Credits geprüft; AI_PROCESS.md nicht im Worktree (Abgaberolle).
 - **Belege:** shipitgithub/_work/qa/r2-pages/final/pages-base-puzzle.png. GPT-5: „Das Puzzlebild ist vollständig sichtbar, füllt die Fläche und die Bildränder sind sauber. Alle Texturen wirken korrekt geladen; keine lila/fehlenden Texturen. Keine abgeschnittenen Bedienelemente (der Lautsprecher-Button unten rechts ist vollständig sichtbar) und keine sonstigen sichtbaren Fehler.“
+
+### 015 · 2026-12-07 16:52 CET · Kamin, Dielen und Wollteppich
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/035-fx-materialien.md
+- **Ergebnis:** Kamin-UV nach Bauteilmaßen, einzelner Dielenatlas mit grünem Rauheitskanal, Wollfasern als Tangentennormalmap; rein prozedural, keine neuen Draw Calls vorgesehen.
+- **Belege:** src/world/art/surfaces.ts; GPU-Messung folgt.
