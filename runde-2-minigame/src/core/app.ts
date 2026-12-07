@@ -24,6 +24,7 @@ export function startApp(parent: HTMLElement) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.setSize(innerWidth, innerHeight);
+  renderer.info.autoReset = false;   // T5: info zählt alle Pässe eines Frames (Reset im Loop)
   parent.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -53,7 +54,7 @@ export function startApp(parent: HTMLElement) {
     present.setStar(progress.done(present.id));
     ctx.picker.register({
       id: present.id, object: present.root, priority: 10,
-      enabled: () => ctx.state.current === 'room' && Boolean(games[present.id]) && FEATURES[present.id],
+      enabled: () => ctx.state.current === 'room' && FEATURES[present.id],
       hover: on => present.setGlow(on ? 1 : 0),
       tap: () => void openGame(present.id),
     });
@@ -95,6 +96,7 @@ export function startApp(parent: HTMLElement) {
   const clock = new THREE.Clock();
   renderer.setAnimationLoop(() => {
     const dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime;
+    renderer.info.reset();
     world.update(dt, t);
     for (const fn of frames) fn(dt, t);
     if (renderPass) renderPass(dt); else renderer.render(scene, camera);

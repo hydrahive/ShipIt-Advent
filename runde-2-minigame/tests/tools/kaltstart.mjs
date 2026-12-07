@@ -25,9 +25,11 @@ try {
     await page.waitForTimeout(1500);
     const info = await page.evaluate(() => {
       const r = window.__SHIPIT_TUNE__.renderer, gl = r.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
-      return { gpu: ext && gl.getParameter(ext.UNMASKED_RENDERER_WEBGL), calls: r.info.render.calls, tris: r.info.render.triangles };
+      return { gpu: ext && gl.getParameter(ext.UNMASKED_RENDERER_WEBGL), calls: r.info.render.calls, tris: r.info.render.triangles, autoReset: r.info.autoReset };
     });
     await page.screenshot({ path: `${out}/${name}-start.png` });
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: `${out}/${name}-start-b.png` });   // Rauschboden (Flammen, Schnee, Flackern)
     await page.evaluate(id => window.__R2__.open(id), gameId);
     await page.waitForFunction(() => window.__R2__.ctx.state.current === 'game', null, { timeout: 8000 });
     await page.waitForTimeout(600);
@@ -41,9 +43,20 @@ try {
     await page.close();
   }
 } finally { await browser.close(); srv.stop(); }
+// R-Kachel mit Rauschboden: Grenze = max(20, Kachel-Max zweier Startbilder + 5). Animierte Flächen (Kamin) zählen so nicht als Zustandsrest.
+const kachel = (a, b, max) => {
+  try { return { ok: true, text: execFileSync('python3', ['tests/tools/kachel.py', a, b, '--max', String(max)], { encoding: 'utf8' }).split('\n')[0] }; }
+  catch (e) { return { ok: false, text: String(e.stdout).split('\n')[0] }; }
+};
 for (const name of Object.keys(report.views)) {
-  try {
-    report.views[name].kachel = execFileSync('python3', ['tests/tools/kachel.py', `${out}/${name}-start.png`, `${out}/${name}-rueckkehr.png`, '--max', '20'], { encoding: 'utf8' }).split('\n')[0];
-  } catch (e) { report.views[name].kachel = 'ÜBER GRENZE: ' + String(e.stdout).split('\n')[0]; }
+  const noise = kachel(`${out}/${name}-start.png`, `${out}/${name}-start-b.png`, 255).text;
+  const noiseMax = Number(/Kachel-Maximum ([\d.]+)/.exec(noise)?.[1] ?? 0);
+  const limit = Math.max(20, noiseMax + 5);
+  const r = kachel(`${out}/${name}-start.png`, `${out}/${name}-rueckkehr.png`, limit);
+  report.views[name].rauschboden = noise;
+  report.views[name].kachel = (r.ok ? '' : 'ÜBER GRENZE: ') + r.text;
 }
 console.log(JSON.stringify(report, null, 1));
+const failed = Object.values(report.views).some(v => v.errors.length || String(v.kachel).startsWith('ÜBER GRENZE'));
+if (failed) console.error('kaltstart: FEHLER (Konsole oder Kachelgrenze, siehe oben)');
+process.exit(failed ? 1 : 0);

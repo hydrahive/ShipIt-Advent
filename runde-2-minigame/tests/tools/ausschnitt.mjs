@@ -21,10 +21,12 @@ try {
       const out = {};
       for (const p of world.presents) out[p.id] = inView(p.root);
       const tree = ctx.scene.getObjectByName('tree'); if (tree) out.tree = inView(tree);
-      const win = new THREE_V(0.9, 1.45, -2.5).project(ctx.camera); out.fensterMitte = { x: +win.x.toFixed(2), y: +win.y.toFixed(2) };
+      const win = new THREE_V(0.9, 1.45, -2.5).project(ctx.camera); const wl = new THREE_V(0.2, 1.45, -2.5).project(ctx.camera);
+      out.fensterMitte = { x: +win.x.toFixed(2), y: +win.y.toFixed(2), linkeKante: +wl.x.toFixed(2) };
       return out;
     });
     const bad = Object.entries(r).filter(([k]) => k !== 'fensterMitte').filter(([k, b]) => k === 'tree' ? (b.minX < -1.02 || b.maxX > 1.02) : (b.minX < -1 || b.maxX > 1 || b.minY < -1 || b.maxY > 1));
+    const fenster = r.fensterMitte; if (fenster.linkeKante > 0.9 || fenster.x > 1.6) bad.push(['fenster (< 50 % sichtbar)', fenster]);
     if (bad.length) ok = false;
     console.log(`${w}×${h}`, bad.length ? 'AUSSERHALB: ' + bad.map(([k, b]) => `${k} ${JSON.stringify(b)}`).join(' | ') : 'alle 5 Päckchen + Baum (seitlich) im Bild', 'Baum', JSON.stringify(r.tree), 'Fenstermitte', JSON.stringify(r.fensterMitte));
     await page.close();

@@ -64,3 +64,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** World-Bericht 7e87f2ef: memory/simon im Hochformat links außerhalb
 - **Ergebnis:** CAMERA_PORTRAIT (pos -0.5,1.45,2.9 → ziel -1.05,1.0,-1.4, fov 78) bei Seitenverhältnis < 0,8; rig.setHome (Vertrag types.ts ergänzt), resize schaltet um. Neues Werkzeug tests/tools/ausschnitt.mjs (Projektion Päckchen/Baum/Fenster). Entscheidung: auf 390×844 ist das Fenster nur zur Hälfte sichtbar (Mitte NDC x 1,08) – Baum + 5 Päckchen haben Vorrang; Schlitten-Flugbahn muss im Hochformat die linke Fensterhälfte nutzen (Hinweis für NPC-Briefing 009).
 - **Belege:** ausschnitt.mjs: 1280×720, 390×844, 360×640, 844×390, 768×1024 alle 5 Päckchen + Baum im Bild; e2e ok; puzzle.mjs bestanden
+
+### 009 · 2026-12-07 12:40 CET · QA M1 ausgewertet, Fehler hoch/mittel behoben, Tag r2-m1
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude Opus 5.5, playwright (SwiftShader + Vulkan), analyze_image (Standardmodell)
+- **Prompt/Auftrag:** Prüfung Bericht schneekugel-endabnahme 35ae759f (prompts/010)
+- **Ergebnis:** Behoben: (hoch) S4 – alle 5 Päckchen glühen/öffnen; noch fehlende Spiele zeigen Lead-Platzhalter src/games/soon (M2 ersetzt), boots-Flag an (G5 COULD → sonst Finale). (mittel) kaltstart.mjs: Exit-Code 1 bei Fehler/Grenze; Kachelgrenze = max(20, Rauschboden zweier Startbilder + 5) wegen Kaminflammen (QA maß 11–27/255 im selben Zustand). Draw Calls über alle Pässe (info.autoReset=false, Reset im Loop) → 161 Desktop/95 Handy (T5 < 200). ausschnitt.mjs prüft Fenster ≥ 50 % sichtbar. assets.jsonl: stiefel v1 + schlitten v1 status=verworfen, CREDITS neu (12 aktive, 0 Abweichungen). (niedrig) ‚1 Zug‘. Offen für M2: Handy-Look (Kachelmuster, flaches Licht auf low), Baum 6/10, Debug-Hook im Build, iOS-Kippfreigabe, Päckchen-Innenseite, Puzzle-Lücke.
+- **Belege:** _work/qa/r2-m1-fix/: build grün; tests.log e2e=0 puzzle=0 aus=0; kaltstart.log rc=0, desktop 161 Calls/145k Tris, errors [], Kachel 26,2 bei Rauschboden 27,3 (Grenze 32,3); handy 95 Calls, Kachel 1,7; GPU-Bild handy-offen.png: Panel ‚Nikolaus-Memory‘ mit Platzhalter, keine Fehler

@@ -2,6 +2,15 @@
 
 Automatisch erzeugt aus `ai-log/assets.jsonl` (`scripts/credits.py`). Jede Datei ist mit Prüfsumme belegt.
 
+## KI-generiert
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/puzzle/dorf.webp` | generate_image / google/gemini-3-pro-image-preview | eigene Erzeugung | KI-generiert | `f638439d6aed` |
+| `public/puzzle/kamin.webp` | generate_image / google/gemini-3-pro-image-preview | eigene Erzeugung | KI-generiert | `667d488d7f92` |
+| `public/puzzle/rentier.webp` | generate_image / google/gemini-3-pro-image-preview | eigene Erzeugung | KI-generiert | `8ac86f04bef8` |
+| `public/puzzle/stiefel.webp` | generate_image / google/gemini-3-pro-image-preview | eigene Erzeugung | KI-generiert | `40ac1d000665` |
+
 ## prozedural
 
 | Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |

@@ -112,7 +112,7 @@ export const puzzle: GameDef = {
         }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 135);
         api.win({ moves, ms: elapsed });
         updateBest();
-        status.textContent = `Wunderbar gelöst! ${moves} Züge in ${time(elapsed)}.`;
+        status.textContent = `Wunderbar gelöst! ${moves} ${moves === 1 ? 'Zug' : 'Züge'} in ${time(elapsed)}.`;
       }
       render();
       return true;
