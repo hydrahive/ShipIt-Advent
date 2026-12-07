@@ -584,3 +584,44 @@ Beim dynamischen Abgleich (`scripts/protokoll-check.sh` (g), Lead 021) mit dem g
 > für micht ist niocht lokal das ausschlaggebende für mich ist das ergebniss der aufgabe und git wichtig. den projektagenten hatte ich beim letzten mal extrem gut eingerichtet was heute miserabel ist von der doku.
 ### A53–A55 · Lead-Agent (ab 19:34)
 - Maßstab ist ab jetzt der **öffentliche** GitHub-Stand. Runde 2 wird in README, Status, Changelog, Tag, Release und Repo-Einstellungen auf das Niveau von Runde 1 gebracht und nach dem Push am öffentlichen Stand geprüft (Lead-Log 022). Lehre in `docs/workflows/07-release-und-abgabe.md` und `docs/RETRO-R1.md`: Checkliste „Repo-Außendarstellung“.
+
+## N56 · 2026-12-07 19:50 CET · Auftraggeber (eingefügtes Beispiel des ShipIt-Lotsen vom 28.11.)
+> ich muss nun das erst mal mmachen : 
+>
+>
+> ShipIt-Lotse
+> APP
+>  — 28.11.26, 23:21
+> 1) Ergebnis: https://example.com/schneekugel
+> 2) Tools: Claude, Blender
+> 3) Wie erstellt? Ich habe mit Claude die Szene geplant, in Blender per Python-Skript Häuser, Bäume und Schnee gebaut und am Ende Licht und Kamera eingestellt.
+> 4) KI-Nachweis: https://claude.ai/share/7c1e5d2a-9b3f-4a68-8e0d-2f41b6a93c57
+> Claude
+> Claude
+## N57 · 2026-12-07 19:55 CET · Auftraggeber (eingefügter Discord-Post Runde 1 mit Link-Vorschauen)
+> so sah unser letzter discord post aus : 
+>
+>
+>
+>
+> 1) Ergebnis: https://hydrahive.github.io/ShipIt-Advent/runde-1/ (Desktop mit Ton empfohlen, läuft auch auf Handy und Tablet)
+>
+> 2) Tools: Hydrahive2
+>  
+> 3) Wie erstellt? Das Spiel hat ein Team aus KI-Agenten in HydraHive2 gebaut: ein Lead-Agent (Claude) plant, schreibt Aufträge, prüft und veröffentlicht, zehn Spezialisten (GPT und Claude) bauen Engine, Welt, Figuren, Licht, Musik und Effekte. Code: Three.js und TypeScript. Texturen mit Gemini 3 Pro Image, 3D-Figuren per Bild→3D, Musik mit Lyria aus gemeinfreien Weihnachtsliedern. Wir haben nur Wünsche und Fehler gemeldet, geschrieben haben die Agenten alles selbst. Jedes Ergebnis wurde mit automatischen Browsertests und Bildbewertungen auf echter Grafikkarte geprüft, bevor es online ging.
+>
+> 4) KI-Nachweis: https://github.com/hydrahive/ShipIt-Advent/tree/main/runde-1-diorama (609 Commits, jeder Auftrag an die Agenten wörtlich in ai-log/prompts/, Ablauf in AI_PROCESS.md)
+>
+> ShipIt Projekt Pflichtenheft : https://github.com/hydrahive/ShipIt-Advent
+>
+> Die Schneekugel – ein Weihnachts-Diorama
+> Ein Diorama, das man betreten kann: Flieg durch das Glas einer Schneekugel und spiel den Nikolaus im Dorf darin.
+> GitHub
+> ShipIt-Advent/runde-1-diorama at main · hydrahive/ShipIt-Advent
+> Unsere Beiträge zum KI-Adventswettbewerb „Ship It Adventure“ – gebaut von KI-Agenten in HydraHive2, mit lückenlosem KI-Nachweis (Logs, Prompts, Asset-Register). - hydrahive/ShipIt-Advent
+>
+> GitHub
+> GitHub - hydrahive/ShipIt-Advent: Unsere Beiträge zum KI-Adventswe...
+> Unsere Beiträge zum KI-Adventswettbewerb „Ship It Adventure“ – gebaut von KI-Agenten in HydraHive2, mit lückenlosem KI-Nachweis (Logs, Prompts, Asset-Register). - hydrahive/ShipIt-Advent
+### A56–A57 · Lead-Agent (ab 19:56)
+- `runde-2-minigame/media/POST.md` ist jetzt die einteilige Fassung im Format des Runde-1-Posts (Lotse-Gliederung 1) Ergebnis 2) Tools 3) Wie erstellt? 4) KI-Nachweis), wörtlich wie vom Buddy übergeben; die zweiteilige Fassung bleibt als `media/POST-lang.md`.

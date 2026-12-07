@@ -1,7 +1,7 @@
 # Buddy-Auftrag ee2dcff4 · 07.12.2026 18:08:34 CET
 
 - **Rolle:** Buddy (Ratatouille/Remy-Persona) – Session „till's Buddy“ `01a25004`, Auftraggeber-Seite
-- **Modell (laut Plattform, llm_calls dieser Session):** anthropic/claude-sonnet-5-5 (reasoning_effort high, 110 Aufrufe am 07.12.)
+- **Modell (laut Plattform, llm_calls dieser Session):** anthropic/claude-sonnet-5-5 (reasoning_effort high, 120 Aufrufe am 07.12.)
 - **Empfänger:** SHIP-IT-Projekt → Projekt-Agent (Lead) dieses Projekts
 - **Werkzeug-Status:** success · Delegations-ID `01a2517a-88e2-70fc-962d-e7a5ee2dcff4`
 - **Anlass:** Auftraggeber 18:07:24 CET: „❄ Ship It Adventure – unsere Beiträge Repo: https://github.com/hydrahive/ShipIt-Advent  Vi…“

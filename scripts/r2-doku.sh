@@ -16,8 +16,11 @@ assert s2 != s or block in s, 'Marker fehlen'
 open(path, 'w', encoding='utf-8').write(s2)
 PY
 ok=0
-for t in teil1 teil2; do
-  n=$(sed -n "/<!-- $t:start -->/,/<!-- $t:end -->/p" "$R/media/POST.md" | sed '1d;$d' | wc -m)
-  echo "POST $t: $n Zeichen"; [ "$n" -lt 2000 ] || ok=1
+# POST.md: einteilige Fassung (Marker post), POST-lang.md: zweiteilige Langform (Marker teil1/teil2). Jede Nachricht < 2000 Zeichen.
+for spec in "POST.md post" "POST-lang.md teil1" "POST-lang.md teil2"; do
+  set -- $spec
+  [ -f "$R/media/$1" ] || continue
+  n=$(sed -n "/<!-- $2:start -->/,/<!-- $2:end -->/p" "$R/media/$1" | sed '1d;$d' | wc -m)
+  echo "$1 $2: $n Zeichen"; { [ "$n" -gt 0 ] && [ "$n" -lt 2000 ]; } || ok=1
 done
 exit $ok
