@@ -57,3 +57,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/011-gameplay-memory.md
 - **Ergebnis:** Tests für echte Paare und Fehlversuche, Zugzählung, Debug und echten Sieg, Neustart, gespeicherten Bestwert und Panelgrenzen. GPU-Modus unterstützt offene und gelöste Bilder.
 - **Belege:** tests/memory.mjs; Laufbelege folgen.
+
+### 009 · 2026-12-07 13:02 CET · Memory im Worktree abgenommen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API; openai/gpt-5 (Einzelbewertung von GPU-Bildern)
+- **Prompt/Auftrag:** prompts/011-gameplay-memory.md
+- **Ergebnis:** Build, Memory, E2E, Puzzle und Kaltstart grün. Touch 390×844 inkl. echtem Päckchen-Tap, Fehlpaar, 8-Züge-Sieg und Stern nach Neuladen. Kein Scrollen bei 360×640 oder 1280×720. RTX 5060 Ti/Vulkan, Kachel-Maxima Desktop 26,1/255 (Grenze 31,6), Handy 1,4/255 (Grenze 20). Bildprüfung: Rücken mit deutlich erkennbarem N, Muster leicht unruhig; Lösungsmotive und Nochmal sichtbar, kein Clipping. Handy-Lösung Gesamt/Feld je 9/10; Desktop-Lösung Motive 9/10 im Gesamtbild, 10/10 im Feld.
+- **Belege:** Workspace: _work/qa/r2-memory/{build.log,tests.log,touch-final.log,desktop-offen.png,desktop-loesung.png,handy-offen.png,handy-loesung.png}
