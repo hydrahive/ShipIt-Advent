@@ -126,3 +126,10 @@
 - **Prompt/Auftrag:** prompts/023-realismus-hauch.md
 - **Ergebnis:** Weich auslaufender Wischpinsel, Wiedereinbeschlagen in 12 s, Touch-Hinweis und Tap weiterhin beim Schlitten. Unveränderte Basis: strikte Handy-Bildbewertung 0/3.
 - **Belege:** src/life/breath.ts; _work/qa/r2-realismus-hauch/vorher/handy-3s.png
+
+### 017 · 2026-12-07 14:18 CET · Handyfinale: Goldschnee vor die Zweige holen
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** OpenAI, Three.js
+- **Prompt/Auftrag:** prompts/023-realismus-hauch.md
+- **Ergebnis:** Versuch 1: größerer, wärmerer Goldschnee mit mehr Präsenz zwischen den Funkelspitzen und höherer Stern-Emissivität nur Low/Hochformat. Keine zusätzlichen Pässe.
+- **Belege:** src/world/tree-finale.ts
