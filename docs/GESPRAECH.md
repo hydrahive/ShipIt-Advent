@@ -552,3 +552,11 @@ Unmittelbar nach N50 eingefügt, wörtlich (Tabellen als Text, wie im Chat angek
 ### A50/A51 · Buddy (18:07–18:08) und Lead (ab 18:08)
 - Buddy: GitHub zeigt den Stand vor Runde 2, weil nichts gepusht wurde (264 Commits und Tags `r2-m0`–`r2-m2` nur lokal; Entscheidung des Auftraggebers, nichts ohne Freigabe zu veröffentlichen). Befund: Buddy-Aufträge und -Entscheidungen fehlten im Repo, `07-media.md` leer, GESPRAECH endete bei N47. Auftrag ee2dcff4 „PROTOKOLLPFLICHT 100 %“ an den Lead.
 - Lead: Buddy-Aufträge wörtlich aus der Plattform in `runde-2-minigame/ai-log/buddy/` (15 Aufträge + 1 abgelehnter Versuch, Index `README.md`), Entscheidungen wörtlich in `buddy/ENTSCHEIDUNGEN.md`, `07-media.md` nachgetragen, N48–N51 hier, Prüfskript `scripts/protokoll-check.sh`. Ergebnis im Lead-Log #021.
+
+## N52 · 2026-12-07 18:12 CET · Auftraggeber
+> ohje ich habe gerade das erste mal die musik gehört die muss besser sein gerade ist es nur sehr sehr einfach bissl midi klang. wir haben musikmodelle da kann man richtig gute weihnachtslieder machen, es gibt viele gema freie die man neu machen könnte vielleicht einen kleinen soundtrack oder so, und bei jedem offenen päckchen ein neues. es ist ein ross entsprungen und solche sachen.
+
+### A52 · Lead-Agent (ab 18:13)
+- Soundtrack-Paket, Briefing `runde-2-minigame/ai-log/prompts/046-audio-soundtrack-lyria.md`, Branch `r2/audio/soundtrack`: je Szene ein Lyria-Stück (google/lyria-3-pro-preview) aus einer gemeinfreien Melodie, Komponist und Jahr in jedem Prompt. Stube/Titel „Es ist ein Ros entsprungen“ (Praetorius 1609), Puzzle „Lasst uns froh und munter sein“ (1826), Memory „O Tannenbaum“ (Anschütz 1824), Kerzen „Stille Nacht“ (Gruber 1818), Fangen „Jingle Bells“ (Pierpont 1857), Stiefel „Ihr Kinderlein, kommet“ (Schulz 1794), Finale „O du fröhliche“ (1816/1829).
+- Je Stück 2 Kandidaten (14 Aufrufe 18:15–18:23), Auswahl per ffmpeg-Messung (Naht, Clipping, Stille), Lautheit −18 LUFS, nahtloser Loop. Beim Öffnen eines Päckchens Überblendung auf das Spiel-Stück, beim Schließen zurück. Synthese bleibt als Rückfall und zum Vergleich: `?musik=synth`.
+- Hörprobe für den Auftraggeber: `runde-2-minigame/docs/HOERPROBE.md`. Danach wird der Trailer mit der neuen Musik neu aufgenommen.

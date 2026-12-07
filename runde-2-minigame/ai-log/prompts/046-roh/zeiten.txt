@@ -1,0 +1,14 @@
+stube-a|google/lyria-3-pro-preview|start 2026-12-07 18:15:30 CET (date vor Aufruf)|fertig ≤ 18:16:05 CET|seed: vom Werkzeug nicht ausgegeben
+stube-b|google/lyria-3-pro-preview|start nach 18:16:25 CET|fertig 2026-12-07 18:16:56 CET|seed: nicht ausgegeben
+puzzle-a|google/lyria-3-pro-preview|start nach 18:16:56 CET|fertig 2026-12-07 18:17:31 CET|seed: nicht ausgegeben
+puzzle-b|google/lyria-3-pro-preview|start nach 18:17:31 CET|fertig 2026-12-07 18:18:03 CET|seed: nicht ausgegeben
+memory-a|google/lyria-3-pro-preview|start nach 18:18:03 CET|fertig 2026-12-07 18:18:40 CET|seed: nicht ausgegeben
+memory-b|google/lyria-3-pro-preview|start nach 18:18:40 CET|fertig 2026-12-07 18:19:23 CET|seed: nicht ausgegeben
+simon-a|google/lyria-3-pro-preview|start nach 18:19:23 CET|fertig 2026-12-07 18:19:53 CET|seed: nicht ausgegeben
+simon-b|google/lyria-3-pro-preview|start nach 18:19:53 CET|fertig 2026-12-07 18:20:27 CET|seed: nicht ausgegeben
+fangen-a|google/lyria-3-pro-preview|start nach 18:20:27 CET|fertig 2026-12-07 18:21:04 CET|seed: nicht ausgegeben
+fangen-b|google/lyria-3-pro-preview|start nach 18:21:04 CET|fertig 2026-12-07 18:21:36 CET|seed: nicht ausgegeben
+stiefel-a|google/lyria-3-pro-preview|start nach 18:21:36 CET|fertig 2026-12-07 18:22:02 CET|seed: nicht ausgegeben
+stiefel-b|google/lyria-3-pro-preview|start nach 18:22:02 CET|fertig 2026-12-07 18:22:38 CET|seed: nicht ausgegeben
+finale-a|google/lyria-3-pro-preview|start nach 18:22:38 CET|fertig 2026-12-07 18:23:14 CET|seed: nicht ausgegeben
+finale-b|google/lyria-3-pro-preview|start nach 18:23:14 CET|fertig 2026-12-07 18:23:51 CET|seed: nicht ausgegeben
