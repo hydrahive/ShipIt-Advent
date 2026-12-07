@@ -2,12 +2,14 @@
 // Inhalte kommen aus world/ (World), transition/ (UI/FX), games/ (Gameplay), life/ (Leben im Raum).
 import * as THREE from 'three';
 import { createAudio } from '../audio';
+import { bindAudio } from '../audio/bind';
 import { FEATURES } from '../config/features';
 import { CAMERA_HOME } from '../config/layout';
 import { games } from '../games/registry';
 import { createProgress } from '../games/common/progress';
 import { createTransition } from '../transition';
 import { createWorld } from '../world';
+import { createLife } from '../life';
 import { createEvents } from './events';
 import { createPicker } from './picker';
 import { createQuality } from './quality';
@@ -45,6 +47,8 @@ export function startApp(parent: HTMLElement) {
   const world = createWorld(ctx);
   const progress = createProgress();
   const transition = createTransition(ctx, world);
+  createLife(ctx, world);
+  bindAudio(ctx);
   for (const present of world.presents) {
     present.setStar(progress.done(present.id));
     ctx.picker.register({

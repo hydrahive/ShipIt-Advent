@@ -11,8 +11,8 @@ Typen: `src/core/types.ts` (nur der Lead ändert sie; Änderungsbedarf melden).
 | `src/games/<id>/**`, `src/games/common/**` | Gameplay | Spiele, Fortschritt (localStorage) |
 | `src/world/tree.ts`, `public/textures/tree/**` | Realismus | Baum, Kerzen (Vertrag `TreeHandle`), Schmuck, Lametta |
 | `public/puzzle/**` | Lead (M1) | Puzzlebilder (≥ 4, quadratisch, WebP ≤ 200 KB) + `bilder.json` `[{file,title}]` |
-| `src/life/**` | NPC/Leben | Klickziele im Raum, Katze, Schlitten-Vorbeiflug |
-| `src/audio/**`, `public/audio/**` | Audio | Engine (aus R1 kopiert), Ambiente, SFX, Musik |
+| `src/life/**` | NPC/Leben | `createLife(ctx, world)`: Klickziele im Raum, Katze, Schlitten-Vorbeiflug |
+| `src/audio/**`, `public/audio/**`, `src/ui/sound-toggle.ts` | Audio | Engine (aus R1 kopiert), `bindAudio(ctx)` (hört nur auf Ereignisse), Ambiente, SFX, Musik, Stumm-Knopf |
 | `tests/tools/**` | Lead | GPU-Helfer, Kachel, Kaltstart, Sperre |
 | `tests/*.mjs` | QA | Suiten |
 
