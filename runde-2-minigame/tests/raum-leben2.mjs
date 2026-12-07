@@ -174,7 +174,7 @@ try {
     assert.deepEqual(sequence, ['musicbox', 'musicbox', 'musicbox', 'lights:funkeln', 'lights:lauf', 'lights:aus', 'lights:warm', 'window']);
     assert.deepEqual(await page.evaluate(() => window.life2.opens), ['puzzle']);
     assert.deepEqual([...errors, ...pageErrors], []);
-    if (label === 'desktop') assert(Math.max(setup.calls, opened.calls) < 200);
+    if (label === 'desktop') assert(Math.max(setup.calls, opened.calls) < 200, `Draw Calls ${setup.calls}/${opened.calls}`);
     console.log(JSON.stringify({ format: `${width}×${height}`, taps: sequence, deckelBeiSichtbarerFigur: +opened.lid.toFixed(3),
       sfxVorStopp: firstBells.length, tatsaechlichVertont: firstBells.filter(n => n.sources > 0).length, sfxGanzerLauf: fullBells,
       lampen: setup.lamps, klicks: clicks.length, stoppt: true, autoSchliesst: true, fensterTap: true, puzzleTap: true,
