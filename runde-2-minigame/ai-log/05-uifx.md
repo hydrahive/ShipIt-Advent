@@ -184,3 +184,10 @@ Ausschnitt: „Realismus: 3/10 – deutlich als 3D/CGI erkennbar (vereinfachte G
 - **Prompt/Auftrag:** prompts/035-fx-materialien.md
 - **Ergebnis:** Die fünf gerenderten Päckchen nutzen fünf separate Anhänger-Canvases, Papierdrucke und Knitterkarten. Je Anhänger wurden Soll-Empfänger und die Zeile „Von: Nikolaus“ in fillText nachgewiesen; der Glühzustand lässt sich bei allen fünf setzen. Nikolausstiefel und Seitentitel vorhanden.
 - **Belege:** _work/qa/r2-real/c/versuch-2/anhaenger-check.log; Entscheidung unverändert.
+
+### 021 · 2026-12-07 17:19 CET · R019: vorhandenen Materialstand zuerst messen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT; Chromium/Vulkan; openai/gpt-5
+- **Prompt/Auftrag:** prompts/041-fx-c-r019.md
+- **Ergebnis:** Versuch 1 misst unverändertes V2 auf Zweig 1b4e684 gegen das Lead-Bild d19cd1d, ohne Noten-Gate.
+- **Belege:** _work/qa/r2-r019/c/v1/
