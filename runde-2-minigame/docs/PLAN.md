@@ -9,7 +9,7 @@ packt sich beim Antippen selbst aus und lässt ein kleines Spiel herauswachsen. 
 |---|---|---|---|---|
 | 00 Lead | Projekt-Agent (Claude Opus 5.5) | `00-lead.md` | main | `index.html`, `package.json`, `vite.config.ts`, `src/main.ts`, `src/core/**`, `src/config/**`, `src/games/registry.ts`, `docs/**` |
 | 01 World | schneekugel-world (gpt-6.2-sol) | `01-world.md` | `r2/world/` | `src/world/**` außer `presents.ts`-API (Vertrag), `public/textures/**` |
-| 01b Realismus | schneekugel-realismus (gpt-6.2-sol) | `01-world.md` | `r2/realismus/` | `src/world/tree.ts` (Baum, Kerzen, Schmuck); Puzzlebilder macht in M1 der Lead |
+| 01b Realismus | schneekugel-realismus (gpt-6.2-sol) | `01b-realismus.md` | `r2/realismus/` | `src/world/tree.ts` (Baum, Kerzen, Schmuck); Puzzlebilder macht in M1 der Lead |
 | 02 Gameplay | schneekugel-engine (gpt-6.2-sol) | `02-gameplay.md` | `r2/gameplay/` | `src/games/<spiel>/**`, `src/games/common/**` |
 | 03 Leben im Raum | schneekugel-npc (gpt-6.2-sol) | `03-npc.md` | `r2/npc/` | `src/life/**` (Katze, Schlitten, Klickziele im Raum) |
 | 04 Audio | schneekugel-audio (gpt-6.2-sol) | `04-audio.md` | `r2/audio/` | `src/audio/**`, `public/audio/**` |

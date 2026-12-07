@@ -30,3 +30,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Entscheidung/Notiz:**
   - Commit-Trailer des Spezialisten: „Modell: OpenAI ChatGPT (Modell-ID nicht ausgewiesen)“; laut Plattform ist schneekugel-fx `openai-codex/gpt-6.2-sol`. Für künftige Briefings exaktes Modell vorgeben.
   - QA-Bilder liegen unter Workspace-`_work/qa/` (nicht Repo-`_work/`); beide Orte sind ungetrackt, Pfade gelten so.
+
+### 004 · 2026-12-07 12:04 CET · Merge Realismus Baum (003) + Folgeauftrag 007
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude Opus 5.5, git, analyze_image (Standardmodell)
+- **Prompt/Auftrag:** Prüfung Bericht schneekugel-realismus d69017f4; Folgebriefing prompts/007-realismus-baum2.md
+- **Ergebnis:** Merge b92f5d4 (b351bb4…0ce669a): 15 Kerzen, 2 Lichter (low 1), 35 Calls/118k Tris. Eigene Stichprobe baum-detail.png: Realismus 4/10 (‚Äste in regelmäßigen Etagen um glatten Stamm … überbelichteter Lichtfleck … harte Schatten‘) → Folgeauftrag 1018175d mit festem Messaufbau, Übernahme Median ≥ 6 und ≥ vorher+2. Realismus-Log übernommen als ai-log/01b-realismus.md (#001–#007).
+- **Belege:** main nach Merge: build grün, e2e ok loadMs 809 calls 34 errors []
