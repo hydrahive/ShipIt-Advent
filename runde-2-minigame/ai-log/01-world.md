@@ -168,3 +168,14 @@ S1: GPU-Bewertungsbilder, beide Mediane 8; `src/world/index.ts:24–29,45–59,1
 1. „Realismus: 6“, „Stimmung: 9“ — „Es wirkt wie eine gut gemachte 3D-Render-Szene: Materialien sind sauber, aber Oberflächen (Holzboden, Kaminziegel) sind zu gleichmäßig und Schatten teils zu weich.“
 2. „Realismus: 6“, „Stimmung: 9“ — „Die Szene ist klar als 3D-Render erkennbar: saubere Kanten, gleichmäßige Materialien und wenig feine Texturdetails (z. B. Holz und Katzenfell) mindern den Realismus.“
 3. „Realismus: 6“, „Stimmung: 9“ — „Die Szene wirkt klar als 3D-Render mit wiederholten Holztexturen, sehr sauberen Kanten und etwas zu gleichmäßigen Licht- und Schattenwürfen.“
+
+### 021 · 2026-12-07 17:04 CET · 033 · Versuch 2: Realismus-Schwelle nicht erreicht
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai/gpt-5; neutral-shot.mjs / Vulkan
+- **Prompt/Auftrag:** 033, neutrale Frage wörtlich
+- **Ergebnis:** Nicht übernehmen: Realismus 6/5/6 → 6, Stimmung 9/9/9 → 9. Desktop 194 (+10), Handy 60,11 FPS, errors: []. Beide Versuche verfehlen Realismus ≥7; V1 bleibt als bester Messstand auf dem Zweig, da bei gleichen Medianen keine 5. Kein Versuch 3.
+- **Belege:** shipitgithub/_work/qa/r2-real/a/v2/: messung.json, bewertung.txt, neutral PNGs, paket-ausschnitt.png (6/10), Kaltstart/e2e/Puzzle/Ausschnitt Exit 0. Bilddiagnose: leichte Shading-Unsauberkeiten am Sessel laut Sichtprüfung. Rückkehr-Kachel Desktop 26,7/40,9 und Handy 7,4/20.
+
+1. „Realismus: 6“, „Stimmung: 9“ — „Glaubwürdige, aber klar stilisierte 3D-Szene; Materialien wirken glatt, Kanten zu perfekt und Schatten sehr weich.“
+2. „Realismus: 5“, „Stimmung: 9“ — „Die Szene wirkt klar als 3D‑Render: glatte Materialien, wenig feine Oberflächenstruktur und stilisierte Flammen am Kamin und an den Baumkerzen.“
+3. „Realismus: 6“, „Stimmung: 9“ — „Die Szene ist klar eine stilisierte 3D-Render: Materialien wie Holz, Geschenke und Tannennadeln sind zu glatt und gleichmäßig.“
