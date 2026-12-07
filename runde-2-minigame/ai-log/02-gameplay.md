@@ -50,3 +50,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/012-gameplay-simon.md
 - **Ergebnis:** Vier CSS/SVG-Melodiekerzen, pro Folge ein neuer Ton, echtes Baumlicht, Bestwert und Neustart. Startknopf schützt vor verpasstem Vorspiel beim Übergang. CC0-Suche (Grab3D, Kenney, Quaternius, Poly Pizza) ohne passendes lizenziertes 2D-Motiv; inline SVG, keine Fremd-Assets.
 - **Belege:** src/games/simon/{index.ts,simon.css}
+
+### 008 · 2026-12-07 12:57 CET · Simon-Prüfsuite für Touch und Vulkan
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/012-gameplay-simon.md
+- **Ergebnis:** Echte Taps durch den Picker, drei Folgen und Fehler, Flash-Spy mit echten Kerzenaufrufen, persistenter Bestwert, Neustart und Debug-Aufräumen; optional je ein Hardware-GPU-Bild auf Desktop und Handy.
+- **Belege:** tests/simon.mjs
