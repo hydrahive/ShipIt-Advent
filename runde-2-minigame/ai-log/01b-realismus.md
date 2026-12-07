@@ -112,3 +112,57 @@
   - Desktop +6 s gegen vorher: jeweils 145,05 im Gesamtbild und in der linken Bildhälfte (x448/y64).
   - Handy +2 s gegen vorher: jeweils 32,66 im Gesamtbild und in der linken Bildhälfte (x96/y448).
   - Handy +6 s gegen vorher: jeweils 32,66 im Gesamtbild und in der linken Bildhälfte (x96/y448).
+
+### 015 · 2026-12-07 14:16 CET · Vorab-Messung fürs Handyfinale vorbereiten
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** OpenAI, Playwright
+- **Prompt/Auftrag:** prompts/023-realismus-hauch.md
+- **Ergebnis:** GPU-Aufnahme auf 390×844 Low bei +3 s und genau einen Schneepass festgelegt.
+- **Belege:** tests/finale.mjs
+
+### 016 · 2026-12-07 14:18 CET · Fensterhauch auf separater Scheibenebene
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** OpenAI, Canvas
+- **Prompt/Auftrag:** prompts/023-realismus-hauch.md
+- **Ergebnis:** Weich auslaufender Wischpinsel, Wiedereinbeschlagen in 12 s, Touch-Hinweis und Tap weiterhin beim Schlitten. Unveränderte Basis: strikte Handy-Bildbewertung 0/3.
+- **Belege:** src/life/breath.ts; _work/qa/r2-realismus-hauch/vorher/handy-3s.png
+
+### 017 · 2026-12-07 14:18 CET · Handyfinale: Goldschnee vor die Zweige holen
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** OpenAI, Three.js
+- **Prompt/Auftrag:** prompts/023-realismus-hauch.md
+- **Ergebnis:** Versuch 1: größerer, wärmerer Goldschnee mit mehr Präsenz zwischen den Funkelspitzen und höherer Stern-Emissivität nur Low/Hochformat. Keine zusätzlichen Pässe.
+- **Belege:** src/world/tree-finale.ts
+
+### 018 · 2026-12-07 14:21 CET · Fensterhauch: Strich, Ton, Tap und Rückkehr der Maske prüfen
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** OpenAI, Playwright
+- **Prompt/Auftrag:** prompts/023-realismus-hauch.md
+- **Ergebnis:** Echte Maus- und Touch-Gesten, geschlossener Strich, Maskenpixel, Web-Audio-Quelle, unveränderter Schlittentap und GPU-Screenshot.
+- **Belege:** tests/hauch.mjs
+
+### 019 · 2026-12-07 14:22 CET · Hauchmaske über GPU-Kaltstart erhalten
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** OpenAI, Canvas
+- **Prompt/Auftrag:** prompts/023-realismus-hauch.md
+- **Ergebnis:** Accelerated Canvas2D verlor beim Vulkan-Kaltstart seine Maske; CPU-Backing für ohnehin CPU-generierte Maske wählen.
+- **Belege:** src/life/breath.ts:13
+
+### 020 · 2026-12-07 14:33 CET · Abnahme 023: Hauch und Handyfinale auf Vulkan
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** Playwright, NVIDIA RTX 5060 Ti via ANGLE/Vulkan, openai/gpt-5
+- **Prompt/Auftrag:** prompts/023-realismus-hauch.md
+- **Ergebnis:** Finale-Vorab-Regel 0/3 Basis, 3/3 Versuch 1, 3/3 nach Kaltstart-Fix wiederholt; Finale übernehmen. Desktop High 172 → 173 → 172; Handy Low 105 → 106 → 105 (Basis Handy 104 → 105 → 104). SwiftShader: Hauch, Finale, E2E, Puzzle, Raum-Leben, Baum-Leben, Katze und Audio grün. Vulkan-Kaltstart-Rundgang bestanden (Desktop 32,0 bei Grenze 34,8; Handy 6,8 bei Grenze 20,0).
+- **Belege:** _work/qa/r2-realismus-hauch/{vorher,final}/handy-3s.png; hauch/desktop-herz.png; hauch/desktop-herz-fenster.png; {logiksuite,final-gpu,kaltstart,kachel,audio-logik}.log
+- **Fensterhauch:** Maus Alpha 120 → 0 → 120, Touch Alpha 101 → 0 → 101 nach 20 s; pro Drag ein `breath`, danach separater Tap `window`, jeweils 13 gestartete Web-Audio-Quellen für einen `step_snow`-Aufruf, 0 Konsolenfehler. Touch-Puls nach 8 s. Im GPU-Vollbild antwortet `openai/gpt-5` auf „Was ist auf der Fensterscheibe zu sehen?“: „Der Mond.“ Im Fensterausschnitt: „Ein Herz, in die beschlagene Scheibe gemalt.“
+- **Handy-Bewertung** (`openai/gpt-5`, Einzelbilder, Frage unverändert: „Was passiert gerade am Baum und in der Luft? Antworte in 2 Sätzen.“), Antworten wörtlich:
+  - Basis 1: „Am Baum brennen die Kerzen und der Stern leuchtet. In der Luft schweben bzw. fallen kleine Schneeflocken.“
+  - Basis 2: „Am Weihnachtsbaum brennen Kerzen und die Lichter funkeln. In der Luft schweben kleine Schneeflocken und fallen sanft herab.“
+  - Basis 3: „Am Weihnachtsbaum brennen Kerzen und die Kugeln glänzen. In der Luft fallen leise Schneeflocken.“
+  - Versuch 1, Lauf 1: „Am Baum brennen die Kerzen und der Christbaum leuchtet festlich. In der Luft schweben und rieseln kleine, glitzernde Schneeflocken/Partikel.“
+  - Versuch 1, Lauf 2: „Am Baum brennen Kerzen und die Lichter leuchten. In der Luft schweben glitzernde Schneeflocken bzw. Funken herum.“
+  - Versuch 1, Lauf 3: „Am Weihnachtsbaum leuchten die Kerzen und Dekolichter. In der Luft schweben funkelnde Schneeflocken bzw. Glitzerpartikel wie herabfallender Schnee.“
+  - Finaler Build, Lauf 1: „Am Weihnachtsbaum brennen Kerzen und er leuchtet. In der Luft schweben und wirbeln glitzernde Schneeflocken/Partikel umher.“
+  - Finaler Build, Lauf 2: „Am Weihnachtsbaum brennen Kerzen und die Lichter/der Schmuck leuchten. In der Luft schweben funkelnde Schneeflocken bzw. Lichtpunkte umher.“
+  - Finaler Build, Lauf 3: „Am Weihnachtsbaum brennen die Kerzen und der Baum leuchtet. In der Luft schweben funkelnde Schneeflocken bzw. Glitzerpartikel.“
+- **32×32-Kachelmaximum:** Handyfinale Basis ↔ final: gesamt 24,7/255, Baumausschnitt 26,1/255 (bewegte Szene). Desktop-Fensterausschnitt vor ↔ nach dem Zeichnen: 49,4/255.
