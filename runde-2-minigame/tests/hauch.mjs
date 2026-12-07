@@ -11,8 +11,7 @@ const srv = await preview(Number(process.env.SHIPIT_PORT ?? 18263));
 let browser;
 try {
   browser = await launch({ gpu });
-  for (const mobile of [false, true]) {
-    const format = mobile ? 'handy' : 'desktop';
+  for (const mobile of gpu ? [false] : [false, true]) {
     const page = await browser.newPage({ viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 720 },
       hasTouch: mobile, isMobile: mobile });
     const errors = [], pageErrors = [];
@@ -50,8 +49,8 @@ try {
     });
     if (gpu) {
       assert.match(glRenderer, /Vulkan/);
-      assert.doesNotMatch(glRenderer, /SwiftShader|llvmpipe|lavapipe|software/i);
-      await page.screenshot({ path: join(out, `${format}-beschlagen.png`) });
+      assert.doesNotMatch(glRenderer, /SwiftShader|llvmpipe/i);
+      await page.screenshot({ path: join(out, 'desktop-beschlagen.png') });
     }
     let hint = false;
     if (mobile) {
@@ -59,13 +58,10 @@ try {
       hint = true;
     }
     await page.evaluate(() => window.__R2__.ctx.audio.unlock());
-    // Hochkant ist nur der linke Fensterflügel sichtbar; unten steht der Stiefel.
-    // Das ganze Herz passt in die obere linke Scheibe, ohne Rahmen oder Sprosse.
-    const x = mobile ? .195 : .76, y = mobile ? .29 : .69;
-    const rx = mobile ? .147 : .22, ry = mobile ? .17 : .19;
+    const x = mobile ? .29 : .76, y = .69, rx = mobile ? .24 : .22, ry = .19;
     const alpha = () => page.evaluate(([x, y]) => window.hauch.alpha(x, y), [x, y + ry]);
     const initial = await alpha();
-    assert.ok(initial > 35, `zu wenig Hauch: ${initial}`);
+    assert.ok(initial > 40, `zu wenig Hauch: ${initial}`);
     const xy = (u, v) => page.evaluate(([u, v]) => window.hauch.xy(u, v), [u, v]);
     const start = await xy(x, y + ry);
     const cdp = mobile ? await page.context().newCDPSession(page) : null;
@@ -92,7 +88,7 @@ try {
     assert.deepEqual(afterDrag.taps, ['breath']);
     assert.equal(afterDrag.sfx.length, 1);
     assert.ok(afterDrag.sfx[0].sources > 0, 'Rascheln muss mindestens eine Web-Audio-Quelle starten');
-    if (gpu) await page.screenshot({ path: join(out, `${format}-herz.png`) });
+    if (gpu) await page.screenshot({ path: join(out, 'desktop-herz.png') });
     if (!gpu) {
       const tap = await xy(x, y - .12);
       if (mobile) await page.touchscreen.tap(tap.x, tap.y);

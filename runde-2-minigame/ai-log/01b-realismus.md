@@ -194,3 +194,10 @@
 - **Prompt/Auftrag:** 030-realismus-hauch-sterne.md: 3/3 im Handybild, Desktop weiter drei Sterne.
 - **Ergebnis:** V1 Zählung Handy 4/3/3, Desktop 2. V2 zieht den verdeckten Catch-Stern auch am Desktop vor die Zweige; Hochformat bekommt markantere Goldkontur.
 - **Belege:** V1: _work/qa/r2-hauch-sterne/v1/{desktop,handy}-sterne.png; V2 folgt.
+
+### 025 · 2026-12-07 15:46 CET · Vorab-Regel: Hauch verwerfen, Sterne übernehmen
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** openai/gpt-5 via analyze_image
+- **Prompt/Auftrag:** Wörtlich: „Ist auf der Fensterscheibe etwas mit dem Finger in den Beschlag gezeichnet? Wenn ja, was? Wie gut erkennbar (1–10)?“ / „Wie viele goldene Sterne siehst du über den Päckchen?“
+- **Ergebnis:** V2 Hauch Desktop: „Ja – ein Herz. Erkennbarkeit: etwa 8/10.“ / „Ja – ein Herz. Erkennbarkeit: 8/10.“ / „Ja – ein Herz. Erkennbarkeit: 9/10.“ Handy: „Ja – ein Herz, durchstoßen von einem Pfeil. Erkennbarkeit: ca. 7/10.“ / „Ja – ein Smiley-Gesicht. Erkennbarkeit: ca. 6/10.“ / „Nein, ich sehe keine Fingerzeichnung im Beschlag auf der Fensterscheibe. Erkennbarkeit: 0/10.“ Damit Handy 1/3, Median 6: beide Hauch-Versuche verwerfen. V2 Sterne: Handy 3× „Drei.“; Desktop „Drei.“; übernehmen.
+- **Belege:** GPU RTX 5060 Ti/Vulkan, _work/qa/r2-hauch-sterne/{v1,v2}; V2 Desktop 183/186 Calls (ohne/mit 3 Sternen), Handy 139/145. Beide GPU-Skripte Exit 0.
