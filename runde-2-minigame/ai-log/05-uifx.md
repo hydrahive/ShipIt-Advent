@@ -91,3 +91,10 @@ GPT-5 `tablet-start.png` wörtlich:
 > Wenn du noch optimieren willst:
 > - Kamera etwas tiefer oder näher heran, damit weniger Decke und mehr Baum/Päckchen im Bild sind.
 > - Leicht nach rechts schwenken oder enger zuschneiden, um den Baum zentraler zu platzieren.
+
+### 010 · 2026-12-07 15:23 CET · Runde 2 für GitHub Pages vorbereiten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/032-fx-pages.md
+- **Ergebnis:** Workflow baut beide Runden; Übersichtsseite verlinkt auf Nikolausabend. Zusammenstellung ist mit dem lokalen Test teilbar.
+- **Belege:** .github/workflows/pages.yml, .github/pages-index.html, .github/pages-assemble.sh; kein Push/Deploy.

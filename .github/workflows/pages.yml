@@ -1,6 +1,7 @@
 # Baut alle Runden und veröffentlicht sie auf GitHub Pages:
 #   https://hydrahive.github.io/ShipIt-Advent/            → Übersicht
 #   https://hydrahive.github.io/ShipIt-Advent/runde-1/    → Die Schneekugel
+#   https://hydrahive.github.io/ShipIt-Advent/runde-2/    → Nikolausabend
 # Siehe docs/workflows/07-release-und-abgabe.md
 name: Pages
 
@@ -27,19 +28,21 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: runde-1-diorama/package-lock.json
+          cache-dependency-path: |
+            runde-1-diorama/package-lock.json
+            runde-2-minigame/package-lock.json
       - name: Runde 1 bauen
         working-directory: runde-1-diorama
         run: |
           npm ci --no-audit --no-fund
           npm run build
-      - name: Seite zusammenstellen
+      - name: Runde 2 bauen
+        working-directory: runde-2-minigame
         run: |
-          mkdir -p site/runde-1
-          cp -r runde-1-diorama/dist/. site/runde-1/
-          cp .github/pages-index.html site/index.html
-          echo "Build: ${GITHUB_SHA::7} $(date -u +%FT%TZ)" > site/runde-1/build.txt
-          du -sh site/runde-1
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Seite zusammenstellen
+        run: bash .github/pages-assemble.sh site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
