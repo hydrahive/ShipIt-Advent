@@ -383,3 +383,10 @@ TZ=Europe/Berlin date '+%Y-%m-%d %H:%M:%S %Z'
 - **Prompt/Auftrag:** Lead-Briefing 044
 - **Ergebnis:** Trailer von 94e8751 mit der Celesta-Fassung von Stille Nacht aus dem Spielsynthesizer neu aufgenommen; exklusive Sperre mit SHIPIT_LOCK_WAIT=1800 nach 502 s erhalten. Rauminteraktionen im Aufnahmelog: ornament und cat.
 - **Belege:** media/trailer.mp4; Aufnahme auf Port 18273, NVIDIA GeForce RTX 5060 Ti.
+
+### 030 · 2026-12-07 18:23 CET · 044 – Technische Medienprüfung
+- **Agent/Rolle:** schneekugel-engine / Engine
+- **Modell/Tool:** Node.js / ffprobe / FFmpeg ebur128
+- **Prompt/Auftrag:** Lead-Briefing 044
+- **Ergebnis:** MEDIA_OUT=media node tests/tools/media-verify.mjs erfolgreich: 8 PNGs mit 1920×1080 und 8 mit 1170×2532. Trailer 40,000000 s, H.264 yuv420p 1920×1080 @ 25 Hz (1000 Frames), AAC 48 kHz Stereo (1876 Frames, 40,000000 s), 14.095.222 Byte, −15,7 LUFS, faststart.
+- **Belege:** Vollständige Ausgabe: Workspace _work/r2-media-neu/media-verify.log.
