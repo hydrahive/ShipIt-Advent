@@ -3,7 +3,7 @@
 ## Testseite (HydraHive)
 - Port: `$HH_PREVIEW_PORT` (Projekt: **18104**), Adresse `127.0.0.1`. Der Auftraggeber öffnet sie über „Testseite öffnen“.
 - Entwicklung: `npm run dev -- --host 127.0.0.1 --port $HH_PREVIEW_PORT`
-- **Meilenstein-Vorschau: `scripts/testseite.sh runde-1-diorama`.** Das Skript baut, beendet den alten Server über `_work/preview/server.pid` und startet `vite preview` auf 18104.
+- **Meilenstein-Vorschau: `scripts/testseite.sh runde-N-*` (z. B. `runde-2-minigame`).** Das Skript baut, beendet den alten Server über `_work/preview/server.pid` und startet `vite preview` auf 18104.
 - Server läuft im Hintergrund, das Log liegt in `_work/preview/server.log`.
   Der alte Server wird über seine PID beendet (`kill <pid>`), **nie** mit `pkill -f` oder `kill $(pgrep -f …)`. Beides trifft die eigene Shell,
   weil deren Befehlszeile das Suchmuster enthält (zweimal passiert, Lead-Log #006 und #019).

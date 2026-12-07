@@ -1,7 +1,7 @@
 # 02 · Git-Arbeitsablauf
 
 ## Repo-Aufbau
-Ein Repo (`shipitadvent`) für alle vier Runden. Jede Runde liegt in einem eigenen Ordner (`runde-1-diorama/` …).
+Ein Repo (`ShipIt-Advent`) für alle vier Runden. Jede Runde liegt in einem eigenen Ordner (`runde-1-diorama/` …).
 Gemeinsames liegt in der Wurzel (`docs/`, `scripts/`, `.githooks/`).
 
 ## Einmalige Einrichtung pro Klon
