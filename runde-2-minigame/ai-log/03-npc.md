@@ -22,3 +22,24 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Wer fliegt hier am Fenster vorbei?
 - **Ergebnis:** Desktop: „Der Weihnachtsmann – in seinem Schlitten, gezogen von Rentieren.“ Handy: „Der Weihnachtsmann – mit Schlitten und Rentieren.“ Ausschnitte: „Der Weihnachtsmann – im Schlitten mit Rentieren.“ / „Der Weihnachtsmann (Santa Claus) im Schlitten.“
 - **Belege:** _work/qa/npc-schlitten/desktop-flug-{1,2,3}.png (1280×720) und handy-flug-{1,2,3}.png (390×844), dazu Winken und probe.mjs. Draw Calls (Ruhe / autonom / mit Winken): 162/174/175 Desktop, 95/109/108 Handy. 7,00/7,02 s Flug; 0,058/0,038 s bis zum Start nach echtem Tap, room:tap id window, Winkarm >1 rad, keine Browserfehler. intervall.log: 6,011 s Erststart, 38,699 s Startabstand, Touch-Puls 8,011 s. Kachel-Maximum Start/Flug (32×32): 99,07/255 Desktop und 49,19/255 Handy, beide im Fenster. typecheck/build/e2e/puzzle grün.
+
+### 004 · 2026-12-07 13:10 CET · Prozedurales Katzenmodell
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/016-npc-katze.md
+- **Ergebnis:** CC0-Kataloge vorab recherchiert; kein externes Asset. Eigenes getigertes Fell per Vertex-Farben, Kopf mit zwei Augenposen, dehnbarer Schwanz und billiger Kontaktschatten.
+- **Belege:** src/life/cat-model.ts
+
+### 005 · 2026-12-07 13:10 CET · Katzenanimation und Raumziel
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/016-npc-katze.md
+- **Ergebnis:** Atmung und Zucken; Kopfheben und Pfotenstrecken; jeder dritte Tap schaut für etwa drei Sekunden zum Fenster, mit bestehenden Audio-Ereignissen. Eigenes Hover-Leuchten und Touch-Puls.
+- **Belege:** src/life/cat.ts; GPU- und Logikbelege folgen.
+
+### 006 · 2026-12-07 13:21 CET · Katzen-Abnahme auf Touch und GPU
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** Playwright, Chromium ANGLE/Vulkan (RTX 5060 Ti), openai/gpt-5
+- **Prompt/Auftrag:** Welches Tier liegt auf dem Teppich und was tut es?
+- **Ergebnis:** Gesamtbild Desktop schlafend/wach: „Eine Katze – sie schläft.“ / „Eine Katze – sie ruht dort auf dem Teppich.“ Handy schlafend/wach: „Eine Katze – sie schläft.“ / „Eine Katze – sie miaut.“ Ausschnitte Desktop: „Eine Katze liegt auf dem Teppich und schläft.“ / „Eine Katze; sie liegt/ruht auf dem Teppich.“ Handy: „Eine Katze – sie schläft auf dem Teppich.“ / „Eine orangefarbene Katze – sie liegt/ruht entspannt auf dem Teppich.“ Der Tap-Test prüft Kopfheben und Pfotenstrecken direkt.
+- **Belege:** GPU-Bilder: _work/qa/npc-katze/{desktop,handy}-{schlaf,wach,fensterblick,zurueck}.png. Katze 7 Calls, gesamt 131/102 im gemessenen Startframe. Touch unter SwiftShader und Vulkan: cat, cat, cat:look; Paketvorrang, Rückkehr zur Schlafpose, Atmung 0,95–1,05, Ohr-/Schwanzzucken, keine Fehler. 32×32-Kachel-Maxima in der Katzenregion Schlaf/Wach: 46,97/255 Desktop und 26,83/255 Handy. Tests: typecheck/build/e2e/puzzle/ausschnitt grün; Audio separat RMS cat=0,01246 und cat:look=0,03154 ohne Konsolenfehler.
