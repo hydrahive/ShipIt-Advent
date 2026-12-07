@@ -200,3 +200,10 @@ S1: GPU-Bewertungsbilder, beide Mediane 8; `src/world/index.ts:24–29,45–59,1
 - **Prompt/Auftrag:** 039-world-a-r019.md, unveränderte A/B-Frage; siehe Vorab-Log 023
 - **Ergebnis:** Übernehmen. Zweiter prozeduraler Rahmen an der linken Seitenwand; Deckenbahn um die Polsteraußenkante geführt. 8/8 Checkpunkte ja, Nachher 3/3 (A/B/B), Desktop 195 Calls, Handy 162 Calls und 60,13 FPS, errors: []. Build, Kaltstart, e2e, Puzzle und Ausschnitt Exit 0. Kein Versuch 2.
 - **Belege:** shipitgithub/_work/qa/r2-r019/a/v1/{messung.json,checkliste.tsv,ab/antworten.tsv,ab/schluessel.json,exits,kaltstart.log}. Kaltstart-Kachelmaximum 27,6/42,1 Desktop und 7,0/20 Handy; Sichtprüfung beider Startbilder ohne offensichtlichen Renderfehler. Referenz: main d19cd1d, 184 Calls / 60,06 FPS; 862a75b ergänzt gegenüber d19cd1d nur Briefings.
+
+### 025 · 2026-12-07 17:35 CET · 043 · GPU-Draw-Calls pro Renderpass aufschlüsseln
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Three.js / Playwright Vulkan
+- **Prompt/Auftrag:** Lead-Briefing 043
+- **Ergebnis:** R1-Vorlage 1713cee nach R2 kopiert und abweichenden Renderer-/Szenenzugang angepasst. Zählt tatsächlich ausgeführte Calls statt sichtbare Meshes zu schätzen.
+- **Belege:** Basis 0d839b3. Freigabekriterien: Desktop ≤188 bei Kachel-Max ≤Rauschboden +5; Kaltstart/e2e/Puzzle/raum-leben/baum-leben grün.
