@@ -141,7 +141,7 @@ export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: num
   });
   root.add(balls, caps, loops);
   // Weitere Anhänger zwischen den Ornamenten: gerippte Glaszapfen und
-  // matte, würfelig geflochtene Strohsterne. Kugel-Picker bleibt unangetastet.
+  // matte, abgeflachte Strohsterne. Kugel-Picker bleibt unangetastet.
   const extraRng = treeRandom(0x3a57);
   const spare = tiers.slice(0, 7).flatMap((tier, i) => tier.filter((_, j) => (j + i) % 2 !== 0));
   const icicle = new THREE.LatheGeometry([
@@ -182,7 +182,7 @@ export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: num
   function update(hint: number, sparkle: number, starGlow: number, finaleAge: number) {
     star.material.emissiveIntensity = starGlow;
     glass.emissiveIntensity = .13 * sparkle;
-    lametta.material.emissiveIntensity = .53 + sparkle * (1.55 + .52 * Math.sin(finaleAge * 5));
+    lametta.material.emissiveIntensity = .43 + sparkle * (1.55 + .52 * Math.sin(finaleAge * 5));
     const now = performance.now();
     let moved = false, tinted = false;
     for (const [i, s] of states.entries()) {
@@ -215,11 +215,11 @@ export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: num
   const positions: number[] = [], indices: number[] = [], colors: number[] = [];
   for (const tier of tiers.slice(0, 7)) {
     for (const bough of tier) {
-      for (let strand = 0; strand < 4; strand++) {
+      for (let strand = 0; strand < 3; strand++) {
         const tip = bough.at(.74 + rnd() * .24);
         tip.x += (rnd() - .5) * .095;
         tip.z += (rnd() - .5) * .095;
-        const length = .075 + rnd() * .135, width = .0031 + rnd() * .0036;
+        const length = .075 + rnd() * .135, width = .0018 + rnd() * .0028;
         const phase = rnd() * Math.PI * 2, bend = (rnd() - .5) * .06;
         const value = .59 + rnd() * .40;
         const first = positions.length / 3;
@@ -246,7 +246,7 @@ export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: num
   foil.computeVertexNormals();
   const lametta = new THREE.Mesh(foil, new THREE.MeshStandardMaterial({
     side: THREE.DoubleSide, vertexColors: true, envMap: env, envMapIntensity: 1.65,
-    metalness: .77, roughness: .19, emissive: 0x34312b, emissiveIntensity: .53,
+    metalness: .77, roughness: .19, emissive: 0x34312b, emissiveIntensity: .43,
   }));
   lametta.name = 'tree-lametta';
   root.add(lametta);

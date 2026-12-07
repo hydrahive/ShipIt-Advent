@@ -23,7 +23,7 @@ export function catModel() {
       varying vec2 furLayer;`).replace('#include <begin_vertex>', `#include <begin_vertex>
       furRoot = position;
       furLayer = vec2(shellDepth, coat);
-      transformed += coat * shellDepth * (normal * .009 + vec3(.001, -.003, -.0015));`);
+      transformed += coat * shellDepth * (normal * .013 + vec3(.002, -.004, -.003));`);
     shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
       varying vec3 furRoot;
       varying vec2 furLayer;
@@ -32,10 +32,12 @@ export function catModel() {
         cell += dot(cell, cell.yzx + 33.33);
         return fract((cell.x + cell.y) * cell.z);
       }`).replace('#include <color_fragment>', `#include <color_fragment>
-      vec3 cell = floor(furRoot * vec3(525., 324., 525.));
-      float strand = furHash(cell);
-      if (furLayer.x > 0. && (furLayer.y < .01 || strand < .28 + .67 * furLayer.x)) discard;
-      diffuseColor.rgb *= mix(1., mix(.68, 1.21, furLayer.x) * (.76 + .48 * furHash(cell + 17.)), furLayer.y);`);
+      vec3 grain = vec3(furRoot.x + .21 * furRoot.z, furRoot.y * .72, furRoot.z - .23 * furRoot.x);
+      vec3 cell = floor(grain * vec3(525., 333., 690.));
+      float bunch = furHash(floor(grain * vec3(126., 98., 117.)));
+      float strand = mix(furHash(cell), bunch, .25);
+      if (furLayer.x > 0. && (furLayer.y < .01 || strand < .25 + .57 * furLayer.x)) discard;
+      diffuseColor.rgb *= mix(1., mix(.68, 1.21, furLayer.x) * (.72 + .26 * strand + .25 * bunch), furLayer.y);`);
   };
   function shells(base: T.BufferGeometry) {
     const layers = new T.InstancedBufferGeometry();
@@ -173,7 +175,7 @@ export function catModel() {
   const shadow = new T.Mesh(new T.PlaneGeometry(.76,.58), new T.ShaderMaterial({
     transparent:true, depthWrite:false,
     vertexShader:'varying vec2 p; void main(){p=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:'varying vec2 p; void main(){float a=1.-smoothstep(.15,1.,length(p));gl_FragColor=vec4(.08,.035,.02,a*.46);}',
+    fragmentShader:'varying vec2 p; void main(){float a=1.-smoothstep(.15,1.,length(p));gl_FragColor=vec4(.08,.035,.02,a*.56);}',
   }));
   shadow.raycast = () => {};
   shadow.rotation.x=-Math.PI/2; shadow.position.set(.028,.001,-.017); root.add(shadow);

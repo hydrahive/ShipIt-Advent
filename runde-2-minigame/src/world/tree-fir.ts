@@ -147,9 +147,9 @@ export function addFir(root: THREE.Group, height: number): FirBough[][] {
   proxy.castShadow = true;
   root.add(proxy);
 
-  const needleCount = (a: THREE.Vector3, b: THREE.Vector3) => Math.max(3, Math.ceil(a.distanceTo(b) * 68));
+  const needleCount = (a: THREE.Vector3, b: THREE.Vector3) => Math.max(4, Math.ceil(a.distanceTo(b) * 96));
   const foliage = new THREE.InstancedMesh(needleGeometry(), new THREE.MeshStandardMaterial({
-    roughness: .93, side: THREE.DoubleSide, vertexColors: true,
+    roughness: 1, side: THREE.DoubleSide, vertexColors: true,
   }), shoots.reduce((n, [a, b]) => n + needleCount(a, b), 0));
   const colors = [0x264533, 0x375c3d, 0x284e3d, 0x4d7041, 0x75915b, 0x58794f].map(c => new THREE.Color(c));
   const axis = new THREE.Vector3(), cross = new THREE.Vector3();
@@ -160,17 +160,22 @@ export function addFir(root: THREE.Group, height: number): FirBough[][] {
     const n = needleCount(a, b);
     const shade = colors[Math.floor(rnd() * colors.length)];
     const tone = shade.clone();
-    const clusterLength = .80 + rnd() * .34;
+    const clusterLength = .68 + rnd() * .47;
+    const twist = (rnd() - .5) * 1.65;
+    const asymmetry = .65 + rnd() * .70;
     for (let j = 0; j < n; j++) {
-      const u = (j + rnd()) / n;
+      const u = Math.min(1, (j + rnd() + .52 * Math.sin(j * 2.4)) / n);
       tmp.position.copy(a).lerp(b, u);
       // Seitlich aufgefächerte, weich aufwärts gerichtete Nordmann-Nadeln.
-      axis.copy(direction).multiplyScalar(.20 + rnd() * .35)
-        .addScaledVector(cross, (j % 2 ? 1 : -1) * (.30 + rnd() * .72))
-        .addScaledVector(up, -.22 + rnd() * .76).normalize();
-      const len = (.033 + rnd() * .039 + .041 * d) * (1.05 - u * .32) * scale * clusterLength;
-      tmp.scale.set(.0035 + rnd() * .005, len, .007);
+      const sign = j % 2 ? 1 : -1;
+      const fan = (j % 4 < 2 ? .18 : .58) + rnd() * .34;
+      axis.copy(direction).multiplyScalar(.21 + rnd() * .57)
+        .addScaledVector(cross, sign * fan * (sign > 0 ? asymmetry : 1.4 - .4 * asymmetry))
+        .addScaledVector(up, -.31 + rnd() * .68 + sign * twist * .50).normalize();
+      const len = (.027 + rnd() * .051 + .049 * d) * (1.05 - u * .32) * scale * clusterLength;
+      tmp.scale.set(.0028 + rnd() * .0053, len, .0045);
       tmp.quaternion.setFromUnitVectors(up, axis);
+      tmp.rotateY((rnd() - .5) * 1.75);
       tmp.updateMatrix();
       foliage.setMatrixAt(i, tmp.matrix);
       foliage.setColorAt(i++, tone.copy(shade).lerp(colors[4], (u ** 5) * .30 * rnd()).multiplyScalar(.82 + rnd() * .26));
