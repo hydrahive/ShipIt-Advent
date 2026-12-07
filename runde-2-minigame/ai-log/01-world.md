@@ -207,3 +207,10 @@ S1: GPU-Bewertungsbilder, beide Mediane 8; `src/world/index.ts:24–29,45–59,1
 - **Prompt/Auftrag:** Lead-Briefing 043
 - **Ergebnis:** R1-Vorlage 1713cee nach R2 kopiert und abweichenden Renderer-/Szenenzugang angepasst. Zählt tatsächlich ausgeführte Calls statt sichtbare Meshes zu schätzen.
 - **Belege:** Basis 0d839b3. Freigabekriterien: Desktop ≤188 bei Kachel-Max ≤Rauschboden +5; Kaltstart/e2e/Puzzle/raum-leben/baum-leben grün.
+
+### 026 · 2026-12-07 17:42 CET · 043 · 17 Draw Calls ohne sichtbare Bildänderung eingespart
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Three.js / Playwright Vulkan / kachel.py
+- **Prompt/Auftrag:** Lead-Briefing 043; Basis 0d839b3
+- **Ergebnis:** Desktop 199 → 182 (Ziel ≤188), Handy 164 → 160 und 60,09 → 60,11 FPS. Stuben-Meshes 11 → 6, Kamin 28 → 16, übrige Gruppen unverändert; Szenenpass 160 → 143, Schatten 25 und Post-FX 14 unverändert. Identische Material- und Flächendaten innerhalb der jeweiligen Gruppen gebündelt; animiertes Nachlege-Scheit, Picking, Raumdekoration und Fenster nicht umgebaut.
+- **Belege:** shipitgithub/_work/qa/r2-043-calls/{vorher,nachher}/{messung.json,breakdown.json,desktop-neutral.png}; rauschen/desktop-neutral.png. Kachel 32: Rauschboden 0,7/255, Grenze 5,7/255, vorher/nachher 2,5/255 (Exit 0). Build, kaltstart, e2e, puzzle, raum-leben und baum-leben jeweils Exit 0; Kaltstart-Kachel Desktop 27,0/40,5 und Handy 11,5/20, beide Starts ohne offensichtlichen Renderfehler. Getestet auf Auftragsbasis A+D, nicht auf inzwischen fortgeschrittenem main.
