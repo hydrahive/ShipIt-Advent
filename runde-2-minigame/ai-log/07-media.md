@@ -292,3 +292,14 @@ Der öffentliche Link aus dem Post-Entwurf liefert HTTP 404. Die bestehende loka
 ````
 
 - **Belege:** sessions.db agent_delegations `01a2517a-ee8f-71fc-9ccb-8508fac18633`; Commits auf `r2/media/neu` (5ac3521, 8e83043, 52f5f6a)
+
+### 007 · 2026-12-07 19:25 CET · Trailer mit neuem Soundtrack (Briefing 047)
+- **Agent/Rolle:** schneekugel-engine / Medien (Aufnahme, Commit d328f66); Prüfung und Eintrag Projekt-Agent / Lead
+- **Modell/Tool:** Playwright Chromium (ANGLE Vulkan, NVIDIA RTX 5060 Ti), `tests/tools/media-capture.mjs --trailer`, FFmpeg; Musik: Lyria 3 Pro (Dateien aus 046)
+- **Prompt/Auftrag:** [prompts/047-media-trailer-soundtrack.md](prompts/047-media-trailer-soundtrack.md); Lead-Auftrag 19:13 „NUR DIESE VIER PUNKTE“ Punkt 1
+- **Methode Ton:** keine Browser-Aufnahme, sondern **ffmpeg-Mischung der Spiel-MP3s** passend zur festen Choreografie (`media-capture.mjs` `musicWav`, `cues = { memory: 16, simon: 21.5, puzzle: 28, finale: 34 }`): `stube.mp3` 0–16 s, dann je **acrossfade 1,2 s (tri)** zentriert auf den Bildwechsel beim Öffnen des Päckchens zu `memory.mp3`, `simon.mp3` (35 % wie im Spiel), `puzzle.mp3`, ab 34 s `finale.mp3`; jedes Stück ab MP3-Sekunde 0; danach Ein-/Ausblenden 1 s und zweipassiges lineares `loudnorm` I=−16, TP=−1,5. Keine Fremdmusik.
+- **Ergebnis:** `media/trailer.mp4` ersetzt (Commit d328f66, Spielstand 46f3200 = Soundtrack-Merge baeed27; src/public bis main 8909849 nur Realismus-/Fix-Commits, Bildfolge gleich). Eine parallele Lead-Aufnahme auf 8909849 (19:16, gleiche Messwerte) wurde durch d328f66 ersetzt und nicht verwendet.
+- **Messung (Lead, `_work/trailer-047/messung.txt`):** h264 1920×1080 25 fps, AAC 48 kHz stereo, Dauer 40,0 s, 14 098 875 B; ebur128 I −16,1 LUFS, LRA 10,9 LU, Peak −3,9 dBFS; volumedetect mean −18,8 dB, max −3,9 dB (kein Clipping); silencedetect (−50 dB, 0,5 s) 0 Treffer; `media-verify.mjs` Exit 0 (+faststart).
+- **Abgleich Abschnitt ↔ MP3** (`_work/trailer-047/messung-lead-1916.txt`, Hüllkurven-Korrelation 50 ms gegen alle 7 MP3s): Stube r 0,79 (nächstes 0,34), Memory 0,99 (0,21), Simon 0,82 (0,33), Puzzle 0,93 (0,14), Finale 0,69 (0,18).
+- **Standbilder (gpt-5, je einmal „Was zeigt dieses Bild? Gibt es Darstellungsfehler?“):** 8 s „gemütliches … Wohnzimmer … Santas Schlitten vor dem verschneiten Fenster. Keine offensichtlichen Darstellungsfehler“; 24 s „Minispiel namens ‚Kerzen-Melodie‘ … Offensichtliche Darstellungsfehler sind nicht erkennbar“; 37 s „Stube … Strümpfe, schlafender Katze … Auffällige Darstellungsfehler sehe ich keine“ (`_work/trailer-047/bild-{8,24,37}.png`).
+- **Register:** `ai-log/assets.jsonl:56` (sha256 424938e6…, 14 098 875 B) = Datei.
