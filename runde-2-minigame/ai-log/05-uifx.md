@@ -29,3 +29,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/021-uifx-titel.md
 - **Ergebnis:** CC0-Kataloge per Websuche geprüft; Grab3D Santa Claus ist eine 3D-Figur mit Zipfelmütze. Für die verlangte selbst gezeichnete 2D-Silhouette mit Bischofsmitra keine Fremdasset-Übernahme. Karten mit eigenem, lokal eingebettetem SVG und Systemschrift.
 - **Belege:** src/ui/{cards.ts,cards.css,nikolaus.svg}; GPU-Belege folgen.
+
+### 005 · 2026-12-07 14:19 CET · Qualitätsregler
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/021-uifx-titel.md
+- **Ergebnis:** 44-px-Schalter links neben Audio, Auswahlmenü mit drei deutschen Stufen, Speicherung und URL-Priorität; im Spiel ausgeblendet. Nutzt bestehende Qualitätsprofile, Partikel und Post-FX.
+- **Belege:** src/ui/quality-control.{ts,css}; GPU-Belege folgen.
