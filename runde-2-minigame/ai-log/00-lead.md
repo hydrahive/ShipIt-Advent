@@ -57,3 +57,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Prüfung Berichte schneekugel-world 7e87f2ef, schneekugel-kritik 57ef51b3, schneekugel-realismus 1018175d
 - **Ergebnis:** World: Merge f94f7cf (4dc5cbb…6633ecb) – PBR-Stube, Winterfenster+Mond+Schnee, Kamin, 2 Stiefel, 5 Geschenke mit ‚Von: Nikolaus‘; S1 ✅, S4 offen wegen 4 nicht registrierter Spiele + Hochkant-Ausschnitt (Lead-Kamera). Puzzlebilder: Merge r2/lead/puzzlebilder (7ab770c, cca3136, 2e2c92e): dorf, stiefel v2, kamin, rentier; schlitten v1+v2 abgelehnt (Rentierbeine). Lead-Log-Eintrag des Branches als #003b nachnummeriert (parallel entstanden). Baum v2 (620f56f): Median 6 statt geforderter ≥ 7 (vorher 5 +2) → nach Regel R-Regel-vorab NICHT übernommen, Branch bleibt als Nachweis.
 - **Belege:** World-Bericht: e2e ok 537 ms, GPU 147/65 Calls mit Baum, Kachel 19,0/0,2; BEWERTUNG.md Runde 2; Realismus-Bericht Median vorher 5 / nachher 6
+
+### 008 · 2026-12-07 12:18 CET · Hochkant-Kamera: alle Päckchen und Baum im Bild
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude Opus 5.5, playwright (SwiftShader, Projektion)
+- **Prompt/Auftrag:** World-Bericht 7e87f2ef: memory/simon im Hochformat links außerhalb
+- **Ergebnis:** CAMERA_PORTRAIT (pos -0.5,1.45,2.9 → ziel -1.05,1.0,-1.4, fov 78) bei Seitenverhältnis < 0,8; rig.setHome (Vertrag types.ts ergänzt), resize schaltet um. Neues Werkzeug tests/tools/ausschnitt.mjs (Projektion Päckchen/Baum/Fenster). Entscheidung: auf 390×844 ist das Fenster nur zur Hälfte sichtbar (Mitte NDC x 1,08) – Baum + 5 Päckchen haben Vorrang; Schlitten-Flugbahn muss im Hochformat die linke Fensterhälfte nutzen (Hinweis für NPC-Briefing 009).
+- **Belege:** ausschnitt.mjs: 1280×720, 390×844, 360×640, 844×390, 768×1024 alle 5 Päckchen + Baum im Bild; e2e ok; puzzle.mjs bestanden

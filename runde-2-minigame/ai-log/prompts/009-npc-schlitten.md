@@ -7,7 +7,7 @@ Abnahme: L3, N1 (L1-Anteil „Winken“)
 - Ein Schlitten mit **deutlich erkennbarem Nikolaus** (rot-weißer Mantel, weißer Bart, Mütze, Sack) und 2–4 Rentieren fliegt von selbst alle 35–50 s in einem sanften Bogen draußen am Fenster vorbei (Dauer 6–8 s), Silhouette vor dem Mond gut lesbar, mit leichtem Glitzerschweif. Erster Vorbeiflug ca. 6 s nach Start.
 - Antippen des Fensters (Pickable priority 0, id `window`) → Schlitten kommt (falls nicht gerade unterwegs) sofort, Nikolaus winkt (Arm), `ctx.events.emit('room:tap', {id:'window'})`.
 - Bau: prozedurale three.js-Geometrie (Low-Poly, stilisiert-realistisch, eigene Materialien – R-Kein-Teilen), **kein Download**. Optional `window.__R2_LIFE__ = { sleighNow() }` für Tests/Aufnahmen.
-- Fensterposition aus `config/layout.ts WINDOW` (Rückwand z = −2,5, Mitte (0.9, 1.45), 1,4 × 1,5 m); Schlitten fliegt außerhalb (z ≈ −6 … −12), so dass er durch die Scheibe sichtbar ist. Die Fensterlandschaft baut World parallel in `src/world/**` – nicht anfassen.
+- Im Hochformat (< 0,8) ist nur die linke Fensterhälfte sichtbar – Flugbahn dort durchlaufen lassen (Prüfung: `tests/tools/ausschnitt.mjs`). Fensterposition aus `config/layout.ts WINDOW` (Rückwand z = −2,5, Mitte (0.9, 1.45), 1,4 × 1,5 m); Schlitten fliegt außerhalb (z ≈ −6 … −12), so dass er durch die Scheibe sichtbar ist. Die Fensterlandschaft baut World parallel in `src/world/**` – nicht anfassen.
 
 ## Besitz
 `src/life/**` (neue Dateien frei). Kein `world/**`, kein `config/**`.

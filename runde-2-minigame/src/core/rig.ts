@@ -36,5 +36,12 @@ export function createRig(camera: THREE.PerspectiveCamera, home: CameraPose, onF
       tween = { from: { position: pos.clone(), target: tgt.clone(), fov: camera.fov }, to, t: 0, ms: Math.max(1, ms), done, w0: weight, w1 };
     });
   }
-  return { home, focus: (pose, ms) => go(pose, ms, 0), release: ms => go(home, ms, 1) };
+  function setHome(pose: CameraPose) {
+    home.position.copy(pose.position); home.target.copy(pose.target); home.fov = pose.fov;
+    if (!tween && weight === 1) {
+      pos.copy(home.position); tgt.copy(home.target);
+      camera.fov = home.fov ?? fov0; camera.updateProjectionMatrix();
+    }
+  }
+  return { home, setHome, focus: (pose, ms) => go(pose, ms, 0), release: ms => go(home, ms, 1) };
 }

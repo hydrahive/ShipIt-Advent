@@ -2,6 +2,8 @@
 // Raum: Breite 6 (x −3..3), Tiefe 5 (z −2.5..2.5), Höhe 2.7. Rückwand z = −2.5 mit Fenster, Baum links an der Rückwand.
 export const ROOM = { width: 6, depth: 5, height: 2.7 } as const;
 export const CAMERA_HOME = { position: [0.2, 1.35, 2.3] as const, target: [-0.35, 0.85, -1.2] as const, fov: 50 };
+/** Hochkant (Seitenverhältnis < 0,8): Baum, alle 5 Päckchen und das Fenster (Schlitten) im Bild; Kamin liegt rechts außerhalb. */
+export const CAMERA_PORTRAIT = { position: [-0.5, 1.45, 2.9] as const, target: [-1.05, 1.0, -1.4] as const, fov: 78 };
 export const TREE = { position: [-1.3, 0, -1.6] as const, height: 2.2 } as const;
 export const WINDOW = { center: [0.9, 1.45, -2.5] as const, width: 1.4, height: 1.5 } as const;
 export const FIREPLACE = { position: [2.95, 0, -0.6] as const } as const;   // rechte Wand

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { createAudio } from '../audio';
 import { bindAudio } from '../audio/bind';
 import { FEATURES } from '../config/features';
-import { CAMERA_HOME } from '../config/layout';
+import { CAMERA_HOME, CAMERA_PORTRAIT } from '../config/layout';
 import { games } from '../games/registry';
 import { createProgress } from '../games/common/progress';
 import { createTransition } from '../transition';
@@ -78,10 +78,18 @@ export function startApp(parent: HTMLElement) {
   function unlockAudio() { audioReady ??= ctx.audio.unlock().catch(() => { audioReady = undefined; }); }
   parent.addEventListener('pointerdown', unlockAudio);
   addEventListener('keydown', event => { if (event.code === 'Escape' && ctx.state.current === 'game') void closeGame(); });
-  addEventListener('resize', () => {
-    camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  const homeFor = (aspect: number) => {
+    const c = aspect < 0.8 ? CAMERA_PORTRAIT : CAMERA_HOME;
+    return { position: new THREE.Vector3(...c.position), target: new THREE.Vector3(...c.target), fov: c.fov };
+  };
+  function fit() {
+    camera.aspect = innerWidth / innerHeight;
     renderer.setSize(innerWidth, innerHeight);
-  });
+    ctx.rig.setHome(homeFor(camera.aspect));
+    camera.updateProjectionMatrix();
+  }
+  addEventListener('resize', fit);
+  fit();
 
   ctx.state.go('room');
   const clock = new THREE.Clock();

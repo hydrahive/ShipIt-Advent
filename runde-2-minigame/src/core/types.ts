@@ -55,6 +55,7 @@ export interface Picker { register(p: Pickable): () => void; enabled: boolean }
 export interface CameraPose { position: THREE.Vector3; target: THREE.Vector3; fov?: number }
 export interface CameraRig {
   readonly home: CameraPose;
+  setHome(pose: CameraPose): void;                      // z. B. Hochkant ↔ Quer (nur wirksam im Raum)
   focus(pose: CameraPose, ms: number): Promise<void>;   // Parallax aus
   release(ms: number): Promise<void>;                   // zurück zu home, Parallax an
 }
