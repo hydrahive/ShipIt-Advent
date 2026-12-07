@@ -92,3 +92,23 @@
 - **Prompt/Auftrag:** prompts/018-realismus-finale.md
 - **Ergebnis:** Die Bildfolge beginnt nach dem ersten Schlittenflug. Die Draw Calls können dadurch ohne zweiten Render direkt verglichen werden.
 - **Belege:** tests/finale.mjs
+
+### 014 · 2026-12-07 13:48 CET · G7: Baumfinale auf echter GPU abnehmen
+- **Agent/Rolle:** schneekugel-realismus / Baum
+- **Modell/Tool:** Playwright, NVIDIA GeForce RTX 5060 Ti via ANGLE/Vulkan 1.4.312; openai/gpt-5 für sechs Einzelbilder
+- **Prompt/Auftrag:** Fortsetzung 018; Einzelbildfrage wörtlich: „Was passiert am Baum?“
+- **Ergebnis:** Vorhandenen dist-Build auf Port 18255 geprüft; Desktop 1280×720 High und Handy 390×844 Low, Echtzeitfolge vor / +2 s / +6 s nach __R2__.finale(), nach komplett beendetem ersten Schlittenflug (Schlitten in allen Messbildern unsichtbar). Je 13 → 15 brennende Kerzen, Lichtwelle 1183 ms, Stern-Emissivität 0 → 5.92 bei +2 s; Schneepass bei +2 s und +6 s aktiv (156 Desktop / 100 Handy); anschließend aus, Stern 0.72. Draw Calls vor/+2 s/+6 s/nach: Desktop 168/169/169/168, Handy 102/103/103/102, isoliertes Delta +1 je Format. Desktop-WebGL-Kaltstart verlor den Kontext einmal und stellte ihn vor den Bildern wieder her; 0 verbleibende Fehler. Separater Lead-Logiklauf: Finale nach Schließen des letzten gelösten Spiels, Persistenz und Regressionstests bestanden.
+- **Belege:** _work/qa/r2-realismus-finale/{aufnahme.mjs,gpu.log,kachel.log,desktop-{vor,2s,6s,nach}.png,handy-{vor,2s,6s,nach}.png}; _work/qa/r2-finale-lead/tests.log (build=0, finale=0, e2e=0, baum=0, simon=0).
+- **Einzelbildantworten von `openai/gpt-5` (wörtlich):**
+  - Desktop vor: „Die Kerzen am Weihnachtsbaum brennen.“
+  - Desktop +2 s: „Am Weihnachtsbaum leuchten die Lichter und es glitzern Partikel um ihn herum. Er ist geschmückt, darunter liegen Geschenke – daneben schläft eine Katze.“
+  - Desktop +6 s: „Am Weihnachtsbaum brennen Kerzen und die Lichter funkeln.“
+  - Handy vor: „Unter dem Weihnachtsbaum schläft eine Katze neben den Geschenken.“
+  - Handy +2 s: „Die Kerzen am Weihnachtsbaum brennen – und daneben schläft eine Katze.“
+  - Handy +6 s: „Am Weihnachtsbaum brennen die Kerzen.“
+- **Lesbarkeit:** Im Desktopbild bei +2 s benennt gpt-5 das Glitzern um den Baum ausdrücklich; im Handyformat benennt es keine Partikel. Die GPU-Messung bestätigt den aktiven Schneepass in beiden Formaten.
+- **32×32-Kachelmaximum (RGB-Mittel je Kachel, Skala 0–255):**
+  - desktop 2s gegen vorher: 146.83 im Gesamtbild; Bildhälfte in der linken Bildhälfte.
+  - desktop 6s gegen vorher: 145.04 im Gesamtbild; Bildhälfte in der linken Bildhälfte.
+  - handy 2s gegen vorher: 32.65 im Gesamtbild; Bildhälfte in der linken Bildhälfte.
+  - handy 6s gegen vorher: 32.66 im Gesamtbild; Bildhälfte in der linken Bildhälfte.
