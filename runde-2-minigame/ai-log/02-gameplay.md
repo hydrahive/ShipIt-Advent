@@ -139,3 +139,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/024-gameplay-polish.md
 - **Ergebnis:** Versuch 1: GPU, Bildmodell zählt Desktop 2/3 und Handy 3/3; in Ausschnitten je 3/3. Versuch 2 setzt die Sterne von der Baumseite zur vorderen Deckelkante, um Überlagerungen zu reduzieren. GPU-Suite protokolliert jetzt die projizierten Sternmittelpunkte.
 - **Belege:** _work/qa/r2-gameplay-polish/versuch-1/; src/world/presents.ts; tests/puzzle.mjs
+
+### 021 · 2026-12-07 14:37 CET · GPU-Abnahme für Puzzle und Goldsterne
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API; openai/gpt-5; Chromium/Vulkan RTX 5060 Ti
+- **Prompt/Auftrag:** prompts/024-gameplay-polish.md
+- **Ergebnis:** G1 geprüft: vier vorhandene generierte Motive rotieren, 200/200 lösbare Mischungen, echter 360×640-Touchpfad und Stern nach Reload, null Konsolenfehler. Build und E2E grün (1636 ms). GPU 390×844: Lösung bei ca. 7/807/2007 ms, Ergebnis bei 2472 ms; 360×640 und 1280×720 ohne Scrollen. GPT-5 bewertet die Niedlichkeit mit 9/10. Sternversuch 2: Desktop gesamt 3/3, Handy gesamt 2/3 (Versuch 1: 2/3 beziehungsweise 3/3); beide Ausschnitte 3/3. Robuste 3/3 in beiden Gesamtansichten nicht belegt. Desktop 171 bzw. 174 Draw Calls (0 bzw. 3 Sterne), Kaltstart/Rückkehr 32,6/34,5 Desktop und 6,7/20,0 Handy.
+- **Belege:** shipitgithub/_work/qa/r2-gameplay-polish/{build.log,puzzle.log,e2e.log,gpu-versuch-2.log,kaltstart.log,kachel-sterne.log,handy-loesung-*.png,desktop-sterne*.png,handy-sterne*.png}; Motivprompts in ai-log/assets.jsonl:9–14
