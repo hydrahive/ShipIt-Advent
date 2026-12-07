@@ -97,3 +97,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/015-gameplay-fangen.md (main 32db3c3)
 - **Ergebnis:** Canvas-Illustration und Spielphysik ohne Fremd-Assets; CC0-Recherche ergab keinen passenden 2D-Treffer. Echter Finger-Drag: Sack 220→374, 1 Geschenk, 3 Leben; Maus 88→352, Debug-Ende: Bestwert 6 nach Neuladen, 1 Fortschrittseintrag, Nochmal und Cleanup, 0 Konsolenfehler. Bei 360×640 und 1280×720 kein Überlauf. RTX 5060 Ti/Vulkan, zwei Einzelbewertungen 10/10: Nikolaus, fallendes Päckchen und Sack klar zu sehen, nichts abgeschnitten. Kaltstart/Rückkehr: Kachel-Maxima Desktop 25,8/31,1, Handy 1,6/20. Build, E2E und Puzzle grün.
 - **Belege:** src/games/catch/{index.ts,art.ts,style.css}; tests/fangen.mjs; _work/qa/r2-gameplay-fangen/{logic.log,abnahme.log,desktop-fangen.png,handy-fangen.png,kaltstart.log}
+
+### 015 · 2026-12-07 13:24 CET · Stiefelspiel: zehn Würfe und GPU-Abnahme
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt); openai/gpt-5 (Einzelbewertung)
+- **Prompt/Auftrag:** prompts/017-gameplay-stiefel.md (main 567c346)
+- **Ergebnis:** Inline-SVG ohne Fremd-Assets; CC0-Recherche ohne passenden 2D-Treffer. Echter Päckchen-Tap, 10 Würfe mit 8 Treffern und 2 Fehlwürfen; 8 sichtbar gestapelt. Stern nach Schließen und Neuladen sichtbar, Bestwert 8 bleibt nach Debug-Runde mit 7 erhalten. Maus und Leertaste geprüft, 0 Konsolenfehler und ohne Scrollen. Typecheck, Build, E2E, Puzzle und Memory bestanden. GPU RTX 5060 Ti/Vulkan, Spielbilder je 9/10 (Pendel/Stiefel/Anleitung klar, Anhänger klein), Ergebnisbilder je 10/10 (gefüllter Stiefel, Sterne und Ergebnis klar). Standard-Kaltstart traf den Schlittenflug, Vergleich ohne aktiven Flug bestanden: Kachel-Maxima Desktop 21,7/40,0, Handy 1,0/20,0 (Messung/Grenze).
+- **Belege:** src/games/boots/{index.ts,art.ts,style.css}; tests/stiefel.mjs; _work/qa/r2-gameplay-stiefel/{stiefel.log,abnahme.log,desktop-stiefel.png,handy-stiefel.png,desktop-stiefel-voll.png,handy-stiefel-voll.png,kaltstart.log,kaltstart-ruhig.log}
