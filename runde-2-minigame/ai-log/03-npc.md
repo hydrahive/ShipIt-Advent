@@ -36,3 +36,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/016-npc-katze.md
 - **Ergebnis:** Atmung und Zucken; Kopfheben und Pfotenstrecken; jeder dritte Tap schaut für etwa drei Sekunden zum Fenster, mit bestehenden Audio-Ereignissen. Eigenes Hover-Leuchten und Touch-Puls.
 - **Belege:** src/life/cat.ts; GPU- und Logikbelege folgen.
+
+### 006 · 2026-12-07 13:21 CET · Katzen-Abnahme auf Touch und GPU
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** Playwright, Chromium ANGLE/Vulkan (RTX 5060 Ti), openai/gpt-5
+- **Prompt/Auftrag:** Welches Tier liegt auf dem Teppich und was tut es?
+- **Ergebnis:** Gesamtbild Desktop schlafend/wach: „Eine Katze – sie schläft.“ / „Eine Katze – sie ruht dort auf dem Teppich.“ Handy schlafend/wach: „Eine Katze – sie schläft.“ / „Eine Katze – sie miaut.“ Ausschnitte Desktop: „Eine Katze liegt auf dem Teppich und schläft.“ / „Eine Katze; sie liegt/ruht auf dem Teppich.“ Handy: „Eine Katze – sie schläft auf dem Teppich.“ / „Eine orangefarbene Katze – sie liegt/ruht entspannt auf dem Teppich.“ Der Tap-Test prüft Kopfheben und Pfotenstrecken direkt.
+- **Belege:** GPU-Bilder: _work/qa/npc-katze/{desktop,handy}-{schlaf,wach,fensterblick,zurueck}.png. Katze 7 Calls, gesamt 131/102 im gemessenen Startframe. Touch unter SwiftShader und Vulkan: cat, cat, cat:look; Paketvorrang, Rückkehr zur Schlafpose, Atmung 0,95–1,05, Ohr-/Schwanzzucken, keine Fehler. 32×32-Kachel-Maxima in der Katzenregion Schlaf/Wach: 46,97/255 Desktop und 26,83/255 Handy. Tests: typecheck/build/e2e/puzzle/ausschnitt grün; Audio separat RMS cat=0,01246 und cat:look=0,03154 ohne Konsolenfehler.
