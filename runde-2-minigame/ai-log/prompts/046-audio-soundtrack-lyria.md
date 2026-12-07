@@ -116,3 +116,33 @@ Alle 14 erfüllen die Pflichtkriterien (0 Clip-Samples nach Normalisierung, TP �
 
 ## Hörqualität
 Kein Agent kann Wohlklang oder Melodietreue verlässlich beurteilen. Deshalb `docs/HOERPROBE.md` für den Auftraggeber, mit Vergleich `?musik=synth`.
+
+---
+
+# Briefing 046b · Einbau Soundtrack (an schneekugel-audio) – 07.12.2026 18:30 CET
+Worktree `_wt/r2-audio-soundtrack`, Branch `r2/audio/soundtrack` (main 3086b62 + Lead-Commit 4c88eeb mit den 7 MP3 in `public/audio/music/`, Register, Log #005). Log `04-audio.md`. Abnahme: T2, A1, A2, A3 (K1 nur eigene Logzeilen).
+
+## Ziel
+Die 7 Lyria-Dateien ersetzen hörbar die Synth-Musik; Synthese bleibt Fallback und Vergleich.
+- `src/audio/files.ts`: `musicFiles` je Track befüllen (Mapping unten), URL relativ über `import.meta.env.BASE_URL` (base './'). Laden erst nach `unlock()` (A1), Stube zuerst, Rest nacheinander. Fehler (404/Decode) → Track bleibt Synthese, **kein** Konsolenfehler.
+- Mapping (MusicTrack-Vertrag bleibt unverändert, Lead-Datei types.ts nicht anfassen): `livingroom`/`desk` → `stube.mp3` (Stube + Titelkarte), Spiel-Tracks über einen kleinen audio-eigenen Index `GameId → Datei` (`puzzle` → puzzle.mp3, `memory` → memory.mp3, `simon` → simon.mp3, `catch` → fangen.mp3, `boots` → stiefel.mp3), `finale` → finale.mp3. Freie MusicTrack-Namen dafür nutzen (z. B. `bakery`, `workshop`, `chapel`, `sleigh`, `village`) **oder** eine interne Funktion `audio.gameMusic(id)` über `roomSfx`-Muster (Cast wie `playRoomDetail`) – deine Wahl, im Log begründen.
+- `src/audio/bind.ts`: `present:open` → Crossfade ≈1,2 s auf das Spiel-Stück; `present:closed` (bzw. `present:close`) → Crossfade ≈1,2 s zurück zur Stube; `finale:start` → finale.mp3 (Schlusskarte), danach zurück zur Stube bzw. Finale weiterlaufen lassen (deine Wahl, loggen). Simon: Musik im Spiel deutlich leiser (z. B. Pegel ×0,35), weil die Kerzen eigene Töne spielen.
+- Tiefpass/Ducking (A3) behalten: Spielmusik **nicht** durch den Raum-Tiefpass schicken (sonst dumpf), Raum-Ambiente/Feuer weiter gedämpft; Stube-Stück im Panel aus (überblendet). Stumm-Schalter wirkt auf alles (Master), im Raum und im Panel.
+- `?musik=synth` → keine Datei anfragen, bisherige Partituren (Vergleich für den Auftraggeber). Pegel Datei vs. Synthese grob angleichen.
+- Loop: Dateien sind bereits nahtlos (Ende in Kopf übergeblendet) → `source.loop = true` ohne loopStart/End.
+- `docs/HOERPROBE.md` (neu, deine Datei): Tabelle Titel, Komponist/Jahr, Szene, Dauer, Dateiname, Größe, LUFS (Werte aus `ai-log/prompts/046-roh/kandidaten.txt`/ffprobe), Anleitung „so hörst du jedes Stück“ (welches Päckchen), Vergleichslink `?musik=synth` (relativ, z. B. `./?musik=synth`), ehrlicher Hinweis: Melodietreue/Klang nur per Gehör prüfbar.
+
+## Tests (`tests/audio.mjs` erweitern, deine Datei)
+- Vor Klick: 0 Audio-Anfragen, RMS 0 (A1 bleibt).
+- Nach Tap: stube.mp3 HTTP 200 und decodiert (z. B. Debug-Zähler in audio, `window.__R2__`-unabhängig: eigener `window.__R2_AUDIO__ = { loaded: [...], active, fallback }` nur lesend), RMS Musik > 0.
+- Päckchen öffnen (`__R2__.open('puzzle')` o. ä.): aktiver Track wechselt, während ≈1,2 s beide Schichten > 0 (Crossfade belegt), danach Spiel-Stück; Schließen → zurück zu Stube.
+- Stumm: RMS 0 im Raum und im Panel.
+- Kein 404 / 0 Konsolenfehler; alle 7 Dateien per Request geladen (nach Öffnen aller Päckchen oder Vorladen).
+- Fallback: Route `**/audio/music/*.mp3` → 404 abfangen (Playwright `route`) → Musik-RMS > 0 über Synthese, 0 unbehandelte Fehler; `?musik=synth` → 0 mp3-Anfragen.
+- Dateiprüfung (node + ffprobe/ffmpeg per child_process): je Datei 45–90 s, −19…−17 LUFS, Summe ≤ 6 MB.
+- Unterordner: `tests/pages-base.mjs` muss grün bleiben (mp3 aus Unterordner, relativ). Falls die Suite mp3 nicht anfasst: im eigenen Test `dist/` unter `/ShipIt-Advent/runde-2/` statisch ausliefern und mp3-Anfragen = 200 prüfen.
+- Danach: `npm run build` (dist < 10 MB: `du -sb dist`), `tests/e2e.mjs`, `tests/pages-base.mjs`, `tests/simon.mjs`, `tests/fangen.mjs`, `tests/audio.mjs` grün, alles über `tests/tools/mit-sperre.sh`, eigener Port `SHIPIT_PORT=18252` (nie 18104).
+- **GPU-Tonprobe** (Echtzeit, `tests/tools/browser.mjs` gpu:true): Raum → Puzzle → zurück, RMS-Verlauf als JSON + Pegelkurve; Beleg in `_work/qa/r2-soundtrack/`.
+
+## Besitz
+`src/audio/**`, `public/audio/**`, `tests/audio.mjs` (+ neue `tests/audio-*.mjs` falls nötig), `docs/HOERPROBE.md`, eigene Zeilen in `ai-log/04-audio.md`. NICHT: `src/core/**`, `types.ts`, `src/ui/**` (außer Bedarf melden), media/, README, CREDITS, AI_PROCESS, GESPRAECH.
