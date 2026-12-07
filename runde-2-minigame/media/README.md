@@ -1,6 +1,6 @@
 # Nikolausabend – Medien für die Abgabe
 
-Spielstand der Aufnahme: `467e867`. Werkzeugvorlage: Runde 1, Git-Commit `bdcfbaa016ad575e2cdeceda0369dcb2207cddbe` (`media-capture.mjs`, `media-verify.mjs`).
+Spielstand der Aufnahme: `94e8751`. Werkzeugvorlage: Runde 1, Git-Commit `bdcfbaa016ad575e2cdeceda0369dcb2207cddbe` (`media-capture.mjs`, `media-verify.mjs`).
 
 Aus `runde-2-minigame/`, mit vorhandenen Projektabhängigkeiten, Chromium, NVIDIA/Vulkan und `/usr/bin/ffmpeg` sowie `/usr/bin/ffprobe`:
 

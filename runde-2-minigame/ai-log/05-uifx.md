@@ -216,3 +216,24 @@ Verblindet, „Welches Bild ist realistischer, gemütlicher und bewohnter? Antwo
 - **Prompt/Auftrag:** prompts/041-fx-c-r019.md
 - **Ergebnis:** Kaltstart und Rückkehr aus Puzzle ohne Konsolenfehler. Kachel-Maxima Desktop 45,1/53,0 und Handy 4,4/20,0 (Messwert/Grenze). GPU-Kamera reagiert auf Maus und simulierte Geräteorientierung: x 0,200 → 0,325 → 0,204 → 0,075 m, z konstant 2,300 m. Vorher/Nachher Kachel-Maximum 37,3/255 (32 × 32; animierte Szene).
 - **Belege:** _work/qa/r2-r019/c/v1/{kaltstart/lauf.log,parallax.log,kachel-vorher-nachher.log}
+
+### 024 · 2026-12-07 18:11 CET · 045: Regression der beiden Suiten eingrenzen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT; Playwright
+- **Prompt/Auftrag:** Lead-Briefing 045
+- **Ergebnis:** Unveränderte Suiten auf Basis 94e8751 und den benannten Zwischenständen; Assertions bleiben erhalten.
+- **Belege:** _work/qa/r2-fix045/
+
+### 025 · 2026-12-07 18:24 CET · 045: Erste Bisektionsgrenze und Start-Trace
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** Playwright/SwiftShader
+- **Prompt/Auftrag:** Lead-Briefing 045
+- **Ergebnis:** Fangen: 409bfea Exit 0, ab 854bb6c (A) reproduzierbarer Desktop-load-Timeout; C zeigte in diesem Lauf einen früheren Drag-Fehler. Netzwerk-Trace auf 94e8751: alle Requests beendet, DOMContentLoaded erreicht, erster Schattenpass begonnen, load fehlt. Raum-Leben auf D/A später beim Puzzle hängen geblieben, Calls-Basis bei automatischer Schließung; kein eindeutiger Merge für diese Suite.
+- **Belege:** _work/qa/r2-fix045/{bisekt.log,fangen-probe.log}
+
+### 026 · 2026-12-07 18:34 CET · 045: Produktfix und Abnahme der vier Suiten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** Playwright/SwiftShader; Chromium/Vulkan; openai/gpt-5
+- **Prompt/Auftrag:** Lead-Briefing 045
+- **Ergebnis:** Produktfix 1753403 + f97f382: Start des ersten Renderpasses erst nach load, Low-Profil wartet nichtblockierend auf den vorigen Frame; Szenentakt bleibt unabhängig. Unveränderte fangen, raum-leben2, e2e, puzzle je Exit 0; Spieluhr schließt in beiden Formaten mit 18 Tönen. Fangen-Bisektionsgrenze A (D grün), Auto-Schließfehler erstmals auf C beobachtet, D/A brechen später ab: keine eindeutige Bisektionsgrenze für die ganze Suite. Unabhängige neutral-shot-Aufnahmen Kachel 37,4/255, Kontrolle gleicher Basis 8,2/255; mit gleichem Animationszustand und Seed exakt 0,0/255. Kaltstart Desktop/Handy ohne Konsolenfehler und ohne sichtbare Raumfehler laut gpt-5; 182 Calls, 60,17 FPS Handyformat.
+- **Belege:** _work/qa/r2-fix045/{bisekt.log,bisekt-rest.log,fangen-probe.log,fix.suiten.log,gpu.log,kachel.log,kachel-kontrolle.log,kachel-phase.log,kaltstart/}
