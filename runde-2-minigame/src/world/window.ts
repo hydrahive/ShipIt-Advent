@@ -68,40 +68,57 @@ function landscape(parent: THREE.Object3D) {
     geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
     parent.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })));
   }
-  function forest(count: number, z: number, base: (x: number) => number, size: number, shade: number, light: number) {
-    const pos: number[] = [], colors: number[] = [];
-    const c1 = new THREE.Color(shade), c2 = new THREE.Color(light);
-    function triangle(ax: number, ay: number, bx: number, by: number, cx: number, cy: number, col: THREE.Color) {
-      pos.push(ax, ay, z, bx, by, z, cx, cy, z);
-      for (let i = 0; i < 3; i++) colors.push(col.r, col.g, col.b);
+  function forest(count: number, z: number, base: (x: number) => number, size: number, shade: number, light: number, snow: number) {
+    const positions: number[] = [], colors: number[] = [];
+    const shadow = new THREE.Color(shade), lit = new THREE.Color(light), ice = new THREE.Color(snow);
+    type Point = [number, number];
+    function triangle(a: Point, b: Point, c: Point, ca: THREE.Color, cb = ca, cc = ca) {
+      positions.push(...a, z, ...b, z, ...c, z);
+      colors.push(ca.r, ca.g, ca.b, cb.r, cb.g, cb.b, cc.r, cc.g, cc.b);
     }
     for (let i = 0; i < count; i++) {
-      const x = (i + rand() * .96) / count * 5 - 2.5;
-      const y = base(x) - (.035 + rand() * .12);
-      const h = size * (.43 + rand() * .63), w = h * (.16 + rand() * .13), lean = (rand() - .5) * w * .3;
-      const col = c1.clone().lerp(c2, rand() * .64);
-      triangle(x - w * .075, y, x + w * .09, y, x + lean, y + h, col);
-      for (let b = 0; b < 9; b++) {
-        const v = (b + .85) / 10;
+      const x = (i + rand()) / count * 5 - 2.5;
+      const y = base(x) - (.036 + rand() * .11);
+      const h = size * (.36 + rand() * .72), w = h * (.15 + rand() * .19), lean = (rand() - .5) * w * .58;
+      const deep = shadow.clone().lerp(lit, rand() * .22);
+      const face = deep.clone().lerp(lit, .20 + rand() * .36);
+      triangle([x - w * .075, y], [x + w * .073, y], [x + lean, y + h], deep, deep, face);
+      const tiers = 8 + Math.floor(rand() * 5);
+      for (let b = tiers - 1; b >= 0; b--) {
+        const v = (b + .65) / tiers;
         const mid = x + lean * (1 - v), yy = y + h * (1 - v);
         for (const sign of [-1, 1]) {
-          const tip = mid + sign * w * v * (.73 + rand() * .43);
-          const tipY = yy - h * (.13 + rand() * .09);
-          triangle(mid, yy + h * .12, tip, tipY, mid, yy - h * .126, col);
-          triangle(mid, yy + h * .064, tip - sign * w * v * .27, tipY - h * .025, tip + sign * w * v * .09, tipY + h * .045, col);
-          if (b % 3 === 1) triangle(mid, yy + h * .110, tip, tipY + h * .017, mid, yy - h * .016, col.clone().lerp(c2, .47));
+          const l = sign * w * v ** .8 * (.52 + rand() * .65);
+          const dy = h * (.045 + rand() * .095);
+          const q = h * (.025 + rand() * .032);
+          const a: Point = [mid, yy + q], b: Point = [mid + l * .51, yy - dy * .40 + q * .61];
+          const c: Point = [mid + l, yy - dy], d: Point = [mid + l * .73, yy - dy * .80 - q * .57];
+          const e: Point = [mid + l * .26, yy - dy * .80 - q], f: Point = [mid, yy - q * 1.46];
+          triangle(a, b, d, face, face, deep); triangle(b, c, d, face, face, deep);
+          triangle(a, d, e, face, deep, deep); triangle(a, e, f, face, deep, deep);
+          if (v > .16 && rand() > .27) {
+            const cap = ice.clone().lerp(face, rand() * .44);
+            const underside = cap.clone().lerp(face, .56);
+            const lip: Point = [mid + l * (.71 + rand() * .18), yy - dy * .86];
+            const fold: Point = [mid + l * .39, yy - dy * .57 - q * .22];
+            const inner: Point = [mid + l * .11, yy - q * .31];
+            triangle(a, b, fold, cap, cap, underside); triangle(a, fold, inner, cap, underside, underside);
+            triangle(b, lip, fold, cap, underside, underside);
+          }
         }
       }
     }
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
     geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
     parent.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })));
   }
-  forest(77, -.78, high, .56, 0x314762, 0x748eac);
+  forest(73, -.89, x => high(x + .24) + .13, .47, 0x4b6584, 0x6a87a5, 0x8fa7c0);
+  forest(55, -.78, high, .58, 0x2a415d, 0x526d88, 0x839fb8);
   hills(high, -.74, 0x8cabc7, 0x435a78);
-  forest(41, -.57, low, .87, 0x142b3c, 0x46647c);
+  forest(35, -.57, low, .91, 0x152a39, 0x375364, 0x8daac0);
   hills(low, -.52, 0xabbfd2, 0x526d91);
+  forest(19, -.39, x => low(x + .47) - .29, .72, 0x132b35, 0x31535f, 0x9eb8ca);
   hills(x => low(x + .47) - .22, -.31, 0x9caec9, 0x506286);
 }
 
