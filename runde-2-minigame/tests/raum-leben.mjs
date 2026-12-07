@@ -84,7 +84,9 @@ try {
     await page.touchscreen.tap(x, y);
   };
   await shot('funken-a', setup.fireClip);
-  await page.waitForTimeout(200);
+  await page.waitForFunction(initialY =>
+    window.__roomLifeTest.particles.geometry.getAttribute('position').getY(0) !== initialY,
+  setup.idleY, { timeout: 30000 });
   await shot('funken-b', setup.fireClip);
   assert.notEqual((await sample()).sparkY, setup.idleY, 'Funken bewegen sich ohne Eingabe');
 

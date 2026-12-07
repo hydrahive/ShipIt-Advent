@@ -6,6 +6,9 @@ import { join } from 'node:path';
 import { launch, preview } from './tools/browser.mjs';
 import { watchGpuPage, waitForGpuPage } from './tools/gpu-page.mjs';
 
+const WAIT = 30000;
+const clockStart = new Date('2026-12-07T12:00:00Z');
+const clockPause = new Date('2026-12-07T12:05:00Z');
 const gpu = process.argv[2] === '--gpu';
 const out = process.argv[3];
 if (gpu) await mkdir(out, { recursive: true });
@@ -15,12 +18,14 @@ try {
   browser = await launch({ gpu });
   for (const [label, width, height, isMobile] of [['desktop', 1280, 720, false], ['handy', 390, 844, true]]) {
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: true, isMobile });
+    page.setDefaultTimeout(WAIT);
     const errors = [], pageErrors = [];
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     page.on('pageerror', e => pageErrors.push(e.message));
     if (gpu) await watchGpuPage(page);
+    else await page.clock.install({ time: clockStart });
     await page.goto(srv.url + `?titel=0&q=${gpu && !isMobile ? 'high' : 'low'}`);
-    await page.waitForFunction(() => window.__R2__?.ctx.renderer.info.render.calls > 0);
+    await page.waitForFunction(() => window.__R2__?.ctx.state.current === 'room' && window.__R2__.ctx.renderer.info.render.calls > 0);
     const restore = gpu ? await waitForGpuPage(page) : [];
     const startupErrors = errors.splice(0);
     const setup = await page.evaluate(() => {
@@ -40,12 +45,17 @@ try {
         if (p.id === 'musicbox') bellCountsAtTap.push(sfx.filter(n => n.name === 'bell').length);
       });
       ctx.events.on('present:open', p => opens.push(p.id));
+      let lastSound;
       const originalSfx = audio.sfx;
       audio.sfx = (name, opts) => {
         // SFX-Spy zählt neben Aufrufen auch tatsächlich gestartete Web-Audio-Oszillatoren.
         const start = OscillatorNode.prototype.start;
         let sources = 0;
-        OscillatorNode.prototype.start = function (...args) { sources++; return start.apply(this, args); };
+        OscillatorNode.prototype.start = function (...args) {
+          sources++;
+          lastSound = { context: this.context, time: this.context.currentTime };
+          return start.apply(this, args);
+        };
         try { originalSfx.call(audio, name, opts); }
         finally { OscillatorNode.prototype.start = start; }
         sfx.push({ name, sources });
@@ -60,7 +70,8 @@ try {
         return point(bulbs, matrix.elements[12], matrix.elements[13], matrix.elements[14]);
       };
       const gl = ctx.renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
-      window.life2 = { lid, figure, crank, bulbs, taps, sfx, opens, slide, bellCountsAtTap };
+      window.life2 = { lid, figure, crank, bulbs, taps, sfx, opens, slide, bellCountsAtTap,
+        audioReady: () => !lastSound || lastSound.context.currentTime - lastSound.time >= .06 };
       return { musicbox: point(box, 0, .13, .117), lights: bulbPoint(4),
         glass: point(glass, -.25, .02, 0), puzzle: point(puzzle.root, 0, .1, 0),
         window: [point(lights, -.77, .83, 0), point(lights, .77, -.78, 0)],
@@ -85,36 +96,55 @@ try {
     const tap = ({ x, y }) => page.touchscreen.tap(x, y);
     const taps = () => page.evaluate(() => window.life2.taps);
     const modePower = () => page.evaluate(() => Math.max(...window.life2.bulbs.instanceColor.array));
-    const sleighGone = () => page.waitForFunction(() => !window.life2.slide.visible, null, { timeout: 16000 });
+    const sleighGone = () => page.waitForFunction(() => !window.life2.slide.visible, null, { timeout: WAIT });
 
     await sleighGone();
     await shot('start');
     await shot('fenster-warm', clip);
     const warm = await modePower();
-    await tap(setup.musicbox);
-    const started = Date.now();
-    await page.waitForTimeout(500);
-    const opened = await page.evaluate(() => {
+    if (!gpu) await page.clock.pauseAt(clockPause);
+    const tapBox = async count => {
+      await tap(setup.musicbox);
+      await page.waitForFunction(count => window.life2.bellCountsAtTap.length === count, count, { polling: 50 });
+    };
+    // Die Logik prüft alle Noten mit gleichmäßigem Takt. In Echtzeit überspringt
+    // die Spieluhr bei Frame-Aussetzern absichtlich Noten (music-box.ts).
+    // Web Audio läuft auch beim angehaltenen Playwright-Takt in Echtzeit weiter.
+    const waitBox = async (predicate, description) => {
+      if (gpu) return (await page.waitForFunction(predicate)).jsonValue();
+      const deadline = Date.now() + WAIT;
+      do {
+        const value = await page.evaluate(predicate);
+        if (value) return value;
+        await page.waitForFunction(() => window.life2.audioReady(), null, { polling: 20, timeout: Math.max(1, deadline - Date.now()) });
+        await page.clock.fastForward(100); // ein Frame; kleiner als der engste Notenabstand (232,5 ms)
+      } while (Date.now() < deadline);
+      assert.fail(description);
+    };
+    await tapBox(1);
+    const opened = await waitBox(() => {
       const { lid, figure, crank } = window.life2;
-      return { lid: -lid.rotation.x, figure: figure.visible, spin: figure.rotation.y, crank: -crank.rotation.x, calls: window.__R2__.ctx.renderer.info.render.calls };
-    });
+      const frame = { lid: -lid.rotation.x, figure: figure.visible, spin: figure.rotation.y, crank: -crank.rotation.x, calls: window.__R2__.ctx.renderer.info.render.calls };
+      return frame.lid > 0 && frame.figure && frame.spin > 0 && frame.crank > 0 ? frame : false;
+    }, 'Spieluhr öffnet nicht');
     assert(opened.lid > 0 && opened.figure && opened.spin > 0 && opened.crank > 0, JSON.stringify(opened));
     await shot('spieluhr-offen');
     await shot('spieluhr-detail', crop(setup.box));
-    await page.waitForTimeout(Math.max(0, 4000 - (Date.now() - started)));
     const bells = () => page.evaluate(() => window.life2.sfx.filter(n => n.name === 'bell'));
+    await waitBox(() => window.life2.sfx.filter(n => n.name === 'bell' && n.sources > 0).length >= 8, 'Weniger als acht vertonte Glockenschläge');
     const firstBells = await bells();
     assert(firstBells.length >= 8 && firstBells.filter(n => n.sources > 0).length >= 8, JSON.stringify(firstBells));
-    await tap(setup.musicbox);
-    await page.waitForFunction(() => Math.abs(window.life2.lid.rotation.x) < .001 && !window.life2.figure.visible);
+    const boxClosed = () => Math.abs(window.life2.lid.rotation.x) < .001 && !window.life2.figure.visible;
+    await tapBox(2);
+    await waitBox(boxClosed, 'Spieluhr stoppt nicht');
     const stoppedAt = await page.evaluate(() => window.life2.bellCountsAtTap[1]);
     assert.equal((await bells()).length, stoppedAt, 'Stoppt weitere Töne beim zweiten Tap');
-    await tap(setup.musicbox);
-    await page.waitForFunction(() => window.life2.figure.visible);
-    await page.waitForFunction(() => !window.life2.figure.visible && Math.abs(window.life2.lid.rotation.x) < .001,
-      null, { timeout: 14000 });
+    await tapBox(3);
+    await waitBox(() => window.life2.figure.visible, 'Spieluhr startet nicht neu');
+    await waitBox(boxClosed, 'Spieluhr schließt nicht automatisch');
     const fullBells = (await bells()).length - stoppedAt;
     assert.equal(fullBells, 18);
+    if (!gpu) await page.clock.resume();
 
     for (const mode of ['funkeln', 'lauf', 'aus', 'warm']) {
       await tap(setup.lights);
@@ -145,8 +175,8 @@ try {
     assert.deepEqual(await page.evaluate(() => window.life2.opens), ['puzzle']);
     assert.deepEqual([...errors, ...pageErrors], []);
     if (label === 'desktop') assert(Math.max(setup.calls, opened.calls) < 200);
-    console.log(JSON.stringify({ format: `${width}×${height}`, taps: sequence, deckelNach500ms: +opened.lid.toFixed(3),
-      sfxIn4s: firstBells.length, tatsaechlichVertont: firstBells.filter(n => n.sources > 0).length, sfxGanzerLauf: fullBells,
+    console.log(JSON.stringify({ format: `${width}×${height}`, taps: sequence, deckelBeiSichtbarerFigur: +opened.lid.toFixed(3),
+      sfxVorStopp: firstBells.length, tatsaechlichVertont: firstBells.filter(n => n.sources > 0).length, sfxGanzerLauf: fullBells,
       lampen: setup.lamps, klicks: clicks.length, stoppt: true, autoSchliesst: true, fensterTap: true, puzzleTap: true,
       renderer: setup.renderer, calls: { closed: setup.calls, open: opened.calls }, startupEvents: restore.map(e => e.kind), errors }));
     await page.close();

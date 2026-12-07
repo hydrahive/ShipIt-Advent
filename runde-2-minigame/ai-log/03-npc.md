@@ -118,3 +118,24 @@ Wörtliche Einzelbewertungen (`openai/gpt-5`):
 
 **Handy, Fenster aus:**
 > Der Mond draußen und der rote Weihnachtsstrumpf auf der Fensterbank leuchten.
+
+### 013 · 2026-12-07 15:24 CET · Lastfeste Spieluhr- und Stiefel-Suiten
+- **Agent/Rolle:** schneekugel-npc / Test
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 028: Zustandsbasierte Wartezeiten, echte Eingaben und unveränderte Prüferwartungen.
+- **Ergebnis:** Stiefel-Logik hält die Spieluhr für den echten Eingabeschritt an; Raum-Suite wartet auf Tap, Animationszustand und acht vertonte Glockenschläge.
+- **Belege:** tests/stiefel.mjs, tests/raum-leben2.mjs; Laufbelege unter _work/qa/r2-stabil.
+
+### 014 · 2026-12-07 15:29 CET · Exklusiver Gesamtlauf
+- **Agent/Rolle:** schneekugel-npc / Test
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 028: Alle Suiten inklusive GPU-Kaltstart in einem Skript ausführen und Exit-Codes protokollieren.
+- **Ergebnis:** Dynamische Suitenliste, separate Logs und Bildordner; e2e über npm run test:e2e.
+- **Belege:** tests/alle.sh; _work/qa/r2-stabil/lauf{1,2}/summary.txt.
+
+### 015 · 2026-12-07 15:41 CET · Funken-Wartebedingung nach Serienbefund
+- **Agent/Rolle:** schneekugel-npc / Test
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 028: Weitere Suite nur bei belegtem Flaky-Befund.
+- **Ergebnis:** Echten Positionswechsel vor dem zweiten Bild abwarten statt angenommenem Frame nach 200 ms.
+- **Belege:** /var/lib/hydrahive2/workspaces/projects/01a22ec0-a762-770c-9966-c6837da0ad0a/shipitgithub/_work/qa/r2-stabil/lauf1/raum-leben.log: Gleiches Funken-Y nach 200 ms, Assertion fehlgeschlagen.
