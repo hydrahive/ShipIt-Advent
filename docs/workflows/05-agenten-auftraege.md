@@ -19,7 +19,7 @@
 | `deliverable` | was zurückkommt: Branch + Commit-Hash, Dateien, Messwerte, Screenshot-Pfade |
 | `known` | Befunde, Entscheidungen, Ausgeschlossenes |
 | `files` | relevante Pfade |
-| `ziel_doc` | `shipitadvent/runde-N-*/docs/ZIEL.md` |
+| `ziel_doc` | `shipitgithub/runde-N-*/docs/ZIEL.md` |
 | `abnahme` | IDs, die dieser Auftrag erfüllen muss |
 
 Zusätzlich steht im Auftragstext immer:

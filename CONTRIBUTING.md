@@ -3,7 +3,7 @@
 Ausführlich: [`docs/workflows/`](docs/workflows/README.md). Diese Seite ist der Spickzettel.
 
 1. **Einrichten:** `scripts/setup-repo.sh "<Agent-Name>" <rolle>`
-2. **Branch/Worktree:** `git worktree add ../_wt/r1-<rolle>-<thema> -b r1/<rolle>/<thema> main`
+2. **Branch/Worktree:** `git worktree add ../_wt/rN-<rolle>-<thema> -b rN/<rolle>/<thema> main` (N = Nummer der Runde)
 3. **Vor der Arbeit:** Auftrag ins eigene Log (`runde-N/ai-log/0X-<rolle>.md`), das Briefing wörtlich nach `prompts/`.
 4. **Bei jeder Generierung:** Prompt wörtlich loggen, Datei mit `scripts/ailog.sh asset …` registrieren.
 5. **Commit:**

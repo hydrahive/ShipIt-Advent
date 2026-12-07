@@ -452,3 +452,52 @@ Vom Auftraggeber direkt in `runde-2-minigame/docs/ZIEL.md` (Leitplanken) eingetr
 - Ursache belegt: `src/games/puzzle/pictures.ts:2` setzte `./puzzle/<bild>.webp` relativ in die CSS-Variable `--pz-picture`; der Browser löste die `url()` gegen `assets/index-*.css` auf → `assets/puzzle/dorf.webp`, dort lieferte der Server `text/html`. Teile, Vorlage und Lösungsbild blieben einfarbig (GPU, frisches Profil, 1920×1080 und 390×844).
 - Fix `631b9bb` (Merge `b9c020f`): absolute Bildadresse; erstes Puzzle nach dem Laden nur 6 Mischzüge (Stufe 1), danach 14/26/45; kein Lösen-Knopf. Testseite 18104 neu (PID 2799432, Build 14b68d5).
 - Beleg: `_work/puzzle-bilder/nachher/` (Start, Vorlage, fast gelöst, Lösungsanimation, Nächstes Bild) per echten Klicks/Taps gelöst. Bitte Seite einmal neu laden.
+
+## Nachtrag zu N44–N46 · Rohfassung aus dem Chatverlauf (eingetragen 07.12. 17:10 CET)
+Bei der Doku-Prüfung (Lead 018) mit dem gespeicherten HydraHive-Chatverlauf (Zeitstempel UTC, hier +1 h = CET) verglichen. Drei Dinge fehlten bzw. waren geglättet. Die älteren Einträge bleiben unverändert (nur anhängen). Hier steht der Text zeichengenau, mit Tippfehlern:
+
+**07.12. 11:21 CET** (fehlte bisher)
+> ok die änderungen sollten ja nun überall durch sein,
+> heute kümmern wir und um teil 2 des shiptit projektes, also die neue aufgabe das minigame.
+> ich habe das projekt umgeschaltet du kannst dir das projekt mal anschauen
+
+**07.12. 11:30 CET** (in N44 geglättet)
+> ich denke da an etwas ruiges, eine szene an heiligabend,
+> der weihnachtsbau kerzen brennen und im fenster eine winterlandschafft.
+> um den tannabaum liegen einige kleine geschenke.
+> jedes geschenk ist ein kleines minigame das sich öffnet wenn man es anklickt.
+>
+> z.b. ein mini schiebe puzzle und 3-4 single player ablenkspiele dazu wirklich kleine dinge.
+>
+> wenn ich das päckchen anklicke gehtr das dzu passende spiel auf, in dem es aus dem päckchen rausgezoomt wir als würde ich es auspacken.
+>  wäre so etwas zu verwirklichen ?
+> das ganz natürlich in grafisch und teschnisch schön.
+> erst mal nur planen hie rim chat
+
+**07.12. 11:35 CET** (in N44 geglättet; „3.“ antwortet auf die Frage, ob der Nikolaus deutlich herausgehoben werden soll)
+> 1. ja die spiele sind gut, in dem puzzle villeicht wechselnde bilder und beim lösen eine kleine niedliche animation.
+> 2. ja bitte 3d realitätsnahe
+> 3. ja bitte deutlich herausheben
+>
+> bitte auf viel interaktion und leben im hauptbild ahcten
+
+**07.12. 11:55 CET** (N45, zeichengleich)
+> das muss dann geändert werden, ich greife nicht ein, wenn das nicht geht projekt gescheitert
+
+**07.12. 11:56 CET** (fehlte bisher; Antwort auf die Zusammenfassung „Keine manuellen Schritte für den Auftraggeber, nichts blockiert auf Downloads, im Zweifel selbst erzeugen.“)
+> genau so
+
+**07.12. 14:50 CET** (N46 zitierte nur den zweiten Absatz; die Kerzenspiel-Frage fehlte)
+> das kerzenspiel geht in der reihe rum nichgt per zufall oder ?
+>
+> auf dem minipuzztle fehlen noch die bilder und die animationen
+
+### A46a · Antwort auf die Kerzenspiel-Frage (14:51, im Chat)
+- Das Lichter-Simon läuft zufällig, nicht reihum: Jede Runde kommt eine zufällige Kerze dazu (`Math.random`, `src/games/simon/index.ts:108–110`). Die ersten vier Töne enthalten jede Kerze genau einmal in zufälliger Reihenfolge, danach dürfen sich Kerzen wiederholen. Ein festes Reihum wäre eine Zeile, dann aber kein Gedächtnisspiel mehr. Keine Änderung beauftragt.
+
+## N47 · 2026-12-07 17:00 CET · Auftraggeber
+> das repo istz noch nicht richtig ausgefüllt die readme und beschreibungen achte bitte darau
+
+### A47 · Lead-Agent (17:10)
+- Befund: `runde-2-minigame/README.md` fehlte. Haupt-README (Verzeichnisbaum, „Loslegen“), CHANGELOG, ENTSTEHUNG und Testübersicht kannten Runde 2 nicht oder nur knapp, Metadaten (og:*) fehlten, und hier im Protokoll fehlten Nachrichten (Nachtrag oben).
+- Doku-Block parallel zum Realismus-Block, nur Doku-Dateien (R-Besitz), Briefings 037/038, Branch `r2/docs/repo`. Vorschlag für Repo-Beschreibung, Topics und Social-Preview-Bild in `docs/REPO-SETTINGS.md` zum Einfügen unter GitHub → Settings. Nichts wird gepusht.

@@ -1,49 +1,57 @@
 # Prüfliste für den Auftraggeber – „Nikolausabend“
 
-**Link (Testseite im Projekt):** „Testseite öffnen“ in HydraHive (lokal `http://127.0.0.1:18104/`).
-Stand und Build-Hash: siehe Abschnitt „Stand“ unten. Bitte einmal am **Desktop** und einmal am **Handy hochkant** ansehen.
-Ton: Musik startet erst nach dem ersten Tippen; Stumm-Knopf unten rechts.
+**Testseite:** In HydraHive „Testseite öffnen“ wählen (Projekt-Port `18104`). Bitte am **Desktop** und **Handy hochkant** ansehen. Die öffentliche Pages-Version ist noch nicht veröffentlicht. Der letzte dokumentierte Prüfstand steht [unten](#prüfstand).
 
-## 1. Start (1 min)
-- [ ] Titelkarte „Nikolausabend“ mit Nikolaus-Silhouette, dahinter die Stube. Tippen → Karte blendet aus, leise Musik + Kaminknistern.
-- [ ] Stube ohne Fehler: Fenster mit Winterlandschaft (Schnee, Mond, Wald), Wände/Decke ohne Muster, Boden, Baum mit brennenden Kerzen.
-- [ ] Nach ein paar Sekunden fliegt der Nikolaus mit Schlitten am Fenster vorbei.
+## Start und Ton
 
-## 2. Leben im Raum (2 min) – einfach antippen
-- [ ] Fenster → Nikolaus kommt und winkt · Kerze am Baum → aus/an · Christbaumkugel → schwingt, klingt
-- [ ] Kamin → Scheit, Funken (nur Desktop im Bild) · Stiefel am Fenster → Mandarine hüpft · Katze → streckt sich, schnurrt (3× → schaut zum Fenster)
-- [ ] Spieluhr → Deckel auf, Figur dreht sich, Melodie · Lichterkette am Fenster → Modus wechselt (warm/funkeln/Lauflicht/aus)
-- [ ] Mit dem Finger/der Maus über die beschlagene Scheibe wischen → Zeichnung im Hauch, beschlägt langsam wieder
-- [ ] Päckchen-Anhänger „Von: Nikolaus“ sichtbar?
+- [ ] Titelkarte „Nikolausabend“ mit Nikolaus-Silhouette. Nach dem ersten Klick oder Tipp blendet die Karte aus; leise Musik und Kaminknistern setzen ein.
+- [ ] Stube ohne sichtbare Fehler: Wände, Boden, Kerzenbaum und Winterfenster mit Schnee, Mond und Wald. Der Nikolaus-Schlitten fliegt auch ohne Eingabe am Fenster vorbei.
+- [ ] Stumm-Knopf in Stube und Spiel-Panel erreichbar. Bei offenem Spiel klingt das Raumambiente gedämpft.
 
-## 3. Die fünf Päckchen (je 30–90 s)
-| Päckchen | Spiel | Darauf achten |
+## Leben im Raum
+
+| Getestet | Ziel | Erwartete Reaktion |
 |---|---|---|
-| rot | Schiebepuzzle | Bild wechselt bei „Nächstes Bild“; beim Lösen kleine Nikolaus-Animation |
-| grün | Memory (8 Paare) | Zugzähler, Bestwert |
-| blau | Kerzen-Melodie | die echten Baumkerzen blinken mit |
-| gold | Geschenke fangen | Sack per Wischen/Maus, Kohle ausweichen |
-| weiß | Stiefel füllen | Ergebnis + „Nochmal“ |
-- [ ] Auspacken: Kamera fährt hin, Deckel hebt sich, Spiel wächst heraus; Schließen mit ✕, Esc oder Wisch nach unten.
-- [ ] Nach dem Schaffen: goldener Stern über dem Päckchen (bleibt nach Neuladen).
-- [ ] Alle fünf geschafft → Baum strahlt auf, goldener Schnee, Karte „Frohen Nikolausabend! – Dein Nikolaus“.
+| ☐ | Fenster | Antippen: Der Nikolaus kommt im Schlitten vorbei und winkt. |
+| ☐ | Baumkerzen | Eine Kerze lässt sich aus- und wieder anzünden. |
+| ☐ | Christbaumkugeln | Anstupsen lässt sie schwingen und erklingen. |
+| ☐ | Kamin | Ein Scheit wird nachgelegt, Funken steigen auf (im Handy-Hochformat nicht im Bild). |
+| ☐ | Nikolausstiefel am Fenster | Stiefel wackelt, Mandarine hüpft. |
+| ☐ | Katze | Die Katze streckt sich und schnurrt. Nach wiederholtem Antippen schaut sie zum Fenster. |
+| ☐ | Spieluhr | Der Deckel öffnet sich, die Figur dreht sich und eine Melodie erklingt. |
+| ☐ | Lichterkette | Antippen wechselt zu warmem Licht, Funkeln, Lauflicht oder Aus. |
+| ☐ | Fensterhauch | Wischen mit Maus oder Finger hinterlässt eine Spur, die wieder verblasst. Am Desktop prüfen; im Handy-Gesamtbild ist sie schwer zu erkennen. |
 
-## 4. Einstellungen und Geräte
-- [ ] Qualitätsknopf (neben Stumm-Knopf): Niedrig/Mittel/Hoch – auf dem Handy startet automatisch „Niedrig“.
-- [ ] Handy hochkant: Baum, alle Päckchen, Katze, halbes Fenster im Bild (Kamin bewusst außerhalb).
-- [ ] Tablet / quer: alles bedienbar, nichts abgeschnitten.
+- [ ] Der Touch-Hinweis lässt Päckchen und mehrere Raumziele kurz aufleuchten, wenn niemand eingibt. Bei einer Überlappung lässt sich das Päckchen normal öffnen.
+- [ ] Die Päckchen tragen die Anhänger „Von: Nikolaus“.
 
-### Gerätematrix (T6)
-| Gerät | Chrome | Firefox | Safari |
+## Die fünf Päckchen
+
+| Getestet | Päckchen | Darauf achten |
+|---|---|---|
+| ☐ | Rot – Nikolaus-Schiebepuzzle | Teil neben der Lücke antippen oder hineinschieben. Beim Lösen erscheint die Nikolaus-Animation. „Nächstes Bild“ wechselt das Motiv; Züge und Bestzeit werden angezeigt. |
+| ☐ | Grün – Nikolaus-Memory | Karten paarweise aufdecken. Nach allen Paaren werden Ergebnis und Zugrekord angezeigt. |
+| ☐ | Blau – Kerzen-Melodie | Die leuchtenden Kerzen in derselben Reihenfolge antippen. Die Folge wächst zufällig, nicht reihum; die ersten vier Töne enthalten jede Kerze einmal. Die Baumkerzen blinken mit. |
+| ☐ | Gold – Geschenke fangen | Sack per Wischen oder Maus bewegen, Geschenke fangen und der Kohle ausweichen. Ergebnis und Bestwert ansehen. |
+| ☐ | Weiß – Stiefel füllen | Auf Höhe des Stiefels tippen, um die pendelnde Leckerei loszulassen. Treffer, Ergebnis und „Nochmal“ prüfen. |
+
+- [ ] Auspacken: Kamera fährt zum Päckchen, Deckel und Schleife öffnen sich, das Panel wächst heraus. Es bleibt bei einem offenen Spiel, auch bei schnellen Taps.
+- [ ] Panel passt ohne Scrollen. Schließen mit ✕, Esc oder Wisch nach unten außerhalb der Bedienelemente. Die Kamera kehrt in die Stube zurück.
+- [ ] Nach erfolgreichem Abschluss bleibt der goldene Stern auch nach Neuladen sichtbar. Die Schwellen für Sammelspiele stehen im [Spielhandbuch](../README.md#die-fünf-spiele).
+- [ ] Alle fünf Spiele geschafft, letztes Panel geschlossen: Baum strahlt auf, goldener Schnee fällt, Nikolaus-Gruß erscheint.
+
+## Einstellungen und Gerätematrix
+
+- [ ] Über den Qualitätsknopf Niedrig, Mittel und Hoch ausprobieren. Auf dem Handy startet das Spiel automatisch mit Niedrig.
+- [ ] Handy hochkant: Baum, Päckchen, Katze und ein Teil des Fensters sind sichtbar. Der Kamin liegt bewusst außerhalb des Ausschnitts.
+- [ ] Handy quer und Tablet: HUD und Spielfeld bleiben bedienbar und werden nicht abgeschnitten.
+
+| Gerät / Format | Chrome/Chromium | Firefox | Safari |
 |---|---|---|---|
-| Desktop 1280×720 | automatisch geprüft (GPU) | **bitte selbst testen** | bitte selbst testen (Mac) |
-| Handy 390×844 hochkant | automatisch geprüft (GPU, Emulation) | bitte selbst testen (Android) | **bitte auf dem iPhone testen** (Kippen-Parallax braucht iOS-Freigabe) |
-| Handy quer 844×390, Tablet 768×1024 / 1024×768 | automatisch geprüft (GPU, Emulation, `tests/t6-matrix.mjs`) | bitte selbst testen | bitte auf dem iPad testen |
+| Desktop | Auf Hardware-GPU geprüft | Nicht automatisch geprüft; Desktop-Testhinweis | Nicht automatisch geprüft; Mac-Testhinweis |
+| Handy hochkant und quer | Auf Hardware-GPU mit Touch emuliert | Nicht automatisch geprüft; Android-Testhinweis | Nicht automatisch geprüft; iPhone-Testhinweis, Kippen ggf. freigeben |
+| Tablet hochkant und quer | Auf Hardware-GPU mit Touch emuliert | Nicht automatisch geprüft | Nicht automatisch geprüft; iPad-Testhinweis |
 
-Hinweis: Firefox und Safari wurden nicht automatisch geprüft (auf dem Testserver nicht installiert, Downloads sind ausgeschlossen). Automatisch auf GPU geprüft wird Chrome/Chromium (5 Formate, je 60 FPS, 0 Fehler). Auf Tablets startet automatisch „Niedrig“; über den Qualitätsknopf lässt sich „Hoch“ wählen.
+## Prüfstand
 
-## Stand
-| Datum/Uhrzeit (`date`) | Build | Geprüft |
-|---|---|---|
-| 07.12. 14:39 | b429f6c | Titelkarte, Qualitätsknopf, Spieluhr, Lichterkette, Fensterhauch, Puzzle-Bildwechsel, größere Sterne; Desktop + Handy-Kaltstart GPU 0 Fehler |
-| 07.12. 15:15 | 7010d8c | + Handy-Look (keine Kachelmuster, Schatten auf Niedrig), Puzzlebilder-Pfad-Fix, Gerätematrix 5/5 grün; alle 17 Suiten grün |
+Stand der Prüfliste: 07.12.2026, 17:00 CET. Letzter dokumentierter Gesamtlauf: `7eb4c12`, Build und alle 18 Suiten grün. Die [Chromium-Matrix](../tests/t6-matrix.mjs) meldete alle fünf Formate ohne Konsolenfehler nach GPU-Bereitschaft; Firefox und Safari/WebKit waren in dieser Umgebung nicht nutzbar. Die Prüfliste ist kein Prüfprotokoll des laufenden Realismus-Blocks. Siehe [Status](STATUS.md) und [Testübersicht](../tests/README.md).
