@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { PRESENTS, ROOM, TREE, WINDOW } from '../config/layout';
 import type { Ctx, GameId, World } from '../core/types';
 import { createPresent } from './presents';
+import { createTree } from './tree';
 
 export function createWorld(ctx: Ctx): World {
   const { scene } = ctx;
@@ -20,9 +21,8 @@ export function createWorld(ctx: Ctx): World {
   back.position.set(0, ROOM.height / 2, -ROOM.depth / 2); scene.add(back);
   const win = new THREE.Mesh(new THREE.PlaneGeometry(WINDOW.width, WINDOW.height), new THREE.MeshBasicMaterial({ color: 0x1b2b4a }));
   win.position.set(WINDOW.center[0], WINDOW.center[1], WINDOW.center[2] + 0.01); scene.add(win);
-  const tree = new THREE.Mesh(new THREE.ConeGeometry(0.75, TREE.height, 12), new THREE.MeshStandardMaterial({ color: 0x1d4a2a }));
-  tree.position.set(TREE.position[0], TREE.height / 2 + 0.1, TREE.position[2]); tree.castShadow = true; scene.add(tree);
+  const tree = createTree(ctx); scene.add(tree.root);
   const presents = PRESENTS.map(p => createPresent(p.id as GameId, p));
   for (const p of presents) scene.add(p.root);
-  return { presents, update() {} };
+  return { presents, update(dt, t) { tree.update(dt, t); } };
 }

@@ -6,10 +6,11 @@ Typen: `src/core/types.ts` (nur der Lead ändert sie; Änderungsbedarf melden).
 | Pfad | Besitz | Inhalt |
 |---|---|---|
 | `src/core/**`, `src/main.ts`, `src/config/**`, `index.html`, `package*.json`, `vite.config.ts`, `src/games/registry.ts` | Lead | Renderer, Loop, Zustand, Picker, Kamera-Rig, Qualität, Layout, Flags |
-| `src/world/**`, `public/textures/**`, `public/models/**` | World | Stube, Baum, Kerzen, Fenster/Landschaft, Kamin, Päckchen (`world/presents.ts`) |
+| `src/world/**` außer `tree.ts`, `public/textures/**`, `public/models/**` | World | Stube, Baum, Kerzen, Fenster/Landschaft, Kamin, Päckchen (`world/presents.ts`) |
 | `src/transition/**`, `src/fx/**`, `src/ui/**` | UI/FX | Päckchen-Übergang, Panel, Blur/Bloom (Post-FX über `ctx.setRenderPass`), HUD, Stumm-Knopf, Titelkarte |
 | `src/games/<id>/**`, `src/games/common/**` | Gameplay | Spiele, Fortschritt (localStorage) |
-| `public/puzzle/**` | Realismus/Bilder | Puzzlebilder (≥ 4, quadratisch, WebP ≤ 200 KB) |
+| `src/world/tree.ts`, `public/textures/tree/**` | Realismus | Baum, Kerzen (Vertrag `TreeHandle`), Schmuck, Lametta |
+| `public/puzzle/**` | Lead (M1) | Puzzlebilder (≥ 4, quadratisch, WebP ≤ 200 KB) + `bilder.json` `[{file,title}]` |
 | `src/life/**` | NPC/Leben | Klickziele im Raum, Katze, Schlitten-Vorbeiflug |
 | `src/audio/**`, `public/audio/**` | Audio | Engine (aus R1 kopiert), Ambiente, SFX, Musik |
 | `tests/tools/**` | Lead | GPU-Helfer, Kachel, Kaltstart, Sperre |
