@@ -33,8 +33,8 @@ Git-Zahlen: ab Tag `r2-m0` (Tag-Commit ausgenommen), auf dem Pfad `runde-2-minig
 
 | Kennzahl | Wert | Befehl (Repo-Wurzel) |
 |---|---:|---|
-| Commits | 305 | `git log --oneline r2-m0..HEAD -- runde-2-minigame \| wc -l` |
-| Commits mit Agent- und Modell-Trailer | 305/305 (100.0%) | `git log --format='%x1e%n%(trailers:key=Agent,key=Modell)' r2-m0..HEAD -- runde-2-minigame \| awk '/^\036$/{n++; a=m=0} /^Agent: .+/{a=1} /^Modell: .+/{m=1} a&&m{both++; a=m=0} END{if(n) printf "%d/%d (%.1f%%)\n", both,n,100*both/n; else print "0/0 (n/a)"}'` |
+| Commits | 308 | `git log --oneline r2-m0..HEAD -- runde-2-minigame \| wc -l` |
+| Commits mit Agent- und Modell-Trailer | 308/308 (100.0%) | `git log --format='%x1e%n%(trailers:key=Agent,key=Modell)' r2-m0..HEAD -- runde-2-minigame \| awk '/^\036$/{n++; a=m=0} /^Agent: .+/{a=1} /^Modell: .+/{m=1} a&&m{both++; a=m=0} END{if(n) printf "%d/%d (%.1f%%)\n", both,n,100*both/n; else print "0/0 (n/a)"}'` |
 | Verschiedene Agenten (Trailer Agent:, Name vor „/“) | 7 | `git log --format='%(trailers:key=Agent,valueonly)' r2-m0..HEAD -- runde-2-minigame \| sed 's\| */.*\|\|' \| grep -v '^$' \| sort -u \| wc -l` |
 
 | Kennzahl | Wert | Befehl (runde-2-minigame/) |
@@ -49,13 +49,13 @@ Git-Zahlen: ab Tag `r2-m0` (Tag-Commit ausgenommen), auf dem Pfad `runde-2-minig
 | Log-Einträge (04-audio.md) | 13 | `awk '/^### [0-9][0-9][0-9][a-z]? ·/{n++} END{print n+0}' ai-log/04-audio.md` |
 | Log-Einträge (05-uifx.md) | 26 | `awk '/^### [0-9][0-9][0-9][a-z]? ·/{n++} END{print n+0}' ai-log/05-uifx.md` |
 | Log-Einträge (06-qa.md) | 2 | `awk '/^### [0-9][0-9][0-9][a-z]? ·/{n++} END{print n+0}' ai-log/06-qa.md` |
-| Log-Einträge (07-media.md) | 7 | `awk '/^### [0-9][0-9][0-9][a-z]? ·/{n++} END{print n+0}' ai-log/07-media.md` |
+| Log-Einträge (07-media.md) | 8 | `awk '/^### [0-9][0-9][0-9][a-z]? ·/{n++} END{print n+0}' ai-log/07-media.md` |
 | Aktive Assets | 52 | `python3 -c 'import json; print(sum(json.loads(l).get("status") != "verworfen" for l in open("ai-log/assets.jsonl", encoding="utf-8") if l.strip()))'` |
 | Testsuiten | 17 | `find tests -maxdepth 1 -type f -name '*.mjs' \| wc -l` |
 | Suiten im Gesamtlauf tests/alle.sh (Build + Suiten + Werkzeuge) | 20 | `echo $(( 1 + $(find tests -maxdepth 1 -type f -name '*.mjs' \| wc -l) + $(grep -c '^run [a-z0-9-]* node tests/tools/' tests/alle.sh) ))` |
 | dist/ (Byte, apparente Größe) | 7175139 | `if [ -d dist ]; then du -sb dist \| cut -f1; else echo 'fehlt (npm run build)'; fi` |
 | TypeScript-Zeilen in src/ | 6685 | `find src -type f -name '*.ts' -print0 \| xargs -0 -r cat \| wc -l` |
-Stand: `a63fc5a`, 07.12.2026 19:20 CET.
+Stand: `8e03752`, 07.12.2026 19:21 CET.
 <!-- r2-zahlen:end -->
 
 **Verbrauch (HydraHive `usage_report`, Zeitraum „heute“, abgefragt am 2026-12-07 19:20 CET; enthält alle Projekt-Sessions des Tages, Rohdaten `_work/abgabe-r2/usage-1920.json`).**
