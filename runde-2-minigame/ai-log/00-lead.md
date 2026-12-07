@@ -13,3 +13,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
   - Graybox-Platzhalter (Raum, Päckchen, Übergang, Puzzle) vom Lead, damit World, UI/FX und Gameplay parallel auf lauffähigem Vertrag starten (R-Besitz: je Ordner ein Auftrag).
   - Tonemapping ACES statt R1-Neutral: Kerzenlicht-Stube, kein Blaue-Stunde-Problem; World darf per Messung wechseln (Meldung an Lead).
   - Plan wird dem Auftraggeber im Bericht vorgelegt; Umsetzung M1 startet parallel (Konzept am 07.12. 11:30–11:35 freigegeben).
+
+### 002 · 2026-12-07 11:49 CET · M1 gestartet: vier parallele Aufträge
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude Opus 5.5 (Agent selbst), ask_agent
+- **Prompt/Auftrag:** prompts/002-world-stube.md, 003-realismus-baum.md, 004-uifx-uebergang.md, 005-gameplay-puzzle.md (wörtlich)
+- **Ergebnis:** Worktrees _wt/r2-world-stube, r2-realismus-baum, r2-uifx-uebergang, r2-gameplay-puzzle auf a4e6a96; Besitz getrennt (world/** ohne tree.ts | world/tree.ts | transition+fx+ui | games/puzzle+common)
+- **Belege:** git worktree list; Commit a4e6a96 (Baum-Vertrag)
