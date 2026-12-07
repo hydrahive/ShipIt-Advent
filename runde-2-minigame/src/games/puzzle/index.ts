@@ -1,10 +1,12 @@
 import type { GameDef } from '../../core/types';
-import { distance, EMPTY, GOAL, isSolved, shuffle, slide } from './board';
+import { distance, EMPTY, GOAL, isSolved, shuffle, slide, STAGE_STEPS } from './board';
 import { celebration } from './celebration';
 import { fallbackCount, loadPictures, nextIndex, placeholder, rememberNext } from './pictures';
 import './puzzle.css';
 
 const hint = 'Tippe auf ein Teil neben der Lücke oder wische es hinein.';
+// Gelöste Puzzles seit dem Laden der Seite: Jede Sitzung beginnt mit Stufe 1 (wenige Mischzüge).
+let solvedThisVisit = 0;
 const time = (ms: number) => {
   const seconds = Math.floor(ms / 1000);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
@@ -66,12 +68,12 @@ export const puzzle: GameDef = {
       return button;
     });
     const lifecycle = new AbortController();
-    const manifestTimer = window.setTimeout(() => lifecycle.abort(), 700);
+    const manifestTimer = window.setTimeout(() => lifecycle.abort(), 4000);
     const manifest = loadPictures(lifecycle.signal).finally(() => clearTimeout(manifestTimer));
     let board: number[], moves = 0, start: number | null = null, elapsed = 0;
     let solved = false, disposed = false, previewing = false;
     let previewTimer = 0, cheerTimer = 0, resultTimer = 0;
-    let loading = true;
+    let loading = true, stage = 0;
     let pointer: { id: number; x: number; y: number; tile: number | null } | null = null;
 
     function updateClock() {
@@ -124,6 +126,7 @@ export const puzzle: GameDef = {
           again.hidden = false;
           boardEl.classList.add('pz-result');
         }, motionReduced() ? 0 : 2250);
+        solvedThisVisit++;
         api.win({ moves, ms: elapsed });
         updateBest();
         status.textContent = `Wunderbar gelöst! ${moves} ${moves === 1 ? 'Zug' : 'Züge'} in ${time(elapsed)}.`;
@@ -142,7 +145,7 @@ export const puzzle: GameDef = {
         image.src = picture.file;
         let timer = 0;
         const ready = await Promise.race([image.decode().then(() => true, () => false),
-          new Promise<boolean>(resolve => { timer = window.setTimeout(() => resolve(false), 850); })]);
+          new Promise<boolean>(resolve => { timer = window.setTimeout(() => resolve(false), 6000); })]);
         clearTimeout(timer);
         if (disposed) return;
         rememberNext('bilder', index);
@@ -158,6 +161,7 @@ export const puzzle: GameDef = {
       boardEl.classList.remove('pz-loading');
       caption.textContent = picture.title;
       count.textContent = `Bild ${index + 1} von ${total}`;
+      root.dataset.stage = String(stage + 1);
       dots.replaceChildren(...Array.from({ length: total }, (_, i) => {
         const dot = document.createElement('i');
         dot.classList.toggle('pz-current', i === index);
@@ -177,7 +181,8 @@ export const puzzle: GameDef = {
       boardEl.classList.remove('pz-finishing', 'pz-solved', 'pz-result');
       boardEl.classList.add('pz-loading');
       boardEl.style.removeProperty('--pz-picture');
-      board = shuffle();
+      stage = Math.min(solvedThisVisit, STAGE_STEPS.length - 1);
+      board = shuffle(Math.random, STAGE_STEPS[stage]);
       boardEl.classList.add('pz-resetting');
       render();
       boardEl.getBoundingClientRect();
