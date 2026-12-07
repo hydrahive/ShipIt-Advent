@@ -7,8 +7,7 @@ import { extname, resolve, sep } from 'node:path';
 import { assertPortFree } from './tools/port-guard.mjs';
 
 // Auch auf Pages stammen die sieben Dateien unverändert aus dem statischen Build.
-export async function inspectFiles() {
-  const dir = 'dist/audio/music';
+export async function inspectFiles(dir = 'dist/audio/music') {
   const files = ['stube', 'puzzle', 'memory', 'simon', 'fangen', 'stiefel', 'finale'].map(id => `${id}.mp3`);
   assert.deepEqual((await readdir(dir)).sort(), [...files].sort());
   const result = [];

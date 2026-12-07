@@ -78,3 +78,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/046-audio-soundtrack-lyria.md # Briefing 046b, Fangen-Gegenprobe
 - **Ergebnis:** Unverändertes main am Abzweig 3086b62 separat gebaut, ohne MP3 und ohne Audio-Änderungen. Auch die Gegenprobe erreichte die Navigation des zweiten Desktop-Tabs (fangen.mjs:148) nicht erfolgreich; äußeres Zeitlimit beendete Browser/Suite dort. Bekannter identischer 30-s-Timeout auf 94e8751 ebenso für Zeile 148 dokumentiert, aktuelles main mit Startfix grün.
 - **Belege:** _work/qa/r2-soundtrack/{basis-build.log,fangen-basis-3086b62.log,summary.txt}
+
+### 012 · 2026-12-07 19:04 CET · Nur lesender GPU-Tontest für die Testseite
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Playwright, Web Audio API
+- **Prompt/Auftrag:** Folgeauftrag zu bf1ac5b1: Pixel- und Tonprobe auf 127.0.0.1:18104
+- **Ergebnis:** SHIPIT_URL verwendet den laufenden Server ohne Start/Stop. Echte Titel- und Puzzle-Taps, Fade, Mute, Tiefpass, Screenshots und Synth-Vergleich; die Unterordner-Suite bleibt der Standard.
+- **Belege:** tests/audio.mjs; tests/audio-files.mjs
