@@ -325,3 +325,47 @@ Darstellungsfehler: Keine erkennbar. Texte sind lesbar, nichts ist abgeschnitten
 - Zu sehen ist eine winterlich-weihnachtliche 3D‑Szene in einem Zimmer: ein geschmückter Tannenbaum mit Kerzen, fünf Geschenke darunter (jeweils mit einem goldenen Stern), eine schlafende Katze auf dem Teppich, ein Fenster mit Schneelandschaft und Nikolaus‑Stiefel. Oben links ein Overlay „Frohen Nikolausabend! – Dein Nikolaus / Alle fünf Päckchen geschafft“. Unten rechts Buttons (Statistik, Lautsprecher). Schneeflocken bzw. Glitzerpartikel liegen über der ganzen Szene.
 
 - Darstellungsfehler: Keine gravierenden. Allenfalls Kleinigkeiten wie die Partikel, die auch „im Zimmer“ schweben (stilistischer Effekt) und der Stern auf der Baumspitze wirkt etwas überstrahlt/pixelig. Ansonsten wirkt die Darstellung stimmig.
+
+### 027 · 2026-12-07 17:17 CET · Spielhandbuch, Testübersicht und Vorschau-Metadaten
+- **Agent/Rolle:** schneekugel-engine / Doku
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt); Git, Vite, Playwright, Python, FFmpeg/ffprobe
+- **Prompt/Auftrag:** ai-log/prompts/037-doku-runde2.md; Basis 3d32c64
+- **Ergebnis:** README, Testübersicht, Paketbeschreibung, Open Graph/Twitter, Status und manuelle Prüfliste überarbeitet. Lokale Spielbarkeit und Vorschau geprüft; keine Veröffentlichung.
+- **Belege:** `_work/r2-docs-runde2/` im Workspace: `build.log`, `e2e.log`, `e2e-npm.log`, `puzzle.log`, `test-status.txt`, `media.log`, `links.log`, `pages-http.log` und `zahlen-vor-log.md`. Link-Check: `Geprüft: 59 relative Links ok, 0 tot, 1 extern (nicht abgerufen)`. In Runde 2 `npm run build`; `SHIPIT_PORT=18285 timeout 120 bash "$S" node tests/e2e.mjs` und dieselbe Sperre für `npm run test:e2e` sowie `node tests/puzzle.mjs` (alle Exit 0; E2E `star:true`, `errors:[]`; Puzzle-Touch über echtes Weltobjekt, sichtbarer Stern nach Schließen und Reload). `$S` ist der absolute Sperrenpfad im Haupt-Repo aus Briefing 037. `ls dist/ dist/puzzle/`, `grep -nE 'og:|twitter:|theme-color' dist/index.html`, `cmp public/puzzle/dorf.webp dist/puzzle/dorf.webp` und `.github/pages-assemble.sh` im lokalen Staging: HTML und Bild liefern im Pages-Unterpfad HTTP 200; absoluter Metadaten-Link ist erst nach Freigabe öffentlich nutzbar. Keine Prüfung von Social-Crawlern.
+
+**Zahlen aus Befehlen** (Rundenordner, sofern nicht anders angegeben):
+
+```sh
+# Repo-Wurzel
+bash scripts/r2-zahlen.sh
+python3 scripts/links-pruefen.py runde-2-minigame/README.md runde-2-minigame/tests/README.md runde-2-minigame/docs/STATUS.md runde-2-minigame/docs/PRUEFLISTE.md
+git tag --list 'r2-m*' --format='%(refname:short) %(*objectname:short) %(taggerdate:short) %(taggerdate:format:%H:%M)'
+git show -s --format='%h %ci %s' 7eb4c12 7010d8c 3d32c64
+# Rundenordner
+node -e 'const p=require("./package.json"); console.log(p.dependencies.three,p.devDependencies.vite)'
+du -sb dist
+find tests -maxdepth 1 -type f -name '*.mjs' | sort
+find tests -maxdepth 1 -type f -name '*.mjs' | wc -l
+grep -E '^run .*tests/tools/.*\.mjs' tests/alle.sh
+grep -cE '^  \{ id:' src/config/layout.ts
+grep -RnF "emit('room:tap'" src/life src/world
+grep -RlF "emit('room:tap'" src/life src/world | sort | wc -l
+node -p 'require("./public/puzzle/bilder.json").length'
+grep -nE 'acht Paare|openingNotes|score >= 3|RECORD_MIN|const STAR' src/games/{memory,simon,catch,boots}/index.ts
+grep -nE 'GOAL|% 3' src/games/puzzle/board.ts
+grep -nE 'idle > 8|lastInput - 8' src/world/{index,tree}.ts src/life/{cat,music-box,fairy-lights}.ts
+grep -nE '1818|1824' ai-log/04-audio.md; grep -n '1857' src/audio/scores/jingle-bells.ts
+find media -maxdepth 1 -type f -name '*.png' | wc -l
+ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 media/trailer.mp4
+node tests/tools/media-verify.mjs
+for t in teil1 teil2; do sed -n "/<!-- $t:start -->/,/<!-- $t:end -->/p" media/POST.md | sed '1d;$d' | wc -m; done
+ls -1 ai-log/[0-9]*.md
+# W: absoluter Workspace-Pfad; nur lesen (Messwerte der historischen Prüfstände)
+awk '$1!="build"{n++; ok+=($2==0)} END{print ok "/" n}' "$W/shipitgithub/_work/qa/r2-gesamt-2/summary.txt"
+grep -E '"calls"|"errors"' "$W/shipitgithub/_work/qa/r2-gesamt-2/kaltstart.log"
+grep -cE 'OK \|$' "$W/shipitgithub/_work/qa/r2-polish-final/matrix/matrix.md"
+grep -nE 'Feature-Freeze|18:00|23:59' docs/ZIEL.md
+TZ=Europe/Berlin date '+%Y-%m-%d %H:%M:%S %Z'
+```
+
+16 Suiten + zwei Toolsuiten = 18 Browser-Suiten, Build separat (19 Schritte im Lead-Lauf); 9 Raumzieltypen bestätigt durch Vergleich der neun emittierenden Dateien und der IDs in `ARCHITEKTUR.md`. Paketversionen Three.js 0.187.0 und Vite 8.4.0, `dist/` 1.639.853 Byte. Abgabe: 16 PNG-Dateien technisch geprüft, GPU-Herkunft protokolliert in 024–026; Trailer `40.000000` s mit Ton; Post 1033/823 Zeichen. K1: Rollenlogs vorhanden; Register per Python (`json.loads`, Format `[0-9a-f]{64}`, `hashlib.sha256(Path(...).read_bytes()).hexdigest()`, Vergleich mit den Credits-Zeilen) geprüft: 31 JSONL-Einträge, 29 aktiv, keine Abweichung und kein aktiver Eintrag fehlt in Credits. `AI_PROCESS.md` bleibt der dort als solcher beschriftete Skript-Snapshot (nicht im Besitz); für einen neuen Snapshot nach den parallelen Merges ist der Lead zuständig. K2: Abgabematerial und lokale Pages-Struktur geprüft; öffentliche Version weiterhin nicht freigegeben. Keine Downloads, Installation, Änderung an der Auftraggeber-Testseite, Push oder Merge.
