@@ -3,9 +3,11 @@ import * as THREE from 'three';
 import { PRESENTS, ROOM, WINDOW } from '../config/layout';
 import type { Ctx, World } from '../core/types';
 import { addContactShadows } from './art/contact-shadows';
-import { senderTag } from './art/gift-print';
 import { alignWainscot, bakeInteriorFinish } from './art/interior-finish';
+import { floorMaterial, rugMaterial } from './art/surfaces';
 import { createFireplace } from './fireplace';
+import { createRoomLights } from './lighting';
+import { addRoomDecor } from './room-decor';
 import { batchDetails, box, surface, timber } from './materials';
 import { createPresent } from './presents';
 import { createTree } from './tree';
@@ -15,41 +17,13 @@ export function createWorld(ctx: Ctx): World {
   const { scene } = ctx;
   const room = new THREE.Group(); room.name = 'stube'; scene.add(room);
   scene.background = new THREE.Color(0x140e0b);
-  const ambient = new THREE.HemisphereLight(0xbbc5e1, 0xa07659, 1.04);
-  room.add(ambient);
-  // Breites, warmes Raumlicht und begrenzte Schattenfrustum nur um Baum/Teppich.
-  const key = new THREE.DirectionalLight(0xffc28e, 2.45);
-  key.position.set(-2.2, 3.08, 1.45);
-  key.target.position.set(-.86, .28, -1.08);
-  key.castShadow = true;
-  Object.assign(key.shadow.camera, { left: -2.4, right: 2.4, top: 2.25, bottom: -2.25, near: .2, far: 7.5 });
-  key.shadow.camera.updateProjectionMatrix();
-  key.shadow.normalBias = .018;
-  key.shadow.bias = -.00023;
-  key.shadow.radius = 2.1;
-  room.add(key, key.target);
-  const applyLightQuality = () => {
-    const lowQuality = ctx.quality.level === 'low';
-    ambient.intensity = lowQuality ? .76 : 1.04;
-    const size = lowQuality ? 512 : 1024;
-    if (key.shadow.mapSize.x === size) return;
-    key.shadow.mapSize.set(size, size);
-    // Three legt das Schattenziel nur neu an, wenn noch keines existiert.
-    key.shadow.dispose();
-    key.shadow.map = null;
-    key.shadow.needsUpdate = true;
-  };
-  applyLightQuality();
-  ctx.events.on('quality:change', applyLightQuality);
+  createRoomLights(room, ctx);
 
-  const floorMat = new THREE.MeshStandardMaterial({
-    map: surface('eiche', true, 4, 2.5), bumpMap: surface('eiche-relief', false, 4, 2.5),
-    bumpScale: .018, roughness: .66, vertexColors: true,
-  });
+  const floorMat = floorMaterial();
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.width, ROOM.depth, 48, 40), floorMat);
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; room.add(floor);
   bakeInteriorFinish(floor, 'ground');
-  const rug = new THREE.Mesh(new THREE.PlaneGeometry(2.78, 1.59, 22, 13), new THREE.MeshStandardMaterial({ map: surface('wollteppich'), roughness: 1, vertexColors: true }));
+  const rug = new THREE.Mesh(new THREE.PlaneGeometry(2.78, 1.59, 22, 13), rugMaterial());
   rug.rotation.x = -Math.PI / 2; rug.position.set(-1.04, .003, -.92); rug.receiveShadow = true; room.add(rug);
 
   bakeInteriorFinish(rug, 'ground');
@@ -94,10 +68,10 @@ export function createWorld(ctx: Ctx): World {
   const tickWindow = createWindow(room, ctx);
   const tickFire = createFireplace(room, ctx);
   const tree = createTree(ctx); scene.add(tree.root);
-  const tag = senderTag();
-  const presents = PRESENTS.map(p => createPresent(p.id, p, tag));
+  const presents = PRESENTS.map(p => createPresent(p.id, p));
   for (const p of presents) scene.add(p.root);
   addContactShadows(room, presents);
+  const tickDecor = addRoomDecor(room, ctx);
   // Kurzer, einmaliger L4-Hinweis pro Ruhephase; Touch-Druck selbst steuert der Picker.
   let touch = navigator.maxTouchPoints > 0;
   let since = 0, now = 0;
@@ -111,5 +85,6 @@ export function createWorld(ctx: Ctx): World {
     tree.update(dt, t);
     tickFire(t, hint);
     tickWindow(t, hint);
+    tickDecor(dt, t);
   } };
 }

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { Ctx } from '../core/types';
+import { brickMaterial, fitBrickUv } from './art/surfaces';
 import { box, surface, timber } from './materials';
 
 /** Backstein und Kalkstein um eine tiefe Nische; nur das indirekte Glimmen ist ein echtes Licht. */
@@ -10,9 +11,7 @@ export function createFireplace(parent: THREE.Object3D, ctx: Ctx) {
   root.position.set(1.94, 0, -2.13);
   root.rotation.y = -.18;
   parent.add(root);
-  const brick = new THREE.MeshStandardMaterial({
-    map: surface('ziegel'), bumpMap: surface('ziegel-relief', false), bumpScale: .014, roughness: .93,
-  });
+  const brick = brickMaterial();
   const stone = new THREE.MeshStandardMaterial({
     color: 0xc9ac8c, bumpMap: surface('kalkputz-relief', false), bumpScale: .018, roughness: .83,
   });
@@ -22,13 +21,13 @@ export function createFireplace(parent: THREE.Object3D, ctx: Ctx) {
   const hearth = stone.clone();
   hearth.color.setHex(0x947957); hearth.roughness = .96;
   box(root, hearth, 1.35, .065, .82, 0, .0325, .15);
-  box(root, brick, .22, .72, .52, -.445, .4, 0, true);
-  box(root, brick, .22, .72, .52, .445, .4, 0, true);
+  fitBrickUv(box(root, brick, .22, .72, .52, -.445, .4, 0, true));
+  fitBrickUv(box(root, brick, .22, .72, .52, .445, .4, 0, true));
   box(root, soot, .69, .67, .065, 0, .39, -.22);
-  box(root, brick, 1.11, .26, .52, 0, .78, 0, true);
+  fitBrickUv(box(root, brick, 1.11, .26, .52, 0, .78, 0, true));
   box(root, stone, 1.20, .09, .59, 0, .93, .013);
   box(root, mantle, 1.35, .085, .67, 0, 1.00, .033, true);
-  box(root, brick, .85, 1.75, .35, 0, 1.87, -.095);
+  fitBrickUv(box(root, brick, .85, 1.75, .35, 0, 1.87, -.095));
   for (const sign of [-1, 1]) {
     box(root, stone, .105, .58, .060, sign * .406, .355, .279);
     box(root, stone, .135, .055, .087, sign * .406, .108, .291);
