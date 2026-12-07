@@ -27,3 +27,19 @@ GPU-Bildfolge (Echtzeit, Desktop 1280×720 + Handy 390×844): Schlitten vor dem 
 - `npm run build`, `bash tests/tools/mit-sperre.sh node tests/e2e.mjs` und `… node tests/puzzle.mjs` bleiben grün (0 Konsolenfehler!). Eigener Port `SHIPIT_PORT=182xx`, nie 18104.
 - Sichtbares nur mit GPU-Bild (`tests/tools/kaltstart.mjs` oder eigenes Skript mit `tests/tools/browser.mjs` gpu:true + `gpu-page.mjs`), Echtzeit.
 - Bericht: Branch + Hashes, je ID ✅/❌ mit Beleg, offene Punkte.
+
+## Nachtrag Lead 07.12. 12:55 (M2-Vergabe)
+- Basis jetzt main **b7e29ba** (Worktree `_wt/r2-npc-schlitten`). Port `SHIPIT_PORT=18252`.
+- **Besitz geändert:** `src/life/sleigh*.ts` (Stub `createSleigh(ctx, world)` liegt, wird aus `life/index.ts` gerufen). `life/index.ts` und `life/cat*.ts` NICHT ändern (Katze kommt parallel).
+- Fenster-Klickziel id `window` (priority 0, `enabled` nur im Zustand `room`), mit `hover` (leichtes Aufhellen o. ä., L4).
+
+## Pflicht (alle M2-Aufträge)
+- Skills `bereich-schneekugel` + `shipit-testlauf` laden. Lesen: `runde-2-minigame/docs/ARCHITEKTUR.md` (Vertrag, neu: „Raum-IDs“, `World.candles`, `GameApi.candle`), `ZIEL.md`, `src/core/types.ts`.
+- Worktree existiert schon (Branch angelegt, `node_modules`-Symlink liegt): dort `cd runde-2-minigame`, `git config core.hooksPath .githooks`. Nicht mergen, nicht pushen.
+- **Autonomie (Auftraggeber):** nichts herunterladen, nichts anfordern – alles selbst erzeugen (Code/SVG/Canvas/Synthese/generate_*).
+- Nur Dateien aus „Besitz“ ändern; Lead-Dateien (`src/core/**`, `src/config/**`, `types.ts`, `registry.ts`) nicht – Bedarf melden.
+- ≤ 20 min. **Nach jedem Schritt committen, Belege danach. Bei Zeitnot Teilstand committen und melden.**
+- Commit-Hook-Format; Trailer `Agent: <name> / <Rolle>`, `Modell: <exaktes Modell>`. Log per `scripts/ailog.sh entry runde-2-minigame <log> …` (Repo-Wurzel des Worktrees).
+- `npm run build`, `bash $S node tests/e2e.mjs` und `… node tests/puzzle.mjs` bleiben grün (0 Konsolenfehler). `S=/var/lib/hydrahive2/workspaces/projects/01a22ec0-a762-770c-9966-c6837da0ad0a/shipitgithub/runde-2-minigame/tests/tools/mit-sperre.sh`. Eigener Port `SHIPIT_PORT` aus deinem Briefing, nie 18104; Server nur per PID beenden.
+- Sichtbares nur mit GPU-Bild (`tests/tools/kaltstart.mjs <ordner> [spiel-id]` oder eigenes Skript mit `tests/tools/browser.mjs` gpu:true + `gpu-page.mjs`), Echtzeit. Bilder nach `../_work/qa/<thema>/`.
+- Bericht: Branch + Hashes, je ID ✅/❌ mit Beleg (Datei:Zeile, Befehl+Ausgabe, GPU-Bildpfad), offene Punkte.
