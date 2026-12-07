@@ -1,0 +1,25 @@
+{
+  "name": "nikolausabend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Nikolausabend – Heiligabend-Stube mit fünf Minigames (Ship It Adventure, Runde 2)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "test:e2e": "node tests/e2e.mjs",
+    "check:glsl": "node tests/tools/glsl-reserved.mjs",
+    "prebuild": "npm run check:glsl"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "playwright-core": "^1.65.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0"
+  }
+}

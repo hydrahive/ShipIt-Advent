@@ -1,0 +1,94 @@
+// Lead-Gerüst Runde 2: Renderer, Loop, Zustand, Picker, Kamera-Rig, Verdrahtung.
+// Inhalte kommen aus world/ (World), transition/ (UI/FX), games/ (Gameplay), life/ (Leben im Raum).
+import * as THREE from 'three';
+import { createAudio } from '../audio';
+import { FEATURES } from '../config/features';
+import { CAMERA_HOME } from '../config/layout';
+import { games } from '../games/registry';
+import { createProgress } from '../games/common/progress';
+import { createTransition } from '../transition';
+import { createWorld } from '../world';
+import { createEvents } from './events';
+import { createPicker } from './picker';
+import { createQuality } from './quality';
+import { createRig } from './rig';
+import { createState } from './state';
+import type { Ctx, GameId } from './types';
+
+export function startApp(parent: HTMLElement) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setSize(innerWidth, innerHeight);
+  parent.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(CAMERA_HOME.fov, innerWidth / innerHeight, 0.05, 200);
+  const events = createEvents();
+  const frames = new Set<(dt: number, t: number) => void>();
+  const onFrame = (fn: (dt: number, t: number) => void) => { frames.add(fn); return () => { frames.delete(fn); }; };
+  const home = { position: new THREE.Vector3(...CAMERA_HOME.position), target: new THREE.Vector3(...CAMERA_HOME.target), fov: CAMERA_HOME.fov };
+  let renderPass: ((dt: number) => void) | null = null;
+  const ctx: Ctx = {
+    renderer, scene, camera, canvas: renderer.domElement, events,
+    quality: createQuality(renderer, events),
+    audio: createAudio(),
+    picker: createPicker(renderer.domElement, camera, events),
+    rig: createRig(camera, home, fn => onFrame(fn)),
+    state: createState(events),
+    onFrame,
+    setRenderPass(fn) { renderPass = fn; },
+  };
+
+  const world = createWorld(ctx);
+  const progress = createProgress();
+  const transition = createTransition(ctx, world);
+  for (const present of world.presents) {
+    present.setStar(progress.done(present.id));
+    ctx.picker.register({
+      id: present.id, object: present.root, priority: 10,
+      enabled: () => ctx.state.current === 'room' && Boolean(games[present.id]) && FEATURES[present.id],
+      hover: on => present.setGlow(on ? 1 : 0),
+      tap: () => void openGame(present.id),
+    });
+  }
+
+  async function openGame(id: GameId) {
+    const def = games[id];
+    const present = world.presents.find(p => p.id === id);
+    if (!def || !present || ctx.state.current !== 'room') return;
+    unlockAudio();
+    events.emit('present:open', { id });
+    await transition.open(present, def, {
+      audio: ctx.audio,
+      win: result => { progress.record(id, result); present.setStar(true); events.emit('game:win', { id, result }); },
+      best: () => progress.best(id),
+      close: () => void closeGame(),
+    });
+  }
+  async function closeGame() { await transition.close(); }
+
+  let audioReady: Promise<void> | undefined;
+  function unlockAudio() { audioReady ??= ctx.audio.unlock().catch(() => { audioReady = undefined; }); }
+  parent.addEventListener('pointerdown', unlockAudio);
+  addEventListener('keydown', event => { if (event.code === 'Escape' && ctx.state.current === 'game') void closeGame(); });
+  addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+
+  ctx.state.go('room');
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime;
+    world.update(dt, t);
+    for (const fn of frames) fn(dt, t);
+    if (renderPass) renderPass(dt); else renderer.render(scene, camera);
+  });
+
+  // Test-/QA-Hooks (gpu-page.mjs erwartet __SHIPIT_TUNE__.renderer)
+  Object.assign(window, { __SHIPIT_TUNE__: { renderer, scene, camera }, __R2__: { ctx, world, open: openGame, close: closeGame, progress } });
+  return ctx;
+}

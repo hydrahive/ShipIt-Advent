@@ -1,0 +1,46 @@
+# Architektur Runde 2 „Nikolausabend“ (verbindlicher Vertrag, Lead)
+
+Typen: `src/core/types.ts` (nur der Lead ändert sie; Änderungsbedarf melden).
+
+## Ordner und Besitz (R-Besitz)
+| Pfad | Besitz | Inhalt |
+|---|---|---|
+| `src/core/**`, `src/main.ts`, `src/config/**`, `index.html`, `package*.json`, `vite.config.ts`, `src/games/registry.ts` | Lead | Renderer, Loop, Zustand, Picker, Kamera-Rig, Qualität, Layout, Flags |
+| `src/world/**`, `public/textures/**`, `public/models/**` | World | Stube, Baum, Kerzen, Fenster/Landschaft, Kamin, Päckchen (`world/presents.ts`) |
+| `src/transition/**`, `src/fx/**`, `src/ui/**` | UI/FX | Päckchen-Übergang, Panel, Blur/Bloom (Post-FX über `ctx.setRenderPass`), HUD, Stumm-Knopf, Titelkarte |
+| `src/games/<id>/**`, `src/games/common/**` | Gameplay | Spiele, Fortschritt (localStorage) |
+| `public/puzzle/**` | Realismus/Bilder | Puzzlebilder (≥ 4, quadratisch, WebP ≤ 200 KB) |
+| `src/life/**` | NPC/Leben | Klickziele im Raum, Katze, Schlitten-Vorbeiflug |
+| `src/audio/**`, `public/audio/**` | Audio | Engine (aus R1 kopiert), Ambiente, SFX, Musik |
+| `tests/tools/**` | Lead | GPU-Helfer, Kachel, Kaltstart, Sperre |
+| `tests/*.mjs` | QA | Suiten |
+
+## Zustände (`ctx.state`)
+`intro → room → opening → game → closing → room`. Nur `room` erlaubt Päckchen-Klicks. Esc/✕/Wisch nach unten im Panel → `close()`.
+
+## Ereignisse (`ctx.events`)
+`present:hover|open|opened|close|closed`, `game:win`, `room:tap {id}`, `quality:change`, `music:toggle`, `finale:start`, `state:change`.
+
+## Klickziele (`ctx.picker.register(Pickable)`)
+Raycast auf `object` (inkl. Kinder). `priority`: Päckchen 10, Raum 0 (L5). `hover(on)` wird bei Maus-Hover **und** Touch-Druck gerufen (T7).
+Ein Tap ist eine Bewegung ≤ 12 px zwischen pointerdown und pointerup.
+
+## Päckchen (`World.presents: PresentHandle[]`)
+Genau 5, IDs `puzzle, memory, simon, catch, boots`, Startpositionen in `config/layout.ts PRESENTS`.
+`lid` hat den Pivot an der Hinterkante (Rotation x < 0 öffnet), `bow` ist Kind von `lid`. `setGlow(0..1)`, `setStar(bool)`, `topCenter()`.
+
+## Kamera (`ctx.rig`)
+Fester Standpunkt `CAMERA_HOME`, Parallax ±0,18 m (Maus/Kippen). `focus(pose, ms)` blendet Parallax aus, `release(ms)` zurück.
+
+## Spiele (`GameDef`)
+`mount(el, api)` in ein DOM-Element (2D-Panel, scharf). `api.win(result)` einmal je Lösung, `api.best()`, `api.close()`.
+Jedes Spiel stellt für Tests `window.__R2_DEBUG__.solve()` bereit, solange es offen ist (wird bei `destroy` entfernt).
+Kein Spiel greift auf `three` oder die Szene zu. Größe: muss in 360×640 und 1280×720 ohne Scrollen passen (P4).
+
+## Render-Budget
+< 200 Draw Calls (T5), max. 3 echte Punktlichter für Kerzen + 1 Schatten werfendes Licht. Post-FX nur über `ctx.setRenderPass`.
+Materialien werden nicht zwischen Raum und Fensterlandschaft geteilt, wenn eine Seite sie verändert (R-Kein-Teilen).
+
+## Tests und Hooks
+`window.__SHIPIT_TUNE__ = { renderer, scene, camera }`, `window.__R2__ = { ctx, world, open(id), close(), progress }`.
+`?q=low|medium|high` erzwingt die Qualitätsstufe.

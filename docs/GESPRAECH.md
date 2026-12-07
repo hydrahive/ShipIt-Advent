@@ -421,3 +421,19 @@ In einzelne Punkte aufgeteilt (Stand in `runde-1-diorama/docs/STATUS.md`, Abschn
 
 ### A43 · Lead-Agent
 - Ordner `runde-2-minigame/` mit `scripts/neue-runde.sh` angelegt, Auftrag wörtlich samt Bild und sha256 in `docs/AUFTRAG.md` abgelegt (Lead #154). Noch keine Umsetzung, erst die Ideenauswahl.
+
+## N44 · 2026-12-07 11:30–11:35 CET · Auftraggeber (Konzept Runde 2, mehrere Nachrichten)
+Zeitraum laut Lead-Auftrag vom 07.12. 11:37 CET; die einzelnen Uhrzeiten liegen dem Lead nicht vor. Text wörtlich aus dem Auftrag übernommen, `[Nikolaus]` ist eine Ergänzung des Lead-Auftrags.
+> ich denke da an etwas ruhiges, eine szene an heiligabend, der weihnachtsbaum kerzen brennen und im fenster eine winterlandschaft. um den tannenbaum liegen einige kleine geschenke. jedes geschenk ist ein kleines minigame das sich öffnet wenn man es anklickt. z.b. ein mini schiebe puzzle und 3-4 single player ablenkspiele dazu, wirklich kleine dinge. wenn ich das päckchen anklicke geht das dazu passende spiel auf, in dem es aus dem päckchen rausgezoomt wird als würde ich es auspacken. das ganz natürlich, grafisch und technisch schön.
+
+> ja die spiele sind gut, im puzzle vielleicht wechselnde bilder und beim lösen eine kleine niedliche animation.
+
+> ja bitte 3d realitätsnah
+
+> ja bitte [Nikolaus] deutlich herausheben
+
+> bitte auf viel interaktion und leben im hauptbild achten
+
+### A44 · Lead-Agent (07.12. ab 11:37 CET)
+- Konzept „Nikolausabend“ in `runde-2-minigame/docs/ZIEL.md` festgeschrieben (Abnahme-IDs T, S, L, N, P, G, A, K); Plan, Rollen und Liste „Leben im Raum“ in `runde-2-minigame/docs/PLAN.md`.
+- M0: Werkzeuge aus R1 kopiert, Tag `r2-m0`; M1 (Stube, ein Päckchen mit Zoom, Schiebepuzzle) gestartet. Nachweis im Lead-Log R2.
