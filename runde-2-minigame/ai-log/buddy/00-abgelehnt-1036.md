@@ -1,7 +1,7 @@
 # Buddy-Auftrag (abgelehnt, keine ID) · 07.12.2026 11:36:16 CET
 
 - **Rolle:** Buddy (Ratatouille/Remy-Persona) – Session „till's Buddy“ `01a25004`, Auftraggeber-Seite
-- **Modell (laut Plattform, llm_calls dieser Session):** anthropic/claude-sonnet-5-5 (reasoning_effort high, 100 Aufrufe am 07.12.)
+- **Modell (laut Plattform, llm_calls dieser Session):** anthropic/claude-sonnet-5-5 (reasoning_effort high, 110 Aufrufe am 07.12.)
 - **Empfänger:** SHIP-IT-Projekt → Projekt-Agent (Lead) dieses Projekts
 - **Werkzeug-Status:** error
 - **Anlass:** Auftraggeber 11:35:50 CET: „1. ja die spiele sind gut, in dem puzzle villeicht wechselnde bilder und beim lösen eine k…“
