@@ -155,3 +155,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
   2. **Verblindeter A/B-Vergleich:** `tests/tools/ab-paar.py <vorher> <nachher> <ordner>` (Lauf 1 Nachher = A, Lauf 2 Nachher = B, Lauf 3 per sha256-Startwert), Vorher = Desktop-Bild des aktuellen main (neutral-shot.mjs), Nachher = Paketstand. gpt-5, 3 getrennte Läufe, Frage wörtlich: „Welches Bild ist realistischer, gemütlicher und bewohnter? Antworte nur mit ‚A‘ oder ‚B‘ und einem Satz.“ Nachher gewinnt ≥ 2/3.
   3. **Technik:** desktopCalls ≤ 200, handyFps ≥ 58 (Niedrig), errors [], build grün; nach Merge `tests/alle.sh` 19/19 (bei Rot: Revert des Merges).
   - Pakete A–D parallel, je ≤ 20 min, ≤ 2 Versuche; bisherige Stände (r2/realismus/a V1 67f3922, b 4260811, c 8c7f75e, d 236051c/2fcb5cd) werden zuerst nach R019 gemessen. Merge direkt bei bestandener Regel, danach Vorher-Bild = neuer main für das nächste Paket (Reihenfolge der Merges = Eingang). Doku-Dateien (README, STATUS, PRUEFLISTE, GESPRAECH, tests/README, index.html, package.json) gehören Auftrag 01b8bdf9 – nicht anfassen.
+
+### 020 · 2026-12-07 17:22 CET · Doku-Block (Auftraggeber 17:00, N47)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude Opus 5.5, git, python3, sqlite3 (Chatverlauf, nur lesen)
+- **Prompt/Auftrag:** Auftraggeber 17:00 „das repo istz noch nicht richtig ausgefüllt die readme und beschreibungen achte bitte darau“; prompts/037, 038
+- **Ergebnis:** GESPRAECH Nachtrag Rohfassung 07.12. (11:21, 11:56 „genau so“, 14:50 Kerzenspiel-Frage) + N47/A47 (742a577); scripts/links-pruefen.py. 037 (schneekugel-engine 4bc2b361) übernommen, Merge a4a2877: README R2, tests/README, og:/twitter, STATUS, PRUEFLISTE. 038 (schneekugel-endabnahme 8bd77bac): Rolle darf nicht committen, Patch _work/r2-docs-repo/doku-entwurf.patch vom Lead angewendet → 69b340f, Korrektur: 16:44 = Messung des HydraHive-Hauptagenten. Link-Prüfung ohne ai-log/prompts → 89148dd. Merge c2da400. Lehre: Abnahme-Rolle nie für Schreibaufträge.
+- **Belege:** python3 scripts/links-pruefen.py → 102 ok, 0 tot; npm run build Exit 0; changelog-zahlen.sh im CHANGELOG; docs/social-preview.png 1280×640 971014 B

@@ -33,17 +33,17 @@ Git-Zahlen: ab Tag `r2-m0` (Tag-Commit ausgenommen), auf dem Pfad `runde-2-minig
 
 | Kennzahl | Wert | Befehl (Repo-Wurzel) |
 |---|---:|---|
-| Commits | 194 | `git log --oneline r2-m0..HEAD -- runde-2-minigame \| wc -l` |
-| Commits mit Agent- und Modell-Trailer | 194/194 (100.0%) | `git log --format='%x1e%n%(trailers:key=Agent,key=Modell)' r2-m0..HEAD -- runde-2-minigame \| awk '/^\036$/{n++; a=m=0} /^Agent: .+/{a=1} /^Modell: .+/{m=1} a&&m{both++; a=m=0} END{if(n) printf "%d/%d (%.1f%%)\n", both,n,100*both/n; else print "0/0 (n/a)"}'` |
+| Commits | 215 | `git log --oneline r2-m0..HEAD -- runde-2-minigame \| wc -l` |
+| Commits mit Agent- und Modell-Trailer | 215/215 (100.0%) | `git log --format='%x1e%n%(trailers:key=Agent,key=Modell)' r2-m0..HEAD -- runde-2-minigame \| awk '/^\036$/{n++; a=m=0} /^Agent: .+/{a=1} /^Modell: .+/{m=1} a&&m{both++; a=m=0} END{if(n) printf "%d/%d (%.1f%%)\n", both,n,100*both/n; else print "0/0 (n/a)"}'` |
 
 | Kennzahl | Wert | Befehl (runde-2-minigame/) |
 |---|---:|---|
-| Briefings | 32 | `find ai-log/prompts -maxdepth 1 -type f -name '*.md' \| wc -l` |
+| Briefings | 42 | `find ai-log/prompts -maxdepth 1 -type f -name '*.md' \| wc -l` |
 | Lead-Log (unnummerierte Zusatzabschnitte) | 1 | `awk '/^## /{n++} END{print n+0}' ai-log/00-lead.md` |
-| Log-Einträge (00-lead.md) | 15 | `awk '/^### [0-9][0-9][0-9][a-z]? ·/{n++} END{print n+0}' ai-log/00-lead.md` |
+| Log-Einträge (00-lead.md) | 20 | `awk '/^### [0-9][0-9][0-9][a-z]? ·/{n++} END{print n+0}' ai-log/00-lead.md` |
 | Log-Einträge (01-world.md) | 18 | `awk '/^### [0-9][0-9][0-9][a-z]? ·/{n++} END{print n+0}' ai-log/01-world.md` |
 | Log-Einträge (01b-realismus.md) | 25 | `awk '/^### [0-9][0-9][0-9][a-z]? ·/{n++} END{print n+0}' ai-log/01b-realismus.md` |
-| Log-Einträge (02-gameplay.md) | 26 | `awk '/^### [0-9][0-9][0-9][a-z]? ·/{n++} END{print n+0}' ai-log/02-gameplay.md` |
+| Log-Einträge (02-gameplay.md) | 27 | `awk '/^### [0-9][0-9][0-9][a-z]? ·/{n++} END{print n+0}' ai-log/02-gameplay.md` |
 | Log-Einträge (03-npc.md) | 15 | `awk '/^### [0-9][0-9][0-9][a-z]? ·/{n++} END{print n+0}' ai-log/03-npc.md` |
 | Log-Einträge (04-audio.md) | 4 | `awk '/^### [0-9][0-9][0-9][a-z]? ·/{n++} END{print n+0}' ai-log/04-audio.md` |
 | Log-Einträge (05-uifx.md) | 14 | `awk '/^### [0-9][0-9][0-9][a-z]? ·/{n++} END{print n+0}' ai-log/05-uifx.md` |
@@ -51,9 +51,9 @@ Git-Zahlen: ab Tag `r2-m0` (Tag-Commit ausgenommen), auf dem Pfad `runde-2-minig
 | Log-Einträge (07-media.md) | 0 | `awk '/^### [0-9][0-9][0-9][a-z]? ·/{n++} END{print n+0}' ai-log/07-media.md` |
 | Aktive Assets | 29 | `python3 -c 'import json; print(sum(json.loads(l).get("status") != "verworfen" for l in open("ai-log/assets.jsonl", encoding="utf-8") if l.strip()))'` |
 | Testsuiten | 16 | `find tests -maxdepth 1 -type f -name '*.mjs' \| wc -l` |
-| dist/ (Byte, apparente Größe) | 1638552 | `if [ -d dist ]; then du -sb dist \| cut -f1; else echo 'fehlt (npm run build)'; fi` |
-| TypeScript-Zeilen in src/ | 5969 | `find src -type f -name '*.ts' -print0 \| xargs -0 -r cat \| wc -l` |
-Stand: `1a7d55c`, 07.12.2026 16:03 CET.
+| dist/ (Byte, apparente Größe) | 1639853 | `if [ -d dist ]; then du -sb dist \| cut -f1; else echo 'fehlt (npm run build)'; fi` |
+| TypeScript-Zeilen in src/ | 6006 | `find src -type f -name '*.ts' -print0 \| xargs -0 -r cat \| wc -l` |
+Stand: `c2da400`, 07.12.2026 17:22 CET.
 <!-- r2-zahlen:end -->
 
 **Verbrauch (HydraHive `usage_report`, Zeitraum „heute“, abgefragt am 07.12.2026 15:22 CET; enthält alle Projekt-Sessions des Tages, Rohdaten `_work/abgabe-r2/usage-1522.json`).**
