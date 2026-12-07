@@ -91,3 +91,9 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/012-gameplay-simon.md
 - **Ergebnis:** Typecheck und Build grün. SwiftShader Touch: Ergebnis und persistenter Bestwert 3, 10 synchrone 450-ms-Blitze an Baumkerzen 0–3, ein Sieg, Stern, Nochmal, kein Scrollen und keine Konsolenfehler. E2E 1521 ms und Puzzle 200/200 grün. GPU RTX 5060 Ti/Vulkan, Kachel-Maxima 26,1/31,6 und 1,2/20,0 (Messung/Grenze). Desktop-Einzelbewertung 9/10 und 9/10: „klar und übersichtlich, kaum Ablenkung“; Handy 9/10 und 10/10: „klar, gut lesbar“ und „vollständig, eindeutiger Fokus“. Die grüne Kerze ist je Bild eindeutig hervorgehoben.
 - **Belege:** _work/qa/r2-gameplay-simon/{build.log,simon.log,e2e.log,puzzle.log,gpu.log,kaltstart.log,desktop-kerze-leuchtet.png,handy-kerze-leuchtet.png}
+### 007 · 2026-12-07 13:11 CET · Fangspiel: Nikolaus auf dem Dach und Abnahme
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt); openai/gpt-5 (Einzelbewertung)
+- **Prompt/Auftrag:** prompts/015-gameplay-fangen.md (main 32db3c3)
+- **Ergebnis:** Canvas-Illustration und Spielphysik ohne Fremd-Assets; CC0-Recherche ergab keinen passenden 2D-Treffer. Echter Finger-Drag: Sack 220→374, 1 Geschenk, 3 Leben; Maus 88→352, Debug-Ende: Bestwert 6 nach Neuladen, 1 Fortschrittseintrag, Nochmal und Cleanup, 0 Konsolenfehler. Bei 360×640 und 1280×720 kein Überlauf. RTX 5060 Ti/Vulkan, zwei Einzelbewertungen 10/10: Nikolaus, fallendes Päckchen und Sack klar zu sehen, nichts abgeschnitten. Kaltstart/Rückkehr: Kachel-Maxima Desktop 25,8/31,1, Handy 1,6/20. Build, E2E und Puzzle grün.
+- **Belege:** src/games/catch/{index.ts,art.ts,style.css}; tests/fangen.mjs; _work/qa/r2-gameplay-fangen/{logic.log,abnahme.log,desktop-fangen.png,handy-fangen.png,kaltstart.log}
