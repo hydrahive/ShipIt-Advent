@@ -1,5 +1,6 @@
 // Soundtrack und A1–A3 unter der gemeinsamen Testsperre prüfen (dist/ vorher bauen).
 // SHIPIT_PORT=18252 node tests/audio.mjs [--gpu <Belegordner>]
+// SHIPIT_URL=http://127.0.0.1:18104/ node tests/audio.mjs --gpu <Belegordner> (nur lesend)
 import assert from 'node:assert/strict';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -11,8 +12,15 @@ import { inspectFiles, serveNestedDist } from './audio-files.mjs';
 const gpu = process.argv[2] === '--gpu';
 const out = process.argv[3];
 if (gpu) { assert(out, 'GPU-Belegordner fehlt'); await mkdir(out, { recursive: true }); }
-const files = await inspectFiles();
-const srv = await serveNestedDist();
+const live = Boolean(process.env.SHIPIT_URL);
+const target = live ? new URL(process.env.SHIPIT_URL) : undefined;
+if (live) {
+  assert(gpu, 'Die laufende Testseite wird nur mit --gpu geprüft.');
+  assert.equal(target.href, 'http://127.0.0.1:18104/', 'Nur die lokale Testseite als Fremdserver zulässig.');
+}
+// Für die Zuordnung der Audiopuffer im Browser: Laufzeit-Referenz der unveränderten Assets.
+const files = await inspectFiles(live ? 'public/audio/music' : undefined);
+const srv = target ? { url: target.href, prefix: target.pathname } : await serveNestedDist();
 const options = { viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true };
 const mp3 = /^.*\/audio\/music\/[^/]+\.mp3$/;
 const snap = page => page.evaluate(() => window.__audioProbe.snapshot());
@@ -133,15 +141,32 @@ async function installProbe(page) {
   }, files);
 }
 
+function assertNetwork(net, label, strict = true) {
+  console.log(`${label}: MP3-Antworten=${JSON.stringify(net.responses)}; HTTP-Fehler=${net.bad.length}, ` +
+    `fehlgeschlagen=${net.failed.length}, Konsolenfehler=${net.errors.length}, Seitenfehler=${net.uncaught.length}`);
+  assert.deepEqual(net.bad, []);
+  assert.deepEqual(net.failed, []);
+  assert.deepEqual(net.uncaught, []);
+  if (strict) assert.deepEqual(net.errors, []);
+}
+
 let browser;
 try {
   browser = await launch({ gpu });
+  await checkFilePlayback();
+  if (live) await checkFallback('synth');
+  else if (!gpu) for (const kind of ['404', 'Decode', 'synth']) await checkFallback(kind);
+} finally {
+  try { await browser?.close(); } finally { await srv.stop?.(); }
+}
+
+async function checkFilePlayback() {
   const page = await browser.newPage(options);
   const net = watchNetwork(page);
   if (gpu) await watchGpuPage(page);
   await installProbe(page);
   const shot = name => gpu ? page.screenshot({ path: join(out, `${name}.png`) }) : Promise.resolve();
-  await page.goto(srv.url + '?q=low');
+  await page.goto(srv.url + (live ? '?q=low&titel=1' : '?q=low'));
   await page.waitForFunction(() => window.__SHIPIT_TUNE__?.renderer.info.render.calls > 0);
   if (gpu) {
     await waitForGpuPage(page);
@@ -165,14 +190,19 @@ try {
   };
   const before = await snap(page);
   assert.deepEqual(before, { contexts: 0, rms: 0, state: 'none' });
-  console.log(`A1 vor Klick: Context=${before.contexts}, RMS=${fmt(before.rms)}`);
   assert.deepEqual(net.requests, []);
-  await shot('01-stube');
-  await toggle.tap();
-  assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
-  assert.equal((await snap(page)).contexts, 0);
-  console.log('A1 erster Tap auf Stumm: Context=0, RMS=0.00000');
-  await toggle.tap();
+  console.log(`A1 vor Tap: MP3-Anfragen=${net.requests.length}, Context=${before.contexts}, RMS=${fmt(before.rms)}`);
+  if (live) {
+    await page.getByRole('button', { name: /Tippen zum Starten/ }).tap();
+    await page.locator('.r2-title').waitFor({ state: 'detached' });
+  } else {
+    await shot('01-stube');
+    await toggle.tap();
+    assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
+    assert.equal((await snap(page)).contexts, 0);
+    console.log('A1 erster Tap auf Stumm: Context=0, RMS=0.00000');
+    await toggle.tap();
+  }
   await page.waitForFunction(() => window.__R2_AUDIO__?.loaded.length === 7);
   assert.deepEqual((await debug(page)).loaded, expected);
   assert.deepEqual(net.requests, expected.map(file => `${srv.prefix}audio/music/${file}`));
@@ -183,6 +213,11 @@ try {
   console.log(`A1/A2 nach Tap: Context=1/running, RMS max=${fmt(max(room, 'rms'))}, Musik=${fmt(max(room, 'roomMusic'))}, Feuer=${fmt(max(room, 'fire'))}`);
   assert.deepEqual(await debug(page), { loaded: expected, failed: [], active: 'livingroom', fallback: false });
   assert.ok(room.some(x => x.layers['stube.mp3']?.rms > .001 && x.layers['stube.mp3'].filtered));
+  if (live) {
+    assert.equal(await toggle.isVisible(), true);
+    assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+    await shot('01-stube');
+  }
   const gift = await page.evaluate(() => {
     const { world, ctx } = window.__R2__;
     const p = world.presents.find(p => p.id === 'puzzle').root.getWorldPosition(ctx.camera.position.clone());
@@ -245,14 +280,16 @@ try {
   assert.ok(silent < .00001);
   assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
   console.log(`A1 Stumm über offenem Panel: RMS max=${fmt(silent)}`);
-  await shot('03-panel-stumm');
+  if (!live) await shot('03-panel-stumm');
   await toggle.tap();
   await sleep(250);
   assert.ok(max(await samples(6), 'rms') > .001);
-  await page.evaluate(() => window.__R2_DEBUG__.solve());
-  const won = max(await samples(12), 'sfx');
-  assert.ok(won > .001);
-  console.log(`A2 echter Puzzle-Sieg: SFX-RMS max=${fmt(won)}`);
+  if (!live) {
+    await page.evaluate(() => window.__R2_DEBUG__.solve());
+    const won = max(await samples(12), 'sfx');
+    assert.ok(won > .001);
+    console.log(`A2 echter Puzzle-Sieg: SFX-RMS max=${fmt(won)}`);
+  }
   const closing = await fade('puzzle.mp3', 'stube.mp3', () => page.getByRole('button', { name: 'Schließen', exact: true }).tap());
   await page.waitForFunction(() => window.__R2__.ctx.state.current === 'room');
   await sleep(180);
@@ -260,6 +297,12 @@ try {
   assert.equal(returned[0].cutoff, 19000);
   assert.ok(band(returned) > band(panel) + 15);
   console.log(`A3 nach Schließen: ${returned[0].cutoff} Hz; Hochband ${band(returned).toFixed(1)} dB`);
+  if (live) {
+    assert.equal((await debug(page)).active, 'livingroom');
+    assert.ok(returned.some(s => s.layers['stube.mp3']?.rms > .001));
+    assert.equal(await toggle.isVisible(), true);
+    await waitForGpuPage(page);
+  }
   await shot('04-rueckkehr');
   if (gpu) {
     const curves = [opening, closing].map(({ trace, start, from, to }) => ({ from, to,
@@ -269,6 +312,12 @@ try {
     await writeFile(join(out, 'rms-verlauf.json'), JSON.stringify(curves, null, 2));
     await writeFile(join(out, 'pegelkurve.svg'), curveSvg(curves));
     console.log(`GPU-Tonprobe: ${join(out, 'rms-verlauf.json')} und ${join(out, 'pegelkurve.svg')}`);
+  }
+  if (live) {
+    assert.deepEqual(net.responses, expected.map(file => ({ path: `${srv.prefix}audio/music/${file}`, status: 200 })));
+    assertNetwork(net, 'Testseite Datei-Modus');
+    await page.close();
+    return;
   }
   for (const [id, track, file, level] of [['memory', 'workshop', 'memory.mp3', .30],
     ['simon', 'chapel', 'simon.mp3', .105], ['catch', 'sleigh', 'fangen.mp3', .30],
@@ -323,26 +372,34 @@ try {
   assert.deepEqual(net.uncaught, []);
   if (!gpu) assert.deepEqual(net.errors, []);
   await page.close();
-  if (!gpu) for (const kind of ['404', 'Decode', 'synth']) await checkFallback(kind);
-} finally {
-  try { await browser?.close(); } finally { await srv.stop(); }
 }
 
 async function checkFallback(kind) {
   const page = await browser.newPage(options);
   try {
     const net = watchNetwork(page);
+    if (live) await watchGpuPage(page);
     await installProbe(page);
     if (kind === '404') await page.route(mp3, route => route.fulfill({ status: 404, body: 'Fehlt (Test)' }));
     if (kind === 'Decode') await page.route(mp3, route => route.fulfill({ status: 200, contentType: 'audio/mpeg', body: 'Ungültige MP3 (Test)' }));
     await page.goto(`${srv.url}?q=low&titel=1${kind === 'synth' ? '&musik=synth' : ''}`);
     await drawing(page);
+    if (live) await waitForGpuPage(page);
     assert.deepEqual(net.requests, []);
     assert.equal((await snap(page)).rms, 0);
     await page.getByRole('button', { name: /Tippen zum Starten/ }).tap();
     if (kind !== 'synth') await page.waitForFunction(() => window.__R2_AUDIO__?.failed.length === 7);
     await page.waitForFunction(() => window.__audioProbe.snapshot().roomMusic > .001);
     assert.deepEqual(await debug(page), { loaded: [], failed: kind === 'synth' ? [] : expected, active: 'livingroom', fallback: true });
+    if (live) {
+      await page.locator('.r2-title').waitFor({ state: 'detached' });
+      const stube = Math.max(...await Promise.all([0, 100, 200].map(async ms => { await sleep(ms); return (await snap(page)).roomMusic; })));
+      assert(stube > .001);
+      assert.deepEqual(net.requests, []);
+      console.log(`Testseite Synth: 0 MP3-Anfragen vor/nach Titel-Tap, RMS Stube=${fmt(stube)}`);
+      assertNetwork(net, 'Testseite Synth-Modus');
+      return;
+    }
     const roomPeak = (await snap(page)).roomMusic;
     await page.evaluate(() => { void window.__R2__.open('puzzle'); });
     await state(page, 'game');

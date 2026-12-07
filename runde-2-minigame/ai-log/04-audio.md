@@ -78,3 +78,17 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/046-audio-soundtrack-lyria.md # Briefing 046b, Fangen-Gegenprobe
 - **Ergebnis:** Unverändertes main am Abzweig 3086b62 separat gebaut, ohne MP3 und ohne Audio-Änderungen. Auch die Gegenprobe erreichte die Navigation des zweiten Desktop-Tabs (fangen.mjs:148) nicht erfolgreich; äußeres Zeitlimit beendete Browser/Suite dort. Bekannter identischer 30-s-Timeout auf 94e8751 ebenso für Zeile 148 dokumentiert, aktuelles main mit Startfix grün.
 - **Belege:** _work/qa/r2-soundtrack/{basis-build.log,fangen-basis-3086b62.log,summary.txt}
+
+### 012 · 2026-12-07 19:04 CET · Nur lesender GPU-Tontest für die Testseite
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Playwright, Web Audio API
+- **Prompt/Auftrag:** Folgeauftrag zu bf1ac5b1: Pixel- und Tonprobe auf 127.0.0.1:18104
+- **Ergebnis:** SHIPIT_URL verwendet den laufenden Server ohne Start/Stop. Echte Titel- und Puzzle-Taps, Fade, Mute, Tiefpass, Screenshots und Synth-Vergleich; die Unterordner-Suite bleibt der Standard.
+- **Belege:** tests/audio.mjs; tests/audio-files.mjs
+
+### 013 · 2026-12-07 19:13 CET · Echte Testseite: GPU-Abnahme für Ton und Pixel
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Playwright, Chromium Vulkan, openai/gpt-5 (Sichtprüfung)
+- **Prompt/Auftrag:** Folgeauftrag zu bf1ac5b1: GPU-Test 18104, nur lesend
+- **Ergebnis:** Auf der laufenden Testseite: vor Tap 0 MP3/RMS 0, sieben HTTP 200, Stubenmusik RMS 0,01644; Fade auf/zu 1214/1226 ms, Panel-Stumm RMS 0, Tiefpass 19000→500→19000 Hz, Hochband im Panel −32,2 dB. Synth-RMS 0,01004 ohne MP3. In beiden Modi 0 HTTP-/Konsolen-/Seitenfehler. Stuben-Rückkehr Kachel-Maxima 6,7/255 gesamt und 0,2/255 am Lautsprecher; GPU-Sichtprüfung beider Bilder 5/5 ohne Fehlerbild. Server-PID blieb 3070034.
+- **Belege:** _work/qa/r2-soundtrack-18104/{lauf.log,01-stube.png,02-panel.png,04-rueckkehr.png,kachel.log,sichtpruefung.md,rms-verlauf.json,pegelkurve.svg}
