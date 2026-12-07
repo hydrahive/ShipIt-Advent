@@ -36,3 +36,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/021-uifx-titel.md
 - **Ergebnis:** 44-px-Schalter links neben Audio, Auswahlmenü mit drei deutschen Stufen, Speicherung und URL-Priorität; im Spiel ausgeblendet. Nutzt bestehende Qualitätsprofile, Partikel und Post-FX.
 - **Belege:** src/ui/quality-control.{ts,css}; GPU-Belege folgen.
+
+### 006 · 2026-12-07 14:21 CET · GPU-Abnahme vorbereitet
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/021-uifx-titel.md
+- **Ergebnis:** Echtzeitprüfung von Auto-Wahl, Grafikstufen, Karten, echtem Finale nach letztem Spiel und Bilddifferenzen.
+- **Belege:** tests/quality.mjs; Lauf folgt unter Browser-Sperre auf Port 18261.
