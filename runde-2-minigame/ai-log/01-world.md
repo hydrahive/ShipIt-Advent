@@ -129,3 +129,10 @@ Wörtliche Begründungen (jeweils Lauf 1):
 - **Prompt/Auftrag:** prompts/029-world-feinschliff.md, P-E wörtlich aus 020, pro Format drei Aufrufe
 - **Ergebnis:** Baseline Handy 8/7/8, Desktop 8/8/8; V1 Handy keine Einzelnote (6/10 + 9/10), 7, 7; Desktop 8/8/7. Zusatzfrage V1 bestätigt Kontaktschatten und nicht überstrahlten Sockel. V2 nur gebaut; Sperre/Zeitfenster lassen Abnahme und Logiksuiten offen.
 - **Belege:** shipitgithub/_work/qa/r2-world-fein/{baseline,v1}/{handy-bewertung.png,desktop-bewertung.png,bewertung.txt,messtest.log,kaltstart.log}. Baseline/V1 Calls Desktop 183/184, Handy 139/140; je 60 FPS und Kaltstart 0.
+
+### 017 · 2026-12-07 15:49 CET · Vorab-Regel für den GPU-Folgeauftrag 029, Versuch 2
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Playwright Vulkan; analyze_image openai/gpt-5
+- **Prompt/Auftrag:** 029-world-feinschliff.md; P-E unverändert aus 020-world-handylook.md
+- **Ergebnis:** Vor der Messung festgelegt: Ein Lauf ohne EINE Gesamtnote „Note: X“ wird genau einmal wiederholt; die Wiederholung zählt, das Original wird wörtlich mitprotokolliert. Ist auch die Wiederholung ungültig, fehlt eine gültige Dreierserie. V1 bleibt wegen der zwei Handy-Noten 7 abgelehnt; kein Versuch 3.
+- **Belege:** V2 ed3305e. Handy 390×844 low / Desktop 1280×720 high, nach Schlittenflug, Titel aus, je 3 P-E. Beide Mediane ≥ 8 und ≥ Baseline (8/8); Handy Muster-nein ≥ 2/3; Kaltstart 0; Desktop ≤ 200 Calls (T5 strikt < 200); Handy ≥ 30 GPU-FPS. Danach e2e + Puzzle. SHIPIT_LOCK_WAIT=2400, Bewertungsscreenshots geteilt, Kaltstart/FPS exklusiv, Logiksuiten nach Standard exklusiv.
