@@ -64,3 +64,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/022-npc-spieluhr.md
 - **Ergebnis:** Echte Taps in Desktop- und Handy-Ansicht. Prüft Deckel, Figur, Kurbel, Melodie und Tonquellen, Stop/Ende, Lichtfolge/Schaltton, Fenster-Tap und Päckchen. Optional GPU-Aufnahmen.
 - **Belege:** tests/raum-leben2.mjs; Messung folgt.
+
+### 010 · 2026-12-07 14:20 CET · Musiktakt unabhängig von der Bildrate
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/022-npc-spieluhr.md
+- **Ergebnis:** SwiftShader-Desktop zeigte nur sechs Schläge in 4 s: begrenztes Animations-dt verlangsamte die Melodie. Noten nun nach Echtzeit; bei Aussetzern keine nachgeholten Mehrfachschläge.
+- **Belege:** src/life/music-box.ts; erneuter Browserlauf folgt.

@@ -15,7 +15,7 @@ export function createMusicBox(ctx: Ctx, _world: World): void {
   const { root, hit, lid, crank, figure, brass } = musicBoxModel();
   ctx.scene.add(root);
   const inRoom = () => ctx.state.current === 'room';
-  let playing = false, hover = false, age = 0, note = 0, openness = 0;
+  let playing = false, hover = false, startedAt = 0, note = 0, openness = 0;
   let lastInput = 0, now = 0, touch = matchMedia('(pointer: coarse)').matches;
   ctx.canvas.addEventListener('pointerdown', e => { lastInput = now; touch = e.pointerType === 'touch'; });
   ctx.events.on('state:change', ({ to }) => {
@@ -27,19 +27,26 @@ export function createMusicBox(ctx: Ctx, _world: World): void {
     hover: on => { hover = on; },
     tap: () => {
       playing = !playing;
-      if (playing) { age = 0; note = 0; }
+      if (playing) { startedAt = now; note = 0; }
       ctx.events.emit('room:tap', { id: 'musicbox' });
     },
   });
   ctx.onFrame((dt, t) => {
     now = t;
     if (playing) {
-      age += dt;
-      while (note < NOTES.length && age >= .055 + NOTES[note][0] * BEAT) {
-        const [, midi, accent = 1] = NOTES[note++];
-        ctx.audio.sfx('bell', { pitch: 440 * 2 ** ((midi - 69) / 12) / 665, volume: .52 * accent });
-      }
+      // Verwende Echtzeit statt des begrenzten Animations-dt, auch auf langsamen Geräten.
+      const age = t - startedAt;
       if (age >= DURATION) playing = false;
+      else {
+        let due = note;
+        while (due < NOTES.length && age >= .055 + NOTES[due][0] * BEAT) due++;
+        if (due > note) {
+          // Bei einem Frame-Aussetzer alte Glockenschläge nicht gleichzeitig nachholen.
+          const [, midi, accent = 1] = NOTES[due - 1];
+          ctx.audio.sfx('bell', { pitch: 440 * 2 ** ((midi - 69) / 12) / 665, volume: .52 * accent });
+          note = due;
+        }
+      }
     }
     openness = MathUtils.clamp(openness + dt * (playing ? 2.8 : -2.4), 0, 1);
     lid.rotation.x = -1.93 * MathUtils.smoothstep(openness, 0, 1);
