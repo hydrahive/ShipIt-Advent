@@ -1,6 +1,6 @@
 # KI-Log: UI/FX (Runde 2)
 
-Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+Format und Regeln: `ai-log/README.md`.
 
 ### 001 · 2026-12-07 11:51 CET · Post-FX für Auspacken
 - **Agent/Rolle:** schneekugel-fx / UI-FX

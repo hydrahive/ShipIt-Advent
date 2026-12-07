@@ -304,6 +304,13 @@ Anhang: `runde-1-diorama/docs/wettbewerb-aufgabe1.png` (Infografik „Ship It Ad
 ### A31 · Lead-Agent
 - Touch-Steuerung (C3) war als COULD geplant und ist nicht gebaut (`touch: false`). Auftrag 070 an engine: virtueller Stick, Wisch-Umschauen, Aktionsknöpfe, automatische Erkennung, Gerätetest (Lead #118).
 
+## N32 · 2026-12-01 21:28 CET · Auftraggeber (nachgetragen am 07.12.2026, fehlte bisher)
+Wortlaut aus dem Chatverlauf des Projekts (Zeitstempel der Plattform 21:28:47 CET), bisher nur im Lead-Log Runde 1 #119 zitiert:
+> die aktuelle version kann eigentlich öffentlich geschaltet werden die ist schon gut, die 2 3 macken schaffen wir noch
+
+### A32 · Lead-Agent
+- Kandidaten-Flags auf main vorbereitet und zwei Testerwartungen angepasst (`runde-1-diorama/ai-log/00-lead.md` #119).
+
 ## N33 · 2026-12-02 ~01:10 CET · Auftraggeber
 > also wenn ich die seite starte ist die landschafft ausserhalb des fensters fehlerhaft, es fehlen texturen und das gleiche beim tannanbaum ich glaube da fehlt der stamm, da kann man durchschauen und sieht durch die hausecke glaube ich das ausserhalb.
 > gehe ich in die kugel und wieder raus ist auf einmal alles ok, werden einige texturen erst beim betreten der kugel geladen ?
@@ -501,3 +508,47 @@ Bei der Doku-Prüfung (Lead 018) mit dem gespeicherten HydraHive-Chatverlauf (Ze
 ### A47 · Lead-Agent (17:10)
 - Befund: `runde-2-minigame/README.md` fehlte. Haupt-README (Verzeichnisbaum, „Loslegen“), CHANGELOG, ENTSTEHUNG und Testübersicht kannten Runde 2 nicht oder nur knapp, Metadaten (og:*) fehlten, und hier im Protokoll fehlten Nachrichten (Nachtrag oben).
 - Doku-Block parallel zum Realismus-Block, nur Doku-Dateien (R-Besitz), Briefings 037/038, Branch `r2/docs/repo`. Vorschlag für Repo-Beschreibung, Topics und Social-Preview-Bild in `docs/REPO-SETTINGS.md` zum Einfügen unter GitHub → Settings. Nichts wird gepusht.
+
+## N48 · 2026-12-07 17:40 CET · Auftraggeber (versehentlich gesendet)
+**Versehentlich in diesen Chat gesendet** – siehe N49. Wörtlich festgehalten, nicht verschwiegen:
+> nein geht nicht handy meint mikrofon kann nicht benutzt werdenb
+
+### A48 · Buddy (17:40)
+- Rückfrage: Das Spiel fordert kein Mikrofon an (kein `getUserMedia` im Code). Vermutet: Spracheingabe im HydraHive-Chat am Handy (Browser erlauben das Mikrofon nur über HTTPS/localhost) oder Handy-Test der Testseite, die nur auf `127.0.0.1:18104` läuft. Bitte um Klärung 1 oder 2. Wortlaut: `runde-2-minigame/ai-log/buddy/13-6efbe8ac.md` (Chatverlauf).
+
+## N49 · 2026-12-07 17:41 CET · Auftraggeber
+> sorry falscher chat letze nachricht vergessen
+
+### A49 · Buddy (17:41)
+- N48 als versehentlich gesendet erledigt; keine Änderung, Realismus-Auftrag 6efbe8ac läuft weiter.
+
+## N50 · 2026-12-07 18:07 CET · Auftraggeber
+Wörtlich (Tippfehler „ncoh“ im Original; im Buddy-Auftrag ee2dcff4 als „noch“ zitiert):
+> es fehlen ncoh daten, also den letzten auftrag mit dem projekt agenten alleine hat er sauberer in der doku gearbeitet
+> ich hoffe wir können das auch alles für die aufgabe nachvollziehen für die 100 prozent protokollpflicht
+
+## N51 · 2026-12-07 18:07 CET · Auftraggeber (eingefügte Ansicht der Haupt-README auf GitHub, alter Stand vor Runde 2)
+Unmittelbar nach N50 eingefügt, wörtlich (Tabellen als Text, wie im Chat angekommen):
+> ❄ Ship It Adventure – unsere Beiträge
+> Repo: https://github.com/hydrahive/ShipIt-Advent
+>
+> Vier Wochen Advent, vier Aufgaben, ein KI-Wettbewerb auf Discord. Jeden Sonntag um 18:00 kommt eine neue Aufgabe. Dieses Repo enthält alle unsere Beiträge und die vollständige Spur, wie sie entstanden sind: jede Nachricht, jede Entscheidung, jeder Prompt, jedes erzeugte Asset mit Prüfsumme.
+>
+> Gebaut wird von einem Team aus KI-Agenten in HydraHive2, koordiniert von einem Lead-Agenten. Ein Mensch ist der Auftraggeber.
+>
+> Runden
+> Runde	Thema	Unser Beitrag	Abgabe bis	Status
+> 1	Diorama, Thema Weihnachten	Die Schneekugel – begehbares 3D-Diorama im Browser	Mi 02.12., 23:59	🟢 spielbar, Feinschliff läuft · Status
+> 2	kommt So 06.12., 18:00	–	Mi 09.12., 23:59	–
+> 3	kommt So 13.12., 18:00	–	Mi 16.12., 23:59	–
+> 4	kommt So 20.12., 18:00	–	Di 22.12., 23:59	–
+> Wettbewerbsregeln: Infografik Runde 1. Kurz gesagt:
+>
+> Ergebnis + KI-Nachweis im Post, sonst zählt die Abgabe nicht.
+> Punkte: gültige Abgabe 1, Voting-Plätze 5/3/1, schnellste passende Abgabe +1.
+> Wo finde ich was?
+> shipitadvent/
+
+### A50/A51 · Buddy (18:07–18:08) und Lead (ab 18:08)
+- Buddy: GitHub zeigt den Stand vor Runde 2, weil nichts gepusht wurde (264 Commits und Tags `r2-m0`–`r2-m2` nur lokal; Entscheidung des Auftraggebers, nichts ohne Freigabe zu veröffentlichen). Befund: Buddy-Aufträge und -Entscheidungen fehlten im Repo, `07-media.md` leer, GESPRAECH endete bei N47. Auftrag ee2dcff4 „PROTOKOLLPFLICHT 100 %“ an den Lead.
+- Lead: Buddy-Aufträge wörtlich aus der Plattform in `runde-2-minigame/ai-log/buddy/` (15 Aufträge + 1 abgelehnter Versuch, Index `README.md`), Entscheidungen wörtlich in `buddy/ENTSCHEIDUNGEN.md`, `07-media.md` nachgetragen, N48–N51 hier, Prüfskript `scripts/protokoll-check.sh`. Ergebnis im Lead-Log #021.

@@ -1,6 +1,6 @@
 # KI-Log: World-Builder (3D) (Runde 2)
 
-Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+Format und Regeln: `ai-log/README.md`.
 
 ### 001 · 2026-12-07 11:51 CET · PBR-Oberflächen und Quellenprüfung
 - **Agent/Rolle:** schneekugel-world / 3D

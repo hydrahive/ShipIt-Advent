@@ -1,6 +1,6 @@
 # KI-Log: Lead/Architekt (Runde 2)
 
-Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+Format und Regeln: `ai-log/README.md`.
 
 ### 001 · 2026-12-07 11:47 CET · M0: Konzept, ZIEL final, Plan, Gerüst und Werkzeuge aus R1
 - **Agent/Rolle:** Projekt-Agent / Lead
@@ -166,3 +166,61 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Zwischenmeldung 17:34 · A gemergt (854bb6c):** R019 bestanden – Checkliste 8/8 ja (`_work/qa/r2-r019/a/v1/{links,kamin,tasse,decke,desktop-neutral}.png`), A/B Nachher 3/3, allein 195 Calls / 60,13 FPS. main A+D gemessen: **199 Calls**, Handy 60,18 FPS, errors [] (`_work/qa/r2-r019/main-ad/`). Budget erschöpft → Auftrag Draw-Call-Reserve an world (unsichtbar, Kachelvergleich). Testseite 18104 neu.
 - **Zwischenmeldung 17:37 · C gemergt (463ec46):** R019 bestanden – Checkliste 4/4 ja (`_work/qa/r2-r019/c/v1/anhaenger.png`: „Für Till / Für Bibi / Für Hydra / Für alle / Von: Nikolaus“, jeweils „Von: Nikolaus“; Ziegel/Dielen/Teppich/Papiere in `desktop-neutral.png`), A/B Nachher 2/3. main A+D+C: 199 Calls, Handy 60,08 FPS, errors [] (`main-adc/`). Testseite PID 2961862. Draw-Call-Reserve läuft (c6da0014) – nötig für B.
 - **Zwischenmeldung 17:40 · B nicht übernommen (R019):** V1 973e168 A/B 2/3, aber Checkliste 0/4 (Kamin überstrahlt Boden „ja“, Lichterkette rechts fehlt, linke Seite düster, Handy heller Wandfleck); V2 3a0e141 A/B 0/3, Checkliste 0/4; 187 Calls, 60,11 FPS; raum-leben2 nur mit längerem Limit grün (134 s). Branch r2/realismus/b (b0d9acc) bleibt Nachweis. Bilder `_work/qa/r2-r019/b/{v1,v2}/`.
+
+### 021 · 2026-12-07 18:18 CET · Protokollpflicht 100 %: Buddy-Akte, Medien-Log, GESPRAECH N32/N48–N51, protokoll-check.sh
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude Opus 5.5 (Agent selbst; Plattform: anthropic/claude-opus-5-5), python3 + sqlite3 (sessions.db nur lesend), git
+- **Prompt/Auftrag:** Buddy-Auftrag ee2dcff4 „PROTOKOLLPFLICHT 100 %“ (wörtlich in `buddy/15-ee2dcff4.md`), Anlass Auftraggeber 18:07 (GESPRAECH N50/N51)
+- **Ergebnis:**
+  - `ai-log/buddy/`: 15 Buddy-Aufträge + 1 von der Plattform abgelehnter Erstversuch (10:36 UTC, ohne ziel_doc) wörtlich aus `tool_calls` (task/goal/deliverable/known/abnahme/ziel_doc, resume_token-Verwendung gekürzt), Ergebnisberichte als Langfassung, Chat bis zum nächsten Auftrag; Index `buddy/README.md`; Entscheidungen E1–E8 wörtlich in `buddy/ENTSCHEIDUNGEN.md`. Buddy-Modell laut Plattform `llm_calls`: anthropic/claude-sonnet-5-5 (reasoning_effort high).
+  - `07-media.md`: 5 Einträge (Puzzlebild-Bewertung 104f0d0c, 57ef51b3; Medien 031 30cf6649, d5e6c668; Folgeauftrag fac18633 läuft) mit Berichten wörtlich. Kopfsatz „Noch keine Einträge“ aus allen 8 Rollen-Logs entfernt (stand trotz 2–27 Einträgen noch da).
+  - `docs/GESPRAECH.md`: N48 (17:40, versehentlich gesendet, wörtlich), N49 (17:41), N50 (18:07, Original „ncoh“), N51 (18:07, eingefügte README-Ansicht); **N32 (01.12. 21:28) fehlte seit Runde 1** – Wortlaut aus Chatverlauf nachgetragen, vor N33 eingefügt.
+  - `scripts/protokoll-check.sh` (a–f), Exit 1 bei Lücke. Erster Lauf: (b) 3 Briefings ohne Verweis (026, 040, 042), (f) N32 fehlte → beide behoben (Tabelle unten, N32).
+- **Briefing → Auftrag (Plattform `agent_delegations`, Uhrzeit CET Start, Status):**
+
+| Briefing | Auftrag(e) |
+|---|---|
+| prompts/001-recherche-cc0.md | `c638eb68` schneekugel-recherche 11:39 paused |
+| prompts/002-world-stube.md | `7e87f2ef` schneekugel-world 11:49 incomplete |
+| prompts/003-realismus-baum.md | `d69017f4` schneekugel-realismus 11:49 done |
+| prompts/004-uifx-uebergang.md | `92ea815d` schneekugel-fx 11:49 incomplete |
+| prompts/005-gameplay-puzzle.md | `47584149` schneekugel-engine 11:49 incomplete |
+| prompts/006-lead-puzzlebilder.md | vom Lead selbst ausgeführt (generate_image, siehe #003b) |
+| prompts/007-realismus-baum2.md | `1018175d` schneekugel-realismus 12:04 done |
+| prompts/008-audio-grundlage.md | `bf3ff454` schneekugel-audio 12:53 done |
+| prompts/009-npc-schlitten.md | `09685f69` schneekugel-npc 12:53 done |
+| prompts/010-qa-kaltstart-m1.md | `35ae759f` schneekugel-endabnahme 12:18 incomplete |
+| prompts/011-gameplay-memory.md | `316e7371` schneekugel-engine 12:53 incomplete |
+| prompts/012-gameplay-simon.md | `1d06f751` schneekugel-engine 12:53 done |
+| prompts/013-realismus-leben.md | `cad84dd2` schneekugel-realismus 13:03 incomplete |
+| prompts/014-world-leben.md | `9b0b0dd5` schneekugel-world 13:06 done |
+| prompts/015-gameplay-fangen.md | `0aa93e1a` schneekugel-engine 12:53 done |
+| prompts/016-npc-katze.md | `e4426e60` schneekugel-npc 13:08 done |
+| prompts/017-gameplay-stiefel.md | `7fa09a93` schneekugel-engine 13:12 incomplete |
+| prompts/018-realismus-finale.md | `656bcd91` schneekugel-realismus 13:26 timeout |
+| prompts/019-qa-m2.md | `3c5f811b` schneekugel-endabnahme 13:28 error; `05b2ffbd` schneekugel-endabnahme 13:29 timeout; `f38d821c` schneekugel-endabnahme 13:29 timeout |
+| prompts/020-world-handylook.md | `569a2485` schneekugel-world 14:15 incomplete; `8414ebd3` schneekugel-world 14:38 done |
+| prompts/021-uifx-titel.md | `d3955692` schneekugel-fx 14:15 done |
+| prompts/022-npc-spieluhr.md | `d70be27d` schneekugel-npc 14:15 done |
+| prompts/023-realismus-hauch.md | `baa78952` schneekugel-realismus 14:15 done |
+| prompts/024-gameplay-polish.md | `4b451ce3` schneekugel-engine 14:15 done |
+| prompts/025-world-realismus.md | `8414ebd3` schneekugel-world 14:38 done |
+| prompts/026-qa-matrix.md | `a7a4d615` schneekugel-endabnahme 14:38 incomplete |
+| prompts/027-fx-matrix.md | `554755b5` schneekugel-fx 14:51 done |
+| prompts/028-qa-stabil.md | `8c571763` schneekugel-npc 15:22 done |
+| prompts/029-world-feinschliff.md | `4573dff7` schneekugel-world 15:22 incomplete; `c858abed` schneekugel-world 15:48 done |
+| prompts/030-realismus-hauch-sterne.md | `4befa758` schneekugel-realismus 15:22 incomplete |
+| prompts/031-engine-media.md | `30cf6649` schneekugel-engine 15:22 paused; `fac18633` schneekugel-engine 18:09 running |
+| prompts/032-fx-pages.md | `6ac08d4d` schneekugel-fx 15:22 paused |
+| prompts/033-world-raum-bewohnt.md | `f1629186` schneekugel-world 16:50 incomplete |
+| prompts/034-realismus-licht.md | `f511178a` schneekugel-realismus 16:50 incomplete |
+| prompts/035-fx-materialien.md | `21dfda6f` schneekugel-fx 16:50 incomplete |
+| prompts/036-npc-organik.md | `bd6d46b1` schneekugel-npc 16:50 incomplete |
+| prompts/037-doku-runde2.md | `4bc2b361` schneekugel-engine 17:08 incomplete |
+| prompts/038-doku-repo.md | `8bd77bac` schneekugel-endabnahme 17:08 incomplete |
+| prompts/039-world-a-r019.md | `3c240db5` schneekugel-world 17:18 done |
+| prompts/040-realismus-b-r019.md | `a935815b` schneekugel-realismus 17:18 incomplete |
+| prompts/041-fx-c-r019.md | `fd59f669` schneekugel-fx 17:18 done |
+| prompts/042-npc-d-r019.md | `89c4bd52` schneekugel-npc 17:18 done |
+
+- **Belege:** `scripts/protokoll-check.sh` (Ausgabe im Commit-Text und im Bericht an den Buddy); Rohdaten `_work/protokoll/` (nicht im Repo: Serverpfade).

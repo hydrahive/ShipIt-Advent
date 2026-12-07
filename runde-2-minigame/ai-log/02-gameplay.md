@@ -1,6 +1,6 @@
 # KI-Log: Gameplay (Runde 2)
 
-Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+Format und Regeln: `ai-log/README.md`.
 
 ### 001 · 2026-12-07 11:51 CET · Spielkern und Bestwerte
 - **Agent/Rolle:** schneekugel-engine / Gameplay

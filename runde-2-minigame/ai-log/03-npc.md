@@ -1,6 +1,6 @@
 # KI-Log: NPC/Narrative (Runde 2)
 
-Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+Format und Regeln: `ai-log/README.md`.
 
 ### 001 · 2026-12-07 12:55 CET · Prozedurales Nikolaus-Gespann
 - **Agent/Rolle:** schneekugel-npc / NPC

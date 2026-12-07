@@ -1,0 +1,113 @@
+#!/usr/bin/env bash
+# Protokollpflicht-Prüfung Runde 2 (Auftraggeber 07.12.2026 18:07, „100 prozent protokollpflicht“).
+# Aufruf aus beliebigem Ordner:  scripts/protokoll-check.sh [runde-ordner] [ref]
+#   Standard: runde-2-minigame, ref main, Start-Tag r2-m0.
+# Prüft:
+#   (a) jeder Commit in <ref> seit r2-m0 hat Agent:- und Modell:-Trailer
+#   (b) jede Datei in ai-log/prompts/ wird von einem Log-Eintrag referenziert (ai-log/*.md, ai-log/buddy/*.md)
+#   (c) jede Medien-/Asset-Datei in media/ und public/ steht im Asset-Register mit passendem sha256
+#       (letzter nicht verworfener Eintrag; Textdateien *.md, *.json, .gitkeep sind keine Assets und werden gelistet)
+#   (d) jedes Rollen-Log ai-log/0*.md hat ≥ 1 Eintrag und keinen veralteten Satz „Noch keine Einträge“
+#   (e) jede Buddy-Auftrags-ID kommt in ai-log/buddy/ als eigene Datei NN-<id>.md vor und steht im Index
+#   (f) docs/GESPRAECH.md hat die Nachrichten-Nummern N1..Nmax lückenlos und ohne Doppel
+# Ausgabe: Liste ✅/❌, Exit 1 bei mindestens einer Lücke.
+# Optional: BUDDY_IDS="id1 id2 …" ersetzt die eingebaute Liste (e).
+set -uo pipefail
+export LC_ALL=C.UTF-8
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+RUNDE="${1:-runde-2-minigame}"; REF="${2:-main}"; START=r2-m0
+R="$REPO/$RUNDE"; LOG="$R/ai-log"
+fail=0
+ok()  { printf '✅ %s\n' "$*"; }
+bad() { printf '❌ %s\n' "$*"; fail=1; }
+det() { printf '   - %s\n' "$*"; }
+
+echo "Protokoll-Check $RUNDE · Ref $REF · $(TZ=Europe/Berlin date '+%Y-%m-%d %H:%M:%S %Z') · HEAD $(git -C "$REPO" rev-parse --short "$REF")"
+echo
+
+# (a) Trailer
+mapfile -t ohne < <(git -C "$REPO" log --format='%H%x09%h %s' "$START..$REF" | while IFS=$'\t' read -r h rest; do
+  t=$(git -C "$REPO" log -1 --format='%(trailers:key=Agent,key=Modell,valueonly=false)' "$h")
+  if ! grep -q '^Agent: .\+' <<<"$t" || ! grep -q '^Modell: .\+' <<<"$t"; then echo "$rest"; fi; done)
+n=$(git -C "$REPO" rev-list --count "$START..$REF")
+if [ ${#ohne[@]} -eq 0 ]; then ok "(a) Commit-Trailer: $n/$n Commits in $START..$REF mit Agent: und Modell:"
+else bad "(a) Commit-Trailer: $(( n-${#ohne[@]} ))/$n – ohne Trailer:"; for x in "${ohne[@]}"; do det "$x"; done; fi
+
+# (b) Prompts referenziert (Dateiname, Stamm oder Bereich „prompts/028–032“ in einem Log)
+mapfile -t bereiche < <(cat "$LOG"/*.md "$LOG"/buddy/*.md 2>/dev/null | grep -oE 'prompts/[0-9]{3}[–-][0-9]{3}' | grep -oE '[0-9]{3}' | paste - - )
+miss=(); total=0
+for p in "$LOG"/prompts/*; do
+  [ -f "$p" ] || continue; b=$(basename "$p"); case "$b" in .*) continue;; esac
+  total=$((total+1)); stem=${b%.*}; nr=$((10#${b:0:3}))
+  grep -qsF -e "$b" -e "$stem" "$LOG"/*.md "$LOG"/buddy/*.md && continue
+  drin=0; for r in "${bereiche[@]}"; do read -r von bis <<<"$r"; [ "$nr" -ge $((10#$von)) ] && [ "$nr" -le $((10#$bis)) ] && drin=1; done
+  [ $drin -eq 1 ] || miss+=("$b")
+done
+if [ ${#miss[@]} -eq 0 ]; then ok "(b) Prompts: $total/$total Dateien in ai-log/prompts/ von Log-Einträgen referenziert"
+else bad "(b) Prompts: ${#miss[@]} von $total ohne Verweis aus ai-log/*.md:"; for x in "${miss[@]}"; do det "$x"; done; fi
+
+# (c) Asset-Register
+out=$(cd "$R" && python3 - "$LOG/assets.jsonl" <<'PY'
+import json, sys, hashlib, os
+reg={}
+for i,l in enumerate(open(sys.argv[1]),1):
+    l=l.strip()
+    if not l: continue
+    d=json.loads(l)
+    if d.get('status')=='verworfen': continue
+    reg[d['file']]=(d.get('sha256',''),i)
+skip_ext=('.md','.json','.txt')
+assets=[];skipped=[]
+for top in ('media','public'):
+    for root,_,files in os.walk(top):
+        for f in files:
+            p=os.path.join(root,f)
+            (skipped if (f.startswith('.') or f.endswith(skip_ext)) else assets).append(p)
+bad=[]
+for p in sorted(assets):
+    sha=hashlib.sha256(open(p,'rb').read()).hexdigest()
+    if p not in reg: bad.append(f'{p}: nicht im Register')
+    elif not reg[p][0]: bad.append(f'{p}: Registerzeile {reg[p][1]} ohne sha256')
+    elif reg[p][0]!=sha: bad.append(f'{p}: sha256 weicht ab (Register Zeile {reg[p][1]} {reg[p][0][:12]}…, Datei {sha[:12]}…)')
+print(len(assets)); print(len(bad)); print(', '.join(sorted(skipped)))
+for b in bad: print(b)
+PY
+)
+na=$(sed -n 1p <<<"$out"); nb=$(sed -n 2p <<<"$out"); sk=$(sed -n 3p <<<"$out")
+if [ "$nb" = 0 ]; then ok "(c) Asset-Register: $na/$na Dateien in media/ und public/ mit passendem sha256 (keine Assets, ausgenommen: $sk)"
+else bad "(c) Asset-Register: $nb von $na Dateien ohne passenden Eintrag:"; sed -n '4,$p' <<<"$out" | while read -r x; do det "$x"; done; fi
+
+# (d) Rollen-Logs
+leer=()
+for f in "$LOG"/0*.md; do
+  c=$(grep -c '^### [0-9]\{3\}[a-z]\? ·' "$f"); b=$(basename "$f")
+  if [ "$c" -lt 1 ]; then leer+=("$b: 0 Einträge"); fi
+  if head -5 "$f" | grep -q 'Noch keine Einträge' && [ "$c" -ge 1 ]; then leer+=("$b: $c Einträge, Kopf sagt „Noch keine Einträge“"); fi
+  summary+="${b%.md}=$c "
+done
+if [ ${#leer[@]} -eq 0 ]; then ok "(d) Rollen-Logs: alle mit ≥ 1 Eintrag ($summary)"
+else bad "(d) Rollen-Logs:"; for x in "${leer[@]}"; do det "$x"; done; fi
+
+# (e) Buddy-Aufträge
+IDS=${BUDDY_IDS:-"26e36d4b 14d0f53a cfad0c86 387d566c 71295c43 133b4d67 d8658bfa afc6c952 1bec6b32 ed8e4d9b d0633a5a 01b8bdf9 6efbe8ac 08f2044c ee2dcff4"}
+fe=()
+for id in $IDS; do
+  ls "$LOG"/buddy/[0-9][0-9]-"$id".md >/dev/null 2>&1 || { fe+=("$id: keine Datei buddy/NN-$id.md"); continue; }
+  grep -qF "$id" "$LOG/buddy/README.md" 2>/dev/null || fe+=("$id: fehlt im Index buddy/README.md")
+  grep -q '^## Auftrag (wörtlich)' "$LOG"/buddy/[0-9][0-9]-"$id".md || fe+=("$id: Abschnitt „Auftrag (wörtlich)“ fehlt")
+done
+ni=$(wc -w <<<"$IDS")
+if [ ${#fe[@]} -eq 0 ]; then ok "(e) Buddy-Aufträge: $ni/$ni IDs mit eigener Datei, Index-Zeile und wörtlichem Auftrag in ai-log/buddy/"
+else bad "(e) Buddy-Aufträge:"; for x in "${fe[@]}"; do det "$x"; done; fi
+
+# (f) GESPRAECH lückenlos
+G="$REPO/docs/GESPRAECH.md"
+mapfile -t nums < <(grep -o '^## N[0-9]\+ ·' "$G" | grep -o '[0-9]\+')
+max=0; for x in "${nums[@]}"; do [ "$x" -gt "$max" ] && max=$x; done
+gaps=(); for ((i=1;i<=max;i++)); do k=$(printf '%s\n' "${nums[@]}" | grep -cx "$i"); [ "$k" -eq 1 ] || gaps+=("N$i: ${k}×"); done
+if [ ${#gaps[@]} -eq 0 ] && [ "$max" -gt 0 ]; then ok "(f) GESPRAECH.md: N1–N$max lückenlos, jede Nummer genau einmal"
+else bad "(f) GESPRAECH.md: Lücken/Doppel:"; for x in "${gaps[@]}"; do det "$x"; done; fi
+
+echo
+if [ $fail -eq 0 ]; then echo "Ergebnis: alles grün"; else echo "Ergebnis: Lücken gefunden (Exit 1)"; fi
+exit $fail
