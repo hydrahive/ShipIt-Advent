@@ -108,7 +108,7 @@
   - Handy +6 s: „Am Weihnachtsbaum brennen die Kerzen.“
 - **Lesbarkeit:** Im Desktopbild bei +2 s benennt gpt-5 das Glitzern um den Baum ausdrücklich; im Handyformat benennt es keine Partikel. Die GPU-Messung bestätigt den aktiven Schneepass in beiden Formaten.
 - **32×32-Kachelmaximum (RGB-Mittel je Kachel, Skala 0–255):**
-  - desktop 2s gegen vorher: 146.83 im Gesamtbild; Bildhälfte in der linken Bildhälfte.
-  - desktop 6s gegen vorher: 145.04 im Gesamtbild; Bildhälfte in der linken Bildhälfte.
-  - handy 2s gegen vorher: 32.65 im Gesamtbild; Bildhälfte in der linken Bildhälfte.
-  - handy 6s gegen vorher: 32.66 im Gesamtbild; Bildhälfte in der linken Bildhälfte.
+  - Desktop +2 s gegen vorher: jeweils 146,83 im Gesamtbild und in der linken Bildhälfte (x448/y64).
+  - Desktop +6 s gegen vorher: jeweils 145,05 im Gesamtbild und in der linken Bildhälfte (x448/y64).
+  - Handy +2 s gegen vorher: jeweils 32,66 im Gesamtbild und in der linken Bildhälfte (x96/y448).
+  - Handy +6 s gegen vorher: jeweils 32,66 im Gesamtbild und in der linken Bildhälfte (x96/y448).
