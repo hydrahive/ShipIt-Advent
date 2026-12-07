@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { Ctx } from '../core/types';
 import type { Candle } from './tree';
+import { createTreeSmoke } from './tree-smoke';
 import { treeRandom, type FirBough } from './tree-fir';
 
 // Der Ring um den Docht liegt höher als der vertiefte Schmelzteller.
@@ -97,6 +98,9 @@ export function addTreeCandles(root: THREE.Group, tiers: FirBough[][], ctx: Ctx)
   const clips = new THREE.InstancedMesh(new THREE.BoxGeometry(.012, .012, .037), brass, slots.length);
   const wax = new THREE.MeshStandardMaterial({ color: 0xf5dfb2, roughness: .43, emissive: 0xa8632d, emissiveIntensity: .10 });
   const waxShape = waxGeometry();
+  const hitShape = new THREE.CapsuleGeometry(.034, .094, 4, 8);
+  const hitMaterial = new THREE.MeshBasicMaterial();
+  const smoke = createTreeSmoke(slots.length);
   const wicks = new THREE.InstancedMesh(new THREE.CylinderGeometry(.0011, .00165, .015, 6),
     new THREE.MeshStandardMaterial({ color: 0x26160e, emissive: 0x310f05, emissiveIntensity: .12 }), slots.length);
 
@@ -116,7 +120,7 @@ export function addTreeCandles(root: THREE.Group, tiers: FirBough[][], ctx: Ctx)
     const p = bough.at(.92);
     p.y += .006;
     const size = .88 + rnd() * .24, phase = rnd() * 18;
-    const body = new THREE.Mesh(waxShape, wax);
+    const body = new THREE.Mesh(waxShape, wax.clone());
     body.name = `tree-candle-${i + 1}`;
     body.position.copy(p);
     body.position.y += .023;
@@ -140,6 +144,7 @@ export function addTreeCandles(root: THREE.Group, tiers: FirBough[][], ctx: Ctx)
     tmp.rotation.set(0, 0, 0);
     tmp.updateMatrix();
     flames.setMatrixAt(i, tmp.matrix);
+    smoke.mesh.setMatrixAt(i, tmp.matrix);
     for (const entry of lights) {
       if (entry.i === i) {
         entry.light.position.copy(tmp.position);
@@ -147,24 +152,63 @@ export function addTreeCandles(root: THREE.Group, tiers: FirBough[][], ctx: Ctx)
       }
     }
 
-    const s = { lit: true, level: 1, remaining: 0, duration: 1, phase };
+    const s = {
+      lit: true, level: 1, remaining: 0, duration: 1, phase,
+      hovered: false, smokeAt: -Infinity, relightAt: Infinity,
+    };
     const candle: Candle = {
       object: body,
       get lit() { return s.lit; },
       setLit(on) {
         s.lit = on;
+        s.relightAt = Infinity;
         if (!on) s.remaining = 0;
       },
       flash(ms) {
         if (Number.isFinite(ms) && ms > 0) s.remaining = s.duration = ms * .001;
       },
     };
-    return { s, candle };
+    function relight() {
+      candle.setLit(true);
+      s.smokeAt = -Infinity;
+      candle.flash?.(380);
+    }
+    // Der Raycaster prüft auch unsichtbare Meshes. Eigene Hülle statt zusätzlicher Render-Pässe.
+    const hit = new THREE.Mesh(hitShape, hitMaterial);
+    hit.name = `tree-candle-hit-${i + 1}`;
+    hit.position.copy(body.position);
+    hit.position.y += .066 * size;
+    hit.visible = false;
+    root.add(hit);
+    ctx.picker.register({
+      id: body.name, object: hit, priority: 0, enabled: () => ctx.state.current === 'room',
+      hover: on => { s.hovered = on; },
+      tap() {
+        if (s.lit) {
+          candle.setLit(false);
+          s.level = 0;
+          s.smokeAt = performance.now();
+          s.relightAt = s.smokeAt + 20_000;
+        } else {
+          relight();
+        }
+        ctx.events.emit('room:tap', { id: s.lit ? 'candle:on' : 'candle:out' });
+      },
+    });
+    return { s, candle, body, relight };
   });
-  root.add(holders, clips, wicks, flames);
+  root.add(holders, clips, wicks, flames, smoke.mesh);
 
-  function update(dt: number, t: number) {
-    for (const [i, { s }] of states.entries()) {
+  function update(dt: number, t: number, hint = 0) {
+    const ms = performance.now();
+    let smoking = false;
+    for (const [i, { s, body, relight }] of states.entries()) {
+      if (ms >= s.relightAt) relight();
+      const age = Math.min(1, (ms - s.smokeAt) / 2000);
+      smoke.ages.setX(i, age);
+      smoking ||= age < 1;
+      const glow = ctx.state.current === 'room' && s.hovered ? 1 : hint;
+      body.material.emissiveIntensity = .10 + .83 * glow;
       const lit = Number(s.lit);
       s.level = THREE.MathUtils.lerp(s.level, lit, 1 - Math.exp(-dt * 22));
       if (Math.abs(s.level - lit) < .003) s.level = lit;
@@ -182,7 +226,9 @@ export function addTreeCandles(root: THREE.Group, tiers: FirBough[][], ctx: Ctx)
       s.remaining = Math.max(0, s.remaining - dt);
     }
     stateAttr.needsUpdate = true;
+    if (smoking) smoke.ages.needsUpdate = true;
+    smoke.mesh.visible = smoking;
   }
-  update(0, 0);
+  update(0, 0, 0);
   return { candles: states.map(entry => entry.candle), update };
 }

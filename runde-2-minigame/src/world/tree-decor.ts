@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { Ctx } from '../core/types';
 import type { FirBough } from './tree-fir';
 import { treeRandom } from './tree-fir';
 
@@ -50,8 +51,8 @@ function starGeometry() {
   return g;
 }
 
-export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: number, sceneEnv: THREE.Texture | null) {
-  const env = sceneEnv ?? warmReflections();
+export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: number, ctx: Ctx) {
+  const env = ctx.scene.environment ?? warmReflections();
   const gold = new THREE.MeshStandardMaterial({ color: 0xe9ad52, metalness: .78, roughness: .26, envMap: env, envMapIntensity: .7 });
   const glass = new THREE.MeshPhysicalMaterial({ metalness: .56, roughness: .19, clearcoat: .92, clearcoatRoughness: .13, envMap: env, envMapIntensity: 1.15 });
   const star = new THREE.Mesh(starGeometry(), gold);
@@ -66,8 +67,22 @@ export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: num
   const caps = new THREE.InstancedMesh(new THREE.CylinderGeometry(.76, 1, 1, 9), gold, ornaments.length);
   const loops = new THREE.InstancedMesh(new THREE.TorusGeometry(1, .19, 4, 8), gold, ornaments.length);
   const red = new THREE.Color(0xad202a), ochre = new THREE.Color(0xe6a43b), burgundy = new THREE.Color(0x7d1422);
+  balls.name = 'tree-ornament-balls';
+  caps.name = 'tree-ornament-caps';
+  loops.name = 'tree-ornament-loops';
+  const batches = [balls, caps, loops];
+  // Bewegliche Instanzen können die ursprüngliche Sammel-BoundingSphere verlassen.
+  for (const batch of batches) {
+    batch.frustumCulled = false;
+    batch.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  }
   const tmp = new THREE.Object3D();
-  for (const [i, bough] of ornaments.entries()) {
+  const hitMaterial = new THREE.MeshBasicMaterial();
+  const swing = new THREE.Matrix4(), matrix = new THREE.Matrix4();
+  const axis = new THREE.Vector3(), localPoint = new THREE.Vector3();
+  const color = new THREE.Color();
+  const glowColor = new THREE.Color(0xffcc79);
+  const states = ornaments.map((bough, i) => {
     const r = (.035 + rnd() * .025) * (1 - .20 * i / ornaments.length);
     const tip = bough.at(.86 + rnd() * .12);
     tip.y -= r + .042;
@@ -75,7 +90,8 @@ export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: num
     tmp.scale.set(r, r * (1.01 + rnd() * .13), r);
     tmp.updateMatrix();
     balls.setMatrixAt(i, tmp.matrix);
-    balls.setColorAt(i, i % 3 === 1 ? ochre : i % 4 === 2 ? burgundy : red);
+    const baseColor = i % 3 === 1 ? ochre : i % 4 === 2 ? burgundy : red;
+    balls.setColorAt(i, baseColor);
     tmp.position.y += tmp.scale.y * .99;
     tmp.scale.set(r * .33, .013, r * .33);
     tmp.updateMatrix();
@@ -84,8 +100,79 @@ export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: num
     tmp.scale.set(.011, .016, .011);
     tmp.updateMatrix();
     loops.setMatrixAt(i, tmp.matrix);
-  }
+    const pivot = tmp.position.clone().add(new THREE.Vector3(0, .016, 0));
+    const rest = batches.map(batch => {
+      const m = new THREE.Matrix4();
+      batch.getMatrixAt(i, m);
+      m.elements[12] -= pivot.x; m.elements[13] -= pivot.y; m.elements[14] -= pivot.z;
+      return m;
+    });
+    // Der Picker übergibt keinen instanceId und verwaltet Hover je Pickable.
+    // Deshalb eine unsichtbare, mitbewegte Raycast-Hülle je Instanz (kein Draw Call).
+    const hit = new THREE.Mesh(balls.geometry, hitMaterial);
+    hit.name = `tree-ornament-hit-${i + 1}`;
+    hit.visible = false;
+    balls.getMatrixAt(i, matrix);
+    matrix.decompose(hit.position, hit.quaternion, hit.scale);
+    root.add(hit);
+    const state = { pivot, hit, rest, baseColor, radius: r, hovered: false, glow: 0,
+      kick: 0, at: -Infinity, axis: new THREE.Vector3(0, 0, 1), neighbors: [] as number[] };
+    ctx.picker.register({
+      id: hit.name, object: hit, priority: 0, enabled: () => ctx.state.current === 'room',
+      hover: on => { state.hovered = on; },
+      tap(point) {
+        root.worldToLocal(axis.copy(ctx.camera.position)).sub(state.pivot);
+        axis.y = 0;
+        axis.normalize();
+        root.worldToLocal(localPoint.copy(point)).sub(hit.position);
+        const side = Math.sign(axis.z * localPoint.x - axis.x * localPoint.z) || 1;
+        const now = performance.now();
+        impulse(i, now, .76 * side);
+        for (const j of state.neighbors) if (now - states[j].at > 550) impulse(j, now, -.16 * side);
+        const pitch = THREE.MathUtils.clamp((.06 - r) / .032, 0, 1);
+        ctx.events.emit('room:tap', { id: `ornament:${pitch.toFixed(2)}` });
+      },
+    });
+    return state;
+  });
   root.add(balls, caps, loops);
+  for (const [i, s] of states.entries()) {
+    s.neighbors = states.map(({ pivot }, j) => ({ j, d: s.pivot.distanceToSquared(pivot) }))
+      .filter(({ j, d }) => j !== i && d < .53 ** 2).sort((a, b) => a.d - b.d).slice(0, 2).map(({ j }) => j);
+  }
+
+  function impulse(i: number, at: number, kick: number) {
+    const s = states[i];
+    s.at = at;
+    s.kick = kick;
+    s.axis.copy(axis);
+  }
+
+  function update(hint: number) {
+    const now = performance.now();
+    let moved = false, tinted = false;
+    for (const [i, s] of states.entries()) {
+      const glow = ctx.state.current === 'room' && s.hovered ? 1 : hint;
+      if (glow !== s.glow) {
+        s.glow = glow;
+        balls.setColorAt(i, color.copy(s.baseColor).lerp(glowColor, .34 * glow).multiplyScalar(1 + .42 * glow));
+        tinted = true;
+      }
+      if (s.kick === 0) continue;
+      const age = (now - s.at) * .001;
+      const angle = age < 2.5 ? s.kick * Math.sin(age * (12 - 34 * s.radius)) * Math.exp(-1.75 * age) : 0;
+      if (age >= 2.5) s.kick = 0;
+      swing.makeRotationAxis(s.axis, angle).setPosition(s.pivot);
+      for (const [part, batch] of batches.entries()) {
+        matrix.multiplyMatrices(swing, s.rest[part]);
+        batch.setMatrixAt(i, matrix);
+        if (part === 0) matrix.decompose(s.hit.position, s.hit.quaternion, s.hit.scale);
+      }
+      moved = true;
+    }
+    if (moved) for (const batch of batches) batch.instanceMatrix.needsUpdate = true;
+    if (tinted && balls.instanceColor) balls.instanceColor.needsUpdate = true;
+  }
 
   // Lametta: einzeln über Zweigspitzen gelegte, verdrehte Silberstreifen.
   const positions: number[] = [], indices: number[] = [], colors: number[] = [];
@@ -126,4 +213,5 @@ export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: num
   }));
   lametta.name = 'tree-lametta';
   root.add(lametta);
+  return update;
 }
