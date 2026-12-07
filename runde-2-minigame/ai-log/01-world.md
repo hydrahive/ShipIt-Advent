@@ -15,3 +15,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/002-world-stube.md
 - **Ergebnis:** Texturierte Stube mit Teppich, Wandtäfelung, Fensteröffnung, warmem Licht und Backsteinkamin in der rechten hinteren Ecke statt außerhalb des Kamerabilds an der Seitenwand; ein Schattenlicht, ein unbeschattetes flackerndes Kaminlicht.
 - **Belege:** src/world/index.ts; src/world/fireplace.ts; Belege nach Fertigstellung
+
+### 003 · 2026-12-07 11:55 CET · Winterfenster und Nikolausstiefel
+- **Agent/Rolle:** schneekugel-world / 3D
+- **Modell/Tool:** OpenAI GPT / Three.js
+- **Prompt/Auftrag:** prompts/002-world-stube.md
+- **Ergebnis:** Echte Wandöffnung mit Holzlaibung und Bank; prozeduraler Mondhimmel, getrennte Tannen-/Schneehügel-Ebenen, animierte Flocken in drei Qualitätsstufen, zwei rote Nikolausstiefel mit gerolltem Fellrand.
+- **Belege:** src/world/window.ts; externe Modelle nicht verwendet

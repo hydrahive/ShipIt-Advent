@@ -6,6 +6,7 @@ import { createFireplace } from './fireplace';
 import { box, surface, timber } from './materials';
 import { createPresent } from './presents';
 import { createTree } from './tree';
+import { createWindow } from './window';
 
 export function createWorld(ctx: Ctx): World {
   const { scene } = ctx;
@@ -61,11 +62,10 @@ export function createWorld(ctx: Ctx): World {
   box(room, rail, ROOM.width, .085, .13, 0, ROOM.height - .048, wz + .065);
   box(room, plaster, ROOM.width, .085, ROOM.depth, 0, ROOM.height + .038, 0);
 
-  // Bis zum Fensterausbau ist die Öffnung mit einer dunklen Hinterlage geschlossen.
-  box(room, new THREE.MeshBasicMaterial({ color: 0x172638 }), WINDOW.width, WINDOW.height, .02, wx, wy, wz - .145, false, false);
+  const tickWindow = createWindow(room, ctx);
   const tickFire = createFireplace(room);
   const tree = createTree(ctx); scene.add(tree.root);
   const presents = PRESENTS.map(p => createPresent(p.id, p));
   for (const p of presents) scene.add(p.root);
-  return { presents, update(dt, t) { tree.update(dt, t); tickFire(t); } };
+  return { presents, update(dt, t) { tree.update(dt, t); tickFire(t); tickWindow(t); } };
 }
