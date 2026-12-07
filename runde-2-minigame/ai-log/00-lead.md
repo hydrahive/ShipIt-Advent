@@ -85,3 +85,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftrag M2 (07.12. 12:41)
 - **Ergebnis:** Vertrag b7e29ba: World.candles + GameApi.candle (Simon nutzt echte Baumkerzen), Raum-IDs in ARCHITEKTUR, Stubs memory/simon/catch + life/sleigh+cat (R-Besitz, parallel ohne Konflikt). Briefings 011 Memory, 012 Simon, 013 Baum-Leben, 014 Kamin/Stiefel, 015 Fangen, 016 Katze; Nachträge 008/009. Vergeben (max. 5 parallel): audio bf3ff454, npc-schlitten 09685f69, memory 316e7371, simon 1d06f751, fangen 0aa93e1a. Welle 2: 013, 014, 016.
 - **Belege:** tsc + build grün auf b7e29ba; Worktrees _wt/r2-{audio-grundlage,npc-schlitten,gameplay-memory,gameplay-simon,gameplay-fangen,realismus-leben,world-leben}
+
+### 012 · 2026-12-07 13:28 CET · M2 Merges Welle 1+2, Testfix, Finale-Ereignis, QA vergeben
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude Opus 5.5, git, analyze_image openai/gpt-5
+- **Prompt/Auftrag:** Berichte 316e7371 bf3ff454 1d06f751 09685f69 0aa93e1a e4426e60 7fa09a93 cad84dd2 9b0b0dd5
+- **Ergebnis:** Merges: Memory f707e86, Audio 1c06ba2 (+Pegelprobe tests/audio.mjs 86392cc), Simon 94dd376, Schlitten 1790d80, Fangen bce3eed, Katze f7b88ef, Stiefel-Spiel G5 aad3a36, Baum-Leben a349cb5, Kamin/Stiefel cccbfb0. Lead-Fix 2beb20b: Simon-Spy zählte Auspack-Chime (pitch null) nach Audio-Merge; kaltstart.mjs nahm Schlitten-Vorbeiflug (L3 gewollt) auf → Kachel 92,3/20,1 → wartet jetzt Flugende ab. Finale-Ereignis 0994989 (G7, app.ts). Zuordnungsfehler Lead: G5-Auftrag trug Abnahme-ID G2 → Kern meldete unvollständig, sachlich G5 belegt. Vergeben: Finale-Baum 656bcd91 (018), QA M2 3c5f811b (019).
+- **Belege:** Eigene Bildprüfung gpt-5: Memory handy-offen (16 Karten, Zugzähler, nichts abgeschnitten), Simon handy (4 Kerzen, grüne leuchtet, Nikolaus-Icon), Fangen handy (Nikolaus auf Dach, Geschenk, Sack, 3 Herzen), Stiefel handy, Schlitten desktop-flug-2 (7–8/10 deutlich); main-Suiten _work/qa/r2-m2-merge1..3: e2e/memory/simon/katze/fangen/puzzle ok
