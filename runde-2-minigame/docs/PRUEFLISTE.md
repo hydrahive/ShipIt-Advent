@@ -36,9 +36,13 @@ Ton: Musik startet erst nach dem ersten Tippen; Stumm-Knopf unten rechts.
 ### Gerätematrix (T6)
 | Gerät | Chrome | Firefox | Safari |
 |---|---|---|---|
-| Desktop 1280×720 | automatisch geprüft (GPU) | siehe Stand | bitte selbst testen |
-| Handy 390×844 hochkant | automatisch geprüft (GPU, Emulation) | siehe Stand | **bitte auf dem iPhone testen** (Kippen-Parallax braucht iOS-Freigabe) |
-| Tablet 768×1024 | automatisch geprüft (GPU, Emulation) | siehe Stand | bitte auf dem iPad testen |
+| Desktop 1280×720 | automatisch geprüft (GPU) | **bitte selbst testen** | bitte selbst testen (Mac) |
+| Handy 390×844 hochkant | automatisch geprüft (GPU, Emulation) | bitte selbst testen (Android) | **bitte auf dem iPhone testen** (Kippen-Parallax braucht iOS-Freigabe) |
+| Handy quer, Tablet hoch/quer | siehe Stand (GPU, Emulation) | bitte selbst testen | bitte auf dem iPad testen |
+
+Hinweis: Firefox und Safari wurden nicht automatisch geprüft (auf dem Testserver nicht installiert, Downloads sind ausgeschlossen). Automatisch auf GPU geprüft wird Chrome/Chromium.
 
 ## Stand
-Wird nach jedem Merge vom Lead aktualisiert (Hash, Uhrzeit aus `date`).
+| Datum/Uhrzeit (`date`) | Build | Geprüft |
+|---|---|---|
+| 07.12. 14:39 | b429f6c | Titelkarte, Qualitätsknopf, Spieluhr, Lichterkette, Fensterhauch, Puzzle-Bildwechsel, größere Sterne; Desktop + Handy-Kaltstart GPU 0 Fehler |
