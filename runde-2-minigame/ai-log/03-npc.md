@@ -193,3 +193,10 @@ Blindurteile B/B/B, Schlüssel A/B/B → Nachher 2/3, alle Antworten rechts (Pos
 - **Prompt/Auftrag:** Tap auf überlappendes Puzzle muss die Katze überstimmen; Ursache instrumentiert, Tests unverändert.
 - **Ergebnis:** Die Picker-Probe traf die Katze bei alter Puzzle-Weltmatrix und fand drei Puzzle-Schnittpunkte nach Aktualisierung derselben Geometrie. Kamera und aktive Klickziele synchronisieren nun ihre Weltmatrizen vor dem Raycast, auch wenn app.ts einen Renderframe auslässt.
 - **Belege:** _work/qa/r2-fix046/picker-probe.log
+
+### 023 · 2026-12-07 18:58 CET · 046 · Regression und GPU-Kaltstart abgenommen
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** Playwright, Vulkan, openai/gpt-5
+- **Prompt/Auftrag:** 046: Zwei Katzenläufe plus E2E, Raum und Puzzle exklusiv, GPU-Sichtprüfung für S5.
+- **Ergebnis:** katze-1/katze-2/e2e/raum-leben/puzzle/kaltstart jeweils 0. GPU-Kachel-Maxima Desktop 38,8 < 58,3 und Handy 9,6 < 20; keine Anwendungsfehler. Sichtprüfung: Desktop und Handy ruhig und gemütlich, keine offensichtlichen Renderfehler an Fenster, Wänden und Boden.
+- **Belege:** _work/qa/r2-fix046/{summary.txt,picker-probe.log,kaltstart.log,kaltstart/desktop-start.png,kaltstart/handy-start.png}
