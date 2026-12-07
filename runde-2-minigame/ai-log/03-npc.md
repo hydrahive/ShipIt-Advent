@@ -57,3 +57,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/022-npc-spieluhr.md
 - **Ergebnis:** 36 prozedurale, instanzierte HDR-Lämpchen; zwei sichtbare Meshes, keine echten Lichter. Vier Modi warm/funkeln/lauf/aus, Kabeltreffer statt einer Fläche über Glas und Hover/Touch-Puls.
 - **Belege:** src/life/fairy-lights.ts; QA folgt.
+
+### 009 · 2026-12-07 14:19 CET · Touch- und GPU-Prüfung
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/022-npc-spieluhr.md
+- **Ergebnis:** Echte Taps in Desktop- und Handy-Ansicht. Prüft Deckel, Figur, Kurbel, Melodie und Tonquellen, Stop/Ende, Lichtfolge/Schaltton, Fenster-Tap und Päckchen. Optional GPU-Aufnahmen.
+- **Belege:** tests/raum-leben2.mjs; Messung folgt.
