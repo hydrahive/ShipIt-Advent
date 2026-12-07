@@ -107,13 +107,30 @@ export function startApp(parent: HTMLElement) {
 
   ctx.state.go('room');
   const clock = new THREE.Clock();
-  renderer.setAnimationLoop(() => {
+  const gl = renderer.getContext() as WebGL2RenderingContext; // Three r187 setzt WebGL 2 voraus.
+  let pendingFrame: WebGLSync | null = null;
+  renderer.domElement.addEventListener('webglcontextlost', () => { pendingFrame = null; });
+  const animate = () => {
     const dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime;
-    renderer.info.reset();
     world.update(dt, t);
     for (const fn of frames) fn(dt, t);
+    // Auf schwachen Renderern den Browser nicht mit weiteren Frames blockieren.
+    // Eingaben, Uhr und Animationen laufen unabhängig vom Rückstau weiter.
+    if (pendingFrame) {
+      if (gl.clientWaitSync(pendingFrame, 0, 0) === gl.TIMEOUT_EXPIRED) return;
+      gl.deleteSync(pendingFrame); pendingFrame = null;
+    }
+    renderer.info.reset();
     if (renderPass) renderPass(dt); else renderer.render(scene, camera);
-  });
+    if (ctx.quality.level === 'low' && !gl.isContextLost()) {
+      pendingFrame = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      gl.flush();
+    }
+  };
+  // Initiale Texturen und das Browser-load-Ereignis nicht mit dem ersten
+  // teuren WebGL-/Schattenpass konkurrieren lassen.
+  if (document.readyState === 'complete') renderer.setAnimationLoop(animate);
+  else addEventListener('load', () => renderer.setAnimationLoop(animate), { once: true });
 
   // Test-/QA-Hooks (gpu-page.mjs erwartet __SHIPIT_TUNE__.renderer)
   Object.assign(window, { __SHIPIT_TUNE__: { renderer, scene, camera }, __R2__: { ctx, world, open: openGame, close: closeGame, progress, finale: () => events.emit('finale:start', {}) } });
