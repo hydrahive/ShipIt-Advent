@@ -49,6 +49,8 @@ export function bindAudio(ctx: Ctx): void {
       }
       case 'fireplace': audio.sfx('fire', { volume: .73 }); break;
       case 'boot': audio.sfx('pop', { pitch: .52, volume: .6 }); break;
+      case 'musicbox': break;                                             // Melodie spielt life/music-box.ts selbst (022)
+      case 'lights': audio.sfx('click', { volume: .35, pitch: 1.4 }); break;  // Lichterkette schaltet (022)
       case 'breath': audio.sfx('step_snow', { volume: .18, pitch: 1.7 }); break;   // Fingerstrich auf der Scheibe (Polishing 023)
       case 'cat': playRoomDetail(audio, detail === 'look' ? 'catLook' : 'catPurr'); break;
       default: audio.sfx('click');
