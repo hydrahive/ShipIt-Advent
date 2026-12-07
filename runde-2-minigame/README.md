@@ -1,0 +1,96 @@
+# 🎁 Nikolausabend
+
+Unser Beitrag zu Runde 2 („Minigame“, Thema Nikolaus) von *Ship It Adventure* spielt in einer ruhigen Heiligabend-Stube mit Kerzenbaum und Winterlandschaft. Unter dem Baum liegen fünf Päckchen vom Nikolaus. Beim Öffnen wächst das jeweilige Minispiel aus dem Päckchen – ohne Ladebildschirm.
+
+**Spielen:** [Nikolausabend auf GitHub Pages](https://hydrahive.github.io/ShipIt-Advent/runde-2/) wird mit Freigabe des Auftraggebers veröffentlicht, bis dahin lokal (siehe „Bauen, starten, testen“). Für den Einstieg empfehlen wir Chrome/Chromium mit WebGL und eingeschaltetem Ton. Auf Handy und Tablet kannst du tippen und wischen. Die Musik startet erst nach dem ersten Klick oder Tipp.
+
+## Bilder
+
+![Heiligabend-Stube mit Kerzenbaum und Päckchen](media/02-stube.png)
+
+![Geöffnetes Nikolaus-Schiebepuzzle](media/03-puzzle.png)
+
+![Stube im Handy-Hochformat](media/h2-stube.png)
+
+[Trailer (40 Sekunden)](media/trailer.mp4) · [Medien und Aufnahmeverfahren](media/README.md) · [Post-Text zur Abgabe](media/POST.md)
+
+## Die fünf Spiele
+
+| Päckchen | Spiel und Bedienung | Bestwert |
+|---|---|---|
+| Rot | **Nikolaus-Schiebepuzzle:** Schiebe im 3×3-Feld ein Teil neben der Lücke per Klick, Tipp oder Wisch hinein. Das vollständige Bild löst eine kleine Nikolaus-Animation aus; „Nächstes Bild“ wechselt das Motiv. | Bestzeit und Zugrekord je Motiv |
+| Grün | **Nikolaus-Memory:** Decke zwei Karten per Klick oder Tipp auf. Finde alle acht Weihnachtspaare mit möglichst wenigen Zügen. | Wenigste Züge |
+| Blau | **Kerzen-Melodie (Lichter-Simon):** Starte und tippe die Kerzen in der vorgespielten Reihenfolge an. Pro Runde kommt ein zufälliger Ton hinzu; unter den ersten vier Tönen kommt jede Kerze einmal vor, danach sind Wiederholungen möglich. | Längste richtig wiederholte Folge; Stern und Bestwert ab drei Tönen |
+| Gold | **Geschenke fangen:** Bewege den Sack mit Maus oder Finger, fange Nikolaus’ Geschenke und weiche der Kohle aus. | Gefangene Geschenke; Stern und Bestwert ab fünf |
+| Weiß | **Stiefel füllen:** Klicke oder tippe, wenn die Leckerei über dem Stiefel pendelt, um sie loszulassen. | Treffer; Stern und Bestwert ab fünf |
+
+Bestwerte und goldene Sterne werden lokal in diesem Browser gespeichert (`localStorage`). Den Stern gibt es fürs Schaffen, nicht fürs Öffnen. Nach dem letzten Stern und der Rückkehr in die Stube leuchtet der Baum auf, goldener Schnee fällt und die Nikolaus-Grußkarte erscheint.
+
+## Im Raum anklickbar
+
+Außer den Päckchen gibt es neun Arten von Raumzielen:
+
+| Ziel | Reaktion |
+|---|---|
+| Fenster | Nikolaus kommt im Schlitten vorbei und winkt. |
+| Baumkerzen | Auspusten oder wieder anzünden. |
+| Christbaumkugeln | Schwingen und erklingen beim Anstupsen. |
+| Kamin | Ein Scheit wird nachgelegt, Funken steigen auf (im Handy-Hochformat außerhalb des Bilds). |
+| Nikolausstiefel am Fenster | Wackelt und lässt eine Mandarine hüpfen. |
+| Katze | Streckt sich und schnurrt; nach wiederholtem Antippen schaut sie zum Fenster. |
+| Spieluhr | Der Deckel öffnet sich, die Figur dreht sich und eine Melodie erklingt. |
+| Lichterkette | Schaltet zwischen warmem Leuchten, Funkeln, Lauflicht und Aus um. |
+| Fensterhauch | Per Wisch mit Finger oder Maus auf die Scheibe zeichnen; die Spur verblasst. Im Handy-Gesamtbild ist sie schwer zu erkennen. |
+
+Auch ohne Eingabe flackern die Kerzen, fällt Schnee, bewegt sich die schlafende Katze und der Nikolaus fliegt am Fenster vorbei.
+
+## Steuerung
+
+- **Maus:** Über ein Päckchen fahren, um es hervorzuheben; klicken zum Öffnen. Mausbewegungen ändern leicht den Blickwinkel.
+- **Touch:** Titelkarte und Päckchen antippen, in den Spielen tippen oder wischen. Päckchen und mehrere Raumziele geben nach etwa acht Sekunden ohne Eingabe einen kurzen Hinweis-Puls. Auf Geräten mit Bewegungssensor ist leichtes Kippen möglich, sofern der Browser es erlaubt.
+- **Zurück in die Stube:** ✕ im Panel, **Esc** oder im Panel nach unten wischen. Der Stumm-Schalter bleibt auch beim Spielen erreichbar.
+
+## Qualitätsstufen
+
+**Niedrig**, **Mittel** und **Hoch** ändern die maximale Pixelratio, Schattenauflösung, Partikelmenge und Nachbearbeitung. Niedrig behält Schatten, reduziert aber die Auflösung und spart Effekte. Auf Handys, Tablets mit grobem Zeiger und kleinen Fenstern startet das Spiel automatisch auf Niedrig, sonst auf Hoch. Über den Qualitätsknopf wechseln oder beim Start `?q=low`, `?q=medium` oder `?q=high` an die URL hängen.
+
+## Gerätematrix
+
+| Gerät / Format | Chrome/Chromium | Firefox | Safari |
+|---|---|---|---|
+| Desktop | Auf Hardware-GPU geprüft | Nicht automatisch geprüft | Nicht automatisch geprüft |
+| Handy hochkant und quer | Geräteformat mit Touch auf Hardware-GPU emuliert | Nicht automatisch geprüft | Nicht automatisch geprüft |
+| Tablet hochkant und quer | Geräteformat mit Touch auf Hardware-GPU emuliert | Nicht automatisch geprüft | Nicht automatisch geprüft |
+
+Der [Matrix-Test](tests/t6-matrix.mjs) und das [Lead-Log](ai-log/00-lead.md) dokumentieren den Chromium-Lauf. Die Emulation ersetzt keinen Test auf echten Handys oder Tablets. Hinweise für Firefox und Safari stehen in der [Prüfliste](docs/PRUEFLISTE.md).
+
+## Technik
+
+- **Grafik und Build:** Three.js 0.187.0, TypeScript und Vite 8.4.0. Statischer Build mit relativer Basis für GitHub Pages; `dist/` rund 1,64 MB.
+- **Renderlast:** Im letzten protokollierten GPU-Kaltstart 184 Draw Calls am Desktop und 140 im Handy-Format (siehe [Lead-Log](ai-log/00-lead.md), Eintrag zur Stabilisierung). Das sind Messwerte dieses Stands, keine garantierten Werte für jedes Gerät.
+- **Audio:** Web Audio synthetisiert Musik, Kaminambiente und Effekte. Die Playlist nutzt gemeinfreie Melodien: „Stille Nacht“ (Franz Xaver Gruber, 1818) und „O Tannenbaum“ (traditionelle Melodie; Weihnachtsfassung von Ernst Anschütz, 1824). Zum Finale spielt „Jingle Bells“ (James Lord Pierpont, 1857). Im Spiel-Panel klingt der Raum gedämpft.
+
+## Bauen, starten, testen
+
+Aus `runde-2-minigame/`. `npm install` ist nur bei einer frischen lokalen Einrichtung nötig, wenn die Projektabhängigkeiten noch fehlen.
+
+```sh
+npm install
+npm run dev         # lokale URL steht in der Terminalausgabe
+npm run build       # GLSL- und Typprüfung, dann statischer Build nach dist/
+npm run preview     # gebauten Stand lokal ansehen
+```
+
+Für Browser-Tests die gemeinsame Sperre verwenden. Einzeltest: `npm run test:e2e`; Serienlauf: `bash tests/alle.sh <Ausgabeordner>` – jeweils unter `mit-sperre.sh`. Befehle, Voraussetzungen und alle Suiten stehen in der [Testübersicht](tests/README.md).
+
+## KI-Nachweis
+
+- [AI_PROCESS.md](AI_PROCESS.md): Vorgehen, Werkzeuge und Zahlen aus den Quellen
+- [ai-log/](ai-log/): Rollen-Logs und Arbeitsaufträge; [Asset-Register mit SHA-256](ai-log/assets.jsonl)
+- [CREDITS.md](CREDITS.md): Herkunft und Lizenz der Assets
+- [Auftrag](docs/AUFTRAG.md) · [Ziel und Abnahmepunkte](docs/ZIEL.md) · [Plan](docs/PLAN.md) · [Status](docs/STATUS.md) · [Gesprächsprotokoll](../docs/GESPRAECH.md)
+
+## Lizenz
+
+- **Code:** Vorerst alle Rechte beim Auftraggeber. Eine Lizenz wird vor der Veröffentlichung festgelegt.
+- **Assets:** Selbst erzeugt (prozedural oder KI), CC0 oder gemeinfrei. Herkunft und Lizenz stehen in [CREDITS.md](CREDITS.md).
