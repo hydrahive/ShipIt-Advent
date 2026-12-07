@@ -303,3 +303,48 @@ Der öffentliche Link aus dem Post-Entwurf liefert HTTP 404. Die bestehende loka
 - **Abgleich Abschnitt ↔ MP3** (`_work/trailer-047/messung-lead-1916.txt`, Hüllkurven-Korrelation 50 ms gegen alle 7 MP3s): Stube r 0,79 (nächstes 0,34), Memory 0,99 (0,21), Simon 0,82 (0,33), Puzzle 0,93 (0,14), Finale 0,69 (0,18).
 - **Standbilder (gpt-5, je einmal „Was zeigt dieses Bild? Gibt es Darstellungsfehler?“):** 8 s „gemütliches … Wohnzimmer … Santas Schlitten vor dem verschneiten Fenster. Keine offensichtlichen Darstellungsfehler“; 24 s „Minispiel namens ‚Kerzen-Melodie‘ … Offensichtliche Darstellungsfehler sind nicht erkennbar“; 37 s „Stube … Strümpfe, schlafender Katze … Auffällige Darstellungsfehler sehe ich keine“ (`_work/trailer-047/bild-{8,24,37}.png`).
 - **Register:** `ai-log/assets.jsonl:56` (sha256 424938e6…, 14 098 875 B) = Datei.
+
+### 008 · 2026-12-07 19:20 CET · Trailer auf GPU neu aufgenommen und Lyria-Tonspur vermessen
+- **Agent/Rolle:** schneekugel-engine / Medien
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt); FFmpeg, Playwright, NVIDIA RTX 5060 Ti; openai/gpt-5 (Einzelbewertungen)
+- **Prompt/Auftrag:** prompts/047-media-trailer-soundtrack.md
+- **Ergebnis:** 40 s auf Basis 46f3200 (inkl. baeed27), feste Bildzeiten unverändert. Crossfades von je 1,2 s um 16/21,5/28/34 s. Dynamisches Loudnorm erhöhte Simons relativen Gain in der Probe auf 49,20 %; zweipassiges lineares Loudnorm erhält in der Endfassung 35,04 %. Fangen und Stiefel kommen im Bildablauf nicht vor und bleiben ungenutzt.
+- **Belege:** Branch r2/media/trailer-soundtrack. Der Lead hat während des Auftrags 8909849 mit 65a69f7 in den Worktree gemergt. Um den ausdrücklich geforderten Aufnahme-Stand zu erhalten, wurde die Endfassung im isolierten Worktree bei 9550849 (Spielcode exakt 46f3200) aufgenommen und unverändert auf den Branch kopiert. Exklusive Sperre über Runde-1 mit-sperre.sh; Preview 18273, nicht 18104. Typecheck, Build und MEDIA_OUT=media node tests/tools/media-verify.mjs erfolgreich. K2: Post-Entwurf, GPU-Bilder und Trailer vorhanden; HEAD auf den öffentlichen Spiellink meldet HTTP/2 404.
+
+#### Messung der Endfassung
+
+Belege im Workspace: `_work/qa/r2-media-trailer/basis-46f3200/` (`aufnahme.log`, `media-verify.txt`, `ffprobe.json`, `ebur128.log`, `ton-abgleich.txt`, `trailer-pegel.svg` und drei Trailer-PNGs; Messskript `../ton-abgleich.py`). Das Pegelbild zeigt Mono-RMS in 100-ms-Fenstern, mit grauen 1,2-s-Bändern und markierten Übergangsmitten. Die Standbilder sind mit FFmpeg bei 8, 24 und 37 s direkt aus dem H.264-GPU-Mitschnitt extrahiert.
+
+`media/trailer.mp4`: 14.098.875 Byte, SHA-256 `424938e68c6d9da57f2cea902184248ef7200970c0a41534443e7c7cf227fb21`. `ffprobe`: 40,000 s je Stream, H.264/yuv420p 1920×1080 25 fps (1000 Frames), AAC 48 kHz stereo (1876 Frames). `ffmpeg -i media/trailer.mp4 -vn -af ebur128=peak=true -f null -`: −16,1 LUFS integriert, LRA 10,9 LU, True Peak −3,9 dBTP. `media-verify`: alle 16 PNGs geprüft; `Trailer-Lautheit: -16.1 LUFS; +faststart`.
+
+Samplegenauer Pearson-Abgleich bei Null-Lag: FFmpeg dekodiert die AAC-Tonspur und die sieben MP3s nach Mono-PCM mit 12 kHz. Verglichen wird außerhalb der Fades, jede Quelle zeitversetzt um ihren Einsatz im Trailer. Gain = Steigung PCM-Trailer gegen PCM-Quelle; Gegenproben mit identischem Track-Zeitfenster aus den anderen sechs MP3s.
+
+```text
+stube    2.0–15.0s  r=0.999747  Gain=1.3979  größter |r| der 6 Gegenproben: 0.015102 (fangen)
+memory  17.0–20.8s  r=0.999772  Gain=1.4019  größter |r| der 6 Gegenproben: 0.013479 (puzzle)
+simon   22.2–27.3s  r=0.999973  Gain=0.4906  größter |r| der 6 Gegenproben: 0.025714 (finale)
+puzzle  28.7–33.3s  r=0.999791  Gain=1.3983  größter |r| der 6 Gegenproben: 0.010438 (simon)
+finale  34.7–38.8s  r=0.999785  Gain=1.3967  größter |r| der 6 Gegenproben: 0.015557 (simon)
+Simon-Gain / Mittel der Nachbarszenen: 35.04 % (-9.11 dB)
+```
+
+#### GPU-Standbilder: GPT‑5-Einzelbewertungen (wörtlich)
+
+Frage: „Einzelbewertung dieses GPU-Standbilds auf Deutsch, höchstens 70 Wörter: Was ist sichtbar, gibt es Darstellungsfehler? Gib je eine Note von 1–10 (10 = sehr gut) mit kurzer Begründung für Gesamtbild und wichtigsten Ausschnitt.“ Beim Finale zusätzlich: „Lies sichtbaren Text rechts oben.“
+
+`trailer-08s.png`:
+
+> Zu sehen: gemütliches Weihnachtswohnzimmer mit Baum, Geschenken, Kamin, Fenster (Santa-Schlitten) und schlafender Katze. Rendering weitgehend sauber: warme Beleuchtung, plausible Schatten. Mängel: vereinfachte Materialien/Fell, leichtes Aliasing an Kanten, fehlende Reflexionen/Global Illumination, uniforme Flammen, minimales Light‑Leak am Kamin. Wichtigster Ausschnitt: Weihnachtsbaum mit Kerzen und Geschenken – hübsches Licht, aber low‑poly Nadeln und etwas überstarker Bloom. Gesamtbild: 8/10. Wichtigster Ausschnitt: 7/10.
+
+`trailer-24s.png`:
+
+> Zu sehen: weihnachtliche Szene mit Tannenbaum; darüber ein UI-Fenster „Kerzen‑Melodie“ mit vier farbigen Kerzen-Buttons. Darstellungsfehler: sehr aggressiver Tiefenschärfe-/Weichzeichner im Hintergrund, starkes Bloom an Kerzenlichtern, dadurch Detailverlust; leichte Kompressionsartefakte im Bokeh. UI hingegen scharf und flimmerfrei.
+> Gesamtbild: 7/10 – stimmig, aber Hintergrund zu verwaschen.
+> Wichtigster Ausschnitt (UI): 9/10 – sehr klar, gute Typografie und Kontraste.
+
+`trailer-37s.png`:
+
+> Zu sehen: gemütliches Weihnachtswohnzimmer mit Baum, Geschenken, Kamin, Sessel mit Keksen, schlafender Katze, Fenster auf verschneiten Wald; Lichter/Strümpfe. Text: „Frohen Nikolausabend! – Dein Nikolaus – Alle fünf Päckchen geschafft“.
+> Darstellungsfehler: leichtes Aliasing an Fensterrahmen/Ästen, teils übertriebener Bloom/Partikel im Innenraum, minimale Flammen-Clips.
+> Note Gesamtbild: 8/10 – stimmige Beleuchtung, Atmosphäre.
+> Wichtigster Ausschnitt (Baum/Geschenke/Katze): 9/10 – detailreich, warm, sehr sauber.
