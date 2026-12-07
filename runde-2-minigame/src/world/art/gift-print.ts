@@ -1,0 +1,83 @@
+import * as THREE from 'three';
+import type { GameId } from '../../core/types';
+
+function ink(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas 2D für Geschenkpapier nicht verfügbar');
+  return [canvas, ctx];
+}
+
+function toTexture(canvas: HTMLCanvasElement) {
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+export function wrapping(id: GameId, color: number) {
+  const [canvas, p] = ink(384, 384);
+  p.fillStyle = `#${color.toString(16).padStart(6, '0')}`;
+  p.fillRect(0, 0, canvas.width, canvas.height);
+  let phase = color >>> 0;
+  const rand = () => ((phase = (Math.imul(phase, 1664525) + 1013904223) >>> 0) / 4294967296);
+  for (let i = 0; i < 8200; i++) {
+    p.fillStyle = i % 2 ? 'rgba(255,244,218,.08)' : 'rgba(17,9,13,.08)';
+    p.fillRect(rand() * 384, rand() * 384, rand() * 4 + .4, rand() * 2 + .4);
+  }
+  p.strokeStyle = id === 'boots' ? '#9a403b' : '#f8daad';
+  p.fillStyle = p.strokeStyle;
+  p.lineWidth = 2.3;
+  if (id === 'catch') {
+    p.lineWidth = 6;
+    p.globalAlpha = .24;
+    for (let i = -384; i < 760; i += 32) {
+      p.beginPath(); p.moveTo(i, 0); p.lineTo(i - 384, 384); p.stroke();
+    }
+  }
+  for (let y = 0; y <= 6; y++) for (let x = -1; x <= 6; x++) {
+    p.save();
+    p.translate(x * 64 + (y % 2) * 32, y * 64);
+    p.rotate((x + y) % 3 * .11);
+    p.globalAlpha = id === 'boots' ? .64 : .74;
+    if (id === 'simon' || id === 'puzzle') {
+      const axes = id === 'simon' ? 6 : 4;
+      for (let i = 0; i < axes; i++) {
+        p.beginPath(); p.moveTo(0, 0); p.lineTo(0, -13);
+        p.moveTo(-4, -8); p.lineTo(0, -5); p.lineTo(4, -8); p.stroke();
+        p.rotate(2 * Math.PI / axes);
+      }
+    } else if (id === 'memory') {
+      p.beginPath(); p.moveTo(0, -12); p.lineTo(9, -2); p.lineTo(5, -2); p.lineTo(12, 8);
+      p.lineTo(2, 8); p.lineTo(2, 13); p.lineTo(-2, 13); p.lineTo(-2, 8); p.lineTo(-12, 8);
+      p.lineTo(-5, -2); p.lineTo(-9, -2); p.closePath(); p.fill();
+    } else {
+      p.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const a = i * Math.PI / 5 - Math.PI / 2, r = i % 2 ? 4 : id === 'boots' ? 11 : 8;
+        p.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      p.closePath(); p.fill();
+    }
+    p.beginPath(); p.arc(23, 18, 2, 0, Math.PI * 2); p.fill();
+    p.restore();
+  }
+  return toTexture(canvas);
+}
+
+export function senderTag() {
+  const [canvas, p] = ink(512, 288);
+  const warm = p.createLinearGradient(0, 0, 510, 288);
+  warm.addColorStop(0, '#f7e6bf'); warm.addColorStop(1, '#dfc79c');
+  p.fillStyle = warm; p.fillRect(0, 0, 512, 288);
+  p.lineWidth = 3; p.strokeStyle = '#a47a51'; p.strokeRect(15, 15, 482, 258);
+  p.fillStyle = '#36251b';
+  p.textBaseline = 'middle';
+  p.font = '39px Georgia, serif'; p.fillText('Von:', 55, 92);
+  p.font = 'italic bold 83px Georgia, serif'; p.fillText('Nikolaus', 43, 175);
+  p.strokeStyle = '#883d32'; p.lineWidth = 4;
+  p.beginPath(); p.moveTo(285, 226); p.bezierCurveTo(340, 250, 416, 229, 460, 213); p.stroke();
+  p.fillStyle = '#8c6b47'; p.beginPath(); p.arc(35, 38, 10, 0, Math.PI * 2); p.fill();
+  return toTexture(canvas);
+}

@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { PRESENTS, ROOM, WINDOW } from '../config/layout';
 import type { Ctx, World } from '../core/types';
+import { senderTag } from './art/gift-print';
 import { createFireplace } from './fireplace';
 import { box, surface, timber } from './materials';
 import { createPresent } from './presents';
@@ -65,7 +66,8 @@ export function createWorld(ctx: Ctx): World {
   const tickWindow = createWindow(room, ctx);
   const tickFire = createFireplace(room);
   const tree = createTree(ctx); scene.add(tree.root);
-  const presents = PRESENTS.map(p => createPresent(p.id, p));
+  const tag = senderTag();
+  const presents = PRESENTS.map(p => createPresent(p.id, p, tag));
   for (const p of presents) scene.add(p.root);
   return { presents, update(dt, t) { tree.update(dt, t); tickFire(t); tickWindow(t); } };
 }

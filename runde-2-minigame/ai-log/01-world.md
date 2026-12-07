@@ -22,3 +22,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/002-world-stube.md
 - **Ergebnis:** Echte Wandöffnung mit Holzlaibung und Bank; prozeduraler Mondhimmel, getrennte Tannen-/Schneehügel-Ebenen, animierte Flocken in drei Qualitätsstufen, zwei rote Nikolausstiefel mit gerolltem Fellrand.
 - **Belege:** src/world/window.ts; externe Modelle nicht verwendet
+
+### 004 · 2026-12-07 11:56 CET · Fünf Nikolauspäckchen
+- **Agent/Rolle:** schneekugel-world / 3D
+- **Modell/Tool:** OpenAI GPT / Three.js / Canvas 2D
+- **Prompt/Auftrag:** prompts/002-world-stube.md
+- **Ergebnis:** Fünf bedruckte Schachteln in gestaffelter Position (±0,15 m), getrennte Deckel mit hinterem Pivot und daran befestigter Satinschleife und Anhänger; Hover-/Touch-Glühen, ausblendbarer goldener Fünfzack. Der Lead-Picker und Feature-Flags bleiben unverändert.
+- **Belege:** src/world/presents.ts; Canvas-Quelle src/world/art/gift-print.ts mit sha256 registriert
