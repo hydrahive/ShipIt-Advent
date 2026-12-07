@@ -4,7 +4,7 @@ import { celebration } from './celebration';
 import { fallbackCount, loadPictures, nextIndex, placeholder, rememberNext } from './pictures';
 import './puzzle.css';
 
-const hint = 'Tippe ein Teil neben der Lücke an oder schiebe es mit dem Finger hinein.';
+const hint = 'Tippe auf ein Teil neben der Lücke oder wische es hinein.';
 const time = (ms: number) => {
   const seconds = Math.floor(ms / 1000);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
@@ -26,7 +26,7 @@ export const puzzle: GameDef = {
       <dl class="pz-stats">
         <div><dt>Züge</dt><dd class="pz-moves">0</dd></div>
         <div><dt>Zeit</dt><dd class="pz-time">0:00</dd></div>
-        <div><dt>Bestzeit</dt><dd class="pz-best">–</dd></div>
+        <div><dt>Bestzeit</dt><dd><span class="pz-best">–</span><small class="pz-best-moves" hidden></small></dd></div>
       </dl>
       <div class="pz-stage">
         <div class="pz-board" role="group" aria-label="Schiebepuzzle, drei mal drei">
@@ -47,6 +47,7 @@ export const puzzle: GameDef = {
     const boardEl = get('.pz-board'), peek = get<HTMLButtonElement>('.pz-peek'), again = get<HTMLButtonElement>('.pz-again');
     const caption = get('.pz-caption'), cheer = get('.pz-cheer'), status = get('.pz-sr');
     const movesEl = get('.pz-moves'), timeEl = get('.pz-time'), bestEl = get('.pz-best');
+    const bestMovesEl = get('.pz-best-moves');
     const tiles = GOAL.slice(0, EMPTY).map(tile => {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'pz-tile'; button.dataset.tile = String(tile);
@@ -71,7 +72,8 @@ export const puzzle: GameDef = {
     function updateBest() {
       const best = api.best();
       bestEl.textContent = best?.ms == null ? '–' : time(best.ms);
-      if (best?.moves != null) bestEl.append(Object.assign(document.createElement('small'), { textContent: ` · ${best.moves} Z` }));
+      bestMovesEl.hidden = best?.moves == null;
+      bestMovesEl.textContent = best?.moves == null ? '' : `Rekord: ${best.moves} ${best.moves === 1 ? 'Zug' : 'Züge'}`;
     }
     function render() {
       const gap = board.indexOf(EMPTY);
@@ -159,7 +161,9 @@ export const puzzle: GameDef = {
     }
     function action(button: HTMLButtonElement, run: () => void) {
       let tap: { id: number; x: number; y: number } | null = null;
+      let lastTouch = -Infinity;
       button.addEventListener('pointerdown', event => {
+        if (event.pointerType !== 'touch') lastTouch = -Infinity;
         if (event.pointerType === 'touch' && event.isPrimary && !button.disabled) {
           tap = { id: event.pointerId, x: event.clientX, y: event.clientY };
         }
@@ -169,12 +173,13 @@ export const puzzle: GameDef = {
         if (tap?.id !== event.pointerId) return;
         const valid = Math.hypot(event.clientX - tap.x, event.clientY - tap.y) < 14;
         tap = null;
+        lastTouch = performance.now();
         if (valid && !button.disabled) run();
       });
       // Chromium kann direkt nach einem Wisch den synthetischen Touch-Klick unterdrücken.
       // Touch daher per Pointer behandeln, echte Maus- und Tastatur-Klicks normal weiterreichen.
       button.addEventListener('click', event => {
-        if ((event as PointerEvent).pointerType !== 'touch') run();
+        if (!button.disabled && (event.detail === 0 || performance.now() - lastTouch > 600)) run();
       });
     }
     action(peek, () => showPreview(!previewing));

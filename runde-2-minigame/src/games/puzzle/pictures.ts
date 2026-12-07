@@ -8,8 +8,8 @@ export async function loadPictures(signal: AbortSignal): Promise<Picture[]> {
     const list: unknown = await response.json();
     if (!Array.isArray(list)) return [];
     return list.filter((entry): entry is Picture => typeof entry?.title === 'string' && entry.title.trim().length > 0
-      && typeof entry.file === 'string' && /^[\w-]+(?:\.[\w-]+)*\.(?:webp|png|jpe?g|avif)$/i.test(entry.file))
-      .map(({ file, title }) => ({ file: `${dir}${file}`, title }));
+      && typeof entry.file === 'string' && /^[\p{L}\p{N}_ -]+(?:\.[\p{L}\p{N}_ -]+)*\.(?:webp|png|jpe?g|avif)$/iu.test(entry.file))
+      .map(({ file, title }) => ({ file: `${dir}${encodeURIComponent(file)}`, title }));
   } catch { return []; }
 }
 
