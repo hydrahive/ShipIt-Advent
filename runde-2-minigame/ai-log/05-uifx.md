@@ -162,3 +162,18 @@ Ausschnitt: „Realismus: 3/10 – klar computergeneriert/stylisiert (3D-Render)
 - **Prompt/Auftrag:** prompts/035-fx-materialien.md
 - **Ergebnis:** Kaminatlas mit individuellen Steinen, Mörtelrelief und Rauheit; variierende Dielenbreiten, kontraststärkere Maserung, Papierfasern und besser lesbare Signatur.
 - **Belege:** src/world/art/{surfaces,gift-print}.ts und src/world/presents.ts; GPU-Messung folgt.
+
+### 019 · 2026-12-07 17:04 CET · Realismus C – Versuch 2 und Entscheidung
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** Chromium/Vulkan und analyze_image openai/gpt-5
+- **Prompt/Auftrag:** prompts/035-fx-materialien.md
+- **Ergebnis:** Baseline 5/6/6 → 6, Versuch 2: 5/6/6 → 6, Stimmung 9/9/9 → 9. Build, E2E und Puzzle grün, keine Fehler, RTX 5060 Ti: 184 Calls / 60,12 FPS. Bester Stand 8c7f75e bleibt auf dem Branch: nicht übernehmen (Median 6 statt ≥7; zwei Versuche ausgeschöpft). Kachelmaximum 38,30/255 bei (1568, 640), animierte Szene.
+- **Belege:** _work/qa/r2-real/c/versuch-2/ (Gesamtbild, Ausschnitt, messung.json, suiten.log).
+
+Neutral, drei getrennte Bewertungen (wörtlicher Auszug):
+
+1. „Realismus: 5 · Stimmung: 9“ — „Deutlich stilisierter 3D-Look: gleichmäßige Oberflächen und simple Flammen, kaum Mikrodetails und realistische Materialreflexe.“
+2. „Realismus: 6 · Stimmung: 9“ — „Der Stil wirkt klar gerendert: gleichförmige Tannennadeln, sehr glatte Materialien und fehlende Fensterreflexionen mindern die Glaubwürdigkeit.“
+3. „Realismus: 6 · Stimmung: 9“ — „Gleichmäßige Holztexturen, harte Kanten am Kamin und sehr „saubere“ Geschenke verraten das Render; auch der Schnee draußen und der schlafende Kater sind etwas zu simpel modelliert.“
+
+Ausschnitt: „Realismus: 3/10 – deutlich als 3D/CGI erkennbar (vereinfachte Geometrie, gleichmäßige Texturen, stilisierte Flammen, wenig feine Details).“
