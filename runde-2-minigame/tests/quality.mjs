@@ -33,7 +33,9 @@ const stats = page => page.evaluate(async () => {
     };
   });
   const particles = [];
-  scene.traverse(obj => { if (obj.isPoints && obj.material.uniforms?.uHeight && obj.name !== 'tree-finale-snow') particles.push(obj); });
+  scene.getObjectByName('winterfenster').traverse(obj => {
+    if (obj.isPoints && obj.geometry.hasAttribute('aBrightness')) particles.push(obj);
+  });
   if (particles.length !== 1) throw Error(`Fensterschnee nicht eindeutig: ${particles.length}`);
   return { level: ctx.quality.level, ratio: renderer.getPixelRatio(), shadows: renderer.shadowMap.enabled,
     snow: particles[0].geometry.drawRange.count, post, calls: renderer.info.render.calls };
