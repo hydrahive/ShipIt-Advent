@@ -29,3 +29,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/016-npc-katze.md
 - **Ergebnis:** CC0-Kataloge vorab recherchiert; kein externes Asset. Eigenes getigertes Fell per Vertex-Farben, Kopf mit zwei Augenposen, dehnbarer Schwanz und billiger Kontaktschatten.
 - **Belege:** src/life/cat-model.ts
+
+### 005 · 2026-12-07 13:10 CET · Katzenanimation und Raumziel
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/016-npc-katze.md
+- **Ergebnis:** Atmung und Zucken; Kopfheben und Pfotenstrecken; jeder dritte Tap schaut für etwa drei Sekunden zum Fenster, mit bestehenden Audio-Ereignissen. Eigenes Hover-Leuchten und Touch-Puls.
+- **Belege:** src/life/cat.ts; GPU- und Logikbelege folgen.

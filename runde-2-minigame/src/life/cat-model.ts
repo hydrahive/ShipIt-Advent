@@ -105,7 +105,7 @@ export function catModel() {
     const tone = c(ginger).lerp(c(stripe), .92*blend(Math.cos(i*.94),-.13,.7));
     const a=i*sides+j, b=i*sides+(j+1)%sides;
     tubeCol.push(tone.r,tone.g,tone.b);
-    if (i<along) indices.push(a,b,a+sides,b,b+sides,a+sides);
+    if (i<along) indices.push(a,a+sides,b,b,a+sides,b+sides);
   }
   tail.geometry.setIndex(indices); tail.geometry.setAttribute('position',tubePos);
   tail.geometry.setAttribute('color',new T.Float32BufferAttribute(tubeCol,3));
@@ -133,6 +133,7 @@ export function catModel() {
     vertexShader:'varying vec2 p; void main(){p=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:'varying vec2 p; void main(){float a=1.-smoothstep(.15,1.,length(p));gl_FragColor=vec4(.08,.035,.02,a*.46);}',
   }));
+  shadow.raycast = () => {};
   shadow.rotation.x=-Math.PI/2; shadow.position.set(.028,.001,-.017); root.add(shadow);
   return { root, body, head, ear, paws, tail, eyesShut, eyesOpen, material, curlTail };
 }
