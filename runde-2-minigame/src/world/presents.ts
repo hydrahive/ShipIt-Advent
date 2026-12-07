@@ -139,7 +139,7 @@ export function createPresent(id: GameId, spec: Spec, tagPrint = senderTag()): P
   const star = new THREE.Mesh(new THREE.ExtrudeGeometry(starShape(w * .285), {
     bevelEnabled: true, bevelSize: .005, bevelThickness: .004, bevelSegments: 2, depth: .012,
   }), gold);
-  star.name = 'stern'; star.position.set(0, h + w * .53, d * .20);
+  star.name = 'stern'; star.position.set(0, h + w * .46, d * .60);
   star.visible = false; star.raycast = () => {}; root.add(star);
   const eye = new THREE.Vector3();
   star.onBeforeRender = (_renderer, _scene, camera) => {

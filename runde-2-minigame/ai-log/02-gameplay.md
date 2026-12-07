@@ -132,3 +132,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/024-gameplay-polish.md
 - **Ergebnis:** Echte Bilder, Bildzähler und Titel, Touch-Weg durchs Päckchen, Stern auch nach Reload und Fehlerprotokoll. GPU-Folge mit Zeitstempeln und drei Sternen aus localStorage.
 - **Belege:** tests/puzzle.mjs
+
+### 020 · 2026-12-07 14:28 CET · Sterne näher an die sichtbare Päckchenkante gerückt
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API; openai/gpt-5
+- **Prompt/Auftrag:** prompts/024-gameplay-polish.md
+- **Ergebnis:** Versuch 1: GPU, Bildmodell zählt Desktop 2/3 und Handy 3/3; in Ausschnitten je 3/3. Versuch 2 setzt die Sterne von der Baumseite zur vorderen Deckelkante, um Überlagerungen zu reduzieren. GPU-Suite protokolliert jetzt die projizierten Sternmittelpunkte.
+- **Belege:** _work/qa/r2-gameplay-polish/versuch-1/; src/world/presents.ts; tests/puzzle.mjs

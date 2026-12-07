@@ -144,11 +144,18 @@ try {
         await waitForGpuPage(page);
         const stars = await page.evaluate(() => {
           const { world, ctx } = window.__R2__;
-          return { calls: ctx.renderer.info.render.calls, ids: world.presents.filter(p => p.root.getObjectByName('stern').visible).map(p => p.id) };
+          const positions = {};
+          for (const p of world.presents) {
+            const star = p.root.getObjectByName('stern');
+            if (!star.visible) continue;
+            const point = star.getWorldPosition(ctx.camera.position.clone()).project(ctx.camera);
+            positions[p.id] = [Math.round((point.x + 1) / 2 * innerWidth), Math.round((1 - point.y) / 2 * innerHeight)];
+          }
+          return { calls: ctx.renderer.info.render.calls, ids: Object.keys(positions), positions };
         });
         assert.deepEqual(stars.ids.sort(), ['catch', 'memory', 'simon']);
         if (!touch) assert(stars.calls < 200);
-        console.log(`${view}: ${stars.calls} Draw Calls, 3 Sterne aus localStorage (${stars.ids.join(', ')})`);
+        console.log(`${view}: ${stars.calls} Draw Calls, 3 Sterne aus localStorage ${JSON.stringify(stars.positions)}`);
         await page.screenshot({ path: `${out}/${view}-sterne.png` });
       }
       assert.deepEqual(errors.filter(e => !/VALIDATE_STATUS/.test(e)), []);
