@@ -52,7 +52,8 @@ void main() {
   float width = .0135 * (1.0 + .22 * flash) * pow(max(0.0, sin(3.14159 * t)), .7) * (1.0 - .66 * t);
   float edge = max(fwidth(x) * .8, .00055);
   float body = (1.0 - smoothstep(width - edge, width + edge, abs(x))) * smoothstep(0.0, .075, h) * (1.0 - smoothstep(.91, 1.0, h));
-  float core = exp(-pow(x / .0048, 2.0) - pow((h - .43) * 3.1, 2.0));
+  vec2 coreDist = vec2(x / .0048, (h - .43) * 3.1);
+  float core = exp(-dot(coreDist, coreDist));
   float base = (1.0 - smoothstep(.05, .23, h)) * (1.0 - .85 * flash);
   vec3 heat = mix(vec3(1.34, .29, .025), vec3(3.5, 2.37, 1.25), core) * (1.0 + flash * .95);
   heat = mix(heat, vec3(.24, .46, 1.0), base * .69);
@@ -67,15 +68,14 @@ void main() {
 `;
 
 export function addTreeCandles(root: THREE.Group, tiers: FirBough[][], ctx: Ctx) {
-  // Stabiler Index: je Kranz von vorn über die Seiten, danach hintere Kerzen.
+  // Vier gut sichtbare Kerzen zuerst (Simon), danach der Rest von unten nach oben.
   // Winkelangaben werden an vorhandene Zweigspitzen gebunden, nicht ans Volumen.
   const slots = [
-    [0, -.50], [0, 1.13], [0, -2.05], [0, 2.45],
-    [1, -.99], [1, .46], [1, 2.93],
-    [2, -.24], [2, 1.36], [2, -1.60],
-    [3, -.90], [3, .64],
-    [4, -.26], [4, 1.92],
-    [5, .66],
+    [0, -.50], [1, .46], [2, -.24], [3, .64],
+    [0, 1.13], [0, -2.05], [0, 2.45],
+    [1, -.99], [1, 2.93],
+    [2, 1.36], [2, -1.60],
+    [3, -.90], [4, -.26], [4, 1.92], [5, .66],
   ];
   const used = new Set<FirBough>();
   const geometry = new THREE.PlaneGeometry(1, 1);
@@ -101,7 +101,7 @@ export function addTreeCandles(root: THREE.Group, tiers: FirBough[][], ctx: Ctx)
     new THREE.MeshStandardMaterial({ color: 0x26160e, emissive: 0x310f05, emissiveIntensity: .12 }), slots.length);
 
   const rnd = treeRandom(0xcade1), tmp = new THREE.Object3D();
-  const lights = [0, 5].map(i => {
+  const lights = [0, 1].map(i => {
     const light = new THREE.PointLight(0xffa455, 0, .83, 2);
     light.name = `tree-candle-light-${i + 1}`;
     root.add(light);
@@ -151,7 +151,10 @@ export function addTreeCandles(root: THREE.Group, tiers: FirBough[][], ctx: Ctx)
     const candle: Candle = {
       object: body,
       get lit() { return s.lit; },
-      setLit(on) { s.lit = on; },
+      setLit(on) {
+        s.lit = on;
+        if (!on) s.remaining = 0;
+      },
       flash(ms) {
         if (Number.isFinite(ms) && ms > 0) s.remaining = s.duration = ms * .001;
       },
