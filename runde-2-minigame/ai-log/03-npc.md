@@ -118,3 +118,10 @@ Wörtliche Einzelbewertungen (`openai/gpt-5`):
 
 **Handy, Fenster aus:**
 > Der Mond draußen und der rote Weihnachtsstrumpf auf der Fensterbank leuchten.
+
+### 013 · 2026-12-07 15:24 CET · Lastfeste Spieluhr- und Stiefel-Suiten
+- **Agent/Rolle:** schneekugel-npc / Test
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** 028: Zustandsbasierte Wartezeiten, echte Eingaben und unveränderte Prüferwartungen.
+- **Ergebnis:** Stiefel-Logik hält die Spieluhr für den echten Eingabeschritt an; Raum-Suite wartet auf Tap, Animationszustand und acht vertonte Glockenschläge.
+- **Belege:** tests/stiefel.mjs, tests/raum-leben2.mjs; Laufbelege unter _work/qa/r2-stabil.

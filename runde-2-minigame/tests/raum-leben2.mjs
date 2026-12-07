@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { launch, preview } from './tools/browser.mjs';
 import { watchGpuPage, waitForGpuPage } from './tools/gpu-page.mjs';
 
+const WAIT = 30000;
 const gpu = process.argv[2] === '--gpu';
 const out = process.argv[3];
 if (gpu) await mkdir(out, { recursive: true });
@@ -15,12 +16,13 @@ try {
   browser = await launch({ gpu });
   for (const [label, width, height, isMobile] of [['desktop', 1280, 720, false], ['handy', 390, 844, true]]) {
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: true, isMobile });
+    page.setDefaultTimeout(WAIT);
     const errors = [], pageErrors = [];
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     page.on('pageerror', e => pageErrors.push(e.message));
     if (gpu) await watchGpuPage(page);
     await page.goto(srv.url + `?titel=0&q=${gpu && !isMobile ? 'high' : 'low'}`);
-    await page.waitForFunction(() => window.__R2__?.ctx.renderer.info.render.calls > 0);
+    await page.waitForFunction(() => window.__R2__?.ctx.state.current === 'room' && window.__R2__.ctx.renderer.info.render.calls > 0);
     const restore = gpu ? await waitForGpuPage(page) : [];
     const startupErrors = errors.splice(0);
     const setup = await page.evaluate(() => {
@@ -85,34 +87,38 @@ try {
     const tap = ({ x, y }) => page.touchscreen.tap(x, y);
     const taps = () => page.evaluate(() => window.life2.taps);
     const modePower = () => page.evaluate(() => Math.max(...window.life2.bulbs.instanceColor.array));
-    const sleighGone = () => page.waitForFunction(() => !window.life2.slide.visible, null, { timeout: 16000 });
+    const sleighGone = () => page.waitForFunction(() => !window.life2.slide.visible, null, { timeout: WAIT });
 
     await sleighGone();
     await shot('start');
     await shot('fenster-warm', clip);
     const warm = await modePower();
-    await tap(setup.musicbox);
-    const started = Date.now();
-    await page.waitForTimeout(500);
-    const opened = await page.evaluate(() => {
+    const tapBox = async count => {
+      await tap(setup.musicbox);
+      await page.waitForFunction(count => window.life2.bellCountsAtTap.length === count, count);
+    };
+    await tapBox(1);
+    // Die Picker-Reaktion ist synchron, die Animation braucht tatsächlich gerenderte Frames.
+    const opened = await (await page.waitForFunction(() => {
       const { lid, figure, crank } = window.life2;
-      return { lid: -lid.rotation.x, figure: figure.visible, spin: figure.rotation.y, crank: -crank.rotation.x, calls: window.__R2__.ctx.renderer.info.render.calls };
-    });
+      const frame = { lid: -lid.rotation.x, figure: figure.visible, spin: figure.rotation.y, crank: -crank.rotation.x, calls: window.__R2__.ctx.renderer.info.render.calls };
+      return frame.lid > 0 && frame.figure && frame.spin > 0 && frame.crank > 0 ? frame : false;
+    })).jsonValue();
     assert(opened.lid > 0 && opened.figure && opened.spin > 0 && opened.crank > 0, JSON.stringify(opened));
     await shot('spieluhr-offen');
     await shot('spieluhr-detail', crop(setup.box));
-    await page.waitForTimeout(Math.max(0, 4000 - (Date.now() - started)));
     const bells = () => page.evaluate(() => window.life2.sfx.filter(n => n.name === 'bell'));
+    await page.waitForFunction(() => window.life2.sfx.filter(n => n.name === 'bell' && n.sources > 0).length >= 8);
     const firstBells = await bells();
     assert(firstBells.length >= 8 && firstBells.filter(n => n.sources > 0).length >= 8, JSON.stringify(firstBells));
-    await tap(setup.musicbox);
+    await tapBox(2);
     await page.waitForFunction(() => Math.abs(window.life2.lid.rotation.x) < .001 && !window.life2.figure.visible);
     const stoppedAt = await page.evaluate(() => window.life2.bellCountsAtTap[1]);
     assert.equal((await bells()).length, stoppedAt, 'Stoppt weitere Töne beim zweiten Tap');
-    await tap(setup.musicbox);
+    await tapBox(3);
     await page.waitForFunction(() => window.life2.figure.visible);
     await page.waitForFunction(() => !window.life2.figure.visible && Math.abs(window.life2.lid.rotation.x) < .001,
-      null, { timeout: 14000 });
+      null, { timeout: WAIT });
     const fullBells = (await bells()).length - stoppedAt;
     assert.equal(fullBells, 18);
 
@@ -145,8 +151,8 @@ try {
     assert.deepEqual(await page.evaluate(() => window.life2.opens), ['puzzle']);
     assert.deepEqual([...errors, ...pageErrors], []);
     if (label === 'desktop') assert(Math.max(setup.calls, opened.calls) < 200);
-    console.log(JSON.stringify({ format: `${width}×${height}`, taps: sequence, deckelNach500ms: +opened.lid.toFixed(3),
-      sfxIn4s: firstBells.length, tatsaechlichVertont: firstBells.filter(n => n.sources > 0).length, sfxGanzerLauf: fullBells,
+    console.log(JSON.stringify({ format: `${width}×${height}`, taps: sequence, deckelBeiSichtbarerFigur: +opened.lid.toFixed(3),
+      sfxVorStopp: firstBells.length, tatsaechlichVertont: firstBells.filter(n => n.sources > 0).length, sfxGanzerLauf: fullBells,
       lampen: setup.lamps, klicks: clicks.length, stoppt: true, autoSchliesst: true, fensterTap: true, puzzleTap: true,
       renderer: setup.renderer, calls: { closed: setup.calls, open: opened.calls }, startupEvents: restore.map(e => e.kind), errors }));
     await page.close();

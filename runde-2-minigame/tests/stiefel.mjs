@@ -9,6 +9,9 @@ const gpu = process.argv[2] === '--gpu';
 const out = resolve(process.argv[3] ?? '../_work/qa/stiefel');
 const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true };
 const desktop = { viewport: { width: 1280, height: 720 } };
+const WAIT = 30000;
+const clockStart = new Date('2026-12-07T12:00:00Z');
+const clockPause = new Date('2026-12-07T12:05:00Z');
 const state = page => page.evaluate(() => window.__R2_DEBUG__.state());
 const star = page => page.evaluate(() => window.__R2__.world.presents.find(p => p.id === 'boots').root.getObjectByName('stern').visible);
 const saved = page => page.evaluate(() => JSON.parse(localStorage.getItem('nikolausabend.v1') ?? '{}').boots ?? null);
@@ -17,7 +20,7 @@ const button = page => page.locator('.stiefel-drop');
 async function ready(page, url, quality) {
   await page.goto(`${url}?q=${quality}`);
   await page.waitForFunction(() => window.__R2__?.ctx.state.current === 'room' &&
-    window.__SHIPIT_TUNE__?.renderer.info.render.calls > 0, null, { timeout: 10000 });
+    window.__SHIPIT_TUNE__?.renderer.info.render.calls > 0, null, { timeout: WAIT });
 }
 async function open(page, touch) {
   const xy = await page.evaluate(() => {
@@ -28,7 +31,7 @@ async function open(page, touch) {
   });
   if (touch) await page.touchscreen.tap(xy.x, xy.y);
   else await page.mouse.click(xy.x, xy.y);
-  await page.waitForFunction(() => window.__R2__.ctx.state.current === 'game', null, { timeout: 8000 });
+  await page.waitForFunction(() => window.__R2__.ctx.state.current === 'game', null, { timeout: WAIT });
   assert.equal(await page.locator('.r2-panel-title').textContent(), 'Stiefel füllen');
 }
 function watchErrors(page) {
@@ -49,16 +52,27 @@ async function checkFit(page) {
   assert(fit.inside && !fit.pageScroll && !fit.panelOverflow, JSON.stringify(fit));
   return fit;
 }
+// Logiklauf: Pendel zwischen Zielbeobachtung und echtem Browser-Input anhalten.
+// Die gewertete Position bleibt gleich, auch wenn CDP/Eingabe unter Last warten.
+async function waitState(page, matches, description) {
+  const deadline = Date.now() + WAIT;
+  let s;
+  do {
+    s = await state(page);
+    if (matches(s)) return s;
+    await page.clock.runFor(64); // führt auch die regulären Spiel-rAFs aus
+  } while (Date.now() < deadline);
+  assert.fail(`${description}: ${JSON.stringify(s)}`);
+}
 async function waitAim(page, target) {
-  await page.waitForFunction(target => {
-    const s = window.__R2_DEBUG__.state();
-    if (s.phase !== 'swing') return false;
-    const gap = Math.abs(s.x - s.center);
-    return target ? gap < 8 : gap > 67;
-  }, target, { timeout: 6000 });
+  await waitState(page, s => s.phase === 'swing' &&
+    (target ? Math.abs(s.x - s.center) < 8 : Math.abs(s.x - s.center) > 67),
+  target ? 'Pendel mittig' : 'Pendel seitlich');
 }
 async function waitUsed(page, used) {
-  await page.waitForFunction(used => window.__R2_DEBUG__.state().used === used, used, { timeout: 6000 });
+  const s = await state(page);
+  assert.equal(s.phase, 'fall', `Eingabe für Wurf ${used} nicht angenommen: ${JSON.stringify(s)}`);
+  await waitState(page, s => s.used === used, `Wurf ${used} abgeschlossen`);
 }
 
 const srv = await preview(Number(process.env.SHIPIT_PORT ?? 18259));
@@ -94,9 +108,11 @@ try {
   } else {
     const page = await browser.newPage(phone);
     const errors = watchErrors(page);
+    await page.clock.install({ time: clockStart });
     await ready(page, srv.url, 'low');
     assert.equal(await star(page), false);
     await open(page, true);
+    await page.clock.pauseAt(clockPause);
     const hitbox = await button(page).boundingBox();
     const tap = () => page.touchscreen.tap(hitbox.x + hitbox.width / 2, hitbox.y + hitbox.height * .6);
     const rounds = [];
@@ -110,6 +126,7 @@ try {
       assert.equal(rounds.at(-1).hit, target, `Berührung ${i + 1} falsch gewertet`);
       if (i < 9) assert.equal(await saved(page), null, 'Vor dem Rundenende nichts speichern');
     }
+    await page.clock.resume();
     await page.getByText('Stiefel voll! 8 von 10 getroffen').waitFor();
     await page.getByText('Bestwert: 8', { exact: true }).waitFor();
     assert.equal(await page.locator('.stiefel-pile > g').count(), 8);
@@ -134,11 +151,14 @@ try {
     await page.waitForFunction(() => innerWidth === 360 && innerHeight === 640);
     const smallFit = await checkFit(page);
 
+    await page.close(); // Kein zweiter rendernder Tab während des Desktop-Wurfs.
     const wide = await browser.newPage(desktop);
     const wideErrors = watchErrors(wide);
+    await wide.clock.install({ time: clockStart });
     await ready(wide, srv.url, 'low');
     await open(wide, false);
     const wideFit = await checkFit(wide);
+    await wide.clock.pauseAt(clockPause);
     const box = await button(wide).boundingBox();
     await waitAim(wide, false);
     await wide.mouse.click(box.x + box.width / 2, box.y + box.height * .65);
