@@ -131,3 +131,11 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Auftraggeber 16:44 „REALISMUS-BLOCK der Hauptszene“ (neutrale Messung 3/7 auf media/02-stube.png); prompts/033–036
 - **Ergebnis:** Besitz getrennt ohne Verhaltensänderung (d257162): world/lighting.ts (B), world/art/surfaces.ts + fitBrickUv (C), world/room-decor.ts (A), Anhänger-Canvas je Päckchen (C); tests/tools/neutral-shot.mjs (Desktop 1920×1080 high ohne UI + Handy-FPS low). Baseline neutral gpt-5 (3 Läufe, Frage wörtlich in 033–036): Realismus 5/6/6 → Median 6, Stimmung 9/9/9; Gegenprobe media/02-stube.png 6/9 – die gemeldete 3/7 streut gegenüber dieser Formulierung. Vorab-Regel: Realismus-Median ≥ 7, Stimmung ≥ 8, Calls ≤ 200, Handy ≥ 55 FPS, max. 2 Versuche. Vergeben: A world f1629186, B realismus f511178a, C fx 21dfda6f, D npc bd6d46b1 (Worktrees _wt/r2-realismus-a…d, Ports 18281–18284).
 - **Belege:** _work/qa/r2-real/baseline/{desktop-neutral.png,handy-neutral.png,messung.json,bewertung.txt}
+
+### 018 · 2026-12-07 17:10 CET · Zwischenstand A + C nicht übernommen; Integrationsregel vorab
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude Opus 5.5, git
+- **Prompt/Auftrag:** Berichte f1629186 (A, 033), 21dfda6f (C, 035)
+- **Ergebnis:** A nicht übernommen: Realismus V1 6/6/6, V2 6/5/6 → 6 (≥ 7 gefordert), Stimmung 9, 194 Calls, Handy 60 FPS; bewahrter Stand V1 67f3922 auf r2/realismus/a (Deckenclipping am Sessel gemeldet). C nicht übernommen: V1 4/5/5 → 5, V2 5/6/6 → 6, Stimmung 9, 184 Calls, 60 FPS; bester Stand 8c7f75e auf r2/realismus/c.
+- **Integrationsregel (festgelegt VOR jeder Kombinationsmessung, R-Regel-vorab):** Einzelpakete bewegen die Gesamtnote nicht über das Rauschen (5–6). Nach Eingang von B und D wird EIN Kombinationsstand gebaut (main + bester Stand jedes Pakets, das technisch grün ist; A nur mit behobenem Deckenclipping) und genau einmal gemessen: neutral-shot.mjs, 3 gpt-5-Läufe mit der Frage aus 033–036. Übernahme des Kombinationsstands nur wenn Realismus-Median ≥ 7 UND Stimmung-Median ≥ 8 UND Calls ≤ 200 UND Handy ≥ 55 FPS UND errors [] UND tests/alle.sh 19/19. Sonst kein Merge der Realismus-Pakete; Branches bleiben Nachweis. Keine Nachmessung, kein Austausch einzelner Pakete nach dem Ergebnis.
+- **Belege:** _work/qa/r2-real/a/{v1,v2}/, _work/qa/r2-real/c/{versuch-1,versuch-2}/
