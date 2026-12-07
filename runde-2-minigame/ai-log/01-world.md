@@ -157,3 +157,14 @@ S1: GPU-Bewertungsbilder, beide Mediane 8; `src/world/index.ts:24–29,45–59,1
 - **Prompt/Auftrag:** Lead-Briefing prompts/033-world-raum-bewohnt.md; neutrale Frage unverändert
 - **Ergebnis:** Basis d257162 (Realismus 6, Stimmung 9, Desktop 184 Calls, Handy 60,07 FPS). Übernahme nur ab Realismus 7/Stimmung 8, +≤10 und ≤200 Calls (T5 <200), ≥55 FPS, errors: [], Build/e2e/Puzzle grün. Maximal zwei Versuche. CC0-Suche (Grab3D, Kenney, Quaternius, Poly Pizza) lieferte kein einheitliches Set für diese Stube; keine externen Dateien. Geometrien und Canvas-Motive prozedural, vorhandene Eichenmaps wiederverwendet.
 - **Belege:** shipitgithub/_work/qa/r2-real/baseline/{messung.json,bewertung.txt}; eigener Port 18281
+
+### 020 · 2026-12-07 16:56 CET · 033 · Versuch 1: möbliert, Realismus-Median unverändert
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai/gpt-5; neutral-shot.mjs / Vulkan
+- **Prompt/Auftrag:** 033, neutrale Frage wörtlich
+- **Ergebnis:** Nicht übernehmen: Realismus 6/6/6 → 6, Stimmung 9/9/9 → 9. Desktop 194 (+10), Handy 60,09 FPS, errors: [].
+- **Belege:** shipitgithub/_work/qa/r2-real/a/v1/{desktop-neutral.png,handy-neutral.png,messung.json,bewertung.txt}
+
+1. „Realismus: 6“, „Stimmung: 9“ — „Es wirkt wie eine gut gemachte 3D-Render-Szene: Materialien sind sauber, aber Oberflächen (Holzboden, Kaminziegel) sind zu gleichmäßig und Schatten teils zu weich.“
+2. „Realismus: 6“, „Stimmung: 9“ — „Die Szene ist klar als 3D-Render erkennbar: saubere Kanten, gleichmäßige Materialien und wenig feine Texturdetails (z. B. Holz und Katzenfell) mindern den Realismus.“
+3. „Realismus: 6“, „Stimmung: 9“ — „Die Szene wirkt klar als 3D-Render mit wiederholten Holztexturen, sehr sauberen Kanten und etwas zu gleichmäßigen Licht- und Schattenwürfen.“
