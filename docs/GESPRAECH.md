@@ -568,3 +568,19 @@ Beim dynamischen Abgleich (`scripts/protokoll-check.sh` (g), Lead 021) mit dem g
 > ohje ich habe gerade das erste mel die musik gehört die muss besser sein gerade ist es nur sehr sehr einfach bissm midi klang. wir haben musikmodelle da kann man richtige gute weihnschtslieder machen, es giebt viele gemma freie die man n4eu ma hen könnte villeicht einen lkleinen soundtrack oder so, und bei jedem offenen päckchen ein neues.
 >
 > es ist ein ross entsprungen und solche sachen.
+
+## N53 · 2026-12-07 19:29 CET · Auftraggeber
+> der agent gester hat alleine aber besser gearbeitet git ist immer noch nicht richtig ausgerfülllt die read me, es fehlt der demo link der status und und und, ich glaube das nächste mal arbeite ich wieder mir den projektagenten, es ist zwar gebaut worden aber die doku und das saubere drumherum in git fehlt das ist pfusch damit kann ich die aufgabe in die tonne werfen.
+## N54 · 2026-12-07 19:30 CET · Auftraggeber (mit eingefügter alter Rundentabelle der Haupt-README)
+> rundenbeschreibung und so weiter fehlt komplett wie vom letzen mal :
+>
+> Runden
+> Runde	Thema	Unser Beitrag	Abgabe bis	Status
+> 1	Diorama, Thema Weihnachten	Die Schneekugel – begehbares 3D-Diorama im Browser	Mi 02.12., 23:59	🟢 spielbar, Feinschliff läuft · Status
+> 2	kommt So 06.12., 18:00	–	Mi 09.12., 23:59	–
+> 3	kommt So 13.12., 18:00	–	Mi 16.12., 23:59	–
+> 4	kommt So 20.12., 18:00	–	Di 22.12., 23:59	–
+## N55 · 2026-12-07 19:31 CET · Auftraggeber
+> für micht ist niocht lokal das ausschlaggebende für mich ist das ergebniss der aufgabe und git wichtig. den projektagenten hatte ich beim letzten mal extrem gut eingerichtet was heute miserabel ist von der doku.
+### A53–A55 · Lead-Agent (ab 19:34)
+- Maßstab ist ab jetzt der **öffentliche** GitHub-Stand. Runde 2 wird in README, Status, Changelog, Tag, Release und Repo-Einstellungen auf das Niveau von Runde 1 gebracht und nach dem Push am öffentlichen Stand geprüft (Lead-Log 022). Lehre in `docs/workflows/07-release-und-abgabe.md` und `docs/RETRO-R1.md`: Checkliste „Repo-Außendarstellung“.

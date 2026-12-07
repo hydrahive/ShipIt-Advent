@@ -1,6 +1,6 @@
 # Status Runde 2 „Nikolausabend“
 
-Stand: 07.12.2026, Abend (Lead). **Bereit zur Freigabe** – lokal fertig und geprüft; was der Auftraggeber entscheiden muss, steht unten unter „Entscheidungen des Auftraggebers“.
+**🟢 Live:** https://hydrahive.github.io/ShipIt-Advent/runde-2/ · veröffentlicht am **07.12.2026 um 19:33 CET** (Push `c88afcf`, GitHub-Actions-Lauf „Pages“ 47891926235 erfolgreich) · Tag `r2-live` · [Release](https://github.com/hydrahive/ShipIt-Advent/releases/tag/r2-live) · **Abgabe bis Mi 09.12.2026, 23:59** (Discord: Link + KI-Nachweis).
 
 | Meilenstein | Termin | Status |
 |---|---|---|
@@ -12,8 +12,9 @@ Stand: 07.12.2026, Abend (Lead). **Bereit zur Freigabe** – lokal fertig und ge
 | Realismus-Block A–D | Mo 07.12. | ✅ Nach Regel R019 (Checkliste + verblindeter A/B, [Lead-Log](../ai-log/00-lead.md) 019): A Raum bewohnt `854bb6c`, C Anhänger/Materialien `463ec46`, D Organik `409bfea` gemergt; **B Licht nicht übernommen** (Checkliste 0/4). Briefings [`039–042`](../ai-log/prompts/). |
 | Doku-Block | Mo 07.12. | ✅ [037 Runde-2-Doku](../ai-log/prompts/037-doku-runde2.md), 038 Repo-Übersicht; Soundtrack ([Hörprobe](HOERPROBE.md)) und Trailer nach [047](../ai-log/prompts/047-media-trailer-soundtrack.md) |
 | Feature-Freeze | Mi 09.12., 12:00 | ⏳ Offen |
-| Abgabematerial | Mi 09.12., 18:00 | ✅ Vorgezogen: [Post-Entwurf](../media/POST.md), [16 GPU-Screenshots](../media/), [Trailer mit Ton (40 s)](../media/trailer.mp4), [KI-Nachweis](../AI_PROCESS.md) und [Credits](../CREDITS.md). Pages ist vorbereitet, **nicht veröffentlicht**. |
-| Abgabe | Mi 09.12., 23:59 | ⏳ Veröffentlichung und Discord-Abgabe offen |
+| Veröffentlichung GitHub Pages | – | ✅ 07.12. 19:33 CET, live: https://hydrahive.github.io/ShipIt-Advent/runde-2/ (Tag `r2-live`, Release „Runde 2 – Nikolausabend“) |
+| Abgabematerial | Mi 09.12., 18:00 | ✅ Vorgezogen: [Post-Text](../media/POST.md), [16 GPU-Screenshots](../media/), [Trailer mit Soundtrack (40 s)](../media/trailer.mp4), [KI-Nachweis](../AI_PROCESS.md) und [Credits](../CREDITS.md) |
+| Abgabe | Mi 09.12., 23:59 | ⏳ Discord-Post (Text fertig in [POST.md](../media/POST.md)) |
 
 ## Spielstand und Prüfbelege
 
@@ -23,15 +24,10 @@ Stand: 07.12.2026, Abend (Lead). **Bereit zur Freigabe** – lokal fertig und ge
 - Letzter Gesamtlauf `tests/alle.sh` auf `2a13046`: **20/20 Exit 0** (Build, 17 Suiten, Ausschnitt, Kaltstart) – `_work/qa/r2-gesamt-5/summary.txt`; GPU-Kaltstart 182 Draw Calls Desktop / 149 Handy, keine Konsolenfehler; Handy ≈ 60 FPS (t6-matrix).
 - Prüfung der KI-Protokolle: `scripts/protokoll-check.sh` (Ergebnis im [Lead-Log](../ai-log/00-lead.md)).
 
-## Entscheidungen des Auftraggebers (vor der Abgabe)
-
-1. **Push und Pages-Freigabe:** `main` ist lokal und nicht gepusht; `.github/workflows/pages.yml` baut Runde 1 und 2 nach `/ShipIt-Advent/runde-2/` (lokal mit `tests/pages-base.mjs` geprüft). Erst danach gilt der Link im [Post](../media/POST.md).
-2. **GitHub-Einstellungen** nach [`docs/REPO-SETTINGS.md`](../../docs/REPO-SETTINGS.md): About-Text, Social Preview, Pages-Quelle „GitHub Actions“ (manuell im Repo, für Agenten nicht möglich).
-3. **Firefox- und Safari-Test** auf echten Geräten: nur Chromium (Desktop, Handy, Tablet emuliert) wurde automatisch geprüft.
-4. **Hörprobe** des Soundtracks: Messwerte sind belegt, ob Melodien und Schleifen gut klingen, lässt sich nur per Gehör beurteilen ([Anleitung](HOERPROBE.md), Vergleich `?musik=synth`).
-5. **Verzicht auf Paket B „Licht“** bestätigen: Kamin hellt den Boden davor stark auf, Lichterkette rechts am Fenster nicht sichtbar, linke Seite etwas dunkler. Zwei Versuche scheiterten an der Checkliste; ein weiterer Versuch wäre ein neuer Auftrag.
-
 ## Offen
 
-- Fensterhauch-Zeichnung im Handy-Gesamtbild nur schwach erkennbar (Interaktion vorhanden).
-- Veröffentlichung und Discord-Abgabe nach Freigabe.
+- **Discord-Post** absenden (Text und Anhänge in [media/POST.md](../media/POST.md)) – bis Mi 09.12., 23:59.
+- **Firefox- und Safari-Test** auf echten Geräten: automatisch geprüft ist nur Chromium (Desktop, Handy, Tablet emuliert).
+- **Hörprobe** des Soundtracks durch den Auftraggeber ([Anleitung](HOERPROBE.md)); Messwerte sind belegt, der Klang nur per Gehör beurteilbar.
+
+Bewusst nicht umgesetzt: Paket B „Licht“ (Checkliste 0/4 in zwei Versuchen, [Lead-Log](../ai-log/00-lead.md) 019). Social-Preview-Bild muss im Repo manuell hochgeladen werden ([REPO-SETTINGS](../../docs/REPO-SETTINGS.md)), GitHub bietet dafür keine API.

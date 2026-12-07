@@ -1,6 +1,14 @@
 # Vorschlag für die GitHub-Einstellungen
 
-Nur ein Vorschlag zum Einfügen. An GitHub wurde nichts geändert. Repo: https://github.com/hydrahive/ShipIt-Advent
+Repo: https://github.com/hydrahive/ShipIt-Advent
+
+**Stand 07.12.2026 19:37 CET:** About-Beschreibung, Website und die 20 Topics sind per `gh api` gesetzt (Lead 022, Befehle unten). **Social Preview** lässt sich über die GitHub-API nicht setzen – das Bild muss einmal von Hand hochgeladen werden (Abschnitt 2).
+
+```bash
+gh api -X PATCH repos/hydrahive/ShipIt-Advent -f description="<Text aus Abschnitt 1>" -f homepage=https://hydrahive.github.io/ShipIt-Advent/
+gh api -X PUT repos/hydrahive/ShipIt-Advent/topics -f 'names[]=threejs' …   # 20 Topics aus Abschnitt 1
+gh repo view hydrahive/ShipIt-Advent --json description,homepageUrl,repositoryTopics
+```
 
 ## 1. About (Zahnrad rechts oben neben „About“)
 **Description** (325 Zeichen, erlaubt sind 350; gezählt mit `wc -m`):
@@ -36,7 +44,7 @@ Hinweise:
 - Eine Bildprüfung (gpt-5) nennt als Thema „Weihnachten“, nicht „Nikolaus“. Wer den Nikolaus im Vorschaubild will, nimmt die Titelkarte `runde-2-minigame/media/01-titel.png` mit demselben Befehl.
 
 ## 3. Pages (Settings → Pages)
-Source: „GitHub Actions“ (Workflow `.github/workflows/pages.yml`). Runde 2 wird erst nach Freigabe veröffentlicht.
+Source: „GitHub Actions“ (Workflow `.github/workflows/pages.yml`). Aktiv; Runde 2 ist seit 07.12.2026 19:33 CET live unter https://hydrahive.github.io/ShipIt-Advent/runde-2/.
 
 ## 4. Optional: Release-Texte
 **r1-abgabe · Runde 1 „Die Schneekugel“**

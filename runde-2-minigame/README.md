@@ -1,18 +1,31 @@
 # 🎁 Nikolausabend
 
+> **Jetzt spielen: https://hydrahive.github.io/ShipIt-Advent/runde-2/**
+
 Unser Beitrag zu Runde 2 („Minigame“, Thema Nikolaus) von *Ship It Adventure* spielt in einer ruhigen Heiligabend-Stube mit Kerzenbaum und Winterlandschaft. Unter dem Baum liegen fünf Päckchen vom Nikolaus. Beim Öffnen wächst das jeweilige Minispiel aus dem Päckchen – ohne Ladebildschirm.
 
-**Spielen:** [Nikolausabend auf GitHub Pages](https://hydrahive.github.io/ShipIt-Advent/runde-2/) wird mit Freigabe des Auftraggebers veröffentlicht, bis dahin lokal (siehe „Bauen, starten, testen“). Für den Einstieg empfehlen wir Chrome/Chromium mit WebGL und eingeschaltetem Ton. Auf Handy und Tablet kannst du tippen und wischen. Die Musik startet erst nach dem ersten Klick oder Tipp.
+[![Spielbar auf GitHub Pages](https://img.shields.io/badge/spielbar-GitHub%20Pages-2ea44f)](https://hydrahive.github.io/ShipIt-Advent/runde-2/) [![Status](https://img.shields.io/badge/Status-ver%C3%B6ffentlicht%2C%20Abgabe%2009.12.-blue)](docs/STATUS.md) [![Trailer](https://img.shields.io/badge/Trailer-40%20s%20mit%20Musik-orange)](media/trailer.mp4)
+
+**▶ Spielen:** https://hydrahive.github.io/ShipIt-Advent/runde-2/
+(Chrome, Edge oder Firefox am Desktop, Ton an. **Die Musik startet erst nach dem ersten Klick oder Tipp.** Auf Handy und Tablet mit Touch: tippen und wischen.)
+
+**Trailer:** [media/trailer.mp4](media/trailer.mp4) (40 s, mit Soundtrack) · **Status:** [docs/STATUS.md](docs/STATUS.md) · **KI-Nachweis:** [AI_PROCESS.md](AI_PROCESS.md) · **Hörprobe:** [docs/HOERPROBE.md](docs/HOERPROBE.md)
 
 ## Bilder
 
-![Heiligabend-Stube mit Kerzenbaum und Päckchen](media/02-stube.png)
+![Heiligabend-Stube mit Kerzenbaum, Päckchen, Sessel und Kamin](media/02-stube.png)
 
-![Geöffnetes Nikolaus-Schiebepuzzle](media/03-puzzle.png)
+| Puzzle | Memory | Kerzen-Melodie |
+|---|---|---|
+| ![Nikolaus-Schiebepuzzle](media/03-puzzle.png) | ![Nikolaus-Memory](media/04-memory.png) | ![Kerzen-Melodie](media/05-simon.png) |
+| **Geschenke fangen** | **Stiefel füllen** | **Finale** |
+| ![Geschenke fangen](media/06-catch.png) | ![Stiefel füllen](media/07-stiefel.png) | ![Finale mit Nikolaus-Gruß](media/08-finale.png) |
 
-![Stube im Handy-Hochformat](media/h2-stube.png)
+| Titelkarte (Handy) | Stube (Handy) | Puzzle (Handy) |
+|---|---|---|
+| <img src="media/h1-titel.png" width="200" alt="Titelkarte Handy"> | <img src="media/h2-stube.png" width="200" alt="Stube Handy"> | <img src="media/h3-puzzle.png" width="200" alt="Puzzle Handy"> |
 
-[Trailer (40 Sekunden)](media/trailer.mp4) · [Medien und Aufnahmeverfahren](media/README.md) · [Post-Text zur Abgabe](media/POST.md)
+Alle Bilder sind GPU-Aufnahmen aus dem Spiel (NVIDIA, Vulkan). [Trailer (40 Sekunden, mit Soundtrack)](media/trailer.mp4) · [Medien und Aufnahmeverfahren](media/README.md) · [Post-Text zur Abgabe](media/POST.md)
 
 ## Die fünf Spiele
 
@@ -93,5 +106,5 @@ Für Browser-Tests die gemeinsame Sperre verwenden. Einzeltest: `npm run test:e2
 
 ## Lizenz
 
-- **Code:** Vorerst alle Rechte beim Auftraggeber. Eine Lizenz wird vor der Veröffentlichung festgelegt.
+- **Code:** Alle Rechte beim Auftraggeber, bis er eine Lizenz festlegt (Entscheidung offen, siehe [Status](docs/STATUS.md)).
 - **Assets:** Selbst erzeugt (prozedural oder KI), CC0 oder gemeinfrei. Herkunft und Lizenz stehen in [CREDITS.md](CREDITS.md).

@@ -1,8 +1,16 @@
-# Discord-Post (Entwurf, Runde 2 „Minigame“)
+# Discord-Post (finale Fassung, Runde 2 „Minigame“)
 
-> Text zum Einfügen, in zwei Teilen (Discord-Grenze 2000 Zeichen; die Länge jedes Teils prüft `wc -m` in `_work/abgabe-r2/post-laenge.txt`).
-> Anhänge: `trailer.mp4`, `02-stube.png`, `03-puzzle.png`, `08-finale.png`, `h2-stube.png`.
-> Der Link wird erst gültig, wenn der Auftraggeber das Veröffentlichen freigibt (Pages-Workflow ist vorbereitet, nicht gepusht).
+> Text zum Einfügen, in **zwei Nachrichten** (Discord-Grenze 2000 Zeichen; Länge je Teil per `wc -m` aus `scripts/r2-doku.sh`: Teil 1 und Teil 2 jeweils unter 1300).
+> Der Spiel-Link ist live (veröffentlicht 07.12.2026 19:33 CET, HTTP 200 geprüft).
+>
+> **Anhänge an Nachricht 1** (Dateien aus diesem Ordner):
+> 1. `trailer.mp4` – 40 s, 1920×1080, mit Soundtrack (14,1 MB)
+> 2. `02-stube.png` – die Stube
+> 3. `03-puzzle.png` – Schiebepuzzle
+> 4. `08-finale.png` – Finale mit Nikolaus-Gruß
+> 5. `h2-stube.png` – Handy-Ansicht
+>
+> **Anhang an Nachricht 2** (optional): Screenshot der Ordnerstruktur `ai-log/` auf GitHub als KI-Nachweis-Bild.
 
 ---
 
@@ -25,6 +33,6 @@ Puzzlebilder mit Gemini 3 Pro Image, Musik mit Lyria 3, alles andere aus Code: 3
 
 **Musik:** Sieben Arrangements mit Lyria 3 (Google) nach gemeinfreien Vorlagen, eins je Szene, mit 1,2 s Überblendung beim Öffnen eines Päckchens: Stube „Es ist ein Ros entsprungen“ (Satz Praetorius, 1609), Puzzle „Lasst uns froh und munter sein“ (trad.), Memory „O Tannenbaum“ (trad., Text Anschütz 1824), Kerzen „Stille Nacht“ (Gruber, 1818), Fangen „Jingle Bells“ (Pierpont, 1857), Stiefel „Ihr Kinderlein, kommet“ (Schulz, 1794), Finale „O du fröhliche“ (trad., Text Falk 1816). Die Prompts stehen wörtlich im KI-Log.
 
-**4) KI-Nachweis:** https://github.com/hydrahive/ShipIt-Advent/tree/main/runde-2-minigame
+**4) KI-Nachweis:** https://github.com/hydrahive/ShipIt-Advent/tree/main/runde-2-minigame · Release: https://github.com/hydrahive/ShipIt-Advent/releases/tag/r2-live
 Jedes Briefing wörtlich in `ai-log/prompts/`, jeder Commit mit `Agent:`/`Modell:`, jedes Asset mit Prompt und Prüfsumme in `CREDITS.md`, Ablauf und Zahlen in `AI_PROCESS.md`.
 <!-- teil2:end -->

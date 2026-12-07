@@ -6,14 +6,18 @@ Meilensteine und Releases aller Runden, neueste oben. Jeder Eintrag hat einen Gi
 
 Zahlen je Abschnitt: `scripts/changelog-zahlen.sh <von> <bis> runde-2-minigame` (Commits auf dem Pfad, Typ aus dem Betreff, Merges getrennt).
 
-### [Unreleased] – Stand 2026-12-07 17:08 (`3d32c64`) · Polishing, Abgabematerial, Realismus-Block
-Seit r2-m2: 91 Commits (13 feat, 19 fix, 11 test, 2 asset, 6 docs, 23 log), 13 Merges.
-- **Polishing (Lead 014/015, 14:15–15:17):** Handy-Look, Titelkarte, Spieluhr, Lichterkette, Fensterhauch, Puzzle, Qualitätsstufen und Gerätematrix (T4/T6)
-- **Fehler N46 (14:50):** Puzzlebilder fehlten. Ursache: relative `url()` in einer CSS-Variable. Fix `631b9bb` (Merge `b9c020f`)
-- **Stabilisierung und Abgabematerial (Lead 016, 16:30):** Suiten zustandsbasiert, `tests/alle.sh`, Kontaktschatten, Kaminsockel; `media/` mit 16 GPU-Screenshots, Trailer (40 s), Post-Text; `AI_PROCESS.md`, `CREDITS.md`
-- **Realismus-Block A–D (Lead 017, 16:50):** läuft, noch nicht gemergt. Anlass: neutrale Bildbewertung der Stube durch den HydraHive-Hauptagenten (Realismus 3, Stimmung 7 von 10)
-- **Doku-Block (N47, 17:00):** READMEs, Changelog, Entstehung, Vorschlag für die Repo-Einstellungen
-- **Offen:** Veröffentlichung auf GitHub Pages wartet auf die Freigabe des Auftraggebers. Fensterhauch-Zeichnung auf dem Handy nicht zuverlässig erkennbar
+### [r2-live] – 2026-12-07 19:33 · Veröffentlicht auf GitHub Pages (`c88afcf`)
+**Spielen:** https://hydrahive.github.io/ShipIt-Advent/runde-2/ · Release: https://github.com/hydrahive/ShipIt-Advent/releases/tag/r2-live · Abgabe im Discord bis Mi 09.12., 23:59 (dann Tag `r2-abgabe`).
+Seit r2-m2 (bis `c88afcf`): 199 Commits auf dem Pfad, davon 29 Merges; ohne Merges 170 (23 feat, 27 fix, 16 test, 7 asset, 24 docs, 67 log, 2 perf, 2 chore, 1 refactor, 1 build) – `scripts/changelog-zahlen.sh r2-m2 c88afcf runde-2-minigame`.
+- **Polishing (Lead 014/015):** Handy-Look, Titelkarte „Nikolausabend“, Spieluhr, Lichterkette, Fensterhauch, Qualitätsstufen, Gerätematrix (T4/T6)
+- **Fehler N46 (14:50):** Puzzlebilder fehlten (relative `url()` in CSS-Variable) – Fix `631b9bb`; Puzzle startet leicht lösbar
+- **Realismus (R019, Lead 019):** Raum bewohnt – Sessel, Regal, Bilder, Kranz, Strümpfe, Kakao (`854bb6c`); fünf Anhänger „Für Till/Bibi/Hydra/alle“ + „Von: Nikolaus“, Ziegel, Dielen, Teppich (`463ec46`); Katze mit Fell, dichtere Tanne, Fensterwald mit Astschnee (`409bfea`); Paket B „Licht“ nicht übernommen
+- **Soundtrack (N52):** sieben Lyria-3-Arrangements gemeinfreier Lieder, eins je Szene, 1,2 s Überblendung ([Hörprobe](runde-2-minigame/docs/HOERPROBE.md))
+- **Stabilität:** Renderloop nach `load`, Picker mit aktuellen Matrizen; `tests/alle.sh` 20/20 grün
+- **Abgabematerial:** 16 GPU-Screenshots, Trailer 40 s mit Soundtrack, Post-Text, `AI_PROCESS.md` mit Zahlen per Skript, `CREDITS.md`
+- **Protokollpflicht (N50):** Buddy-Akte, `scripts/protokoll-check.sh` (Aufträge und Nachrichten dynamisch aus der Plattform)
+- **Außendarstellung (N53–N55):** Haupt-README mit „Jetzt spielen“ und Rundenbeschreibung, Runde-2-README mit Demo-Link, Status live, Release, Repo-Topics
+- **Offen:** Discord-Post, Firefox/Safari-Test, Hörprobe durch den Auftraggeber
 
 ### [r2-m2] – 2026-12-07 14:01 · MVP: alle MUST-Spiele (`ab5a7e7`)
 Seit r2-m1: 68 Commits (17 feat, 7 fix, 14 test, 2 docs, 17 log), 10 Merges. Geplant war Dienstagabend.

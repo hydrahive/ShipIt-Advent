@@ -96,3 +96,10 @@ Den Nikolaus hätte man auch fertig nehmen können: https://grab3d.com/models/ch
 - **Lead-Kontext entlasten:** Merges und Sammelläufe macht der Lead; GPU-Bildprüfung und Aufnahmen gehen an einen QA- bzw. Medien-Spezialisten.
 - **Testinfrastruktur vor Inhalten:** GPU-Helfer, Kachelvergleich und Kaltstart-Rundgang zu Beginn bauen (M0), nicht nachts während der Nutzerrunde.
 - **Nutzer-Feedback früher einholen:** Die wertvollsten Meldungen (N27–N33) kamen spät. Eine Testseite mit kurzer Prüfliste für den Auftraggeber schon ab M1.
+
+## Nachtrag Runde 2 (07.12.2026, Auftraggeber N53–N55): Außendarstellung
+> „das saubere drumherum in git fehlt“ – „für mich ist nicht lokal das ausschlaggebende für mich ist das ergebnis der aufgabe und git wichtig.“
+
+- **Fehler:** Runde 2 war gebaut und lokal geprüft, aber README, Status, Demo-Link, Changelog, Tag und Release standen öffentlich nicht auf dem Niveau von Runde 1 („bereit zur Freigabe: lokal fertig“).
+- **Ursache:** Abnahmen prüften den lokalen Stand und die Testseite; die Außendarstellung hatte keine eigene Checkliste und kein Vorbild-Abgleich mit Runde 1.
+- **Neue Regel R-Öffentlich:** Maßstab ist der öffentliche GitHub-Stand. Vor jeder Abnahme werden README/Status/Demo-Link/Changelog/Release/Tag gegen die zuletzt abgegebene Runde geprüft – Checkliste „Repo-Außendarstellung“ in [`workflows/07-release-und-abgabe.md`](workflows/07-release-und-abgabe.md), Link-Prüfung gegen den öffentlichen Stand mit `scripts/links-oeffentlich.py`.
