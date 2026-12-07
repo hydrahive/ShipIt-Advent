@@ -64,3 +64,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/014-world-leben.md
 - **Ergebnis:** Kamin- und Stiefel-Touch-Taps, nähere Kamin-Geometrie verliert gegen Päckchen, Hover und Hochkant-Ruhepuls nach 8,097 s: 0 Fehler. Unveröffentlichter Archiv-Build 1c06ba2 mit den World-Dateien: fire 6, pop 1 gestartete Web-Audio-Quellen nach echten Taps. Keine Fremdassets, kein Merge/Push.
 - **Belege:** Projektpfad _work/qa/r2-world-leben/: raum-leben-abnahme.log; laeufe.log + kaltstart/ (Vulkan RTX 5060 Ti; Motivstand vor abschließender Puls-Korrektur). Basis 161/95 Calls, Feature 164/97, Desktop nach Tap 165. Kaltstart/Rückkehr 27,9/34,3 und 0,9/20 (Kachel/Limit). Bildbewertung Desktop: „Die zwei roten Nikolaus-Stiefel auf dem Fensterbrett sind ein klarer Hinweis“, 9/10; Mandarine im Ausschnitt 8/10: „klare Farben und Formen lassen Stiefel und Frucht gut erkennen“; Funken 7/10: „gut erkennbar durch den Kontrast, aber wenige Punkte und leicht weich/unscharf“. Funkenpaar Kachel-Maximum 18,6; Stiefelpaar 17,4; Basis/Feature 8,3/4,2.
+
+### 010 · 2026-12-07 14:19 CET · Versuch 1: Kalkputz und Lichttiefe im Hochformat
+- **Agent/Rolle:** schneekugel-world / 3D
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Three.js
+- **Prompt/Auftrag:** prompts/020-world-handylook.md
+- **Ergebnis:** Aperiodische Kalkfarbe an der Innenhülle; separate glatte Decke; breit gestreute Farbverläufe und vorhandenes Keylight mit 512er-Schatten auf low. Basis vorab gemessen: Handy 7, Desktop 8.
+- **Belege:** Basis: _work/qa/020-world-handylook/vorher/; GPU-Bewertung des Versuchs folgt.
