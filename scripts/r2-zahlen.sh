@@ -21,6 +21,7 @@ printf '| Kennzahl | Wert | Befehl (Repo-Wurzel) |\n|---|---:|---|\n'
 row 'Commits' "git log --oneline $range -- $round | wc -l"
 row 'Commits mit Agent- und Modell-Trailer' \
   "git log --format='%x1e%n%(trailers:key=Agent,key=Modell)' $range -- $round | awk '/^\\036\$/{n++; a=m=0} /^Agent: .+/{a=1} /^Modell: .+/{m=1} a&&m{both++; a=m=0} END{if(n) printf \"%d/%d (%.1f%%)\\n\", both,n,100*both/n; else print \"0/0 (n/a)\"}'"
+row 'Verschiedene Agenten (Trailer Agent:, Name vor „/“)' "git log --format='%(trailers:key=Agent,valueonly)' $range -- $round | sed 's| */.*||' | grep -v '^\$' | sort -u | wc -l"
 
 cd "$round"
 printf '\n| Kennzahl | Wert | Befehl (%s/) |\n|---|---:|---|\n' "$round"
@@ -31,5 +32,6 @@ for log in ai-log/[0-9]*.md; do
 done
 row 'Aktive Assets' "python3 -c 'import json; print(sum(json.loads(l).get(\"status\") != \"verworfen\" for l in open(\"ai-log/assets.jsonl\", encoding=\"utf-8\") if l.strip()))'"
 row 'Testsuiten' "find tests -maxdepth 1 -type f -name '*.mjs' | wc -l"
+row 'Suiten im Gesamtlauf tests/alle.sh (Build + Suiten + Werkzeuge)' "echo \$(( 1 + \$(find tests -maxdepth 1 -type f -name '*.mjs' | wc -l) + \$(grep -c '^run [a-z0-9-]* node tests/tools/' tests/alle.sh) ))"
 row 'dist/ (Byte, apparente Größe)' "if [ -d dist ]; then du -sb dist | cut -f1; else echo 'fehlt (npm run build)'; fi"
 row 'TypeScript-Zeilen in src/' "find src -type f -name '*.ts' -print0 | xargs -0 -r cat | wc -l"

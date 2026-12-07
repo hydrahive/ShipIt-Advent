@@ -69,7 +69,7 @@ Der [Matrix-Test](tests/t6-matrix.mjs) und das [Lead-Log](ai-log/00-lead.md) dok
 
 - **Grafik und Build:** Three.js 0.187.0, TypeScript und Vite 8.4.0. Statischer Build mit relativer Basis für GitHub Pages; `dist/` rund 1,64 MB.
 - **Renderlast:** Im letzten protokollierten GPU-Kaltstart 184 Draw Calls am Desktop und 140 im Handy-Format (siehe [Lead-Log](ai-log/00-lead.md), Eintrag zur Stabilisierung). Das sind Messwerte dieses Stands, keine garantierten Werte für jedes Gerät.
-- **Audio:** Web Audio synthetisiert Musik, Kaminambiente und Effekte. Die Playlist nutzt gemeinfreie Melodien: „Stille Nacht“ (Franz Xaver Gruber, 1818) und „O Tannenbaum“ (traditionelle Melodie; Weihnachtsfassung von Ernst Anschütz, 1824). Zum Finale spielt „Jingle Bells“ (James Lord Pierpont, 1857). Im Spiel-Panel klingt der Raum gedämpft.
+- **Audio:** Soundtrack aus sieben Lyria-3-Arrangements nach gemeinfreien Vorlagen, eins je Szene (Stube „Es ist ein Ros entsprungen“, Praetorius 1609; Puzzle „Lasst uns froh und munter sein“; Memory „O Tannenbaum“, Anschütz 1824; Kerzen „Stille Nacht“, Gruber 1818; Fangen „Jingle Bells“, Pierpont 1857; Stiefel „Ihr Kinderlein, kommet“, Schulz 1794; Finale „O du fröhliche“, Falk 1816), Überblendung 1,2 s beim Öffnen und Schließen eines Päckchens. Musik startet erst nach dem ersten Klick oder Tipp, Stumm-Schalter unten rechts und im Panel. Kaminambiente und Effekte synthetisiert Web Audio; im Spiel-Panel klingt der Raum gedämpft. Titel, Fassungen und eine Anleitung zum Hören: [docs/HOERPROBE.md](docs/HOERPROBE.md) (Vergleich mit der alten Browser-Synthese über `?musik=synth`).
 
 ## Bauen, starten, testen
 
