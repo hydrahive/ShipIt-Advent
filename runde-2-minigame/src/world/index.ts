@@ -64,7 +64,7 @@ export function createWorld(ctx: Ctx): World {
   box(room, rail, ROOM.width, .085, .13, 0, ROOM.height - .048, wz + .065);
   shell(ROOM.width, .085, ROOM.depth, 0, ROOM.height + .038, 0, true);
 
-  batchDetails(room, [panel, rail]);
+  batchDetails(room, [panel, rail, plaster]);
   const tickWindow = createWindow(room, ctx);
   const tickFire = createFireplace(room, ctx);
   const tree = createTree(ctx); scene.add(tree.root);

@@ -26,15 +26,18 @@ export const timber = (color = 0xc98d61, repeat = 1) => new THREE.MeshStandardMa
   color, map: surface('eiche', true, repeat, 1), roughness: .69,
 });
 
-/** Kleine statische Rahmenteile je Material bündeln; die Raumwände bleiben einzeln frustumfähig. */
+/** Statische, nicht schattenwerfende Teile je Material bündeln; nur innerhalb derselben Gruppe. */
 export function batchDetails(group: THREE.Group, materials: ReadonlyArray<THREE.Material>) {
   for (const material of materials) {
     const parts = group.children.filter((o): o is THREE.Mesh =>
       o instanceof THREE.Mesh && o.material === material && !o.castShadow && o.receiveShadow && o.geometry.isBufferGeometry);
     if (parts.length < 2) continue;
+    const indexed = parts.every(part => part.geometry.index !== null);
     const geometries = parts.map(part => {
       part.updateMatrix();
-      return (part.geometry as THREE.BufferGeometry).clone().applyMatrix4(part.matrix);
+      const geometry = !indexed && part.geometry.index ? part.geometry.toNonIndexed() : part.geometry.clone();
+      geometry.clearGroups();
+      return geometry.applyMatrix4(part.matrix);
     });
     const merged = mergeGeometries(geometries);
     geometries.forEach(geo => geo.dispose());

@@ -1,7 +1,8 @@
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Ctx } from '../core/types';
 import { brickMaterial, fitBrickUv } from './art/surfaces';
-import { box, surface, timber } from './materials';
+import { batchDetails, box, surface, timber } from './materials';
 
 /** Backstein und Kalkstein um eine tiefe Nische; nur das indirekte Glimmen ist ein echtes Licht. */
 export function createFireplace(parent: THREE.Object3D, ctx: Ctx) {
@@ -61,12 +62,30 @@ export function createFireplace(parent: THREE.Object3D, ctx: Ctx) {
   const bark = timber(0x825342);
   const emberMat = new THREE.MeshStandardMaterial({ color: 0x963c1e, emissive: 0xff3d06, emissiveIntensity: .65, roughness: 1 });
   const log = new THREE.CylinderGeometry(.040, .051, .47, 10);
+  // Statische Scheite: identische Zylinderflächen, je ein Batch für Rinde und Schnittflächen.
+  // Das nachlegbare, animierte Scheit nutzt weiterhin den unveränderten Zylinder.
+  const logSides: THREE.BufferGeometry[] = [], logEnds: THREE.BufferGeometry[] = [];
+  const expanded = log.toNonIndexed();
+  const pose = new THREE.Object3D();
   for (let i = 0; i < 3; i++) {
-    const mesh = new THREE.Mesh(log, [bark, emberMat, emberMat]);
-    mesh.position.set((i - 1) * .045, .15 + (i % 2) * .050, -.073 + i * .094);
-    mesh.rotation.set(.28 + i * .20, -.20, Math.PI / 2 + i * .16);
-    root.add(mesh);
+    pose.position.set((i - 1) * .045, .15 + (i % 2) * .050, -.073 + i * .094);
+    pose.rotation.set(.28 + i * .20, -.20, Math.PI / 2 + i * .16);
+    pose.updateMatrix();
+    for (const { start, count, materialIndex } of expanded.groups) {
+      const part = new THREE.BufferGeometry();
+      for (const [name, attr] of Object.entries(expanded.attributes)) {
+        part.setAttribute(name, new THREE.BufferAttribute(attr.array.slice(start * attr.itemSize, (start + count) * attr.itemSize), attr.itemSize));
+      }
+      (materialIndex === 0 ? logSides : logEnds).push(part.applyMatrix4(pose.matrix));
+    }
   }
+  expanded.dispose();
+  for (const [parts, material] of [[logSides, bark], [logEnds, emberMat]] as const) {
+    const merged = mergeGeometries(parts)!;
+    for (const part of parts) part.dispose();
+    root.add(new THREE.Mesh(merged, material));
+  }
+  batchDetails(root, [stone]);
   const embers = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.021, 0), emberMat, 25);
   const obj = new THREE.Object3D();
   for (let i = 0; i < embers.count; i++) {
