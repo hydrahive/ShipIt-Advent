@@ -119,3 +119,10 @@ GPT-5 `tablet-start.png` wörtlich:
 - **Prompt/Auftrag:** prompts/032-fx-pages.md
 - **Ergebnis:** Die Übersicht verwendet wie Runde 2 ein leeres Data-URI-Favicon. HTTP-Fehler werden zusätzlich serverseitig beobachtet.
 - **Belege:** .github/pages-index.html; tests/pages-base.mjs
+
+### 014 · 2026-12-07 15:54 CET · Pages-Unterpfad und Regressionstests bestanden
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen); Chromium/Vulkan RTX 5060 Ti; analyze_image openai/gpt-5
+- **Prompt/Auftrag:** prompts/032-fx-pages.md
+- **Ergebnis:** Beide lokalen Builds, pages-base (SwiftShader + Vulkan), E2E und Puzzle bestanden. Pages: 183 Draw Calls, dorf.webp HTTP 200 image/webp (768 px), 0 Konsolen-/Seiten-/HTTP-Fehler. 12 aktive Assets gegen Dateihashes und Credits geprüft; AI_PROCESS.md nicht im Worktree (Abgaberolle).
+- **Belege:** shipitgithub/_work/qa/r2-pages/final/pages-base-puzzle.png. GPT-5: „Das Puzzlebild ist vollständig sichtbar, füllt die Fläche und die Bildränder sind sauber. Alle Texturen wirken korrekt geladen; keine lila/fehlenden Texturen. Keine abgeschnittenen Bedienelemente (der Lautsprecher-Button unten rechts ist vollständig sichtbar) und keine sonstigen sichtbaren Fehler.“
