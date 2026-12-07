@@ -5,13 +5,15 @@ import * as THREE from 'three';
 import { TREE } from '../config/layout';
 import type { Ctx } from '../core/types';
 import { addFir } from './tree-fir';
+import { addTreeDecor } from './tree-decor';
 
 export interface Candle { object: THREE.Object3D; readonly lit: boolean; setLit(on: boolean): void; flash?(ms: number): void }
 export interface TreeHandle { root: THREE.Object3D; candles: Candle[]; update(dt: number, t: number): void }
 
-export function createTree(_ctx: Ctx): TreeHandle {
+export function createTree(ctx: Ctx): TreeHandle {
   const root = new THREE.Group(); root.name = 'tree';
   root.position.set(...TREE.position);
-  addFir(root, TREE.height);
+  const tiers = addFir(root, TREE.height);
+  addTreeDecor(root, tiers, TREE.height, ctx.scene.environment);
   return { root, candles: [], update() {} };
 }
