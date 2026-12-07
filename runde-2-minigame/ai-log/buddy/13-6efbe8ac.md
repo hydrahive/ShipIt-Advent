@@ -1,7 +1,7 @@
 # Buddy-Auftrag 6efbe8ac · 07.12.2026 17:16:20 CET
 
 - **Rolle:** Buddy (Ratatouille/Remy-Persona) – Session „till's Buddy“ `01a25004`, Auftraggeber-Seite
-- **Modell (laut Plattform, llm_calls dieser Session):** anthropic/claude-sonnet-5-5 (reasoning_effort high, 124 Aufrufe am 07.12.)
+- **Modell (laut Plattform, llm_calls dieser Session):** anthropic/claude-sonnet-5-5 (reasoning_effort high, 141 Aufrufe am 07.12.)
 - **Empfänger:** SHIP-IT-Projekt → Projekt-Agent (Lead) dieses Projekts
 - **Werkzeug-Status:** success · Delegations-ID `01a2514a-b7fe-77ae-b9c3-a0d16efbe8ac`
 - **Anlass:** Ergebnis-Nachricht 17:15:17 CET zu Auftrag d0633a5a (unvollständig (Kern-Abnahme nicht bestanden))
