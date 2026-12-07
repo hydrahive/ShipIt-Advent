@@ -1,13 +1,13 @@
 import type { Audio, MusicTrack, SfxName } from '../core/types';
 import { createBeds, glide } from './ambience';
-import { createMusicFiles, type LocationTrack } from './files';
+import { createMusicFiles, gameTracks } from './files';
 import { createGraph, cutoff } from './graph';
 import { playNote, scheduleWindow, trackInput, type Score } from './score';
 import { scores } from './scores';
 import { playEffect, type RoomSfxName } from './sfx';
 import { unit } from './synth';
 
-const FADE = 1.5;
+const FADE = 1.2;
 const LOOKAHEAD = 0.18;
 const TIMER_MS = 40;
 
@@ -23,7 +23,6 @@ export function createAudio(): RoomAudio {
   let sceneGain = 0;
   let wanted: MusicTrack | undefined;
   let active: MusicTrack | undefined;
-  let room: LocationTrack = 'desk';
   let files: ReturnType<typeof createMusicFiles> | undefined;
   let layer: Layer | undefined;
   let context: AudioContext | undefined;
@@ -31,25 +30,36 @@ export function createAudio(): RoomAudio {
   let beds: ReturnType<typeof createBeds> | undefined;
   let timer: number | undefined;
   const retiring: Layer[] = [];
+  const synthOnly = new URLSearchParams(window.location.search).get('musik') === 'synth';
+  Object.defineProperty(window, '__R2_AUDIO__', {
+    configurable: true,
+    get: () => ({
+      ...(files?.status() ?? { loaded: [], failed: [] }),
+      active: active ?? null,
+      fallback: Boolean(layer && !layer.buffer),
+    }),
+  });
   const lastEffect = new Map<SfxName | RoomSfxName, number>();
 
   function tick() {
     if (!context || context.state !== 'running' || !graph) return;
     const t = context.currentTime;
-    const buffer = files?.get(room);
+    const buffer = wanted && wanted !== 'gramophone' ? files?.get(wanted) : undefined;
     if (wanted && (wanted !== active || buffer !== layer?.buffer)) {
       const score = scores[wanted];
+      const start = t + 0.025;
       if (layer) {
-        layer.end = t + FADE;
-        glide(layer.gain.gain, 0, t, FADE);
+        layer.end = start + FADE;
+        glide(layer.gain.gain, 0, start, FADE);
         retiring.push(layer);
       }
-      const start = t + 0.025;
       // Der Bus gehört der einzelnen Schicht und bleibt beim Crossfade unverändert.
-      const inRoom = wanted === 'livingroom';
-      const input = trackInput(context, inRoom || wanted === 'desk' ? graph.outsideMusic : graph.music, score);
+      const inRoom = wanted === 'livingroom' || wanted === 'desk';
+      const input = trackInput(context, inRoom ? graph.outsideMusic : graph.music, score);
       input.gain.gain.value = 0;
-      glide(input.gain.gain, inRoom ? 0.32 : 1, start, layer ? FADE : 0.24);
+      // MP3s sind auf etwa –18 LUFS normalisiert; die Partituren sind von sich aus leiser.
+      const level = buffer ? (inRoom ? .25 : .30) : (inRoom ? .32 : 1);
+      glide(input.gain.gain, level * (wanted === gameTracks.simon ? .35 : 1), start, layer ? FADE : 0.24);
       let source: AudioBufferSourceNode | undefined;
       if (buffer) {
         source = context.createBufferSource();
@@ -82,9 +92,7 @@ export function createAudio(): RoomAudio {
   }
 
   function music(track: MusicTrack) {
-    if (track !== 'gramophone') room = track;
     wanted = track;
-    void files?.load(room);
     tick();
   }
 
@@ -110,9 +118,10 @@ export function createAudio(): RoomAudio {
       }
       if (context.state !== 'running') await context.resume();
       if (timer === undefined) {
-        files = createMusicFiles(context);
-        void files.preload();
-        if (room !== 'desk') void files.load(room);
+        if (!synthOnly) {
+          files = createMusicFiles(context);
+          void files.preload();
+        }
         timer = window.setInterval(tick, TIMER_MS);
       }
       tick();

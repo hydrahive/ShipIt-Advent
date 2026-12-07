@@ -1,0 +1,7 @@
+stube <- stube-a
+puzzle <- puzzle-b
+memory <- memory-b
+simon <- simon-a
+fangen <- fangen-a
+stiefel <- stiefel-a
+finale <- finale-a

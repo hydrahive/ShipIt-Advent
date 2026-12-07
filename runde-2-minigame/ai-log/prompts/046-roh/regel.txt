@@ -1,0 +1,5 @@
+Auswahlregel (festgelegt nach der Rohanalyse, vor dem Kandidatenvergleich nach Pipeline; Datei-mtime = Zeitpunkt):
+1. Pflicht: Dauer nach Trimmen+Loop 45–90 s; 0 Samples >= 0 dBFS nach Normalisierung; True Peak <= -1.0 dBTP; Roh-Stille am Anfang <= 1,5 s.
+2. Rang: kleinste Naht-Differenz (|RMS letzte 0,5 s − RMS erste 0,5 s| der fertigen Loop-Datei) – Loop-Tauglichkeit.
+3. Bei Abstand < 1 dB: geringerer Roh-Clipping-Anteil (histogram_0db des Rohfiles) – weniger übersteuerte Quelle.
+Hörqualität/Melodietreue kann kein Agent beurteilen -> Hörprobe Auftraggeber (docs/HOERPROBE.md).
