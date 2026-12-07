@@ -1,12 +1,12 @@
 # Nikolausabend – Medien für die Abgabe
 
-Spielstand der Aufnahme: `94e8751`. Werkzeugvorlage: Runde 1, Git-Commit `bdcfbaa016ad575e2cdeceda0369dcb2207cddbe` (`media-capture.mjs`, `media-verify.mjs`).
+Spielstand der Screenshots: `94e8751`; Trailer: `46f3200` (Soundtrack-Merge `baeed27`, Ton = ffmpeg-Mischung der Spiel-MP3s nach Briefing 047, siehe `ai-log/07-media.md#007`). Werkzeugvorlage: Runde 1, Git-Commit `bdcfbaa016ad575e2cdeceda0369dcb2207cddbe` (`media-capture.mjs`, `media-verify.mjs`).
 
 Aus `runde-2-minigame/`, mit vorhandenen Projektabhängigkeiten, Chromium, NVIDIA/Vulkan und `/usr/bin/ffmpeg` sowie `/usr/bin/ffprobe`:
 
 ```sh
 npm run build
-S=/absoluter/Workspace-Pfad/shipitgithub/runde-2-minigame/tests/tools/mit-sperre.sh
+S=/absoluter/Workspace-Pfad/shipitgithub/runde-1-diorama/tests/tools/mit-sperre.sh
 timeout 1100 bash "$S" node tests/tools/media-capture.mjs --nur-screenshots
 timeout 1100 bash "$S" node tests/tools/media-capture.mjs --trailer
 node tests/tools/media-verify.mjs
@@ -26,4 +26,7 @@ Ohne Schalter entstehen beide Medienarten. `MEDIA_OUT` ändert das Ausgabeverzei
 | 28–34 s | Schiebepuzzle mit Lösungsanimation |
 | 34–40 s | Rückfahrt in die Stube, Aufleuchten und Nikolaus-Gruß |
 
-Playwright nimmt den GPU-Ablauf in Echtzeit mit festen Eingabezeiten auf. Der Zufallszahlengenerator ist für das reproduzierbare Spielbrett gesetzt; einzelne Animationsframes können je nach Renderlast abweichen. Die Videotonspur ist die bereits im Spiel verwendete Celesta-Fassung von „Stille Nacht“ (Franz Xaver Gruber, 1818), mit dem originalen Synthesizer im Chromium-`OfflineAudioContext` gerendert. FFmpeg schneidet die Aufnahme zu, blendet die Musik je eine Sekunde ein und aus und normalisiert die Lautheit auf ungefähr −16 LUFS. Keine externe Aufnahme und keine Downloads.
+Playwright nimmt den GPU-Ablauf in Echtzeit mit festen Eingabezeiten auf. Der Zufallszahlengenerator ist für das reproduzierbare Spielbrett gesetzt; einzelne Animationsframes können je nach Renderlast abweichen. Die Bild-Choreografie bleibt gegenüber Auftrag 044 unverändert.
+
+Die Tonspur verwendet fünf der sieben [Lyria-Arrangements](../docs/HOERPROBE.md): `stube.mp3` → `memory.mp3` → `simon.mp3` (35 % Amplitudenfaktor) → `puzzle.mp3` → `finale.mp3`. `fangen.mp3` und `stiefel.mp3` bleiben ungenutzt, weil diese Spiele im Trailer nicht gezeigt werden. FFmpeg überblendet linear über je 1,2 s, zentriert auf 16, 21,5, 28 und 34 s. Je eine Sekunde Ein- und Ausblende und zweipassiges lineares Loudnorm auf ungefähr −16 LUFS erhalten die Pegelverhältnisse. Keine externe Aufnahme und keine Downloads.
+
