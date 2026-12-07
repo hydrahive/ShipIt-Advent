@@ -133,13 +133,25 @@ export function createPresent(id: GameId, spec: Spec, tagPrint = senderTag()): P
   lid.add(new THREE.Mesh(new THREE.TubeGeometry(cordCurve, 14, .0017, 5, false),
     new THREE.MeshStandardMaterial({ color: 0xe7be7e, roughness: .77 })));
 
-  const star = new THREE.Mesh(new THREE.ExtrudeGeometry(starShape(w * .15), {
-    bevelEnabled: true, bevelSize: .004, bevelThickness: .004, bevelSegments: 2, depth: .010,
-  }), new THREE.MeshStandardMaterial({
-    color: 0xffc749, emissive: 0xffa922, emissiveIntensity: .85, roughness: .35, metalness: .34,
-  }));
-  star.name = 'stern'; star.position.set(0, h + w * .32, .03);
+  const gold = new THREE.MeshStandardMaterial({
+    color: 0xffc246, emissive: 0xffa525, emissiveIntensity: 1.05, roughness: .34, metalness: .28,
+  });
+  const star = new THREE.Mesh(new THREE.ExtrudeGeometry(starShape(w * .285), {
+    bevelEnabled: true, bevelSize: .005, bevelThickness: .004, bevelSegments: 2, depth: .012,
+  }), gold);
+  star.name = 'stern'; star.position.set(0, h + w * .53, d * .20);
   star.visible = false; star.raycast = () => {}; root.add(star);
+  const eye = new THREE.Vector3();
+  star.onBeforeRender = (_renderer, _scene, camera) => {
+    // Dezentes Pendeln um die Blickrichtung; die fünf Zacken bleiben auch hochkant lesbar.
+    root.worldToLocal(eye.setFromMatrixPosition(camera.matrixWorld)).sub(star.position);
+    const phase = performance.now() * .0024 + dx * 10;
+    star.rotation.y = Math.atan2(eye.x, eye.z) + Math.sin(phase) * .17;
+    star.rotation.x = -.12;
+    star.rotation.z = Math.sin(phase + .5) * .06;
+    star.updateMatrixWorld();
+    gold.emissiveIntensity = 1.05 + .20 * Math.pow(.5 + .5 * Math.sin(phase + 1), 4);
+  };
 
   const haloMat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,

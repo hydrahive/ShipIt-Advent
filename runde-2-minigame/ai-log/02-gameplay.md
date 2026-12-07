@@ -111,3 +111,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/024-gameplay-polish.md
 - **Ergebnis:** Vier vorhandene Bildmotive mit Titel, Zähler und Motivpunkten; nach dem Sieg Überblendung zum nächsten Raster. Eckteil, Lichtstreif, winkender Nikolaus und Ergebnis; reduzierte Bewegung berücksichtigt. Keine neuen Assets.
 - **Belege:** src/games/puzzle/{index.ts,celebration.ts,puzzle.css}; GPU-Belege folgen.
+
+### 017 · 2026-12-07 14:17 CET · Goldsterne über dem Deckel lesbarer machen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/024-gameplay-polish.md
+- **Ergebnis:** Sternradius ×1,9, mehr Abstand zur Schleife, goldene Emission und dezentes Pendeln bei einem Mesh pro Stern. Kein neues Licht.
+- **Belege:** src/world/presents.ts; GPU-Belege folgen.
