@@ -145,12 +145,17 @@ try {
     phone.on('pageerror', e => errors.push(e.message));
     await phone.goto(srv.url + '?q=low');
     await phone.waitForFunction(() => window.__SHIPIT_TUNE__?.renderer.info.render.calls > 0);
-    const pulseStart = performance.now();
-    const bootGlow = () => window.__R2__.ctx.scene.getObjectByName('nikolausstiefel').children[0].material.emissiveIntensity;
-    assert.equal(await phone.evaluate(bootGlow), 0);
-    await phone.waitForFunction(bootGlow, null, { timeout: 20000 });
-    const touchPulseMs = Math.round(performance.now() - pulseStart);
-    await phone.waitForFunction(() => window.__R2__.ctx.scene.getObjectByName('nikolausstiefel').children[0].material.emissiveIntensity < .00001);
+    await phone.evaluate(() => {
+      const { ctx } = window.__R2__;
+      const material = ctx.scene.getObjectByName('nikolausstiefel').children[0].material;
+      ctx.onFrame((_, t) => {
+        if (material.emissiveIntensity > 0) window.__pulseAt ??= Math.round(t * 1000);
+        else if (window.__pulseAt) window.__pulseEnded = true;
+      });
+    });
+    await phone.waitForFunction(() => window.__pulseEnded, null, { timeout: 20000 });
+    const touchPulseMs = await phone.evaluate(() => window.__pulseAt);
+    assert(touchPulseMs >= 8000 && touchPulseMs < 8850);
     hoverAndPulse = { cursor, touchPulseMs };
   }
   const relevantErrors = errors.filter(e => !gpu || !/VALIDATE_STATUS/.test(e));
