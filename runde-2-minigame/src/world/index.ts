@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { PRESENTS, ROOM, WINDOW } from '../config/layout';
 import type { Ctx, World } from '../core/types';
 import { senderTag } from './art/gift-print';
-import { bakeInteriorFinish } from './art/interior-finish';
+import { alignWainscot, bakeInteriorFinish } from './art/interior-finish';
 import { createFireplace } from './fireplace';
 import { batchDetails, box, surface, timber } from './materials';
 import { createPresent } from './presents';
@@ -25,6 +25,7 @@ export function createWorld(ctx: Ctx): World {
   key.shadow.camera.updateProjectionMatrix();
   key.shadow.normalBias = .018;
   key.shadow.bias = -.00023;
+  key.shadow.radius = 2.1;
   room.add(key, key.target);
   const applyLightQuality = () => {
     const lowQuality = ctx.quality.level === 'low';
@@ -52,7 +53,7 @@ export function createWorld(ctx: Ctx): World {
 
   bakeInteriorFinish(rug, 'ground');
   const plaster = new THREE.MeshStandardMaterial({
-    bumpMap: surface('kalkputz-relief', false), bumpScale: .007, roughness: .94, vertexColors: true,
+    bumpMap: surface('kalkputz-relief', false), bumpScale: .013, roughness: .94, vertexColors: true,
   });
   const smoothLime = new THREE.MeshStandardMaterial({ roughness: 1, vertexColors: true });
   const shell = (w: number, h: number, d: number, x: number, y: number, z: number, ceiling = false) => {
@@ -64,7 +65,7 @@ export function createWorld(ctx: Ctx): World {
     room.add(mesh);
     bakeInteriorFinish(mesh, ceiling ? 'ceiling' : 'wall');
   };
-  const panel = timber(0x89664e, 2);
+  const panel = timber(0x89664e);
   const rail = timber(0xb28564, 2);
   const [wx, wy, wz] = WINDOW.center;
   const l = wx - WINDOW.width / 2, r = wx + WINDOW.width / 2;
@@ -78,11 +79,11 @@ export function createWorld(ctx: Ctx): World {
   for (const sign of [-1, 1]) {
     const x = sign * (half + .04);
     shell(.08, ROOM.height, ROOM.depth, x, ROOM.height / 2, 0);
-    box(room, panel, .03, .57, ROOM.depth, sign * half, .285, 0);
+    alignWainscot(box(room, panel, .03, .57, ROOM.depth, sign * half, .285, 0), true, sign < 0 ? .141 : .517);
     box(room, rail, .045, .045, ROOM.depth, sign * (half - .009), .575, 0);
     box(room, rail, .043, .092, ROOM.depth, sign * (half - .012), .046, 0);
   }
-  box(room, panel, ROOM.width, .57, .025, 0, .285, wz + .011);
+  alignWainscot(box(room, panel, ROOM.width, .57, .025, 0, .285, wz + .011), false, .391);
   box(room, rail, ROOM.width, .045, .060, 0, .575, wz + .021);
   box(room, rail, ROOM.width, .092, .058, 0, .046, wz + .026);
   box(room, rail, ROOM.width, .085, .13, 0, ROOM.height - .048, wz + .065);

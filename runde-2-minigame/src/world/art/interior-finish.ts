@@ -28,25 +28,28 @@ export function bakeInteriorFinish(mesh: Mesh, finish: Finish) {
   const colors = new Float32Array(position.count * 3);
   for (let i = 0; i < position.count; i++) {
     const { x, y, z } = p.fromBufferAttribute(position, i).applyMatrix4(mesh.matrix);
-    const cornerX = ROOM.width / 2 - Math.abs(x), cornerZ = z - WINDOW.center[2];
+    const cornerX = ROOM.width / 2 - Math.abs(x), cornerZ = Math.abs(z - WINDOW.center[2]);
     const corner = bell(cornerX, .43) * bell(cornerZ, .54);
     const tree = bell(Math.hypot(x - TREE.position[0], z - TREE.position[2]), finish === 'ground' ? 1.76 : 2);
     const fire = bell(Math.hypot(x - FIREPLACE.position[0] + .4, z - FIREPLACE.position[2]), 1.87);
     const window = bell(Math.hypot(x - WINDOW.center[0], z - WINDOW.center[2]), 1.14) * bell(y - 1.55, 1.5);
     let r: number, g: number, b: number;
     if (finish === 'ground') {
-      const fill = .60 - .09 * corner;
+      const fill = .65 - .08 * corner - .09 * Math.max(bell(cornerX, .38), bell(cornerZ, .30));
       r = fill + .40 * tree + .30 * fire;
       g = fill + .35 * tree + .23 * fire;
       b = fill + .28 * tree + .15 * fire + .06 * window;
     } else {
       const isCeiling = finish === 'ceiling';
       const plaster = isCeiling ? ceilingLime : lime;
-      const mottle = (limeGrain(x * 2.8, y * 3.8, z * 2.5) - .5) * (isCeiling ? .055 : .10)
-        + (limeGrain(x * 8, y * 8, z * 8) - .5) * (isCeiling ? .03 : .075);
+      // Unregelmäßige Lasur und kurze, schräge Spuren vom Glätter statt Kachelfugen.
+      const mottle = (limeGrain(x * 1.65 + y * .44, y * 2.7 + z * .5, z * 1.7) - .5) * .17
+        + (limeGrain(x * 4.1 + y * 2.8, y * 6.7 + z * .8, z * 4.3) - .5) * (isCeiling ? .055 : .115)
+        + (limeGrain(x * 7.8, y * 8, z * 8.6) - .5) * .065;
       const edge = bell(ROOM.height - y, .30) * (isCeiling ? Math.max(bell(cornerX, .39), bell(cornerZ, .34)) : 1);
-      const fill = (isCeiling ? .69 : .72) - .16 * corner - .24 * edge + mottle;
-      const glow = .27 * tree * bell(y - 1.39, 1.43) + .25 * fire * bell(y - .85, 1.58);
+      const fill = (isCeiling ? .56 : .63) - .16 * corner - .19 * edge + mottle;
+      const glow = isCeiling ? .18 * tree + .26 * fire
+        : .35 * tree * bell(y - 1.36, 1.12) + .41 * fire * bell(y - .94, 1.34);
       r = plaster.r * (fill + glow);
       g = plaster.g * (fill + .66 * glow + .06 * window);
       b = plaster.b * (fill + .30 * glow + .19 * window);
@@ -57,7 +60,16 @@ export function bakeInteriorFinish(mesh: Mesh, finish: Finish) {
         uv.setXY(i, u * 1.25, v * 1.25);
       }
     }
-    colors.set([r, g, b], i * 3);
+    colors[i * 3] = r; colors[i * 3 + 1] = g; colors[i * 3 + 2] = b;
   }
   mesh.geometry.setAttribute('color', new Float32BufferAttribute(colors, 3));
+}
+
+/** Faserrichtung längs der Sockelbohle; nur das Innere einer einzelnen Eichenbohle abtasten. */
+export function alignWainscot(mesh: Mesh, side: boolean, phase: number) {
+  const { uv } = mesh.geometry.attributes;
+  for (let i = 0; i < uv.count; i++) {
+    const along = uv.getX(i), across = uv.getY(i);
+    uv.setXY(i, phase + across * .083, side ? .09 + along * .78 : .98 - along * .94);
+  }
 }

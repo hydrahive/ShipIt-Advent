@@ -71,3 +71,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/020-world-handylook.md
 - **Ergebnis:** Aperiodische Kalkfarbe an der Innenhülle; separate glatte Decke; breit gestreute Farbverläufe und vorhandenes Keylight mit 512er-Schatten auf low. Basis vorab gemessen: Handy 7, Desktop 8.
 - **Belege:** Basis: _work/qa/020-world-handylook/vorher/; GPU-Bewertung des Versuchs folgt.
+
+### 011 · 2026-12-07 14:24 CET · Versuch 2: Putzlasur und längs gemaserte Sockelbohlen
+- **Agent/Rolle:** schneekugel-world / 3D
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Three.js
+- **Prompt/Auftrag:** prompts/020-world-handylook.md
+- **Ergebnis:** Versuch 1: Handy 8/8/8; Muster 0 ja, Licht flach 1 ja. Desktop 8, ungültige Doppelnote 6/9, 7: Übernahme noch nicht belegt. Versuch 2 setzt stärker ortsgebundene Wärme und sichtbar unregelmäßige Putzlasur ein und bricht mit Längsmaserung das Kacheln der Sockelbohlen.
+- **Belege:** GPU Versuch 1: _work/qa/020-world-handylook/versuch-1/ (Kaltstart Exit 0, 171/127 Calls); Messung Versuch 2 folgt.
