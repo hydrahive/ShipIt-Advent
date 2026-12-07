@@ -12,7 +12,7 @@ DATEIEN = ['README.md', 'runde-1-diorama/README.md', 'runde-2-minigame/README.md
 PFLICHT = {'README.md': ['https://hydrahive.github.io/ShipIt-Advent/runde-1/', 'https://hydrahive.github.io/ShipIt-Advent/runde-2/',
                          '🟢 [spielbar](https://hydrahive.github.io/ShipIt-Advent/runde-2/)', 'r1-abgabe', 'r2-live'],
            'runde-2-minigame/README.md': ['https://hydrahive.github.io/ShipIt-Advent/runde-2/', 'Musik startet erst nach dem ersten Klick'],
-           'runde-2-minigame/docs/STATUS.md': ['veröffentlicht am', 'Live'],
+           'runde-2-minigame/docs/STATUS.md': [('veröffentlicht am', 'Abgegeben am'), 'https://hydrahive.github.io/ShipIt-Advent/runde-2/'],
            'runde-2-minigame/media/POST.md': ['https://hydrahive.github.io/ShipIt-Advent/runde-2/']}
 VERBOTEN = ['bereit zur Freigabe', 'lokal fertig', 'wird mit Freigabe', 'nicht veröffentlicht', 'Discord-Post (Entwurf']
 UA = {'User-Agent': 'shipit-linkcheck'}
@@ -26,7 +26,8 @@ fehler = 0; geprueft = 0; cache = {}
 for datei in DATEIEN:
     text = get(RAW + datei); basis = posixpath.dirname(datei)
     for w in PFLICHT.get(datei, []):
-        ok = w in text; fehler += not ok; print(f"{'✅' if ok else '❌'} {datei}: enthält „{w}“")
+        alts = w if isinstance(w, tuple) else (w,)   # Tupel = eine der Varianten genügt (z. B. live → abgegeben)
+        ok = any(a in text for a in alts); fehler += not ok; print(f"{'✅' if ok else '❌'} {datei}: enthält „{' | '.join(alts)}“")
     for w in VERBOTEN:
         if w in text: fehler += 1; print(f'❌ {datei}: veraltetes „{w}“')
     links = re.findall(r'\]\(([^)\s]+)\)', text) + re.findall(r'(?:src|href)="([^"]+)"', text)
