@@ -43,3 +43,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/046-audio-soundtrack-lyria.md # Briefing 046b
 - **Ergebnis:** Freie MusicTrack-Aliase nutzen vorhandene Partituren ohne Änderung am Lead-Vertrag. Sequenzielles Laden ab Unlock, Synthese bis zur Dekodierung bzw. bei Fehler. 1,2 s ab Öffnungs-/Schließbeginn; Raum-Tiefpass synchron zur Panel-Sichtbarkeit; Simon auf 35 %, Finale läuft bis zum nächsten Spiel.
 - **Belege:** src/audio/{files,index,bind}.ts
+
+### 007 · 2026-12-07 18:35 CET · Soundtrack-Automation und GPU-Pegelkurve
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Playwright, Web Audio API, ffprobe, ffmpeg
+- **Prompt/Auftrag:** prompts/046-audio-soundtrack-lyria.md # Briefing 046b, Testpunkte
+- **Ergebnis:** Browserprobe misst Schicht-RMS, beide Fade-Rampen, Tiefpass, Effekte und Master-Mute. Statischer Unterordner, alle Szenen, 404/Decode/Synth-Varianten und Dateien im Build geprüft; GPU-Lauf exportiert Echtzeitdaten.
+- **Belege:** tests/audio{,-files}.mjs
