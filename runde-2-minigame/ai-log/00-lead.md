@@ -99,3 +99,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Berichte b09b0298 (Finale), QA 019 Teil A/B (Auswertung Lead nach Fristablauf)
 - **Ergebnis:** Merge Finale 5e99309 (G7: 13→15 Kerzen, Stern 5,9, Goldschnee +1 Call). Gesamtlauf 5e99309 (_work/qa/r2-m2-final/tests.log): build 0, e2e memory simon fangen stiefel baum-leben raum-leben finale puzzle audio ausschnitt kaltstart = 0; katze 1 (flaky, Ohr-Zyklus vs. 9,5-s-Timeout) → Fix 5c6764a, danach 3/3 grün. Kaltstart GPU memory: Desktop 171 Calls, Kachel 32,5 < 34,7, Handy 104 Calls, 6,8 < 20, 0 Fehler. dist 1 610 983 B. Worktrees der 10 gemergten Branches entfernt. Tag r2-m2, Testseite 18104 neu (PID-Datei).
 - **Belege:** _work/qa/r2-m2-final/{tests.log,kalt.log,katze-ok-*.log}; _work/qa/r2-m2-abnahme/**
+
+### 014 · 2026-12-07 14:15 CET · Polishing-Runde: Vertrag, Briefings 020–024, Prüfliste
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude Opus 5.5, git
+- **Prompt/Auftrag:** Auftrag Polishing 07.12. 14:02 (A–F)
+- **Ergebnis:** Stubs life/music-box, fairy-lights, breath, ui/index (mountUi) + Raum-IDs musicbox/lights/breath im Vertrag (f6b9fc5, af61654). Vergeben parallel: 020 world Handy-Look 569a2485, 021 fx Titelkarte/Schlusskarte/Qualitätsregler d3955692, 022 npc Spieluhr+Lichterkette d70be27d, 023 realismus Fensterhauch+Finale-Handy baa78952, 024 engine Puzzle/Sterne/Texte 4b451ce3. docs/PRUEFLISTE.md angelegt. Firefox: /usr/bin/firefox ist Snap-Wrapper, startet im Dienst nicht (read-only snap home), playwright-firefox nicht installiert → T6 Firefox/Safari nur als Hinweis an Auftraggeber.
+- **Belege:** tsc grün auf af61654; Worktrees _wt/r2-{world-handylook,uifx-titel,npc-spieluhr,realismus-hauch,gameplay-polish}; timeout 20 firefox --version → snap-Fehler
