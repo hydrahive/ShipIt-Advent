@@ -24,17 +24,21 @@ export function slide(board: number[], tile: number): boolean {
   return true;
 }
 
-export function shuffle(random = Math.random): number[] {
+/** Mischzüge je Stufe: Stufe 1 ist in wenigen Zügen lösbar, damit man den Lösungsjubel sicher erlebt. */
+export const STAGE_STEPS = Object.freeze([6, 14, 26, 45]);
+
+export function shuffle(random = Math.random, steps = 45): number[] {
   const board = [...GOAL];
   let gap = EMPTY, previous = -1;
-  // 45 legale Zufallszüge ohne direktes Zurückschieben. Sehr einfache Endstellungen nachmischen.
+  // `steps` legale Zufallszüge ohne direktes Zurückschieben. Bei vollem Mischen sehr einfache Endstellungen nachmischen.
+  const minSpread = steps >= 45 ? 10 : 1;
   for (let step = 0; ; step++) {
     const neighbors = GOAL.filter(pos => pos !== previous && distance(pos, gap) === 1);
     const next = neighbors[Math.floor(random() * neighbors.length)];
     slide(board, board[next]);
     previous = gap;
     gap = next;
-    if (step >= 44 && board.reduce((sum, tile, pos) => sum + (tile === EMPTY ? 0 : distance(tile, pos)), 0) >= 10
-      && isSolvable(board)) return board;
+    if (step >= steps - 1 && !isSolved(board) && isSolvable(board)
+      && board.reduce((sum, tile, pos) => sum + (tile === EMPTY ? 0 : distance(tile, pos)), 0) >= minSpread) return board;
   }
 }

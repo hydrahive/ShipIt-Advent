@@ -1,7 +1,7 @@
 // Unter der Browser-Sperre mit gebautem dist/ ausführen. Optional: --gpu <Bildordner>.
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { GOAL, distance, isSolvable, isSolved, shuffle, slide } from '../src/games/puzzle/board.ts';
+import { GOAL, STAGE_STEPS, distance, isSolvable, isSolved, shuffle, slide } from '../src/games/puzzle/board.ts';
 import { launch, preview } from './tools/browser.mjs';
 import { watchGpuPage, waitForGpuPage } from './tools/gpu-page.mjs';
 
@@ -24,6 +24,12 @@ for (let i = 0; i < 200; i++) {
   unique.add(board.join(''));
 }
 assert(unique.size > 190);
+// Stufe 1: wenige Mischzüge, immer lösbar und nie schon gelöst (Lösungsjubel soll erlebbar sein).
+for (let i = 0; i < 200; i++) {
+  const board = shuffle(random, STAGE_STEPS[0]);
+  assert(!isSolved(board) && isSolvable(board));
+  assert(board.reduce((sum, tile, pos) => sum + (tile === 8 ? 0 : distance(tile, pos)), 0) <= STAGE_STEPS[0]);
+}
 assert(!isSolvable([1, 0, ...GOAL.slice(2)]));
 assert.equal(distance(2, 3), 3);
 const near = [...GOAL];
@@ -77,6 +83,10 @@ const checkPicture = async (page, index) => {
   await page.waitForFunction(({ title, count }) => document.querySelector('.pz-caption')?.textContent === title
     && document.querySelector('.pz-count')?.textContent === count, { title: picture.title, count });
   assert.match(await page.locator('.pz-board').evaluate(el => el.style.getPropertyValue('--pz-picture')), new RegExp(picture.file));
+  // Aufgelöste Adresse prüfen (relative url() in CSS-Variablen zeigte auf assets/puzzle/… → kein Bild).
+  const resolved = await page.locator('.pz-tile').first().evaluate(el => /url\("(.*)"\)/.exec(getComputedStyle(el).backgroundImage)?.[1]);
+  assert.equal(new URL(resolved).pathname, new URL(`puzzle/${picture.file}`, srv.url).pathname, `Bildpfad falsch: ${resolved}`);
+  assert(await page.evaluate(async src => { const img = new Image(); img.src = src; await img.decode(); return img.naturalWidth > 100; }, resolved));
   assert.equal(await page.locator('.pz-dots i').count(), pictures.length);
   assert.equal(await page.locator('.pz-dots i').nth(index).getAttribute('class'), 'pz-current');
 };

@@ -1,5 +1,7 @@
 export interface Picture { file: string; title: string }
-const dir = `${import.meta.env.BASE_URL}puzzle/`;
+// Absolut auflösen: Die Adresse landet in der CSS-Variable --pz-picture. Eine relative url() darin
+// löst der Browser gegen das Stylesheet (assets/…css) auf, nicht gegen die Seite → assets/puzzle/… (404/HTML).
+const dir = new URL(`${import.meta.env.BASE_URL}puzzle/`, document.baseURI).href;
 
 export async function loadPictures(signal: AbortSignal): Promise<Picture[]> {
   try {
