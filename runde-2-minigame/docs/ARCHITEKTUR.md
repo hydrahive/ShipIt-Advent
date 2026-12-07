@@ -30,6 +30,18 @@ Ein Tap ist eine Bewegung ≤ 12 px zwischen pointerdown und pointerup.
 Genau 5, IDs `puzzle, memory, simon, catch, boots`, Startpositionen in `config/layout.ts PRESENTS`.
 `lid` hat den Pivot an der Hinterkante (Rotation x < 0 öffnet), `bow` ist Kind von `lid`. `setGlow(0..1)`, `setStar(bool)`, `topCenter()`.
 
+## Raum-IDs (`room:tap`, M2)
+Format `<ziel>[:<detail>]`. Audio (A2) wählt den Ton nach dem Teil vor dem Doppelpunkt, die Leben-Rollen emittieren:
+| id | Besitz | Reaktion |
+|---|---|---|
+| `window` | NPC (`src/life/sleigh*`) | Schlitten kommt, Nikolaus winkt |
+| `candle:out` / `candle:on` | Realismus (`src/world/tree-*.ts`) | Kerze aus (Rauchfaden) / an (Streichholz) |
+| `ornament:<0..1>` | Realismus (`src/world/tree-*.ts`) | Kugel schwingt; Detail = Tonhöhe 0 tief … 1 hoch |
+| `fireplace` | World (`src/world/fireplace.ts`) | Scheit nachlegen, Funken, Licht kurz heller |
+| `boot` | World (`src/world/window.ts`) | Stiefel wackelt, Nuss/Mandarine hüpft |
+| `cat` / `cat:look` | NPC (`src/life/cat*`) | streckt sich, schnurrt / schaut zum Fenster |
+Jedes Raumziel registriert sich selbst bei `ctx.picker` (priority 0, `enabled: () => ctx.state.current === 'room'`) mit `hover` (Glühen, L4).
+
 ## Kamera (`ctx.rig`)
 Fester Standpunkt `CAMERA_HOME`, Parallax ±0,18 m (Maus/Kippen). `focus(pose, ms)` blendet Parallax aus, `release(ms)` zurück.
 
@@ -37,7 +49,7 @@ Fester Standpunkt `CAMERA_HOME`, Parallax ±0,18 m (Maus/Kippen). `focus(pose, m
 `mount(el, api)` in ein DOM-Element (2D-Panel, scharf). `api.win(result)` einmal je Lösung, `api.best()`, `api.close()`.
 Jedes Spiel stellt für Tests `window.__R2_DEBUG__.solve()` bereit, solange es offen ist (wird bei `destroy` entfernt).
 Titel (`def.title`) und Hinweis (`def.hint`) zeigt das Panel – das Spiel zeigt sie nicht noch einmal. Das Spiel-Element ist `--board` breit und `--board + --game-extra` hoch (Standard 104 px für Werte- und Knopfleiste); ein Spiel mit mehr Leiste setzt `--game-extra` auf `.r2-panel` über `el.closest`.
-Kein Spiel greift auf `three` oder die Szene zu. Größe: muss in 360×640 und 1280×720 ohne Scrollen passen (P4).
+Kein Spiel greift auf `three` oder die Szene zu; Simon lässt die echten Baumkerzen 0–3 über `api.candle?.(i, ms)` aufblitzen. Größe: muss in 360×640 und 1280×720 ohne Scrollen passen (P4).
 
 ## Render-Budget
 < 200 Draw Calls (T5), max. 3 echte Punktlichter für Kerzen + 1 Schatten werfendes Licht. Post-FX nur über `ctx.setRenderPass`.

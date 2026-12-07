@@ -1,12 +1,15 @@
-// Spielregister (Lead). Gameplay ersetzt die Platzhalter mit einer Zeile je Spiel.
+// Spielregister (Lead). Jedes Spiel exportiert sein GameDef aus src/games/<id>/index.ts.
 import type { GameDef, GameId } from '../core/types';
+import { catchGame } from './catch';
+import { memory } from './memory';
 import { puzzle } from './puzzle';
+import { simon } from './simon';
 import { comingSoon } from './soon';
 
 export const games: Record<GameId, GameDef> = {
   puzzle,
-  memory: comingSoon('memory', 'Nikolaus-Memory', 'Finde die Paare aus dem Nikolaussack.'),
-  simon: comingSoon('simon', 'Kerzen-Melodie', 'Merk dir, welche Kerzen aufleuchten.'),
-  catch: comingSoon('catch', 'Geschenke fangen', 'Fang, was der Nikolaus vom Dach wirft.'),
+  memory,
+  simon,
+  catch: catchGame,
   boots: comingSoon('boots', 'Stiefel füllen', 'Füll den Stiefel bis zum Rand.'),
 };

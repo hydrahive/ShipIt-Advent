@@ -71,6 +71,7 @@ export function startApp(parent: HTMLElement) {
       win: result => { progress.record(id, result); present.setStar(true); events.emit('game:win', { id, result }); },
       best: () => progress.best(id),
       close: () => void closeGame(),
+      candle: (index, ms) => world.candles[index]?.flash?.(ms),
     });
   }
   async function closeGame() { await transition.close(); }

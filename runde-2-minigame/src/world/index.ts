@@ -70,5 +70,5 @@ export function createWorld(ctx: Ctx): World {
   const tag = senderTag();
   const presents = PRESENTS.map(p => createPresent(p.id, p, tag));
   for (const p of presents) scene.add(p.root);
-  return { presents, update(dt, t) { tree.update(dt, t); tickFire(t); tickWindow(t); } };
+  return { presents, candles: tree.candles, update(dt, t) { tree.update(dt, t); tickFire(t); tickWindow(t); } };
 }

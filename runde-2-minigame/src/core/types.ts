@@ -15,7 +15,7 @@ export interface EventMap {
   'present:close': { id: GameId };         // Schließen angefordert
   'present:closed': { id: GameId };        // wieder im Raum
   'game:win': { id: GameId; result: GameResult };
-  'room:tap': { id: string };              // Leben im Raum (Kerze, Kugel, Katze …)
+  'room:tap': { id: string };              // Leben im Raum, id = '<ziel>[:<detail>]', siehe ARCHITEKTUR.md „Raum-IDs“
   'music:toggle': { muted: boolean };
   'finale:start': Record<string, never>;
 }
@@ -72,8 +72,17 @@ export interface PresentHandle {
   setStar(on: boolean): void;              // goldener Stern (G6)
 }
 
+/** Baumkerze (Vertrag aus world/tree.ts): L1 „anpusten“ nutzt setLit, Simon (G3) nutzt flash der Kerzen 0–3. */
+export interface CandleHandle {
+  object: THREE.Object3D;
+  readonly lit: boolean;
+  setLit(on: boolean): void;
+  flash?(ms: number): void;
+}
+
 export interface World {
   presents: PresentHandle[];
+  candles: CandleHandle[];                 // feste Reihenfolge, 0–3 gut sichtbar (Simon)
   update(dt: number, t: number): void;
 }
 
@@ -84,6 +93,7 @@ export interface GameApi {
   win(result: GameResult): void;           // einmal pro Lösung
   best(): GameResult | null;               // aus localStorage
   close(): void;                           // Spiel bittet um Schließen
+  candle?(index: number, ms: number): void; // Baumkerze 0–3 kurz aufleuchten lassen (Simon, G3)
 }
 export interface GameInstance { destroy(): void; resize?(w: number, h: number): void }
 export interface GameDef {

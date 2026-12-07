@@ -1,5 +1,11 @@
-// Leben im Raum (Besitz: r2/npc). Lead-Stub mit Vertrag.
-// createLife(ctx, world) registriert Raum-Klickziele (ctx.picker, priority 0), emittiert 'room:tap' und läuft per ctx.onFrame.
+// Leben im Raum (Besitz: r2/npc). createLife(ctx, world) startet die Teile; jede Datei registriert ihre Klickziele selbst
+// (ctx.picker, priority 0), emittiert 'room:tap' (IDs: docs/ARCHITEKTUR.md „Raum-IDs“) und läuft per ctx.onFrame.
+// Kerzen/Kugeln: world/tree-*.ts (Realismus) · Kamin/Stiefel: world/fireplace.ts, world/window.ts (World).
 import type { Ctx, World } from '../core/types';
+import { createCat } from './cat';
+import { createSleigh } from './sleigh';
 
-export function createLife(_ctx: Ctx, _world: World): void {}
+export function createLife(ctx: Ctx, world: World): void {
+  createSleigh(ctx, world);
+  createCat(ctx, world);
+}
