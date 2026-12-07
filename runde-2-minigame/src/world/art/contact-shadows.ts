@@ -21,7 +21,7 @@ function contactMask(): THREE.CanvasTexture {
 export function addContactShadows(room: THREE.Group, presents: readonly PresentHandle[]) {
   const geometry = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
   const material = new THREE.MeshBasicMaterial({
-    map: contactMask(), transparent: true, opacity: .43, depthWrite: false,
+    map: contactMask(), transparent: true, opacity: .53, depthWrite: false,
     polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
   });
   const shadows = new THREE.InstancedMesh(geometry, material, 4 + 2 + presents.length);
@@ -35,7 +35,7 @@ export function addContactShadows(room: THREE.Group, presents: readonly PresentH
   };
   for (const { root, size } of presents) {
     // Oberhalb des Teppichs (.003), unterhalb der Päckchen-Unterkante (.005).
-    place(root.position.x, .004, root.position.z, size.x + .14, size.z + .14, root.rotation.y);
+    place(root.position.x, .004, root.position.z, size.x + .17, size.z + .17, root.rotation.y);
   }
   const [wx, wy, wz] = WINDOW.center;
   const sillY = wy - WINDOW.height / 2 + .025;

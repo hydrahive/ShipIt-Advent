@@ -115,3 +115,10 @@ Wörtliche Begründungen (jeweils Lauf 1):
 - **Prompt/Auftrag:** prompts/029-world-feinschliff.md
 - **Ergebnis:** Elf weiche Auflageflächen in einem InstancedMesh; direktes Kaminlicht und Sockel-Albedo reduziert, animierte Flamme unverändert.
 - **Belege:** GPU-Rundgang und Bewertung nach Commit; Baseline 467e867: Median Handy/Desktop 8/8, 139/183 Calls.
+
+### 015 · 2026-12-07 15:46 CET · Versuch 2: wärmerer Raum bei mattem Sockel
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/029-world-feinschliff.md
+- **Ergebnis:** Versuch 1: Handy 6/9 (keine Gesamtnote), 7, 7; Desktop 8, 8, 7; 184/140 Calls, Kaltstart 0, 60 FPS. Zweiter Versuch: stärkeres, höheres Fülllicht und sichtbarere Auflage-AO.
+- **Belege:** shipitgithub/_work/qa/r2-world-fein/{baseline,v1,v2}/

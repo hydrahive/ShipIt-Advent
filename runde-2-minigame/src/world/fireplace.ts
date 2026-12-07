@@ -20,7 +20,7 @@ export function createFireplace(parent: THREE.Object3D, ctx: Ctx) {
   const mantle = timber(0xb27952);
   const iron = new THREE.MeshStandardMaterial({ color: 0x37302a, metalness: .57, roughness: .56 });
   const hearth = stone.clone();
-  hearth.color.setHex(0xa48669); hearth.roughness = .96;
+  hearth.color.setHex(0x947957); hearth.roughness = .96;
   box(root, hearth, 1.35, .065, .82, 0, .0325, .15);
   box(root, brick, .22, .72, .52, -.445, .4, 0, true);
   box(root, brick, .22, .72, .52, .445, .4, 0, true);
@@ -105,9 +105,9 @@ export function createFireplace(parent: THREE.Object3D, ctx: Ctx) {
   const flame = new THREE.Mesh(new THREE.PlaneGeometry(.66, .53), flameMat);
   flame.position.set(0, .372, .109);
   root.add(flame);
-  // Die Flammen bleiben emissiv; das schwächere, höhere Fülllicht schont den Sockel.
-  const glow = new THREE.PointLight(0xff9548, 1.65, 4.0, 2);
-  glow.position.set(0, .40, .37);
+  // Die Flammen bleiben emissiv; das höher und weiter vorn gesetzte Fülllicht schont den Sockel.
+  const glow = new THREE.PointLight(0xff9548, 2.85, 4.0, 2);
+  glow.position.set(0, .48, .50);
   root.add(glow);
   const freshLog = new THREE.Mesh(log, bark);
   freshLog.name = 'kamin-scheit';
@@ -186,7 +186,7 @@ export function createFireplace(parent: THREE.Object3D, ctx: Ctx) {
     positions.needsUpdate = style.needsUpdate = true;
     flameMat.uniforms.uTime.value = t;
     const flicker = .53 * Math.sin(t * 5.2) + .27 * Math.sin(t * 12.7) + .13 * Math.sin(t * 19.1);
-    glow.intensity = 1.65 + .22 * flicker + .95 * heat + .37 * highlight;
+    glow.intensity = 2.85 + .22 * flicker + .95 * heat + .37 * highlight;
     emberMat.emissiveIntensity = .68 + .15 * flicker + .58 * heat + .33 * highlight;
   };
 }
