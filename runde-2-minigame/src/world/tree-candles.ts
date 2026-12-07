@@ -57,10 +57,10 @@ void main() {
   vec3 heat = mix(vec3(1.34, .29, .025), vec3(3.5, 2.37, 1.25), core) * (1.0 + flash * .95);
   heat = mix(heat, vec3(.24, .46, 1.0), base * .69);
   vec2 aura = vec2((p.x - bend * .28) / .025, (p.y - .014) / .034);
-  float halo = exp(-dot(aura, aura) * 1.4) * (.17 + .085 * flash) * smoothstep(.0, .09, vFlame.y);
+  float halo = exp(-dot(aura, aura) * 1.4) * (.23 + .085 * flash) * smoothstep(.0, .09, vFlame.y);
   float opacity = (body + halo * (1.0 - body)) * energy;
   if (opacity < .005) discard;
-  gl_FragColor = vec4(mix(vec3(.58, .14, .019), heat, body), opacity);
+  gl_FragColor = vec4(mix(vec3(.76, .23, .037), heat, body), opacity);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }
@@ -95,7 +95,7 @@ export function addTreeCandles(root: THREE.Group, tiers: FirBough[][], ctx: Ctx)
   const brass = new THREE.MeshStandardMaterial({ color: 0xc98e42, roughness: .34, metalness: .37 });
   const holders = new THREE.InstancedMesh(holder, brass, slots.length);
   const clips = new THREE.InstancedMesh(new THREE.BoxGeometry(.012, .012, .037), brass, slots.length);
-  const wax = new THREE.MeshStandardMaterial({ color: 0xf0d4a0, roughness: .38, emissive: 0xa8632d, emissiveIntensity: .065 });
+  const wax = new THREE.MeshStandardMaterial({ color: 0xf5dfb2, roughness: .43, emissive: 0xa8632d, emissiveIntensity: .10 });
   const waxShape = waxGeometry();
   const wicks = new THREE.InstancedMesh(new THREE.CylinderGeometry(.0011, .00165, .015, 6),
     new THREE.MeshStandardMaterial({ color: 0x26160e, emissive: 0x310f05, emissiveIntensity: .12 }), slots.length);
@@ -114,7 +114,7 @@ export function addTreeCandles(root: THREE.Group, tiers: FirBough[][], ctx: Ctx)
     ));
     used.add(bough);
     const p = bough.at(.92);
-    p.y += .011;
+    p.y += .006;
     const size = .88 + rnd() * .24, phase = rnd() * 18;
     const body = new THREE.Mesh(waxShape, wax);
     body.name = `tree-candle-${i + 1}`;

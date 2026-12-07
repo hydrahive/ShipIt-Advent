@@ -38,6 +38,14 @@ export function addFir(root: THREE.Group, height: number): FirBough[][] {
   trunk.castShadow = true;
   root.add(trunk);
 
+  const stand = new THREE.LatheGeometry([
+    [0, .009], [.185, .009], [.195, .031], [.192, .052], [.176, .060],
+    [.089, .087], [.084, .165], [.071, .174], [.069, .098], [0, .098],
+  ].map(([x, y]) => new THREE.Vector2(x, y)), 24);
+  const foot = new THREE.Mesh(stand, new THREE.MeshStandardMaterial({ color: 0x544234, roughness: .48, metalness: .37 }));
+  foot.receiveShadow = true;
+  root.add(foot);
+
   const shoots: [THREE.Vector3, THREE.Vector3, number][] = [];
   const joints: [THREE.Vector3, THREE.Vector3, number][] = [];
   const tiers: FirBough[][] = [];
@@ -107,11 +115,26 @@ export function addFir(root: THREE.Group, height: number): FirBough[][] {
   }
   root.add(wood);
 
-  const needleCount = (a: THREE.Vector3, b: THREE.Vector3) => Math.max(5, Math.ceil(a.distanceTo(b) * 114));
+  // Vereinfachte Astschatten statt jeder Nadel in allen sechs Punktlicht-Ansichten.
+  const boughs = tiers.flat();
+  const proxy = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0),
+    new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), boughs.length);
+  for (const [i, bough] of boughs.entries()) {
+    tmp.position.copy(bough.at(.56));
+    tmp.rotation.set(0, bough.angle, 0);
+    tmp.scale.set(.045 + .13 * bough.length, .027 + .03 * bough.length, .043 + .39 * bough.length);
+    tmp.updateMatrix();
+    proxy.setMatrixAt(i, tmp.matrix);
+  }
+  proxy.name = 'tree-shadow-boughs';
+  proxy.castShadow = true;
+  root.add(proxy);
+
+  const needleCount = (a: THREE.Vector3, b: THREE.Vector3) => Math.max(3, Math.ceil(a.distanceTo(b) * 68));
   const foliage = new THREE.InstancedMesh(needleGeometry(), new THREE.MeshStandardMaterial({
-    roughness: .81, side: THREE.DoubleSide, vertexColors: true, shadowSide: THREE.FrontSide,
+    roughness: .76, side: THREE.DoubleSide, vertexColors: true,
   }), shoots.reduce((n, [a, b]) => n + needleCount(a, b), 0));
-  const colors = [0x254930, 0x3c6740, 0x2c593b, 0x43724b, 0x54794b].map(c => new THREE.Color(c));
+  const colors = [0x284d33, 0x3e6841, 0x2d5536, 0x4a7446, 0x5b804e].map(c => new THREE.Color(c));
   const axis = new THREE.Vector3(), cross = new THREE.Vector3();
   let i = 0;
   for (const [a, b, d] of shoots) {
@@ -126,8 +149,8 @@ export function addFir(root: THREE.Group, height: number): FirBough[][] {
       axis.copy(direction).multiplyScalar(.20 + rnd() * .35)
         .addScaledVector(cross, (j % 2 ? 1 : -1) * (.55 + rnd() * .45))
         .addScaledVector(up, -.09 + rnd() * .56).normalize();
-      const len = (.029 + rnd() * .043 + .034 * d) * (1.05 - u * .32) * scale;
-      tmp.scale.set(.004 + rnd() * .005, len, .006);
+      const len = (.033 + rnd() * .039 + .041 * d) * (1.05 - u * .32) * scale;
+      tmp.scale.set(.0055 + rnd() * .0055, len, .007);
       tmp.quaternion.setFromUnitVectors(up, axis);
       tmp.updateMatrix();
       foliage.setMatrixAt(i, tmp.matrix);
@@ -135,7 +158,6 @@ export function addFir(root: THREE.Group, height: number): FirBough[][] {
     }
   }
   foliage.name = 'tree-needles';
-  foliage.castShadow = true;
   foliage.receiveShadow = true;
   root.add(foliage);
   return tiers;

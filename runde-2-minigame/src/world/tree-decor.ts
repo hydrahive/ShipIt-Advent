@@ -37,10 +37,11 @@ function starGeometry() {
     };
     for (let i = 0; i < 10; i++) {
       const a = edge(i), b = edge(i + 1);
-      const front = (p: number[]) => [p[0], p[1], sign * .009];
-      const back = (p: number[]) => [p[0], p[1], -sign * .009];
       xyz.push(0, 0, sign * .037, ...(sign > 0 ? [...a, ...b] : [...b, ...a]));
-      if (sign > 0) xyz.push(...front(b), ...front(a), ...back(a), ...front(b), ...back(a), ...back(b));
+      if (sign > 0) {
+        const c = edge(i).slice(0, 2).concat(-.009), d = edge(i + 1).slice(0, 2).concat(-.009);
+        xyz.push(...a, ...c, ...d, ...a, ...d, ...b);
+      }
     }
   }
   const g = new THREE.BufferGeometry();
@@ -94,13 +95,13 @@ export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: num
         const tip = bough.at(.74 + rnd() * .24);
         tip.x += (rnd() - .5) * .095;
         tip.z += (rnd() - .5) * .095;
-        const length = .055 + rnd() * .125, width = .0027 + rnd() * .0032;
+        const length = .075 + rnd() * .135, width = .0031 + rnd() * .0036;
         const phase = rnd() * Math.PI * 2, bend = (rnd() - .5) * .06;
-        const value = .49 + rnd() * .45;
+        const value = .59 + rnd() * .40;
         const first = positions.length / 3;
         for (let row = 0; row <= 7; row++) {
           const t = row / 7, a = phase + 4.3 * t + .7 * Math.sin(t * 7);
-          const radial = Math.sin(t * Math.PI * 2) * .011 + bend * t;
+          const radial = Math.sin(t * Math.PI * 2) * .011 + bend * t + .027 * t;
           const x = tip.x + Math.sin(bough.angle) * radial, z = tip.z + Math.cos(bough.angle) * radial;
           for (const side of [-.5, .5]) {
             positions.push(x + Math.sin(a) * width * side, tip.y - t * length, z + Math.cos(a) * width * side);
@@ -120,8 +121,8 @@ export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: num
   foil.setIndex(indices);
   foil.computeVertexNormals();
   const lametta = new THREE.Mesh(foil, new THREE.MeshStandardMaterial({
-    side: THREE.DoubleSide, vertexColors: true, envMap: env, envMapIntensity: 1.4,
-    metalness: .73, roughness: .21, emissive: 0x2d2720, emissiveIntensity: .48,
+    side: THREE.DoubleSide, vertexColors: true, envMap: env, envMapIntensity: 1.65,
+    metalness: .77, roughness: .19, emissive: 0x34312b, emissiveIntensity: .53,
   }));
   lametta.name = 'tree-lametta';
   root.add(lametta);
