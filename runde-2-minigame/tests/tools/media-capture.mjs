@@ -1,9 +1,9 @@
 // R1-Medienwerkzeug bdcfbaa, angepasst an R2 und ANGLE/Vulkan in Echtzeit.
 import assert from 'node:assert/strict';
-import { copyFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { launch, preview } from './browser.mjs';
 import { watchGpuPage, waitForGpuPage } from './gpu-page.mjs';
 
@@ -127,6 +127,7 @@ async function stills(browser, url, mobile) {
 }
 
 const trailerSeconds = 40;
+const cues = { memory: 16, simon: 21.5, puzzle: 28, finale: 34 };
 async function recordTrailer(browser, url, work) {
   const ctx = await browser.newContext({ viewport: desktop, recordVideo: { dir: work, size: desktop } });
   let video;
@@ -155,13 +156,13 @@ async function recordTrailer(browser, url, work) {
     await at(9); assert(await sleighVisible(page), 'Schlitten im Fenster');
     await at(12); await roomTap(page, 'ornament');
     await at(14); await roomTap(page, 'cat');
-    await at(16); await open(page, 'memory'); await memoryMove(page);
+    await at(cues.memory); await open(page, 'memory'); await memoryMove(page);
     await at(20); await solve(page); await close(page);
-    await at(21.5); await open(page, 'simon'); await playShot(page, 'simon');
+    await at(cues.simon); await open(page, 'simon'); await playShot(page, 'simon');
     await at(26); await solve(page); await close(page);
-    await at(28); await open(page, 'puzzle'); await puzzleMove(page);
+    await at(cues.puzzle); await open(page, 'puzzle'); await puzzleMove(page);
     await at(31); await solve(page); await page.locator('.pz-cheer:not([hidden])').waitFor();
-    await at(34); await close(page); await finale(page).waitFor();
+    await at(cues.finale); await close(page); await finale(page).waitFor();
     await at(trailerSeconds); await validate();
   } finally { await ctx.close(); }
   return video.path();
@@ -189,53 +190,34 @@ async function roomTap(page, kind) {
   console.log(`Rauminteraktion: ${kind}`);
 }
 
-async function musicWav(browser, target) {
-  // Virtueller, nur für die Aufnahme gebauter Einstiegspunkt. Keine Kopie der Noten oder Synthese.
-  const source = `
-    import { createGraph } from ${JSON.stringify(resolve('src/audio/graph.ts'))};
-    import { scheduleWindow, trackInput } from ${JSON.stringify(resolve('src/audio/score.ts'))};
-    import { desk } from ${JSON.stringify(resolve('src/audio/scores/stille-nacht.ts'))};
-    window.renderMediaMusic = async seconds => {
-      const rate = 48000, ctx = new OfflineAudioContext(2, seconds * rate, rate);
-      const { synth, outsideMusic } = createGraph(ctx);
-      const gain = trackInput(ctx, outsideMusic, desk).gain;
-      scheduleWindow(desk, synth, gain, 0, 0, seconds);
-      const samples = await ctx.startRendering();
-      const wav = new Uint8Array(44 + samples.length * 4), h = new DataView(wav.buffer);
-      const tag = (i, s) => wav.set(new TextEncoder().encode(s), i);
-      const u16 = (i, v) => h.setUint16(i, v, true), u32 = (i, v) => h.setUint32(i, v, true);
-      tag(0,'RIFF'); u32(4,wav.length - 8); tag(8,'WAVEfmt '); u32(16,16); u16(20,1);
-      u16(22,2); u32(24,rate); u32(28,rate * 4); u16(32,4); u16(34,16);
-      tag(36,'data'); u32(40,wav.length - 44);
-      const channels = [samples.getChannelData(0), samples.getChannelData(1)];
-      for (let i = 0; i < samples.length; i++) for (let c = 0; c < 2; c++) {
-        h.setInt16(44 + (i * 2 + c) * 2, Math.round(Math.max(-1, Math.min(1, channels[c][i])) * 32767), true);
-      }
-      const reader = new FileReader();
-      return new Promise((ok, fail) => {
-        reader.onerror = fail;
-        reader.onload = () => ok(reader.result.split(',')[1]);
-        reader.readAsDataURL(new Blob([wav], { type: 'audio/wav' }));
-      });
-    };`;
-  const { build } = await import('vite');
-  const entry = join(dirname(target), 'offline-music.mjs');
-  await writeFile(entry, source);
-  const bundle = await build({ configFile: false, publicDir: false, logLevel: 'error',
-    build: { write: false, lib: { entry, name: 'R2OfflineMusic', formats: ['iife'] } } });
-  const page = await browser.newPage();
-  try {
-    await page.addScriptTag({ content: bundle[0].output.find(item => item.type === 'chunk').code });
-    const data = await page.evaluate(s => window.renderMediaMusic(s), trailerSeconds);
-    await writeFile(target, Buffer.from(data, 'base64'));
-  } finally { await page.close(); }
+function musicWav(target) {
+  // 1,2 s linear, jeweils um den Bildwechsel zentriert. Jede Quelle startet bei MP3-Sekunde 0.
+  const fade = 1.2;
+  const tracks = [
+    ['stube', 0, 1], ['memory', cues.memory, 1], ['simon', cues.simon, .35],
+    ['puzzle', cues.puzzle, 1], ['finale', cues.finale, 1],
+  ];
+  const inputs = tracks.flatMap(([name]) => ['-i', resolve(`public/audio/music/${name}.mp3`)]);
+  const graph = tracks.map(([, cue, gain], i) => {
+    const start = i === 0 ? 0 : cue - fade / 2;
+    const end = i + 1 === tracks.length ? trailerSeconds : tracks[i + 1][1] + fade / 2;
+    return `[${i}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,` +
+      `atrim=duration=${(end - start).toFixed(3)},asetpts=PTS-STARTPTS,volume=${gain}[a${i}]`;
+  });
+  for (let i = 1; i < tracks.length; i++) {
+    const prev = i === 1 ? 'a0' : `mix${i - 1}`;
+    graph.push(`[${prev}][a${i}]acrossfade=d=${fade}:c1=tri:c2=tri[mix${i}]`);
+  }
+  execFileSync('/usr/bin/ffmpeg', ['-nostdin', '-v', 'error', ...inputs,
+    '-filter_complex', graph.join(';'), '-map', `[mix${tracks.length - 1}]`, '-c:a', 'pcm_f32le', target],
+  { stdio: 'inherit' });
 }
 
 async function trailer(browser, url) {
   const work = await mkdtemp(join(tmpdir(), 'nikolausabend-medien-'));
   try {
-    const music = join(work, 'stille-nacht.wav');
-    await musicWav(browser, music);
+    const music = join(work, 'lyria-mix.wav');
+    musicWav(music);
     const video = await recordTrailer(browser, url, work);
     const duration = Number(execFileSync('/usr/bin/ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video], { encoding: 'utf8' }));
     assert(duration >= trailerSeconds, `Rohaufnahme zu kurz (${duration}s)`);
