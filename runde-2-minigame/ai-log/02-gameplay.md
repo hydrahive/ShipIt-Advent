@@ -167,3 +167,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** ai-log/prompts/031-engine-media.md
 - **Ergebnis:** Je acht PNGs für Desktop und Handy erzeugt. Fünf Spiele im Spielzustand und Finale nach Abschluss aller Spiele.
 - **Belege:** screenshots.log und screenshots-verify.log in _work/qa/r2-media; 183 Desktop- und 139 Handy-Draw-Calls, keine Fehler im Capture.
+
+### 025 · 2026-12-07 15:55 CET · GPU-Trailer nach bestandener technischer Prüfung
+- **Agent/Rolle:** schneekugel-engine / Engine
+- **Modell/Tool:** Playwright, Chromium OfflineAudioContext, FFmpeg
+- **Prompt/Auftrag:** ai-log/prompts/031-engine-media.md
+- **Ergebnis:** Trailer mit Stille Nacht aus der Spielsynthese. Vite erhält einen temporären Datei-Einstieg statt des nicht auflösbaren virtuellen Lib-Entry.
+- **Belege:** media/trailer.mp4; media-verify.mjs: 40.000000 s, H.264 yuv420p 1920×1080 25 fps (1000 Frames), AAC 48 kHz Stereo, −15,7 LUFS, faststart, 14.123.189 Byte.

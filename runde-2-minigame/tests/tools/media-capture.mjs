@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { copyFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { launch, preview } from './browser.mjs';
 import { watchGpuPage, waitForGpuPage } from './gpu-page.mjs';
 
@@ -219,9 +219,9 @@ async function musicWav(browser, target) {
       });
     };`;
   const { build } = await import('vite');
-  const entry = 'r2-offline-music';
-  const bundle = await build({ configFile: false, publicDir: false, logLevel: 'error', plugins: [{ name: entry,
-    resolveId: id => id === entry ? `\0${entry}` : undefined, load: id => id === `\0${entry}` ? source : undefined }],
+  const entry = join(dirname(target), 'offline-music.mjs');
+  await writeFile(entry, source);
+  const bundle = await build({ configFile: false, publicDir: false, logLevel: 'error',
     build: { write: false, lib: { entry, name: 'R2OfflineMusic', formats: ['iife'] } } });
   const page = await browser.newPage();
   try {
@@ -234,9 +234,9 @@ async function musicWav(browser, target) {
 async function trailer(browser, url) {
   const work = await mkdtemp(join(tmpdir(), 'nikolausabend-medien-'));
   try {
-    const video = await recordTrailer(browser, url, work);
     const music = join(work, 'stille-nacht.wav');
     await musicWav(browser, music);
+    const video = await recordTrailer(browser, url, work);
     const duration = Number(execFileSync('/usr/bin/ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video], { encoding: 'utf8' }));
     assert(duration >= trailerSeconds, `Rohaufnahme zu kurz (${duration}s)`);
     const tmp = join(work, 'trailer.mp4');
