@@ -94,11 +94,32 @@ try {
     const noCopy = await page.addStyleTag({ content: '.r2-title-copy, .r2-title-card button { visibility: hidden }' });
     await screenshot(page, `${name}-titel-nurbild.png`);
     await noCopy.evaluate(style => style.remove());
-    const start = Date.now();
+    await page.evaluate(() => {
+      const Original = window.AudioContext;
+      window.AudioContext = class extends Original {
+        constructor(...args) { super(...args); window.titleAudio = this; }
+      };
+      const title = document.querySelector('.r2-title');
+      let start;
+      title.addEventListener('transitionend', event => {
+        if (event.target === title && !event.pseudoElement && event.propertyName === 'opacity') {
+          window.titleFade = Math.round(event.elapsedTime * 1000);
+        }
+      });
+      const observer = new MutationObserver(() => {
+        if (title.isConnected) { if (title.classList.contains('r2-title-leaving')) start ??= performance.now(); }
+        else { window.titleRemoval = Math.round(performance.now() - start); observer.disconnect(); }
+      });
+      observer.observe(title, { attributes: true, attributeFilter: ['class'] });
+      observer.observe(title.parentElement, { childList: true });
+    });
     if (touch) await activate(page.getByRole('button', { name: /Tippen zum Starten/ }));
     else await page.keyboard.press('Enter');
     await page.locator('.r2-title').waitFor({ state: 'detached' });
-    console.log(`${name}: Titel passt; ${touch ? 'Touch' : 'Enter'} blendet aus in ${Date.now() - start} ms inkl. Eingabe/Warteabfrage.`);
+    await page.waitForFunction(() => window.titleAudio?.state === 'running');
+    const { fade, removal } = await page.evaluate(() => ({ fade: window.titleFade, removal: window.titleRemoval }));
+    assert(fade > 0 && fade <= 600 && removal <= 600, `Titel-Fade/Entfernung: ${fade}/${removal} ms`);
+    console.log(`${name}: Titel passt; ${touch ? 'Touch' : 'Enter'} startet Audio; Fade ${fade} ms, Dialog nach ${removal} ms entfernt.`);
 
     for (const { label, ...expected } of levels) {
       await activate(quality(page));
