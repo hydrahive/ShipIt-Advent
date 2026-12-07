@@ -1,0 +1,67 @@
+.catch-game {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  align-content: start;
+}
+.catch-hud {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-inline: 8px;
+  border: 1px solid #e0c498;
+  border-radius: 9px;
+  background: #fff7e5;
+  color: #563824;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(12px, 3vw, 14px);
+}
+.catch-hud b { margin-inline-start: 3px; }
+.catch-hearts { color: #a3203b; font-size: 19px; letter-spacing: 2px; white-space: nowrap; }
+.catch-field { display: grid; position: relative; isolation: isolate; }
+.catch-field canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: #142a46;
+  touch-action: none;
+  cursor: ew-resize;
+}
+.catch-end {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #0e16287a;
+}
+.catch-end[hidden] { display: none; }
+.catch-card {
+  box-sizing: border-box;
+  max-width: 89%;
+  padding: 14px 18px;
+  border: 1px solid #e0c498;
+  border-radius: 12px;
+  box-shadow: 0 7px 25px #10162b88;
+  background: #fff6e2;
+  text-align: center;
+}
+.catch-result { margin: 0; font: bold 20px/1.2 Georgia, serif; }
+.catch-record { margin: 6px 0 10px; }
+.catch-card button {
+  min-height: 44px;
+  padding: 3px 20px;
+  border: 1px solid #7d2633;
+  border-radius: 8px;
+  color: #fff9e6;
+  background: #8e2c3c;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+.catch-card button:hover { background: #732234; }
+.catch-game :focus-visible { outline: 2px solid #8e2c3c; outline-offset: 3px; }
