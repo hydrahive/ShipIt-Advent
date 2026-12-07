@@ -48,6 +48,12 @@ try {
       ctx.events.on('finale:start', () => window.finaleTest.events.push(ctx.state.current));
     });
     await sleighGone();
+    // Die ganze GPU-Folge erst nach dem ersten Schlittenflug aufnehmen.
+    if (gpu) {
+      await page.waitForFunction(() => window.__SHIPIT_TUNE__.scene.getObjectByName('nikolaus-schlitten')?.visible,
+        null, { timeout: 50000 });
+      await sleighGone();
+    }
     const before = await snapshot();
     assert.equal(before.lit, before.total - 2);
     assert.equal(before.snow, false);
@@ -66,6 +72,9 @@ try {
     assert.ok(waveMs > 500, `Lichtwelle nicht gestaffelt: ${waveMs} ms`);
     if (gpu) {
       await at(6);
+      const six = await snapshot();
+      assert.ok(six.snow && six.alpha > .5);
+      assert.equal(six.calls, peak.calls);
       await shot('6s');
     }
     await at(10);
@@ -77,7 +86,10 @@ try {
 
     // Im Logiklauf folgt zugleich der Nachweis „letztes Päckchen gelöst → Schließen → Finale“.
     let delta, g6;
-    if (!gpu) {
+    if (gpu) {
+      delta = peak.calls - before.calls;
+      assert.ok(delta >= 1 && delta <= 3 && peak.calls < 200, `Draw Calls: ${before.calls} → ${peak.calls}`);
+    } else {
       await page.evaluate(() => {
         const r2 = window.__R2__;
         for (const present of r2.world.presents) {
@@ -112,36 +124,13 @@ try {
       await page.reload();
       await page.waitForFunction(() => window.__R2__?.ctx.renderer.info.render.calls > 0);
       assert.deepEqual(await result(), g6);
-    } else {
-      // Gleicher render-Pass, identischer Szenenzustand: nur Snow für den Vergleich umschalten.
-      delta = await page.evaluate(async () => {
-        const { ctx } = window.__R2__;
-        const { renderer } = ctx;
-        const snow = ctx.scene.getObjectByName('tree-finale-snow');
-        window.__R2__.finale();
-        await new Promise(resolve => setTimeout(resolve, 750));
-        return new Promise(resolve => {
-          const render = renderer.render;
-          renderer.render = function (scene, camera) {
-            if (scene !== ctx.scene || !snow.visible) return render.call(this, scene, camera);
-            renderer.render = render;
-            const base = renderer.info.render.calls;
-            snow.visible = false;
-            render.call(this, scene, camera);
-            const without = renderer.info.render.calls - base;
-            snow.visible = true;
-            render.call(this, scene, camera);
-            resolve(renderer.info.render.calls - base - without * 2);
-          };
-        });
-      });
-      assert.ok(delta >= 1 && delta <= 3, `Draw-Call-Delta: ${delta}`);
     }
     const gpuName = !gpu ? undefined : await page.evaluate(() => {
       const gl = window.__SHIPIT_TUNE__.renderer.getContext();
       const ext = gl.getExtension('WEBGL_debug_renderer_info');
       return ext && gl.getParameter(ext.UNMASKED_RENDERER_WEBGL);
     });
+    if (gpu) assert.ok(gpuName && !/swiftshader|llvmpipe/i.test(gpuName), gpuName);
     assert.deepEqual([...startupErrors, ...errors, ...pageErrors], []);
     console.log(JSON.stringify({ ok: true, view, gpu: gpuName, gpuEvents: gpuEvents.map(e => e.kind),
       before, peak, after, waveMs, delta, g6, errors: [...errors, ...pageErrors] }));

@@ -85,3 +85,10 @@
 - **Prompt/Auftrag:** prompts/018-realismus-finale.md
 - **Ergebnis:** Logik- und GPU-Modus mit Staffelung, Abklingen, Touch-Päckchen und Persistenz. Build inkl. tsc und GLSL-Check grün.
 - **Belege:** tests/finale.mjs; _work/qa/r2-realismus-finale/build.log
+
+### 013 · 2026-12-07 13:45 CET · GPU-Messung vom Schlittenflug getrennt
+- **Agent/Rolle:** schneekugel-realismus / Baum
+- **Modell/Tool:** OpenAI (exakte Modell-ID nicht ausgewiesen), Playwright
+- **Prompt/Auftrag:** prompts/018-realismus-finale.md
+- **Ergebnis:** Die Bildfolge beginnt nach dem ersten Schlittenflug. Die Draw Calls können dadurch ohne zweiten Render direkt verglichen werden.
+- **Belege:** tests/finale.mjs
