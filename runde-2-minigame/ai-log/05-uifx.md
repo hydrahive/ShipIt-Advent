@@ -105,3 +105,10 @@ GPT-5 `tablet-start.png` wörtlich:
 - **Prompt/Auftrag:** prompts/032-fx-pages.md
 - **Ergebnis:** Lokaler Node-Server mit Pages-Präfix; Browser prüft Navigation, Rendering und die echte Puzzlebild-Anfrage.
 - **Belege:** runde-2-minigame/tests/pages-base.mjs; SwiftShader-Logiklauf und Vulkan-Bildmodus.
+
+### 012 · 2026-12-07 15:28 CET · Runde-2-Zahlen aus Quellen ableiten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/032-fx-pages.md
+- **Ergebnis:** Markdown-Snapshot mit Befehlen. Lead-Log unterscheidet nummerierte Einträge und Zusatzabschnitte; Commit-Anteil zählt beide Trailer pro Commit.
+- **Belege:** scripts/r2-zahlen.sh; AI_PROCESS.md liegt bei der Abgaberolle.
