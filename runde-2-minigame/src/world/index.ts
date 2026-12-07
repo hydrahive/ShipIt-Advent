@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { PRESENTS, ROOM, WINDOW } from '../config/layout';
 import type { Ctx, World } from '../core/types';
+import { addContactShadows } from './art/contact-shadows';
 import { senderTag } from './art/gift-print';
 import { alignWainscot, bakeInteriorFinish } from './art/interior-finish';
 import { createFireplace } from './fireplace';
@@ -96,6 +97,7 @@ export function createWorld(ctx: Ctx): World {
   const tag = senderTag();
   const presents = PRESENTS.map(p => createPresent(p.id, p, tag));
   for (const p of presents) scene.add(p.root);
+  addContactShadows(room, presents);
   // Kurzer, einmaliger L4-Hinweis pro Ruhephase; Touch-Druck selbst steuert der Picker.
   let touch = navigator.maxTouchPoints > 0;
   let since = 0, now = 0;

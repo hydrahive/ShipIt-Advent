@@ -108,3 +108,10 @@ Wörtliche Begründungen (jeweils Lauf 1):
 - A Handy: „Sehr gemütlich dank warmem Licht, geschmücktem Baum, Geschenken und schlafender Katze. Die Realitätsnähe ist ordentlich durch stimmige Schatten und Proportionen, aber Materialien (Baumnadeln, Kerzen, Geschenkpapiere) wirken etwas glatt und videogamehaft. Insgesamt eine harmonische Komposition mit kleiner Künstlichkeit, die die Photorealität begrenzt.“
 - A Desktop: „Sehr gemütlich dank warmem Kaminlicht, geschmücktem Baum, Geschenken und schlafender Katze. Realismus mittel – klar erkennbare 3D-Optik durch vereinfachte Geometrie und saubere Kanten. Einige Texturen wirken gekachelt; die deutliche Lichtquelle vom Kamin verhindert jedoch völlige Flachheit.“
 - **Belege:** shipitgithub/_work/qa/025-world-realismus/; Build, e2e, Puzzle Exit 0; GPU NVIDIA GeForce RTX 5060 Ti/Vulkan, Kaltstart Exit 0 beidseitig, Desktop/Handy 183/116 (Baseline) und 183/139 (A), Handy 60,00 FPS in beiden Ständen. A Rückkehr Kachel-Maximum Desktop 29,4/35,4, Handy 7,0/20; Baseline→A Kachel-Maximum Handy 43,0, Desktop 42,6 (informativ). S1: src/world/index.ts:44–57, src/core/app.ts:23–26, src/fx/post.ts:43–47 und :73, src/core/rig.ts:6–16; a/*-bewertung.png. S5: a/{desktop,handy}-{start,offen,rueckkehr}.png und a-kaltstart.log; keine eindeutigen Renderfehler in der Sichtprüfung. Kamin-Glow und vereinfachte Materialien bleiben, Tischbein nicht geändert.
+
+### 014 · 2026-12-07 15:32 CET · Versuch 1: Kontakt-AO und gedämpfter Kaminsockel
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/029-world-feinschliff.md
+- **Ergebnis:** Elf weiche Auflageflächen in einem InstancedMesh; direktes Kaminlicht und Sockel-Albedo reduziert, animierte Flamme unverändert.
+- **Belege:** GPU-Rundgang und Bewertung nach Commit; Baseline 467e867: Median Handy/Desktop 8/8, 139/183 Calls.
