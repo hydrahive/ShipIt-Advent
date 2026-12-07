@@ -139,3 +139,10 @@ Wörtliche Einzelbewertungen (`openai/gpt-5`):
 - **Prompt/Auftrag:** 028: Weitere Suite nur bei belegtem Flaky-Befund.
 - **Ergebnis:** Echten Positionswechsel vor dem zweiten Bild abwarten statt angenommenem Frame nach 200 ms.
 - **Belege:** /var/lib/hydrahive2/workspaces/projects/01a22ec0-a762-770c-9966-c6837da0ad0a/shipitgithub/_work/qa/r2-stabil/lauf1/raum-leben.log: Gleiches Funken-Y nach 200 ms, Assertion fehlgeschlagen.
+
+### 016 · 2026-12-07 16:52 CET · 036 · Organik: Fell und Nadelbäume
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** Rundere Katze mit Fell-Shells und Fresnel-Rand, mehrlagiger Wald mit Astschnee, dichterer Tannenbaum und variierter Schmuck. Neutrale Vorab-Regel aus Prompts/036.
+- **Ergebnis:** Vorhandene prozedurale Modelle werden weiterentwickelt. CC0-Suche (Grab3D, Kenney, Quaternius, Poly Pizza): kein passender belegter Ersatz mit Animation und Einhaltung des Budgets; keine externen Dateien übernommen.
+- **Belege:** _work/qa/r2-real/d/
