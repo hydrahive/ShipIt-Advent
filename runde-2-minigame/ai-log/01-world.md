@@ -64,3 +64,24 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/014-world-leben.md
 - **Ergebnis:** Kamin- und Stiefel-Touch-Taps, nähere Kamin-Geometrie verliert gegen Päckchen, Hover und Hochkant-Ruhepuls nach 8,097 s: 0 Fehler. Unveröffentlichter Archiv-Build 1c06ba2 mit den World-Dateien: fire 6, pop 1 gestartete Web-Audio-Quellen nach echten Taps. Keine Fremdassets, kein Merge/Push.
 - **Belege:** Projektpfad _work/qa/r2-world-leben/: raum-leben-abnahme.log; laeufe.log + kaltstart/ (Vulkan RTX 5060 Ti; Motivstand vor abschließender Puls-Korrektur). Basis 161/95 Calls, Feature 164/97, Desktop nach Tap 165. Kaltstart/Rückkehr 27,9/34,3 und 0,9/20 (Kachel/Limit). Bildbewertung Desktop: „Die zwei roten Nikolaus-Stiefel auf dem Fensterbrett sind ein klarer Hinweis“, 9/10; Mandarine im Ausschnitt 8/10: „klare Farben und Formen lassen Stiefel und Frucht gut erkennen“; Funken 7/10: „gut erkennbar durch den Kontrast, aber wenige Punkte und leicht weich/unscharf“. Funkenpaar Kachel-Maximum 18,6; Stiefelpaar 17,4; Basis/Feature 8,3/4,2.
+
+### 010 · 2026-12-07 14:19 CET · Versuch 1: Kalkputz und Lichttiefe im Hochformat
+- **Agent/Rolle:** schneekugel-world / 3D
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Three.js
+- **Prompt/Auftrag:** prompts/020-world-handylook.md
+- **Ergebnis:** Aperiodische Kalkfarbe an der Innenhülle; separate glatte Decke; breit gestreute Farbverläufe und vorhandenes Keylight mit 512er-Schatten auf low. Basis vorab gemessen: Handy 7, Desktop 8.
+- **Belege:** Basis: _work/qa/020-world-handylook/vorher/; GPU-Bewertung des Versuchs folgt.
+
+### 011 · 2026-12-07 14:24 CET · Versuch 2: Putzlasur und längs gemaserte Sockelbohlen
+- **Agent/Rolle:** schneekugel-world / 3D
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Three.js
+- **Prompt/Auftrag:** prompts/020-world-handylook.md
+- **Ergebnis:** Versuch 1: Handy 8/8/8; Muster 0 ja, Licht flach 1 ja. Desktop 8, ungültige Doppelnote 6/9, 7: Übernahme noch nicht belegt. Versuch 2 setzt stärker ortsgebundene Wärme und sichtbar unregelmäßige Putzlasur ein und bricht mit Längsmaserung das Kacheln der Sockelbohlen.
+- **Belege:** GPU Versuch 1: _work/qa/020-world-handylook/versuch-1/ (Kaltstart Exit 0, 171/127 Calls); Messung Versuch 2 folgt.
+
+### 012 · 2026-12-07 14:35 CET · GPU-Abnahme: Versuch 2 nicht zur Übernahme empfohlen
+- **Agent/Rolle:** schneekugel-world / 3D
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Playwright / Vulkan / openai/gpt-5
+- **Prompt/Auftrag:** prompts/020-world-handylook.md
+- **Ergebnis:** Basis: Median Handy 7, Desktop 8. Versuch 1: Handy 8, Desktop-Dreiermedian wegen Doppelnote 6/9 nicht bestimmbar. Versuch 2: Handy 7, Desktop 8, am Handy 0/3 Muster-ja und 0/3 Licht-flach-ja. Beste belastbare Variante bleibt committet, nicht übernehmen: Handy-Mindestmedian 8 nicht erreicht.
+- **Belege:** shipitgithub/_work/qa/020-world-handylook/: Versuch 2 Kaltstart Exit 0, Calls Desktop/Handy 171/127; Handy 60 FPS im Raum, 57,96 FPS beim Öffnen, 1251 ms bis zum Spiel. Build, e2e, Puzzle Exit 0. Start/Rückkehr Handy Kachel 7,3/20, Desktop 30,9/35; Handy A/B Kachel 43,0 nur informativ. Chromium: Desktop, Handy, Tablet; kein Firefox-/Safari-Beleg. S1 visuell nicht abgenommen, S5 Kaltstart belegt.

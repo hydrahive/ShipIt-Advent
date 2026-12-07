@@ -2,7 +2,7 @@ import type { WebGLRenderer } from 'three';
 import type { Events, Quality } from './types';
 
 /** T4: Pixelratio + Schatten hier; Partikel/Post-FX lesen `quality:change`. */
-export const qualityProfiles = { low: { ratio: 1, shadows: false }, medium: { ratio: 1.5, shadows: true }, high: { ratio: 2, shadows: true } } as const;
+export const qualityProfiles = { low: { ratio: 1, shadows: true }, medium: { ratio: 1.5, shadows: true }, high: { ratio: 2, shadows: true } } as const;
 
 export function defaultQuality(): Quality {
   const q = new URLSearchParams(location.search).get('q');
