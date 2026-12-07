@@ -230,3 +230,10 @@ Verblindet, „Welches Bild ist realistischer, gemütlicher und bewohnter? Antwo
 - **Prompt/Auftrag:** Lead-Briefing 045
 - **Ergebnis:** Fangen: 409bfea Exit 0, ab 854bb6c (A) reproduzierbarer Desktop-load-Timeout; C zeigte in diesem Lauf einen früheren Drag-Fehler. Netzwerk-Trace auf 94e8751: alle Requests beendet, DOMContentLoaded erreicht, erster Schattenpass begonnen, load fehlt. Raum-Leben auf D/A später beim Puzzle hängen geblieben, Calls-Basis bei automatischer Schließung; kein eindeutiger Merge für diese Suite.
 - **Belege:** _work/qa/r2-fix045/{bisekt.log,fangen-probe.log}
+
+### 026 · 2026-12-07 18:34 CET · 045: Produktfix und Abnahme der vier Suiten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** Playwright/SwiftShader; Chromium/Vulkan; openai/gpt-5
+- **Prompt/Auftrag:** Lead-Briefing 045
+- **Ergebnis:** Produktfix 1753403 + f97f382: Start des ersten Renderpasses erst nach load, Low-Profil wartet nichtblockierend auf den vorigen Frame; Szenentakt bleibt unabhängig. Unveränderte fangen, raum-leben2, e2e, puzzle je Exit 0; Spieluhr schließt in beiden Formaten mit 18 Tönen. Fangen-Bisektionsgrenze A (D grün), Auto-Schließfehler erstmals auf C beobachtet, D/A brechen später ab: keine eindeutige Bisektionsgrenze für die ganze Suite. Unabhängige neutral-shot-Aufnahmen Kachel 37,4/255, Kontrolle gleicher Basis 8,2/255; mit gleichem Animationszustand und Seed exakt 0,0/255. Kaltstart Desktop/Handy ohne Konsolenfehler und ohne sichtbare Raumfehler laut gpt-5; 182 Calls, 60,17 FPS Handyformat.
+- **Belege:** _work/qa/r2-fix045/{bisekt.log,bisekt-rest.log,fangen-probe.log,fix.suiten.log,gpu.log,kachel.log,kachel-kontrolle.log,kachel-phase.log,kaltstart/}
