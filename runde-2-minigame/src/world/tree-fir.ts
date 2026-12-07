@@ -1,0 +1,142 @@
+import * as THREE from 'three';
+
+export function treeRandom(seed: number) {
+  return () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 0x100000000;
+  };
+}
+
+export interface FirBough {
+  angle: number;
+  length: number;
+  at(s: number): THREE.Vector3;
+}
+
+/** Needle with a raised midrib; local +Y follows the direction of growth. */
+function needleGeometry() {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute([
+    0, 0, 0, -.5, .32, 0, -.35, .76, 0, 0, 1, 0,
+    .35, .76, 0, .5, .32, 0, 0, .48, .24,
+  ], 3));
+  g.setIndex([0, 6, 1, 1, 6, 2, 2, 6, 3, 3, 6, 4, 4, 6, 5, 5, 6, 0]);
+  g.setAttribute('color', new THREE.Float32BufferAttribute([
+    .47, .47, .47, .72, .72, .72, .86, .86, .86, .74, .74, .74,
+    .86, .86, .86, .72, .72, .72, 1, 1, 1,
+  ], 3));
+  g.computeVertexNormals();
+  return g;
+}
+
+export function addFir(root: THREE.Group, height: number): FirBough[][] {
+  const rnd = treeRandom(0xf172), scale = height / 2.2;
+  const bark = new THREE.MeshStandardMaterial({ color: 0x654731, roughness: .92 });
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.013, .066, 2.08, 10), bark);
+  trunk.position.y = 1.07;
+  trunk.rotation.z = .012;
+  trunk.castShadow = true;
+  root.add(trunk);
+
+  const shoots: [THREE.Vector3, THREE.Vector3, number][] = [];
+  const joints: [THREE.Vector3, THREE.Vector3, number][] = [];
+  const tiers: FirBough[][] = [];
+  const whorls = [
+    // Höhe, Ausladung, Zahl der Leitäste: keine geschlossene Mantelfläche.
+    [.44, .83, 10], [.66, .76, 9], [.89, .64, 9], [1.12, .55, 8],
+    [1.34, .44, 8], [1.56, .34, 7], [1.77, .23, 6], [1.96, .13, 5],
+  ];
+  for (const [layer, [heightAtTrunk, radius, count]] of whorls.entries()) {
+    const tier: FirBough[] = [];
+    tiers.push(tier);
+    for (let j = 0; j < count; j++) {
+      const a = 2 * Math.PI * j / count + layer * .82 + (rnd() - .5) * .28;
+      const length = radius * (.86 + rnd() * .24) * scale;
+      const y = (heightAtTrunk + (rnd() - .5) * .072) * scale;
+      const lift = (.046 + rnd() * .10 + layer * .007) * scale;
+      const droop = (.04 + rnd() * .055) * (1 - layer * .075) * scale;
+      const curl = (rnd() - .5) * .38;
+      const at = (s: number) => new THREE.Vector3(
+        Math.sin(a + curl * s) * s * length - .012 * y,
+        y - droop * Math.sin(s * Math.PI) + lift * s * s * s,
+        Math.cos(a + curl * s) * s * length,
+      );
+      tier.push({ angle: a + curl, length, at });
+      for (let p = 0; p < 4; p++) {
+        const start = at(p / 4), end = at((p + 1) / 4);
+        joints.push([start, end, (.013 * length + .002) * (1 - p * .22)]);
+        if (p) shoots.push([start, end, length]);
+      }
+      const pairs = layer < 4 ? 5 : layer < 6 ? 4 : 3;
+      for (let p = 0; p < pairs; p++) {
+        for (const side of [-1, 1]) {
+          const s = .25 + p * (.58 / pairs) + rnd() * .065;
+          const base = at(s);
+          const az = a + curl * s + side * (.55 + rnd() * .69);
+          const len = length * (.25 + rnd() * .15) * (1.1 - s * .55);
+          const tip = base.clone().add(new THREE.Vector3(Math.sin(az) * len, (.06 + rnd() * .38) * len, Math.cos(az) * len));
+          shoots.push([base, tip, length]);
+          if (layer < 5) {
+            for (const offset of [.42, .69]) {
+              const fork = base.clone().lerp(tip, offset);
+              const az2 = az - side * (.4 + rnd() * .6);
+              const len2 = len * (.40 + rnd() * .20);
+              shoots.push([fork, fork.clone().add(new THREE.Vector3(Math.sin(az2) * len2, (.12 + rnd() * .48) * len2, Math.cos(az2) * len2)), length]);
+            }
+          }
+        }
+      }
+    }
+  }
+  // Neuer Austrieb um den Gipfeltrieb, oberhalb des letzten Astkranzes.
+  for (let i = 0; i < 7; i++) {
+    const start = new THREE.Vector3(-.024, (1.99 + i * .021) * scale, 0);
+    const a = i * 2.39996;
+    shoots.push([start, start.clone().add(new THREE.Vector3(Math.sin(a) * .06, .048, Math.cos(a) * .06)), .15]);
+  }
+
+  const wood = new THREE.InstancedMesh(new THREE.CylinderGeometry(.55, 1, 1, 5, 1, true), bark, joints.length);
+  const tmp = new THREE.Object3D(), up = new THREE.Vector3(0, 1, 0), direction = new THREE.Vector3();
+  for (const [i, [start, end, r]] of joints.entries()) {
+    direction.subVectors(end, start);
+    tmp.position.copy(start).lerp(end, .5);
+    tmp.scale.set(r, direction.length() + .005, r);
+    tmp.quaternion.setFromUnitVectors(up, direction.normalize());
+    tmp.updateMatrix();
+    wood.setMatrixAt(i, tmp.matrix);
+  }
+  root.add(wood);
+
+  const needleCount = (a: THREE.Vector3, b: THREE.Vector3) => Math.max(5, Math.ceil(a.distanceTo(b) * 114));
+  const foliage = new THREE.InstancedMesh(needleGeometry(), new THREE.MeshStandardMaterial({
+    roughness: .81, side: THREE.DoubleSide, vertexColors: true, shadowSide: THREE.FrontSide,
+  }), shoots.reduce((n, [a, b]) => n + needleCount(a, b), 0));
+  const colors = [0x254930, 0x3c6740, 0x2c593b, 0x43724b, 0x54794b].map(c => new THREE.Color(c));
+  const axis = new THREE.Vector3(), cross = new THREE.Vector3();
+  let i = 0;
+  for (const [a, b, d] of shoots) {
+    direction.subVectors(b, a).normalize();
+    cross.crossVectors(up, direction).normalize();
+    const n = needleCount(a, b);
+    const shade = Math.floor(rnd() * (colors.length - 1));
+    for (let j = 0; j < n; j++) {
+      const u = (j + rnd()) / n;
+      tmp.position.copy(a).lerp(b, u);
+      // Seitlich aufgefächerte, weich aufwärts gerichtete Nordmann-Nadeln.
+      axis.copy(direction).multiplyScalar(.20 + rnd() * .35)
+        .addScaledVector(cross, (j % 2 ? 1 : -1) * (.55 + rnd() * .45))
+        .addScaledVector(up, -.09 + rnd() * .56).normalize();
+      const len = (.029 + rnd() * .043 + .034 * d) * (1.05 - u * .32) * scale;
+      tmp.scale.set(.004 + rnd() * .005, len, .006);
+      tmp.quaternion.setFromUnitVectors(up, axis);
+      tmp.updateMatrix();
+      foliage.setMatrixAt(i, tmp.matrix);
+      foliage.setColorAt(i++, colors[Math.min(colors.length - 1, shade + (rnd() > .83 ? 1 : 0))]);
+    }
+  }
+  foliage.name = 'tree-needles';
+  foliage.castShadow = true;
+  foliage.receiveShadow = true;
+  root.add(foliage);
+  return tiers;
+}
