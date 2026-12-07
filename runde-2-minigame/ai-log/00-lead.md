@@ -20,3 +20,13 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/002-world-stube.md, 003-realismus-baum.md, 004-uifx-uebergang.md, 005-gameplay-puzzle.md (wörtlich)
 - **Ergebnis:** Worktrees _wt/r2-world-stube, r2-realismus-baum, r2-uifx-uebergang, r2-gameplay-puzzle auf a4e6a96; Besitz getrennt (world/** ohne tree.ts | world/tree.ts | transition+fx+ui | games/puzzle+common)
 - **Belege:** git worktree list; Commit a4e6a96 (Baum-Vertrag)
+
+### 003 · 2026-12-07 12:02 CET · Merge UI/FX Übergang (004)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude Opus 5.5, git, analyze_image (Standardmodell)
+- **Prompt/Auftrag:** Prüfung Bericht schneekugel-fx 92ea815d
+- **Ergebnis:** Merge 9be8f99 (f4769f0, 439194d, 07c82fc). P1 ✅, P3 ✅ (open/close ≤ 1231 ms, 60 FPS GPU), P4-UI ✅, S1-Bloom ✅; P2/T7 offen bis World+Puzzle da sind (Abhängigkeit, kein Mangel des Auftrags)
+- **Belege:** main: npm run build grün; e2e ok loadMs 253 errors []; GPU-Bild $W/_work/qa/r2-uifx-uebergang/desktop-05-panel.jpg: Panel wächst aus roter Box, Hintergrund unscharf; Mängel nur Platzhalter (doppelter Hinweis, dunkle Graybox-Fronten)
+- **Entscheidung/Notiz:**
+  - Commit-Trailer des Spezialisten: „Modell: OpenAI ChatGPT (Modell-ID nicht ausgewiesen)“; laut Plattform ist schneekugel-fx `openai-codex/gpt-6.2-sol`. Für künftige Briefings exaktes Modell vorgeben.
+  - QA-Bilder liegen unter Workspace-`_work/qa/` (nicht Repo-`_work/`); beide Orte sind ungetrackt, Pfade gelten so.
