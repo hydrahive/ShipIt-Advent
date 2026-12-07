@@ -141,3 +141,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Belege:** _work/qa/r2-real/a/{v1,v2}/, _work/qa/r2-real/c/{versuch-1,versuch-2}/
 - **Nachtrag 17:12 (vor jeder Kombimessung):** D nicht übernommen (V1/V2 6/6/6 → 6, 188 Calls, baum-leben rot durch Tannenbaum-Änderung, Basis grün). Kombistand-Auswahl festgelegt: C 8c7f75e + D nur Katze/Fensterwald bis 236051c (baum-leben-neutral) + B sobald geliefert (falls technisch grün); A nur nach Fix Deckenclipping – nicht in dieser Runde. Worktree _wt/r2-realismus-kombi, Branch r2/realismus/kombi.
 - **Nachtrag 17:14 · B und Kombimessung:** B nicht übernommen (V1 6/5/5 → 5, V2 6/6/6 → 6, 188 Calls, 60,06 FPS; raum-leben2 im Paketlauf Timeout). Kombistand 7b70b0d (C + D-Katze/Wald + B) einmal gemessen: Realismus 6/6/6 → 6, Stimmung 9/9/9, 190 Calls, Handy 60,08 FPS, errors [] → **nicht übernommen** (Regel 018). Kein Realismus-Paket gemergt; Branches r2/realismus/{a,b,c,d,kombi} bleiben als Nachweis. Befund: Die neutrale gpt-5-Note sättigt bei 6 – wiederkehrende Kritik (glatte/gleichmäßige Materialien, Katze „Stofftier“, Tannennadeln steif, Feuer/Kerzen stilisiert, echte Kerzen am Baum) ist mit prozeduraler Geometrie in 2 Versuchen je Paket nicht über 6 zu heben. Bilder: _work/qa/r2-real/{baseline,a,b,c,d,kombi}/.
+
+### 019 · 2026-12-07 17:20 CET · Realismus NEU: Übernahmeregel ohne Noten-Gate (vor jeder Messung festgelegt)
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude Opus 5.5, git, Pillow
+- **Prompt/Auftrag:** Auftraggeber 17:16 „Realismus/Bewohntheit NEU, mit geändertem Übernahmekriterium“ – Noten-Gate entfällt (frageabhängig: offen 6/9, streng 2/10).
+- **Ergebnis – Regel R019 je Paket (alle drei Teile nötig):**
+  1. **Checkliste** sichtbarer Mängel, je Punkt ein GPU-Bildpfad + gpt-5-Einzelfrage „Ist auf diesem Bild X zu sehen? ja/nein + 1 Satz“ (ja = abgehakt), alle Punkte ja:
+     - A: Sessel · Bücherregal mit Büchern · ≥ 2 Bilderrahmen · Kranz · Strümpfe am Kamin · Kakaotasse oder Plätzchenteller · linke Raumhälfte wirkt nicht leer · kein Durchdringen (Decke/Sessel)
+     - B: Kamin überstrahlt den Boden nicht · Lichterkette rund ums Fenster (alle 4 Seiten) · linke Raumseite nicht düster
+     - C: 5 verschiedene Geschenkanhänger lesbar (Ausschnitt) · Kamin-Ziegel ohne sichtbare Wiederholung/Streckung · Dielen und Teppich mit sichtbarer Variation
+     - D: Tannennadeln feiner als vorher · Katze runder als vorher (je Vorher/Nachher-Ausschnitt nebeneinander)
+  2. **Verblindeter A/B-Vergleich:** `tests/tools/ab-paar.py <vorher> <nachher> <ordner>` (Lauf 1 Nachher = A, Lauf 2 Nachher = B, Lauf 3 per sha256-Startwert), Vorher = Desktop-Bild des aktuellen main (neutral-shot.mjs), Nachher = Paketstand. gpt-5, 3 getrennte Läufe, Frage wörtlich: „Welches Bild ist realistischer, gemütlicher und bewohnter? Antworte nur mit ‚A‘ oder ‚B‘ und einem Satz.“ Nachher gewinnt ≥ 2/3.
+  3. **Technik:** desktopCalls ≤ 200, handyFps ≥ 58 (Niedrig), errors [], build grün; nach Merge `tests/alle.sh` 19/19 (bei Rot: Revert des Merges).
+  - Pakete A–D parallel, je ≤ 20 min, ≤ 2 Versuche; bisherige Stände (r2/realismus/a V1 67f3922, b 4260811, c 8c7f75e, d 236051c/2fcb5cd) werden zuerst nach R019 gemessen. Merge direkt bei bestandener Regel, danach Vorher-Bild = neuer main für das nächste Paket (Reihenfolge der Merges = Eingang). Doku-Dateien (README, STATUS, PRUEFLISTE, GESPRAECH, tests/README, index.html, package.json) gehören Auftrag 01b8bdf9 – nicht anfassen.
