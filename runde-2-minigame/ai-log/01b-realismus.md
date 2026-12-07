@@ -166,3 +166,10 @@
   - Finaler Build, Lauf 2: „Am Weihnachtsbaum brennen Kerzen und die Lichter/der Schmuck leuchten. In der Luft schweben funkelnde Schneeflocken bzw. Lichtpunkte umher.“
   - Finaler Build, Lauf 3: „Am Weihnachtsbaum brennen die Kerzen und der Baum leuchtet. In der Luft schweben funkelnde Schneeflocken bzw. Glitzerpartikel.“
 - **32×32-Kachelmaximum:** Handyfinale Basis ↔ final: gesamt 24,7/255, Baumausschnitt 26,1/255 (bewegte Szene). Desktop-Fensterausschnitt vor ↔ nach dem Zeichnen: 49,4/255.
+
+### 021 · 2026-12-07 15:24 CET · Hauch: klarer Fingerstrich mit Kondenskante (Versuch 1)
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** OpenAI (exakte Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** 030-realismus-hauch-sterne.md: Hauch im Vollbild; Vorab-Regel je Format.
+- **Ergebnis:** Breiter klarer Kern, örtliche Kondenskante, 12 s Rückkehr; GPU-Test in beiden Formaten.
+- **Belege:** GPU- und Logiknachweise folgen.

@@ -11,7 +11,8 @@ const srv = await preview(Number(process.env.SHIPIT_PORT ?? 18263));
 let browser;
 try {
   browser = await launch({ gpu });
-  for (const mobile of gpu ? [false] : [false, true]) {
+  for (const mobile of [false, true]) {
+    const format = mobile ? 'handy' : 'desktop';
     const page = await browser.newPage({ viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 720 },
       hasTouch: mobile, isMobile: mobile });
     const errors = [], pageErrors = [];
@@ -49,8 +50,8 @@ try {
     });
     if (gpu) {
       assert.match(glRenderer, /Vulkan/);
-      assert.doesNotMatch(glRenderer, /SwiftShader|llvmpipe/i);
-      await page.screenshot({ path: join(out, 'desktop-beschlagen.png') });
+      assert.doesNotMatch(glRenderer, /SwiftShader|llvmpipe|lavapipe|software/i);
+      await page.screenshot({ path: join(out, `${format}-beschlagen.png`) });
     }
     let hint = false;
     if (mobile) {
@@ -88,7 +89,7 @@ try {
     assert.deepEqual(afterDrag.taps, ['breath']);
     assert.equal(afterDrag.sfx.length, 1);
     assert.ok(afterDrag.sfx[0].sources > 0, 'Rascheln muss mindestens eine Web-Audio-Quelle starten');
-    if (gpu) await page.screenshot({ path: join(out, 'desktop-herz.png') });
+    if (gpu) await page.screenshot({ path: join(out, `${format}-herz.png`) });
     if (!gpu) {
       const tap = await xy(x, y - .12);
       if (mobile) await page.touchscreen.tap(tap.x, tap.y);
