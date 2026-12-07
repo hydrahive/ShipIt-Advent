@@ -133,3 +133,10 @@ GPT-5 `tablet-start.png` wörtlich:
 - **Prompt/Auftrag:** prompts/035-fx-materialien.md
 - **Ergebnis:** Kamin-UV nach Bauteilmaßen, einzelner Dielenatlas mit grünem Rauheitskanal, Wollfasern als Tangentennormalmap; rein prozedural, keine neuen Draw Calls vorgesehen.
 - **Belege:** src/world/art/surfaces.ts; GPU-Messung folgt.
+
+### 016 · 2026-12-07 16:53 CET · Etiketten und Geschenkpapier
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/035-fx-materialien.md
+- **Ergebnis:** Empfänger nach Spiel-ID, Signatur überall, fünf vorhandene Motive in eigenen Rapporten und fünf individuelle Knitter-/Rauheitskarten. Stern und Klickglühen unverändert.
+- **Belege:** src/world/art/gift-print.ts und src/world/presents.ts; GPU-Messung folgt.
