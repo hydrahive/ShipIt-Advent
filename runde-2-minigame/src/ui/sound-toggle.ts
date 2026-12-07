@@ -46,6 +46,8 @@ export function mountSoundToggle({ audio, canvas, events }: Ctx): void {
     try { localStorage.setItem(STORAGE_KEY, muted ? '1' : '0'); } catch { /* optional */ }
   });
   if (muted) events.emit('music:toggle', { muted });
+  // Auch eine lange Berührung des Schalters darf vor dem Stummschalten keinen Ton starten.
+  button.addEventListener('pointerdown', event => event.stopPropagation());
   button.addEventListener('click', event => {
     events.emit('music:toggle', { muted: !audio.muted });
     // Tastatur-Klicks und die Schaltfläche im Dialog erreichen app.ts:pointerdown nicht.

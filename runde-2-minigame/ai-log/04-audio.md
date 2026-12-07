@@ -15,3 +15,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/008-audio-grundlage.md inklusive M2-Nachtrag
 - **Ergebnis:** Raum-ID-Sounds und Päckchen-/Siegereignisse verdrahtet; ein Stumm-Schalter im Raum und in der Tab-Reihenfolge des Panels; speichert die Einstellung.
 - **Belege:** src/audio/bind.ts; src/ui/sound-toggle.ts
+
+### 003 · 2026-12-07 13:03 CET · Erster Tap auf Stumm
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/008-audio-grundlage.md inklusive M2-Nachtrag
+- **Ergebnis:** Der Stumm-Schalter hält seinen Pointerdown vom App-Unlock fern. War die Seite still und ist die erste Geste ein Stummschalten, bleibt die Seite auch bei langem Drücken still.
+- **Belege:** src/ui/sound-toggle.ts
