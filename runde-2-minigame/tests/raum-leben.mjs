@@ -140,6 +140,7 @@ try {
     await page.waitForFunction(() => window.__R2__.ctx.scene.getObjectByName('kamin').children.find(o => o.isPointLight).intensity > 4.35);
     await page.mouse.move(640, 100);
     await page.waitForFunction(() => window.__R2__.ctx.scene.getObjectByName('nikolausstiefel').children[0].material.emissiveIntensity === 0);
+    await page.close();
     const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     phone.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     phone.on('pageerror', e => errors.push(e.message));

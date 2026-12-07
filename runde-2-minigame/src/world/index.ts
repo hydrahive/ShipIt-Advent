@@ -71,7 +71,7 @@ export function createWorld(ctx: Ctx): World {
   const presents = PRESENTS.map(p => createPresent(p.id, p, tag));
   for (const p of presents) scene.add(p.root);
   // Kurzer, einmaliger L4-Hinweis pro Ruhephase; Touch-Druck selbst steuert der Picker.
-  let touch = navigator.maxTouchPoints > 0 && matchMedia('(hover: none)').matches;
+  let touch = navigator.maxTouchPoints > 0;
   let since = 0, now = 0;
   ctx.canvas.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; since = now; });
   ctx.canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') touch = false; });
