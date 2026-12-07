@@ -43,3 +43,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/005-gameplay-puzzle.md
 - **Ergebnis:** Build und Logic-Tests grün (208 ms e2e, 0 Konsolenfehler; 200/200 lösbar). RTX 5060 Ti/Vulkan, 360×640 und 1280×720. GPU-Sichtung: Desktop offen 8/10 (Lücke könnte deutlicher sein), Desktop Lösung 9/10 (Winken klar), Handy offen 10/10 (vollständig und lesbar), Handy Lösung 10/10 (Figur und Zugrekord klar). Echte WebP-Motive samt Manifest stehen aus.
 - **Belege:** _work/qa/r2-gameplay-puzzle/{build.log,final.log,desktop-offen.png,desktop-loesung.png,handy-offen.png,handy-loesung.png}
+
+### 007 · 2026-12-07 12:55 CET · Kerzen-Melodie mit Baumkerzen-Synchronisierung
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/012-gameplay-simon.md
+- **Ergebnis:** Vier CSS/SVG-Melodiekerzen, pro Folge ein neuer Ton, echtes Baumlicht, Bestwert und Neustart. Startknopf schützt vor verpasstem Vorspiel beim Übergang. CC0-Suche (Grab3D, Kenney, Quaternius, Poly Pizza) ohne passendes lizenziertes 2D-Motiv; inline SVG, keine Fremd-Assets.
+- **Belege:** src/games/simon/{index.ts,simon.css}
