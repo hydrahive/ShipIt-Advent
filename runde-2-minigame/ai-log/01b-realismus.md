@@ -71,3 +71,44 @@
 - **Prompt/Auftrag:** prompts/013-realismus-leben.md
 - **Ergebnis:** Baumtest: candle:out, candle:on, ornament:0.40, Simon-Flash bei ausgeschalteter Kerze, selbstständiges Wiederanzünden nach 20103 ms, Touch-Glühen, 8-s-Hinweis und Päckchenvorrang bestanden, 0 Fehler. Build/e2e/puzzle grün. Desktop GPU High 161 → 161 Draw Calls (Rauch 162). Audio im lokalen Integrationsstand 567c346 mit echten Taps: SFX-RMS 0.02648 / 0.01982 / 0.04162 bei 0 Konsolenfehlern. GPU-Kaltstart dieses Integrationsstands ohne Fehler nach Stabilisierung, aber Start↔Rückkehr außerhalb der Kachelgrenze (Desktop 92.9 bei x960 y160; Handy 20.1 bei x352 y320); kein T8-Pass beansprucht.
 - **Belege:** tests/baum-leben.mjs; _work/qa/baum-leben/{logic.log,e2e.log,puzzle.log,gpu.log,integration-audio.log,integration-kaltstart.log,gpu/*.png}; Kachelmax (Gesamt/ROI): Flackern 29.4/3.8, Kerze an→aus 67.6/65.6, Rauch 25.3/10.8, Kugelpendel 26.2/17.2. Einzelbewertung: Rauch 4/5 und 5/5, S-förmiger grauer Faden über Docht ohne Flamme; Kugel je 4/5, mit goldener Kappe erkennbar, Aufhängung kaum sichtbar.
+
+### 011 · 2026-12-07 13:28 CET · Finale: Lichtwelle und goldener Glitzerschnee
+- **Agent/Rolle:** schneekugel-realismus / Baum
+- **Modell/Tool:** OpenAI (exakte Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/018-realismus-finale.md
+- **Ergebnis:** Eigener Points-Pass mit Fade, Kerzen von unten nach oben, Stern dauerhaft im laufenden Raum heller. Kern und Audio unverändert, keine externen Assets.
+- **Belege:** src/world/tree-finale.ts, src/world/tree-decor.ts und src/world/tree-candles.ts
+
+### 012 · 2026-12-07 13:29 CET · Abnahmeprüfung für Finale und Fortschritt
+- **Agent/Rolle:** schneekugel-realismus / Baum
+- **Modell/Tool:** OpenAI (exakte Modell-ID nicht ausgewiesen), Playwright
+- **Prompt/Auftrag:** prompts/018-realismus-finale.md
+- **Ergebnis:** Logik- und GPU-Modus mit Staffelung, Abklingen, Touch-Päckchen und Persistenz. Build inkl. tsc und GLSL-Check grün.
+- **Belege:** tests/finale.mjs; _work/qa/r2-realismus-finale/build.log
+
+### 013 · 2026-12-07 13:45 CET · GPU-Messung vom Schlittenflug getrennt
+- **Agent/Rolle:** schneekugel-realismus / Baum
+- **Modell/Tool:** OpenAI (exakte Modell-ID nicht ausgewiesen), Playwright
+- **Prompt/Auftrag:** prompts/018-realismus-finale.md
+- **Ergebnis:** Die Bildfolge beginnt nach dem ersten Schlittenflug. Die Draw Calls können dadurch ohne zweiten Render direkt verglichen werden.
+- **Belege:** tests/finale.mjs
+
+### 014 · 2026-12-07 13:48 CET · G7: Baumfinale auf echter GPU abnehmen
+- **Agent/Rolle:** schneekugel-realismus / Baum
+- **Modell/Tool:** Playwright, NVIDIA GeForce RTX 5060 Ti via ANGLE/Vulkan 1.4.312; openai/gpt-5 für sechs Einzelbilder
+- **Prompt/Auftrag:** Fortsetzung 018; Einzelbildfrage wörtlich: „Was passiert am Baum?“
+- **Ergebnis:** Vorhandenen dist-Build auf Port 18255 geprüft; Desktop 1280×720 High und Handy 390×844 Low, Echtzeitfolge vor / +2 s / +6 s nach __R2__.finale(), nach komplett beendetem ersten Schlittenflug (Schlitten in allen Messbildern unsichtbar). Je 13 → 15 brennende Kerzen, Lichtwelle 1183 ms, Stern-Emissivität 0 → 5.92 bei +2 s; Schneepass bei +2 s und +6 s aktiv (156 Desktop / 100 Handy); anschließend aus, Stern 0.72. Draw Calls vor/+2 s/+6 s/nach: Desktop 168/169/169/168, Handy 102/103/103/102, isoliertes Delta +1 je Format. Desktop-WebGL-Kaltstart verlor den Kontext einmal und stellte ihn vor den Bildern wieder her; 0 verbleibende Fehler. Separater Lead-Logiklauf: Finale nach Schließen des letzten gelösten Spiels, Persistenz und Regressionstests bestanden.
+- **Belege:** _work/qa/r2-realismus-finale/{aufnahme.mjs,gpu.log,kachel.log,desktop-{vor,2s,6s,nach}.png,handy-{vor,2s,6s,nach}.png}; _work/qa/r2-finale-lead/tests.log (build=0, finale=0, e2e=0, baum=0, simon=0).
+- **Einzelbildantworten von `openai/gpt-5` (wörtlich):**
+  - Desktop vor: „Die Kerzen am Weihnachtsbaum brennen.“
+  - Desktop +2 s: „Am Weihnachtsbaum leuchten die Lichter und es glitzern Partikel um ihn herum. Er ist geschmückt, darunter liegen Geschenke – daneben schläft eine Katze.“
+  - Desktop +6 s: „Am Weihnachtsbaum brennen Kerzen und die Lichter funkeln.“
+  - Handy vor: „Unter dem Weihnachtsbaum schläft eine Katze neben den Geschenken.“
+  - Handy +2 s: „Die Kerzen am Weihnachtsbaum brennen – und daneben schläft eine Katze.“
+  - Handy +6 s: „Am Weihnachtsbaum brennen die Kerzen.“
+- **Lesbarkeit:** Im Desktopbild bei +2 s benennt gpt-5 das Glitzern um den Baum ausdrücklich; im Handyformat benennt es keine Partikel. Die GPU-Messung bestätigt den aktiven Schneepass in beiden Formaten.
+- **32×32-Kachelmaximum (RGB-Mittel je Kachel, Skala 0–255):**
+  - Desktop +2 s gegen vorher: jeweils 146,83 im Gesamtbild und in der linken Bildhälfte (x448/y64).
+  - Desktop +6 s gegen vorher: jeweils 145,05 im Gesamtbild und in der linken Bildhälfte (x448/y64).
+  - Handy +2 s gegen vorher: jeweils 32,66 im Gesamtbild und in der linken Bildhälfte (x96/y448).
+  - Handy +6 s gegen vorher: jeweils 32,66 im Gesamtbild und in der linken Bildhälfte (x96/y448).

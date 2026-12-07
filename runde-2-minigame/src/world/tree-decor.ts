@@ -55,7 +55,11 @@ export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: num
   const env = ctx.scene.environment ?? warmReflections();
   const gold = new THREE.MeshStandardMaterial({ color: 0xe9ad52, metalness: .78, roughness: .26, envMap: env, envMapIntensity: .7 });
   const glass = new THREE.MeshPhysicalMaterial({ metalness: .56, roughness: .19, clearcoat: .92, clearcoatRoughness: .13, envMap: env, envMapIntensity: 1.15 });
-  const star = new THREE.Mesh(starGeometry(), gold);
+  const star = new THREE.Mesh(starGeometry(), gold.clone());
+  star.material.emissive.setHex(0xffbf55);
+  star.material.emissiveIntensity = 0;
+  glass.emissive.setHex(0xffb051);
+  glass.emissiveIntensity = 0;
   star.name = 'tree-star';
   star.position.set(-.024, height - .047, .015);
   star.rotation.y = .3;
@@ -148,14 +152,20 @@ export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: num
     s.axis.copy(axis);
   }
 
-  function update(hint: number) {
+  let wasSparkling = false;
+  function update(hint: number, sparkle: number, starGlow: number, finaleAge: number) {
+    star.material.emissiveIntensity = starGlow;
+    glass.emissiveIntensity = .13 * sparkle;
+    lametta.material.emissiveIntensity = .53 + sparkle * (1.55 + .52 * Math.sin(finaleAge * 5));
     const now = performance.now();
     let moved = false, tinted = false;
     for (const [i, s] of states.entries()) {
       const glow = ctx.state.current === 'room' && s.hovered ? 1 : hint;
-      if (glow !== s.glow) {
+      if (glow !== s.glow || sparkle > 0 || wasSparkling) {
         s.glow = glow;
-        balls.setColorAt(i, color.copy(s.baseColor).lerp(glowColor, .34 * glow).multiplyScalar(1 + .42 * glow));
+        const glint = sparkle * Math.max(0, Math.sin(finaleAge * 6 + i * 2.4)) ** 4;
+        balls.setColorAt(i, color.copy(s.baseColor).lerp(glowColor, .34 * glow + .28 * glint)
+          .multiplyScalar(1 + .42 * glow + .58 * glint));
         tinted = true;
       }
       if (s.kick === 0) continue;
@@ -170,6 +180,7 @@ export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: num
       }
       moved = true;
     }
+    wasSparkling = sparkle > 0;
     if (moved) for (const batch of batches) batch.instanceMatrix.needsUpdate = true;
     if (tinted && balls.instanceColor) balls.instanceColor.needsUpdate = true;
   }
