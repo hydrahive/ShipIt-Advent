@@ -157,8 +157,28 @@ export const puzzle: GameDef = {
       updateClock(); updateBest();
       void showPicture();
     }
-    peek.addEventListener('click', () => showPreview(!previewing));
-    again.addEventListener('click', begin);
+    function action(button: HTMLButtonElement, run: () => void) {
+      let tap: { id: number; x: number; y: number } | null = null;
+      button.addEventListener('pointerdown', event => {
+        if (event.pointerType === 'touch' && event.isPrimary && !button.disabled) {
+          tap = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        }
+      });
+      button.addEventListener('lostpointercapture', () => { tap = null; });
+      button.addEventListener('pointerup', event => {
+        if (tap?.id !== event.pointerId) return;
+        const valid = Math.hypot(event.clientX - tap.x, event.clientY - tap.y) < 14;
+        tap = null;
+        if (valid && !button.disabled) run();
+      });
+      // Chromium kann direkt nach einem Wisch den synthetischen Touch-Klick unterdrücken.
+      // Touch daher per Pointer behandeln, echte Maus- und Tastatur-Klicks normal weiterreichen.
+      button.addEventListener('click', event => {
+        if ((event as PointerEvent).pointerType !== 'touch') run();
+      });
+    }
+    action(peek, () => showPreview(!previewing));
+    action(again, begin);
     boardEl.addEventListener('pointerdown', event => {
       event.stopPropagation();
       if (solved || previewing || !event.isPrimary || event.button !== 0) return;

@@ -22,3 +22,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/005-gameplay-puzzle.md
 - **Ergebnis:** Test für 200 Mischungen, Touch-Züge/Wisch, Layout, Bildrotation, Rekorde und optional echte GPU-Belege.
 - **Belege:** tests/puzzle.mjs
+
+### 004 · 2026-12-07 11:59 CET · Touch-Knöpfe nach Wisch
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/005-gameplay-puzzle.md
+- **Ergebnis:** Chromium unterdrückte nach dem Wisch einen synthetischen Klick. Vorschau/Nochmal nutzen für Touch jetzt direkt pointerup ohne Doppelauslösung.
+- **Belege:** src/games/puzzle/index.ts; tests/puzzle.mjs
