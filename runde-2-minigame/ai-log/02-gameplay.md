@@ -125,3 +125,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/024-gameplay-polish.md
 - **Ergebnis:** Fangspiel: „weiche“; Memory: gemeinsames Format für Bestwert und Ergebnis, 1 Zug/N Züge. Übrige Hinweise und Ergebnistexte quergelesen.
 - **Belege:** src/games/{catch,memory}/index.ts
+
+### 019 · 2026-12-07 14:19 CET · Puzzle-Abnahme um echtes Päckchen und GPU-Folge erweitert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/024-gameplay-polish.md
+- **Ergebnis:** Echte Bilder, Bildzähler und Titel, Touch-Weg durchs Päckchen, Stern auch nach Reload und Fehlerprotokoll. GPU-Folge mit Zeitstempeln und drei Sternen aus localStorage.
+- **Belege:** tests/puzzle.mjs
