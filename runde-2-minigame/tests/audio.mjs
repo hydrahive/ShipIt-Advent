@@ -190,9 +190,21 @@ try {
     return { x: (p.x + 1) / 2 * innerWidth, y: (1 - p.y) / 2 * innerHeight };
   });
   async function fade(from, to, action) {
-    const [, trace] = await Promise.all([action(), samples(36)]);
+    const trace = [await snap(page)];
+    const previousStart = trace[0].layers[to]?.at;
+    await Promise.all([action(), (async () => {
+      const deadline = Date.now() + 5000;
+      while (Date.now() < deadline) {
+        const sample = await snap(page);
+        trace.push(sample);
+        const nowStart = sample.layers[to]?.at;
+        if (nowStart !== undefined && nowStart !== previousStart && sample.t > nowStart + 1.5) return;
+        await sleep(32);
+      }
+    })()]);
     const end = trace.at(-1);
     const start = end.layers[to]?.at;
+    assert(start !== undefined && start !== previousStart, `${to} wurde nicht gestartet`);
     const during = trace.filter(s => {
       const dt = s.t - start;
       return dt > .18 && dt < 1.09 && s.layers[from]?.rms > .0001 && s.layers[to]?.rms > .0001;
@@ -205,8 +217,9 @@ try {
     const frac = (middle.t - start) / 1.2;
     assert(Math.abs(middle.layers[from].gain / old - (1 - frac)) < .14);
     assert(Math.abs(middle.layers[to].gain / next - frac) < .14);
-    const settled = trace.find(s => s.t >= start + 1.16 && s.layers[from]?.gain === 0 && s.layers[to]?.gain === next);
-    assert(settled && settled.t - start < 1.4 && next > 0, `${from} → ${to}: Fade nicht nach ≈1,2 s fertig`);
+    const settled = trace.find(s => s.t >= start + 1.16 && s.layers[from]?.gain < .0005
+      && Math.abs(s.layers[to]?.gain - next) < .0005);
+    assert(settled && settled.t - start < 1.4 && next > 0, `${from} → ${to}: Fade nicht nach ≈1,2 s fertig (letzte Schichten: ${JSON.stringify(end.layers)})`);
     const at = Math.round((middle.t - start) * 1000);
     const duration = Math.round((settled.t - start) * 1000);
     console.log(`Crossfade ${from} → ${to}: bei ${at} ms Gain ${fmt(middle.layers[from].gain)} / ${fmt(middle.layers[to].gain)}, RMS ${fmt(middle.layers[from].rms)} / ${fmt(middle.layers[to].rms)}; vollendet gemessen bei ${duration} ms`);

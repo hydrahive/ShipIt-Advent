@@ -57,3 +57,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/046-audio-soundtrack-lyria.md # Briefing 046b, Hörprobe
 - **Ergebnis:** Vorlagen mit Urhebern/Fassungen, Track-Werte, Päckchen-Zuordnung und Synth-Vergleich beschrieben; Melodietreue bleibt Hörurteil.
 - **Belege:** docs/HOERPROBE.md, ai-log/prompts/046-roh/kandidaten.txt
+
+### 009 · 2026-12-07 18:47 CET · Fade-Stichprobe an AudioContext-Zeit gekoppelt
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Playwright
+- **Prompt/Auftrag:** prompts/046-audio-soundtrack-lyria.md # Briefing 046b, Fade-Messung
+- **Ergebnis:** Messfenster beginnt vor dem Tap und endet erst nach 1,5 s AudioContext-Zeit relativ zum tatsächlichen Start der neuen Quelle. SwiftShader-Audio grün: auf/zu nach je 1214 ms, Mute 0, sieben HTTP 200, 404-/Decode-Fallback und Synth-Vergleich hörbar.
+- **Belege:** _work/qa/r2-soundtrack/audio.log
