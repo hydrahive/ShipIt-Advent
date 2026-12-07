@@ -120,7 +120,7 @@ export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: num
     matrix.decompose(hit.position, hit.quaternion, hit.scale);
     root.add(hit);
     const state = { pivot, hit, rest, baseColor, radius: r, hovered: false, glow: 0,
-      kick: 0, at: -Infinity, axis: new THREE.Vector3(0, 0, 1), neighbors: [] as number[] };
+      kick: 0, at: -Infinity, animatedAt: 0, age: 0, axis: new THREE.Vector3(0, 0, 1), neighbors: [] as number[] };
     ctx.picker.register({
       id: hit.name, object: hit, priority: 0, enabled: () => ctx.state.current === 'room',
       hover: on => { state.hovered = on; },
@@ -174,6 +174,8 @@ export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: num
   function impulse(i: number, at: number, kick: number) {
     const s = states[i];
     s.at = at;
+    s.animatedAt = at;
+    s.age = 0;
     s.kick = kick;
     s.axis.copy(axis);
   }
@@ -195,7 +197,11 @@ export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: num
         tinted = true;
       }
       if (s.kick === 0) continue;
-      const age = (now - s.at) * .001;
+      // Wie bei der restlichen Raumanimation den Schritt begrenzen: Ein
+      // langer Renderframe darf den sichtbaren ersten Ausschlag nicht überspringen.
+      s.age += Math.min(.09, (now - s.animatedAt) * .001);
+      s.animatedAt = now;
+      const age = s.age;
       const angle = age < 2.5 ? s.kick * Math.sin(age * (12 - 34 * s.radius)) * Math.exp(-1.75 * age) : 0;
       if (age >= 2.5) s.kick = 0;
       swing.makeRotationAxis(s.axis, angle).setPosition(s.pivot);

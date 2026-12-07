@@ -171,3 +171,10 @@ Wörtliche Einzelbewertungen (`openai/gpt-5`):
 - **Prompt/Auftrag:** Bei zustandsbasierter Pendelprüfung noch Basisgegenprobe zur Einordnung ausführen.
 - **Ergebnis:** Unveränderte Suite: Basis d257162 grün, Versuch 1 sowie Versuch 2 im Wartezustand für >2,5 px Kugelauslenkung rot. Keine Tests abgeschwächt. Schlussfolgerung: Nichtübernahme bestätigt, genaue Ursache der Regression nicht isoliert.
 - **Belege:** _work/qa/r2-real/d/baseline-baum-leben.log, v1/baum-leben-diagnose.log, v2/baum-leben{-wiederholung,}.log.
+
+### 020 · 2026-12-07 17:20 CET · 042 · Kugelregression isoliert
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** R019: Kugelauslenkung ohne Änderung der Assertion wiederherstellen.
+- **Ergebnis:** Instrumentiert: exakter Zielindex 22 bewegt sich; nur ~3,7 FPS und 1,75 px Peak beobachtet. Wallclock-Phase übersprang den frühen Pendelausschlag. Pendelzeit auf max. 90 ms pro Frame begrenzt, realer Nebenkugel-Debounce bleibt unverändert.
+- **Belege:** _work/qa/r2-r019/d/diagnose/alle.log; Baumtest unverändert.
