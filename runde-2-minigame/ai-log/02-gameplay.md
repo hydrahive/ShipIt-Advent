@@ -390,3 +390,10 @@ TZ=Europe/Berlin date '+%Y-%m-%d %H:%M:%S %Z'
 - **Prompt/Auftrag:** Lead-Briefing 044
 - **Ergebnis:** MEDIA_OUT=media node tests/tools/media-verify.mjs erfolgreich: 8 PNGs mit 1920×1080 und 8 mit 1170×2532. Trailer 40,000000 s, H.264 yuv420p 1920×1080 @ 25 Hz (1000 Frames), AAC 48 kHz Stereo (1876 Frames, 40,000000 s), 14.095.222 Byte, −15,7 LUFS, faststart.
 - **Belege:** Vollständige Ausgabe: Workspace _work/r2-media-neu/media-verify.log.
+
+### 031 · 2026-12-07 18:23 CET · 044 – Prüfsummen registriert
+- **Agent/Rolle:** schneekugel-engine / Engine
+- **Modell/Tool:** ailog.sh asset / Python hashlib
+- **Prompt/Auftrag:** Lead-Briefing 044
+- **Ergebnis:** 17 neue Registerzeilen für 94e8751 angehängt. Credits-Skript kennt status=verworfen, aber keinen status=ersetzt; die 17 Altzeilen wurden nicht geändert. CREDITS.md bleibt unverändert.
+- **Belege:** ai-log/assets.jsonl: 17/17 neue Einträge auf Pfad, Bytezahl und SHA-256 gegen Medien geprüft.
