@@ -118,3 +118,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/024-gameplay-polish.md
 - **Ergebnis:** Sternradius ×1,9, mehr Abstand zur Schleife, goldene Emission und dezentes Pendeln bei einem Mesh pro Stern. Kein neues Licht.
 - **Belege:** src/world/presents.ts; GPU-Belege folgen.
+
+### 018 · 2026-12-07 14:17 CET · Fangspiel-Hinweis und Memory-Zugeinheit korrigiert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/024-gameplay-polish.md
+- **Ergebnis:** Fangspiel: „weiche“; Memory: gemeinsames Format für Bestwert und Ergebnis, 1 Zug/N Züge. Übrige Hinweise und Ergebnistexte quergelesen.
+- **Belege:** src/games/{catch,memory}/index.ts

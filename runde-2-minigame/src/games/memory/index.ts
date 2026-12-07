@@ -3,6 +3,7 @@ import { motifs, motifSvg } from './motifs';
 import './memory.css';
 
 const hint = 'Decke zwei Karten auf und finde alle acht Paare.';
+const movesLabel = (moves: number) => `${moves} ${moves === 1 ? 'Zug' : 'Züge'}`;
 const formatTime = (ms: number) => {
   const seconds = Math.floor(ms / 1000);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
@@ -49,7 +50,7 @@ export const memory: GameDef = {
 
     function showBest() {
       const best = api.best()?.moves;
-      bestEl.textContent = best === undefined ? '–' : `${best} Züge`;
+      bestEl.textContent = best === undefined ? '–' : movesLabel(best);
     }
 
     function complete() {
@@ -63,7 +64,7 @@ export const memory: GameDef = {
       api.audio.sfx('bell');
       api.win({ moves, ms });
       showBest();
-      status.textContent = `Geschafft: ${moves} Züge!`;
+      status.textContent = `Geschafft: ${movesLabel(moves)}!`;
       again.hidden = false;
       return true;
     }

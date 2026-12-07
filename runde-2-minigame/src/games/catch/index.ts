@@ -13,7 +13,7 @@ const direction = (t: number) => Math.cos(t * .93 - .7) >= 0 ? 1 : -1;
 export const catchGame: GameDef = {
   id: 'catch',
   title: 'Geschenke fangen',
-  hint: 'Bewege den Sack mit Maus oder Finger, fang Nikolaus’ Geschenke und weich der Kohle aus.',
+  hint: 'Bewege den Sack mit Maus oder Finger, fang Nikolaus’ Geschenke und weiche der Kohle aus.',
   mount(el, api) {
     const panel = el.closest<HTMLElement>('.r2-panel');
     const previousExtra = panel?.style.getPropertyValue('--game-extra');
