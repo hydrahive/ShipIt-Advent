@@ -1,7 +1,7 @@
 // R1-Medienwerkzeug bdcfbaa, angepasst an R2 und ANGLE/Vulkan in Echtzeit.
 import assert from 'node:assert/strict';
 import { copyFile, mkdir, mkdtemp, rm } from 'node:fs/promises';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { launch, preview } from './browser.mjs';
@@ -213,6 +213,23 @@ function musicWav(target) {
   { stdio: 'inherit' });
 }
 
+function trailerAudioFilter(music) {
+  const fades = `afade=t=in:d=1,afade=t=out:st=${trailerSeconds - 1}:d=1`;
+  const target = 'loudnorm=I=-16:TP=-1.5';
+  // Zweipassig und linear: dynamisches Loudnorm würde den leisen Simon-Abschnitt wieder anheben.
+  const { stderr, status, error } = spawnSync('/usr/bin/ffmpeg', ['-nostdin', '-hide_banner', '-nostats',
+    '-i', music, '-af', `${fades},${target}:LRA=11:print_format=json`, '-f', 'null', '-'], { encoding: 'utf8' });
+  if (error) throw error;
+  assert.equal(status, 0, stderr);
+  const measured = JSON.parse(stderr.match(/\{[^{}]+\}/)?.[0] ?? '{}');
+  const [i, lra, tp, thresh, offset] = ['input_i', 'input_lra', 'input_tp', 'input_thresh', 'target_offset']
+    .map(key => Number(measured[key]));
+  assert([i, lra, tp, thresh, offset].every(Number.isFinite), stderr);
+  assert(tp + (-16 - i) <= -1.5, 'Lineare Normalisierung auf −16 LUFS würde den Spitzenwert überschreiten');
+  return `${fades},${target}:LRA=${Math.max(11, Math.ceil(lra))}:linear=true:` +
+    `measured_I=${i}:measured_LRA=${lra}:measured_TP=${tp}:measured_thresh=${thresh}:offset=${offset}`;
+}
+
 async function trailer(browser, url) {
   const work = await mkdtemp(join(tmpdir(), 'nikolausabend-medien-'));
   try {
@@ -225,7 +242,7 @@ async function trailer(browser, url) {
     execFileSync('/usr/bin/ffmpeg', ['-nostdin', '-v', 'error', '-threads', '2', '-ss', (duration - trailerSeconds).toFixed(3), '-i', video, '-i', music,
       '-map', '0:v:0', '-map', '1:a:0', '-t', String(trailerSeconds), '-vf', 'fps=25',
       '-c:v', 'libx264', '-threads', '4', '-preset', 'fast', '-crf', '19', '-maxrate', '2600k', '-bufsize', '5200k', '-pix_fmt', 'yuv420p',
-      '-af', `afade=t=in:d=1,afade=t=out:st=${trailerSeconds - 1}:d=1,loudnorm=I=-16:LRA=11:TP=-1.5`, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
+      '-af', trailerAudioFilter(music), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
       '-movflags', '+faststart', tmp], { stdio: 'inherit' });
     await copyFile(tmp, join(output, 'trailer.mp4'));
   } finally { await rm(work, { recursive: true, force: true }); }
