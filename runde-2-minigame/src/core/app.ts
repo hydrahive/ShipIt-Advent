@@ -107,7 +107,7 @@ export function startApp(parent: HTMLElement) {
 
   ctx.state.go('room');
   const clock = new THREE.Clock();
-  const gl = renderer.getContext();
+  const gl = renderer.getContext() as WebGL2RenderingContext; // Three r187 setzt WebGL 2 voraus.
   let pendingFrame: WebGLSync | null = null;
   renderer.domElement.addEventListener('webglcontextlost', () => { pendingFrame = null; });
   const animate = () => {
