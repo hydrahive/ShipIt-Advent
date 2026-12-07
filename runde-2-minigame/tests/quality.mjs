@@ -132,7 +132,7 @@ try {
       await screenshot(page, 'handy-finale.png');
       await activate(page.getByRole('button', { name: 'Grußkarte schließen' }));
       await page.locator('.r2-finale').waitFor({ state: 'hidden' });
-      await page.reload();
+      await page.goto(srv.url);
       await stable(page);
       assert.equal((await stats(page)).level, 'low');
       await page.evaluate(() => {

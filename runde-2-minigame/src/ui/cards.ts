@@ -18,16 +18,18 @@ export function mountCards(ctx: Ctx, room: HTMLElement, params: URLSearchParams)
       </div>`;
     room.append(title);
     title.showModal();
+    const keys = new AbortController();
     const dismiss = () => {
       if (title.classList.contains('r2-title-leaving')) return;
       title.classList.add('r2-title-leaving');
-      window.setTimeout(() => { title.close(); title.remove(); }, 420);
+      window.setTimeout(() => { keys.abort(); title.close(); title.remove(); }, 420);
     };
     // Pointerdown zum App-Container durchlassen. Tastatur und assistive Klicks haben kein Pointerdown.
     const start = () => { void ctx.audio.unlock().catch(() => { /* nächste Geste kann entsperren */ }); dismiss(); };
     title.addEventListener('click', event => { if (event.detail === 0) start(); else dismiss(); });
     title.addEventListener('cancel', event => event.preventDefault());
-    title.addEventListener('keydown', event => { event.preventDefault(); start(); });
+    // Tasteneingabe kann nach Verlust der Dokumentfokussierung das Dialog-Element verfehlen.
+    window.addEventListener('keydown', event => { event.preventDefault(); start(); }, { signal: keys.signal });
   }
 
   const finale = document.createElement('aside');
