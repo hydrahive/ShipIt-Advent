@@ -146,3 +146,12 @@ Wörtliche Einzelbewertungen (`openai/gpt-5`):
 - **Prompt/Auftrag:** Rundere Katze mit Fell-Shells und Fresnel-Rand, mehrlagiger Wald mit Astschnee, dichterer Tannenbaum und variierter Schmuck. Neutrale Vorab-Regel aus Prompts/036.
 - **Ergebnis:** Vorhandene prozedurale Modelle werden weiterentwickelt. CC0-Suche (Grab3D, Kenney, Quaternius, Poly Pizza): kein passender belegter Ersatz mit Animation und Einhaltung des Budgets; keine externen Dateien übernommen.
 - **Belege:** _work/qa/r2-real/d/
+
+### 017 · 2026-12-07 16:56 CET · 036 · Versuch 1: Messung und neutrale Bewertung
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai/gpt-5
+- **Prompt/Auftrag:** Wie realistisch ist die Szene 1–10, was fällt auf? Antworte mit „Realismus: X“, „Stimmung: Y“ (1–10) und 3 Sätzen.
+- **Ergebnis:** 1: Realismus: 6, Stimmung: 9. „Weniger realistisch wirken die gleichförmigen Tannenzweige und Geschenke, das shaderartige Feuer sowie die zu glatten, sauberen Holz- und Wandtexturen; auch der harte Schlagschatten des Baums passt nicht ganz zu den Kerzen als Hauptlichtquelle.“
+2: Realismus: 6, Stimmung: 9. „Weniger realistisch sind die gleichförmigen Holz- und Ziegel-Texturen, die künstlich wirkenden Tannennadeln und das simple Kaminfeuer.“
+3: Realismus: 6, Stimmung: 9. „Flache bzw. wiederholende Texturen (Boden, Kamin), einfache Tannennadeln und das künstlich wirkende Feuer verraten klar einen 3D‑Render.“
+- **Belege:** _work/qa/r2-real/d/v1/: 188 Calls, 60,16 FPS, errors []; Kachel-Maximum 103,4/255; Realismus-Schwelle verfehlt.
