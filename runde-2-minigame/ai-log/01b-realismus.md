@@ -133,3 +133,10 @@
 - **Prompt/Auftrag:** prompts/023-realismus-hauch.md
 - **Ergebnis:** Versuch 1: größerer, wärmerer Goldschnee mit mehr Präsenz zwischen den Funkelspitzen und höherer Stern-Emissivität nur Low/Hochformat. Keine zusätzlichen Pässe.
 - **Belege:** src/world/tree-finale.ts
+
+### 018 · 2026-12-07 14:21 CET · Fensterhauch: Strich, Ton, Tap und Rückkehr der Maske prüfen
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** OpenAI, Playwright
+- **Prompt/Auftrag:** prompts/023-realismus-hauch.md
+- **Ergebnis:** Echte Maus- und Touch-Gesten, geschlossener Strich, Maskenpixel, Web-Audio-Quelle, unveränderter Schlittentap und GPU-Screenshot.
+- **Belege:** tests/hauch.mjs
