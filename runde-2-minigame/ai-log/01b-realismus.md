@@ -187,3 +187,10 @@
 - **Prompt/Auftrag:** 030-realismus-hauch-sterne.md: Herz vollständig per Touch zeichnen, Gesamtbild.
 - **Ergebnis:** V1 Desktop 3/3 Herz (9,9,9), Handy nur 1/3 Herz (zweimal Smiley), Median 7: Spitze hinter Stiefel bzw. am Bildrand. V2 nutzt die freie obere linke Scheibe und hebt dort den Grundhauch minimal an.
 - **Belege:** V1: _work/qa/r2-hauch-sterne/v1/{desktop,handy}-herz.png; V2 folgt.
+
+### 024 · 2026-12-07 15:36 CET · Sterne: Geäst räumen und Kontur stärken (Versuch 2)
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** OpenAI (exakte Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** 030-realismus-hauch-sterne.md: 3/3 im Handybild, Desktop weiter drei Sterne.
+- **Ergebnis:** V1 Zählung Handy 4/3/3, Desktop 2. V2 zieht den verdeckten Catch-Stern auch am Desktop vor die Zweige; Hochformat bekommt markantere Goldkontur.
+- **Belege:** V1: _work/qa/r2-hauch-sterne/v1/{desktop,handy}-sterne.png; V2 folgt.
