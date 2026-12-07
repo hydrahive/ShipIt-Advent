@@ -140,6 +140,32 @@ export function addTreeDecor(root: THREE.Group, tiers: FirBough[][], height: num
     return state;
   });
   root.add(balls, caps, loops);
+  // Weitere Anhänger zwischen den Ornamenten: gerippte Glaszapfen und
+  // matte, würfelig geflochtene Strohsterne. Kugel-Picker bleibt unangetastet.
+  const extraRng = treeRandom(0x3a57);
+  const spare = tiers.slice(0, 7).flatMap((tier, i) => tier.filter((_, j) => (j + i) % 2 !== 0));
+  const icicle = new THREE.LatheGeometry([
+    [0, -1], [.11, -.86], [.28, -.66], [.25, -.59], [.45, -.48], [.39, -.36], [.68, -.23],
+    [.62, -.11], [.88, .04], [.81, .18], [.94, .36], [.70, .62], [.35, .76], [.30, .98], [0, 1],
+  ].map(([x, y]) => new THREE.Vector2(x, y)), 12);
+  const pinecones = new THREE.InstancedMesh(icicle, new THREE.MeshPhysicalMaterial({
+    envMap: env, envMapIntensity: .9, metalness: .18, roughness: .31, clearcoat: .80,
+  }), Math.ceil(spare.length / 2));
+  const straw = new THREE.InstancedMesh(starGeometry(), new THREE.MeshStandardMaterial({ roughness: .91 }), Math.floor(spare.length / 2));
+  pinecones.name = 'tree-ornament-glass-cones';
+  straw.name = 'tree-ornament-straw-stars';
+  for (const [i, bough] of spare.entries()) {
+    const isStar = i % 2 !== 0, batch = isStar ? straw : pinecones;
+    tmp.position.copy(bough.at(.80 + .16 * extraRng()));
+    tmp.position.y -= isStar ? .083 : .097;
+    if (isStar) tmp.scale.set(.48, .48, .17);
+    else tmp.scale.set(.028, .064, .028);
+    tmp.rotation.set((extraRng() - .5) * .27, bough.angle, (extraRng() - .5) * .32);
+    tmp.updateMatrix();
+    batch.setMatrixAt(Math.floor(i / 2), tmp.matrix);
+    batch.setColorAt(Math.floor(i / 2), new THREE.Color(isStar ? (i % 3 ? 0xdfbb78 : 0xab7848) : (i % 3 ? 0x91afb0 : 0xa64032)));
+  }
+  root.add(pinecones, straw);
   for (const [i, s] of states.entries()) {
     s.neighbors = states.map(({ pivot }, j) => ({ j, d: s.pivot.distanceToSquared(pivot) }))
       .filter(({ j, d }) => j !== i && d < .53 ** 2).sort((a, b) => a.d - b.d).slice(0, 2).map(({ j }) => j);

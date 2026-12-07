@@ -95,6 +95,24 @@ export function addFir(root: THREE.Group, height: number): FirBough[][] {
       }
     }
   }
+  // Zwischenkränze aus kürzeren, lichten Seitentrieben. Eigener Seed:
+  // Die von Kerzen, Kugeln und Finale benutzten FirBoughs bleiben identisch.
+  const infill = treeRandom(0x482c);
+  for (let layer = 0; layer < tiers.length - 1; layer++) {
+    const upper = tiers[layer + 1];
+    for (const [j, bough] of tiers[layer].entries()) {
+      const lower = bough.at(.40 + infill() * .23), above = upper[j % upper.length].at(0);
+      lower.y = THREE.MathUtils.lerp(lower.y, above.y, .26 + infill() * .42);
+      const azimuth = bough.angle + (j % 2 ? -1 : 1) * (.28 + infill() * .38);
+      const len = bough.length * (.19 + infill() * .25);
+      const end = lower.clone().add(new THREE.Vector3(Math.sin(azimuth) * len, (.08 + infill() * .31) * len, Math.cos(azimuth) * len));
+      shoots.push([lower, end, len]);
+      for (const side of [-1, 1]) {
+        const fork = lower.clone().lerp(end, .36 + infill() * .38), a = azimuth + side * (.4 + infill() * .6);
+        shoots.push([fork, fork.clone().add(new THREE.Vector3(Math.sin(a), .15 + infill() * .33, Math.cos(a)).multiplyScalar(len * .43)), len]);
+      }
+    }
+  }
   // Neuer Austrieb um den Gipfeltrieb, oberhalb des letzten Astkranzes.
   for (let i = 0; i < 7; i++) {
     const start = new THREE.Vector3(-.024, (1.99 + i * .021) * scale, 0);
@@ -131,29 +149,31 @@ export function addFir(root: THREE.Group, height: number): FirBough[][] {
 
   const needleCount = (a: THREE.Vector3, b: THREE.Vector3) => Math.max(3, Math.ceil(a.distanceTo(b) * 68));
   const foliage = new THREE.InstancedMesh(needleGeometry(), new THREE.MeshStandardMaterial({
-    roughness: .76, side: THREE.DoubleSide, vertexColors: true,
+    roughness: .93, side: THREE.DoubleSide, vertexColors: true,
   }), shoots.reduce((n, [a, b]) => n + needleCount(a, b), 0));
-  const colors = [0x284d33, 0x3e6841, 0x2d5536, 0x4a7446, 0x5b804e].map(c => new THREE.Color(c));
+  const colors = [0x264533, 0x375c3d, 0x284e3d, 0x4d7041, 0x75915b, 0x58794f].map(c => new THREE.Color(c));
   const axis = new THREE.Vector3(), cross = new THREE.Vector3();
   let i = 0;
   for (const [a, b, d] of shoots) {
     direction.subVectors(b, a).normalize();
     cross.crossVectors(up, direction).normalize();
     const n = needleCount(a, b);
-    const shade = Math.floor(rnd() * (colors.length - 1));
+    const shade = colors[Math.floor(rnd() * colors.length)];
+    const tone = shade.clone();
+    const clusterLength = .80 + rnd() * .34;
     for (let j = 0; j < n; j++) {
       const u = (j + rnd()) / n;
       tmp.position.copy(a).lerp(b, u);
       // Seitlich aufgefächerte, weich aufwärts gerichtete Nordmann-Nadeln.
       axis.copy(direction).multiplyScalar(.20 + rnd() * .35)
-        .addScaledVector(cross, (j % 2 ? 1 : -1) * (.55 + rnd() * .45))
-        .addScaledVector(up, -.09 + rnd() * .56).normalize();
-      const len = (.033 + rnd() * .039 + .041 * d) * (1.05 - u * .32) * scale;
-      tmp.scale.set(.0055 + rnd() * .0055, len, .007);
+        .addScaledVector(cross, (j % 2 ? 1 : -1) * (.30 + rnd() * .72))
+        .addScaledVector(up, -.22 + rnd() * .76).normalize();
+      const len = (.033 + rnd() * .039 + .041 * d) * (1.05 - u * .32) * scale * clusterLength;
+      tmp.scale.set(.0035 + rnd() * .005, len, .007);
       tmp.quaternion.setFromUnitVectors(up, axis);
       tmp.updateMatrix();
       foliage.setMatrixAt(i, tmp.matrix);
-      foliage.setColorAt(i++, colors[Math.min(colors.length - 1, shade + (rnd() > .83 ? 1 : 0))]);
+      foliage.setColorAt(i++, tone.copy(shade).lerp(colors[4], (u ** 5) * .30 * rnd()).multiplyScalar(.82 + rnd() * .26));
     }
   }
   foliage.name = 'tree-needles';
