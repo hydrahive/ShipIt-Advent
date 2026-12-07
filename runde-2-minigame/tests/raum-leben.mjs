@@ -90,8 +90,11 @@ try {
   await shot('funken-b', setup.fireClip);
   assert.notEqual((await sample()).sparkY, setup.idleY, 'Funken bewegen sich ohne Eingabe');
 
+  // Relativ prüfen: Das Kaminlicht wurde in 029 (ed3305e) gedämpft, der Tap muss es sichtbar anheben.
+  const idleLight = (await sample()).intensity;
   await tap(setup.fireplace);
-  await page.waitForFunction(() => window.__roomLifeTest.log.visible && window.__roomLifeTest.light.intensity > 5);
+  await page.waitForFunction(idle => window.__roomLifeTest.log.visible && window.__roomLifeTest.light.intensity > idle + .5,
+    idleLight, { timeout: 30000 });
   const fire = await sample();
   assert.deepEqual(fire.taps, ['fireplace']);
   await page.waitForTimeout(230);
@@ -139,7 +142,7 @@ try {
     assert.equal(cursor, 'pointer');
     await page.waitForFunction(() => window.__R2__.ctx.scene.getObjectByName('nikolausstiefel').children[0].material.emissiveIntensity > .25);
     await page.mouse.move(setup.fireplace.x, setup.fireplace.y);
-    await page.waitForFunction(() => window.__R2__.ctx.scene.getObjectByName('kamin').children.find(o => o.isPointLight).intensity > 4.35);
+    await page.waitForFunction(() => window.__R2__.ctx.scene.getObjectByName('kamin').children.find(o => o.isPointLight).intensity > 3.1);  // seit 029: Ruhe ≤ 3,05 (2,85 + Flackern), Hover bis 3,42
     await page.mouse.move(640, 100);
     await page.waitForFunction(() => window.__R2__.ctx.scene.getObjectByName('nikolausstiefel').children[0].material.emissiveIntensity === 0);
     await page.close();
