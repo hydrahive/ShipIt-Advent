@@ -11,10 +11,12 @@
 #   (e) jede Buddy-Auftrags-ID kommt in ai-log/buddy/ als eigene Datei NN-<id>.md vor und steht im Index
 #   (f) docs/GESPRAECH.md hat die Nachrichten-Nummern N1..Nmax lückenlos und ohne Doppel
 # Ausgabe: Liste ✅/❌, Exit 1 bei mindestens einer Lücke.
+# Option --zahlen (vor den Argumenten): zusätzlich Kennzahlen aus Git (Commits, Agenten, Modelle laut Trailer).
 # Optional: BUDDY_IDS="id1 id2 …" ersetzt die eingebaute Liste (e).
 set -uo pipefail
 export LC_ALL=C.UTF-8
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ZAHLEN=0; [ "${1:-}" = "--zahlen" ] && { ZAHLEN=1; shift; }
 RUNDE="${1:-runde-2-minigame}"; REF="${2:-main}"; START=r2-m0
 R="$REPO/$RUNDE"; LOG="$R/ai-log"
 fail=0
@@ -107,6 +109,16 @@ max=0; for x in "${nums[@]}"; do [ "$x" -gt "$max" ] && max=$x; done
 gaps=(); for ((i=1;i<=max;i++)); do k=$(printf '%s\n' "${nums[@]}" | grep -cx "$i"); [ "$k" -eq 1 ] || gaps+=("N$i: ${k}×"); done
 if [ ${#gaps[@]} -eq 0 ] && [ "$max" -gt 0 ]; then ok "(f) GESPRAECH.md: N1–N$max lückenlos, jede Nummer genau einmal"
 else bad "(f) GESPRAECH.md: Lücken/Doppel:"; for x in "${gaps[@]}"; do det "$x"; done; fi
+
+if [ $ZAHLEN -eq 1 ]; then
+  echo; echo "Kennzahlen ($START..$REF, Quelle: Commit-Trailer)"
+  echo "  Commits gesamt: $n (davon Merges: $(git -C "$REPO" rev-list --count --merges "$START..$REF"))"
+  echo "  Agenten (Agent:-Trailer, Name vor „/“):"
+  git -C "$REPO" log --format='%(trailers:key=Agent,valueonly)' "$START..$REF" | sed '/^$/d;s| */.*||' | sort | uniq -c | sort -rn | sed 's/^/    /'
+  echo "  Modell-Angaben (Modell:-Trailer, wörtlich):"
+  git -C "$REPO" log --format='%(trailers:key=Modell,valueonly)' "$START..$REF" | sed '/^$/d' | sort | uniq -c | sort -rn | sed 's/^/    /'
+  echo "  Briefings: $(find "$LOG/prompts" -maxdepth 1 -name '*.md' | wc -l) · Buddy-Aufträge: $(ls "$LOG"/buddy/[0-9][0-9]-*.md 2>/dev/null | grep -vc abgelehnt) · Log-Einträge gesamt: $(cat "$LOG"/0*.md | grep -c '^### [0-9]\{3\}[a-z]\? ·')"
+fi
 
 echo
 if [ $fail -eq 0 ]; then echo "Ergebnis: alles grün"; else echo "Ergebnis: Lücken gefunden (Exit 1)"; fi

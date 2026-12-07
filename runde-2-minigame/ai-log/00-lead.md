@@ -224,3 +224,22 @@ Format und Regeln: `ai-log/README.md`.
 | prompts/042-npc-d-r019.md | `89c4bd52` schneekugel-npc 17:18 done |
 
 - **Belege:** `scripts/protokoll-check.sh` (Ausgabe im Commit-Text und im Bericht an den Buddy); Rohdaten `_work/protokoll/` (nicht im Repo: Serverpfade).
+- **Nachtrag 18:20 · Zahlen (Teil 6 des Auftrags ee2dcff4):**
+  - `scripts/protokoll-check.sh --zahlen` (HEAD 0b60270): 264 Commits seit r2-m0 (37 Merges), alle mit Agent/Modell. Agent-Trailer: Projekt-Agent 101, engine 40, world 36, npc 28, realismus 27, fx 27, audio 4, endabnahme 1. Modell-Trailer sind uneinheitlich formuliert (z. B. „OpenAI API (Modell-ID nicht offengelegt)“ 35×). Das exakte Modell je Agent nach der Plattform (`llm_calls` 07.12.) ist:
+
+    | Agent | Modell (Plattform) | Aufrufe | Ausgabe-Tokens |
+    |---|---|---:|---:|
+    | Projekt-Agent (Lead) | anthropic/claude-opus-5-5 | 704 | 768 340 |
+    | Buddy (Ratatouille/Remy-Persona) | anthropic/claude-sonnet-5-5 | 80 | 77 134 |
+    | schneekugel-world | openai-codex/gpt-6.2-sol | 237 | 130 382 |
+    | schneekugel-realismus | openai-codex/gpt-6.2-sol | 253 | 129 937 |
+    | schneekugel-engine | openai-codex/gpt-6.2-sol | 247 | 149 872 |
+    | schneekugel-fx | openai-codex/gpt-6.2-sol | 171 | 92 881 |
+    | schneekugel-npc | openai-codex/gpt-6.2-sol | 146 | 77 949 |
+    | schneekugel-audio | openai-codex/gpt-6.2-sol | 23 | 14 866 |
+    | schneekugel-endabnahme | anthropic/claude-fable-5-2 | 67 | 287 973 |
+    | schneekugel-kritik | anthropic/claude-opus-5-5 | 21 | 28 771 |
+    | schneekugel-recherche | anthropic/claude-sonnet-5 | 47 | 30 678 |
+
+  - Verbrauch laut `usage_report` (heute, 18:20 CET, alle Sessions des Tages, Rohdaten `_work/abgabe-r2/usage-1820.json`): 1992 LLM-Aufrufe, 1 784 988 Ausgabe-Tokens, Cache-Treffer 70,4 %, Kosten 111,07 USD (ohne openai-codex, dort weist die Plattform keine Kosten aus). Je Modell: opus-5-5 721 Aufrufe / 81,79 USD; fable-5-2 67 / 22,48 USD; sonnet-5-5 80 / 4,54 USD; sonnet-5 47 / 2,25 USD; openai-codex/gpt-6.2-sol 1077 / keine Angabe.
+  - Gemeinsamer Abgleich mit 08f2044c: Probe-Merge `r2/media/neu` (07a11e8) + `r2/docs/protokoll` ist konfliktfrei. Der Check meldet dort aber ❌ (c), weil die 16 neu aufgenommenen Screenshots noch die alten sha256 im Register haben. Die Neu-Registrierung (`scripts/ailog.sh asset`, alte Zeilen `status: verworfen`) gehört zum Besitz media/ von 08f2044c. Nach dessen Merge wird `protokoll-check.sh` erneut ausgeführt.
