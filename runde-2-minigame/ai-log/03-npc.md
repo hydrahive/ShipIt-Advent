@@ -43,3 +43,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Welches Tier liegt auf dem Teppich und was tut es?
 - **Ergebnis:** Gesamtbild Desktop schlafend/wach: „Eine Katze – sie schläft.“ / „Eine Katze – sie ruht dort auf dem Teppich.“ Handy schlafend/wach: „Eine Katze – sie schläft.“ / „Eine Katze – sie miaut.“ Ausschnitte Desktop: „Eine Katze liegt auf dem Teppich und schläft.“ / „Eine Katze; sie liegt/ruht auf dem Teppich.“ Handy: „Eine Katze – sie schläft auf dem Teppich.“ / „Eine orangefarbene Katze – sie liegt/ruht entspannt auf dem Teppich.“ Der Tap-Test prüft Kopfheben und Pfotenstrecken direkt.
 - **Belege:** GPU-Bilder: _work/qa/npc-katze/{desktop,handy}-{schlaf,wach,fensterblick,zurueck}.png. Katze 7 Calls, gesamt 131/102 im gemessenen Startframe. Touch unter SwiftShader und Vulkan: cat, cat, cat:look; Paketvorrang, Rückkehr zur Schlafpose, Atmung 0,95–1,05, Ohr-/Schwanzzucken, keine Fehler. 32×32-Kachel-Maxima in der Katzenregion Schlaf/Wach: 46,97/255 Desktop und 26,83/255 Handy. Tests: typecheck/build/e2e/puzzle/ausschnitt grün; Audio separat RMS cat=0,01246 und cat:look=0,03154 ohne Konsolenfehler.
+
+### 007 · 2026-12-07 14:17 CET · Prozedurale Spieluhr mit Nikolaus
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/022-npc-spieluhr.md
+- **Ergebnis:** CC0-Kataloge Grab3D, Kenney, Quaternius und Poly Pizza vorab auf passende Requisiten geprüft; kein passendes Ergebnis verwendet. Hocker, Holzkästchen, Messingkurbel und Mitra-Nikolaus sind vollständig prozedural. Stille Nacht, Franz Xaver Gruber (1818), eigener kurzer Glockensatz über SFX (kein Download).
+- **Belege:** src/life/music-box.ts, src/life/music-box-model.ts; QA folgt.
