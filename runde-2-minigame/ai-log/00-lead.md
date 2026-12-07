@@ -44,3 +44,16 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Prüfung Bericht schneekugel-engine 47584149
 - **Ergebnis:** Merge 3aa9333 (f8cd80c…c1b58bc). Nach Merge mit UI/FX-Panel scheiterte tests/puzzle.mjs (‚Panel samt quadratischem Feld muss ohne Scrollen passen‘): Brett nur 138/281/157 px (360×640/1280×720/390×844), weil Panel-Host quadratisch und Spiel Titel+Hinweis doppelt zeigte. Fix (Lead, Vertrag): Host = --board + --game-extra (104 px), Spiel blendet eigenen Kopf im Panel aus, Grid-Zeilen angepasst → Brett 310/420/335 px, scrollHeight = Viewport. ARCHITEKTUR.md ‚Spiele‘ ergänzt.
 - **Belege:** e2e ok (loadMs 806, errors []); puzzle.mjs: 200/200 lösbar, Touch 360×640 3 Taps + 1 Wisch, Vorschau, Sieg, Nochmal, Schließen bestanden
+### 003b · 2026-12-07 11:51 CET · Puzzlebilder (4) erzeugt und registriert
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** generate_image google/gemini-3-pro-image-preview
+- **Prompt/Auftrag:** prompts/006-lead-puzzlebilder.md (wörtlich)
+- **Ergebnis:** public/puzzle/{dorf,schlitten,stiefel,kamin}.webp 768² (99–138 KB) + bilder.json; Bewertung an schneekugel-kritik vergeben (104f0d0c)
+- **Belege:** assets.jsonl 4 Zeilen mit sha256; Branch r2/lead/puzzlebilder, Merge erst nach Bewertung
+
+### 007 · 2026-12-07 12:15 CET · Merge World-Stube (002), Puzzlebilder, Baum-Versuch 2 verworfen
+- **Agent/Rolle:** Projekt-Agent / Lead
+- **Modell/Tool:** Claude Opus 5.5, git
+- **Prompt/Auftrag:** Prüfung Berichte schneekugel-world 7e87f2ef, schneekugel-kritik 57ef51b3, schneekugel-realismus 1018175d
+- **Ergebnis:** World: Merge f94f7cf (4dc5cbb…6633ecb) – PBR-Stube, Winterfenster+Mond+Schnee, Kamin, 2 Stiefel, 5 Geschenke mit ‚Von: Nikolaus‘; S1 ✅, S4 offen wegen 4 nicht registrierter Spiele + Hochkant-Ausschnitt (Lead-Kamera). Puzzlebilder: Merge r2/lead/puzzlebilder (7ab770c, cca3136, 2e2c92e): dorf, stiefel v2, kamin, rentier; schlitten v1+v2 abgelehnt (Rentierbeine). Lead-Log-Eintrag des Branches als #003b nachnummeriert (parallel entstanden). Baum v2 (620f56f): Median 6 statt geforderter ≥ 7 (vorher 5 +2) → nach Regel R-Regel-vorab NICHT übernommen, Branch bleibt als Nachweis.
+- **Belege:** World-Bericht: e2e ok 537 ms, GPU 147/65 Calls mit Baum, Kachel 19,0/0,2; BEWERTUNG.md Runde 2; Realismus-Bericht Median vorher 5 / nachher 6
