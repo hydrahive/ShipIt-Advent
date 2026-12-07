@@ -193,3 +193,10 @@ S1: GPU-Bewertungsbilder, beide Mediane 8; `src/world/index.ts:24–29,45–59,1
 - **Prompt/Auftrag:** 039-world-a-r019.md und 00-lead.md#019
 - **Ergebnis:** Kein Noten-Gate. Alle acht Bildpunkte ja, Nachher ≥2/3 verblindete A/B-Läufe, Desktop ≤200 Calls, Handy ≥58 FPS, errors: [], Build und Paketsuiten grün. V1 vorab nur mit Deckenreparatur und zweitem Rahmen, V2 nur bei Fehlschlag.
 - **Belege:** Vorher: _work/qa/r2-real/main-d19cd1d/desktop-neutral.png; Port 18281. Zweites Motiv ist prozedural und übernimmt Gestaltung und Technik des für 033 recherchierten Rahmens.
+
+### 024 · 2026-12-07 17:30 CET · 039 · Paket A besteht R019 in Versuch 1
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Playwright Vulkan; openai/gpt-5; ab-paar.py
+- **Prompt/Auftrag:** 039-world-a-r019.md, unveränderte A/B-Frage; siehe Vorab-Log 023
+- **Ergebnis:** Übernehmen. Zweiter prozeduraler Rahmen an der linken Seitenwand; Deckenbahn um die Polsteraußenkante geführt. 8/8 Checkpunkte ja, Nachher 3/3 (A/B/B), Desktop 195 Calls, Handy 162 Calls und 60,13 FPS, errors: []. Build, Kaltstart, e2e, Puzzle und Ausschnitt Exit 0. Kein Versuch 2.
+- **Belege:** shipitgithub/_work/qa/r2-r019/a/v1/{messung.json,checkliste.tsv,ab/antworten.tsv,ab/schluessel.json,exits,kaltstart.log}. Kaltstart-Kachelmaximum 27,6/42,1 Desktop und 7,0/20 Handy; Sichtprüfung beider Startbilder ohne offensichtlichen Renderfehler. Referenz: main d19cd1d, 184 Calls / 60,06 FPS; 862a75b ergänzt gegenüber d19cd1d nur Briefings.
