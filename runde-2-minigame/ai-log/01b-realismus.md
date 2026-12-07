@@ -140,3 +140,10 @@
 - **Prompt/Auftrag:** prompts/023-realismus-hauch.md
 - **Ergebnis:** Echte Maus- und Touch-Gesten, geschlossener Strich, Maskenpixel, Web-Audio-Quelle, unveränderter Schlittentap und GPU-Screenshot.
 - **Belege:** tests/hauch.mjs
+
+### 019 · 2026-12-07 14:22 CET · Hauchmaske über GPU-Kaltstart erhalten
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** OpenAI, Canvas
+- **Prompt/Auftrag:** prompts/023-realismus-hauch.md
+- **Ergebnis:** Accelerated Canvas2D verlor beim Vulkan-Kaltstart seine Maske; CPU-Backing für ohnehin CPU-generierte Maske wählen.
+- **Belege:** src/life/breath.ts:13

@@ -10,7 +10,7 @@ const TAP_DISTANCE = 12; // Muss zum Picker passen; kurze Gesten bleiben Fenster
 export function createBreath(ctx: Ctx, world: World): void {
   const mask = document.createElement('canvas');
   mask.width = mask.height = SIZE;
-  const paint = mask.getContext('2d');
+  const paint = mask.getContext('2d', { willReadFrequently: true });
   if (!paint) return;
   const image = paint.createImageData(SIZE, SIZE);
   const fog = new Uint8Array(SIZE * SIZE);
