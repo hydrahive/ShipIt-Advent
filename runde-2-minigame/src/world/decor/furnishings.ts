@@ -2,7 +2,7 @@ import * as T from 'three';
 import { Batch, cushion, pose } from './batches';
 
 export function chair(wood: Batch, cloth: Batch) {
-  const at = pose(-2.51, 0, -1.12, .43);
+  const at = pose(-2.55, 0, -.99, .53);
   const fabric = 0x795044;
   // Die gepolsterte Schale, die vorstehenden Ohren und zwei gerundete Armlehnen.
   cloth.add(cushion(.64, .75, .20, .105, .055), pose(0, .73, -.25, 0, 0, -.13), fabric, at);
@@ -10,19 +10,19 @@ export function chair(wood: Batch, cloth: Batch) {
   cloth.add(cushion(.55, .51, .16, .055, .048), pose(0, .435, .065, 0, 0, -Math.PI / 2 + .08), 0x8c5c49, at);
   for (const sign of [-1, 1]) {
     cloth.add(cushion(.20, .29, .60, .035, .047), pose(sign * .31, .495, .035, 0, sign * .07, -.11), fabric, at);
-    cloth.add(cushion(.16, .32, .22, .038, .035), pose(sign * .289, .887, -.185, sign * .27, -sign * .12, -.18), 0x825342, at);
+    cloth.add(cushion(.173, .38, .25, .038, .053), pose(sign * .258, .853, -.183, sign * .22, -sign * .24, -.25), 0x825342, at);
     for (const z of [-.22, .22]) {
       wood.add(new T.CylinderGeometry(.036, .020, .20, 10), pose(sign * .228, .103, z, 0, sign * .12), 0x845d41, at);
     }
   }
   // Eine durchgehende Bahn läuft über die Lehnenkante auf Sitz und Vorderseite.
-  const drape = new T.PlaneGeometry(1, 1, 30, 50);
+  const drape = new T.PlaneGeometry(1, 1, 44, 60);
   const path = new T.CatmullRomCurve3([
-    new T.Vector3(0, .91, -.411), new T.Vector3(0, 1.106, -.356),
-    new T.Vector3(0, 1.119, -.235), new T.Vector3(0, .965, -.14),
-    new T.Vector3(0, .670, -.103), new T.Vector3(0, .533, .005),
-    new T.Vector3(0, .533, .194), new T.Vector3(0, .484, .334),
-    new T.Vector3(0, .345, .362),
+    new T.Vector3(0, .91, -.411), new T.Vector3(0, 1.141, -.356),
+    new T.Vector3(0, 1.153, -.235), new T.Vector3(0, .965, -.107),
+    new T.Vector3(0, .670, -.075), new T.Vector3(0, .553, .014),
+    new T.Vector3(0, .549, .189), new T.Vector3(0, .489, .352),
+    new T.Vector3(0, .322, .379),
   ], false, 'centripetal');
   const p = drape.getAttribute('position'), uv = drape.getAttribute('uv');
   for (let i = 0; i < p.count; i++) {
@@ -32,7 +32,20 @@ export function chair(wood: Batch, cloth: Batch) {
       curve.y + fold * Math.sin(v * Math.PI) + .016 * Math.sin(u * 13) * v ** 8, curve.z + fold);
   }
   drape.computeVertexNormals();
-  cloth.add(drape, pose(0, 0, 0), 0x76835f, at);
+  const stripe = (u: number, v: number) => {
+    const band = (x: number) => .5 + .5 * Math.tanh(12 * Math.cos(x * Math.PI * 2));
+    return .57 + .30 * band(u * 4 + .07 * Math.sin(v * 8)) + .22 * band(v * 6 + .17);
+  };
+  cloth.add(drape, pose(0, 0, 0), 0x9ca57e, at, stripe);
+  // Fransen bilden eine weiche, leicht unregelmäßige Webkante.
+  for (let j = 0; j < 20; j++) {
+    const u = (j + .5) / 20;
+    const x = -.127 + (u - .5) * .305 + .039 * Math.sin(6);
+    const y = .322 + .016 * Math.sin(u * 13);
+    const z = .379 + .012 * Math.sin(u * 30 + 3) + .006 * Math.sin(u * 51 - 8);
+    const length = .036 + .009 * Math.sin(j * 9.1);
+    cloth.add(new T.CylinderGeometry(.0018, .0011, length, 4), pose(x,y-length/2,z,0,.2*Math.sin(j),.13*Math.cos(j)), 0x92966e, at);
+  }
   // Ordnungsdetails: zwei sichtbare Schrägnähte entlang der Sesselkante.
   const seam = new T.CatmullRomCurve3([[-.235,.447,.321],[-.16,.437,.327],[.04,.43,.328],[.235,.434,.319]]
     .map(([x,y,z]) => new T.Vector3(x,y,z)));
@@ -58,8 +71,8 @@ export function shelf(root: T.Group, wood: Batch) {
   c.fillStyle = '#eed8ac'; c.font = '12px serif'; c.textAlign = 'center'; c.fillText('WINTER', 64, 56); c.fillText('•', 64, 75);
   const map = new T.CanvasTexture(canvas); map.colorSpace = T.SRGBColorSpace;
   const geometry = new T.BoxGeometry(1, 1, 1);
-  const books = new T.InstancedMesh(geometry, new T.MeshStandardMaterial({ map, roughness: .82, bumpMap: map, bumpScale: .0018 }), 30);
-  const hues = [0x917d55, 0x8e5147, 0x506365, 0x58694b, 0xa79277, 0x59516c, 0x8a6c45];
+  const books = new T.InstancedMesh(geometry, new T.MeshStandardMaterial({ map, roughness: .82, bumpMap: map, bumpScale: .0018, emissive: 0x463522, emissiveMap: map, emissiveIntensity: .16 }), 30);
+  const hues = [0xb29b71, 0xaa5e4d, 0x607a82, 0x768760, 0xb9a68c, 0x74667c, 0xbc8f52];
   at.updateMatrix();
   for (let row = 0, i = 0; row < 4; row++) {
     let x = -.223;
@@ -79,7 +92,7 @@ export function shelf(root: T.Group, wood: Batch) {
 }
 
 export function picture(root: T.Group, wood: Batch) {
-  const at = pose(-2.59, 1.89, -2.455, .05, -.018);
+  const at = pose(-2.57, 1.97, -2.444, .045, -.016);
   for (const sign of [-1, 1]) {
     wood.add(new T.BoxGeometry(.61, .032, .034), pose(0, sign * .176, 0), 0x9e774f, at);
     wood.add(new T.BoxGeometry(.032, .322, .034), pose(sign * .289, 0, 0), 0x9e774f, at);
@@ -106,6 +119,6 @@ export function picture(root: T.Group, wood: Batch) {
   }
   c.restore();
   const map = new T.CanvasTexture(canvas); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 4;
-  const art = new T.Mesh(new T.PlaneGeometry(.565, .326), new T.MeshStandardMaterial({ map, roughness: 1 }));
-  art.position.z = .012; at.add(art); root.add(at);
+  const art = new T.Mesh(new T.PlaneGeometry(.565, .326), new T.MeshStandardMaterial({ map, roughness: .9, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: .24 }));
+  art.position.z = .019; at.add(art); root.add(at);
 }

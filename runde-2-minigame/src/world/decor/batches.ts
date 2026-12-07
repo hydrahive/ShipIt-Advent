@@ -10,7 +10,7 @@ export function pose(x: number, y: number, z: number, ry = 0, rz = 0, rx = 0) {
 export class Batch {
   private pieces: T.BufferGeometry[] = [];
   constructor(private readonly material: T.Material, private readonly root: T.Group) {}
-  add(geometry: T.BufferGeometry, at: T.Object3D, tint = 0xffffff, space?: T.Object3D) {
+  add(geometry: T.BufferGeometry, at: T.Object3D, tint = 0xffffff, space?: T.Object3D, weave?: (u: number, v: number) => number) {
     at.updateMatrix();
     const item = geometry.index ? geometry.toNonIndexed() : geometry;
     if (item !== geometry) geometry.dispose();
@@ -20,7 +20,11 @@ export class Batch {
     const count = item.getAttribute('position').count;
     const colors = new Float32Array(count * 3);
     const c = new T.Color(tint);
-    for (let i = 0; i < count; i++) c.toArray(colors, i * 3);
+    const uv = item.getAttribute('uv');
+    for (let i = 0; i < count; i++) {
+      const shade = weave ? weave(uv.getX(i), uv.getY(i)) : 1;
+      colors[i * 3] = c.r * shade; colors[i * 3 + 1] = c.g * shade; colors[i * 3 + 2] = c.b * shade;
+    }
     item.setAttribute('color', new T.BufferAttribute(colors, 3));
     this.pieces.push(item);
   }
