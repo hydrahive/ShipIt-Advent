@@ -216,3 +216,10 @@ Verblindet, „Welches Bild ist realistischer, gemütlicher und bewohnter? Antwo
 - **Prompt/Auftrag:** prompts/041-fx-c-r019.md
 - **Ergebnis:** Kaltstart und Rückkehr aus Puzzle ohne Konsolenfehler. Kachel-Maxima Desktop 45,1/53,0 und Handy 4,4/20,0 (Messwert/Grenze). GPU-Kamera reagiert auf Maus und simulierte Geräteorientierung: x 0,200 → 0,325 → 0,204 → 0,075 m, z konstant 2,300 m. Vorher/Nachher Kachel-Maximum 37,3/255 (32 × 32; animierte Szene).
 - **Belege:** _work/qa/r2-r019/c/v1/{kaltstart/lauf.log,parallax.log,kachel-vorher-nachher.log}
+
+### 024 · 2026-12-07 18:11 CET · 045: Regression der beiden Suiten eingrenzen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT; Playwright
+- **Prompt/Auftrag:** Lead-Briefing 045
+- **Ergebnis:** Unveränderte Suiten auf Basis 94e8751 und den benannten Zwischenständen; Assertions bleiben erhalten.
+- **Belege:** _work/qa/r2-fix045/
