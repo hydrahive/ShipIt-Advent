@@ -64,3 +64,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/046-audio-soundtrack-lyria.md # Briefing 046b, Fade-Messung
 - **Ergebnis:** Messfenster beginnt vor dem Tap und endet erst nach 1,5 s AudioContext-Zeit relativ zum tatsächlichen Start der neuen Quelle. SwiftShader-Audio grün: auf/zu nach je 1214 ms, Mute 0, sieben HTTP 200, 404-/Decode-Fallback und Synth-Vergleich hörbar.
 - **Belege:** _work/qa/r2-soundtrack/audio.log
+
+### 010 · 2026-12-07 18:52 CET · Soundtrack-Abnahme auf SwiftShader und Vulkan
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol / Playwright, Chromium Vulkan, ffprobe, ffmpeg
+- **Prompt/Auftrag:** prompts/046-audio-soundtrack-lyria.md # Briefing 046b, Abnahme
+- **Ergebnis:** Build 7.174.703 B, e2e, pages-base, Simon und Audio grün. Sieben Dateien unverändert, je HTTP 200 relativ, 45–90 s und −19…−17 LUFS. RTX 5060 Ti: Fade auf/zu 1226/1206 ms; Master nach Stumm RMS 0; Tiefpass 19000→500→19000 Hz, Hochband im Panel −32,3 dB. Fangen auf Branch: bekannter page.goto-Timeout der alten Basis (94e8751.fangen.log gleicher Fehler); aktuelles main mit separatem Startfix grün (r2-gesamt-4/fangen.log).
+- **Belege:** _work/qa/r2-soundtrack/{audio.log,audio-gpu.log,rms-verlauf.json,pegelkurve.svg,summary.txt}; shipitgithub/_work/qa/{r2-fix045/94e8751.fangen.log,r2-gesamt-4/fangen.log}
