@@ -43,3 +43,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/005-gameplay-puzzle.md
 - **Ergebnis:** Build und Logic-Tests grün (208 ms e2e, 0 Konsolenfehler; 200/200 lösbar). RTX 5060 Ti/Vulkan, 360×640 und 1280×720. GPU-Sichtung: Desktop offen 8/10 (Lücke könnte deutlicher sein), Desktop Lösung 9/10 (Winken klar), Handy offen 10/10 (vollständig und lesbar), Handy Lösung 10/10 (Figur und Zugrekord klar). Echte WebP-Motive samt Manifest stehen aus.
 - **Belege:** _work/qa/r2-gameplay-puzzle/{build.log,final.log,desktop-offen.png,desktop-loesung.png,handy-offen.png,handy-loesung.png}
+
+### 007 · 2026-12-07 12:55 CET · Spielbares Nikolaus-Memory
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/011-gameplay-memory.md
+- **Ergebnis:** 4×4-Deck mit eigenen Inline-SVGs, Kartenflip, Zählern und Spiel-Neustart. CC0-Websuche (Grab3D, Kenney, Quaternius, Poly Pizza) ohne passendes einheitliches Kartenset; keine externen Assets verwendet.
+- **Belege:** src/games/memory/{index.ts,memory.css,motifs.ts}; Browserbelege folgen.

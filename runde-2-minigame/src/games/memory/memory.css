@@ -1,0 +1,133 @@
+.mem {
+  width: var(--board);
+  height: calc(var(--board) + var(--game-extra));
+  display: grid;
+  grid-template-rows: 44px var(--board) minmax(44px, 1fr);
+  gap: 8px;
+  color: #492d20;
+}
+.mem-stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.mem-stats > div {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #fffbec;
+  border: 1px solid #dfbf8a;
+  border-radius: 9px;
+  line-height: 1.15;
+}
+.mem-stats dt {
+  color: #764e34;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.mem-stats dd { margin: 2px 0 0; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mem-board {
+  box-sizing: border-box;
+  display: grid;
+  grid-template: repeat(4, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  background: #d8be91;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 5px #6541254d;
+}
+.mem-card {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  perspective: 500px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.mem-card[aria-disabled='true'] { cursor: default; }
+.mem-card:focus-visible, .mem-again:focus-visible { outline: 2px solid #632a24; outline-offset: 2px; z-index: 1; }
+.mem-flip {
+  display: block;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 250ms ease;
+  pointer-events: none;
+}
+.mem-card:not([data-state='down']) .mem-flip { transform: rotateY(180deg); }
+.mem-back, .mem-front {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 8px;
+  border: 1px solid;
+}
+.mem-back {
+  background: repeating-linear-gradient(45deg, #ffe2a916 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(-45deg, #ffe2a916 0 1px, transparent 1px 10px),
+    radial-gradient(ellipse at 30% 15%, #bd4452, #8d2439 80%);
+  border-color: #892437;
+  box-shadow: inset 0 0 0 3px #f4c28034, 0 2px 2px #6e402448;
+}
+.mem-back b {
+  display: grid;
+  place-items: center;
+  width: 52%;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border: 1px solid #f1c782;
+  border-radius: 50%;
+  background: #87283a;
+  color: #ffe5ad;
+  font: 700 clamp(18px, calc(var(--board) / 15), 29px)/1 Georgia, serif;
+}
+.mem-front {
+  transform: rotateY(180deg);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 35%, #fff8df, #f3deb1);
+  border-color: #d4a972;
+  box-shadow: inset 0 0 0 3px #fff5d5, 0 2px 2px #6e402448;
+}
+.mem-front svg { display: block; width: 86%; height: 86%; filter: drop-shadow(0 2px 1px #70411e26); }
+.mem-card[data-state='matched'] .mem-front { border-color: #9c752c; box-shadow: inset 0 0 0 3px #f1cf7b, 0 2px 2px #6e402448; }
+.mem-card[data-state='matched'] .mem-front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, #fff9d8bb 49%, transparent 64%);
+  transform: translateX(100%);
+  animation: mem-shine 520ms 180ms ease-out both;
+}
+@keyframes mem-shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.mem-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 3px; }
+.mem-status { margin: 0; font-weight: 700; }
+.mem-again {
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid #6f2330;
+  border-radius: 9px;
+  background: #8c293c;
+  color: #fff3d4;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .mem-card[data-state='down']:hover .mem-back { filter: brightness(1.13); }
+  .mem-again:hover { background: #a43545; }
+}
+.mem-card[data-state='down']:active .mem-back { filter: brightness(1.18); }
+@media (prefers-reduced-motion: reduce) {
+  .mem-flip { transition: none; }
+  .mem-card[data-state='matched'] .mem-front::after { animation: none; }
+}
