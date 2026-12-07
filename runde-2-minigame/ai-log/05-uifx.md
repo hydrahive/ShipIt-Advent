@@ -209,3 +209,10 @@ Verblindet, „Welches Bild ist realistischer, gemütlicher und bewohnter? Antwo
 1. „B – das wärmere Kaminlicht mit stärkerem Lichtabfall, stimmigere Schatten und die Katze auf dem Teppich machen die Szene realistischer, gemütlicher und bewohnter.“ (Vorher)
 2. „B – durch realistischere Materialien und wärmeres, stimmigeres Licht wirkt der Raum gemütlicher und bewohnter.“ (Nachher)
 3. „B – wärmeres Licht, glaubhaftere Materialien und die Katze am Kamin lassen den Raum realistischer, gemütlicher und bewohnter wirken.“ (Nachher)
+
+### 023 · 2026-12-07 17:33 CET · R019: GPU-Kaltstart und Kamera-Parallax belegen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** Chromium/Vulkan (RTX 5060 Ti)
+- **Prompt/Auftrag:** prompts/041-fx-c-r019.md
+- **Ergebnis:** Kaltstart und Rückkehr aus Puzzle ohne Konsolenfehler. Kachel-Maxima Desktop 45,1/53,0 und Handy 4,4/20,0 (Messwert/Grenze). GPU-Kamera reagiert auf Maus und simulierte Geräteorientierung: x 0,200 → 0,325 → 0,204 → 0,075 m, z konstant 2,300 m. Vorher/Nachher Kachel-Maximum 37,3/255 (32 × 32; animierte Szene).
+- **Belege:** _work/qa/r2-r019/c/v1/{kaltstart/lauf.log,parallax.log,kachel-vorher-nachher.log}
