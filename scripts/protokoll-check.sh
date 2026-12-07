@@ -8,11 +8,14 @@
 #   (c) jede Medien-/Asset-Datei in media/ und public/ steht im Asset-Register mit passendem sha256
 #       (letzter nicht verworfener Eintrag; Textdateien *.md, *.json, .gitkeep sind keine Assets und werden gelistet)
 #   (d) jedes Rollen-Log ai-log/0*.md hat ≥ 1 Eintrag und keinen veralteten Satz „Noch keine Einträge“
-#   (e) jede Buddy-Auftrags-ID kommt in ai-log/buddy/ als eigene Datei NN-<id>.md vor und steht im Index
+#   (e) jede Buddy-Auftrags-ID kommt in ai-log/buddy/ als eigene Datei NN-<id>.md vor und steht im Index –
+#       Liste DYNAMISCH aus der Plattform (scripts/plattform-protokoll.py buddy-ids, nur lesend), keine feste Liste
 #   (f) docs/GESPRAECH.md hat die Nachrichten-Nummern N1..Nmax lückenlos und ohne Doppel
+#   (g) jede Auftraggeber-Nachricht aus der Plattform seit 2026-12-06 18:23 CET steht wörtlich in docs/GESPRAECH.md
+#       (scripts/plattform-protokoll.py nachrichten; nur Leerraum normalisiert)
 # Ausgabe: Liste ✅/❌, Exit 1 bei mindestens einer Lücke.
 # Option --zahlen (vor den Argumenten): zusätzlich Kennzahlen aus Git (Commits, Agenten, Modelle laut Trailer).
-# Optional: BUDDY_IDS="id1 id2 …" ersetzt die eingebaute Liste (e).
+# Optional: BUDDY_IDS="id1 id2 …" ersetzt die Plattform-Abfrage (e) (z. B. ohne Datenbankzugriff); dann meldet (e) „manuelle Liste“.
 set -uo pipefail
 export LC_ALL=C.UTF-8
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -90,17 +93,19 @@ done
 if [ ${#leer[@]} -eq 0 ]; then ok "(d) Rollen-Logs: alle mit ≥ 1 Eintrag ($summary)"
 else bad "(d) Rollen-Logs:"; for x in "${leer[@]}"; do det "$x"; done; fi
 
-# (e) Buddy-Aufträge
-IDS=${BUDDY_IDS:-"26e36d4b 14d0f53a cfad0c86 387d566c 71295c43 133b4d67 d8658bfa afc6c952 1bec6b32 ed8e4d9b d0633a5a 01b8bdf9 6efbe8ac 08f2044c ee2dcff4"}
-fe=()
+# (e) Buddy-Aufträge – dynamisch aus der Plattform
+PP="$REPO/scripts/plattform-protokoll.py"
+fe=(); quelle="Plattform (sessions.db, ask_agent Buddy → Projekt-Agent)"
+if [ -n "${BUDDY_IDS:-}" ]; then IDS=$BUDDY_IDS; quelle="manuelle Liste BUDDY_IDS"
+elif ! IDS=$(python3 "$PP" buddy-ids 2>&1); then IDS=""; fe+=("Plattform nicht lesbar: $IDS"); fi
 for id in $IDS; do
   ls "$LOG"/buddy/[0-9][0-9]-"$id".md >/dev/null 2>&1 || { fe+=("$id: keine Datei buddy/NN-$id.md"); continue; }
   grep -qF "$id" "$LOG/buddy/README.md" 2>/dev/null || fe+=("$id: fehlt im Index buddy/README.md")
   grep -q '^## Auftrag (wörtlich)' "$LOG"/buddy/[0-9][0-9]-"$id".md || fe+=("$id: Abschnitt „Auftrag (wörtlich)“ fehlt")
 done
 ni=$(wc -w <<<"$IDS")
-if [ ${#fe[@]} -eq 0 ]; then ok "(e) Buddy-Aufträge: $ni/$ni IDs mit eigener Datei, Index-Zeile und wörtlichem Auftrag in ai-log/buddy/"
-else bad "(e) Buddy-Aufträge:"; for x in "${fe[@]}"; do det "$x"; done; fi
+if [ ${#fe[@]} -eq 0 ] && [ "$ni" -gt 0 ]; then ok "(e) Buddy-Aufträge: $ni/$ni IDs aus $quelle mit eigener Datei, Index-Zeile und wörtlichem Auftrag in ai-log/buddy/"
+else bad "(e) Buddy-Aufträge ($quelle, $ni IDs):"; for x in "${fe[@]}"; do det "$x"; done; fi
 
 # (f) GESPRAECH lückenlos
 G="$REPO/docs/GESPRAECH.md"
@@ -109,6 +114,13 @@ max=0; for x in "${nums[@]}"; do [ "$x" -gt "$max" ] && max=$x; done
 gaps=(); for ((i=1;i<=max;i++)); do k=$(printf '%s\n' "${nums[@]}" | grep -cx "$i"); [ "$k" -eq 1 ] || gaps+=("N$i: ${k}×"); done
 if [ ${#gaps[@]} -eq 0 ] && [ "$max" -gt 0 ]; then ok "(f) GESPRAECH.md: N1–N$max lückenlos, jede Nummer genau einmal"
 else bad "(f) GESPRAECH.md: Lücken/Doppel:"; for x in "${gaps[@]}"; do det "$x"; done; fi
+
+# (g) Auftraggeber-Nachrichten aus der Plattform wörtlich in GESPRAECH.md
+if out=$(python3 "$PP" nachrichten "$G" 2>&1); then
+  nall=$(grep -c . <<<"$out"); nok=$(grep -c '^OK ' <<<"$out")
+  if [ "$nall" -gt 0 ] && [ "$nok" -eq "$nall" ]; then ok "(g) Auftraggeber-Nachrichten: $nok/$nall seit ${SEIT:-06.12. 18:23} CET wörtlich in docs/GESPRAECH.md (Quelle Plattform)"
+  else bad "(g) Auftraggeber-Nachrichten: $nok/$nall wörtlich in GESPRAECH.md, fehlend:"; grep '^FEHLT' <<<"$out" | while read -r l; do det "${l#FEHLT }"; done; fail=1; fi
+else bad "(g) Auftraggeber-Nachrichten: Plattform nicht lesbar ($out)"; fi
 
 if [ $ZAHLEN -eq 1 ]; then
   echo; echo "Kennzahlen ($START..$REF, Quelle: Commit-Trailer)"
