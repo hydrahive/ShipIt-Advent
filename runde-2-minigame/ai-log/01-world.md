@@ -1,3 +1,10 @@
 # KI-Log: World-Builder (3D) (Runde 2)
 
 Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+
+### 001 · 2026-12-07 11:51 CET · PBR-Oberflächen und Quellenprüfung
+- **Agent/Rolle:** schneekugel-world / 3D
+- **Modell/Tool:** OpenAI GPT / Python/Pillow
+- **Prompt/Auftrag:** prompts/002-world-stube.md
+- **Ergebnis:** Eiche, Kalkputz, Ziegel und Wollteppich. Vor Eigenbau CC0 geprüft: Grab3D Cozy Christmas & Winter Kit (https://grab3d.com/kits/cozy-christmas-winter; https://grab3d.com/license/), Treffer für Geschenk, Kamin und Strumpf; Suche nach Kenney, Quaternius und Poly Pizza ohne passenden verifizierten Treffer. Kein lokaler Import, keine Downloads; wegen Pivot-/Material-/Zeichenbudget lokale Geometrie.
+- **Belege:** src/world/art/make-surfaces.py; assets.jsonl + CREDITS.md (7 WebP)
