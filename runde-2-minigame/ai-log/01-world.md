@@ -150,3 +150,53 @@ Desktop-Zusatzfrage, wörtliche Antwort:
 > - Der Kaminsockel ist stark aufgehellt, aber nicht überstrahlt; Struktur/Details bleiben erkennbar.
 
 S1: GPU-Bewertungsbilder, beide Mediane 8; `src/world/index.ts:24–29,45–59,100` (weiche Schatten, PBR-Texturen, Kontakt-AO), `src/core/app.ts:23–26` (ACES/PCF), `src/fx/post.ts:41–50,72–75` (Bloom ab Medium, auf Low absichtlich aus), `src/core/rig.ts:6–31` (Kamerastandpunkt, Maus/Kipp-Parallax). T5: GPU-`renderer.info.render.calls` auf beiden Formaten <200.
+
+### 019 · 2026-12-07 16:51 CET · 033 · Vorab-Regel Paket A und Quellenprüfung
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5; Three.js; CanvasTexture
+- **Prompt/Auftrag:** Lead-Briefing prompts/033-world-raum-bewohnt.md; neutrale Frage unverändert
+- **Ergebnis:** Basis d257162 (Realismus 6, Stimmung 9, Desktop 184 Calls, Handy 60,07 FPS). Übernahme nur ab Realismus 7/Stimmung 8, +≤10 und ≤200 Calls (T5 <200), ≥55 FPS, errors: [], Build/e2e/Puzzle grün. Maximal zwei Versuche. CC0-Suche (Grab3D, Kenney, Quaternius, Poly Pizza) lieferte kein einheitliches Set für diese Stube; keine externen Dateien. Geometrien und Canvas-Motive prozedural, vorhandene Eichenmaps wiederverwendet.
+- **Belege:** shipitgithub/_work/qa/r2-real/baseline/{messung.json,bewertung.txt}; eigener Port 18281
+
+### 020 · 2026-12-07 16:56 CET · 033 · Versuch 1: möbliert, Realismus-Median unverändert
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai/gpt-5; neutral-shot.mjs / Vulkan
+- **Prompt/Auftrag:** 033, neutrale Frage wörtlich
+- **Ergebnis:** Nicht übernehmen: Realismus 6/6/6 → 6, Stimmung 9/9/9 → 9. Desktop 194 (+10), Handy 60,09 FPS, errors: [].
+- **Belege:** shipitgithub/_work/qa/r2-real/a/v1/{desktop-neutral.png,handy-neutral.png,messung.json,bewertung.txt}
+
+1. „Realismus: 6“, „Stimmung: 9“ — „Es wirkt wie eine gut gemachte 3D-Render-Szene: Materialien sind sauber, aber Oberflächen (Holzboden, Kaminziegel) sind zu gleichmäßig und Schatten teils zu weich.“
+2. „Realismus: 6“, „Stimmung: 9“ — „Die Szene ist klar als 3D-Render erkennbar: saubere Kanten, gleichmäßige Materialien und wenig feine Texturdetails (z. B. Holz und Katzenfell) mindern den Realismus.“
+3. „Realismus: 6“, „Stimmung: 9“ — „Die Szene wirkt klar als 3D-Render mit wiederholten Holztexturen, sehr sauberen Kanten und etwas zu gleichmäßigen Licht- und Schattenwürfen.“
+
+### 021 · 2026-12-07 17:04 CET · 033 · Versuch 2: Realismus-Schwelle nicht erreicht
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** openai/gpt-5; neutral-shot.mjs / Vulkan
+- **Prompt/Auftrag:** 033, neutrale Frage wörtlich
+- **Ergebnis:** Nicht übernehmen: Realismus 6/5/6 → 6, Stimmung 9/9/9 → 9. Desktop 194 (+10), Handy 60,11 FPS, errors: []. Beide Versuche verfehlen Realismus ≥7; V1 bleibt als bester Messstand auf dem Zweig, da bei gleichen Medianen keine 5. Kein Versuch 3.
+- **Belege:** shipitgithub/_work/qa/r2-real/a/v2/: messung.json, bewertung.txt, neutral PNGs, paket-ausschnitt.png (6/10), Kaltstart/e2e/Puzzle/Ausschnitt Exit 0. Bilddiagnose: leichte Shading-Unsauberkeiten am Sessel laut Sichtprüfung. Rückkehr-Kachel Desktop 26,7/40,9 und Handy 7,4/20.
+
+1. „Realismus: 6“, „Stimmung: 9“ — „Glaubwürdige, aber klar stilisierte 3D-Szene; Materialien wirken glatt, Kanten zu perfekt und Schatten sehr weich.“
+2. „Realismus: 5“, „Stimmung: 9“ — „Die Szene wirkt klar als 3D‑Render: glatte Materialien, wenig feine Oberflächenstruktur und stilisierte Flammen am Kamin und an den Baumkerzen.“
+3. „Realismus: 6“, „Stimmung: 9“ — „Die Szene ist klar eine stilisierte 3D-Render: Materialien wie Holz, Geschenke und Tannennadeln sind zu glatt und gleichmäßig.“
+
+### 022 · 2026-12-07 17:07 CET · 033 · Abschlussprüfung des bewahrten Messstands
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Playwright Vulkan/SwiftShader; Sichtprüfung
+- **Prompt/Auftrag:** 033, S1/S5/T5
+- **Ergebnis:** Nicht übernehmen. Der Quellstand entspricht V1 (67f3922). S1: 6 statt 7; S5: Stimmung 9 und Kaltstart technisch grün, aber Sichtprüfung meldet leichtes Clipping an der Sesseldecke im Desktopbild; T5: 194/162 Calls im Neutraltest.
+- **Belege:** shipitgithub/_work/qa/r2-real/a/v1/: build.log, exits (kaltstart/e2e/puzzle/ausschnitt je 0), kaltstart.log (Kachel 26,9/42,4 Desktop und 7,3/20 Handy; errors: []), desktop-start.png und handy-start.png.
+
+### 023 · 2026-12-07 17:19 CET · 039 · R019 vor der Messung verbindlich
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Three.js; Playwright Vulkan; openai/gpt-5
+- **Prompt/Auftrag:** 039-world-a-r019.md und 00-lead.md#019
+- **Ergebnis:** Kein Noten-Gate. Alle acht Bildpunkte ja, Nachher ≥2/3 verblindete A/B-Läufe, Desktop ≤200 Calls, Handy ≥58 FPS, errors: [], Build und Paketsuiten grün. V1 vorab nur mit Deckenreparatur und zweitem Rahmen, V2 nur bei Fehlschlag.
+- **Belege:** Vorher: _work/qa/r2-real/main-d19cd1d/desktop-neutral.png; Port 18281. Zweites Motiv ist prozedural und übernimmt Gestaltung und Technik des für 033 recherchierten Rahmens.
+
+### 024 · 2026-12-07 17:30 CET · 039 · Paket A besteht R019 in Versuch 1
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Playwright Vulkan; openai/gpt-5; ab-paar.py
+- **Prompt/Auftrag:** 039-world-a-r019.md, unveränderte A/B-Frage; siehe Vorab-Log 023
+- **Ergebnis:** Übernehmen. Zweiter prozeduraler Rahmen an der linken Seitenwand; Deckenbahn um die Polsteraußenkante geführt. 8/8 Checkpunkte ja, Nachher 3/3 (A/B/B), Desktop 195 Calls, Handy 162 Calls und 60,13 FPS, errors: []. Build, Kaltstart, e2e, Puzzle und Ausschnitt Exit 0. Kein Versuch 2.
+- **Belege:** shipitgithub/_work/qa/r2-r019/a/v1/{messung.json,checkliste.tsv,ab/antworten.tsv,ab/schluessel.json,exits,kaltstart.log}. Kaltstart-Kachelmaximum 27,6/42,1 Desktop und 7,0/20 Handy; Sichtprüfung beider Startbilder ohne offensichtlichen Renderfehler. Referenz: main d19cd1d, 184 Calls / 60,06 FPS; 862a75b ergänzt gegenüber d19cd1d nur Briefings.
