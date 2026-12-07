@@ -15,6 +15,8 @@ Wettbewerb – ohne ihn zählt die Abgabe nicht.
 | `05-uifx.md` | UI/FX |
 | `06-qa.md` | QA/Performance (Messwerte, Bugliste) |
 | `07-media.md` | Screenshots, Trailer, Post |
+| `01b-realismus.md` | Realismus (Baum, Licht, Feinschliff) |
+| `buddy/` | Aufträge und Entscheidungen des Buddys (Auftraggeber-Seite) wörtlich aus der Plattform, Index `buddy/README.md` |
 | `assets.jsonl` | **Maschinenlesbares Register jeder erzeugten Datei** (eine JSON-Zeile pro Asset) |
 | `prompts/` | Volltext langer Prompts, falls zu groß für den Log-Eintrag |
 
@@ -37,6 +39,9 @@ Jede generierte oder übernommene Datei (Bild, GLB, Audio, Video, Textur) bekomm
 ```
 `source` ist eins von: `KI-generiert`, `prozedural (Code)`, `CC0 (<Quelle+URL>)`, `gemeinfrei (<Werk, Komponist, Jahr>)`.
 Aus diesem Register wird am Ende `CREDITS.md` erzeugt.
+
+## Prüfung
+`scripts/protokoll-check.sh [--zahlen] [runde] [ref]` prüft Trailer, Prompt-Verweise, Asset-sha256, Rollen-Logs, Buddy-Akte und GESPRAECH-Nummern (Exit ≠ 0 bei Lücke).
 
 ## Helfer
 `scripts/ailog.sh` in der Repo-Wurzel hängt Einträge korrekt an (Aufruf aus der Repo-Wurzel):

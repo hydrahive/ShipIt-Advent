@@ -206,6 +206,15 @@ darau“. Befund des Lead: Das README von Runde 2 fehlte. Haupt-README, Changelo
 Im Gesprächsprotokoll fehlten Nachrichten, sie sind als Nachtrag ergänzt. Ein Doku-Block läuft parallel zum Realismus-Block
 und fasst nur Doku-Dateien an.
 
+### 18:07 – „100 prozent protokollpflicht“
+Der Auftraggeber (N50): „es fehlen ncoh daten, also den letzten auftrag mit dem projekt agenten alleine hat er sauberer in
+der doku gearbeitet ich hoffe wir können das auch alles für die aufgabe nachvollziehen für die 100 prozent protokollpflicht“.
+Befund: In Runde 2 lief der Auftraggeber über seinen Buddy (Ratatouille/Remy-Persona, anthropic/claude-sonnet-5-5). Dessen
+15 Aufträge an den Lead und seine Entscheidungen (Autonomie-Linie, Kerzenspiel bleibt zufällig, Puzzle-Fehlerklasse,
+Rücknahme des Noten-Gates, Realismus-Neuvergabe, Abschlussauftrag) standen nicht im Repo. Auch `07-media.md` war leer, und im
+Gesprächsprotokoll fehlten N48–N51 und, seit Runde 1, N32. Alles ist jetzt wörtlich aus dem Chatverlauf der Plattform
+nachgetragen (`runde-2-minigame/ai-log/buddy/`). `scripts/protokoll-check.sh` prüft die Spur seitdem automatisch.
+
 ## Nächster Schritt
 - Realismus-Block bewerten und mergen (oder nach Regel verwerfen), danach Screenshots und Vorschaubild neu aufnehmen.
 - Doku-Block mergen, Zahlen in `AI_PROCESS.md` per Skript auffrischen.
