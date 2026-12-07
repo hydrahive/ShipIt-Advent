@@ -1,6 +1,6 @@
 // Unter der Browser-Sperre mit gebautem dist/ ausführen. Optional: --gpu <Bildordner>.
 import assert from 'node:assert/strict';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { GOAL, distance, isSolvable, isSolved, shuffle, slide } from '../src/games/puzzle/board.ts';
 import { launch, preview } from './tools/browser.mjs';
 import { watchGpuPage, waitForGpuPage } from './tools/gpu-page.mjs';
@@ -43,19 +43,50 @@ const tilePosition = button => button.evaluate(el => {
 });
 const waitMoves = (page, n) => page.waitForFunction(count => document.querySelector('.pz-moves')?.textContent === String(count), n);
 const load = async (page, quality) => {
-  await page.goto(`${srv.url}?q=${quality}`);
+  await page.goto(`${srv.url}?q=${quality}&titel=0`);
   await page.waitForFunction(() => window.__SHIPIT_TUNE__?.renderer.info.render.calls > 0);
 };
-const openPuzzle = async page => {
-  await page.evaluate(() => window.__R2__.open('puzzle'));
+const watchErrors = page => {
+  const errors = [];
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', e => errors.push(e.message));
+  return errors;
+};
+const openPuzzle = async (page, touch = true) => {
+  const { x, y } = await page.evaluate(() => {
+    const { world, ctx } = window.__R2__;
+    const point = world.presents.find(p => p.id === 'puzzle').root.getWorldPosition(ctx.camera.position.clone());
+    point.y += .10;
+    point.project(ctx.camera);
+    return { x: (point.x + 1) / 2 * innerWidth, y: (1 - point.y) / 2 * innerHeight };
+  });
+  if (touch) await page.touchscreen.tap(x, y);
+  else await page.mouse.click(x, y);
+  await page.waitForFunction(() => window.__R2__.ctx.state.current === 'game');
   await page.locator('.pz-board:not(.pz-loading)').waitFor();
+};
+const puzzleStar = page => page.evaluate(() => {
+  const { world, progress } = window.__R2__;
+  return progress.done('puzzle') && world.presents.find(p => p.id === 'puzzle').root.getObjectByName('stern').visible;
+});
+const next = page => page.getByRole('button', { name: 'Nächstes Bild' });
+const pictures = JSON.parse(readFileSync(new URL('../public/puzzle/bilder.json', import.meta.url), 'utf8'));
+const checkPicture = async (page, index) => {
+  const picture = pictures[index];
+  const count = `Bild ${index + 1} von ${pictures.length}`;
+  await page.waitForFunction(({ title, count }) => document.querySelector('.pz-caption')?.textContent === title
+    && document.querySelector('.pz-count')?.textContent === count, { title: picture.title, count });
+  assert.match(await page.locator('.pz-board').evaluate(el => el.style.getPropertyValue('--pz-picture')), new RegExp(picture.file));
+  assert.equal(await page.locator('.pz-dots i').count(), pictures.length);
+  assert.equal(await page.locator('.pz-dots i').nth(index).getAttribute('class'), 'pz-current');
 };
 const solve = page => page.evaluate(() => window.__R2_DEBUG__.solve());
 const checkLayout = async page => assert(await page.locator('.pz').evaluate(root => {
   const r = root.getBoundingClientRect(), controls = root.querySelector('.pz-controls').getBoundingClientRect();
   const board = root.querySelector('.pz-board').getBoundingClientRect();
+  const footer = root.querySelector('.pz-footer').getBoundingClientRect();
   return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight
-    && controls.bottom <= r.bottom + 1 && board.y + board.height <= controls.y + 1
+    && controls.bottom <= r.bottom + 1 && board.bottom <= footer.top + 1
     && board.width >= 180 && Math.abs(board.width - board.height) <= 1
     && document.documentElement.scrollHeight <= innerHeight;
 }), 'Panel samt quadratischem Feld muss ohne Scrollen passen');
@@ -63,41 +94,82 @@ const checkLayout = async page => assert(await page.locator('.pz').evaluate(root
 try {
   browser = await launch({ gpu });
   if (gpu) {
-    for (const [view, width, height, touch] of [['desktop', 1280, 720, false], ['handy', 360, 640, true]]) {
+    for (const [view, width, height, touch] of [['desktop', 1280, 720, false], ['handy', 390, 844, true], ['klein', 360, 640, true]]) {
       const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch, isMobile: touch });
+      const errors = watchErrors(page);
       await watchGpuPage(page);
       await load(page, touch ? 'low' : 'high');
       const gpuEvents = await waitForGpuPage(page);
-      const renderer = await page.evaluate(() => {
-        const gl = window.__SHIPIT_TUNE__.renderer.getContext();
+      const info = await page.evaluate(() => {
+        const renderer = window.__SHIPIT_TUNE__.renderer, gl = renderer.getContext();
         const debug = gl.getExtension('WEBGL_debug_renderer_info');
-        return debug && gl.getParameter(debug.UNMASKED_RENDERER_WEBGL);
+        return { gpu: debug && gl.getParameter(debug.UNMASKED_RENDERER_WEBGL), calls: renderer.info.render.calls };
       });
-      assert(renderer && !/SwiftShader|llvmpipe|lavapipe|software/i.test(renderer), `Keine Hardware-GPU: ${renderer}`);
-      await openPuzzle(page);
+      assert(info.gpu && !/SwiftShader|llvmpipe|lavapipe|software/i.test(info.gpu), `Keine Hardware-GPU: ${info.gpu}`);
+      if (!touch) assert(info.calls < 200);
+      await openPuzzle(page, touch);
+      await checkPicture(page, 0);
       await checkLayout(page);
       await page.screenshot({ path: `${out}/${view}-offen.png` });
-      assert(await solve(page));
-      await page.locator('.pz-cheer:not([hidden])').waitFor();
-      await page.waitForTimeout(760);
-      await page.screenshot({ path: `${out}/${view}-loesung.png` });
-      console.log(`${view} ${width}×${height}: ${renderer}; GPU-Ereignisse: ${gpuEvents.map(event => event.kind).join(', ') || 'keine'}`);
+      const cdp = await page.context().newCDPSession(page);
+      const epoch = await page.evaluate(() => {
+        const start = performance.now();
+        if (!window.__R2_DEBUG__.solve()) throw Error('Lösen fehlgeschlagen');
+        return start;
+      });
+      for (const [label, ms] of [['0', 0], ['0800', 800], ['2000', 2000], ['ergebnis', 2460]]) {
+        if (ms > 0) await page.waitForFunction(target => performance.now() >= target, epoch + ms);
+        const now = await page.evaluate(start => Math.round(performance.now() - start), epoch);
+        const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
+        writeFileSync(`${out}/${view}-loesung-${label}.png`, Buffer.from(shot.data, 'base64'));
+        console.log(`${view}: Lösung ${label} aufgenommen bei ~${now} ms`);
+      }
+      await next(page).waitFor();
+      await checkLayout(page);
+      if (touch) await next(page).tap();
+      else await next(page).click();
+      await checkPicture(page, 1);
+      await page.waitForTimeout(330);
+      await page.screenshot({ path: `${out}/${view}-naechstes-bild.png` });
+      await page.getByRole('button', { name: 'Schließen' }).click();
+      await page.waitForFunction(() => window.__R2__.ctx.state.current === 'room');
+      assert(await puzzleStar(page));
+      if (view !== 'klein') {
+        await page.evaluate(() => {
+          const { progress } = window.__R2__;
+          progress.reset();
+          for (const [id, result] of [['memory', { moves: 8 }], ['simon', { score: 5 }], ['catch', { score: 6 }]]) progress.record(id, result);
+        });
+        await page.reload();
+        await waitForGpuPage(page);
+        const stars = await page.evaluate(() => {
+          const { world, ctx } = window.__R2__;
+          const positions = {};
+          for (const p of world.presents) {
+            const star = p.root.getObjectByName('stern');
+            if (!star.visible) continue;
+            const point = star.getWorldPosition(ctx.camera.position.clone()).project(ctx.camera);
+            positions[p.id] = [Math.round((point.x + 1) / 2 * innerWidth), Math.round((1 - point.y) / 2 * innerHeight)];
+          }
+          return { calls: ctx.renderer.info.render.calls, ids: Object.keys(positions), positions };
+        });
+        assert.deepEqual(stars.ids.sort(), ['catch', 'memory', 'simon']);
+        if (!touch) assert(stars.calls < 200);
+        console.log(`${view}: ${stars.calls} Draw Calls, 3 Sterne aus localStorage ${JSON.stringify(stars.positions)}`);
+        await page.screenshot({ path: `${out}/${view}-sterne.png` });
+      }
+      assert.deepEqual(errors.filter(e => !/VALIDATE_STATUS/.test(e)), []);
+      console.log(`${view} ${width}×${height}: ${info.gpu}; ${info.calls} Draw Calls ohne Sterne; GPU-Ereignisse: ${gpuEvents.map(event => event.kind).join(', ') || 'keine'}`);
       await page.close();
     }
   } else {
     const page = await browser.newPage({ viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true });
-    const titles = ['Nikolaus', 'Winterwald', 'Schneedorf', 'Sternennacht'];
-    await page.route('**/puzzle/bilder.json', route => route.fulfill({ json: titles.map((title, i) => ({ title, file: `test-${i}.png` })) }));
-    // Vier bewusst einfache Fake-Motive, ausschließlich im Test bereitgestellt.
-    await page.route('**/puzzle/test-*.png', route => route.fulfill({
-      contentType: 'image/svg+xml',
-      body: `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="hsl(${Number(/test-(\d)/.exec(route.request().url())[1]) * 90},40%,40%)"/></svg>`,
-    }));
+    const errors = watchErrors(page);
+    assert(pictures.length >= 4);
     await load(page, 'low');
     await openPuzzle(page);
     await checkLayout(page);
-    const caption = page.locator('.pz-caption');
-    assert.equal(await caption.textContent(), titles[0]);
+    await checkPicture(page, 0);
     // Tests zur Bestwertlogik: schneller mit mehr Zügen darf den Zugrekord nicht ersetzen (und umgekehrt).
     assert.deepEqual(await page.evaluate(() => {
       const p = window.__R2__.progress;
@@ -138,25 +210,32 @@ try {
     assert(!(await solve(page)), 'Doppellösung darf keinen neuen Sieg melden');
     await waitMoves(page, 5);
     await page.locator('.pz-cheer:not([hidden])').waitFor();
+    await next(page).waitFor();
+    await checkLayout(page);
     const best = await page.evaluate(() => window.__R2__.progress.best('puzzle'));
     assert.equal(best.moves, 5);
     assert(best.ms >= 1000);
     assert.notEqual(await page.locator('.pz-best').textContent(), '–');
-    for (const title of titles.slice(1)) {
-      await page.locator('.pz-again').tap();
-      await page.waitForFunction(expected => document.querySelector('.pz-caption')?.textContent === expected, title);
+    let changed = 0;
+    for (let i = 1; i <= pictures.length; i++) {
+      await next(page).tap();
+      await checkPicture(page, i % pictures.length);
       assert.equal(await page.locator('.pz-moves').textContent(), '0');
-      assert(await solve(page));
+      if (i < pictures.length) assert(await solve(page));
+      changed++;
     }
-    await page.locator('.pz-again').tap();
-    await page.waitForFunction(expected => document.querySelector('.pz-caption')?.textContent === expected, titles[0]);
     await page.getByRole('button', { name: 'Schließen' }).tap();
     await page.waitForFunction(() => window.__R2__.ctx.state.current === 'room');
     assert.equal(await page.evaluate(() => window.__R2_DEBUG__), undefined);
-    await load(page, 'low');
+    assert(await puzzleStar(page));
+    await page.reload();
+    await page.waitForFunction(() => window.__SHIPIT_TUNE__?.renderer.info.render.calls > 0);
+    assert(await puzzleStar(page));
     await openPuzzle(page);
-    assert.equal(await caption.textContent(), titles[1]);
+    await checkPicture(page, 1);
     assert.equal((await page.evaluate(() => window.__R2__.progress.best('puzzle'))).moves, 1);
-    console.log('Touch 360×640: ungültiger Tap ignoriert, 3 echte Taps + 1 Wisch, Vorschau, Sieg, Nochmal, Schließen und Debug-Cleanup bestanden. 4 Testmotive rotieren mit persistenter Reihenfolge; getrennte Bestwerte bestätigt.');
+    assert.deepEqual(errors, []);
+    console.log(`Touch 360×640: echtes Päckchen, ungültiger Tap ignoriert, 3 echte Taps + 1 Wisch, Vorlage, Nikolaus sichtbar, ${changed}× Nächstes Bild mit neuem Titel/Bildzähler, Ergebnis ohne Scrollen. Stern nach Schließen und Reload sichtbar; Motivfolge und getrennte Bestwerte persistent. 0 Konsolenfehler.`);
+
   }
 } finally { await browser?.close(); srv.stop(); }

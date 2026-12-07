@@ -104,3 +104,45 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/017-gameplay-stiefel.md (main 567c346)
 - **Ergebnis:** Inline-SVG ohne Fremd-Assets; CC0-Recherche ohne passenden 2D-Treffer. Echter Päckchen-Tap, 10 Würfe mit 8 Treffern und 2 Fehlwürfen; 8 sichtbar gestapelt. Stern nach Schließen und Neuladen sichtbar, Bestwert 8 bleibt nach Debug-Runde mit 7 erhalten. Maus und Leertaste geprüft, 0 Konsolenfehler und ohne Scrollen. Typecheck, Build, E2E, Puzzle und Memory bestanden. GPU RTX 5060 Ti/Vulkan, Spielbilder je 9/10 (Pendel/Stiefel/Anleitung klar, Anhänger klein), Ergebnisbilder je 10/10 (gefüllter Stiefel, Sterne und Ergebnis klar). Standard-Kaltstart traf den Schlittenflug, Vergleich ohne aktiven Flug bestanden: Kachel-Maxima Desktop 21,7/40,0, Handy 1,0/20,0 (Messung/Grenze).
 - **Belege:** src/games/boots/{index.ts,art.ts,style.css}; tests/stiefel.mjs; _work/qa/r2-gameplay-stiefel/{stiefel.log,abnahme.log,desktop-stiefel.png,handy-stiefel.png,desktop-stiefel-voll.png,handy-stiefel-voll.png,kaltstart.log,kaltstart-ruhig.log}
+
+### 016 · 2026-12-07 14:16 CET · Bildfolge und Nikolaus-Jubel im Schiebepuzzle
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/024-gameplay-polish.md
+- **Ergebnis:** Vier vorhandene Bildmotive mit Titel, Zähler und Motivpunkten; nach dem Sieg Überblendung zum nächsten Raster. Eckteil, Lichtstreif, winkender Nikolaus und Ergebnis; reduzierte Bewegung berücksichtigt. Keine neuen Assets.
+- **Belege:** src/games/puzzle/{index.ts,celebration.ts,puzzle.css}; GPU-Belege folgen.
+
+### 017 · 2026-12-07 14:17 CET · Goldsterne über dem Deckel lesbarer machen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/024-gameplay-polish.md
+- **Ergebnis:** Sternradius ×1,9, mehr Abstand zur Schleife, goldene Emission und dezentes Pendeln bei einem Mesh pro Stern. Kein neues Licht.
+- **Belege:** src/world/presents.ts; GPU-Belege folgen.
+
+### 018 · 2026-12-07 14:17 CET · Fangspiel-Hinweis und Memory-Zugeinheit korrigiert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/024-gameplay-polish.md
+- **Ergebnis:** Fangspiel: „weiche“; Memory: gemeinsames Format für Bestwert und Ergebnis, 1 Zug/N Züge. Übrige Hinweise und Ergebnistexte quergelesen.
+- **Belege:** src/games/{catch,memory}/index.ts
+
+### 019 · 2026-12-07 14:19 CET · Puzzle-Abnahme um echtes Päckchen und GPU-Folge erweitert
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/024-gameplay-polish.md
+- **Ergebnis:** Echte Bilder, Bildzähler und Titel, Touch-Weg durchs Päckchen, Stern auch nach Reload und Fehlerprotokoll. GPU-Folge mit Zeitstempeln und drei Sternen aus localStorage.
+- **Belege:** tests/puzzle.mjs
+
+### 020 · 2026-12-07 14:28 CET · Sterne näher an die sichtbare Päckchenkante gerückt
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API; openai/gpt-5
+- **Prompt/Auftrag:** prompts/024-gameplay-polish.md
+- **Ergebnis:** Versuch 1: GPU, Bildmodell zählt Desktop 2/3 und Handy 3/3; in Ausschnitten je 3/3. Versuch 2 setzt die Sterne von der Baumseite zur vorderen Deckelkante, um Überlagerungen zu reduzieren. GPU-Suite protokolliert jetzt die projizierten Sternmittelpunkte.
+- **Belege:** _work/qa/r2-gameplay-polish/versuch-1/; src/world/presents.ts; tests/puzzle.mjs
+
+### 021 · 2026-12-07 14:37 CET · GPU-Abnahme für Puzzle und Goldsterne
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API; openai/gpt-5; Chromium/Vulkan RTX 5060 Ti
+- **Prompt/Auftrag:** prompts/024-gameplay-polish.md
+- **Ergebnis:** G1 geprüft: vier vorhandene generierte Motive rotieren, 200/200 lösbare Mischungen, echter 360×640-Touchpfad und Stern nach Reload, null Konsolenfehler. Build und E2E grün (1636 ms). GPU 390×844: Lösung bei ca. 7/807/2007 ms, Ergebnis bei 2472 ms; 360×640 und 1280×720 ohne Scrollen. GPT-5 bewertet die Niedlichkeit mit 9/10. Sternversuch 2: Desktop gesamt 3/3, Handy gesamt 2/3 (Versuch 1: 2/3 beziehungsweise 3/3); beide Ausschnitte 3/3. Robuste 3/3 in beiden Gesamtansichten nicht belegt. Desktop 171 bzw. 174 Draw Calls (0 bzw. 3 Sterne), Kaltstart/Rückkehr 32,6/34,5 Desktop und 6,7/20,0 Handy.
+- **Belege:** shipitgithub/_work/qa/r2-gameplay-polish/{build.log,puzzle.log,e2e.log,gpu-versuch-2.log,kaltstart.log,kachel-sterne.log,handy-loesung-*.png,desktop-sterne*.png,handy-sterne*.png}; Motivprompts in ai-log/assets.jsonl:9–14
