@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prüft relative Links und Bildpfade in Markdown-Dateien des Repos (nur Git-verfolgte + neue Dateien).
 
-  python3 scripts/links-pruefen.py            # alle *.md außer node_modules/dist/_work
+  python3 scripts/links-pruefen.py            # alle *.md außer node_modules/dist/_work und ai-log/prompts/
   python3 scripts/links-pruefen.py README.md runde-2-minigame/README.md
 
 Meldet tote Ziele (Datei/Ordner fehlt) und fehlende Anker (#abschnitt) in Markdown-Zielen.
@@ -11,6 +11,7 @@ import os, re, subprocess, sys, unicodedata
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP = ('node_modules/', 'dist/', '_work/', '_wt/')
+SKIP_IN = ('/ai-log/prompts/',)  # Briefings sind wörtliche Ablagen, ihre Links gelten im Ziel-Kontext
 LINK = re.compile(r'(?<!\\)!?\[(?:[^\]\\]|\\.)*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)')
 HTML = re.compile(r'''(?:src|href)\s*=\s*["']([^"']+)["']''')
 FENCE = re.compile(r'^(```|~~~)')
@@ -46,7 +47,8 @@ def files(args):
         return [os.path.abspath(a) for a in args]
     out = subprocess.run(['git', '-C', REPO, 'ls-files', '-co', '--exclude-standard', '*.md'],
                          capture_output=True, text=True, check=True).stdout.split()
-    return [os.path.join(REPO, f) for f in out if not f.startswith(SKIP) and '/node_modules/' not in f]
+    return [os.path.join(REPO, f) for f in out if not f.startswith(SKIP) and '/node_modules/' not in f
+            and not any(x in '/' + f for x in SKIP_IN)]
 
 def main():
     dead, ok, ext = [], 0, 0
