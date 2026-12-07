@@ -162,7 +162,8 @@ export function addTreeCandles(root: THREE.Group, tiers: FirBough[][], ctx: Ctx)
       setLit(on) {
         s.lit = on;
         s.relightAt = Infinity;
-        if (!on) s.remaining = 0;
+        if (on) s.smokeAt = -Infinity;
+        else s.remaining = 0;
       },
       flash(ms) {
         if (Number.isFinite(ms) && ms > 0) s.remaining = s.duration = ms * .001;
@@ -170,7 +171,6 @@ export function addTreeCandles(root: THREE.Group, tiers: FirBough[][], ctx: Ctx)
     };
     function relight() {
       candle.setLit(true);
-      s.smokeAt = -Infinity;
       candle.flash?.(380);
     }
     // Der Raycaster prüft auch unsichtbare Meshes. Eigene Hülle statt zusätzlicher Render-Pässe.
@@ -226,7 +226,7 @@ export function addTreeCandles(root: THREE.Group, tiers: FirBough[][], ctx: Ctx)
       s.remaining = Math.max(0, s.remaining - dt);
     }
     stateAttr.needsUpdate = true;
-    if (smoking) smoke.ages.needsUpdate = true;
+    if (smoking || smoke.mesh.visible) smoke.ages.needsUpdate = true;
     smoke.mesh.visible = smoking;
   }
   update(0, 0, 0);
