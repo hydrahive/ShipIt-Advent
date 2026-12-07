@@ -8,7 +8,7 @@
 | M2 MVP: alle MUST | Di 08.12. abends | ✅ Spiele/Leben/Audio 07.12. 13:50 (QA GPU 019: S3 L1 L2 L3 N1 G2 G3 G4 G6 A1 A2 ✅), Tag `r2-m2` |
 | Polishing (Handy-Look, Titelkarte, Spieluhr/Lichterkette/Hauch, Puzzle, T4/T6) | Mo 07.12. | ✅ 15:15, main 7010d8c (Lead 015) |
 | Feature-Freeze | Mi 09.12. 12:00 | ⏳ |
-| Abgabematerial (Post, KI-Nachweis, Trailer) | Mi 09.12. 18:00 | ⏳ |
+| Abgabematerial (Post, KI-Nachweis, Trailer) | Mi 09.12. 18:00 | ✅ vorgezogen 07.12. 16:05: `media/` (16 GPU-Screenshots, trailer.mp4 40 s mit Musik, POST.md), AI_PROCESS.md, CREDITS 29 Assets; Pages vorbereitet, **nicht veröffentlicht** (Entscheidung Auftraggeber) |
 | Abgabe | Mi 09.12. 23:59 | ⏳ |
 
 ## Scope-Entscheidungen
@@ -27,8 +27,9 @@
 | 07.12. | Niedrig-Stufe mit 512er-Schatten statt ohne Schatten (Licht nicht flach, 60 FPS Handy-Format GPU) | Auftraggeber: realitätsnah |
 | 07.12. | Tablets starten automatisch auf Niedrig (Chromium meldet pointer: coarse) – bewusst so gelassen | Leistung auf Tablets unbekannt, Knopf erlaubt Hoch |
 
-## Offen nach Polishing (Reihenfolge)
-1. Sterne über Päckchen im Handy-Gesamtbild nur 2/3 erkannt · 2. Hauch-Zeichnung im Vollbild dezent (Herz 6/10 im Ausschnitt) · 3. Kontaktschatten Beistelltisch/Stiefel/Päckchen, Kaminsockel überstrahlt · 4. Desktop-Draw-Calls 183/200 (Reserve 17) · 5. Abgabematerial (Post, KI-Nachweis, Trailer)
+## Offen nach Stabilisierung (16:30)
+1. Hauch-Zeichnung auf dem Handy-Gesamtbild nicht zuverlässig erkennbar (030: Handy 1/3 „Herz“, nach 2 Versuchen verworfen; Desktop 3/3) · 2. Veröffentlichung (Pages-Push) wartet auf Freigabe des Auftraggebers; Link im Post erst danach gültig · 3. Desktop-Draw-Calls 184/200 (+3 mit Sternen)
+Erledigt: Sterne Handy 3/3 (030, 60b2d89), Kontaktschatten + Kaminsockel (029 V2, f8cebb4), Suiten zustandsbasiert + `tests/alle.sh` (028, 61a9cf7; 7eb4c12)
 
 Ausführliche Prüfliste für den Auftraggeber: `docs/PRUEFLISTE.md`.
 
