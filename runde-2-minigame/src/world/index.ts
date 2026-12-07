@@ -65,10 +65,23 @@ export function createWorld(ctx: Ctx): World {
 
   batchDetails(room, [panel, rail]);
   const tickWindow = createWindow(room, ctx);
-  const tickFire = createFireplace(room);
+  const tickFire = createFireplace(room, ctx);
   const tree = createTree(ctx); scene.add(tree.root);
   const tag = senderTag();
   const presents = PRESENTS.map(p => createPresent(p.id, p, tag));
   for (const p of presents) scene.add(p.root);
-  return { presents, candles: tree.candles, update(dt, t) { tree.update(dt, t); tickFire(t); tickWindow(t); } };
+  // Kurzer, einmaliger L4-Hinweis pro Ruhephase; Touch-Druck selbst steuert der Picker.
+  let touch = navigator.maxTouchPoints > 0;
+  let since = 0, now = 0;
+  ctx.canvas.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; since = now; });
+  ctx.canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') touch = false; });
+  return { presents, candles: tree.candles, update(dt, t) {
+    now = t;
+    if (!touch || ctx.state.current !== 'room') since = t;
+    const idle = t - since;
+    const hint = idle > 8 && idle < 8.85 ? .8 * Math.sin(Math.PI * (idle - 8) / .85) : 0;
+    tree.update(dt, t);
+    tickFire(t, hint);
+    tickWindow(t, hint);
+  } };
 }

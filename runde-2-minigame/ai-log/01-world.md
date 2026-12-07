@@ -50,3 +50,17 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/002-world-stube.md
 - **Ergebnis:** Branch-Build grün; Touch-E2E 537 ms, 46 Calls, Stern gesetzt, keine Fehler. Kaltstart RTX 5060 Ti: 119 Desktop / 46 Handy, 32er-Kachelmaximum 19,0 / 0,2. Zusatzprobe ohne Merge (main b92f5d4 plus World-Dateien): 117 / 45 Stube ohne Baum, 147 / 65 mit Baum direkt gerendert vor Post-FX; emissive Farben und alle fünf Anhänger nach Recovery vorhanden, Puzzle-Hover und Touch-Down aktiv. Integration mit Bloom im Kaltstart: letzte Pass-Zahl 1 ist nicht Szenenbudget; Desktop-Abweichung am bewegten Feuer 22,0 statt 20, Handy 1,2. Nur Puzzle aktiv (Register beim Lead); Hochkant sind Simon und Memory außerhalb des Ausschnitts, Boots teilweise abgeschnitten. Lead: responsiver Kameraausschnitt und restliche Spielregistrierung.
 - **Belege:** _work/qa/r2-world-stube/{branch,integration-final}/{desktop-start,handy-start}.png in shipitgithub; e2e.log, kaltstart.log, integration.log und world-probe.log dort
+
+### 008 · 2026-12-07 13:07 CET · Kamin und Nikolausstiefel beleben
+- **Agent/Rolle:** schneekugel-world / 3D
+- **Modell/Tool:** OpenAI GPT / Three.js
+- **Prompt/Auftrag:** prompts/014-world-leben.md
+- **Ergebnis:** Funken und Rauch in einem Points-Batch, wiederverwendbares Scheit, zwei federnde Stiefel mit prozeduraler Mandarine; Hover und Touch-Puls. Vor Eigenbau CC0-Kataloge per Websuche geprüft; keine geeignete Mandarine belegt, keine Fremdassets geladen.
+- **Belege:** src/world/{fireplace,window,index}.ts; Tests folgen
+
+### 009 · 2026-12-07 13:26 CET · Raumleben: SwiftShader- und Vulkan-Abnahme
+- **Agent/Rolle:** schneekugel-world / 3D
+- **Modell/Tool:** OpenAI GPT / Playwright / Vulkan / gpt-5-Bildanalyse
+- **Prompt/Auftrag:** prompts/014-world-leben.md
+- **Ergebnis:** Kamin- und Stiefel-Touch-Taps, nähere Kamin-Geometrie verliert gegen Päckchen, Hover und Hochkant-Ruhepuls nach 8,097 s: 0 Fehler. Unveröffentlichter Archiv-Build 1c06ba2 mit den World-Dateien: fire 6, pop 1 gestartete Web-Audio-Quellen nach echten Taps. Keine Fremdassets, kein Merge/Push.
+- **Belege:** Projektpfad _work/qa/r2-world-leben/: raum-leben-abnahme.log; laeufe.log + kaltstart/ (Vulkan RTX 5060 Ti; Motivstand vor abschließender Puls-Korrektur). Basis 161/95 Calls, Feature 164/97, Desktop nach Tap 165. Kaltstart/Rückkehr 27,9/34,3 und 0,9/20 (Kachel/Limit). Bildbewertung Desktop: „Die zwei roten Nikolaus-Stiefel auf dem Fensterbrett sind ein klarer Hinweis“, 9/10; Mandarine im Ausschnitt 8/10: „klare Farben und Formen lassen Stiefel und Frucht gut erkennen“; Funken 7/10: „gut erkennbar durch den Kontrast, aber wenige Punkte und leicht weich/unscharf“. Funkenpaar Kachel-Maximum 18,6; Stiefelpaar 17,4; Basis/Feature 8,3/4,2.
