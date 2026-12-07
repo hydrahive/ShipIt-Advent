@@ -15,6 +15,24 @@ export function createTree(ctx: Ctx): TreeHandle {
   const root = new THREE.Group(); root.name = 'tree';
   root.position.set(...TREE.position);
   const tiers = addFir(root, TREE.height);
-  addTreeDecor(root, tiers, TREE.height, ctx.scene.environment);
-  return { root, ...addTreeCandles(root, tiers, ctx) };
+  const decor = addTreeDecor(root, tiers, TREE.height, ctx);
+  const { candles, update: updateCandles } = addTreeCandles(root, tiers, ctx);
+  const touchCapable = matchMedia('(any-pointer: coarse)');
+  let touch = touchCapable.matches;
+  let lastInput = performance.now();
+  function input(event: PointerEvent) {
+    lastInput = performance.now();
+    touch = event.pointerType === 'touch' || event.pointerType === 'pen';
+  }
+  addEventListener('pointerdown', input);
+  addEventListener('pointermove', input);
+  addEventListener('keydown', () => { lastInput = performance.now(); });
+  ctx.events.on('state:change', () => { lastInput = performance.now(); });
+  return { root, candles, update(dt, t) {
+    const idle = (performance.now() - lastInput) * .001;
+    const hint = touch && ctx.state.current === 'room' && idle > 8 && idle < 8.8
+      ? .40 * Math.sin(Math.PI * (idle - 8) / .8) : 0;
+    updateCandles(dt, t, hint);
+    decor(hint);
+  } };
 }

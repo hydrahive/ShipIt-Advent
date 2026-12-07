@@ -57,3 +57,10 @@
 - **Prompt/Auftrag:** prompts/013-realismus-leben.md
 - **Ergebnis:** Unsichtbare Trefferhüllen, Rauch als ein instanzierter Pass, Wiederanzünden, Einzelglühen; Simon-Schnittstelle bleibt erhalten.
 - **Belege:** src/world/tree-candles.ts, src/world/tree-smoke.ts; Laufbeleg folgt.
+
+### 009 · 2026-12-07 13:05 CET · Baumleben: Kugeln und Berührungshinweis
+- **Agent/Rolle:** schneekugel-realismus / Baum
+- **Modell/Tool:** OpenAI (exakte Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/013-realismus-leben.md
+- **Ergebnis:** Instanzierte Kugeln, Kappen und Ösen pendeln gemeinsam; individuelle Trefferflächen und Touch-Hinweispuls nach 8 s.
+- **Belege:** npm run build; Laufbeleg folgt.
