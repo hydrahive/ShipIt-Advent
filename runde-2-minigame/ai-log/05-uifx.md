@@ -223,3 +223,10 @@ Verblindet, „Welches Bild ist realistischer, gemütlicher und bewohnter? Antwo
 - **Prompt/Auftrag:** Lead-Briefing 045
 - **Ergebnis:** Unveränderte Suiten auf Basis 94e8751 und den benannten Zwischenständen; Assertions bleiben erhalten.
 - **Belege:** _work/qa/r2-fix045/
+
+### 025 · 2026-12-07 18:24 CET · 045: Erste Bisektionsgrenze und Start-Trace
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** Playwright/SwiftShader
+- **Prompt/Auftrag:** Lead-Briefing 045
+- **Ergebnis:** Fangen: 409bfea Exit 0, ab 854bb6c (A) reproduzierbarer Desktop-load-Timeout; C zeigte in diesem Lauf einen früheren Drag-Fehler. Netzwerk-Trace auf 94e8751: alle Requests beendet, DOMContentLoaded erreicht, erster Schattenpass begonnen, load fehlt. Raum-Leben auf D/A später beim Puzzle hängen geblieben, Calls-Basis bei automatischer Schließung; kein eindeutiger Merge für diese Suite.
+- **Belege:** _work/qa/r2-fix045/{bisekt.log,fangen-probe.log}
