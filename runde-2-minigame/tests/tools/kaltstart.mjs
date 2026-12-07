@@ -9,6 +9,8 @@ import { watchGpuPage, waitForGpuPage } from './gpu-page.mjs';
 const out = process.argv[2] ?? `../_work/qa/${new Date().toISOString().slice(0, 16).replace(':', '')}`;
 const gameId = process.argv[3] ?? 'puzzle';
 mkdirSync(out, { recursive: true });
+// L3: Der Schlitten fliegt von selbst vorbei – Vergleichsbilder nur ohne Schlitten aufnehmen (gewolltes Ereignis, kein Zustandsrest).
+const sleighGone = page => page.waitForFunction(() => !window.__SHIPIT_TUNE__.scene.getObjectByName('nikolaus-schlitten')?.visible, null, { timeout: 60000 });
 const srv = await preview(Number(process.env.SHIPIT_PORT ?? 18241));
 const browser = await launch({ gpu: true });
 const report = { out, gameId, views: {} };
@@ -27,6 +29,7 @@ try {
       const r = window.__SHIPIT_TUNE__.renderer, gl = r.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
       return { gpu: ext && gl.getParameter(ext.UNMASKED_RENDERER_WEBGL), calls: r.info.render.calls, tris: r.info.render.triangles, autoReset: r.info.autoReset };
     });
+    await sleighGone(page);
     await page.screenshot({ path: `${out}/${name}-start.png` });
     await page.waitForTimeout(700);
     await page.screenshot({ path: `${out}/${name}-start-b.png` });   // Rauschboden (Flammen, Schnee, Flackern)
@@ -38,6 +41,7 @@ try {
     await page.waitForFunction(() => window.__R2__.ctx.state.current === 'room', null, { timeout: 8000 });
     await page.mouse.move(width / 2, height / 2);   // Parallax wie beim Start zurück auf Mitte
     await page.waitForTimeout(2000);
+    await sleighGone(page);
     await page.screenshot({ path: `${out}/${name}-rueckkehr.png` });
     report.views[name] = { ...info, gpuEvents: gpuEvents.map(e => e.kind), errors: errors.filter(e => !/VALIDATE_STATUS/.test(e)) };
     await page.close();

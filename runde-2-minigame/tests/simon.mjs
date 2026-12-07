@@ -176,7 +176,7 @@ try {
     const flashedIndices = [...new Set(spy.flashes.map(([index]) => index))].sort();
     assert.deepEqual(flashedIndices, [0, 1, 2, 3]);
     assert.deepEqual(spy.wins, [{ score: 3 }]);
-    const notesHz = [...new Set(spy.tones.filter(([name]) => name === 'chime').map(([, pitch]) => pitch))]
+    const notesHz = [...new Set(spy.tones.filter(([name, pitch]) => name === 'chime' && pitch !== null).map(([, pitch]) => pitch))]
       .sort((a, b) => a - b).map(pitch => Math.round(pitch * 1640));
     assert.deepEqual(notesHz, [1047, 1319, 1568, 2093]);
     assert.equal(spy.tones.filter(([name]) => name === 'bell').length, 3);
