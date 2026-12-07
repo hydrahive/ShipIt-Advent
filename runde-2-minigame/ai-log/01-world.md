@@ -186,3 +186,10 @@ S1: GPU-Bewertungsbilder, beide Mediane 8; `src/world/index.ts:24–29,45–59,1
 - **Prompt/Auftrag:** 033, S1/S5/T5
 - **Ergebnis:** Nicht übernehmen. Der Quellstand entspricht V1 (67f3922). S1: 6 statt 7; S5: Stimmung 9 und Kaltstart technisch grün, aber Sichtprüfung meldet leichtes Clipping an der Sesseldecke im Desktopbild; T5: 194/162 Calls im Neutraltest.
 - **Belege:** shipitgithub/_work/qa/r2-real/a/v1/: build.log, exits (kaltstart/e2e/puzzle/ausschnitt je 0), kaltstart.log (Kachel 26,9/42,4 Desktop und 7,3/20 Handy; errors: []), desktop-start.png und handy-start.png.
+
+### 023 · 2026-12-07 17:19 CET · 039 · R019 vor der Messung verbindlich
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Three.js; Playwright Vulkan; openai/gpt-5
+- **Prompt/Auftrag:** 039-world-a-r019.md und 00-lead.md#019
+- **Ergebnis:** Kein Noten-Gate. Alle acht Bildpunkte ja, Nachher ≥2/3 verblindete A/B-Läufe, Desktop ≤200 Calls, Handy ≥58 FPS, errors: [], Build und Paketsuiten grün. V1 vorab nur mit Deckenreparatur und zweitem Rahmen, V2 nur bei Fehlschlag.
+- **Belege:** Vorher: _work/qa/r2-real/main-d19cd1d/desktop-neutral.png; Port 18281. Zweites Motiv ist prozedural und übernimmt Gestaltung und Technik des für 033 recherchierten Rahmens.
