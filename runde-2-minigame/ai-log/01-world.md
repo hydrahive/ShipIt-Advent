@@ -8,3 +8,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/002-world-stube.md
 - **Ergebnis:** Eiche, Kalkputz, Ziegel und Wollteppich. Vor Eigenbau CC0 geprüft: Grab3D Cozy Christmas & Winter Kit (https://grab3d.com/kits/cozy-christmas-winter; https://grab3d.com/license/), Treffer für Geschenk, Kamin und Strumpf; Suche nach Kenney, Quaternius und Poly Pizza ohne passenden verifizierten Treffer. Kein lokaler Import, keine Downloads; wegen Pivot-/Material-/Zeichenbudget lokale Geometrie.
 - **Belege:** src/world/art/make-surfaces.py; assets.jsonl + CREDITS.md (7 WebP)
+
+### 002 · 2026-12-07 11:53 CET · Stube und Kamin
+- **Agent/Rolle:** schneekugel-world / 3D
+- **Modell/Tool:** OpenAI GPT / Three.js
+- **Prompt/Auftrag:** prompts/002-world-stube.md
+- **Ergebnis:** Texturierte Stube mit Teppich, Wandtäfelung, Fensteröffnung, warmem Licht und Backsteinkamin in der rechten hinteren Ecke statt außerhalb des Kamerabilds an der Seitenwand; ein Schattenlicht, ein unbeschattetes flackerndes Kaminlicht.
+- **Belege:** src/world/index.ts; src/world/fireplace.ts; Belege nach Fertigstellung

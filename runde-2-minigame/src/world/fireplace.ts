@@ -1,0 +1,114 @@
+import * as THREE from 'three';
+import { box, surface, timber } from './materials';
+
+/** Backstein und Kalkstein um eine tiefe Nische; nur das indirekte Glimmen ist ein echtes Licht. */
+export function createFireplace(parent: THREE.Object3D) {
+  const root = new THREE.Group();
+  root.name = 'kamin';
+  // In der rechten hinteren Ecke, leicht zur Kamera eingedreht (rechte Seitenwand wäre außerhalb des Bilds).
+  root.position.set(1.94, 0, -2.13);
+  root.rotation.y = -.18;
+  parent.add(root);
+  const brick = new THREE.MeshStandardMaterial({
+    map: surface('ziegel'), bumpMap: surface('ziegel-relief', false), bumpScale: .014, roughness: .93,
+  });
+  const stone = new THREE.MeshStandardMaterial({
+    color: 0xc9ac8c, bumpMap: surface('kalkputz-relief', false), bumpScale: .018, roughness: .83,
+  });
+  const soot = new THREE.MeshStandardMaterial({ color: 0x33231e, map: brick.map, roughness: .98 });
+  const mantle = timber(0xb27952);
+  const iron = new THREE.MeshStandardMaterial({ color: 0x37302a, metalness: .57, roughness: .56 });
+  box(root, stone, 1.35, .065, .82, 0, .0325, .15);
+  box(root, brick, .22, .72, .52, -.445, .4, 0, true);
+  box(root, brick, .22, .72, .52, .445, .4, 0, true);
+  box(root, soot, .69, .67, .065, 0, .39, -.22);
+  box(root, brick, 1.11, .26, .52, 0, .78, 0, true);
+  box(root, stone, 1.20, .09, .59, 0, .93, .013);
+  box(root, mantle, 1.35, .085, .67, 0, 1.00, .033, true);
+  box(root, brick, .85, 1.75, .35, 0, 1.87, -.095);
+  for (const sign of [-1, 1]) {
+    box(root, stone, .105, .58, .060, sign * .406, .355, .279);
+    box(root, stone, .135, .055, .087, sign * .406, .108, .291);
+  }
+  const archProfile = new THREE.Shape();
+  archProfile.absarc(0, 0, .455, 0, Math.PI, false);
+  archProfile.lineTo(-.337, 0);
+  archProfile.absarc(0, 0, .337, Math.PI, 0, true);
+  archProfile.closePath();
+  const arch = new THREE.Mesh(new THREE.ExtrudeGeometry(archProfile, { depth: .06, bevelEnabled: false, curveSegments: 18 }), stone);
+  arch.scale.y = .48;
+  arch.position.set(0, .54, .244);
+  arch.receiveShadow = true;
+  root.add(arch);
+  const recessMask = new THREE.Shape();
+  recessMask.moveTo(-.35, .53);
+  recessMask.absarc(0, .53, .35, Math.PI, 0, true);
+  recessMask.lineTo(.35, .9);
+  recessMask.lineTo(-.35, .9);
+  recessMask.closePath();
+  const mask = new THREE.Mesh(new THREE.ShapeGeometry(recessMask, 18), brick);
+  mask.scale.y = .48;
+  mask.position.set(0, .2856, .261);
+  mask.receiveShadow = true;
+  root.add(mask);
+  box(root, iron, .64, .040, .050, 0, .115, .181);
+  const grate = new THREE.InstancedMesh(new THREE.BoxGeometry(.012, .075, .021), iron, 9);
+  for (let i = 0; i < 9; i++) grate.setMatrixAt(i, new THREE.Matrix4().makeTranslation((i - 4) * .069, .14, .196));
+  root.add(grate);
+
+  const bark = timber(0x825342);
+  const emberMat = new THREE.MeshStandardMaterial({ color: 0x963c1e, emissive: 0xff3d06, emissiveIntensity: .65, roughness: 1 });
+  const log = new THREE.CylinderGeometry(.040, .051, .47, 10);
+  for (let i = 0; i < 3; i++) {
+    const mesh = new THREE.Mesh(log, [bark, emberMat, emberMat]);
+    mesh.position.set((i - 1) * .045, .15 + (i % 2) * .050, -.073 + i * .094);
+    mesh.rotation.set(.28 + i * .20, -.20, Math.PI / 2 + i * .16);
+    root.add(mesh);
+  }
+  const embers = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.021, 0), emberMat, 25);
+  const obj = new THREE.Object3D();
+  for (let i = 0; i < embers.count; i++) {
+    obj.position.set(Math.sin(31.87 * i) * .27, .104 + i % 4 * .015, Math.cos(78.71 * i) * .16);
+    obj.rotation.y = i;
+    obj.scale.setScalar(.43 + i % 5 * .15);
+    obj.updateMatrix(); embers.setMatrixAt(i, obj.matrix);
+  }
+  root.add(embers);
+  const flameMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uTime: { value: 0 } },
+    vertexShader: `varying vec2 vUv;
+      void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: `varying vec2 vUv; uniform float uTime;
+      float tongue(vec2 p,float width,float speed,float seed) {
+        float phase=uTime*speed+seed;
+        p.y /= .80+.16*sin(phase)+.055*sin(phase*2.7);
+        p.x += (.025*sin(phase-p.y*8.)+.050*sin(phase*.73-p.y*5.))*p.y;
+        float shape=1.-abs(p.x)/(width*(.96-.82*clamp(p.y,0.,1.)))-p.y*.65;
+        return smoothstep(-.30,.65,shape)*(1.-smoothstep(.51,1.,p.y))*smoothstep(.0,.13,p.y);
+      }
+      void main(){
+        vec2 p=vUv;
+        float a=tongue(p-vec2(.31,.02),.135,5.9,1.7);
+        float b=tongue(vec2(p.x-.50,p.y*.86),.163,5.1,3.8);
+        float c=tongue(vec2(p.x-.67,p.y*1.12),.125,7.2,.7);
+        float shape=clamp(a+b+c,0.,1.);
+        vec3 hue=mix(vec3(2.2,.24,.025),vec3(3.2,1.45,.29),clamp(shape*(1.3-p.y),0.,1.));
+        gl_FragColor=vec4(hue,shape*.82);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  });
+  const flame = new THREE.Mesh(new THREE.PlaneGeometry(.66, .53), flameMat);
+  flame.position.set(0, .372, .109);
+  root.add(flame);
+  const glow = new THREE.PointLight(0xff9548, 4.0, 4.0, 2);
+  glow.position.set(0, .26, .44);
+  root.add(glow);
+  return (t: number) => {
+    flameMat.uniforms.uTime.value = t;
+    const flicker = .66 * Math.sin(t * 5.2) + .27 * Math.sin(t * 12.7) + .13 * Math.sin(t * 19.1);
+    glow.intensity = 4.0 + .56 * flicker;
+    emberMat.emissiveIntensity = .68 + .15 * flicker;
+  };
+}
