@@ -8,15 +8,16 @@ export function createProgress() {
   let store: Store = {};
   try { store = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Store; } catch { store = {}; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* privat/voll */ } };
-  const better = (a: GameResult, b?: GameResult) => !b
-    || (a.score ?? -Infinity) > (b.score ?? -Infinity)
-    || ((a.moves ?? Infinity) < (b.moves ?? Infinity)) || ((a.ms ?? Infinity) < (b.ms ?? Infinity));
   return {
     done: (id: GameId) => Boolean(store[id]),
     best: (id: GameId) => store[id]?.best ?? null,
     record(id: GameId, r: GameResult) {
       const e = store[id];
-      store[id] = { best: better(r, e?.best) ? r : e!.best, plays: (e?.plays ?? 0) + 1 };
+      const best = { ...e?.best };
+      if (r.score !== undefined && r.score > (best.score ?? -Infinity)) best.score = r.score;
+      if (r.moves !== undefined && r.moves < (best.moves ?? Infinity)) best.moves = r.moves;
+      if (r.ms !== undefined && r.ms < (best.ms ?? Infinity)) best.ms = r.ms;
+      store[id] = { best, plays: (e?.plays ?? 0) + 1 };
       save();
     },
     reset() { store = {}; save(); },
