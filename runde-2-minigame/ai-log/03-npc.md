@@ -43,3 +43,78 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Welches Tier liegt auf dem Teppich und was tut es?
 - **Ergebnis:** Gesamtbild Desktop schlafend/wach: „Eine Katze – sie schläft.“ / „Eine Katze – sie ruht dort auf dem Teppich.“ Handy schlafend/wach: „Eine Katze – sie schläft.“ / „Eine Katze – sie miaut.“ Ausschnitte Desktop: „Eine Katze liegt auf dem Teppich und schläft.“ / „Eine Katze; sie liegt/ruht auf dem Teppich.“ Handy: „Eine Katze – sie schläft auf dem Teppich.“ / „Eine orangefarbene Katze – sie liegt/ruht entspannt auf dem Teppich.“ Der Tap-Test prüft Kopfheben und Pfotenstrecken direkt.
 - **Belege:** GPU-Bilder: _work/qa/npc-katze/{desktop,handy}-{schlaf,wach,fensterblick,zurueck}.png. Katze 7 Calls, gesamt 131/102 im gemessenen Startframe. Touch unter SwiftShader und Vulkan: cat, cat, cat:look; Paketvorrang, Rückkehr zur Schlafpose, Atmung 0,95–1,05, Ohr-/Schwanzzucken, keine Fehler. 32×32-Kachel-Maxima in der Katzenregion Schlaf/Wach: 46,97/255 Desktop und 26,83/255 Handy. Tests: typecheck/build/e2e/puzzle/ausschnitt grün; Audio separat RMS cat=0,01246 und cat:look=0,03154 ohne Konsolenfehler.
+
+### 007 · 2026-12-07 14:17 CET · Prozedurale Spieluhr mit Nikolaus
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/022-npc-spieluhr.md
+- **Ergebnis:** CC0-Kataloge Grab3D, Kenney, Quaternius und Poly Pizza vorab auf passende Requisiten geprüft; kein passendes Ergebnis verwendet. Hocker, Holzkästchen, Messingkurbel und Mitra-Nikolaus sind vollständig prozedural. Stille Nacht, Franz Xaver Gruber (1818), eigener kurzer Glockensatz über SFX (kein Download).
+- **Belege:** src/life/music-box.ts, src/life/music-box-model.ts; QA folgt.
+
+### 008 · 2026-12-07 14:18 CET · Fenster-Lichterkette
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/022-npc-spieluhr.md
+- **Ergebnis:** 36 prozedurale, instanzierte HDR-Lämpchen; zwei sichtbare Meshes, keine echten Lichter. Vier Modi warm/funkeln/lauf/aus, Kabeltreffer statt einer Fläche über Glas und Hover/Touch-Puls.
+- **Belege:** src/life/fairy-lights.ts; QA folgt.
+
+### 009 · 2026-12-07 14:19 CET · Touch- und GPU-Prüfung
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/022-npc-spieluhr.md
+- **Ergebnis:** Echte Taps in Desktop- und Handy-Ansicht. Prüft Deckel, Figur, Kurbel, Melodie und Tonquellen, Stop/Ende, Lichtfolge/Schaltton, Fenster-Tap und Päckchen. Optional GPU-Aufnahmen.
+- **Belege:** tests/raum-leben2.mjs; Messung folgt.
+
+### 010 · 2026-12-07 14:20 CET · Musiktakt unabhängig von der Bildrate
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/022-npc-spieluhr.md
+- **Ergebnis:** SwiftShader-Desktop zeigte nur sechs Schläge in 4 s: begrenztes Animations-dt verlangsamte die Melodie. Noten nun nach Echtzeit; bei Aussetzern keine nachgeholten Mehrfachschläge.
+- **Belege:** src/life/music-box.ts; erneuter Browserlauf folgt.
+
+### 011 · 2026-12-07 14:22 CET · Browser-Messung am tatsächlichen Tap
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/022-npc-spieluhr.md
+- **Ergebnis:** Notenzähler direkt im Tap-Ereignis einfrieren, Schaltklicks mit menschlichem Abstand auslösen, Ansichten und Draw Calls bei geöffneter Spieluhr zusätzlich erfassen.
+- **Belege:** tests/raum-leben2.mjs
+
+### 012 · 2026-12-07 14:30 CET · Abnahme: Spieluhr und Lichterkette
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** Playwright, Chromium ANGLE/Vulkan (NVIDIA RTX 5060 Ti), openai/gpt-5
+- **Prompt/Auftrag:** prompts/022-npc-spieluhr.md; Bildfrage: Welche Gegenstände reagieren gerade bzw. leuchten?
+- **Ergebnis:** SwiftShader und Vulkan in 1280×720 und 390×844: Deckel nach 0,5 s 1,798/1,798 rad (SwiftShader), 1,93/1,93 rad (Vulkan); 10/11 bzw. 11/11 SFX mit gestarteten Oszillatoren in 4 s; 18 je vollständigem Lauf, Stop/Auto-Schließen sowie Figur und Kurbel bestätigt. 36 Lämpchen; funkeln → lauf → aus → warm, jeder Tap vertont. Fensterscheibe startet den Schlitten, Puzzle öffnet weiterhin. 0 Konsolenfehler nach GPU-Bereitschaft; Desktop einmal Kontext wiederhergestellt. typecheck/build/e2e/puzzle erfolgreich.
+- **Belege:** shipitgithub/_work/qa/npc-spieluhr/raum-leben2.log; Vulkan Desktop 182/185, Handy 115/118 Draw Calls (geschlossen/offen). GPU-Bilder: {desktop,handy}-{start,spieluhr-offen,spieluhr-detail,fenster-warm,fenster-aus,paeckchen-offen,rueckkehr}.png. Fenster-Kachel-Maxima (32×32): 28,6/255 Desktop und 5,2/255 Handy; kachel.log.
+
+Wörtliche Einzelbewertungen (`openai/gpt-5`):
+
+**Desktop, Spieluhr offen:**
+> - Die Kerzen am Weihnachtsbaum
+> - Die Lichterkette am Fenster
+> - Das Kaminfeuer
+> - Der Mond draußen
+> - Der Ring im roten Etui (funkelt)
+
+**Handy, Spieluhr offen:**
+> Die Kerzen und der Stern an der Baumspitze leuchten.
+
+**Desktop, Spieluhr-Detail:**
+> - Die geöffnete Box in der Mitte (roter Innenraum/kleines Figürchen) leuchtet.
+> - Rechts leuchten die runden Lampen am Spiegelrand.
+
+**Handy, Spieluhr-Detail:**
+> - Der Becher im geöffneten Holzkästchen
+> - Die Lichterkette am rechten Fensterrahmen
+
+**Desktop, Fenster warm:**
+> Die Lichterkette am Fensterrahmen – und draußen der Mond leuchtet.
+
+**Desktop, Fenster aus:**
+> Nur der Mond leuchtet.
+
+**Handy, Fenster warm:**
+> - Die Lichterkette am Fensterrahmen
+> - Der Mond draußen
+
+**Handy, Fenster aus:**
+> Der Mond draußen und der rote Weihnachtsstrumpf auf der Fensterbank leuchten.
