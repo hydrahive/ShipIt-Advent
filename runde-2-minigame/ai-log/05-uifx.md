@@ -91,3 +91,38 @@ GPT-5 `tablet-start.png` wörtlich:
 > Wenn du noch optimieren willst:
 > - Kamera etwas tiefer oder näher heran, damit weniger Decke und mehr Baum/Päckchen im Bild sind.
 > - Leicht nach rechts schwenken oder enger zuschneiden, um den Baum zentraler zu platzieren.
+
+### 010 · 2026-12-07 15:23 CET · Runde 2 für GitHub Pages vorbereiten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/032-fx-pages.md
+- **Ergebnis:** Workflow baut beide Runden; Übersichtsseite verlinkt auf Nikolausabend. Zusammenstellung ist mit dem lokalen Test teilbar.
+- **Belege:** .github/workflows/pages.yml, .github/pages-index.html, .github/pages-assemble.sh; kein Push/Deploy.
+
+### 011 · 2026-12-07 15:25 CET · Pages-Unterpfad als Browsersuite abdecken
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/032-fx-pages.md
+- **Ergebnis:** Lokaler Node-Server mit Pages-Präfix; Browser prüft Navigation, Rendering und die echte Puzzlebild-Anfrage.
+- **Belege:** runde-2-minigame/tests/pages-base.mjs; SwiftShader-Logiklauf und Vulkan-Bildmodus.
+
+### 012 · 2026-12-07 15:28 CET · Runde-2-Zahlen aus Quellen ableiten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/032-fx-pages.md
+- **Ergebnis:** Markdown-Snapshot mit Befehlen. Lead-Log unterscheidet nummerierte Einträge und Zusatzabschnitte; Commit-Anteil zählt beide Trailer pro Commit.
+- **Belege:** scripts/r2-zahlen.sh; AI_PROCESS.md liegt bei der Abgaberolle.
+
+### 013 · 2026-12-07 15:44 CET · Automatischen Favicon-404 verhindern
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/032-fx-pages.md
+- **Ergebnis:** Die Übersicht verwendet wie Runde 2 ein leeres Data-URI-Favicon. HTTP-Fehler werden zusätzlich serverseitig beobachtet.
+- **Belege:** .github/pages-index.html; tests/pages-base.mjs
+
+### 014 · 2026-12-07 15:54 CET · Pages-Unterpfad und Regressionstests bestanden
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen); Chromium/Vulkan RTX 5060 Ti; analyze_image openai/gpt-5
+- **Prompt/Auftrag:** prompts/032-fx-pages.md
+- **Ergebnis:** Beide lokalen Builds, pages-base (SwiftShader + Vulkan), E2E und Puzzle bestanden. Pages: 183 Draw Calls, dorf.webp HTTP 200 image/webp (768 px), 0 Konsolen-/Seiten-/HTTP-Fehler. 12 aktive Assets gegen Dateihashes und Credits geprüft; AI_PROCESS.md nicht im Worktree (Abgaberolle).
+- **Belege:** shipitgithub/_work/qa/r2-pages/final/pages-base-puzzle.png. GPT-5: „Das Puzzlebild ist vollständig sichtbar, füllt die Fläche und die Bildränder sind sauber. Alle Texturen wirken korrekt geladen; keine lila/fehlenden Texturen. Keine abgeschnittenen Bedienelemente (der Lautsprecher-Button unten rechts ist vollständig sichtbar) und keine sonstigen sichtbaren Fehler.“
