@@ -50,3 +50,10 @@
 - **Prompt/Auftrag:** prompts/003-realismus-baum.md
 - **Ergebnis:** Build und Touch-e2e grün. Baum isoliert inkl. Schatten 35/117868 (High/Medium), 29/110428 (Low); 2/2/1 aktive Kerzenlichter. 15 Handles; Flackerwert, Ausschalten, Flash und Wiederanzünden im Browser geprüft. Keine externen Assets. Handy-Kamera schneidet links die Spitze ab.
 - **Belege:** _work/qa/r2-realismus-baum/abgabe/{build.log,e2e.json,kaltstart.json,baum-pruefung.json,desktop-start.png,handy-start.png,baum-detail.png}
+
+### 008 · 2026-12-07 13:04 CET · Baumleben: Kerzen
+- **Agent/Rolle:** schneekugel-realismus / Baum
+- **Modell/Tool:** OpenAI (exakte Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/013-realismus-leben.md
+- **Ergebnis:** Unsichtbare Trefferhüllen, Rauch als ein instanzierter Pass, Wiederanzünden, Einzelglühen; Simon-Schnittstelle bleibt erhalten.
+- **Belege:** src/world/tree-candles.ts, src/world/tree-smoke.ts; Laufbeleg folgt.
