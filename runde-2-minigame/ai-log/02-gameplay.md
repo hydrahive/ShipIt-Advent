@@ -57,3 +57,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/012-gameplay-simon.md
 - **Ergebnis:** Echte Taps durch den Picker, drei Folgen und Fehler, Flash-Spy mit echten Kerzenaufrufen, persistenter Bestwert, Neustart und Debug-Aufräumen; optional je ein Hardware-GPU-Bild auf Desktop und Handy.
 - **Belege:** tests/simon.mjs
+
+### 009 · 2026-12-07 13:03 CET · Kerzen auf C–E–G–C gestimmt und GPU-Impuls eingefangen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/012-gameplay-simon.md
+- **Ergebnis:** Chime-Grundimpuls auf C6, E6, G6 und C7 gestimmt; GPU-Aufnahme wartet über MutationObserver auf den 450-ms-Impuls und nutzt sofort CDP.
+- **Belege:** src/games/simon/index.ts; tests/simon.mjs

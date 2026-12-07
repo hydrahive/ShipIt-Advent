@@ -1,11 +1,13 @@
 import type { GameDef } from '../../core/types';
 import './simon.css';
 
+// Den ersten (lautesten) Chime-Impuls von 1640 Hz auf C6 stimmen.
+const cPitch = 1046.502 / 1640;
 const candles = [
-  { name: 'Rot', tone: 'C', pitch: 1 },
-  { name: 'Gold', tone: 'E', pitch: 2 ** (4 / 12) },
-  { name: 'Grün', tone: 'G', pitch: 2 ** (7 / 12) },
-  { name: 'Weiß', tone: 'C′', pitch: 2 },
+  { name: 'Rot', tone: 'C', pitch: cPitch },
+  { name: 'Gold', tone: 'E', pitch: cPitch * 2 ** (4 / 12) },
+  { name: 'Grün', tone: 'G', pitch: cPitch * 2 ** (7 / 12) },
+  { name: 'Weiß', tone: 'C′', pitch: cPitch * 2 },
 ];
 
 const flame = `<svg class="km-candle" viewBox="0 0 64 84" aria-hidden="true">
@@ -124,11 +126,11 @@ export const simon: GameDef = {
       later(320, playNote);
     }
 
-    function finish() {
+    function finish(wrongNote: boolean) {
       clearTimeout(timer);
       dim();
       // Phase vor dem Callback abschließen: auch der Debug-Hook kann nur einmal werten.
-      update('ended', `Daneben! Ergebnis: ${score}`);
+      update('ended', `${wrongNote ? 'Daneben! ' : ''}Ergebnis: ${score}`);
       if (score >= 3) {
         api.win({ score });
         best = api.best()?.score ?? Math.max(best ?? 0, score);
@@ -140,7 +142,7 @@ export const simon: GameDef = {
       if (phase !== 'repeat') return;
       if (sequence[cursor] !== index) {
         api.audio.sfx('pop', { pitch: .62 });
-        finish();
+        finish(true);
         return;
       }
       flash(index, 210);
@@ -168,7 +170,7 @@ export const simon: GameDef = {
       solve() {
         if (phase === 'ended' || phase === 'destroyed') return false;
         score = 5;
-        finish();
+        finish(false);
         return true;
       },
     };

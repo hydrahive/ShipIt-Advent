@@ -1,6 +1,6 @@
 // Unter der Browser-Sperre mit gebautem dist/ ausführen. Optional: --gpu <Bildordner>.
 import assert from 'node:assert/strict';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { launch, preview } from './tools/browser.mjs';
 import { watchGpuPage, waitForGpuPage } from './tools/gpu-page.mjs';
 
@@ -91,7 +91,7 @@ try {
       page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
       page.on('pageerror', e => errors.push(e.message));
       await watchGpuPage(page);
-      await load(page, srv.url, 'high');
+      await load(page, srv.url, touch ? 'low' : 'medium');
       const gpuEvents = await waitForGpuPage(page);
       const renderer = await page.evaluate(() => {
         const gl = window.__SHIPIT_TUNE__.renderer.getContext();
@@ -102,13 +102,33 @@ try {
       await open(page, touch);
       await checkLayout(page);
       const start = page.getByRole('button', { name: 'Start', exact: true });
-      if (touch) await start.tap(); else await start.click();
-      await page.locator('.km-pad.km-lit').waitFor();
+      const cdp = await page.context().newCDPSession(page);
+      // Vor dem Tap beobachten; Playwrights Screenshot wartet sonst auf weitere Frames
+      // und kann in der kurzen 450-ms-Leuchtphase zu spät aufnehmen.
+      await page.evaluate(() => {
+        const board = document.querySelector('.km-board');
+        window.__simonLit = new Promise((resolve, reject) => {
+          const observer = new MutationObserver(() => {
+            const lit = board.querySelector('.km-lit');
+            if (!lit) return;
+            observer.disconnect();
+            clearTimeout(deadline);
+            requestAnimationFrame(() => resolve(Number(lit.dataset.candle)));
+          });
+          const deadline = setTimeout(() => { observer.disconnect(); reject(Error('Kein Kerzenimpuls')); }, 8000);
+          observer.observe(board, { subtree: true, attributes: true, attributeFilter: ['class'] });
+        });
+      });
+      const [, candle] = await Promise.all([
+        touch ? start.tap() : start.click(),
+        page.evaluate(() => window.__simonLit),
+      ]);
       const path = `${out}/${name}-kerze-leuchtet.png`;
-      await page.screenshot({ path });
+      const { data } = await cdp.send('Page.captureScreenshot', { format: 'png' });
+      writeFileSync(path, Buffer.from(data, 'base64'));
       const relevant = errors.filter(e => !gpuEvents.some(event => event.kind === 'restored') || !/VALIDATE_STATUS/.test(e));
       assert.deepEqual(relevant, []);
-      console.log(JSON.stringify({ gpu: renderer, viewport, gpuEvents: gpuEvents.map(e => e.kind), path, errors: relevant }));
+      console.log(JSON.stringify({ gpu: renderer, viewport, candle, gpuEvents: gpuEvents.map(e => e.kind), path, errors: relevant }));
       await page.close();
     }
   } else {
@@ -156,7 +176,9 @@ try {
     const flashedIndices = [...new Set(spy.flashes.map(([index]) => index))].sort();
     assert.deepEqual(flashedIndices, [0, 1, 2, 3]);
     assert.deepEqual(spy.wins, [{ score: 3 }]);
-    assert.equal(new Set(spy.tones.filter(([name]) => name === 'chime').map(([, pitch]) => pitch)).size, 4);
+    const notesHz = [...new Set(spy.tones.filter(([name]) => name === 'chime').map(([, pitch]) => pitch))]
+      .sort((a, b) => a - b).map(pitch => Math.round(pitch * 1640));
+    assert.deepEqual(notesHz, [1047, 1319, 1568, 2093]);
     assert.equal(spy.tones.filter(([name]) => name === 'bell').length, 3);
     assert(spy.tones.some(([name, pitch]) => name === 'pop' && pitch < 1));
     assert.deepEqual(await page.evaluate(() => window.__R2__.progress.best('simon')), { score: 3 });
@@ -200,6 +222,6 @@ try {
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ ok: true, touch: '390×844', tap: xy, rounds: rounds.map(r => r.length),
       result: 3, highscore: persisted.score, flashSpy: { indices: flashedIndices, calls: spy.flashes.length, durationMs: 450, synchronized: true },
-      wins: spy.wins.length, star, nochmal: true, debugScore: 5, layout, errors }));
+      chimeHz: notesHz, wins: spy.wins.length, star, nochmal: true, debugScore: 5, layout, errors }));
   }
 } finally { await browser?.close(); srv.stop(); }
