@@ -404,3 +404,39 @@ TZ=Europe/Berlin date '+%Y-%m-%d %H:%M:%S %Z'
 - **Prompt/Auftrag:** Lead-Briefing 044
 - **Ergebnis:** Spielstand in media/README.md auf 94e8751 aktualisiert, keine Änderungen an Spielcode oder geschützten Doku-Dateien.
 - **Belege:** media/README.md:3; git diff 94e8751..HEAD.
+
+### 033 · 2026-12-07 18:24 CET · 044 – GPT-5-Einzelprüfung der Stube und Abgabestatus
+- **Agent/Rolle:** schneekugel-engine / Engine
+- **Modell/Tool:** analyze_image / openai/gpt-5
+- **Prompt/Auftrag:** Was zeigt dieses Bild? Gibt es Darstellungsfehler?
+- **Ergebnis:** Genau ein Aufruf je Bild. Beide Antworten beschreiben die Szene als gemütlich; keine groben Darstellungsfehler gemeldet, aber kleinere sichtbare Auffälligkeiten. Kein vollständiger visueller Kaltstart-Nachweis für S5.
+- **Belege:** GPU-Dateien media/02-stube.png und media/h2-stube.png; Antworten unten wörtlich. K2: Post-Text vorhanden (media/POST.md), öffentlicher Pages-Link per HEAD geprüft: HTTP 404. Testseite auf Port 18104 weiterhin HTTP 200, ihr dist unverändert.
+
+#### `media/02-stube.png` – Antwort wörtlich
+
+```text
+- Das Bild zeigt eine gemütliche, stilisierte Weihnachtsstube: ein geschmückter Tannenbaum mit Kerzen und Kugeln, Geschenke auf einem Teppich, eine schlafende Katze, Kamin mit Feuer und drei Strümpfen, Fenster mit Lichterkette und verschneiter Landschaft/Mond draußen, Lesesessel mit Decke, Beistelltisch mit Tasse und Plätzchen, Bücherregal, Kranz und Bilder.
+
+- Offensichtliche Darstellungsfehler sehe ich nicht. Kleinere Unstimmigkeiten/typische Render‑Eigenheiten:
+  - Kaum/keine Spiegelungen im Fenster (z. B. keine Reflexion der Lichter oder des Feuers).
+  - Licht und Schatten nicht ganz konsistent: Baumkerzen und Kamin erzeugen sehr weiche bzw. teilweise fehlende Schlagschatten; gleichzeitig ist es draußen Mondnacht, aber sehr hell.
+  - Kontakt‑Schatten sind schwach, wodurch einzelne Objekte minimal „schwebend“ wirken (z. B. Geschenke auf dem Teppich, Stiefel auf dem Sims).
+  - Flammen von Kamin und Kerzen wirken dupliziert/stilisiert.
+  - Lichterkette am Fenster hat kein sichtbares Kabel.
+
+Insgesamt wirkt die Szene stimmig; die Punkte oben sind eher Stil/Beleuchtung als harte Fehler.
+```
+
+#### `media/h2-stube.png` – Antwort wörtlich
+
+```text
+Es ist eine gemütliche Weihnachtsszene in einem Wohnzimmer:
+- Geschmückter Tannenbaum mit Stern, Kugeln und Kerzen
+- Mehrere verpackte Geschenke darunter
+- Schlafende Katze auf dem Teppich
+- Sessel, Bücherregal, kleines Beistelltischchen
+- Fenster mit Lichterkette; draußen winterliche Landschaft mit Mond; Weihnachtsstrumpf auf der Fensterbank
+- Kleiner Plattenspieler/Radio auf einem Ständer
+
+Darstellungsfehler: keine groben. Allenfalls Kleinigkeiten wie leichtes Aliasing an der Lichterkette, einzelne Kerzen/Schmuck, die minimal „schweben“ bzw. Äste schneiden, die Katze, die etwas in den Teppich einsinkt, und es fehlt ein klar erkennbarer Baumständer.
+```
