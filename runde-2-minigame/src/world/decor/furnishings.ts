@@ -15,20 +15,23 @@ export function chair(wood: Batch, cloth: Batch) {
       wood.add(new T.CylinderGeometry(.036, .020, .20, 10), pose(sign * .228, .103, z, 0, sign * .12), 0x845d41, at);
     }
   }
-  // Eine durchgehende Bahn läuft über die Lehnenkante auf Sitz und Vorderseite.
-  const drape = new T.PlaneGeometry(1, 1, 30, 50);
+  // Bahn über die Polsteraußenkante führen. Die Mindestabstände sind größer
+  // als die Faltenamplitude, damit die Bahn an Lehne und Sitz nicht eintaucht.
+  const drape = new T.PlaneGeometry(1, 1, 36, 56);
   const path = new T.CatmullRomCurve3([
-    new T.Vector3(0, .91, -.411), new T.Vector3(0, 1.106, -.356),
-    new T.Vector3(0, 1.119, -.235), new T.Vector3(0, .965, -.14),
-    new T.Vector3(0, .670, -.103), new T.Vector3(0, .533, .005),
-    new T.Vector3(0, .533, .194), new T.Vector3(0, .484, .334),
-    new T.Vector3(0, .345, .362),
+    new T.Vector3(0, .94, -.422), new T.Vector3(0, 1.10, -.409),
+    new T.Vector3(0, 1.134, -.329), new T.Vector3(0, 1.123, -.253),
+    new T.Vector3(0, 1.012, -.18), new T.Vector3(0, .870, -.126),
+    new T.Vector3(0, .701, -.104), new T.Vector3(0, .580, -.069),
+    new T.Vector3(0, .535, .032), new T.Vector3(0, .519, .186),
+    new T.Vector3(0, .509, .293), new T.Vector3(0, .460, .352),
+    new T.Vector3(0, .344, .363),
   ], false, 'centripetal');
   const p = drape.getAttribute('position'), uv = drape.getAttribute('uv');
   for (let i = 0; i < p.count; i++) {
     const u = uv.getX(i), v = uv.getY(i), curve = path.getPoint(v);
-    const fold = .012 * Math.sin(u * 30 + v * 3) + .006 * Math.sin(u * 51 - v * 8);
-    p.setXYZ(i, -.127 + (u - .5) * (.305 + .04 * Math.sin(v * Math.PI)) + .039 * Math.sin(v * 6),
+    const fold = .007 * Math.sin(u * 30 + v * 3) + .004 * Math.sin(u * 51 - v * 8);
+    p.setXYZ(i, -.065 + (u - .5) * (.294 + .016 * Math.sin(v * Math.PI)) + .026 * Math.sin(v * 6),
       curve.y + fold * Math.sin(v * Math.PI) + .016 * Math.sin(u * 13) * v ** 8, curve.z + fold);
   }
   drape.computeVertexNormals();
@@ -79,16 +82,21 @@ export function shelf(root: T.Group, wood: Batch) {
 }
 
 export function picture(root: T.Group, wood: Batch) {
-  const at = pose(-2.59, 1.89, -2.455, .05, -.018);
+  framedPrint(root, wood, pose(-2.59, 1.91, -2.453, .035, -.018), .61, .38, false);
+  framedPrint(root, wood, pose(-2.952, 1.99, -1.075, Math.PI / 2, .034), .49, .365, true);
+}
+
+function framedPrint(root: T.Group, wood: Batch, at: T.Object3D, w: number, h: number, cottage: boolean) {
+  const rail = .025, tint = cottage ? 0xb0865c : 0x9e774f;
   for (const sign of [-1, 1]) {
-    wood.add(new T.BoxGeometry(.61, .032, .034), pose(0, sign * .176, 0), 0x9e774f, at);
-    wood.add(new T.BoxGeometry(.032, .322, .034), pose(sign * .289, 0, 0), 0x9e774f, at);
+    wood.add(new T.BoxGeometry(w, rail, .030), pose(0, sign * (h - rail) / 2, 0), tint, at);
+    wood.add(new T.BoxGeometry(rail, h - 2 * rail, .030), pose(sign * (w - rail) / 2, 0, 0), tint, at);
   }
   const canvas = document.createElement('canvas'); canvas.width = 512; canvas.height = 300;
   const c = canvas.getContext('2d')!;
   c.fillStyle = '#c9baa1'; c.fillRect(0, 0, 512, 300);
   c.save(); c.beginPath(); c.rect(23, 21, 466, 258); c.clip();
-  const sky = c.createLinearGradient(0, 21, 0, 260); sky.addColorStop(0, '#506a79'); sky.addColorStop(1, '#c6b0a1');
+  const sky = c.createLinearGradient(0, 21, 0, 260); sky.addColorStop(0, cottage ? '#8b6555' : '#506a79'); sky.addColorStop(1, cottage ? '#deb797' : '#c6b0a1');
   c.fillStyle = sky; c.fillRect(0, 0, 512, 300);
   c.fillStyle = '#e1d3b3'; c.beginPath(); c.arc(340, 74, 16, 0, Math.PI * 2); c.fill();
   for (let layer = 0; layer < 4; layer++) {
@@ -104,8 +112,15 @@ export function picture(root: T.Group, wood: Batch) {
       c.beginPath(); c.moveTo(x + j * .4, y - h + j * h * .13); c.lineTo(x - (j + 1) * h * .057, y - h + (j + 3) * h * .13); c.lineTo(x + (j + 1) * h * .063, y - h + (j + 3) * h * .123); c.fill();
     }
   }
+  if (cottage) {
+    c.fillStyle = '#d8c2a9'; c.fillRect(220, 199, 101, 57);
+    c.fillStyle = '#5c4d4a'; c.beginPath(); c.moveTo(207, 204); c.lineTo(267, 159); c.lineTo(335, 204); c.fill();
+    c.fillStyle = '#e9d8bd'; c.beginPath(); c.moveTo(211, 199); c.lineTo(267, 155); c.lineTo(329, 198); c.lineTo(305, 189); c.lineTo(268, 166); c.fill();
+    c.fillStyle = '#805343'; c.fillRect(262, 224, 18, 32);
+    c.fillStyle = '#9b6b4a'; c.fillRect(233, 217, 14, 14); c.fillRect(295, 217, 14, 14);
+  }
   c.restore();
   const map = new T.CanvasTexture(canvas); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 4;
-  const art = new T.Mesh(new T.PlaneGeometry(.565, .326), new T.MeshStandardMaterial({ map, roughness: 1 }));
-  art.position.z = .012; at.add(art); root.add(at);
+  const art = new T.Mesh(new T.PlaneGeometry(w - 2 * rail + .004, h - 2 * rail + .004), new T.MeshStandardMaterial({ map, roughness: .88, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: .28 }));
+  art.position.z = .013; at.add(art); root.add(at);
 }
