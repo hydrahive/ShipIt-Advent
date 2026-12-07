@@ -112,3 +112,10 @@ GPT-5 `tablet-start.png` wörtlich:
 - **Prompt/Auftrag:** prompts/032-fx-pages.md
 - **Ergebnis:** Markdown-Snapshot mit Befehlen. Lead-Log unterscheidet nummerierte Einträge und Zusatzabschnitte; Commit-Anteil zählt beide Trailer pro Commit.
 - **Belege:** scripts/r2-zahlen.sh; AI_PROCESS.md liegt bei der Abgaberolle.
+
+### 013 · 2026-12-07 15:44 CET · Automatischen Favicon-404 verhindern
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/032-fx-pages.md
+- **Ergebnis:** Die Übersicht verwendet wie Runde 2 ein leeres Data-URI-Favicon. HTTP-Fehler werden zusätzlich serverseitig beobachtet.
+- **Belege:** .github/pages-index.html; tests/pages-base.mjs

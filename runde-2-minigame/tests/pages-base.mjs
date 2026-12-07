@@ -27,7 +27,12 @@ const contentTypes = {
   '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg',
 };
+// Chromium reicht automatische Favicon-Anfragen nicht immer an Playwright weiter.
+const badResponses = new Set();
 const server = createServer(async (req, res) => {
+  res.on('finish', () => {
+    if (res.statusCode >= 400) badResponses.add(`${res.statusCode} ${req.url}`);
+  });
   try {
     const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     if (!path.startsWith(prefix)) { res.writeHead(404).end(); return; }
@@ -52,12 +57,12 @@ try {
   browser = await launch({ gpu });
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   page.setDefaultTimeout(30_000);
-  const consoleErrors = [], pageErrors = [], badResponses = [], failedRequests = [];
+  const consoleErrors = [], pageErrors = [], failedRequests = [];
   page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
   page.on('pageerror', error => pageErrors.push(error.message));
   page.on('requestfailed', request => failedRequests.push(`${request.failure()?.errorText} ${request.url()}`));
   page.on('response', response => {
-    if (response.status() >= 400) badResponses.push(`${response.status()} ${response.url()}`);
+    if (response.status() >= 400) badResponses.add(`${response.status()} ${new URL(response.url()).pathname}`);
   });
   if (gpu) await watchGpuPage(page);
   await page.goto(origin + prefix);
@@ -111,13 +116,13 @@ try {
     await page.screenshot({ path: image });
     console.log(`GPU: ${rendererName} · ${image}`);
   }
-  assert.deepEqual(badResponses, [], 'HTTP-Status ≥ 400');
+  assert.deepEqual([...badResponses], [], 'HTTP-Status ≥ 400');
   assert.deepEqual(failedRequests, [], 'Fehlgeschlagene Anfragen');
   assert.deepEqual(pageErrors, [], 'Unbehandelte Seitenfehler');
-  if (!gpu) assert.deepEqual(consoleErrors, [], 'Konsolenfehler');
+  assert.deepEqual(consoleErrors, [], 'Konsolenfehler');
   console.log(`Pages: ${roundPath} · ${calls} Draw Calls`);
   console.log(`.pz-tile: ${new URL(pictureUrl).pathname} · HTTP ${picture.status()} ${mime} · dekodiert (${width} px)`);
-  console.log(`${consoleErrors.length} Konsolenfehler, ${pageErrors.length} Seitenfehler, ${badResponses.length} HTTP-Fehler (≥ 400), ${failedRequests.length} fehlgeschlagene Anfragen.`);
+  console.log(`${consoleErrors.length} Konsolenfehler, ${pageErrors.length} Seitenfehler, ${badResponses.size} HTTP-Fehler (≥ 400), ${failedRequests.length} fehlgeschlagene Anfragen.`);
 } finally {
   try { await browser?.close(); } finally { await new Promise(resolve => server.close(resolve)); }
 }
