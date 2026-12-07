@@ -1,28 +1,74 @@
-// World (Besitz: r2/world). Graybox-Platzhalter vom Lead – wird durch die echte Stube ersetzt.
-// Vertrag: createWorld(ctx) → World mit genau den 5 PresentHandles aus config/layout PRESENTS.
+// World: Stube, Fenster und Päckchen; Baum und Kerzen bleiben über TreeHandle angebunden.
 import * as THREE from 'three';
-import { PRESENTS, ROOM, TREE, WINDOW } from '../config/layout';
-import type { Ctx, GameId, World } from '../core/types';
+import { PRESENTS, ROOM, WINDOW } from '../config/layout';
+import type { Ctx, World } from '../core/types';
+import { senderTag } from './art/gift-print';
+import { createFireplace } from './fireplace';
+import { batchDetails, box, surface, timber } from './materials';
 import { createPresent } from './presents';
 import { createTree } from './tree';
+import { createWindow } from './window';
 
 export function createWorld(ctx: Ctx): World {
   const { scene } = ctx;
-  scene.background = new THREE.Color(0x120b08);
-  scene.add(new THREE.HemisphereLight(0x8899bb, 0x3a2414, 0.35));
-  const warm = new THREE.PointLight(0xffb066, 18, 8, 2);
-  warm.position.set(TREE.position[0] + 0.3, 1.4, TREE.position[2] + 0.5);
-  warm.castShadow = true;
-  scene.add(warm);
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0x6b4a36, roughness: 0.9 });
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.width, ROOM.depth), new THREE.MeshStandardMaterial({ color: 0x4a2e1c, roughness: 0.7 }));
-  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-  const back = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.width, ROOM.height), wallMat);
-  back.position.set(0, ROOM.height / 2, -ROOM.depth / 2); scene.add(back);
-  const win = new THREE.Mesh(new THREE.PlaneGeometry(WINDOW.width, WINDOW.height), new THREE.MeshBasicMaterial({ color: 0x1b2b4a }));
-  win.position.set(WINDOW.center[0], WINDOW.center[1], WINDOW.center[2] + 0.01); scene.add(win);
+  const room = new THREE.Group(); room.name = 'stube'; scene.add(room);
+  scene.background = new THREE.Color(0x140e0b);
+  room.add(new THREE.HemisphereLight(0xbbc5e1, 0xa07659, 1.04));
+  // Breites, warmes Raumlicht und begrenzte Schattenfrustum nur um Baum/Teppich.
+  const key = new THREE.DirectionalLight(0xffc28e, 2.45);
+  key.position.set(-2.2, 3.08, 1.45);
+  key.target.position.set(-.86, .28, -1.08);
+  key.castShadow = true;
+  Object.assign(key.shadow.camera, { left: -2.4, right: 2.4, top: 2.25, bottom: -2.25, near: .2, far: 7.5 });
+  key.shadow.camera.updateProjectionMatrix();
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.normalBias = .018;
+  key.shadow.bias = -.00023;
+  room.add(key, key.target);
+
+  const floorMat = new THREE.MeshStandardMaterial({
+    map: surface('eiche', true, 4, 2.5), bumpMap: surface('eiche-relief', false, 4, 2.5),
+    bumpScale: .018, roughness: .66,
+  });
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.width, ROOM.depth), floorMat);
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; room.add(floor);
+  const rug = new THREE.Mesh(new THREE.PlaneGeometry(2.78, 1.59), new THREE.MeshStandardMaterial({ map: surface('wollteppich'), roughness: 1 }));
+  rug.rotation.x = -Math.PI / 2; rug.position.set(-1.04, .003, -.92); rug.receiveShadow = true; room.add(rug);
+
+  const plaster = new THREE.MeshStandardMaterial({
+    map: surface('kalkputz', true, 1.8, 1.5), bumpMap: surface('kalkputz-relief', false, 2.2, 2.2),
+    bumpScale: .025, roughness: .94,
+  });
+  const panel = timber(0x89664e, 2);
+  const rail = timber(0xb28564, 2);
+  const [wx, wy, wz] = WINDOW.center;
+  const l = wx - WINDOW.width / 2, r = wx + WINDOW.width / 2;
+  const low = wy - WINDOW.height / 2, top = wy + WINDOW.height / 2;
+  const half = ROOM.width / 2;
+  const wallZ = wz - .065;
+  box(room, plaster, l + half, ROOM.height, .13, (l - half) / 2, ROOM.height / 2, wallZ);
+  box(room, plaster, half - r, ROOM.height, .13, (half + r) / 2, ROOM.height / 2, wallZ);
+  box(room, plaster, WINDOW.width, low, .13, wx, low / 2, wallZ);
+  box(room, plaster, WINDOW.width, ROOM.height - top, .13, wx, (ROOM.height + top) / 2, wallZ);
+  for (const sign of [-1, 1]) {
+    const x = sign * (half + .04);
+    box(room, plaster, .08, ROOM.height, ROOM.depth, x, ROOM.height / 2, 0);
+    box(room, panel, .03, .57, ROOM.depth, sign * half, .285, 0);
+    box(room, rail, .045, .045, ROOM.depth, sign * (half - .009), .575, 0);
+    box(room, rail, .043, .092, ROOM.depth, sign * (half - .012), .046, 0);
+  }
+  box(room, panel, ROOM.width, .57, .025, 0, .285, wz + .011);
+  box(room, rail, ROOM.width, .045, .060, 0, .575, wz + .021);
+  box(room, rail, ROOM.width, .092, .058, 0, .046, wz + .026);
+  box(room, rail, ROOM.width, .085, .13, 0, ROOM.height - .048, wz + .065);
+  box(room, plaster, ROOM.width, .085, ROOM.depth, 0, ROOM.height + .038, 0);
+
+  batchDetails(room, [panel, rail]);
+  const tickWindow = createWindow(room, ctx);
+  const tickFire = createFireplace(room);
   const tree = createTree(ctx); scene.add(tree.root);
-  const presents = PRESENTS.map(p => createPresent(p.id as GameId, p));
+  const tag = senderTag();
+  const presents = PRESENTS.map(p => createPresent(p.id, p, tag));
   for (const p of presents) scene.add(p.root);
-  return { presents, update(dt, t) { tree.update(dt, t); } };
+  return { presents, update(dt, t) { tree.update(dt, t); tickFire(t); tickWindow(t); } };
 }
