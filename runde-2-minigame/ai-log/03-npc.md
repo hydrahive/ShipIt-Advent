@@ -22,3 +22,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** Wer fliegt hier am Fenster vorbei?
 - **Ergebnis:** Desktop: „Der Weihnachtsmann – in seinem Schlitten, gezogen von Rentieren.“ Handy: „Der Weihnachtsmann – mit Schlitten und Rentieren.“ Ausschnitte: „Der Weihnachtsmann – im Schlitten mit Rentieren.“ / „Der Weihnachtsmann (Santa Claus) im Schlitten.“
 - **Belege:** _work/qa/npc-schlitten/desktop-flug-{1,2,3}.png (1280×720) und handy-flug-{1,2,3}.png (390×844), dazu Winken und probe.mjs. Draw Calls (Ruhe / autonom / mit Winken): 162/174/175 Desktop, 95/109/108 Handy. 7,00/7,02 s Flug; 0,058/0,038 s bis zum Start nach echtem Tap, room:tap id window, Winkarm >1 rad, keine Browserfehler. intervall.log: 6,011 s Erststart, 38,699 s Startabstand, Touch-Puls 8,011 s. Kachel-Maximum Start/Flug (32×32): 99,07/255 Desktop und 49,19/255 Handy, beide im Fenster. typecheck/build/e2e/puzzle grün.
+
+### 004 · 2026-12-07 13:10 CET · Prozedurales Katzenmodell
+- **Agent/Rolle:** schneekugel-npc / NPC
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/016-npc-katze.md
+- **Ergebnis:** CC0-Kataloge vorab recherchiert; kein externes Asset. Eigenes getigertes Fell per Vertex-Farben, Kopf mit zwei Augenposen, dehnbarer Schwanz und billiger Kontaktschatten.
+- **Belege:** src/life/cat-model.ts
