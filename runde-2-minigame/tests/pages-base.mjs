@@ -66,7 +66,7 @@ try {
   await page.waitForURL(roundUrl);
   await page.waitForFunction(() => window.__SHIPIT_TUNE__?.renderer.info.render.calls > 0);
   if (gpu) await waitForGpuPage(page);
-  await page.getByRole('button', { name: /Tippen zum Starten/ }).click();
+  // Unter Playwright wird die Titelkarte standardmäßig übersprungen (navigator.webdriver).
   await page.waitForFunction(() => window.__R2__?.ctx.state.current === 'room');
   const { calls, rendererName } = await page.evaluate(() => {
     const { renderer } = window.__SHIPIT_TUNE__;
@@ -79,9 +79,16 @@ try {
     assert(calls < 200, `Desktop-Draw-Calls: ${calls}`);
     assert(rendererName && !/SwiftShader|llvmpipe|lavapipe|software/i.test(rendererName), `Keine Hardware-GPU: ${rendererName}`);
   }
+  const { x, y } = await page.evaluate(() => {
+    const { world, ctx } = window.__R2__;
+    const point = world.presents.find(present => present.id === 'puzzle').root.getWorldPosition(ctx.camera.position.clone());
+    point.y += 0.10;
+    point.project(ctx.camera);
+    return { x: (point.x + 1) / 2 * innerWidth, y: (1 - point.y) / 2 * innerHeight };
+  });
   const [picture] = await Promise.all([
     page.waitForResponse(response => response.url() === pictureUrl && response.request().resourceType() === 'image'),
-    page.evaluate(() => window.__R2__.open('puzzle')),
+    page.mouse.click(x, y),
   ]);
   await page.locator('.pz-board:not(.pz-loading) .pz-tile').first().waitFor();
   await page.waitForFunction(url => document.querySelector('.pz-tile') &&
