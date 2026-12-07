@@ -12,10 +12,10 @@ export function catModel() {
   const material = new T.MeshPhysicalMaterial({ vertexColors: true, roughness: .98,
     sheen: .74, sheenColor: new T.Color(0xbf8a58), sheenRoughness: .82,
     emissive: 0xffb069, emissiveIntensity: 0 });
-  const fur = material.clone();
+  const eyes = material.clone();
   // Acht Außenlagen, in einem Draw Call je beweglicher Partie. Identische
   // Rauschzellen bilden Faserwurzeln; höhere Shells lassen nur deren Spitzen stehen.
-  fur.onBeforeCompile = shader => {
+  material.onBeforeCompile = shader => {
     shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>
       attribute float shellDepth;
       attribute float coat;
@@ -34,27 +34,23 @@ export function catModel() {
       }`).replace('#include <color_fragment>', `#include <color_fragment>
       vec3 cell = floor(furRoot * vec3(525., 324., 525.));
       float strand = furHash(cell);
-      if (furLayer.y < .01 || strand < .28 + .67 * furLayer.x) discard;
-      diffuseColor.rgb *= mix(.64, 1.24, furLayer.x) * (.8 + .4 * furHash(cell + 17.));`);
+      if (furLayer.x > 0. && (furLayer.y < .01 || strand < .28 + .67 * furLayer.x)) discard;
+      diffuseColor.rgb *= mix(1., mix(.68, 1.21, furLayer.x) * (.76 + .48 * furHash(cell + 17.)), furLayer.y);`);
   };
-  function shells(base: T.Mesh<T.BufferGeometry>) {
+  function shells(base: T.BufferGeometry) {
     const layers = new T.InstancedBufferGeometry();
-    layers.index = base.geometry.index;
-    for (const [key, attr] of Object.entries(base.geometry.attributes)) layers.setAttribute(key, attr);
-    layers.setAttribute('shellDepth', new T.InstancedBufferAttribute(Float32Array.from({ length: 8 }, (_, i) => (i + 1) / 8), 1));
-    layers.instanceCount = 8;
-    const skin = new T.Mesh(layers, fur);
-    skin.name = `${base.name}-shells`;
-    skin.frustumCulled = false;
-    skin.raycast = () => {};
-    base.add(skin);
+    layers.index = base.index;
+    for (const [key, attr] of Object.entries(base.attributes)) layers.setAttribute(key, attr);
+    layers.setAttribute('shellDepth', new T.InstancedBufferAttribute(Float32Array.from({ length: 9 }, (_, i) => i / 8), 1));
+    layers.instanceCount = 9;
+    return layers;
   }
   function batch(parent: T.Object3D, name: string, draw: (p: ReturnType<typeof parts>) => void) {
     const p = parts(); draw(p);
     const g = mergeGeometries(p.geometries);
     for (const piece of p.geometries) piece.dispose();
-    const m = new T.Mesh(g, material); m.name = name; parent.add(m);
-    if (!name.includes('augen')) shells(m);
+    const face = name.includes('augen');
+    const m = new T.Mesh(face ? g : shells(g), face ? eyes : material); m.name = name; parent.add(m);
     return m;
   }
   function parts() {
@@ -171,7 +167,7 @@ export function catModel() {
 
   curlTail(0, 0);
   tail.geometry.setAttribute('coat', new T.Float32BufferAttribute(new Float32Array(tubePos.count).fill(.82), 1));
-  shells(tail);
+  tail.geometry = shells(tail.geometry);
 
   // Weicher Kontakt zum Teppich, ohne zusätzlichen Schattenpass.
   const shadow = new T.Mesh(new T.PlaneGeometry(.76,.58), new T.ShaderMaterial({
