@@ -146,3 +146,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/024-gameplay-polish.md
 - **Ergebnis:** G1 geprüft: vier vorhandene generierte Motive rotieren, 200/200 lösbare Mischungen, echter 360×640-Touchpfad und Stern nach Reload, null Konsolenfehler. Build und E2E grün (1636 ms). GPU 390×844: Lösung bei ca. 7/807/2007 ms, Ergebnis bei 2472 ms; 360×640 und 1280×720 ohne Scrollen. GPT-5 bewertet die Niedlichkeit mit 9/10. Sternversuch 2: Desktop gesamt 3/3, Handy gesamt 2/3 (Versuch 1: 2/3 beziehungsweise 3/3); beide Ausschnitte 3/3. Robuste 3/3 in beiden Gesamtansichten nicht belegt. Desktop 171 bzw. 174 Draw Calls (0 bzw. 3 Sterne), Kaltstart/Rückkehr 32,6/34,5 Desktop und 6,7/20,0 Handy.
 - **Belege:** shipitgithub/_work/qa/r2-gameplay-polish/{build.log,puzzle.log,e2e.log,gpu-versuch-2.log,kaltstart.log,kachel-sterne.log,handy-loesung-*.png,desktop-sterne*.png,handy-sterne*.png}; Motivprompts in ai-log/assets.jsonl:9–14
+
+### 022 · 2026-12-07 15:24 CET · GPU-Medienaufnahme für Runde 2
+- **Agent/Rolle:** schneekugel-engine / Engine
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** ai-log/prompts/031-engine-media.md (main 3c9443a)
+- **Ergebnis:** Screenshot-Ablauf mit fünf aktiv bespielten Päckchen je Format; R1-Vorlagen media-capture/media-verify aus Quell-Commit bdcfbaa016ad575e2cdeceda0369dcb2207cddbe.
+- **Belege:** tests/tools/media-capture.mjs, R2-Spielstand 467e867.
