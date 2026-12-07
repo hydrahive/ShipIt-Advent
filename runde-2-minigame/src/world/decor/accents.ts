@@ -2,9 +2,9 @@ import * as T from 'three';
 import { Batch, pose } from './batches';
 
 export function wreath(root: T.Group, accents: Batch) {
-  const at = pose(-2.914, 1.68, -1.46, Math.PI / 2, -.09);
+  const at = pose(-2.914, 1.68, -1.65, Math.PI / 2, -.09);
   at.updateMatrix();
-  const center = .208;
+  const center = .185;
   accents.add(new T.TorusGeometry(center, .017, 6, 48), pose(0,0,0), 0x69543d, at);
   const shrub = new T.InstancedMesh(new T.ConeGeometry(1, 1, 4), new T.MeshStandardMaterial({ roughness: .88, flatShading: true }), 336);
   const axis = new T.Vector3(0, 1, 0), direction = new T.Vector3(), stem = new T.Object3D();
@@ -22,11 +22,6 @@ export function wreath(root: T.Group, accents: Batch) {
   }
   shrub.receiveShadow = true;
   root.add(shrub);
-  const ribbon = new T.CatmullRomCurve3([[-.055,.186,.033],[-.042,.243,.012],[.001,.31,-.015],[.051,.235,.01],[.047,.186,.04]]
-    .map(([x,y,z]) => new T.Vector3(x,y,z)));
-  const tie = new T.TubeGeometry(ribbon, 22, .013, 6).scale(1,1,.6);
-  accents.add(tie, pose(0,0,0), 0x7d3434, at);
-  accents.add(new T.SphereGeometry(.02, 10, 7).scale(.7,.44,.55), pose(0,.307,-.034), 0x775743, at);
   for (const a of [.55, 1.36, 2.92, 3.9, 5.41]) for (let j = 0; j < 3; j++) {
     const angle = a + j * .08, r = center + .018 * Math.sin(j * 4);
     accents.add(new T.SphereGeometry(.0105, 7, 5), pose(r * Math.cos(angle), r * Math.sin(angle), .035 + .004 * j), j === 1 ? 0x9c202a : 0x741d24, at);
@@ -62,7 +57,7 @@ export function stockings(cloth: Batch, fireplace: T.Object3D) {
 }
 
 export function snack(root: T.Group, wood: Batch, accents: Batch) {
-  const x = -2.399, z = -.259;
+  const x = -2.353, z = -.438;
   const at = pose(x, 0, z);
   wood.add(new T.CylinderGeometry(.224,.211,.044,32), pose(0,.468,0), 0xb08258, at);
   for (let i = 0; i < 3; i++) {
@@ -74,7 +69,7 @@ export function snack(root: T.Group, wood: Batch, accents: Batch) {
   const mugX = -.084, mugZ = -.052;
   const profile = [[0,0],[.045,0],[.052,.008],[.057,.091],[.056,.098],[.052,.100],[.048,.095],[.047,.015],[0,.015]];
   accents.add(new T.LatheGeometry(profile.map(([r,y]) => new T.Vector2(r, y)), 32), pose(mugX,.491,mugZ), 0x7a9a99,at);
-  accents.add(new T.TorusGeometry(.029,.006,8,24).scale(.83,1,1),pose(mugX-.048,.546,mugZ+.023,.67),0x7a9a99,at);
+  accents.add(new T.TorusGeometry(.029,.006,8,24).scale(.83,1,1),pose(mugX-.051,.545,mugZ,.38),0x7a9a99,at);
   accents.add(new T.CylinderGeometry(.048,.046,.006,28),pose(mugX,.575,mugZ),0x5c362a,at);
   const plateX = .075, plateZ = .024;
   const plate = [[0,0],[.086,0],[.118,.010],[.124,.016],[.122,.021],[.110,.019],[.080,.010],[0,.010]];
