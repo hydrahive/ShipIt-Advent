@@ -10,6 +10,7 @@ import { createProgress } from '../games/common/progress';
 import { createTransition } from '../transition';
 import { createWorld } from '../world';
 import { createLife } from '../life';
+import { mountUi } from '../ui';
 import { createEvents } from './events';
 import { createPicker } from './picker';
 import { createQuality } from './quality';
@@ -50,6 +51,7 @@ export function startApp(parent: HTMLElement) {
   const transition = createTransition(ctx, world);
   createLife(ctx, world);
   bindAudio(ctx);
+  mountUi(ctx);
   for (const present of world.presents) {
     present.setStar(progress.done(present.id));
     ctx.picker.register({

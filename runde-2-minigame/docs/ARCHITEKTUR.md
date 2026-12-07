@@ -44,7 +44,13 @@ Format `<ziel>[:<detail>]`. Audio (A2) wählt den Ton nach dem Teil vor dem Dopp
 | `fireplace` | World (`src/world/fireplace.ts`) | Scheit nachlegen, Funken, Licht kurz heller |
 | `boot` | World (`src/world/window.ts`) | Stiefel wackelt, Nuss/Mandarine hüpft |
 | `cat` / `cat:look` | NPC (`src/life/cat*`) | streckt sich, schnurrt / schaut zum Fenster |
+| `musicbox` | NPC (`src/life/music-box.ts`) | Spieluhr: Deckel auf, Figur dreht sich, Melodie (Polishing) |
+| `lights:<modus>` | NPC (`src/life/fairy-lights.ts`) | Lichterkette wechselt Modus warm/funkeln/lauf/aus (Polishing) |
+| `breath` | Realismus (`src/life/breath.ts`) | Wischen auf beschlagener Scheibe zeichnet, verblasst (Polishing) |
 Jedes Raumziel registriert sich selbst bei `ctx.picker` (priority 0, `enabled: () => ctx.state.current === 'room'`) mit `hover` (Glühen, L4).
+
+## UI über der Szene (`src/ui/index.ts mountUi(ctx)`, Polishing)
+Titelkarte „Nikolausabend“ beim Start (N4), Schlusskarte auf `finale:start`, Qualitätsregler (T4, `ctx.quality.set`). DOM-Overlays dürfen keine Tests blockieren: Titelkarte verschwindet beim ersten Tippen; `?titel=0` blendet sie für Tests aus.
 
 ## Kamera (`ctx.rig`)
 Fester Standpunkt `CAMERA_HOME`, Parallax ±0,18 m (Maus/Kippen). `focus(pose, ms)` blendet Parallax aus, `release(ms)` zurück.
