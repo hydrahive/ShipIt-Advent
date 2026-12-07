@@ -179,3 +179,10 @@ S1: GPU-Bewertungsbilder, beide Mediane 8; `src/world/index.ts:24–29,45–59,1
 1. „Realismus: 6“, „Stimmung: 9“ — „Glaubwürdige, aber klar stilisierte 3D-Szene; Materialien wirken glatt, Kanten zu perfekt und Schatten sehr weich.“
 2. „Realismus: 5“, „Stimmung: 9“ — „Die Szene wirkt klar als 3D‑Render: glatte Materialien, wenig feine Oberflächenstruktur und stilisierte Flammen am Kamin und an den Baumkerzen.“
 3. „Realismus: 6“, „Stimmung: 9“ — „Die Szene ist klar eine stilisierte 3D-Render: Materialien wie Holz, Geschenke und Tannennadeln sind zu glatt und gleichmäßig.“
+
+### 022 · 2026-12-07 17:07 CET · 033 · Abschlussprüfung des bewahrten Messstands
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Playwright Vulkan/SwiftShader; Sichtprüfung
+- **Prompt/Auftrag:** 033, S1/S5/T5
+- **Ergebnis:** Nicht übernehmen. Der Quellstand entspricht V1 (67f3922). S1: 6 statt 7; S5: Stimmung 9 und Kaltstart technisch grün, aber Sichtprüfung meldet leichtes Clipping an der Sesseldecke im Desktopbild; T5: 194/162 Calls im Neutraltest.
+- **Belege:** shipitgithub/_work/qa/r2-real/a/v1/: build.log, exits (kaltstart/e2e/puzzle/ausschnitt je 0), kaltstart.log (Kachel 26,9/42,4 Desktop und 7,3/20 Handy; errors: []), desktop-start.png und handy-start.png.
