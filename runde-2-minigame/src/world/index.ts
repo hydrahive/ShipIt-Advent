@@ -4,7 +4,7 @@ import { PRESENTS, ROOM, WINDOW } from '../config/layout';
 import type { Ctx, World } from '../core/types';
 import { senderTag } from './art/gift-print';
 import { createFireplace } from './fireplace';
-import { box, surface, timber } from './materials';
+import { batchDetails, box, surface, timber } from './materials';
 import { createPresent } from './presents';
 import { createTree } from './tree';
 import { createWindow } from './window';
@@ -63,6 +63,7 @@ export function createWorld(ctx: Ctx): World {
   box(room, rail, ROOM.width, .085, .13, 0, ROOM.height - .048, wz + .065);
   box(room, plaster, ROOM.width, .085, ROOM.depth, 0, ROOM.height + .038, 0);
 
+  batchDetails(room, [panel, rail]);
   const tickWindow = createWindow(room, ctx);
   const tickFire = createFireplace(room);
   const tree = createTree(ctx); scene.add(tree.root);

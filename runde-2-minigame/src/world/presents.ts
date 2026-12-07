@@ -8,8 +8,8 @@ type Block = [w: number, h: number, d: number, x: number, y: number, z: number];
 
 // Moderate Staffelung innerhalb der Layout-Toleranz, damit die hinteren Päckchen frei stehen.
 const placement: Record<GameId, [number, number, number]> = {
-  puzzle: [.12, .06, -.13], memory: [-.015, .125, .09], simon: [-.105, -.02, .10],
-  catch: [.149, -.13, -.09], boots: [-.149, -.145, .10],
+  puzzle: [-.065, .141, -.13], memory: [-.075, .125, .09], simon: [-.105, -.02, .10],
+  catch: [.149, -.13, -.09], boots: [.148, -.125, .10],
 };
 
 function blockGeometry([w, h, d, x, y, z]: Block) {
@@ -68,8 +68,9 @@ export function createPresent(id: GameId, spec: Spec, tagPrint = senderTag()): P
   root.position.set(spec.position[0] + dx, spec.position[1] + .005, spec.position[2] + dz);
   root.rotation.y = angle;
   const paper = new THREE.MeshStandardMaterial({
-    map: wrapping(id, spec.color), roughness: .66, emissive: new THREE.Color(spec.color), emissiveIntensity: 0,
+    map: wrapping(id, spec.color), roughness: .66, emissive: 0xffffff, emissiveIntensity: .27,
   });
+  paper.emissiveMap = paper.map;
   const satin = new THREE.MeshPhysicalMaterial({
     color: spec.ribbon, roughness: .38, metalness: .17, sheen: .65,
     sheenColor: new THREE.Color(spec.ribbon).lerp(new THREE.Color(0xffefd7), .32), sheenRoughness: .36,
@@ -161,7 +162,7 @@ export function createPresent(id: GameId, spec: Spec, tagPrint = senderTag()): P
     topCenter: () => lid.localToWorld(new THREE.Vector3(0, lidH, lidZ)),
     setGlow(v) {
       const glow = THREE.MathUtils.clamp(v, 0, 1);
-      paper.emissiveIntensity = .73 * glow;
+      paper.emissiveIntensity = .27 + 1.08 * glow;
       halo.visible = glow > 0;
       haloMat.uniforms.uGlow.value = glow;
     },

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { WINDOW } from '../config/layout';
 import type { Ctx } from '../core/types';
-import { box, surface, timber } from './materials';
+import { batchDetails, box, surface, timber } from './materials';
 
 function randomSource(seed: number) {
   return () => {
@@ -22,8 +22,8 @@ function landscape(parent: THREE.Object3D) {
       void main(){
         vec2 p=vUv;
         vec3 blue=mix(vec3(.23,.36,.53),vec3(.014,.042,.105),smoothstep(.26,.86,p.y));
-        vec2 m=(p-vec2(.397,.648))*vec2(1.19,1.);
-        float dist=length(m), radius=.026;
+        vec2 m=(p-vec2(.25,.367))*vec2(1.19,1.);
+        float dist=length(m), radius=.023;
         float halo=exp(-dist*20.);
         blue+=vec3(.21,.32,.54)*halo*.78;
         vec2 cell=p*vec2(102.,72.);
@@ -162,6 +162,7 @@ export function createWindow(parent: THREE.Object3D, ctx: Ctx) {
   box(root, bevel, w, .012, .023, 0, .205, .012);
   box(root, oak, w + .29, .064, .334, 0, -h / 2 - .019, .096, true);
   box(root, bevel, w + .32, .026, .348, 0, -h / 2 + .012, .095);
+  batchDetails(root, [oak, bevel]);
   nikolausBoot(root, -.41, -.33, 1.0);
   nikolausBoot(root, -.11, .38, .82);
 

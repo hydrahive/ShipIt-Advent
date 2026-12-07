@@ -93,8 +93,8 @@ export function createFireplace(parent: THREE.Object3D) {
         float b=tongue(vec2(p.x-.50,p.y*.86),.163,5.1,3.8);
         float c=tongue(vec2(p.x-.67,p.y*1.12),.125,7.2,.7);
         float shape=clamp(a+b+c,0.,1.);
-        vec3 hue=mix(vec3(2.2,.24,.025),vec3(3.2,1.45,.29),clamp(shape*(1.3-p.y),0.,1.));
-        gl_FragColor=vec4(hue,shape*.82);
+        vec3 hue=mix(vec3(1.59,.18,.017),vec3(2.35,.76,.14),clamp(shape*(1.3-p.y),0.,1.));
+        gl_FragColor=vec4(hue,shape*.66);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
@@ -107,8 +107,8 @@ export function createFireplace(parent: THREE.Object3D) {
   root.add(glow);
   return (t: number) => {
     flameMat.uniforms.uTime.value = t;
-    const flicker = .66 * Math.sin(t * 5.2) + .27 * Math.sin(t * 12.7) + .13 * Math.sin(t * 19.1);
-    glow.intensity = 4.0 + .56 * flicker;
+    const flicker = .53 * Math.sin(t * 5.2) + .27 * Math.sin(t * 12.7) + .13 * Math.sin(t * 19.1);
+    glow.intensity = 4.0 + .28 * flicker;
     emberMat.emissiveIntensity = .68 + .15 * flicker;
   };
 }
