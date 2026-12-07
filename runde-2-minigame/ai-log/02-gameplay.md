@@ -397,3 +397,10 @@ TZ=Europe/Berlin date '+%Y-%m-%d %H:%M:%S %Z'
 - **Prompt/Auftrag:** Lead-Briefing 044
 - **Ergebnis:** 17 neue Registerzeilen für 94e8751 angehängt. Credits-Skript kennt status=verworfen, aber keinen status=ersetzt; die 17 Altzeilen wurden nicht geändert. CREDITS.md bleibt unverändert.
 - **Belege:** ai-log/assets.jsonl: 17/17 neue Einträge auf Pfad, Bytezahl und SHA-256 gegen Medien geprüft.
+
+### 032 · 2026-12-07 18:23 CET · 044 – Spielstand der Medien dokumentiert
+- **Agent/Rolle:** schneekugel-engine / Engine
+- **Modell/Tool:** Git
+- **Prompt/Auftrag:** Lead-Briefing 044
+- **Ergebnis:** Spielstand in media/README.md auf 94e8751 aktualisiert, keine Änderungen an Spielcode oder geschützten Doku-Dateien.
+- **Belege:** media/README.md:3; git diff 94e8751..HEAD.
