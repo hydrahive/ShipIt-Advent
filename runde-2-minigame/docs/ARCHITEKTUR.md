@@ -30,6 +30,10 @@ Ein Tap ist eine Bewegung ≤ 12 px zwischen pointerdown und pointerup.
 Genau 5, IDs `puzzle, memory, simon, catch, boots`, Startpositionen in `config/layout.ts PRESENTS`.
 `lid` hat den Pivot an der Hinterkante (Rotation x < 0 öffnet), `bow` ist Kind von `lid`. `setGlow(0..1)`, `setStar(bool)`, `topCenter()`.
 
+## Finale (G7, SHOULD)
+`app.ts` sendet `finale:start` genau dann, wenn ein Sieg das letzte aktive Päckchen erledigt, nach dem Schließen (Zustand `room`). Test-Hook `__R2__.finale()`.
+Reaktionen: Baum leuchtet auf (Realismus, `tree-*.ts`), besonderer Schneefall + Nikolaus winkt (World/NPC), Finale-Musik (Audio, `finale` = Jingle Bells, Pierpont 1857).
+
 ## Raum-IDs (`room:tap`, M2)
 Format `<ziel>[:<detail>]`. Audio (A2) wählt den Ton nach dem Teil vor dem Doppelpunkt, die Leben-Rollen emittieren:
 | id | Besitz | Reaktion |

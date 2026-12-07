@@ -68,13 +68,23 @@ export function startApp(parent: HTMLElement) {
     events.emit('present:open', { id });
     await transition.open(present, def, {
       audio: ctx.audio,
-      win: result => { progress.record(id, result); present.setStar(true); events.emit('game:win', { id, result }); },
+      win: result => {
+        const before = allDone();
+        progress.record(id, result); present.setStar(true); events.emit('game:win', { id, result });
+        if (!before && allDone()) finalePending = true;   // G7: letztes Päckchen gerade erledigt
+      },
       best: () => progress.best(id),
       close: () => void closeGame(),
       candle: (index, ms) => world.candles[index]?.flash?.(ms),
     });
   }
-  async function closeGame() { await transition.close(); }
+  async function closeGame() {
+    await transition.close();
+    if (finalePending) { finalePending = false; events.emit('finale:start', {}); }
+  }
+  // G7 Finale: wenn alle aktiven Päckchen einen Stern haben, nach Rückkehr in den Raum (einmal je Erfüllung).
+  let finalePending = false;
+  function allDone() { return world.presents.every(p => !FEATURES[p.id] || progress.done(p.id)); }
 
   let audioReady: Promise<void> | undefined;
   function unlockAudio() { audioReady ??= ctx.audio.unlock().catch(() => { audioReady = undefined; }); }
@@ -104,6 +114,6 @@ export function startApp(parent: HTMLElement) {
   });
 
   // Test-/QA-Hooks (gpu-page.mjs erwartet __SHIPIT_TUNE__.renderer)
-  Object.assign(window, { __SHIPIT_TUNE__: { renderer, scene, camera }, __R2__: { ctx, world, open: openGame, close: closeGame, progress } });
+  Object.assign(window, { __SHIPIT_TUNE__: { renderer, scene, camera }, __R2__: { ctx, world, open: openGame, close: closeGame, progress, finale: () => events.emit('finale:start', {}) } });
   return ctx;
 }
