@@ -153,3 +153,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** ai-log/prompts/031-engine-media.md (main 3c9443a)
 - **Ergebnis:** Screenshot-Ablauf mit fünf aktiv bespielten Päckchen je Format; R1-Vorlagen media-capture/media-verify aus Quell-Commit bdcfbaa016ad575e2cdeceda0369dcb2207cddbe.
 - **Belege:** tests/tools/media-capture.mjs, R2-Spielstand 467e867.
+
+### 023 · 2026-12-07 15:32 CET · Trailer- und Prüfroutine
+- **Agent/Rolle:** schneekugel-engine / Engine
+- **Modell/Tool:** OpenAI GPT-5, Playwright, Web Audio, FFmpeg
+- **Prompt/Auftrag:** ai-log/prompts/031-engine-media.md
+- **Ergebnis:** Exklusive GPU-Echtzeitaufnahme mit festem Szenenablauf; originale Spielsynthese offline; technische Prüfung für Medien.
+- **Belege:** tests/tools/media-{capture,verify}.mjs, media/README.md; Browserlauf wartet auf Sperre.
