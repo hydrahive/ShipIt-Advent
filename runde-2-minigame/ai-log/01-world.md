@@ -43,3 +43,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/002-world-stube.md
 - **Ergebnis:** GPU-Probe zeigte nach WebGL-Kontextwiederherstellung transparente Pixel in allen Papier-Canvas-Quellen; CPU-Canvas per willReadFrequently, Flammenbewegung für Kleinbildvergleich etwas beruhigt.
 - **Belege:** GPU-Vorlauf world-probe.log: fünf RGBA [0,0,0,0] auf Desktop, fünf gesättigte Farben auf Handy.
+
+### 007 · 2026-12-07 12:09 CET · Build, GPU-Rundgang und offene Integrationspunkte
+- **Agent/Rolle:** schneekugel-world / 3D
+- **Modell/Tool:** OpenAI GPT / Playwright / Vulkan
+- **Prompt/Auftrag:** prompts/002-world-stube.md
+- **Ergebnis:** Branch-Build grün; Touch-E2E 537 ms, 46 Calls, Stern gesetzt, keine Fehler. Kaltstart RTX 5060 Ti: 119 Desktop / 46 Handy, 32er-Kachelmaximum 19,0 / 0,2. Zusatzprobe ohne Merge (main b92f5d4 plus World-Dateien): 117 / 45 Stube ohne Baum, 147 / 65 mit Baum direkt gerendert vor Post-FX; emissive Farben und alle fünf Anhänger nach Recovery vorhanden, Puzzle-Hover und Touch-Down aktiv. Integration mit Bloom im Kaltstart: letzte Pass-Zahl 1 ist nicht Szenenbudget; Desktop-Abweichung am bewegten Feuer 22,0 statt 20, Handy 1,2. Nur Puzzle aktiv (Register beim Lead); Hochkant sind Simon und Memory außerhalb des Ausschnitts, Boots teilweise abgeschnitten. Lead: responsiver Kameraausschnitt und restliche Spielregistrierung.
+- **Belege:** _work/qa/r2-world-stube/{branch,integration-final}/{desktop-start,handy-start}.png in shipitgithub; e2e.log, kaltstart.log, integration.log und world-probe.log dort
