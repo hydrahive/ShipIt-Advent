@@ -59,3 +59,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
   > Alle fünf Päckchen geschafft"
   >
   > Ja, der Weihnachtsbaum ist klar sichtbar – geschmückt, mit Geschenken darunter.
+
+### 008 · 2026-12-07 14:53 CET · T6-Gerätematrix als GPU-Test
+- **Agent/Rolle:** schneekugel-fx / UI-FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/027-fx-matrix.md
+- **Ergebnis:** Fünf frische Chromium-Kontexte mit echter Eingabe, HUD-/Päckchenprojektion, Kachel-Rückkehr, Framezählung und reproduzierbarer Markdown-Tabelle. Keine App-Änderung.
+- **Belege:** tests/t6-matrix.mjs; Lauf auf Code b429f6c folgt.
