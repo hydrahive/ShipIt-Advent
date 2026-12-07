@@ -1,5 +1,6 @@
 import type { Ctx } from '../core/types';
 import { mountSoundToggle } from '../ui/sound-toggle';
+import { gameTracks } from './files';
 import type { RoomSfxName } from './sfx';
 import { unit } from './synth';
 
@@ -16,7 +17,8 @@ export function bindAudio(ctx: Ctx): void {
   audio.music('livingroom');
   audio.ambience('fire', .52);
 
-  events.on('present:open', () => {
+  events.on('present:open', ({ id }) => {
+    audio.music(gameTracks[id]);
     audio.sfx('whoosh', { volume: .42 });
     // Schleife öffnet sich ab 265 ms (Transition). Dieselbe Frame-Zeit wie die Animation.
     let elapsed = 0;
@@ -29,7 +31,9 @@ export function bindAudio(ctx: Ctx): void {
     });
   });
   events.on('present:opened', () => audio.setLowpass(1));
+  events.on('present:close', () => audio.music('livingroom'));
   events.on('present:closed', () => audio.setLowpass(0));
+  events.on('finale:start', () => audio.music('finale'));
   events.on('game:win', () => audio.sfx('star', { volume: .78 }));
 
   events.on('room:tap', ({ id }) => {

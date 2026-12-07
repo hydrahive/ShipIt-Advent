@@ -36,3 +36,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/046-audio-soundtrack-lyria.md (alle 14 Prompts wörtlich, Zeiten aus date, behalten/verworfen markiert); Auftraggeber 18:12 (GESPRAECH N52)
 - **Ergebnis:** Stube/Titel stube.mp3 = „Es ist ein Ros entsprungen“ (trad. 16. Jh., Praetorius 1609) 70,9 s −18,4 LUFS 852009 B; Puzzle puzzle.mp3 = „Lasst uns froh und munter sein“ (trad. 1826) 64,6 s −18,4 LUFS 776150 B; Memory memory.mp3 = „O Tannenbaum“ (Anschütz 1824) 67,6 s −18,3 LUFS 811572 B; Simon simon.mp3 = „Stille Nacht“ (Gruber 1818) 66,3 s −18,4 LUFS 796212 B; Fangen fangen.mp3 = „Jingle Bells“ (Pierpont 1857) 58,5 s −18,4 LUFS 703111 B; Stiefel stiefel.mp3 = „Ihr Kinderlein, kommet“ (Schulz 1794) 61,5 s −18,4 LUFS 738847 B; Finale finale.mp3 = „O du fröhliche“ (1816/1829) 69,7 s −18,4 LUFS 836649 B. Summe 5.514.550 B (≤ 6 MB), MP3 96 kbps, TP ≤ −5,0 dBTP, 0 Clip-Samples. Verworfen: stube-b, puzzle-a, memory-a, simon-b, fangen-b („Morgen, Kinder“ Hering 1809), stiefel-b, finale-b – Auswahlregel vor dem Vergleich festgelegt (Naht-RMS, Roh-Clipping). Nutzungsbedingungen: Gemini API Additional Terms „Use of Generated Content“ – Google beansprucht kein Eigentum; SynthID-Wasserzeichen; Hörqualität nicht maschinell prüfbar → docs/HOERPROBE.md.
 - **Belege:** ai-log/prompts/046-roh/{kandidaten.txt,regel.txt,zeiten.txt,sha256.txt,loop.sh}; assets.jsonl (7 Einträge 18:28:54, sha256); Rohdateien _work/r2-soundtrack/roh/ (14, sha256 in 046-roh/sha256.txt)
+
+### 006 · 2026-12-07 18:32 CET · Soundtrack in die Szenen eingebaut
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** openai-codex/gpt-6.2-sol
+- **Prompt/Auftrag:** prompts/046-audio-soundtrack-lyria.md # Briefing 046b
+- **Ergebnis:** Freie MusicTrack-Aliase nutzen vorhandene Partituren ohne Änderung am Lead-Vertrag. Sequenzielles Laden ab Unlock, Synthese bis zur Dekodierung bzw. bei Fehler. 1,2 s ab Öffnungs-/Schließbeginn; Raum-Tiefpass synchron zur Panel-Sichtbarkeit; Simon auf 35 %, Finale läuft bis zum nächsten Spiel.
+- **Belege:** src/audio/{files,index,bind}.ts
