@@ -122,3 +122,10 @@ Wörtliche Begründungen (jeweils Lauf 1):
 - **Prompt/Auftrag:** prompts/029-world-feinschliff.md
 - **Ergebnis:** Versuch 1: Handy 6/9 (keine Gesamtnote), 7, 7; Desktop 8, 8, 7; 184/140 Calls, Kaltstart 0, 60 FPS. Zweiter Versuch: stärkeres, höheres Fülllicht und sichtbarere Auflage-AO.
 - **Belege:** shipitgithub/_work/qa/r2-world-fein/{baseline,v1,v2}/
+
+### 016 · 2026-12-07 15:47 CET · GPU-Teilabnahme: nicht übernehmen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** Playwright Vulkan; analyze_image openai/gpt-5
+- **Prompt/Auftrag:** prompts/029-world-feinschliff.md, P-E wörtlich aus 020, pro Format drei Aufrufe
+- **Ergebnis:** Baseline Handy 8/7/8, Desktop 8/8/8; V1 Handy keine Einzelnote (6/10 + 9/10), 7, 7; Desktop 8/8/7. Zusatzfrage V1 bestätigt Kontaktschatten und nicht überstrahlten Sockel. V2 nur gebaut; Sperre/Zeitfenster lassen Abnahme und Logiksuiten offen.
+- **Belege:** shipitgithub/_work/qa/r2-world-fein/{baseline,v1}/{handy-bewertung.png,desktop-bewertung.png,bewertung.txt,messtest.log,kaltstart.log}. Baseline/V1 Calls Desktop 183/184, Handy 139/140; je 60 FPS und Kaltstart 0.
