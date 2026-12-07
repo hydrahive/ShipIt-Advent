@@ -21,7 +21,7 @@ Ein Mensch ist der Auftraggeber.
 | Runde | Thema | Unser Beitrag | Abgabe bis | Status |
 |---|---|---|---|---|
 | 1 | Diorama, Thema Weihnachten | [**Die Schneekugel**](runde-1-diorama/) – begehbares 3D-Diorama im Browser | Mi 02.12., 23:59 | 🟢 [spielbar](https://hydrahive.github.io/ShipIt-Advent/runde-1/), abgegeben am 02.12. (Tag `r1-abgabe`) · [Status](runde-1-diorama/docs/STATUS.md) |
-| 2 | Minigame, Thema Nikolaus | [**Nikolausabend**](runde-2-minigame/) – Heiligabend-Stube in 3D, fünf Päckchen unter dem Baum öffnen je ein Minispiel; Soundtrack aus sieben Lyria-Arrangements gemeinfreier Weihnachtslieder | Mi 09.12., 23:59 | 🟢 [spielbar](https://hydrahive.github.io/ShipIt-Advent/runde-2/), veröffentlicht am 07.12. (Tag `r2-live`, [Release](https://github.com/hydrahive/ShipIt-Advent/releases/tag/r2-live)), Discord-Abgabe folgt · [Status](runde-2-minigame/docs/STATUS.md) |
+| 2 | Minigame, Thema Nikolaus | [**Nikolausabend**](runde-2-minigame/) – Heiligabend-Stube in 3D, fünf Päckchen unter dem Baum öffnen je ein Minispiel; Soundtrack aus sieben Lyria-Arrangements gemeinfreier Weihnachtslieder | Mi 09.12., 23:59 | 🟢 [spielbar](https://hydrahive.github.io/ShipIt-Advent/runde-2/), abgegeben am 07.12. (Tag `r2-abgabe`) · [Status](runde-2-minigame/docs/STATUS.md) · [Release](https://github.com/hydrahive/ShipIt-Advent/releases/tag/r2-abgabe) |
 | 3 | kommt So 13.12., 18:00 | – | Mi 16.12., 23:59 | – |
 | 4 | kommt So 20.12., 18:00 | – | **Di** 22.12., 23:59 | – |
 
@@ -49,6 +49,7 @@ ShipIt-Advent/
 │   ├── ENTSTEHUNG.md        ← die Geschichte: wer, wann, was, warum
 │   ├── GESPRAECH.md         ← Nachrichten des Auftraggebers, wörtlich
 │   ├── RETRO-R1.md          ← Rückblick Runde 1 und die Regeln daraus
+│   ├── RETRO-R2.md          ← Rückblick Runde 2 und die Regeln für Runde 3
 │   ├── REPO-SETTINGS.md     ← GitHub-Einstellungen (About, Topics, Pages)
 │   └── workflows/           ← Arbeitsabläufe 01–08 (Ablauf, Git, KI-Nachweis, Assets, Aufträge, QA, Abgabe, neue Runde)
 ├── scripts/
@@ -103,7 +104,7 @@ git log --format='%h %ad %s%n   %(trailers:key=Agent,valueonly,separator=%x2C )|
 ## Wie gearbeitet wird
 - **Lead-Agent** plant, schreibt Aufträge mit prüfbaren Abnahme-IDs, prüft die Ergebnisse an Belegen und merged.
 - **Spezialisten-Agenten** arbeiten parallel auf eigenen Branches (`rN/<rolle>/<thema>`) in eigenen Worktrees.
-- **Meilensteine** je Runde: M0 Eingang → M1 Durchstich → M2 MVP → Freeze → Abgabe, jeweils als Git-Tag (`r1-m0` … `r1-abgabe`, `r2-m0` … `r2-live`).
+- **Meilensteine** je Runde: M0 Eingang → M1 Durchstich → M2 MVP → Freeze → Abgabe, jeweils als Git-Tag (`r1-m0` … `r1-abgabe`, `r2-m0` … `r2-live`, `r2-abgabe`).
 - **Veröffentlichung:** jeder Push auf `main` baut beide Runden per GitHub Actions nach GitHub Pages (`.github/workflows/pages.yml`).
 - **Vorschau:** HydraHive-Testseite (Port 18104) nach jedem Meilenstein.
 

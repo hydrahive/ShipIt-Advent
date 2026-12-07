@@ -1,10 +1,10 @@
 # 🎁 Nikolausabend
 
-> **Jetzt spielen: https://hydrahive.github.io/ShipIt-Advent/runde-2/**
+> **Jetzt spielen: https://hydrahive.github.io/ShipIt-Advent/runde-2/** · abgegeben am 07.12.2026, 22:56 (Tag `r2-abgabe`)
 
 Unser Beitrag zu Runde 2 („Minigame“, Thema Nikolaus) von *Ship It Adventure* spielt in einer ruhigen Heiligabend-Stube mit Kerzenbaum und Winterlandschaft. Unter dem Baum liegen fünf Päckchen vom Nikolaus. Beim Öffnen wächst das jeweilige Minispiel aus dem Päckchen – ohne Ladebildschirm.
 
-[![Spielbar auf GitHub Pages](https://img.shields.io/badge/spielbar-GitHub%20Pages-2ea44f)](https://hydrahive.github.io/ShipIt-Advent/runde-2/) [![Status](https://img.shields.io/badge/Status-ver%C3%B6ffentlicht%2C%20Abgabe%2009.12.-blue)](docs/STATUS.md) [![Trailer](https://img.shields.io/badge/Trailer-40%20s%20mit%20Musik-orange)](media/trailer.mp4)
+[![Spielbar auf GitHub Pages](https://img.shields.io/badge/spielbar-GitHub%20Pages-2ea44f)](https://hydrahive.github.io/ShipIt-Advent/runde-2/) [![Status](https://img.shields.io/badge/Status-abgegeben%2007.12.-success)](docs/STATUS.md) [![Trailer](https://img.shields.io/badge/Trailer-40%20s%20mit%20Musik-orange)](media/trailer.mp4)
 
 **▶ Spielen:** https://hydrahive.github.io/ShipIt-Advent/runde-2/
 (Chrome, Edge oder Firefox am Desktop, Ton an. **Die Musik startet erst nach dem ersten Klick oder Tipp.** Auf Handy und Tablet mit Touch: tippen und wischen.)

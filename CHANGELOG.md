@@ -6,6 +6,11 @@ Meilensteine und Releases aller Runden, neueste oben. Jeder Eintrag hat einen Gi
 
 Zahlen je Abschnitt: `scripts/changelog-zahlen.sh <von> <bis> runde-2-minigame` (Commits auf dem Pfad, Typ aus dem Betreff, Merges getrennt).
 
+### [r2-abgabe] – 2026-12-07 · Abgabe Runde 2 (vom Auftraggeber gemeldet)
+Abgegeben am 07.12. um 22:56 CET („ok aufgabe ist abgegeben“, N58), Discord-Post im Format wie Runde 1 ([POST.md](runde-2-minigame/media/POST.md)). Spiel: https://hydrahive.github.io/ShipIt-Advent/runde-2/ · Release: https://github.com/hydrahive/ShipIt-Advent/releases/tag/r2-abgabe · Rückblick: [docs/RETRO-R2.md](docs/RETRO-R2.md).
+Seit r2-m0 (gesamte Runde, `scripts/changelog-zahlen.sh r2-m0 r2-abgabe runde-2-minigame`): 314 Commits auf dem Pfad, davon 44 Merges; ohne Merges 270 (52 feat, 42 fix, 31 test, 10 asset, 30 docs, 96 log, 4 perf, 3 chore, 1 refactor, 1 build). Im ganzen Repo 320 Commits seit `r2-m0`, alle mit `Agent:`/`Modell:`. 44 Briefings, 7 Agenten, 52 aktive Assets mit sha256, 20 Suiten im Gesamtlauf (`tests/alle.sh`, zuletzt 20/20 grün auf `2a13046`); Zahlen per `scripts/r2-zahlen.sh`.
+- Seit `r2-live` nur Doku: Discord-Post einteilig (N56–N57), Link-Prüfung, Abgabe-Doku. Spielcode unverändert seit `2a13046` (Freeze).
+
 ### [r2-live] – 2026-12-07 19:33 · Veröffentlicht auf GitHub Pages (`c88afcf`)
 **Spielen:** https://hydrahive.github.io/ShipIt-Advent/runde-2/ · Release: https://github.com/hydrahive/ShipIt-Advent/releases/tag/r2-live · Abgabe im Discord bis Mi 09.12., 23:59 (dann Tag `r2-abgabe`).
 Seit r2-m2 (bis `c88afcf`): 199 Commits auf dem Pfad, davon 29 Merges; ohne Merges 170 (23 feat, 27 fix, 16 test, 7 asset, 24 docs, 67 log, 2 perf, 2 chore, 1 refactor, 1 build) – `scripts/changelog-zahlen.sh r2-m2 c88afcf runde-2-minigame`.

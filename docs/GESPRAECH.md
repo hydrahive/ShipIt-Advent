@@ -625,3 +625,8 @@ Beim dynamischen Abgleich (`scripts/protokoll-check.sh` (g), Lead 021) mit dem g
 > Unsere Beiträge zum KI-Adventswettbewerb „Ship It Adventure“ – gebaut von KI-Agenten in HydraHive2, mit lückenlosem KI-Nachweis (Logs, Prompts, Asset-Register). - hydrahive/ShipIt-Advent
 ### A56–A57 · Lead-Agent (ab 19:56)
 - `runde-2-minigame/media/POST.md` ist jetzt die einteilige Fassung im Format des Runde-1-Posts (Lotse-Gliederung 1) Ergebnis 2) Tools 3) Wie erstellt? 4) KI-Nachweis), wörtlich wie vom Buddy übergeben; die zweiteilige Fassung bleibt als `media/POST-lang.md`.
+
+## N58 · 2026-12-07 22:56 CET · Auftraggeber (Abgabe Runde 2)
+> ok aufgabe ist abgegeben
+### A58 · Lead-Agent (ab 22:57)
+- Abgabe festgehalten: Tag `r2-abgabe`, Status „abgegeben am 07.12., 22:56“ in Haupt-README, Runden-README und STATUS, CHANGELOG `[r2-abgabe]`, Release-Notes ergänzt, Rückblick `docs/RETRO-R2.md`, Lead-Log 024. Freeze für `src/` und `public/` ab jetzt (letzte Änderung dort: `2a13046`, 18:58).
