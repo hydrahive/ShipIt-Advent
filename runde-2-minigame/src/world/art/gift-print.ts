@@ -4,7 +4,8 @@ import type { GameId } from '../../core/types';
 function ink(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
   const canvas = document.createElement('canvas');
   canvas.width = w; canvas.height = h;
-  const ctx = canvas.getContext('2d');
+  // CPU-backup: GPU-Kaltstart kann gleichzeitig WebGL und beschleunigte 2D-Puffer verlieren.
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) throw new Error('Canvas 2D für Geschenkpapier nicht verfügbar');
   return [canvas, ctx];
 }

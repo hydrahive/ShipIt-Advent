@@ -36,3 +36,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/002-world-stube.md
 - **Ergebnis:** Mond vom verdeckten oberen Wandbereich in den Durchblick verlegt; Päckchen entzerrt und Papiermuster in Schatten angehoben; Kaminflamme weniger grell, Rahmen und Täfelung je Material gebündelt.
 - **Belege:** Vorlauf: GPU-Entwurf unter _work/qa/r2-world-stube/entwurf; Desktop 138 und Handy 57 Calls; neue Messung folgt
+
+### 006 · 2026-12-07 12:07 CET · Vulkan-Kaltstart: Leinwandtexturen erhalten
+- **Agent/Rolle:** schneekugel-world / 3D
+- **Modell/Tool:** OpenAI GPT / Canvas 2D
+- **Prompt/Auftrag:** prompts/002-world-stube.md
+- **Ergebnis:** GPU-Probe zeigte nach WebGL-Kontextwiederherstellung transparente Pixel in allen Papier-Canvas-Quellen; CPU-Canvas per willReadFrequently, Flammenbewegung für Kleinbildvergleich etwas beruhigt.
+- **Belege:** GPU-Vorlauf world-probe.log: fünf RGBA [0,0,0,0] auf Desktop, fünf gesättigte Farben auf Handy.

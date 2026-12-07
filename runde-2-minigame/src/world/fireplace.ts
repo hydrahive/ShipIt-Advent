@@ -82,7 +82,7 @@ export function createFireplace(parent: THREE.Object3D) {
     fragmentShader: `varying vec2 vUv; uniform float uTime;
       float tongue(vec2 p,float width,float speed,float seed) {
         float phase=uTime*speed+seed;
-        p.y /= .80+.16*sin(phase)+.055*sin(phase*2.7);
+        p.y /= .81+.082*sin(phase)+.030*sin(phase*2.7);
         p.x += (.025*sin(phase-p.y*8.)+.050*sin(phase*.73-p.y*5.))*p.y;
         float shape=1.-abs(p.x)/(width*(.96-.82*clamp(p.y,0.,1.)))-p.y*.65;
         return smoothstep(-.30,.65,shape)*(1.-smoothstep(.51,1.,p.y))*smoothstep(.0,.13,p.y);
@@ -94,7 +94,7 @@ export function createFireplace(parent: THREE.Object3D) {
         float c=tongue(vec2(p.x-.67,p.y*1.12),.125,7.2,.7);
         float shape=clamp(a+b+c,0.,1.);
         vec3 hue=mix(vec3(1.59,.18,.017),vec3(2.35,.76,.14),clamp(shape*(1.3-p.y),0.,1.));
-        gl_FragColor=vec4(hue,shape*.66);
+        gl_FragColor=vec4(hue,shape*.58);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
