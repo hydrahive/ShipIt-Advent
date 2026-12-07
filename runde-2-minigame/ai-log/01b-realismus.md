@@ -112,3 +112,10 @@
   - Desktop +6 s gegen vorher: jeweils 145,05 im Gesamtbild und in der linken Bildhälfte (x448/y64).
   - Handy +2 s gegen vorher: jeweils 32,66 im Gesamtbild und in der linken Bildhälfte (x96/y448).
   - Handy +6 s gegen vorher: jeweils 32,66 im Gesamtbild und in der linken Bildhälfte (x96/y448).
+
+### 015 · 2026-12-07 14:16 CET · Vorab-Messung fürs Handyfinale vorbereiten
+- **Agent/Rolle:** schneekugel-realismus / Realismus
+- **Modell/Tool:** OpenAI, Playwright
+- **Prompt/Auftrag:** prompts/023-realismus-hauch.md
+- **Ergebnis:** GPU-Aufnahme auf 390×844 Low bei +3 s und genau einen Schneepass festgelegt.
+- **Belege:** tests/finale.mjs

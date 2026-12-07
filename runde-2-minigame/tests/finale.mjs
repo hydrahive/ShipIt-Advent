@@ -1,5 +1,5 @@
 // Unter der gemeinsamen Testsperre nach npm run build starten.
-// node tests/finale.mjs [--gpu <QA-Ordner>]
+// node tests/finale.mjs [--gpu <QA-Ordner> [--handy]]
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -9,17 +9,19 @@ import { waitForGpuPage, watchGpuPage } from './tools/gpu-page.mjs';
 const gpu = process.argv[2] === '--gpu';
 const out = process.argv[3];
 if (gpu) await mkdir(out, { recursive: true });
-const srv = await preview(Number(process.env.SHIPIT_PORT ?? 18255));
+const srv = await preview(Number(process.env.SHIPIT_PORT ?? 18263));
 let browser;
 try {
   browser = await launch({ gpu });
-  for (const [view, width, height, handy] of gpu ? [['desktop', 1280, 720, false], ['handy', 390, 844, true]] : [['logik', 390, 844, true]]) {
+  const desktop = ['desktop', 1280, 720, false], mobile = ['handy', 390, 844, true];
+  const views = gpu ? (process.argv.includes('--handy') ? [mobile] : [desktop, mobile]) : [['logik', 390, 844, true]];
+  for (const [view, width, height, handy] of views) {
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: handy, isMobile: handy });
     const errors = [], pageErrors = [];
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     page.on('pageerror', e => pageErrors.push(e.message));
     if (gpu) await watchGpuPage(page);
-    await page.goto(`${srv.url}?q=${handy ? 'low' : 'high'}`);
+    await page.goto(`${srv.url}?q=${handy ? 'low' : 'high'}&titel=0`);
     const gpuEvents = gpu ? await waitForGpuPage(page) : [];
     await page.waitForFunction(() => window.__SHIPIT_TUNE__?.renderer.info.render.calls > 0);
     const startupErrors = errors.splice(0).filter(e => !gpu || !/VALIDATE_STATUS/.test(e));
@@ -60,9 +62,9 @@ try {
     if (gpu) await shot('vor');
     await page.evaluate(() => { window.finaleTest.started = performance.now(); window.__R2__.finale(); });
     const at = seconds => page.waitForFunction(seconds => performance.now() - window.finaleTest.started >= seconds * 1000, seconds);
-    await at(2);
+    await at(3);
     const peak = await snapshot();
-    if (gpu) await shot('2s');
+    if (gpu) await shot('3s');
     assert.equal(peak.lit, peak.total);
     assert.ok(peak.star > before.star + 1 && peak.snow && peak.alpha > .9);
     const flashes = await page.evaluate(() => window.finaleTest.flashes);
@@ -88,7 +90,7 @@ try {
     let delta, g6;
     if (gpu) {
       delta = peak.calls - before.calls;
-      assert.ok(delta >= 1 && delta <= 3 && peak.calls < 200, `Draw Calls: ${before.calls} → ${peak.calls}`);
+      assert.ok(delta === 1 && peak.calls < 200, `Draw Calls: ${before.calls} → ${peak.calls}`);
     } else {
       await page.evaluate(() => {
         const r2 = window.__R2__;
