@@ -140,3 +140,18 @@ GPT-5 `tablet-start.png` wörtlich:
 - **Prompt/Auftrag:** prompts/035-fx-materialien.md
 - **Ergebnis:** Empfänger nach Spiel-ID, Signatur überall, fünf vorhandene Motive in eigenen Rapporten und fünf individuelle Knitter-/Rauheitskarten. Stern und Klickglühen unverändert.
 - **Belege:** src/world/art/gift-print.ts und src/world/presents.ts; GPU-Messung folgt.
+
+### 017 · 2026-12-07 16:56 CET · Realismus C – Versuch 1 nicht bestanden
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** Chromium/Vulkan und analyze_image openai/gpt-5
+- **Prompt/Auftrag:** prompts/035-fx-materialien.md
+- **Ergebnis:** Baseline 5/6/6 → 6, Versuch 1: 4/5/5 → 5, Stimmung 9/9/9 → 9. Build, E2E und Puzzle grün, keine Fehler, RTX 5060 Ti: 184 Calls / 60,19 FPS. Nicht übernehmen. Kachelmaximum 26,93/255 bei (1312, 960), animierte Szene.
+- **Belege:** _work/qa/r2-real/c/versuch-1/ (Gesamtbild, Ausschnitt, messung.json, suiten.log).
+
+Neutral, drei getrennte Bewertungen (wörtlicher Auszug):
+
+1. „Realismus: 4 · Stimmung: 9“ — „Deutlich als 3D-Render erkennbar: einfache Geometrie und glatte, gleichmäßig glänzende Materialien (Boden, Ziegel, Geschenke) sowie die sehr glatte Katze.“
+2. „Realismus: 5 · Stimmung: 9“ — „Kerzen am Baum ohne Ruß, Wachstropfen oder Rauch sowie sehr gleichmäßige Oberflächen (Teppich, Holz) verraten die 3D‑Szene.“
+3. „Realismus: 5 · Stimmung: 9“ — „Man erkennt deutlich einen 3D‑Render: sehr saubere Kanten und wiederholte, glatte Materialien, vor allem an Kamin, Boden und Geschenken.“
+
+Ausschnitt: „Realismus: 3/10 – klar computergeneriert/stylisiert (3D-Render), einfache Texturen und Flammen.“
