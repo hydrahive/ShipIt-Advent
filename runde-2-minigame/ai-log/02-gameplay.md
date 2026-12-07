@@ -64,3 +64,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/012-gameplay-simon.md
 - **Ergebnis:** Chime-Grundimpuls auf C6, E6, G6 und C7 gestimmt; GPU-Aufnahme wartet über MutationObserver auf den 450-ms-Impuls und nutzt sofort CDP.
 - **Belege:** src/games/simon/index.ts; tests/simon.mjs
+
+### 010 · 2026-12-07 13:06 CET · Simon im Worktree abgenommen
+- **Agent/Rolle:** schneekugel-engine / Gameplay
+- **Modell/Tool:** OpenAI API; openai/gpt-5 (Einzelbewertung)
+- **Prompt/Auftrag:** prompts/012-gameplay-simon.md
+- **Ergebnis:** Typecheck und Build grün. SwiftShader Touch: Ergebnis und persistenter Bestwert 3, 10 synchrone 450-ms-Blitze an Baumkerzen 0–3, ein Sieg, Stern, Nochmal, kein Scrollen und keine Konsolenfehler. E2E 1521 ms und Puzzle 200/200 grün. GPU RTX 5060 Ti/Vulkan, Kachel-Maxima 26,1/31,6 und 1,2/20,0 (Messung/Grenze). Desktop-Einzelbewertung 9/10 und 9/10: „klar und übersichtlich, kaum Ablenkung“; Handy 9/10 und 10/10: „klar, gut lesbar“ und „vollständig, eindeutiger Fokus“. Die grüne Kerze ist je Bild eindeutig hervorgehoben.
+- **Belege:** _work/qa/r2-gameplay-simon/{build.log,simon.log,e2e.log,puzzle.log,gpu.log,kaltstart.log,desktop-kerze-leuchtet.png,handy-kerze-leuchtet.png}
