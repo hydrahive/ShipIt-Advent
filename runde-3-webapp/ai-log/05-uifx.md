@@ -64,3 +64,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/010-fx-elf-feinschliff.md
 - **Ergebnis:** Auf echte Buchseiten warten, AA messen und beim Weiterblättern ohne Bewegung auf Faltstreifen prüfen.
 - **Belege:** tests/deko.mjs; anschließender GPU-Lauf mit Port 18263.
+
+### 010 · 2026-12-14 00:43 CET · docs(r3): GPU-Nachweis für Elf und Sprechblase festhalten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/010-fx-elf-feinschliff.md
+- **Ergebnis:** Neun Ansichten auf drei Formaten ohne Rechteckkonflikt; Kontrast 17,73:1. Touch auf Handy und Tablet, Maus auf Desktop.
+- **Belege:** npm run typecheck, npm run build, SHIPIT_PORT=18263 mit-sperre.sh node tests/deko.mjs: Exit 0, fehler:[], Vulkan RTX 5060 Ti. Lokal _work/qa/r3-fx-elf/{handy,tablet,desktop}-{einband,inhalt,suche}.png und test.log.
