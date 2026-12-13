@@ -43,3 +43,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/010-fx-elf-feinschliff.md
 - **Ergebnis:** Auf schmalen Flächen erhält der Tipp Platz unter dem Buch. Lichter lassen die Menüseite frei.
 - **Belege:** src/styles/deko.css; Rechteckprüfung folgt.
+
+### 007 · 2026-12-14 00:40 CET · test(r3): Elf und Buch auf drei GPU-Formaten vermessen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/010-fx-elf-feinschliff.md
+- **Ergebnis:** Rechtecke von Papier, Nummern, Fußleiste und Reitern gegen Blase, Figur und Zahnrad prüfen.
+- **Belege:** tests/deko.mjs, drei Routen einschließlich Einband ohne sichtbare Fußleiste.
