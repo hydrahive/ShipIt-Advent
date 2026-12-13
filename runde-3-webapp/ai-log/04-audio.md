@@ -92,3 +92,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
 - **Ergebnis:** Der Hinweis lag auf dem Handy hinter der Sprechblase und muss vor dem Antippen lesbar sein.
 - **Belege:** src/timer/index.ts:123, src/timer/timer.css; GPU-Befund 390×844
+
+### 014 · 2026-12-14 00:47 CET · Offline-, Update- und GPU-Abnahme
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
+- **Ergebnis:** Integrationsbuild mit 009 (c986a90), Icons 012 und lokal eingebundener PWA: 22 Hüllendateien, 37 Medien gelistet, große Fotos separat. Keine Installierbarkeitsfehler im regulären Chromium-Kontext, im privaten nur in-incognito. Test-Update nach Bestätigung mit einer weiterlaufenden Eieruhr und genau einem verbleibenden eigenen Cache.
+- **Belege:** npm run build; tests/pwa.mjs und tests/timer.mjs Exit 0; Foto 1024 px offline, Touch 390/820/1440, GPU _work/qa/r3-audio-pwa/.
