@@ -36,7 +36,7 @@ try {
       assert.ok(await seite.evaluate(el=>el.scrollWidth <= el.clientWidth+1));
       if (gpu) {
         await page.evaluate(()=>document.fonts.ready);
-        if (width === 390) await page.locator('#elf output').waitFor({state:'hidden',timeout:8000});
+        await page.locator('#elf output').waitFor({state:'hidden',timeout:8000});
         await page.screenshot({path:`${bilder}/${name}-${suffix}.png`});
       }
     };
@@ -59,6 +59,8 @@ try {
     await seite.locator('.suchreset').tap();
     await auf.tap();
     for (const key of Object.keys({...ALLERGEN_NAMEN,...UNVERTRAEGLICH_NAMEN})) assert.equal(await chip(key).count(),1);
+    await chip("getraenke").tap(); await pruefen({kategorie:"getraenke"}); await chip("getraenke").tap();
+    await chip("laktose").tap(); await pruefen({ohne:["laktose"]}); await chip("laktose").tap();
     await chip('vegetarisch').tap(); await pruefen({vegetarisch:true}); await chip('vegetarisch').tap();
     await chip('diabetes').tap();
     const diabetes = await pruefen({diabetes:true});

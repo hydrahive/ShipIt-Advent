@@ -106,3 +106,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/007-npc-suche.md
 - **Ergebnis:** Bei Fokuswechsel vor Ablauf der Entprellung den Suchtext erhalten. Handyfoto nach dem Elfentipp aufnehmen.
 - **Belege:** src/suche/index.ts tests/suche.mjs
+
+### 016 · 2026-12-14 00:28 CET · Bildbestand ohne doppelte WebP-Dateien prüfen
+- **Agent/Rolle:** schneekugel-npc / Suche
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/007-npc-suche.md
+- **Ergebnis:** Nur die Dateinamen auslesen. Kontrast des Platzhalters erhöhen, Getränkefilter und Laktose per Touch prüfen.
+- **Belege:** src/suche/karten.ts src/styles/suche.css tests/suche.mjs

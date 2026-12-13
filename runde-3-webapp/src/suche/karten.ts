@@ -4,7 +4,7 @@ import { ALLERGEN_NAMEN, info } from '../data/index.ts';
 
 // Nur beim Build vorhandene Bilder anfordern. Bei späteren Ladefehlern
 // bleibt der farbige Platzhalter unter dem Bild sichtbar.
-const bilder = import.meta.glob('/public/bilder/rezepte/*-klein.webp', {query:'?url'});
+const bilder = new Set(Object.keys(import.meta.glob('/public/bilder/rezepte/*-klein.webp')));
 const symbole = { plaetzchen:'🍪', 'kuchen-stollen':'🍰', suesses:'🍎', festessen:'🍲', getraenke:'☕' };
 const zahl = new Intl.NumberFormat('de-DE',{maximumFractionDigits:1});
 export function element<K extends keyof HTMLElementTagNameMap>(tag:K, klasse:string, text = '') {
@@ -17,7 +17,7 @@ function bild(r:Rezept) {
   const rahmen = element('span','suchbild',symbole[r.kategorie]);
   rahmen.setAttribute('aria-hidden','true');
   const pfad = `bilder/rezepte/${r.id}-klein.webp`;
-  if (Object.hasOwn(bilder,`/public/${pfad}`)) {
+  if (bilder.has(`/public/${pfad}`)) {
     const img = new Image();
     img.alt = '';
     img.loading = 'lazy';
