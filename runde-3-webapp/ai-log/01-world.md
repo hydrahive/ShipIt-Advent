@@ -22,3 +22,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/004-realismus-bilder.md
 - **Ergebnis:** spekulatius, kokosmakronen, schwarz-weiss-gebaeck, pfeffernuesse, engelsaugen
 - **Belege:** 10 WebP mit SHA256 in assets.jsonl
+
+### 004 · 2026-12-14 00:16 CET · Nussecken, veganes Gebäck und Mandelplätzchen
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, PIL
+- **Prompt/Auftrag:** prompts/004-realismus-bilder.md
+- **Ergebnis:** nussecken, hafer-cranberry-kekse, vegane-lebkuchenmaenner, vegane-vanillekipferl, mandelplaetzchen-ohne-zucker
+- **Belege:** 10 WebP mit SHA256 in assets.jsonl
