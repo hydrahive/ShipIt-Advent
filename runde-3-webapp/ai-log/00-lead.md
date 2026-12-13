@@ -14,3 +14,10 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
 - Briefings wörtlich in `ai-log/prompts/001–006` und `_pflicht.md`. Bilder nach Besitz getrennt: Buch und Rezepte → realismus, Elf → fx, Nikolaus und Klicker → world.
 - „Ho ho ho“: `generate_speech` (Standard-TTS) → `_work/assets/r3-hohoho/hohoho-tts-standard.wav`, 2,64 s; `transcribe_audio` (de): „Hororo, hororo, frohe Weihnachten!“. MiniMax-Sprache ist nicht nutzbar (API-Schlüssel fehlt). Die Nachbearbeitung macht world (005).
 - `tsconfig`: `allowImportingTsExtensions` für Node-Datentests (`ee32ba7`).
+
+## 003 · 2026-12-14 00:18–00:25 CET · Prüfung und Merge 002 (Daten)
+- Bericht d2302742: 27 Rezepte, 90 Zutaten, `test:daten` grün (vegan 9, glutenfrei 11, Diabetes ≤ 5 g 16, nussfrei 16).
+- Eigene Stichprobe (`/tmp/r3-stich.ts`): Zimtsterne ei+nuesse, Kinderpunsch vegan ohne Allergene, Christstollen gluten/milch/nuesse; `skaliere(vanillekipferl, 0.5)` → „1 Stück ei“, „¼ TL vanille“; Suche „lebkuhen“ → lebkuchen-gugelhupf; Filter ohne Gluten+Nüsse → 7 Rezepte; Tauschtipp Butter → vegane Backmargarine. ✓
+- Auffällig, nicht blockierend: Zimtsterne 5,6 g zugesetzter Zucker/Stück → nicht „Diabetes“ (korrekt nach Regel). Elisenlebkuchen nicht in Suche „lebkuhen“ (nur Gugelhupf) → Folgeauftrag Suche.
+- Merge `9d3b9fa`. Vertrag: `RezeptInfo.jeStueck.ke` ergänzt (Wunsch npc), toter Kommentar entfernt; `'diabetes'` in `tausch.loest` abgelehnt (Berechnung über Zuckerwerte reicht).
+- 006 audio-timer verschickt (5581f92c), da Platz frei.

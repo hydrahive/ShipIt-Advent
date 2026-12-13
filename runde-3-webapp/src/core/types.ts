@@ -64,7 +64,6 @@ export interface Rezept {
   schlagworte: string[];      // für die Suche: 'zimt', 'klassiker', 'omas rezept'
   geschichte?: string;        // Seite „Geschichte & Tipp“
   elfentipp?: string;         // Klebezettel des Elfen
-  /** Rezept ist ausdrücklich für Diabetes angepasst (Süße z. B. Erythrit). Der Filter rechnet trotzdem selbst. */
   bleche?: number;            // Anzahl Bleche bei 'ergibt' (für den Backplan)
 }
 
@@ -74,7 +73,7 @@ export interface RezeptInfo {
   unvertraeglich: Set<Unvertraeglichkeit>;
   vegan: boolean;
   vegetarisch: boolean;
-  jeStueck: { kh: number; zucker: number; zuckerZugesetzt: number; kcal: number; be: number };
+  jeStueck: { kh: number; zucker: number; zuckerZugesetzt: number; kcal: number; be: number; ke: number }; // BE = KH/12, KE = KH/10
   diabetesGeeignet: boolean;  // zuckerZugesetzt je Stück ≤ 5 g
   gesamtMinuten: number;
   unbekannteZutaten: string[]; // muss leer sein (Test)
