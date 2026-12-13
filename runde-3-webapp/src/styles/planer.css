@@ -35,3 +35,15 @@
   .pl-zutat :checked+span::before { content:'☑  '; }
   .pl h3 { break-after:avoid; }
 }
+.pl-felder { display:flex; flex-wrap:wrap; gap:8px; align-items:end; }
+.pl-felder label { font-weight:bold; color:var(--gruen-dunkel); flex:auto; }
+.pl-felder :is(input,select) { display:block; box-sizing:border-box; width:100%; min-height:46px; padding:6px; border:2px solid var(--gruen); border-radius:12px; background:var(--weiss); color:var(--schwarz); }
+.pl-legende { text-align:center; font:700 1.4rem/1.2 var(--hand); color:var(--rot-dunkel); margin:.6em 0; }
+.pl-spur article { display:grid; grid-template-columns:3.3em 1fr; gap:8px; margin:9px 0; }
+.pl-spur time { text-align:right; padding-top:7px; font-weight:bold; font-variant-numeric:tabular-nums; }
+.pl-spur small { display:block; font-weight:normal; }
+.pl-spur article div { display:flex; flex-direction:column; align-items:start; background:var(--weiss); border-left:7px solid var(--spur); border-radius:8px; padding:8px 12px; }
+.pl-spur br { display:none; }
+.pl-spur b { color:var(--spur); }
+.pl-spur strong { font-size:.9rem; color:var(--weiss); background:var(--gruen-dunkel); border-radius:6px; padding:4px 8px; margin-top:4px; }
+.pl-spur button { margin-top:6px; font-size:.875rem; }

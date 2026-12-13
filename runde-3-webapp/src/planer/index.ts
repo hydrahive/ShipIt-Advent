@@ -1,3 +1,5 @@
+import { backplan } from './backplan';
+import { plan } from './plan';
 import { einkauf } from './einkauf';
 import { registriere } from "../core/seiten";
 import { backkorb } from "./backkorb";
@@ -24,10 +26,11 @@ function zaehler() {
 }
 export function init(): void {
   zaehler();
+  seite('backplan', 'Backplan', backplan);
   seite('einkauf', 'Einkaufsliste', einkauf);
   seite('backkorb', 'Mein Backkorb', backkorb);
   const w = window as Window & { __R3__?: Record<string, unknown> };
-  (w.__R3__ ??= {}).planer = { ...api };
+  (w.__R3__ ??= {}).planer = { ...api, plan };
 }
 
 function seite(name: 'backkorb'|'einkauf'|'backplan', titel: string, render: (el: HTMLElement) => void) {

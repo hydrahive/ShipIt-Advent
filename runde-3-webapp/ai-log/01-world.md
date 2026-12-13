@@ -78,3 +78,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/008-world-planer.md
 - **Ergebnis:** Ein gemeinsamer Zettel lässt sich abhaken, teilen und ohne Buchrahmen drucken.
 - **Belege:** src/planer
+
+### 012 · 2026-12-14 00:35 CET · Kühlzeit, Handarbeit und Ofenspuren als Backplan verteilen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/008-world-planer.md
+- **Ergebnis:** Wartezeiten lassen Platz für andere Teige, Temperaturwechsel belegen den Ofen zehn Minuten.
+- **Belege:** src/planer
