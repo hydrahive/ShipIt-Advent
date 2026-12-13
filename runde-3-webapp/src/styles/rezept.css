@@ -31,3 +31,6 @@
 .rz-start,.rz-ofen {display:inline-block; margin:8px 6px 0 0}
 .rz-toast {position:sticky; bottom:34px; margin:auto; width:fit-content; color:var(--weiss); background:var(--gruen-dunkel); border-radius:10px; pointer-events:none; box-shadow:var(--schatten)}
 .rz-toast:not(:empty) {padding:10px 18px}
+.rz-geschichte .stempel {display:table; margin:1.2em auto; transform:rotate(-4deg)}
+.rz-daten {text-align:center; font-weight:bold; color:var(--gruen-dunkel)}
+.rz-sterne {font-size:1.4rem; color:var(--rot-dunkel); letter-spacing:.12em; text-shadow:1px 1px var(--gold)}

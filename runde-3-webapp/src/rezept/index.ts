@@ -1,3 +1,4 @@
+import { geschichte } from './geschichte';
 import { zubereitung } from './zubereitung';
 import { registriere } from '../core/seiten';
 import { REZEPTE } from '../data';
@@ -17,6 +18,7 @@ export function init(): void {
       case 'zutaten': return zutaten(r, el);
       case 'zubereitung': return zubereitung(r, el);
       case 'timer': return rezeptTimerSeite(r, el);
+      case 'geschichte': return geschichte(r, el);
     }
   });
 }
