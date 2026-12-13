@@ -111,10 +111,14 @@ try {
       assert.ok(await page.locator('#buch-reiter').getByRole('link',{name:label,exact:true}).isVisible());
     }
     assert.equal(await tap('#buch-reiter a[href="#/rezept/vanillekipferl/zutaten"]'),'#/rezept/vanillekipferl/zutaten');
-    await page.reload({waitUntil:'networkidle'});
-    assert.equal(await page.locator('[data-hash="#/rezept/vanillekipferl/zutaten"]').count(),1);
+    const direkt = await page.context().newPage();
+    direkt.on('pageerror', e => fehler.push(e.message));
+    direkt.on('requestfailed', r => fehler.push([r.url(),r.failure()?.errorText]));
+    direkt.on('console', m => { if (m.type() === 'error') fehler.push(m.text()); });
+    await direkt.goto(page.url(),{waitUntil:'networkidle'});
+    assert.equal(await direkt.locator('[data-hash="#/rezept/vanillekipferl/zutaten"]').count(),1);
     geraete.push({width,height,anzahl,folge});
-    await page.close();
+    await page.context().close();
   }
   assert.deepEqual(fehler,[]);
   console.log(JSON.stringify({gpu,hasTouch:true,geraete,fehler}));
