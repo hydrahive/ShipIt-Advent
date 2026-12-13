@@ -50,3 +50,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
 - **Ergebnis:** Die Build-Liste trennt die Buchhülle von Medien und spart große Rezeptfotos beim Installieren aus.
 - **Belege:** public/sw.js, public/manifest.webmanifest, pwa/vite-plugin-sw.ts; je zwei Ergänzungen in vite.config.ts und index.html
+
+### 008 · 2026-12-14 00:39 CET · Aktualisierungen anbieten und Timer über den Worker melden
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
+- **Ergebnis:** Kein automatisches Neuladen während des Backens; erste Fotos nach Übernahme sichern.
+- **Belege:** src/pwa/index.ts, src/pwa/pwa.css, src/timer/index.ts

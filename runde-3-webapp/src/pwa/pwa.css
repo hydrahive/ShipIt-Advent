@@ -1,0 +1,7 @@
+#pwa-hinweis {
+  position:fixed; z-index:40; bottom:1rem; left:50%; transform:translateX(-50%);
+  box-sizing:border-box; width:max-content; max-width:94vw; padding:.75rem;
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.6rem;
+  color:var(--schwarz); background:var(--weiss); border:2px solid var(--gruen);
+  border-radius:var(--radius); box-shadow:var(--schatten);
+}

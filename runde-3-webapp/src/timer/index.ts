@@ -176,8 +176,14 @@ export function init() {
     try { navigator.vibrate?.([300,100,300]); } catch { /* optional */ }
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
     const titel = `${name} ist fertig!`;
-    try { new Notification(titel, {tag:id}); }
-    catch { void navigator.serviceWorker?.getRegistration().then(r => r?.showNotification(titel, {tag:id})).catch(() => {}); }
+    const direkt = () => {
+      try { new Notification(titel, {tag:id}); } catch { /* Kein Desktop-API */ }
+    };
+    if (!navigator.serviceWorker) return direkt();
+    void navigator.serviceWorker.getRegistration().then(reg => {
+      if (reg?.active) return reg.showNotification(titel, {tag:id});
+      direkt();
+    }).catch(direkt);
   });
   startUhr();
 }
