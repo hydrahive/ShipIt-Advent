@@ -1,7 +1,20 @@
 import '../styles/deko.css';
 import { on } from '../core/events';
 import { load, save, KEYS } from '../core/store';
+import { ausHash, route } from '../core/router';
+import type { Route } from '../core/types';
 
+const ort: Record<Route['seite'], string[]> = {
+  einband: ['Schlag mich auf!', 'Was duftet denn da zwischen den Seiten?'],
+  inhalt: ['Such dir ein Kapitel aus!', 'Heute süß oder herzhaft?'],
+  suche: ['Ich siebe die Rezepte für dich!', 'Such doch mal nach Zimt!'],
+  rezept: ['Wie viele naschen mit?', 'Schon alle Zutaten bereitgelegt?'],
+  backkorb: ['Den Korb trag ich!', 'Noch Platz für Kipferl?'],
+  einkauf: ['Häkchen dran, ab in den Korb!', 'Was liegt noch im Vorratsschrank?'],
+  backplan: ['Wann wird der Ofen frei?', 'Erst planen, dann kneten!'],
+  timer: ['Ich halte die Uhr im Blick!', 'Tick, tack – schon goldbraun?'],
+  impressum: ['Wer hat hier mitgebacken?']
+};
 const tipps = [
   'Ein Stern fürs Blech, zwei für mich!', 'Kalte Ausstecher kleben weniger.',
   'Erst abkühlen, dann verzieren!', 'Ich rieche Zimt. Du auch?',
@@ -69,18 +82,21 @@ export function init(): void {
   const deko = ebene('deko'), elf = ebene('elf');
   deko.innerHTML = '<canvas aria-hidden="true"></canvas><div class="kette"></div>';
   const schnee = schneefall(deko.querySelector('canvas')!);
-  elf.innerHTML = `<output aria-live="off" hidden></output>
-    <button class="elf-rad" aria-expanded="false" aria-label="Schnee und Bewegung">⚙</button>
+  elf.innerHTML = `<button class="elf-rad" aria-expanded="false" aria-label="Schnee und Bewegung">⚙</button>
     <div class="elf-optionen" hidden>
       <label class="schalter"><input type="checkbox">Schnee aus</label>
       <label class="schalter"><input type="checkbox">Weniger Bewegung</label>
     </div>
-    <button class="elf-tipp" aria-label="Nächster Elfentipp"><img loading="lazy" src="./bilder/figuren/elf-winkt.webp" alt=""></button>`;
+    <button class="elf-tipp" aria-label="Nächster Elfentipp"><img loading="lazy" src="./bilder/figuren/elf-winkt.webp" alt=""></button>
+    <div class="elf-blase" hidden><output aria-live="polite"></output>
+      <button class="elf-zu" aria-label="Elfentipp schließen">✕</button>
+    </div>`;
   const [aus, weniger] = elf.querySelectorAll('input');
   const [rad, figur] = elf.querySelectorAll('button');
   const bild = figur.querySelector('img')!;
   const optionen = elf.querySelector<HTMLElement>('.elf-optionen')!;
-  const blase = elf.querySelector('output')!;
+  const blase = elf.querySelector<HTMLElement>('.elf-blase')!;
+  const spruch = elf.querySelector('output')!;
   const media = matchMedia('(prefers-reduced-motion: reduce)');
   const key = KEYS.deko;
   const prefs = load(key, {aus:false, weniger:false});
@@ -101,28 +117,64 @@ export function init(): void {
   media.addEventListener('change', anwenden);
   document.addEventListener('visibilitychange', anwenden);
   anwenden();
+  let ende = 0, i = 0, pauseBis = performance.now() + 8000;
+  let gruppe = ort[route().seite];
+  // Mehrzeilige Tipps und vergrößerte Schrift benötigen unterschiedlich viel Platz.
+  new ResizeObserver(() => {
+    if (!blase.hidden) document.documentElement.style.setProperty('--elf-platz',
+      `${Math.ceil(innerHeight - blase.getBoundingClientRect().top)}px`);
+  }).observe(blase);
+  function still() {
+    clearTimeout(ende);
+    if (blase.contains(document.activeElement)) figur.focus({preventScroll:true});
+    blase.hidden = true;
+    bild.src = './bilder/figuren/elf-winkt.webp';
+  }
   function klappe(offen: boolean) {
     optionen.hidden = !offen;
     rad.setAttribute('aria-expanded', String(offen));
-    blase.hidden = true;
+    still();
   }
   rad.onclick = () => klappe(optionen.hidden);
-  elf.onkeydown = ({key}) => { if (key === 'Escape') { klappe(false); rad.focus(); } };
-  let i = 0, ende = 0;
+  elf.querySelector<HTMLButtonElement>('.elf-zu')!.onclick = still;
+  // Erst beim Klick schließen: sonst wandert der getippte Buchknopf vor pointerup.
+  document.addEventListener('click', e => {
+    if (!elf.contains(e.target as Node) && (!blase.hidden || !optionen.hidden)) klappe(false);
+  }, true);
+  elf.onkeydown = ({key}) => {
+    if (key !== 'Escape') return;
+    if (!optionen.hidden) { klappe(false); rad.focus(); }
+    else still();
+  };
   function sage(text: string, pose = 'zeigt') {
-    if (!optionen.hidden) return;
+    if (!optionen.hidden || document.hidden) return;
     bild.src = `./bilder/figuren/elf-${pose}.webp`;
-    blase.textContent = text;
+    spruch.textContent = text;
     blase.hidden = false;
     clearTimeout(ende);
-    ende = window.setTimeout(() => { blase.hidden = true; bild.src = './bilder/figuren/elf-winkt.webp'; }, 6500);
+    ende = window.setTimeout(still, 4800);
   }
-  function tipp() { sage(tipps[i % tipps.length], i++ % 2 ? 'zeigt' : 'backt'); }
+  function tipp() {
+    const auswahl = [...gruppe, ...tipps];
+    sage(auswahl[i % auswahl.length], i++ % 2 ? 'zeigt' : 'backt');
+  }
   figur.onclick = () => { klappe(false); tipp(); };
-  setInterval(() => { if (!ruhe && !document.hidden && blase.hidden) tipp(); }, 50000);
-  on('timer:fertig', () => sage("Raus damit, sonst wird's Kohle!"));
-  on('filter', () => sage('Ich siebe die Rezepte für dich!'));
-  on('backkorb', () => sage('Den Korb trag ich!', 'backt'));
+  setInterval(() => {
+    if (!ruhe && !document.hidden && blase.hidden && optionen.hidden && performance.now() >= pauseBis) tipp();
+  }, 90000);
+  function ereignis(text: string) {
+    if (performance.now() >= pauseBis && blase.hidden) sage(text);
+  }
+  on('timer:fertig', () => ereignis('Die Eieruhr klingelt!'));
+  on('filter', () => ereignis(ort.suche[0]));
+  on('backkorb', () => ereignis(ort.backkorb[0]));
+  on('route', ({nach}) => {
+    klappe(false);
+    pauseBis = performance.now() + 8000;
+    const ziel = ausHash(nach);
+    gruppe = ort[ziel.seite === 'rezept' && ziel.teil === 'timer' ? 'timer' : ziel.seite];
+    i = 0;
+  });
 
   const kette = deko.querySelector('.kette')!;
   for (let j=0; j<20; j++) {

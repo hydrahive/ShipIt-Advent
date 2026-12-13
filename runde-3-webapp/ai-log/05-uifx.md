@@ -29,3 +29,45 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/003-fx-stil.md
 - **Ergebnis:** GPU-Test belegt Bewegung, Bedienung und Schriftladen; Elf als Tab-Icon verhindert fehlenden Favicon-Abruf.
 - **Belege:** Lokaler main.ts-Einhang; npm run build und SHIPIT_PORT=18263 mit-sperre.sh node tests/deko.mjs grün, RTX 5060 Ti, 0 Fehler; _work/qa/r3-fx-stil/{handy,desktop}.png.
+
+### 005 · 2026-12-14 00:39 CET · fix(r3): Elfentipps nach Ort wählen und kurz anzeigen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/010-fx-elf-feinschliff.md
+- **Ergebnis:** Der Elf wartet nach Routenwechseln acht Sekunden, außer bei direktem Tipp. Schließen per Kreuz, daneben oder Escape.
+- **Belege:** src/deko/index.ts; GPU-Prüfung nach Layoutschritt.
+
+### 006 · 2026-12-14 00:39 CET · fix(r3): Sprechblase und beleuchtete Figur am Buchrand halten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/010-fx-elf-feinschliff.md
+- **Ergebnis:** Auf schmalen Flächen erhält der Tipp Platz unter dem Buch. Lichter lassen die Menüseite frei.
+- **Belege:** src/styles/deko.css; Rechteckprüfung folgt.
+
+### 007 · 2026-12-14 00:40 CET · test(r3): Elf und Buch auf drei GPU-Formaten vermessen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/010-fx-elf-feinschliff.md
+- **Ergebnis:** Rechtecke von Papier, Nummern, Fußleiste und Reitern gegen Blase, Figur und Zahnrad prüfen.
+- **Belege:** tests/deko.mjs, drei Routen einschließlich Einband ohne sichtbare Fußleiste.
+
+### 008 · 2026-12-14 00:42 CET · fix(r3): Platz an Zeilenzahl anpassen und Buchklick erhalten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/010-fx-elf-feinschliff.md
+- **Ergebnis:** Der freie Streifen folgt der gemessenen Blase. Erst der Klick schließt sie, damit das Buch unter dem Finger nicht vorzeitig verrutscht.
+- **Belege:** src/deko/index.ts, src/styles/deko.css; erste GPU-Matrix auf 80abca3 grün.
+
+### 009 · 2026-12-14 00:42 CET · test(r3): Kontrast, Tippdauer und reduzierte Bewegung nachweisen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/010-fx-elf-feinschliff.md
+- **Ergebnis:** Auf echte Buchseiten warten, AA messen und beim Weiterblättern ohne Bewegung auf Faltstreifen prüfen.
+- **Belege:** tests/deko.mjs; anschließender GPU-Lauf mit Port 18263.
+
+### 010 · 2026-12-14 00:43 CET · docs(r3): GPU-Nachweis für Elf und Sprechblase festhalten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/010-fx-elf-feinschliff.md
+- **Ergebnis:** Neun Ansichten auf drei Formaten ohne Rechteckkonflikt; Kontrast 17,73:1. Touch auf Handy und Tablet, Maus auf Desktop.
+- **Belege:** npm run typecheck, npm run build, SHIPIT_PORT=18263 mit-sperre.sh node tests/deko.mjs: Exit 0, fehler:[], Vulkan RTX 5060 Ti. Lokal _work/qa/r3-fx-elf/{handy,tablet,desktop}-{einband,inhalt,suche}.png und test.log.

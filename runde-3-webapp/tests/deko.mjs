@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { launch, preview } from './tools/browser.mjs';
 
-const qa = '../_work/qa/r3-fx-stil';
+const qa = '../_work/qa/r3-fx-elf';
 const muster = `<style>
 #probe {position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,var(--gruen),var(--gruen-dunkel));color:var(--schwarz);overflow:auto}
 #probe article {background:var(--weiss);padding:clamp(16px,4vw,48px);width:min(78vw,580px);box-shadow:0 12px 40px #0006; margin:40px auto 174px}
@@ -26,25 +26,95 @@ const fehler = [], messungen = [];
 let browser;
 try {
   browser = await launch({gpu:true});
-  for (const [name,width,height,hasTouch] of [['handy',390,844,true],['desktop',1440,900,false]]) {
+  for (const [name,width,height,hasTouch] of [['handy',390,844,true],['tablet',820,1180,true],['desktop',1440,900,false]]) {
     const page = await browser.newPage({viewport:{width,height},hasTouch});
     page.setDefaultTimeout(6000);
     page.on('pageerror', e => fehler.push(e.message));
     page.on('console', m => { if (m.type()==='error') fehler.push(m.location().url+': '+m.text()); });
     page.on('response', r => { if (r.status()>=400) fehler.push(r.url()); });
-    await page.goto(host.url+'?muster');
+    await page.goto(host.url+'#/');
     await page.waitForFunction(()=>window.__R3__?.deko?.messung().frames>=10);
     const gpu = await page.evaluate(()=>{
       const gl=document.createElement('canvas').getContext('webgl');
       return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL);
     });
     assert.doesNotMatch(gpu,/swiftshader|llvmpipe/i);
+    const elf = page.locator('.elf-tipp');
+    const druck = l => hasTouch ? l.tap() : l.click();
+    const blase = page.locator('.elf-blase');
+    const sprueche = [];
+    for (const ziel of ['einband','inhalt','suche']) {
+      await page.evaluate(z => location.hash = z==='einband' ? '/' : '/'+z, ziel);
+      await page.waitForSelector(`[data-hash="#/${ziel==='einband'?'':ziel}"]`);
+      await page.locator('.buch-lage').waitFor({state:'detached'});
+      assert(await blase.isHidden());
+      await druck(elf);
+      await blase.waitFor();
+      sprueche.push(await blase.locator('output').innerText());
+      const konflikt = await page.evaluate(async () => {
+        await document.querySelector('#elf img').decode();
+        await document.fonts.ready;
+        const box = s => document.querySelector(s).getBoundingClientRect();
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        const b = box('.elf-blase'), f = box('#elf img');
+        if (innerWidth<600 && (b.width>innerWidth*.7 || b.bottom>f.top)) return 'Handy';
+        for (const r of [b,f,box('.elf-rad')]) {
+          if (r.left<0 || r.top<0 || r.right>innerWidth || r.bottom>innerHeight) return 'Rand';
+          for (const el of document.querySelectorAll('.buch-fuss,.buch-papier>small,.buch-papier,.buch-einband,#buch-reiter a')) {
+            const q = el.getBoundingClientRect();
+            if (r.left<q.right && q.left<r.right && r.top<q.bottom && q.top<r.bottom) return [el.outerHTML.slice(0,60),q.toJSON(),r.toJSON()];
+          }
+        }
+        const m = box('.buch-menue');
+        for (const licht of document.querySelectorAll('.kette button')) {
+          const l = licht.getBoundingClientRect();
+          if (l.width && l.left<m.right && l.right>m.left && l.bottom>m.top) return 'Menü';
+        }
+      });
+      assert(!konflikt,JSON.stringify({name,ziel,konflikt}));
+      if (ziel!=='einband') {
+        assert(await page.locator('.buch-fuss').isVisible());
+        assert(await page.locator('.buch-papier>small').first().isVisible());
+      }
+      await page.screenshot({path:`${qa}/${name}-${ziel}.png`});
+      await druck(blase.locator('button'));
+      assert(await blase.isHidden());
+    }
+    assert.equal(sprueche[0],'Schlag mich auf!');
+    assert.equal(sprueche[2],'Ich siebe die Rezepte für dich!');
+    await druck(elf);
+    await druck(page.locator('.kette button').first());
+    assert(await blase.isHidden());
+    const kontrast = await page.evaluate(() => {
+      function luminanz(rgb) {
+        const [r,g,b] = rgb.match(/\d+/g).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+        return .2126*r+.7152*g+.0722*b;
+      }
+      const farbe = (s,k)=>luminanz(getComputedStyle(document.querySelector(s))[k]);
+      return (farbe('.elf-blase','backgroundColor')+.05)/(farbe('#elf output','color')+.05);
+    });
+    assert(kontrast>=4.5);
+    if (name==='handy') {
+      await druck(elf);
+      await blase.waitFor();
+      await blase.waitFor({state:'hidden',timeout:5000});
+    }
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.evaluate(()=>{
+      window.faltung = false;
+      new MutationObserver(()=>{ if(document.querySelector('.buch-streifen')) window.faltung=true; })
+        .observe(document.querySelector('#app'),{subtree:true,childList:true});
+    });
+    await druck(page.locator('.buch-fuss button').last());
+    await page.waitForURL(/#\/rezept\//);
+    assert.equal(await page.evaluate(()=>window.faltung),false);
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.goto(host.url+'?muster');
+    await elf.waitFor();
     await page.evaluate(html=>{
       document.querySelector('#app').hidden=true;
       document.body.insertAdjacentHTML('afterbegin',html);
     },muster);
-    const elf = page.locator('.elf-tipp');
-    const druck = l => hasTouch ? l.tap() : l.click();
     await druck(elf);
     await page.locator('#elf output').waitFor();
     const fonts = await page.evaluate(async()=>{
@@ -72,7 +142,7 @@ try {
     await page.evaluate(()=>location.hash='/inhalt');
     await page.locator('.staub').first().waitFor({state:'attached'});
     const stats = await page.evaluate(()=>window.__R3__.deko.messung());
-    messungen.push({name,gpu,fonts,...stats});
+    messungen.push({name,hasTouch,sprueche,kontrast,gpu,fonts,...stats});
     await druck(page.locator('.elf-rad'));
     await page.getByLabel('Schnee aus').check();
     await page.reload();
