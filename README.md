@@ -22,7 +22,7 @@ Ein Mensch ist der Auftraggeber.
 |---|---|---|---|---|
 | 1 | Diorama, Thema Weihnachten | [**Die Schneekugel**](runde-1-diorama/) – begehbares 3D-Diorama im Browser | Mi 02.12., 23:59 | 🟢 [spielbar](https://hydrahive.github.io/ShipIt-Advent/runde-1/), abgegeben am 02.12. (Tag `r1-abgabe`) · [Status](runde-1-diorama/docs/STATUS.md) |
 | 2 | Minigame, Thema Nikolaus | [**Nikolausabend**](runde-2-minigame/) – Heiligabend-Stube in 3D, fünf Päckchen unter dem Baum öffnen je ein Minispiel; Soundtrack aus sieben Lyria-Arrangements gemeinfreier Weihnachtslieder | Mi 09.12., 23:59 | 🟢 [spielbar](https://hydrahive.github.io/ShipIt-Advent/runde-2/), abgegeben am 07.12. (Tag `r2-abgabe`) · [Status](runde-2-minigame/docs/STATUS.md) · [Release](https://github.com/hydrahive/ShipIt-Advent/releases/tag/r2-abgabe) |
-| 3 | kommt So 13.12., 18:00 | – | Mi 16.12., 23:59 | – |
+| 3 | Web App, Thema Kochen & Backen | [**Runde 3**](runde-3-webapp/) – in Planung | Mi 16.12., 23:59 | 🟡 gestartet 13.12. · [Auftrag](runde-3-webapp/docs/AUFTRAG.md) · [Status](runde-3-webapp/docs/STATUS.md) |
 | 4 | kommt So 20.12., 18:00 | – | **Di** 22.12., 23:59 | – |
 
 ### Runde 1 · Die Schneekugel

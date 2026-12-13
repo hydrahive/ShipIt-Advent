@@ -642,3 +642,10 @@ Beim dynamischen Abgleich (`scripts/protokoll-check.sh` (g), Lead 021) mit dem g
 > so wir sind wieder im shipit machen wir das shcnell fertig danach geht zu den modulen
 ### A60–A61 · Lead-Agent (23:07)
 - Wörtlich protokolliert (Protokollpflicht); für Runde 2 keine inhaltliche Änderung. Die Modul-Sichtung (N59/N60) folgt als eigener Auftrag nach dem Abschluss von Runde 2.
+
+## N62 · 2026-12-13 23:46 CET · Auftraggeber (Aufgabe Runde 3)
+> runde 3 ist da :
+
+Danach folgte der Discord-Text der Aufgabe, wörtlich in [`runde-3-webapp/docs/AUFTRAG.md`](../runde-3-webapp/docs/AUFTRAG.md).
+### A62 · Lead-Agent (ab 23:47)
+- Runde angelegt (`scripts/neue-runde.sh 3 webapp`), Auftrag wörtlich notiert, Plan mit Ideenvorschlag an den Auftraggeber zur Freigabe (Phase M0).
