@@ -7,6 +7,12 @@ import { bewegung } from './blatt';
 
 export function init(): void {
   eigeneSeiten();
+  if (!document.querySelector("link[rel=icon]")) {
+    const icon = document.createElement("link");
+    icon.rel = "icon";
+    icon.href = "data:,";
+    document.head.append(icon);
+  }
   const app = document.getElementById('app')!;
   app.innerHTML = `<div class="buch">
     <div class="buch-buehne"></div>

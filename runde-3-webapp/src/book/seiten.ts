@@ -92,6 +92,13 @@ export function ausgabe(r: Route) {
       blatt.append(kopf, fuss);
     }
     blatt.insertBefore(papier, blatt.lastChild);
+    for (const rand of ["links", "rechts"]) {
+      const griff = document.createElement("span");
+      griff.className = `buch-griff ${rand}`;
+      griff.setAttribute("aria-hidden", "true");
+      griff.onclick = () => {}; // Touch-Ziel statt benachbartem Reiter
+      blatt.append(griff);
+    }
     el.append(blatt);
     const ende = renderer(s.seite)?.(s, papier);
     if (ende) aufraeumen.push(ende);

@@ -101,3 +101,7 @@
   .buch-einband {padding-block:10px}
   .buch-praegung h1 {font-size:min(7cqw,6vh)}
 }
+.buch-griff {position:absolute; top:0; bottom:0; width:17px; cursor:grab; z-index:1}
+.buch-griff.links {left:0}
+.buch-griff.rechts {right:0}
+.buch-text,.buch-griff {touch-action:pan-y pinch-zoom}
