@@ -36,3 +36,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/004-realismus-bilder.md
 - **Ergebnis:** schoko-crinkles-glutenfrei, christstollen, veganer-stollen, lebkuchen-gugelhupf, bratapfel
 - **Belege:** 10 WebP mit SHA256 in assets.jsonl
+
+### 006 · 2026-12-14 00:20 CET · Fünf Festessen vom Ofenrotkohl bis zur Maronensuppe
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, PIL
+- **Prompt/Auftrag:** prompts/004-realismus-bilder.md
+- **Ergebnis:** ofen-rotkohl, kartoffelkloesse, linsen-nuss-braten, lachs-kraeuterkruste, maronensuppe
+- **Belege:** 10 WebP mit SHA256 in assets.jsonl
