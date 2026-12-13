@@ -32,9 +32,6 @@ function sammeln() {
   }
   return [...liste.values()];
 }
-function text(p: Posten) {
-  return format(p.menge, p.einheit, p.z) + (p.einheit === 'stk' ? '' : ` ${ZUTATEN[p.z].name}`);
-}
 function ids(key: typeof KEYS.vorrat | typeof KEYS.abgehakt) {
   const werte = load<string[]>(key, []);
   return new Set(Array.isArray(werte) ? werte : []);
@@ -44,13 +41,14 @@ export function einkauf(el: HTMLElement) {
   const fertig = ids(KEYS.abgehakt);
   const zeilen = sammeln();
   const feld = document.createElement('div');
-  el.insertAdjacentHTML('beforeend', `<div class="pl-aktionen"><button class="knopf gruen">Teilen</button><button class="knopf">Drucken</button></div><div role="status"></div>`);
+  el.insertAdjacentHTML('beforeend', `<div class="pl-aktionen"><button class="knopf gruen">Liste teilen</button><button class="knopf">Drucken</button></div><div role="status"></div>`);
+  el.insertAdjacentHTML('beforeend', '<div class="pl-hilfe">✓ Besorgt · 🏠 Schon im Vorrat</div>');
   el.append(feld);
   const [teilen, drucken] = el.querySelectorAll('button');
   drucken.onclick = () => window.print();
   teilen.onclick = async () => {
-    const zeilen = Array.from(feld.children, kind => {
-      const name = kind.querySelector('b')?.textContent;
+    const zeilen = Array.from(feld.querySelectorAll('h3,.pl-zutat'), kind => {
+      const name = kind.querySelector('.pl-name')?.textContent;
       return name ? `${kind.querySelector('input')?.checked ? '☑' : '☐'} ${name}` : `\n${kind.textContent}`;
     });
     const text = ['Einkaufsliste – Weihnachtsbäckerei', ...zeilen].join('\n');
@@ -73,13 +71,21 @@ export function einkauf(el: HTMLElement) {
     div.className = 'pl-zutat';
     div.dataset.z = p.z;
     div.dataset.menge = String(p.menge);
-    div.innerHTML = `<label>${da ? '' : '<input type="checkbox">'}<span><b>${text(p)}</b><small>${[...p.rezepte].join(', ')}</small></span></label>
-      <button class="chip" aria-label="${ZUTATEN[p.z].name}: ${da ? 'wieder einkaufen' : 'hab ich'}">${da ? 'Zurück' : 'Hab ich'}</button>`;
+    const z = ZUTATEN[p.z];
+    const name = p.einheit === 'stk' && p.menge !== 1 ? z.plural ?? z.name : z.name;
+    const menge = p.einheit === 'stk' ? String(p.menge) : format(p.menge, p.einheit);
+    const info = `<span><span class="pl-name"><b>${menge}</b> ${name}</span><small>${[...p.rezepte].join(', ')}</small></span>`;
+    const aktion = da ? 'Wieder einkaufen' : 'Hab ich schon im Vorrat';
+    div.innerHTML = `${da ? info : `<label><input type="checkbox">${info}</label>`}
+      <button title="${aktion}" aria-label="${aktion}: ${name}">${da ? '↩' : '🏠'}</button>`;
     const check = div.querySelector('input');
     if (check) {
+      const haus = div.querySelector('button')!;
       check.checked = fertig.has(p.z);
+      haus.hidden = check.checked;
       // Das Audiomodul hört zentral auf change von Checkboxen (Plopp).
       check.onchange = () => {
+        haus.hidden = check.checked;
         if (check.checked) fertig.add(p.z); else fertig.delete(p.z);
         save(KEYS.abgehakt, [...fertig]);
       };

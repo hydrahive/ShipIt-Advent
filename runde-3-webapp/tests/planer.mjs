@@ -24,7 +24,7 @@ try {
       if (!gpu) return;
       await page.evaluate(()=>document.fonts.ready);
       await q('#elf output:visible').waitFor({state:'hidden',timeout:8500});
-      await page.screenshot({path:`../_work/qa/r3-world-planer/${art}-${name}.png`,fullPage:true});
+      await page.screenshot({path:`../_work/qa/r3-world-planer2/${art}-${name}.png`,fullPage:true});
     };
     async function bereit(s) {
       await q(s).first().waitFor();
@@ -43,14 +43,16 @@ try {
     await bereit('.pl-einkauf');
     assert.deepEqual(await q('[data-abteilung]').evaluateAll(els=>els.map(e=>e.dataset.abteilung)),
       ['obst-gemuese','nuesse-trockenobst','backzutaten','gewuerze','milch-kuehl']);
-    assert.equal(await q('[data-z=butter] b').innerText(),`${butter} g Butter`);
-    assert.match(await q('[data-z=ei] b').innerText(),/^2 /);
-    assert.match(await q('[data-z=vanille] b').innerText(),/^¾ TL/);
+    assert.equal(await q('[data-z=butter] .pl-name').innerText(),`${butter} g Butter`);
+    assert.match(await q('[data-z=ei] .pl-name').innerText(),/^2 /);
+    assert.match(await q('[data-z=vanille] .pl-name').innerText(),/^¾ TL/);
     await tap('[data-z=saft] label b');
     assert(await q('[data-z=saft] input').isChecked());
     await page.reload();
     await bereit('.pl-einkauf');
     assert(await q('[data-z=saft] input').isChecked());
+    assert(await q('[data-z=saft] button').isHidden());
+    assert.match(await q('[data-z=abrieb] button').getAttribute('aria-label'), /Vorrat/);
     await tap('[data-z=abrieb] button');
     assert.equal(await q('details [data-z=abrieb]').count(),1);
     assert(await q('details [data-z=abrieb]').isHidden());
@@ -63,12 +65,12 @@ try {
     assert(await q('#leiste-korb').isHidden());
     await bild('Druck');
     await page.emulateMedia({media:'screen'});
-    await tap('.pl-einkauf button:text-is("Teilen")');
+    await tap('.pl-einkauf button:text-is("Liste teilen")');
     await page.waitForFunction(()=>document.querySelector('.pl-einkauf [role=status]').textContent.includes('kopiert'));
     const geteilt = await page.evaluate(()=>navigator.clipboard.readText());
     assert(geteilt.includes(`${butter} g Butter`) && !geteilt.includes('Hab ich'));
     await page.evaluate(()=>Object.defineProperty(navigator,'share',{value:async ({text})=>{window.geteilt=text;}}));
-    await tap('.pl-einkauf button:text-is("Teilen")');
+    await tap('.pl-einkauf button:text-is("Liste teilen")');
     assert.equal(await page.evaluate(()=>window.geteilt),geteilt);
     await tap('.pl-einkauf summary');
     await tap('details [data-z=abrieb] button');
@@ -119,7 +121,7 @@ try {
     assert.equal(await q('.pl-karte').count(),2);
     if(name==='Desktop') {
       await page.evaluate(()=>window.__R3__.planer.inKorb('pfeffernuesse'));
-      assert.equal(await q('[data-z=saft] b').innerText(),'20 g Zitronensaft');
+      assert.equal(await q('[data-z=saft] .pl-name').innerText(),'20 g Zitronensaft');
     }
     geraete.push(`${width}x${height}`);
     await page.close();
