@@ -43,3 +43,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/002-npc-daten.md
 - **Ergebnis:** Die ID-Folge entspricht den Bildnamen und dem Inhaltsverzeichnis.
 - **Belege:** src/data/rezepte/getraenke.ts src/data/rezepte/index.ts
+
+### 007 · 2026-12-14 00:15 CET · Fehlertolerante Suche und kombinierte Ausschlussfilter
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/002-npc-daten.md
+- **Ergebnis:** Suchrang und Ersatzhinweise berücksichtigen die Zutaten statt separater Rezeptkennzeichen.
+- **Belege:** src/data/filter.ts src/data/index.ts
