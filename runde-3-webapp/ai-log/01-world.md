@@ -99,3 +99,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/008-world-planer.md
 - **Ergebnis:** Viertelstunden sind auch ohne Eingabe erreichbar. Suite prüft zusätzlich gemischte Einheiten und den Teilen-Aufruf.
 - **Belege:** src/planer
+
+### 015 · 2026-12-14 00:40 CET · Miniaturen nur einmal aus dem Bilderordner liefern
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/008-world-planer.md
+- **Ergebnis:** Vite benötigt nur die Pfade für die Fallback-Prüfung, keine Kopien im Asset-Bundle.
+- **Belege:** src/planer/backkorb.ts

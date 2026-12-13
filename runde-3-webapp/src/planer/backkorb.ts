@@ -1,6 +1,6 @@
 import { ausKorb, korb, rezepte, setzeFaktor } from './korb';
 
-const bilder = import.meta.glob('/public/bilder/rezepte/*-klein.webp', { query: '?url' });
+const bilder = new Set(Object.keys(import.meta.glob('/public/bilder/rezepte/*-klein.webp', { query: '?url' })));
 export function backkorb(el: HTMLElement) {
   for (const { rezeptId: id, faktor } of korb()) {
     const r = rezepte.get(id)!;
@@ -17,7 +17,7 @@ export function backkorb(el: HTMLElement) {
       <output>${n.toLocaleString('de-DE')} ${einheiten[einheit]}</output>
       <button class="chip" aria-label="Mehr ${r.titel}">+</button></div>`;
     const pfad = `/bilder/rezepte/${id}-klein.webp`;
-    if (`/public${pfad}` in bilder) {
+    if (bilder.has(`/public${pfad}`)) {
       const img = new Image();
       img.alt = '';
       img.loading = 'lazy';
