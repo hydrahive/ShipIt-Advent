@@ -203,3 +203,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/013-world-planer-feinschliff.md
 - **Ergebnis:** Größere Spurbeschriftungen und der Endzeitpunkt erleichtern die Orientierung. Der letzte laufende Schritt bleibt markiert.
 - **Belege:** src/planer
+
+### 030 · 2026-12-14 00:57 CET · Planer-Feinschliff im Kochbuch geprüft
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/013-world-planer-feinschliff.md
+- **Ergebnis:** SwiftShader und Vulkan: je drei Touchgrößen ohne Fehler. Druck ohne Saft und Abrieb; Endzeit 17:12, Temperaturfolgen 175/140/180 °C, Ofenbalken ohne Überschneidung.
+- **Belege:** npm run typecheck; npm run build; SHIPIT_PORT=18257 unter Sperre: node tests/planer.mjs und PLANER_GPU=1 node tests/planer.mjs; _work/qa/r3-world-planer2/
