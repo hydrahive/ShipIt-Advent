@@ -92,3 +92,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/007-npc-suche.md
 - **Ergebnis:** Soforttreffer, Gesundheitshinweis und korrigierbare Leersuche passen in eine scrollbare Buchseite.
 - **Belege:** src/suche/index.ts src/styles/suche.css
+
+### 014 · 2026-12-14 00:23 CET · Suchprofil und Rezeptwahl auf drei Touchgrößen prüfen
+- **Agent/Rolle:** schneekugel-npc / Suche
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/007-npc-suche.md
+- **Ergebnis:** Gegen die Datenlogik geprüft: 16 Diabetes-Treffer und fünf vegane ohne Schalenfrüchte auf jedem Gerät.
+- **Belege:** tests/suche.mjs
