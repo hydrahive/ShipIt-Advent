@@ -1,0 +1,27 @@
+#leiste { position:fixed; z-index:20; inset: max(4px, env(safe-area-inset-top)) 8px auto; display:flex; align-items:center; justify-content:center; gap:6px; pointer-events:none }
+#leiste > * { pointer-events:auto }
+.uhr-band { display:flex; min-width:0; gap:4px; overflow-x:auto; scrollbar-width:none }
+.uhr-band:empty { display:none }
+.uhr-band a { display:flex; gap:.3em; white-space:nowrap; align-items:center; padding:0 .6em; min-height:40px; font-size:.94rem; font-variant-numeric:tabular-nums; background:var(--gruen-dunkel); color:var(--weiss); border:2px solid var(--gold); border-radius:2em; text-decoration:none }
+.uhr-band span { max-width:9em; overflow:hidden; text-overflow:ellipsis }
+@media (max-width:650px) { .uhr-band span { position:absolute; width:1px; clip-path:inset(50%) } }
+.uhr-band a.uhr-alarm { background:var(--rot); order:-1 }
+@media (prefers-reduced-motion:no-preference) { .uhr-alarm { animation:uhr-blink .75s infinite alternate } }
+@keyframes uhr-blink { to { border-color:var(--weiss); box-shadow:inset 0 0 0 3px var(--rot-dunkel) } }
+.uhr-karte, .uhr-form { display:flex; align-items:center; gap:.45rem; margin:.75rem 0; color:var(--schwarz) }
+.uhr-karte { padding:.5rem .3rem; background:var(--weiss); border:1px solid var(--gold); border-radius:3rem 1rem 1rem 3rem; box-shadow:0 3px 0 var(--gold); overflow-wrap:anywhere }
+.uhr-ring { width:clamp(78px,30%,110px); flex:none; position:relative; display:grid; place-items:center; color:var(--gruen); container-type:inline-size }
+.uhr-ring svg { width:100%; display:block }
+.uhr-ring b { position:absolute; font:bold 18cqi system-ui; font-variant-numeric:tabular-nums; color:var(--schwarz) }
+.uhr-ring b::after { content:'✦'; position:absolute; left:0; right:0; text-align:center; top:90%; font-size:11cqi; color:var(--rot) }
+.uhr-karte[data-status=Pause] .uhr-ring { color:var(--gold) }
+.uhr-karte[data-status=Fertig] { border-color:var(--rot); color:var(--rot-dunkel) }
+.uhr-karte[data-status=Fertig] strong::before { content:'Fertig! · ' }
+.uhr-tasten { display:flex; gap:4px; margin-top:.32rem; flex-wrap:wrap }
+.uhr-form { flex-wrap:wrap }
+.uhr-form input { box-sizing:border-box; font:inherit; min-width:0; min-height:42px; width:4rem; border:1px solid var(--gruen); background:var(--weiss); color:var(--schwarz); border-radius:.5rem; padding:.3em }
+.uhr-form input:first-child { flex:1 0 7em }
+.uhr-tasten button, .uhr-form button { min-width:42px; min-height:42px; padding:.35em .55em; border:none; border-radius:.75rem; background:var(--gruen); color:var(--weiss); font:bold .95rem system-ui; cursor:pointer }
+.uhr-tasten .uhr-stopp { background:var(--papier); color:var(--rot-dunkel) }
+.uhr-tasten .uhr-aus { background:var(--rot) }
+.uhr-tasten button:active, .uhr-form button:active { transform:translateY(2px) }

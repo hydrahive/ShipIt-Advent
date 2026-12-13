@@ -8,3 +8,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/006-audio-timer.md
 - **Ergebnis:** Absolute Endzeiten überstehen inaktive Tabs und Neuladen.
 - **Belege:** src/timer/uhr.ts, tests/timer.mjs (UI folgt)
+
+### 002 · 2026-12-14 00:20 CET · Eieruhren für Rezept und Küche mit Alarmleiste
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/006-audio-timer.md
+- **Ergebnis:** Gleiche Uhren auf beiden Seiten, sichtbarer Alarm und Bildschirm-Wachschutz während der Küchenarbeit.
+- **Belege:** src/timer/index.ts, src/timer/timer.css
