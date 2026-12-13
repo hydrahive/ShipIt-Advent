@@ -6,7 +6,10 @@ export function scrollHinweis(papier: HTMLElement, blatt: HTMLElement) {
   mehr.textContent = 'Mehr ↓';
   mehr.hidden = true;
   mehr.setAttribute('aria-label', `${blatt.getAttribute('aria-label')} weiter nach unten scrollen`);
-  mehr.onclick = () => flaeche.scrollBy({top: Math.max(50, flaeche.clientHeight * .74)});
+  mehr.onclick = () => {
+    flaeche.scrollBy({top: Math.max(50, flaeche.clientHeight * .74)});
+    messen();
+  };
   blatt.append(mehr);
   function messen() {
     const weiter = flaeche.scrollHeight - flaeche.clientHeight - flaeche.scrollTop > 2;
