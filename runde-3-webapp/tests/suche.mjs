@@ -5,7 +5,7 @@ import { REZEPTE, passt, HINWEIS, ALLERGEN_NAMEN, UNVERTRAEGLICH_NAMEN } from '.
 
 const gpu = process.argv.includes('--gpu');
 const bilder = '../_work/qa/r3-npc-suche';
-const helfer = gpu ? await import(process.env.SHIPIT_GPU_PAGE ?? './tools/gpu-page.mjs') : null;
+const helfer = gpu ? await import(process.env.SHIPIT_GPU_PAGE ?? '../../runde-1-diorama/tests/tools/gpu-page.mjs') : null;
 if (gpu) await mkdir(bilder,{recursive:true});
 const server = await preview();
 const fehler = [], geraete = [];
@@ -36,6 +36,7 @@ try {
       assert.ok(await seite.evaluate(el=>el.scrollWidth <= el.clientWidth+1));
       if (gpu) {
         await page.evaluate(()=>document.fonts.ready);
+        if (width === 390) await page.locator('#elf output').waitFor({state:'hidden',timeout:8000});
         await page.screenshot({path:`${bilder}/${name}-${suffix}.png`});
       }
     };

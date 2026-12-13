@@ -60,7 +60,7 @@ function render(_route:Route, el:HTMLElement) {
   const titel = element('h2','seite-titel zuckerguss','Was backen wir heute?');
   const feld = element('input','');
   feld.type = 'search';
-  feld.placeholder = 'Rezept, Zutat oder Stichwort';
+  feld.placeholder = 'Rezept oder Zutat';
   feld.setAttribute('aria-label',titel.textContent!);
   const kopf = element('div','suchkopf');
   const panel = element('div','suchpanel');
@@ -87,6 +87,10 @@ function render(_route:Route, el:HTMLElement) {
   seite.append(titel,kopf,status,aktiv,hinweis,panel,liste);
   el.replaceChildren(seite);
   let timer:number | undefined;
+  feld.onchange = () => {
+    clearTimeout(timer);
+    if (feld.value !== aktuellerFilter().text) setze({...aktuellerFilter(),text:feld.value},false);
+  };
   feld.oninput = () => {
     clearTimeout(timer);
     timer = window.setTimeout(()=>setze({...aktuellerFilter(),text:feld.value},false),120);

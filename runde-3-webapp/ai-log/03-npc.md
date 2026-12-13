@@ -99,3 +99,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/007-npc-suche.md
 - **Ergebnis:** Gegen die Datenlogik geprüft: 16 Diabetes-Treffer und fünf vegane ohne Schalenfrüchte auf jedem Gerät.
 - **Belege:** tests/suche.mjs
+
+### 015 · 2026-12-14 00:25 CET · Kurzen Suchhinweis zeigen und schnelle Eingaben übernehmen
+- **Agent/Rolle:** schneekugel-npc / Suche
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/007-npc-suche.md
+- **Ergebnis:** Bei Fokuswechsel vor Ablauf der Entprellung den Suchtext erhalten. Handyfoto nach dem Elfentipp aufnehmen.
+- **Belege:** src/suche/index.ts tests/suche.mjs
