@@ -3,7 +3,7 @@ export function scrollHinweis(papier: HTMLElement, blatt: HTMLElement) {
   const flaeche = papier.querySelector<HTMLElement>(':scope > .rezeptsuche') ?? papier;
   const mehr = document.createElement('button');
   mehr.className = 'buch-mehr';
-  mehr.textContent = 'Mehr ↓';
+  mehr.textContent = 'Scrollen ↓';
   mehr.hidden = true;
   mehr.setAttribute('aria-label', `${blatt.getAttribute('aria-label')} weiter nach unten scrollen`);
   mehr.onclick = () => {

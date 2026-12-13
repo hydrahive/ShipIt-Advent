@@ -7,7 +7,7 @@
 .rz-foto img {display:block; width:100%; height:auto; object-fit:cover}
 .rz-zutaten img {height:clamp(124px,20dvh,210px)}
 .rz-regler {display:flex; align-items:center; justify-content:center; gap:12px; margin:.8em 0}
-.rz-regler .knopf {width:46px; font-size:1.5rem; line-height:1}
+.rz-regler .knopf {width:50px; min-height:48px; font-size:1.6rem; line-height:1}
 .rz-regler output {min-width:6em; text-align:center; font-weight:bold; color:var(--gruen-dunkel)}
 .rz-korb {display:flex; margin:auto}
 .rz-meldung {display:block; text-align:center; color:var(--gruen-dunkel)}
