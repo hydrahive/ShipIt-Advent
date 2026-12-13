@@ -64,3 +64,52 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/002-npc-daten.md
 - **Ergebnis:** Säfte und Essig ausdrücklich vegan einkaufen; Garprüfung mit eigener Uhr und keine geteilten Schrittobjekte.
 - **Belege:** src/data/zutaten.ts src/data/rezepte/festessen.ts src/data/rezepte/hilfe.ts
+
+### 010 · 2026-12-14 00:21 CET · Tippfehler auch in zusammengesetzten Wörtern erkennen
+- **Agent/Rolle:** schneekugel-npc / Suche
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/007-npc-suche.md
+- **Ergebnis:** Begrenzte Wortfenster finden lebkuhen in Elisenlebkuchen und Lebkuchenmännern.
+- **Belege:** src/data/filter.ts tests/daten.mjs
+
+### 011 · 2026-12-14 00:21 CET · Suchprofil und Rezeptfolge synchronisieren
+- **Agent/Rolle:** schneekugel-npc / Suche
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/007-npc-suche.md
+- **Ergebnis:** Nur Filter speichern; die freie Texteingabe darf keine Profilwarnungen auslösen.
+- **Belege:** src/suche/profil.ts
+
+### 012 · 2026-12-14 00:22 CET · Rezeptkarten mit Bildersatz und Portionswerten anlegen
+- **Agent/Rolle:** schneekugel-npc / Suche
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/007-npc-suche.md
+- **Ergebnis:** Die Bildauswahl vermeidet Anfragen für noch nicht gelieferte Fotos; Ernährung und Zeit stammen aus info().
+- **Belege:** src/suche/karten.ts
+
+### 013 · 2026-12-14 00:23 CET · Suchseite mit Filtergruppen und abwählbaren Profilchips
+- **Agent/Rolle:** schneekugel-npc / Suche
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/007-npc-suche.md
+- **Ergebnis:** Soforttreffer, Gesundheitshinweis und korrigierbare Leersuche passen in eine scrollbare Buchseite.
+- **Belege:** src/suche/index.ts src/styles/suche.css
+
+### 014 · 2026-12-14 00:23 CET · Suchprofil und Rezeptwahl auf drei Touchgrößen prüfen
+- **Agent/Rolle:** schneekugel-npc / Suche
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/007-npc-suche.md
+- **Ergebnis:** Gegen die Datenlogik geprüft: 16 Diabetes-Treffer und fünf vegane ohne Schalenfrüchte auf jedem Gerät.
+- **Belege:** tests/suche.mjs
+
+### 015 · 2026-12-14 00:25 CET · Kurzen Suchhinweis zeigen und schnelle Eingaben übernehmen
+- **Agent/Rolle:** schneekugel-npc / Suche
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/007-npc-suche.md
+- **Ergebnis:** Bei Fokuswechsel vor Ablauf der Entprellung den Suchtext erhalten. Handyfoto nach dem Elfentipp aufnehmen.
+- **Belege:** src/suche/index.ts tests/suche.mjs
+
+### 016 · 2026-12-14 00:28 CET · Bildbestand ohne doppelte WebP-Dateien prüfen
+- **Agent/Rolle:** schneekugel-npc / Suche
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/007-npc-suche.md
+- **Ergebnis:** Nur die Dateinamen auslesen. Kontrast des Platzhalters erhöhen, Getränkefilter und Laktose per Touch prüfen.
+- **Belege:** src/suche/karten.ts src/styles/suche.css tests/suche.mjs
