@@ -112,3 +112,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/012-realismus-appbilder.md
 - **Ergebnis:** bilder/app/vorschau.jpg
 - **Belege:** SHA256 in assets.jsonl; Weihnachtskochbuch als Vorschau beim Teilen
+
+### 017 · 2026-12-14 00:43 CET · Vier Kapitelbilder in Gouache
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/012-realismus-appbilder.md
+- **Ergebnis:** bilder/deko/kapitel-plaetzchen.webp, bilder/deko/kapitel-kuchen.webp, bilder/deko/kapitel-festessen.webp, bilder/deko/kapitel-getraenke.webp
+- **Belege:** SHA256 in assets.jsonl; Vier Kapitelbilder in Gouache
