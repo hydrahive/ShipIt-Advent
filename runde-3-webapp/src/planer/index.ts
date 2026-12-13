@@ -1,3 +1,5 @@
+import { registriere } from "../core/seiten";
+import { backkorb } from "./backkorb";
 import { on } from '../core/events';
 import * as api from './korb';
 import '../styles/planer.css';
@@ -21,6 +23,25 @@ function zaehler() {
 }
 export function init(): void {
   zaehler();
+  seite('backkorb', 'Mein Backkorb', backkorb);
   const w = window as Window & { __R3__?: Record<string, unknown> };
   (w.__R3__ ??= {}).planer = { ...api };
+}
+
+function seite(name: 'backkorb'|'einkauf'|'backplan', titel: string, render: (el: HTMLElement) => void) {
+  registriere(name, (_, el) => {
+    const box = document.createElement('section');
+    box.className = `pl pl-${name}`;
+    el.replaceChildren(box);
+    function zeichne() {
+      const fokus = box.contains(document.activeElement) && document.activeElement?.getAttribute('aria-label');
+      box.innerHTML = `<h2 class="seite-titel">${titel}</h2>`;
+      if (api.korb().length) render(box);
+      else box.insertAdjacentHTML('beforeend', `<p class="zettel">Huch, nur Krümel im Korb! Such dir etwas Feines aus.</p>
+        <a class="knopf gruen" href="#/suche">Rezepte suchen</a>`);
+      if (fokus) box.querySelector<HTMLElement>(`[aria-label="${CSS.escape(fokus)}"]`)?.focus({preventScroll:true});
+    }
+    zeichne();
+    return on('backkorb', zeichne);
+  });
 }

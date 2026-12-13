@@ -1,3 +1,14 @@
 #leiste-korb { padding: .25rem .55rem; pointer-events: auto; }
 #leiste-korb[hidden] { display: none; }
 #leiste-korb:only-child { position: fixed; z-index: 20; top: 6px; right: 12px; }
+.pl { box-sizing:border-box; height:100%; overflow:auto; overscroll-behavior:contain; padding:8px; scrollbar-width:thin; overflow-wrap:anywhere; }
+.pl a:not(.knopf) { color:var(--gruen-dunkel); font-weight:bold; padding-block:10px; }
+.pl button { min-height:44px; min-width:44px; }
+.pl-aktionen,.pl-menge { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:center; margin:16px 0; }
+.pl-karte { display:grid; grid-template-columns:22% 1fr auto; gap:4px 10px; align-items:center; border-bottom:2px dotted var(--gold); padding:10px 0; }
+.pl-karte span { grid-row:span 2; background:var(--weiss); color:var(--rot); font-size:2rem; rotate:-4deg; box-shadow:var(--schatten); border:4px solid var(--weiss); text-align:center; }
+.pl-karte img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+.pl-karte>button { border:none; background:none; color:var(--rot); font-size:1.75rem; }
+.pl-menge { grid-column:2/-1; margin:0; justify-content:start; }
+.pl-menge button { padding:0; font-size:1.25rem; }
+.pl-menge output { min-width:5.5em; text-align:center; font-weight:bold; }

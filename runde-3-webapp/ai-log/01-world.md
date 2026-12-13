@@ -64,3 +64,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/008-world-planer.md
 - **Ergebnis:** Rezeptseiten und Planer teilen Faktoren über die Ereignis-API.
 - **Belege:** src/planer
+
+### 010 · 2026-12-14 00:33 CET · Backkorb als Buchseite mit Mengenreglern öffnen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/008-world-planer.md
+- **Ergebnis:** Große Touchfelder passen Stückzahlen und Portionen direkt an.
+- **Belege:** src/planer
