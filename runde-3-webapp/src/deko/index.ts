@@ -69,9 +69,10 @@ export function init(): void {
       <label class="schalter"><input type="checkbox">Schnee aus</label>
       <label class="schalter"><input type="checkbox">Weniger Bewegung</label>
     </div>
-    <button class="elf-tipp" aria-label="Nächster Elfentipp"><span aria-hidden="true">🧝</span></button>`;
+    <button class="elf-tipp" aria-label="Nächster Elfentipp"><img loading="lazy" src="./bilder/figuren/elf-winkt.webp" alt=""></button>`;
   const [aus, weniger] = elf.querySelectorAll('input');
   const [rad, figur] = elf.querySelectorAll('button');
+  const bild = figur.querySelector('img')!;
   const optionen = elf.querySelector<HTMLElement>('.elf-optionen')!;
   const blase = elf.querySelector('output')!;
   const media = matchMedia('(prefers-reduced-motion: reduce)');
@@ -103,19 +104,20 @@ export function init(): void {
   rad.onclick = () => klappe(optionen.hidden);
   elf.onkeydown = ({key}) => { if (key === 'Escape') { klappe(false); rad.focus(); } };
   let i = 0, ende = 0;
-  function sage(text: string) {
+  function sage(text: string, pose = 'zeigt') {
     if (!optionen.hidden) return;
+    bild.src = `./bilder/figuren/elf-${pose}.webp`;
     blase.textContent = text;
     blase.hidden = false;
     clearTimeout(ende);
-    ende = window.setTimeout(() => blase.hidden = true, 6500);
+    ende = window.setTimeout(() => { blase.hidden = true; bild.src = './bilder/figuren/elf-winkt.webp'; }, 6500);
   }
-  function tipp() { sage(tipps[i++ % tipps.length]); }
+  function tipp() { sage(tipps[i % tipps.length], i++ % 2 ? 'zeigt' : 'backt'); }
   figur.onclick = () => { klappe(false); tipp(); };
   setInterval(() => { if (!ruhe && !document.hidden && blase.hidden) tipp(); }, 50000);
   on('timer:fertig', () => sage("Raus damit, sonst wird's Kohle!"));
   on('filter', () => sage('Ich siebe die Rezepte für dich!'));
-  on('backkorb', () => sage('Den Korb trag ich!'));
+  on('backkorb', () => sage('Den Korb trag ich!', 'backt'));
 
   const kette = deko.querySelector('.kette')!;
   for (let j=0; j<20; j++) {

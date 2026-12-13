@@ -25,7 +25,7 @@
 #elf button { pointer-events:auto; border:0; padding:0; border-radius:50%; color:var(--weiss); background:var(--gruen-dunkel); }
 #elf .elf-rad { width:44px; height:44px; font-size:1.5rem; border:2px solid var(--weiss); }
 #elf .elf-tipp { width:clamp(54px,8vw,112px); background:transparent; font-size:3rem; }
-#elf .elf-tipp > * { display:block; width:100%; animation:wippen 5s infinite; transform-origin:bottom; }
+#elf .elf-tipp > * { display:block; width:100%; aspect-ratio: .7; object-fit:contain; animation:wippen 5s infinite; transform-origin:bottom; }
 @keyframes wippen { 50% { transform:rotate(4deg) translateY(-3px); } }
 #elf output,#elf .elf-optionen {
   position:absolute; right:.35rem; bottom:calc(100% + .6rem); background:var(--weiss); border:2px solid var(--gruen);

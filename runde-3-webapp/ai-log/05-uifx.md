@@ -15,3 +15,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/003-fx-stil.md
 - **Ergebnis:** Schmuck separat steuern und Bewegungswünsche respektieren. Paketlizenz des Titelfonts korrigiert.
 - **Belege:** src/deko/index.ts, src/styles/deko.css, docs/STIL.md
+
+### 003 · 2026-12-14 00:14 CET · feat(r3): Drei freigestellte Elfenposen für Backtipps einsetzen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/003-fx-stil.md
+- **Ergebnis:** Ein gemeinsamer Figurenbogen hält die drei Posen konsistent.
+- **Belege:** analyze_image: sauber freigestellt, anschließend 6 px Rand ergänzt. Prüfsummen in ai-log/assets.jsonl.
