@@ -35,3 +35,11 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
 - Bildprüfung (analyze_image): Nikolaus sauber freigestellt, keine bekannte Figur, „Ho ho ho!“ gut lesbar. Mängel für Feinschliff: Sprechblase ohne Zipfel; **gesperrte Helfer im Klicker komplett durchgestrichen** (wirkt wie Bug); Backelf-Icon vor Dunkelgrün kontrastarm.
 - `tests/egg.mjs` angepasst: Rätselzettel erst prüfbar, wenn das Impressum (src/book) gemergt ist; `requestfailed` mit `ERR_ABORTED` (Abbruch durch reload) zählt nicht, HTTP ≥ 400 weiter Fehler. Lauf auf main: `{"egg":true,…,"ho":true,"gold":true,"offline":14400,"fehler":[]}`.
 - Merge `96d4fdc`, `main.ts` hängt `egg()` ein.
+
+## 006 · 2026-12-14 00:31–00:50 CET · Merge 001, 004, 006, 007 und Integration
+- Berichte: 001 Kochbuch (a7be26e0, `435c65f`, K1/K2/K4/K5/T4/T6 ✅), 004 Bilder (1e151d7f, 3 Buchgrafiken + 27 Rezeptfotos + Kleinversionen, 57 WebP, 3,26 MB, alle registriert), 006 Timer/Ton (5581f92c, `32776d0`, Z1–Z3/K3/G5 ✅), 007 Suche (34fa615e, R2–R6 ✅, „lebkuhen“ findet Elisenlebkuchen).
+- Besitzprüfung: `git diff --name-only main...<branch>` je Branch nur in eigenen Pfaden ✓. Merges `15a3c84` (Reihenfolge Kochbuch → Bilder → Timer → Suche, nur ai-log/assets.jsonl automatisch zusammengeführt).
+- `main.ts`: alle Module eingehängt (deko, ton, timer, suche, egg, buch zuletzt, dann Router). Übergangs-Renderer `rezept`: Teil `timer` → `rezeptTimerSeite`, übrige Teile Platzhalter bis 009.
+- Gesamtlauf 1 (`_work/qa/r3-gesamt-1`): build 0, daten 0, **buch 1**, deko 0, egg 0, suche 0, timer 0. Ursache: `tests/buch.mjs:52` verlangte `aria-label` an jedem Knopf im Buch; die Filter-Chips der Suche haben sichtbaren Text (barrierefrei). Prüfung auf „aria-label ODER Text“ geändert → buch 0.
+- Lead-Rundgang GPU (`tests/tools/lead-rundgang.mjs`, `_work/qa/r3-rundgang-1/`, 10 Bilder, 0 Fehler/404). Bildkritik (analyze_image, wörtlich gekürzt): Buch-Metapher „funktioniert grundsätzlich sehr gut“, „hochwertig, verspielt-weihnachtlich: Ja, absolut“. Mängel → Aufträge 009–011: Elf-Sprechblase verdeckt Inhalt und Seitenzahlen; Listen am Seitenende hart abgeschnitten (kein Scroll-Hinweis); doppelte Schleife auf dem Einband; Rezeptseiten Platzhalter; „Meine Eieruhren“ leer und Eingabezeile gequetscht; Allergen-Symbole klein und kontrastarm.
+- Testseite 18104 = `15a3c84` + Integration.

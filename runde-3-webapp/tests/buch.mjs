@@ -49,7 +49,9 @@ try {
       await ton.tap();
       await page.evaluate(() => window.papier = 0);
     }
-    assert.equal(await page.locator('.buch button:not([aria-label])').count(),0);
+    // Jeder Knopf braucht einen zugänglichen Namen (aria-label ODER sichtbarer Text). Lead 006: Seiteninhalte
+    // anderer Module (z. B. Filter-Chips der Suche) haben Text statt aria-label – das ist barrierefrei.
+    assert.deepEqual(await page.$$eval('.buch button', bs => bs.filter(b => !(b.getAttribute('aria-label') || b.textContent.trim())).map(b => b.outerHTML.slice(0, 80))), []);
     const cdp = await page.context().newCDPSession(page);
     async function zug(anteil, maus = false) {
       const {x,y,width:w,height:h} = await page.locator('.buch-buehne').boundingBox();
