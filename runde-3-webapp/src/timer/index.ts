@@ -120,9 +120,8 @@ function seite(el: HTMLElement) {
         </svg>
         <span>Ich zähle die Minuten,<br>du die Plätzchen!</span>
       </div>
-      <h3>Typische Backzeiten</h3>
+      <h3>Typische Backzeiten</h3><small>Antippen startet die kürzere Zeit.</small>
       <div class="uhr-zeiten"></div>
-      <small>Antippen startet die kürzere Zeit. Dann nachsehen und bei Bedarf verlängern.</small>
     </div></section>`;
   const [name, min] = el.querySelectorAll('input');
   function los(minuten: number, vorschlag: string) {

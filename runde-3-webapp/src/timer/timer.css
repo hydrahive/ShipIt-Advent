@@ -36,6 +36,11 @@
 .uhr-tipp svg { flex:none; width:clamp(54px,18%,86px); rotate:-10deg }
 .uhr-leer h3 { font:700 1.7rem var(--titel); color:var(--rot-dunkel); margin:.3em 0 }
 .uhr-zeiten { display:grid; margin-bottom:.45rem }
+@media (max-height:900px) {
+  .uhr-tipp { margin:.6rem .25rem .4rem; padding:.4rem }
+  .uhr-leer h3 { margin:.15em 0 0 }
+  .uhr-form { margin:.55rem 0 }
+}
 .uhr-zeiten button { display:flex; align-items:center; justify-content:space-between; min-height:44px; padding:0 .5em; border:none; border-bottom:1px dashed var(--gruen); background:none; color:var(--gruen-dunkel); font-weight:bold }
 .uhr-zeiten span { font-weight:normal; font-variant-numeric:tabular-nums }
 .uhr-zeiten button:is(:hover,:active) { background:var(--weiss); color:var(--rot-dunkel) }

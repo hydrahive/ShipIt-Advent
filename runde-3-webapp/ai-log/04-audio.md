@@ -85,3 +85,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
 - **Ergebnis:** Schnellwahl und typische Zeiten antippen, drei Uhren prüfen und die Meldung direkt vom aktiven Worker lesen.
 - **Belege:** tests/timer.mjs: 390, 820 und 1440 px, 480/600/360 s, ein Alarm je Gerät, keine Fehler
+
+### 013 · 2026-12-14 00:45 CET · Hinweis zur kürzeren Backzeit über die Auswahlliste setzen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
+- **Ergebnis:** Der Hinweis lag auf dem Handy hinter der Sprechblase und muss vor dem Antippen lesbar sein.
+- **Belege:** src/timer/index.ts:123, src/timer/timer.css; GPU-Befund 390×844
