@@ -61,6 +61,8 @@ assert.ok(!passt(probe('fehlt',1),{...profil,ohne:['ei']}));
 assert.match(HINWEIS,/keine medizinische Beratung/);
 assert.equal(normalisiere('ÄÖÜ ß Café'),'aou ss cafe');
 assert.equal(suche('platzchen').filter(r=>r.kategorie==='plaetzchen').length,16);
+assert.ok(suche('lebkuhen').some(r => r.id === 'elisenlebkuchen'));
+assert.ok(suche('lebkuhen').some(r => r.id === 'vegane-lebkuchenmaenner'));
 assert.equal(suche('zimt')[0],sterne);
 for (const s of ['vanilekipferl','vanillekipferll','vanillakipferl','vanillekipfrel','vani','hörnchen','omas rezept mandeln']) assert.equal(suche(s)[0],kipferl,s);
 assert.ok(suche('weizenmehl',[kipferl]).includes(kipferl));

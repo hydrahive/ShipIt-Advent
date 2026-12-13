@@ -64,3 +64,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/002-npc-daten.md
 - **Ergebnis:** Säfte und Essig ausdrücklich vegan einkaufen; Garprüfung mit eigener Uhr und keine geteilten Schrittobjekte.
 - **Belege:** src/data/zutaten.ts src/data/rezepte/festessen.ts src/data/rezepte/hilfe.ts
+
+### 010 · 2026-12-14 00:21 CET · Tippfehler auch in zusammengesetzten Wörtern erkennen
+- **Agent/Rolle:** schneekugel-npc / Suche
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/007-npc-suche.md
+- **Ergebnis:** Begrenzte Wortfenster finden lebkuhen in Elisenlebkuchen und Lebkuchenmännern.
+- **Belege:** src/data/filter.ts tests/daten.mjs

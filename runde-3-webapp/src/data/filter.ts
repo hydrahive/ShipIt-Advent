@@ -29,6 +29,17 @@ function fast(a:string, b:string): boolean {
   return a.slice(i+1) === b.slice(i+1) ||
     (a[i] === b[i+1] && a[i+1] === b[i] && a.slice(i+2) === b.slice(i+2));
 }
+// Für Komposita reichen Fenster mit höchstens einer Längendifferenz.
+function teilwort(wort:string, kandidat:string): boolean {
+  if (fast(wort,kandidat)) return true;
+  if (kandidat.length < 8 || kandidat.length <= wort.length) return false;
+  for (let start = 0; start <= kandidat.length - wort.length + 1; start++) {
+    for (let n = wort.length - 1; n <= wort.length + 1 && start + n <= kandidat.length; n++) {
+      if (fast(wort,kandidat.slice(start,start+n))) return true;
+    }
+  }
+  return false;
+}
 function rang(r:Rezept, woerter:string[]): number {
   if (!woerter.length) return 1;
   const felder = [r.titel, r.untertitel ?? '', r.schlagworte.join(' '),
@@ -39,7 +50,7 @@ function rang(r:Rezept, woerter:string[]): number {
     for (const [i, feld] of felder.entries()) {
       const basis = (felder.length-i)*4;
       if (feld.includes(wort)) bester = Math.max(bester, basis + (feld.startsWith(wort) ? 2 : 1));
-      else if (wort.length >= 5 && feld.split(' ').some(w => fast(wort,w))) bester = Math.max(bester,basis);
+      else if (wort.length >= 5 && feld.split(' ').some(w => teilwort(wort,w))) bester = Math.max(bester,basis);
     }
     if (!bester) return 0;
     summe += bester;
