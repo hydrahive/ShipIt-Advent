@@ -1,6 +1,6 @@
 # KI-Log: Audio (Runde 3)
 
-Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+Format und Regeln: `ai-log/README.md`.
 
 ### 001 · 2026-12-14 00:19 CET · Endzeiten und Test für parallele Eieruhren
 - **Agent/Rolle:** schneekugel-audio / Audio
@@ -36,3 +36,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/006-audio-timer.md
 - **Ergebnis:** Das kleine Buch braucht Platz links für das Lesezeichen; die Suite prüft Musikstart und Navigation per Chip.
 - **Belege:** tests/timer.mjs: 390 und 1440, je 240/540/180 s, ein Ablauf, keine Fehler
+
+### 006 · 2026-12-14 00:27 CET · GPU- und Schnittstellenprüfung
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/006-audio-timer.md
+- **Ergebnis:** Lokale Einbindung mit Kochbuch, Rezeptdaten und Basisstil: 27 Rezepte, 111 passende Eieruhren. Wake Lock einmal erhalten und freigegeben, eine Benachrichtigung, Vibration angefordert, 16 Oszillatoren für zwei Glocken in 10,5 s.
+- **Belege:** npm run build; tests/timer.mjs (390×844, 1440×900, 0 Konsolenfehler); lokale GPU-Proben _work/qa/r3-audio-timer/
