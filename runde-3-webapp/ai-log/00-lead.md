@@ -48,3 +48,9 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
 - Bericht 88058d91 (`dcc68cd`): Backkorb-API und Zähler, Einkaufsliste (Butter 405 g zusammengefasst, nach Abteilung, abhaken, Vorrat, Teilen, Drucken), Backplan (Ofenbelegung, Kühlen, Timer-Knöpfe; Ende 1032 min ab Test-Start), Klicker-Fixes. P1–P3, T4 ✅, GPU-Suite grün.
 - Besitz ✓. Merge `aa93a94`, `main.ts` hängt `planer()` ein. **Gesamtlauf 2** (`_work/qa/r3-gesamt-2`): build, daten, buch, deko, egg, planer, suche, timer = 0.
 - Bildprüfung (analyze_image, `_work/qa/r3-world-planer/stapel-handy.png`, `Backplan-Desktop.png`): „sehr stimmiges, liebevolles Weihnachts-Design“. Mängel → 013: Checkbox UND „Hab ich“ je Zeile (doppelt, Zustand widersprüchlich); Backplan nur Liste, „keine echte Zeitleiste / fehlende Ofen-Spur“; Feld „Bleche je Ofen“ mischt Heizart; Karten hoch (nur 3,5 von 20 Schritten sichtbar); abgehakte Zeilen werden mitgedruckt; Reiter „Backplan“ fehlt. Abgeschnittene Listen: global in 009.
+
+## 008 · 2026-12-14 00:47–01:05 CET · Merge 010 (Elf) und 012 (App-Bilder)
+- 010 (18f9ea19, `a4d28ee`): Blase ≤ 4,8 s, ortsabhängig, ✕/Escape, keine Überdeckung in 9 Gerät×Seite-Kombinationen (Rechteck-Test). 012 (b04d7856): Icons 192/512/maskable, favicon, vorschau.jpg 1200×630, 4 Kapitel- und 2 Leer-Illustrationen, alle registriert; 48-px-Icon erkennbar.
+- Besitz ✓, Merges ok. Eigene Prüfung `vorschau.jpg` (analyze_image): keine Schrift/Marke, keine KI-Fehler bis auf „minimale Unsauberkeiten … im Aquarellstil kaum auffallend“, „sehr einladend und festlich“.
+- `index.html`: favicon, Open-Graph-/Twitter-Tags mit absoluter Vorschau-URL (Discord-Einbettung).
+- Gesamtlauf 3: **deko 1**. Ursache: `tests/deko.mjs:100` wartete 5,0 s auf das Schließen der Blase, die nach 4,8 s schließt; unter Last (Load 4,6) zu knapp. 2 Einzelläufe: 0, 1 (wackelig). Timeout auf 9 s → 3/3 Läufe 0.

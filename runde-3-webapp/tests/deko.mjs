@@ -97,7 +97,8 @@ try {
     if (name==='handy') {
       await druck(elf);
       await blase.waitFor();
-      await blase.waitFor({state:'hidden',timeout:5000});
+      // Blase schließt nach 4,8 s (src/deko/index.ts); 5,0 s Puffer war unter Last zu knapp (Lead 008).
+      await blase.waitFor({state:'hidden',timeout:9000});
     }
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.evaluate(()=>{
