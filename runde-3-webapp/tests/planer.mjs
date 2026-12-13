@@ -1,0 +1,129 @@
+import assert from 'node:assert/strict';
+import { launch, preview } from './tools/browser.mjs';
+import { REZEPTE, skaliere } from '../src/data/index.ts';
+
+const gpu = process.env.PLANER_GPU === '1';
+const server = await preview();
+const fehler = [], geraete = [];
+const ids = ['vanillekipferl','zimtsterne','butterplaetzchen'];
+const butter = ids.flatMap((id,i)=>skaliere(REZEPTE.find(r=>r.id===id),i ? 1 : 1.25))
+  .filter(a=>a.z==='butter').reduce((n,a)=>n+a.menge,0);
+let browser, ende;
+try {
+  browser = await launch({gpu});
+  for (const [name,width,height] of [['Handy',390,844],['Tablet',820,1180],['Desktop',1440,900]]) {
+    const page = await browser.newPage({viewport:{width,height},hasTouch:true,permissions:['clipboard-read','clipboard-write']});
+    page.setDefaultTimeout(6000);
+    page.on('pageerror',e=>fehler.push(e.message));
+    page.on('console',m=>{ if (m.type()==='error') fehler.push([m.location().url,m.text()]); });
+    page.on('requestfailed',r=>{if(!/ERR_ABORTED/.test(r.failure()?.errorText??'')) fehler.push(r.url());});
+    page.on('response',r=>{if(r.status()>=400) fehler.push(r.url());});
+    const q = s=>page.locator(s);
+    const tap = s=>q(s).tap();
+    const bild = async art=>{
+      if (!gpu) return;
+      await page.evaluate(()=>document.fonts.ready);
+      await q('#elf output:visible').waitFor({state:'hidden',timeout:8500});
+      await page.screenshot({path:`../_work/qa/r3-world-planer/${art}-${name}.png`,fullPage:true});
+    };
+    async function bereit(s) {
+      await q(s).first().waitFor();
+      await page.waitForFunction(()=>!window.__R3__.buch?.zustand().aktiv);
+      assert(await q(s).first().evaluate(el=>el.scrollWidth<=el.clientWidth+1),`Überbreite ${s}`);
+    }
+    await page.goto(server.url+'#/backkorb');
+    await bereit('.pl-backkorb');
+    assert(await q('#leiste-korb').isHidden());
+    await page.evaluate(ids=>ids.forEach(id=>window.__R3__.planer.korb.inKorb(id)),ids);
+    assert.equal(await q('#leiste-korb').innerText(),'3');
+    await tap('[aria-label="Mehr Vanillekipferl"]');
+    assert.match(await q('.pl-menge output').first().innerText(),/50 Stück/);
+    await bild('Backkorb');
+    await tap('.pl-backkorb a[href="#/einkauf"]');
+    await bereit('.pl-einkauf');
+    assert.deepEqual(await q('[data-abteilung]').evaluateAll(els=>els.map(e=>e.dataset.abteilung)),
+      ['obst-gemuese','nuesse-trockenobst','backzutaten','gewuerze','milch-kuehl']);
+    assert.equal(await q('[data-z=butter] b').innerText(),`${butter} g Butter`);
+    assert.match(await q('[data-z=ei] b').innerText(),/^2 /);
+    assert.match(await q('[data-z=vanille] b').innerText(),/^¾ TL/);
+    await tap('[data-z=saft] label b');
+    assert(await q('[data-z=saft] input').isChecked());
+    await page.reload();
+    await bereit('.pl-einkauf');
+    assert(await q('[data-z=saft] input').isChecked());
+    await tap('[data-z=abrieb] button');
+    assert.equal(await q('details [data-z=abrieb]').count(),1);
+    assert(await q('details [data-z=abrieb]').isHidden());
+    await bild('Einkauf');
+    await page.evaluate(()=>{window.print=()=>window.gedruckt=true;});
+    await tap('.pl-einkauf button:text-is("Drucken")');
+    assert(await page.evaluate(()=>window.gedruckt));
+    await page.emulateMedia({media:'print'});
+    assert(await q('[data-z=butter]').isVisible());
+    assert(await q('#leiste-korb').isHidden());
+    await bild('Druck');
+    await page.emulateMedia({media:'screen'});
+    await tap('.pl-einkauf button:text-is("Teilen")');
+    await page.waitForFunction(()=>document.querySelector('.pl-einkauf [role=status]').textContent.includes('kopiert'));
+    const geteilt = await page.evaluate(()=>navigator.clipboard.readText());
+    assert(geteilt.includes(`${butter} g Butter`) && !geteilt.includes('Hab ich'));
+    await page.evaluate(()=>Object.defineProperty(navigator,'share',{value:async ({text})=>{window.geteilt=text;}}));
+    await tap('.pl-einkauf button:text-is("Teilen")');
+    assert.equal(await page.evaluate(()=>window.geteilt),geteilt);
+    await tap('.pl-einkauf summary');
+    await tap('details [data-z=abrieb] button');
+    await tap('.pl-einkauf a[href="#/backplan"]');
+    await bereit('.pl-backplan');
+    await tap('[aria-label="15 Minuten früher"]');
+    await q('.pl-felder input').fill('14:00');
+    await q('.pl-felder input').dispatchEvent('change');
+    await tap('[aria-label="15 Minuten später"]');
+    assert.equal(await q('.pl-felder input').inputValue(),'14:15');
+    await tap('[aria-label="15 Minuten früher"]');
+    const plan = ()=>page.evaluate(()=>window.__R3__.planer.plan());
+    const liste = await plan();
+    assert.equal(liste[0].start,840);
+    assert.equal(liste.filter(e=>e.art==='backen').length,7);
+    assert.equal(liste.filter(e=>e.art==='heizen' && e.ende-e.start===10).length,3);
+    function exklusiv(spur) {
+      assert(spur.length);
+      for(let i=1;i<spur.length;i++) assert(spur[i-1].ende<=spur[i].start);
+    }
+    exklusiv(liste.filter(e=>e.ofen===1));
+    exklusiv(liste.filter(e=>e.art==='arbeit'));
+    for (const id of ids) {
+      const reihe = liste.filter(e=>e.rezeptId===id);
+      const kalt = reihe.find(e=>e.art==='kuehlen');
+      assert.equal(kalt.ende-kalt.start,id===ids[0]?45:30);
+      assert(kalt.ende<=reihe.find(e=>e.art==='backen').start);
+    }
+    ende = Math.max(...liste.map(e=>e.ende));
+    assert(ende>960 && ende<1140);
+    await bild('Backplan');
+    if(gpu) {
+      await q('.pl-spur strong').first().evaluate(el=>el.scrollIntoView({block:'center'}));
+      await bild('Ofen');
+    }
+    await q('.pl-felder select').first().selectOption('2');
+    await q('.pl-felder select').last().selectOption('2');
+    const doppelt = await plan();
+    for (const nr of [1,2]) exklusiv(doppelt.filter(e=>e.ofen===nr));
+    assert(Math.max(...doppelt.map(e=>e.ende))<ende);
+    if (await q('.pl-spur button').count()) {
+      await q('.pl-spur button').first().tap();
+      await q('.uhr-band a').first().waitFor();
+    }
+    await tap('#leiste-korb');
+    await bereit('.pl-backkorb');
+    await tap('[aria-label="Vanillekipferl entfernen"]');
+    assert.equal(await q('.pl-karte').count(),2);
+    if(name==='Desktop') {
+      await page.evaluate(()=>window.__R3__.planer.inKorb('pfeffernuesse'));
+      assert.equal(await q('[data-z=saft] b').innerText(),'20 g Zitronensaft');
+    }
+    geraete.push(`${width}x${height}`);
+    await page.close();
+  }
+  assert.deepEqual(fehler,[]);
+  console.log(JSON.stringify({planer:true,gpu,geraete,hasTouch:true,butter,ende,fehler}));
+} finally { await browser?.close(); server.stop(); }

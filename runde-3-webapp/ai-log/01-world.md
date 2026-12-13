@@ -98,3 +98,66 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/004-realismus-bilder.md
 - **Ergebnis:** kinderpunsch, heisse-schokolade
 - **Belege:** 4 WebP mit SHA256 in assets.jsonl
+
+### 008 · 2026-12-14 00:32 CET · Gesperrte Helfer dimmen und Nikolaus sprechen lassen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/008-world-planer.md
+- **Ergebnis:** Helle Kacheln und rote Preise ersetzen störende Streichungen.
+- **Belege:** src/egg/egg.css
+
+### 009 · 2026-12-14 00:33 CET · Backkorb speichern und Korbzahl in der Leiste anzeigen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/008-world-planer.md
+- **Ergebnis:** Rezeptseiten und Planer teilen Faktoren über die Ereignis-API.
+- **Belege:** src/planer
+
+### 010 · 2026-12-14 00:33 CET · Backkorb als Buchseite mit Mengenreglern öffnen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/008-world-planer.md
+- **Ergebnis:** Große Touchfelder passen Stückzahlen und Portionen direkt an.
+- **Belege:** src/planer
+
+### 011 · 2026-12-14 00:34 CET · Zutaten nach Abteilung bündeln und Vorräte abziehen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/008-world-planer.md
+- **Ergebnis:** Ein gemeinsamer Zettel lässt sich abhaken, teilen und ohne Buchrahmen drucken.
+- **Belege:** src/planer
+
+### 012 · 2026-12-14 00:35 CET · Kühlzeit, Handarbeit und Ofenspuren als Backplan verteilen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/008-world-planer.md
+- **Ergebnis:** Wartezeiten lassen Platz für andere Teige, Temperaturwechsel belegen den Ofen zehn Minuten.
+- **Belege:** src/planer
+
+### 013 · 2026-12-14 00:36 CET · Planer mit Touch, Druck und parallelen Öfen prüfen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/008-world-planer.md
+- **Ergebnis:** Labels und Vorrat bleiben auch beim Wischblättern antippbar.
+- **Belege:** tests/planer.mjs
+
+### 014 · 2026-12-14 00:39 CET · Startzeit per Tipp ändern und Rezeptseiten-API anbinden
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/008-world-planer.md
+- **Ergebnis:** Viertelstunden sind auch ohne Eingabe erreichbar. Suite prüft zusätzlich gemischte Einheiten und den Teilen-Aufruf.
+- **Belege:** src/planer
+
+### 015 · 2026-12-14 00:40 CET · Miniaturen nur einmal aus dem Bilderordner liefern
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/008-world-planer.md
+- **Ergebnis:** Vite benötigt nur die Pfade für die Fallback-Prüfung, keine Kopien im Asset-Bundle.
+- **Belege:** src/planer/backkorb.ts
+
+### 016 · 2026-12-14 00:42 CET · Planer und Klicker im Kochbuch geprüft
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/008-world-planer.md
+- **Ergebnis:** Integrationskopie mit main ef47ba7 und planer.init vor buch.init: drei Touchgrößen, 405 g Butter, sieben Bleche, 14:00 bis 17:12, je null Fehler. Teilen über Zwischenablage und simuliertes Share-Ziel; Druck per print-Medium.
+- **Belege:** npm run typecheck; npm run build; SHIPIT_PORT=18256 unter Sperre: node tests/planer.mjs, PLANER_GPU=1 node tests/planer.mjs, node tests/egg.mjs; _work/qa/r3-world-planer/

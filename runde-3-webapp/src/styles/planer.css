@@ -1,0 +1,50 @@
+#leiste-korb { padding: .25rem .55rem; pointer-events: auto; }
+#leiste-korb[hidden] { display: none; }
+#leiste-korb:only-child { position: fixed; z-index: 20; top: 6px; right: 12px; }
+.pl { box-sizing:border-box; height:100%; overflow:auto; overscroll-behavior:contain; padding:8px; scrollbar-width:thin; overflow-wrap:anywhere; }
+.pl a:not(.knopf) { color:var(--gruen-dunkel); font-weight:bold; padding-block:10px; }
+.pl button { min-height:44px; min-width:44px; }
+.pl-aktionen,.pl-menge { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:center; margin:16px 0; }
+.pl-karte { display:grid; grid-template-columns:22% 1fr auto; gap:4px 10px; align-items:center; border-bottom:2px dotted var(--gold); padding:10px 0; }
+.pl-karte span { grid-row:span 2; background:var(--weiss); color:var(--rot); font-size:2rem; rotate:-4deg; box-shadow:var(--schatten); border:4px solid var(--weiss); text-align:center; }
+.pl-karte img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+.pl-karte>button { border:none; background:none; color:var(--rot); font-size:1.75rem; }
+.pl-menge { grid-column:2/-1; margin:0; justify-content:start; }
+.pl-menge button { padding:0; font-size:1.25rem; }
+.pl-menge output { min-width:5.5em; text-align:center; font-weight:bold; }
+.pl h3 { color:var(--gruen-dunkel); margin:1em 0 .25em; border-bottom:2px solid var(--gruen); }
+.pl-zutat { display:flex; align-items:center; gap:4px; padding:6px 0; border-bottom:1px dashed #7a0c1f66; }
+.pl-zutat label { flex:1; display:flex; align-items:center; min-height:48px; gap:8px; cursor:pointer; }
+.pl-zutat input { flex:none; width:22px; height:22px; margin:0; }
+.pl-zutat small { display:block; line-height:1.35; }
+.pl-zutat :checked+span { color:var(--gruen); text-decoration:line-through; }
+.pl-zutat button { padding:4px 9px; font-size:.875rem; }
+.pl summary { cursor:pointer; padding:12px 0; font-weight:bold; color:var(--rot-dunkel); }
+.pl [role=status] { text-align:center; font-weight:bold; color:var(--gruen); }
+@media print {
+  body:has(.pl-einkauf) :not(.pl-einkauf, .pl-einkauf *, :has(.pl-einkauf)),
+  .pl-einkauf :is(.pl-aktionen,details,button,[role=status],small) { display:none !important; }
+  :is(html,body,body *):has(.pl-einkauf), .pl-einkauf, .pl-einkauf * {
+    position:static !important; background:white !important; color:black !important;
+    overflow:visible !important; height:auto !important; width:auto !important; max-height:none !important;
+    transform:none !important; box-shadow:none !important; border-color:black !important; }
+  :has(.pl-einkauf) { display:block !important; padding:0 !important; margin:0 !important; }
+  :has(.pl-einkauf)::after,.pl-einkauf input { display:none !important; }
+  .pl-zutat,.pl-zutat label { min-height:0; padding:1pt; break-inside:avoid; }
+  .pl-zutat span::before { content:'☐  '; }
+  .pl-zutat :checked+span::before { content:'☑  '; }
+  .pl h3 { break-after:avoid; }
+}
+.pl-felder { display:flex; flex-wrap:wrap; gap:8px; align-items:end; }
+.pl-felder label { font-weight:bold; color:var(--gruen-dunkel); flex:auto; }
+.pl-felder :is(input,select) { display:block; box-sizing:border-box; width:100%; min-height:46px; padding:6px; border:2px solid var(--gruen); border-radius:12px; background:var(--weiss); color:var(--schwarz); }
+.pl-legende { text-align:center; font:700 1.4rem/1.2 var(--hand); color:var(--rot-dunkel); margin:.6em 0; }
+.pl-spur article { display:grid; grid-template-columns:3.3em 1fr; gap:8px; margin:9px 0; }
+.pl-spur time { text-align:right; padding-top:7px; font-weight:bold; font-variant-numeric:tabular-nums; }
+.pl-spur small { display:block; font-weight:normal; }
+.pl-spur article div { display:flex; flex-direction:column; align-items:start; background:var(--weiss); border-left:7px solid var(--spur); border-radius:8px; padding:8px 12px; }
+.pl-start { display:flex; gap:4px; align-items:end; flex:auto; }
+.pl-start button { padding:0; font-size:1.2rem; }
+.pl-spur b { color:var(--spur); }
+.pl-spur strong { font-size:.9rem; color:var(--weiss); background:var(--gruen-dunkel); border-radius:6px; padding:4px 8px; margin-top:4px; }
+.pl-spur button { margin-top:6px; font-size:.875rem; }
