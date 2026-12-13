@@ -1,0 +1,36 @@
+.rz {padding:0 6px 16px; line-height:1.45; hyphens:auto}
+.rz h3 {color:var(--gruen-dunkel); margin:.6em 0 .25em}
+.rz .seite-titel {margin:.12em 0; line-height:1.15; text-wrap:balance}
+.rz-untertitel {text-align:center; font-style:italic; margin:.4em 0}
+.rz-foto {position:relative; margin:1.2rem auto; padding:7px 7px 14px; background:var(--weiss); box-shadow:var(--schatten); transform:rotate(-1.6deg); width:86%}
+.rz-foto::before {content:''; position:absolute; top:-8px; left:33%; width:34%; height:24px; transform:rotate(5deg); background:color-mix(in srgb,var(--gold) 55%,transparent)}
+.rz-foto img {display:block; width:100%; height:auto; object-fit:cover}
+.rz-zutaten img {height:clamp(124px,20dvh,210px)}
+.rz-regler {display:flex; align-items:center; justify-content:center; gap:12px; margin:.8em 0}
+.rz-regler .knopf {width:50px; min-height:48px; font-size:1.6rem; line-height:1}
+.rz-regler output {min-width:6em; text-align:center; font-weight:bold; color:var(--gruen-dunkel)}
+.rz-korb {display:flex; margin:auto}
+.rz-meldung {display:block; text-align:center; color:var(--gruen-dunkel)}
+.rz-plaketten {display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:1em 0}
+.rz-plaketten span,.rz-ofen {font-size:.92rem; font-weight:bold; border:1px solid; padding:3px 8px; border-radius:12px; background:var(--weiss); max-width:100%}
+.rz-gruen {color:var(--gruen-dunkel)}
+.rz-allergen,.rz-ofen {color:var(--rot-dunkel)}
+.rz-warnung {background:var(--rot-dunkel); color:var(--weiss); border-radius:8px; padding:.7em; font-weight:bold}
+.rz-mengen p {margin:0; border-bottom:1px dotted var(--gruen); padding:.38em 0}
+.rz-mengen strong {color:var(--rot-dunkel)}
+.rz-werte {margin:1em 0; padding:.75em 1em; background:var(--weiss); border:3px double var(--gruen); border-radius:12px}
+.rz-werte h3 {margin-top:0}
+.rz-werte p,.rz-tipps p {margin:.4em 0}
+.rz-hinweis {font-size:.94rem; border-top:1px solid var(--gruen); padding-top:.5em}
+.rz-schritte {padding:0; list-style:none; counter-reset:schritt}
+.rz-schritte li {position:relative; padding:10px 0 14px 42px; border-bottom:1px dotted var(--rot-dunkel); counter-increment:schritt}
+.rz-schritte li::before {content:counter(schritt); position:absolute; left:0; top:12px; width:34px; line-height:34px; border-radius:50%; background:var(--gruen-dunkel); color:var(--weiss); font-weight:bold; text-align:center}
+.rz-schritt {font:700 1.48rem/1.2 var(--hand); color:var(--schwarz); border:0; background:none; padding:0; min-height:44px; width:100%; text-align:left; display:block; cursor:pointer}
+.rz-schritt[aria-pressed=true] {text-decoration:line-through; color:var(--gruen-dunkel)}
+.rz-schritte li:has([aria-pressed=true])::before {content:'✓'}
+.rz-start,.rz-ofen {display:inline-block; margin:8px 6px 0 0}
+.rz-toast {position:sticky; bottom:34px; margin:auto; width:fit-content; color:var(--weiss); background:var(--gruen-dunkel); border-radius:10px; pointer-events:none; box-shadow:var(--schatten)}
+.rz-toast:not(:empty) {padding:10px 18px}
+.rz-geschichte .stempel {display:table; margin:1.2em auto; transform:rotate(-4deg)}
+.rz-daten {text-align:center; font-weight:bold; color:var(--gruen-dunkel)}
+.rz-sterne {font-size:1.4rem; color:var(--rot-dunkel); letter-spacing:.12em; text-shadow:1px 1px var(--gold)}

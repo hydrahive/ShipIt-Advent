@@ -1,12 +1,11 @@
-import { registriere, renderer, holeRezeptFolge, setzeRezeptFolge, seitenfolge, doppelseiten } from '../core/seiten';
+import { on } from '../core/events';
+import { REZEPTE } from '../data';
+import { kategorien, passtProfil } from '../suche/profil';
+import { scrollHinweis } from './scroll';
+import { registriere, renderer, seitenfolge, doppelseiten } from '../core/seiten';
 import { zuHash } from '../core/router';
 import type { Route } from '../core/types';
 
-// M1: erste Rezepte je Kapitel laut ARCHITEKTUR.md, bis der Katalog vorliegt.
-const kapitel = [
-  ['Plätzchen', 'vanillekipferl'], ['Kuchen & Stollen', 'christstollen'],
-  ['Süßes', 'bratapfel'], ['Festessen', 'ofen-rotkohl'], ['Getränke', 'kinderpunsch'],
-];
 const namen = { einband: 'Einband', inhalt: 'Inhalt', suche: 'Suche', backkorb: 'Backkorb',
   einkauf: 'Einkaufsliste', backplan: 'Backplan', timer: 'Timer', impressum: 'Impressum' };
 export const titel = (r: Route) => r.seite === 'rezept' ? r.teil[0].toUpperCase() + r.teil.slice(1) : namen[r.seite];
@@ -35,10 +34,31 @@ export function verweise(nav: HTMLElement, inhalt = false) {
       a.append(nr);
     }
     nav.append(a);
+    return a;
   }
   if (!inhalt) link({ seite: 'inhalt' });
   link({ seite: 'suche' }, inhalt ? 'Rezepte suchen' : 'Suche');
-  for (const [label, id] of kapitel) link({ seite: 'rezept', id, teil: 'zutaten' }, label);
+  for (const [kategorie, label] of Object.entries(kategorien)) {
+    const rezepte = REZEPTE.filter(r => r.kategorie === kategorie);
+    if (!rezepte.length) continue;
+    if (!inhalt) {
+      const a = link({ seite: 'rezept', id: rezepte[0].id, teil: 'zutaten' }, label);
+      a.dataset.kapitel = kategorie;
+      continue;
+    }
+    const kopf = document.createElement('h3');
+    kopf.textContent = label;
+    nav.append(kopf);
+    for (const r of rezepte) {
+      const a = link({ seite: 'rezept', id: r.id, teil: 'zutaten' }, r.titel);
+      if (!passtProfil(r.id)) {
+        a.classList.add('buch-konflikt');
+        a.prepend('⚠ ');
+        a.setAttribute('aria-label', `${r.titel} – passt nicht zum Profil`);
+        a.title = 'Passt nicht zum Profil';
+      }
+    }
+  }
   link({ seite: 'backkorb' });
   link({ seite: 'einkauf' });
   if (inhalt) link({ seite: 'backplan' });
@@ -47,19 +67,22 @@ export function verweise(nav: HTMLElement, inhalt = false) {
 }
 
 export function eigeneSeiten() {
-  if (!holeRezeptFolge().length) setzeRezeptFolge(kapitel.map(([, id]) => id));
   registriere('einband', (_, el) => {
     el.innerHTML = `<div class="buch-praegung">
-      <div class="buch-schleife" aria-hidden="true"><i></i></div>
       <div aria-hidden="true">✦　❄　✦</div>
       <h1>Die Weihnachts&shy;bäckerei</h1>
-      <div aria-hidden="true">❧</div>
       <a class="buch-knopf" href="#/inhalt">Aufschlagen ›</a>
     </div>`;
   });
   registriere('inhalt', (_, el) => {
     el.innerHTML = '<h2 class="seite-titel">Inhalt</h2><nav class="buch-inhalt" aria-label="Inhaltsverzeichnis"></nav>';
-    verweise(el.querySelector('nav')!, true);
+    const nav = el.querySelector('nav')!;
+    function zeichne() {
+      nav.replaceChildren();
+      verweise(nav, true);
+    }
+    zeichne();
+    return on('filter', zeichne);
   });
   registriere('impressum', (_, el) => {
     el.innerHTML = `<h2 class="seite-titel">Impressum</h2><p>Gebaut von KI-Agenten in HydraHive2</p>
@@ -102,6 +125,7 @@ export function ausgabe(r: Route) {
     el.append(blatt);
     const ende = renderer(s.seite)?.(s, papier);
     if (ende) aufraeumen.push(ende);
+    if (s.seite !== 'einband') aufraeumen.push(scrollHinweis(papier, blatt));
   }
   return { el, index, r, entfernen() { aufraeumen.forEach(fn => fn()); el.remove(); } };
 }

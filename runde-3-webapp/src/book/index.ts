@@ -1,4 +1,5 @@
 import '../styles/buch.css';
+import { REZEPTE } from '../data';
 import { on } from '../core/events';
 import { ausHash, gehe, route, zuHash } from '../core/router';
 import type { Route } from '../core/types';
@@ -53,8 +54,9 @@ export function init(): void {
     buch.classList.toggle('geschlossen', r.seite === 'einband');
     zurueck.disabled = aktuell.index === 0;
     weiter.disabled = aktuell.index === folge(r).length - 1;
+    const kapitel = r.seite === 'rezept' ? REZEPTE.find(x => x.id === r.id)?.kategorie : undefined;
     for (const a of reiter.querySelectorAll('a')) {
-      if (a.hash === zuHash(r)) a.setAttribute('aria-current', 'page');
+      if (a.hash === zuHash(r) || (kapitel && a.dataset.kapitel === kapitel)) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
     teilen.textContent = 'Teilen';
