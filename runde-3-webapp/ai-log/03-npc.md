@@ -8,3 +8,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/002-npc-daten.md
 - **Ergebnis:** Gemeinsame Basis für Einkauf, Nährwerte und Ausschlussfilter.
 - **Belege:** src/data/zutaten.ts
+
+### 002 · 2026-12-14 00:11 CET · Portionswerte, Zeiten und Küchenmaße berechnen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/002-npc-daten.md
+- **Ergebnis:** Ausgangsmengen bleiben unverändert, Schwellenwerte werden vor der Anzeigerundung geprüft.
+- **Belege:** src/data/ableitung.ts
