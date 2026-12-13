@@ -11,6 +11,8 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
     "useDefineForClassFields": true,
     "types": ["vite/client"]
   },
