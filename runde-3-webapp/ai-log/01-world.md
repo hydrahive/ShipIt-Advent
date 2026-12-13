@@ -22,3 +22,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/005-world-egg.md
 - **Ergebnis:** Drei KI-Motive, darunter ein Symbolbogen. Freistellung mit analyze_image geprüft.
 - **Belege:** ai-log/assets.jsonl
+
+### 004 · 2026-12-14 00:16 CET · Egg: GPU-Suite
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/005-world-egg.md
+- **Ergebnis:** CDP-Wischfolgen, Taps, Audiostart und Spielstand; Alpha des Hauses quantisiert.
+- **Belege:** tests/egg.mjs
