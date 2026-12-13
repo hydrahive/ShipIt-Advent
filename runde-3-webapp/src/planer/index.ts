@@ -1,3 +1,4 @@
+import { einkauf } from './einkauf';
 import { registriere } from "../core/seiten";
 import { backkorb } from "./backkorb";
 import { on } from '../core/events';
@@ -23,6 +24,7 @@ function zaehler() {
 }
 export function init(): void {
   zaehler();
+  seite('einkauf', 'Einkaufsliste', einkauf);
   seite('backkorb', 'Mein Backkorb', backkorb);
   const w = window as Window & { __R3__?: Record<string, unknown> };
   (w.__R3__ ??= {}).planer = { ...api };

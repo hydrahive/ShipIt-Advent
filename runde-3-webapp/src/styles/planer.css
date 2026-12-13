@@ -12,3 +12,26 @@
 .pl-menge { grid-column:2/-1; margin:0; justify-content:start; }
 .pl-menge button { padding:0; font-size:1.25rem; }
 .pl-menge output { min-width:5.5em; text-align:center; font-weight:bold; }
+.pl h3 { color:var(--gruen-dunkel); margin:1em 0 .25em; border-bottom:2px solid var(--gruen); }
+.pl-zutat { display:flex; align-items:center; gap:4px; padding:6px 0; border-bottom:1px dashed #7a0c1f66; }
+.pl-zutat label { flex:1; display:flex; align-items:center; min-height:48px; gap:8px; cursor:pointer; }
+.pl-zutat input { flex:none; width:22px; height:22px; margin:0; }
+.pl-zutat small { display:block; line-height:1.35; }
+.pl-zutat :checked+span { color:var(--gruen); text-decoration:line-through; }
+.pl-zutat button { padding:4px 9px; font-size:.875rem; }
+.pl summary { cursor:pointer; padding:12px 0; font-weight:bold; color:var(--rot-dunkel); }
+.pl [role=status] { text-align:center; font-weight:bold; color:var(--gruen); }
+@media print {
+  body:has(.pl-einkauf) :not(.pl-einkauf, .pl-einkauf *, :has(.pl-einkauf)),
+  .pl-einkauf :is(.pl-aktionen,details,button,[role=status],small) { display:none !important; }
+  :is(html,body,body *):has(.pl-einkauf), .pl-einkauf, .pl-einkauf * {
+    position:static !important; background:white !important; color:black !important;
+    overflow:visible !important; height:auto !important; width:auto !important; max-height:none !important;
+    transform:none !important; box-shadow:none !important; border-color:black !important; }
+  :has(.pl-einkauf) { display:block !important; padding:0 !important; margin:0 !important; }
+  :has(.pl-einkauf)::after,.pl-einkauf input { display:none !important; }
+  .pl-zutat,.pl-zutat label { min-height:0; padding:1pt; break-inside:avoid; }
+  .pl-zutat span::before { content:'☐  '; }
+  .pl-zutat :checked+span::before { content:'☑  '; }
+  .pl h3 { break-after:avoid; }
+}

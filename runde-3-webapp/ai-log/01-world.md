@@ -71,3 +71,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/008-world-planer.md
 - **Ergebnis:** Große Touchfelder passen Stückzahlen und Portionen direkt an.
 - **Belege:** src/planer
+
+### 011 · 2026-12-14 00:34 CET · Zutaten nach Abteilung bündeln und Vorräte abziehen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/008-world-planer.md
+- **Ergebnis:** Ein gemeinsamer Zettel lässt sich abhaken, teilen und ohne Buchrahmen drucken.
+- **Belege:** src/planer
