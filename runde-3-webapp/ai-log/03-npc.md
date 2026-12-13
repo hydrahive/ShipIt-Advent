@@ -78,3 +78,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/007-npc-suche.md
 - **Ergebnis:** Nur Filter speichern; die freie Texteingabe darf keine Profilwarnungen auslösen.
 - **Belege:** src/suche/profil.ts
+
+### 012 · 2026-12-14 00:22 CET · Rezeptkarten mit Bildersatz und Portionswerten anlegen
+- **Agent/Rolle:** schneekugel-npc / Suche
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/007-npc-suche.md
+- **Ergebnis:** Die Bildauswahl vermeidet Anfragen für noch nicht gelieferte Fotos; Ernährung und Zeit stammen aus info().
+- **Belege:** src/suche/karten.ts
