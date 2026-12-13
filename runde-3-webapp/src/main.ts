@@ -9,6 +9,7 @@ import { init as buch } from './book/index';
 import { init as timer, rezeptTimerSeite } from './timer/index';
 import { init as ton } from './audio/index';
 import { init as suche } from './suche/index';
+import { init as planer } from './planer/index';
 
 for (const [s, t] of [
   ['einband', 'Die Weihnachtsbäckerei'], ['inhalt', 'Inhalt'], ['suche', 'Rezepte suchen'], ['rezept', 'Rezept'],
@@ -30,6 +31,7 @@ deko();
 ton();
 timer();
 suche();
+planer();
 egg();
 buch();     // zuletzt: übernimmt #app und rendert die aktuelle Route
 startRouter();
