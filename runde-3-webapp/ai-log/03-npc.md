@@ -36,3 +36,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/002-npc-daten.md
 - **Ergebnis:** Beilagen, Hauptgerichte und Vorspeise erweitern die Auswahl über Gebäck hinaus.
 - **Belege:** src/data/rezepte/festessen.ts
+
+### 006 · 2026-12-14 00:14 CET · Wintergetränke und geordnetes Rezeptregister ergänzen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/002-npc-daten.md
+- **Ergebnis:** Die ID-Folge entspricht den Bildnamen und dem Inhaltsverzeichnis.
+- **Belege:** src/data/rezepte/getraenke.ts src/data/rezepte/index.ts
