@@ -1,8 +1,8 @@
 import { backplan } from './backplan';
 import { plan } from './plan';
 import { einkauf } from './einkauf';
-import { registriere } from "../core/seiten";
-import { backkorb } from "./backkorb";
+import { registriere } from '../core/seiten';
+import { backkorb } from './backkorb';
 import { on } from '../core/events';
 import * as api from './korb';
 import '../styles/planer.css';
@@ -30,7 +30,9 @@ export function init(): void {
   seite('einkauf', 'Einkaufsliste', einkauf);
   seite('backkorb', 'Mein Backkorb', backkorb);
   const w = window as Window & { __R3__?: Record<string, unknown> };
-  (w.__R3__ ??= {}).planer = { ...api, plan };
+  // Rezeptseite (009) verwendet bis zur Integration planer.korb.inKorb().
+  const korb = Object.assign(api.korb, { inKorb:api.inKorb, ausKorb:api.ausKorb, setzeFaktor:api.setzeFaktor });
+  (w.__R3__ ??= {}).planer = { korb, plan, inKorb:api.inKorb, ausKorb:api.ausKorb, setzeFaktor:api.setzeFaktor };
 }
 
 function seite(name: 'backkorb'|'einkauf'|'backplan', titel: string, render: (el: HTMLElement) => void) {

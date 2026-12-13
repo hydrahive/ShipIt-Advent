@@ -43,7 +43,8 @@
 .pl-spur time { text-align:right; padding-top:7px; font-weight:bold; font-variant-numeric:tabular-nums; }
 .pl-spur small { display:block; font-weight:normal; }
 .pl-spur article div { display:flex; flex-direction:column; align-items:start; background:var(--weiss); border-left:7px solid var(--spur); border-radius:8px; padding:8px 12px; }
-.pl-spur br { display:none; }
+.pl-start { display:flex; gap:4px; align-items:end; flex:auto; }
+.pl-start button { padding:0; font-size:1.2rem; }
 .pl-spur b { color:var(--spur); }
 .pl-spur strong { font-size:.9rem; color:var(--weiss); background:var(--gruen-dunkel); border-radius:6px; padding:4px 8px; margin-top:4px; }
 .pl-spur button { margin-top:6px; font-size:.875rem; }

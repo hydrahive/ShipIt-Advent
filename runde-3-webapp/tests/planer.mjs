@@ -23,6 +23,7 @@ try {
     const bild = async art=>{
       if (!gpu) return;
       await page.evaluate(()=>document.fonts.ready);
+      await q('#elf output:visible').waitFor({state:'hidden',timeout:8500});
       await page.screenshot({path:`../_work/qa/r3-world-planer/${art}-${name}.png`,fullPage:true});
     };
     async function bereit(s) {
@@ -33,7 +34,7 @@ try {
     await page.goto(server.url+'#/backkorb');
     await bereit('.pl-backkorb');
     assert(await q('#leiste-korb').isHidden());
-    await page.evaluate(ids=>ids.forEach(id=>window.__R3__.planer.inKorb(id)),ids);
+    await page.evaluate(ids=>ids.forEach(id=>window.__R3__.planer.korb.inKorb(id)),ids);
     assert.equal(await q('#leiste-korb').innerText(),'3');
     await tap('[aria-label="Mehr Vanillekipferl"]');
     assert.match(await q('.pl-menge output').first().innerText(),/50 Stück/);
@@ -66,13 +67,19 @@ try {
     await page.waitForFunction(()=>document.querySelector('.pl-einkauf [role=status]').textContent.includes('kopiert'));
     const geteilt = await page.evaluate(()=>navigator.clipboard.readText());
     assert(geteilt.includes(`${butter} g Butter`) && !geteilt.includes('Hab ich'));
+    await page.evaluate(()=>Object.defineProperty(navigator,'share',{value:async ({text})=>{window.geteilt=text;}}));
+    await tap('.pl-einkauf button:text-is("Teilen")');
+    assert.equal(await page.evaluate(()=>window.geteilt),geteilt);
     await tap('.pl-einkauf summary');
     await tap('details [data-z=abrieb] button');
     await tap('.pl-einkauf a[href="#/backplan"]');
     await bereit('.pl-backplan');
-    await q('.pl-felder input').tap();
+    await tap('[aria-label="15 Minuten früher"]');
     await q('.pl-felder input').fill('14:00');
     await q('.pl-felder input').dispatchEvent('change');
+    await tap('[aria-label="15 Minuten später"]');
+    assert.equal(await q('.pl-felder input').inputValue(),'14:15');
+    await tap('[aria-label="15 Minuten früher"]');
     const plan = ()=>page.evaluate(()=>window.__R3__.planer.plan());
     const liste = await plan();
     assert.equal(liste[0].start,840);
@@ -93,6 +100,10 @@ try {
     ende = Math.max(...liste.map(e=>e.ende));
     assert(ende>960 && ende<1140);
     await bild('Backplan');
+    if(gpu) {
+      await q('.pl-spur strong').first().evaluate(el=>el.scrollIntoView({block:'center'}));
+      await bild('Ofen');
+    }
     await q('.pl-felder select').first().selectOption('2');
     await q('.pl-felder select').last().selectOption('2');
     const doppelt = await plan();
@@ -106,6 +117,10 @@ try {
     await bereit('.pl-backkorb');
     await tap('[aria-label="Vanillekipferl entfernen"]');
     assert.equal(await q('.pl-karte').count(),2);
+    if(name==='Desktop') {
+      await page.evaluate(()=>window.__R3__.planer.inKorb('pfeffernuesse'));
+      assert.equal(await q('[data-z=saft] b').innerText(),'20 g Zitronensaft');
+    }
     geraete.push(`${width}x${height}`);
     await page.close();
   }

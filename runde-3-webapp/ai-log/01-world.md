@@ -92,3 +92,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/008-world-planer.md
 - **Ergebnis:** Labels und Vorrat bleiben auch beim Wischblättern antippbar.
 - **Belege:** tests/planer.mjs
+
+### 014 · 2026-12-14 00:39 CET · Startzeit per Tipp ändern und Rezeptseiten-API anbinden
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/008-world-planer.md
+- **Ergebnis:** Viertelstunden sind auch ohne Eingabe erreichbar. Suite prüft zusätzlich gemischte Einheiten und den Teilen-Aufruf.
+- **Belege:** src/planer

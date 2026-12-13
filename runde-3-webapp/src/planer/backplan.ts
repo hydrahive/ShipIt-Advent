@@ -12,7 +12,9 @@ export function backplan(el: HTMLElement) {
   const p = einstellung();
   const ids = korb().map(e => e.rezeptId);
   el.insertAdjacentHTML('beforeend', `<div class="pl-felder">
+    <div class="pl-start"><button class="chip" aria-label="15 Minuten früher">−</button>
     <label>Start<input type="time" required value="${p.start}"></label>
+    <button class="chip" aria-label="15 Minuten später">+</button></div>
     <label>Öfen<select><option>1</option><option>2</option></select></label>
     <label>Bleche je Ofen<select><option value="1">1 · Ober-/Unterhitze</option><option value="2">2 · Umluft</option></select></label>
     </div><div class="pl-spur"></div>`);
@@ -32,7 +34,7 @@ export function backplan(el: HTMLElement) {
       const zeile = document.createElement('article');
       zeile.style.setProperty('--spur', farben[ids.indexOf(e.rezeptId)%farben.length]);
       zeile.innerHTML = `<time>${zeit(e.start)}<small>${zeit(e.ende)}</small></time>
-        <div><b>${titel}</b><br>${e.name} · ${min} min
+        <div><b>${titel}</b><span>${e.name} · ${min} min</span>
         ${e.ofen ? `<strong>Ofen ${e.ofen} · ${e.grad} °C</strong>` : ''}</div>`;
       if (timer?.starte) {
         const btn = document.createElement('button');
@@ -50,6 +52,13 @@ export function backplan(el: HTMLElement) {
     }
     spur.insertAdjacentHTML('beforeend', `<p class="zettel">Fertig um ${zeit(ende)} – dann Plätzchen-Party!</p>`);
   }
+  el.querySelectorAll<HTMLButtonElement>('.pl-start button').forEach((btn, i) => {
+    btn.onclick = () => {
+      const [h,m] = p.start.split(':').map(Number);
+      start.value = uhr(h*60+m+1440+(i ? 15 : -15));
+      start.dispatchEvent(new Event('change'));
+    };
+  });
   for (const feld of [start, ofen, blech]) feld.onchange = () => {
     if (!start.validity.valid) return;
     Object.assign(p, {start:start.value, oefen:+ofen.value, bleche:+blech.value});
