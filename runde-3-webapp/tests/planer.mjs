@@ -133,6 +133,7 @@ try {
     }
     ende = Math.max(...liste.map(e=>e.ende));
     assert(ende>960 && ende<1140);
+    assert.equal(await q('.pl-achse time').last().innerText(),`${Math.floor(ende/60)}:${String(ende%60).padStart(2,'0')}`);
     await bild('Backplan');
     if(name==='Handy') {
       const cdp = await page.context().newCDPSession(page);
@@ -156,6 +157,10 @@ try {
       await q('.pl-spur button').first().tap();
       await q('.uhr-band a').first().waitFor();
     }
+    const jetzt = await page.evaluate(()=>new Date().toTimeString().slice(0,5));
+    await q('.pl-felder input').fill(jetzt);
+    await q('.pl-felder input').dispatchEvent('change');
+    assert.equal(await q('.pl-spur [aria-current=step]').count(),1);
     await page.evaluate(()=>window.__R3__.planer.inKorb('christstollen'));
     const stollen = (await plan()).filter(e=>e.rezeptId==='christstollen');
     const gare = stollen.filter(e=>e.art==='ruhen');

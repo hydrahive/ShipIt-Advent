@@ -61,7 +61,11 @@ export function backplan(el: HTMLElement) {
     aktualisieren = () => {
       const jetzt = new Date();
       const min = jetzt.getHours()*60+jetzt.getMinutes();
-      const index = min < liste[0].start || min >= ende ? -1 : liste.findIndex(e => e.start >= min);
+      let index = -1;
+      if (min >= liste[0].start && min < ende) {
+        index = liste.findIndex(e => e.start >= min);
+        if (index < 0) index = liste.findIndex(e => e.ende > min);
+      }
       zeilen.forEach((zeile,i) => {
         if (index===i) zeile.setAttribute('aria-current','step');
         else zeile.removeAttribute('aria-current');

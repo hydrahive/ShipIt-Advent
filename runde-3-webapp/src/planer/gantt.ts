@@ -29,13 +29,17 @@ export function gantt(liste: Eintrag[], farben: Map<string,string>, oefen: numbe
     raster.append(links, band);
     return band;
   }
-  const achse = spur('Zeit →','pl-achse');
-  for (let min=0; min<dauer && (dauer-min)*breite/dauer>=38; min+=schritt) {
+  const achse = spur('Zeit ↔','pl-achse');
+  for (let min=0; min<dauer && (dauer-min)*breite/dauer>=82; min+=schritt) {
     const marke = document.createElement('time');
     marke.style.left = prozent(min);
     marke.textContent = uhr(start+min);
     achse.append(marke);
   }
+  const ziel = document.createElement('time');
+  ziel.style.right = '2px';
+  ziel.textContent = uhr(start+dauer);
+  achse.append(ziel);
   function balken(band:HTMLElement, e:Eintrag) {
     const b = document.createElement('span');
     b.dataset.art = e.art;

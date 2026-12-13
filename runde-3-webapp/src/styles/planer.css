@@ -16,10 +16,10 @@
 .pl-zutat { display:flex; align-items:center; gap:4px; padding:6px 0; border-bottom:1px dashed #7a0c1f66; }
 .pl-zutat label { flex:1; display:flex; align-items:center; min-height:48px; gap:8px; cursor:pointer; }
 .pl-zutat input { flex:none; width:22px; height:22px; margin:0; }
-.pl-zutat small { display:block; line-height:1.35; }
+.pl-zutat small { font-size:.875rem; display:block; line-height:1.35; }
 .pl-zutat :checked+span .pl-name { color:var(--gruen); text-decoration:line-through; }
 .pl-hilfe { text-align:center; font-size:.875rem; color:var(--gruen-dunkel); }
-.pl-zutat button { border:0; border-radius:50%; padding:0; font-size:1.15rem; background:transparent; color:var(--gruen); margin-left:auto; }
+.pl-zutat button { border:0; border-radius:50%; padding:0; font-size:1.32rem; background:transparent; color:var(--gruen); margin-left:auto; }
 .pl-zutat button:hover { background:var(--weiss); }
 .pl-name b { white-space:nowrap; }
 .pl-zutat:has(:checked) small { color:var(--gruen-dunkel); }
@@ -49,20 +49,20 @@
 .pl-start button,.pl-spur button { width:44px; height:44px; padding:0; font-size:1.25rem; }
 .pl-legende { text-align:center; font:700 1.3rem/1.1 var(--hand); color:var(--rot-dunkel); margin:.35em 0; }
 .pl-spur article { display:grid; grid-template-columns:auto 8px 1fr auto; align-items:center; gap:6px; min-height:44px; border-bottom:1px dashed #7a0c1f66; font-size:.875rem; line-height:1.25; }
-.pl-zeit { font-variant-numeric:tabular-nums; white-space:nowrap; font-size:.8rem; }
+.pl-zeit { font-variant-numeric:tabular-nums; max-width:7em; font-size:.8rem; }
 .pl-spur article small,.pl-spur article strong { display:block; font-size:.8rem; color:var(--gruen-dunkel); }
 .pl-spur article[aria-current] { background:var(--weiss); outline:2px solid var(--gruen); border-radius:6px; }
 .pl-spur article[aria-current]::before { content:'Nächster Schritt'; grid-column:1/-1; background:var(--gruen); color:var(--weiss); padding:2px 6px; font-weight:bold; }
-.pl-gantt { overflow-x:auto; overscroll-behavior-x:contain; touch-action:pan-x pan-y pinch-zoom; border-radius:8px; background:var(--weiss); font-size:12px; font-variant-numeric:tabular-nums; scrollbar-width:thin; }
-.pl-gantt>div { display:grid; grid-template-columns:100px minmax(var(--breite),1fr); min-width:calc(100px + var(--breite)); }
+.pl-gantt { overflow-x:auto; overscroll-behavior-x:contain; touch-action:pan-x pan-y pinch-zoom; border-radius:8px; background:var(--weiss); font-size:13px; font-variant-numeric:tabular-nums; scrollbar-width:thin; }
+.pl-gantt>div { display:grid; grid-template-columns:106px minmax(var(--breite),1fr); min-width:calc(106px + var(--breite)); }
 .pl-gantt b { position:sticky; left:0; z-index:1; display:flex; align-items:center; background:var(--weiss); color:var(--spur,var(--gruen-dunkel)); padding:3px 4px; line-height:1.15; hyphens:auto; }
 .pl-gantt b:has(+.pl-rezeptspur)::before,.pl-punkt { content:''; flex:none; width:8px; height:8px; border-radius:50%; background:var(--spur); margin-right:4px; }
 .pl-gantt>div>div { position:relative; min-height:24px; background:linear-gradient(to right,#1f6b3a42 1px,transparent 1px) 0 0/var(--takt) 100%; border-bottom:1px solid #1f6b3a24; }
-.pl-achse time { position:absolute; top:3px; padding-left:2px; }
+.pl-achse time { color:var(--gruen-dunkel); font-weight:bold; position:absolute; top:3px; padding-left:2px; }
 .pl-gantt [data-art] { position:absolute; top:3px; bottom:3px; border-radius:3px; box-sizing:border-box; background:var(--spur); overflow:hidden; display:grid; place-content:center; box-shadow:inset 0 0 0 .5px white; }
-.pl-gantt :is([data-art=kuehlen],[data-art=ruhen]) { background:repeating-linear-gradient(130deg,var(--spur) 0 2px,transparent 2px 5px); opacity:.6; }
+.pl-gantt :is([data-art=kuehlen],[data-art=ruhen]) { background:repeating-linear-gradient(130deg,var(--spur) 0 2px,transparent 2px 5px); opacity:.82; }
 .pl-gantt [data-art=backen] { background:var(--rot); }
-.pl-gantt .pl-ofenspur { min-height:32px; }
+.pl-gantt .pl-ofenspur { min-height:34px; }
 .pl-ofenspur [data-art] { top:auto; height:8px; }
 .pl-ofenspur [data-art=heizen] { background:var(--gold); }
 .pl-ofenspur strong { position:absolute; text-align:center; white-space:nowrap; color:var(--rot-dunkel); overflow:hidden; }
