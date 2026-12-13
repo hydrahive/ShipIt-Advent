@@ -38,3 +38,6 @@
  .egg-laden,.egg-extras{padding:10px}
 }
 @media(prefers-reduced-motion:reduce){#egg *{animation:none!important}.egg-schnee{display:none}}
+.egg-nikolaus img{width:min(88vw,64vh,660px);display:block;margin:10px auto}
+#egg-keks img,#egg-gold img{display:block;width:100%;pointer-events:none;user-select:none}
+#egg .egg-laden button span{overflow-wrap:anywhere}

@@ -2,8 +2,8 @@ import { KEYS, load, save } from '../../core/store';
 import { kruemel, knacken } from './effekte';
 
 const team = [
-  ['Backelf','🧝',10,1], ['Backofen','🔥',65,6], ['Rentier-Lieferdienst','🦌',480,32],
-  ['Lebkuchenhaus','🏠',3200,170], ['Plätzchenfabrik','🏭',25000,850], ['Nikolaus-Schlitten','🛷',150000,4500],
+  ['Backelf','elf',10,1], ['Backofen','ofen',65,6], ['Rentier-Lieferdienst','rentier',480,32],
+  ['Lebkuchenhaus','lebkuchenhaus',3200,170], ['Plätzchenfabrik','fabrik',25000,850], ['Nikolaus-Schlitten','schlitten',150000,4500],
 ] as const;
 const extras = [['Zimt-Turbo',35], ['Doppelblech',300], ['Sternenmehl',2500], ['Zauberzucker',12000]] as const;
 const kurz = new Intl.NumberFormat('de-DE',{ notation:'compact', maximumFractionDigits:1 });
@@ -15,12 +15,12 @@ export function spiel(root: HTMLElement) {
   const hand = () => 2 ** s.gekauft.filter(Boolean).length;
   const preis = (i:number) => Math.ceil(team[i][2]*1.15**s.anzahl[i]);
   root.innerHTML = `<div class="egg-spiel">
-    <section class="egg-laden"><h3>✦ Backstube ✦</h3>${team.map(([name,icon,,wert])=>`<button><span>${icon}</span><span>${name}<small>+${zahl(wert)} / Sek.</small></span><b></b></button>`).join('')}</section>
+    <section class="egg-laden"><h3>✦ Backstube ✦</h3>${team.map(([name,icon,,wert])=>`<button><img alt="" width="48" height="48" src="./bilder/deko/helfer-${icon}.webp"><span>${name}<small>+${zahl(wert)} / Sek.</small></span><b></b></button>`).join('')}</section>
     <section class="egg-mitte"><h2>Plätzchen-Klicker</h2><strong id="egg-zahl"></strong> Plätzchen <div id="egg-rate"></div>
-      <button id="egg-keks" aria-label="Plätzchen backen">🍪</button><div role="status"></div></section>
+      <button id="egg-keks" aria-label="Plätzchen backen"><img alt="" src="./bilder/deko/plaetzchen-gross.webp"></button><div role="status"></div></section>
     <section class="egg-extras"><h3>✦ Gewürzregal ✦</h3>${extras.map(([name])=>`<button>${name} · Klicks ×2<b></b></button>`).join('')}
     <button id="egg-ton"></button><p>Eine Verbeugung vor <a href="https://orteil.dashnet.org/cookieclicker/" target="_blank" rel="noopener"><em>Cookie Clicker</em></a> von Orteil (orteil.dashnet.org/cookieclicker)</p></section>
-    <button id="egg-gold" aria-label="Goldenes Plätzchen" hidden>🌟</button><canvas></canvas></div>`;
+    <button id="egg-gold" aria-label="Goldenes Plätzchen" hidden><img alt="" src="./bilder/deko/goldplaetzchen.webp"></button><canvas></canvas></div>`;
   const el = (q:string) => root.querySelector<HTMLElement>(q)!;
   const laden = [...root.querySelectorAll<HTMLButtonElement>('.egg-laden button, .egg-extras button:not(#egg-ton)')];
   const status = el('[role=status]');

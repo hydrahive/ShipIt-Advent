@@ -1,5 +1,5 @@
 export function auftritt(root: HTMLElement, weiter: () => void) {
-  root.innerHTML = `<div class="egg-schnee" aria-hidden="true"></div><div class="egg-nikolaus"><strong>Ho ho ho!</strong>🎅</div>`;
+  root.innerHTML = `<div class="egg-schnee" aria-hidden="true"></div><div class="egg-nikolaus"><strong>Ho ho ho!</strong><img alt="Nikolaus" src="./bilder/figuren/nikolaus.webp"></div>`;
   const schnee = root.firstElementChild!;
   for (let i=0; i<60; i++) {
     const flocke = document.createElement('i');
