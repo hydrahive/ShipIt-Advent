@@ -161,3 +161,30 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/008-world-planer.md
 - **Ergebnis:** Integrationskopie mit main ef47ba7 und planer.init vor buch.init: drei Touchgrößen, 405 g Butter, sieben Bleche, 14:00 bis 17:12, je null Fehler. Teilen über Zwischenablage und simuliertes Share-Ziel; Druck per print-Medium.
 - **Belege:** npm run typecheck; npm run build; SHIPIT_PORT=18256 unter Sperre: node tests/planer.mjs, PLANER_GPU=1 node tests/planer.mjs, node tests/egg.mjs; _work/qa/r3-world-planer/
+### 015 · 2026-12-14 00:39 CET · Kochbuch-Icons für PWA und Browser
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/012-realismus-appbilder.md
+- **Ergebnis:** bilder/app/icon-192.png, bilder/app/icon-512.png, bilder/app/icon-maskable-512.png, favicon.png
+- **Belege:** SHA256 in assets.jsonl; Kochbuch-Icons für PWA und Browser
+
+### 016 · 2026-12-14 00:40 CET · Weihnachtskochbuch als Vorschau beim Teilen
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/012-realismus-appbilder.md
+- **Ergebnis:** bilder/app/vorschau.jpg
+- **Belege:** SHA256 in assets.jsonl; Weihnachtskochbuch als Vorschau beim Teilen
+
+### 017 · 2026-12-14 00:43 CET · Vier Kapitelbilder in Gouache
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/012-realismus-appbilder.md
+- **Ergebnis:** bilder/deko/kapitel-plaetzchen.webp, bilder/deko/kapitel-kuchen.webp, bilder/deko/kapitel-festessen.webp, bilder/deko/kapitel-getraenke.webp
+- **Belege:** SHA256 in assets.jsonl; Vier Kapitelbilder in Gouache
+
+### 018 · 2026-12-14 00:43 CET · Weidenkorb und Sanduhr für leere Seiten
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/012-realismus-appbilder.md
+- **Ergebnis:** bilder/deko/leer-korb.webp, bilder/deko/leer-eieruhr.webp
+- **Belege:** SHA256 in assets.jsonl; Weidenkorb und Sanduhr für leere Seiten
