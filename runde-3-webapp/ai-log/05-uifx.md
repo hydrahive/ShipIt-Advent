@@ -57,3 +57,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/010-fx-elf-feinschliff.md
 - **Ergebnis:** Der freie Streifen folgt der gemessenen Blase. Erst der Klick schließt sie, damit das Buch unter dem Finger nicht vorzeitig verrutscht.
 - **Belege:** src/deko/index.ts, src/styles/deko.css; erste GPU-Matrix auf 80abca3 grün.
+
+### 009 · 2026-12-14 00:42 CET · test(r3): Kontrast, Tippdauer und reduzierte Bewegung nachweisen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/010-fx-elf-feinschliff.md
+- **Ergebnis:** Auf echte Buchseiten warten, AA messen und beim Weiterblättern ohne Bewegung auf Faltstreifen prüfen.
+- **Belege:** tests/deko.mjs; anschließender GPU-Lauf mit Port 18263.
