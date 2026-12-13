@@ -68,13 +68,17 @@ try {
       await page.goto(server.url+'#/impressum');
       await page.reload();
       assert.match(await text('#raetselzettel'),/B und A/);
+      // Neun Stunden Abwesenheit: nur acht Stunden zur halben Rate.
+      await page.clock.setFixedTime(new Date(Date.now()+9*3600000));
       await page.evaluate(()=>window.__R3__.egg.ausloesen());
       assert.match(await text('#egg-rate'),/^1 pro Sekunde · \+2/);
-      assert(Number(await text('#egg-zahl'))>=166);
+      const offline = Number((await text('#egg-zahl')).replaceAll('.',''));
+      assert(offline >= 14565 && offline < 14580, `Offline-Stand: ${offline}`);
+      assert.match(await text('#egg [role=status]'),/14\.400/);
     }
     geraete.push(`${width}x${height}`);
     await page.close();
   }
   assert.deepEqual(fehler,[]);
-  console.log(JSON.stringify({egg:true,geraete,hasTouch:true,ho:true,klicks:50,rate:1,gold:true,reload:true,esc:true,fehler}));
+  console.log(JSON.stringify({egg:true,geraete,hasTouch:true,ho:true,klicks:50,rate:1,gold:true,offline:14400,reload:true,esc:true,fehler}));
 } finally { await browser?.close(); server.stop(); }

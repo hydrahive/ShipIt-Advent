@@ -1,5 +1,5 @@
 import { KEYS, load, save } from '../../core/store';
-import { kruemel, knacken } from './effekte';
+import { partikel, knacken } from './effekte';
 
 const team = [
   ['Backelf','elf',10,1], ['Backofen','ofen',65,6], ['Rentier-Lieferdienst','rentier',480,32],
@@ -26,6 +26,7 @@ export function spiel(root: HTMLElement) {
   const status = el('[role=status]');
   const ton = el('#egg-ton');
   const keks = el('#egg-keks');
+  const kruemel = partikel(root.querySelector('canvas')!, keks);
   const bonus = el('#egg-gold');
   let meldung = 0, naechstes = 0, vorbei = 0;
   function melde(text:string) {
@@ -78,7 +79,7 @@ export function spiel(root: HTMLElement) {
     if (s.ton) knacken();
     if (!document.documentElement.hasAttribute('data-ruhe') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       keks.animate([{transform:'scale(.89,1.04)'},{transform:'scale(1)'}],180);
-      kruemel(root.querySelector('canvas')!,keks,n);
+      kruemel(n);
     }
   };
   function warten() { naechstes = window.setTimeout(gold,60000+Math.random()*120000); }

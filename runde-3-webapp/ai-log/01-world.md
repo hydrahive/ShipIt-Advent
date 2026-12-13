@@ -43,3 +43,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/005-world-egg.md
 - **Ergebnis:** Mit Buch und Basisstil lokal in main eingehängt: alle drei Geräte grün, keine Fehler.
 - **Belege:** npm run build; SHIPIT_PORT=18255 node tests/egg.mjs unter Sperre; _work/qa/r3-world-egg
+
+### 007 · 2026-12-14 00:22 CET · Egg: Partikel und Offline-Test
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/005-world-egg.md
+- **Ergebnis:** Ein gemeinsamer Animationslauf. Offline-Test mit neun Stunden Abstand.
+- **Belege:** tests/egg.mjs
