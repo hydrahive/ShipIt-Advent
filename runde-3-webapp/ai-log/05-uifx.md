@@ -22,3 +22,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/003-fx-stil.md
 - **Ergebnis:** Ein gemeinsamer Figurenbogen hält die drei Posen konsistent.
 - **Belege:** analyze_image: sauber freigestellt, anschließend 6 px Rand ergänzt. Prüfsummen in ai-log/assets.jsonl.
+
+### 004 · 2026-12-14 00:17 CET · test(r3): Musterseite und Deko auf Touch und Desktop prüfen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/003-fx-stil.md
+- **Ergebnis:** GPU-Test belegt Bewegung, Bedienung und Schriftladen; Elf als Tab-Icon verhindert fehlenden Favicon-Abruf.
+- **Belege:** Lokaler main.ts-Einhang; npm run build und SHIPIT_PORT=18263 mit-sperre.sh node tests/deko.mjs grün, RTX 5060 Ti, 0 Fehler; _work/qa/r3-fx-stil/{handy,desktop}.png.

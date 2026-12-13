@@ -60,6 +60,12 @@ function schneefall(canvas: HTMLCanvasElement) {
 }
 
 export function init(): void {
+  if (!document.querySelector('link[rel~="icon"]')) {
+    const icon = document.createElement('link');
+    icon.rel = 'icon';
+    icon.href = './bilder/figuren/elf-winkt.webp';
+    document.head.append(icon);
+  }
   const deko = ebene('deko'), elf = ebene('elf');
   deko.innerHTML = '<canvas aria-hidden="true"></canvas><div class="kette"></div>';
   const schnee = schneefall(deko.querySelector('canvas')!);

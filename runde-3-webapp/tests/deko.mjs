@@ -1,0 +1,105 @@
+import assert from 'node:assert/strict';
+import { writeFile, mkdir } from 'node:fs/promises';
+import { launch, preview } from './tools/browser.mjs';
+
+const qa = '../_work/qa/r3-fx-stil';
+const muster = `<style>
+#probe {position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,var(--gruen),var(--gruen-dunkel));color:var(--schwarz);overflow:auto}
+#probe article {background:var(--weiss);padding:clamp(16px,4vw,48px);width:min(78vw,580px);box-shadow:0 12px 40px #0006; margin:40px auto 174px}
+#probe header,#probe footer {display:flex;align-items:center;justify-content:space-between;gap:12px}
+#probe header {font:700 1.6rem var(--hand);color:var(--gruen)}
+#probe h1 {margin:.3em 0;font-size:clamp(1.7rem,8vw,3.8rem)}
+#probe input {width:100%;margin:4px 0 12px} #probe footer {margin-top:24px}
+#probe .zettel {margin:24px 0}
+</style><main id="probe"><article class="zuckerstange">
+<header><span class="kritzel">Aus der Elfenwerkstatt</span><span class="siegel">★</span></header>
+<h1 class="zuckerguss">Weihnachtsbäckerei</h1>
+<label>Was backen wir heute?<input type="search" value="Zimtsterne"></label>
+<button class="chip" aria-label="Vegan" aria-pressed="true">Vegan</button>
+<button class="chip" aria-label="Ohne Milch" aria-pressed="false">Ohne Milch</button>
+<aside class="zettel">Die Sterne erst ausstechen, wenn der Teig schön kühl ist. Dann behalten sie ihre Spitzen!</aside>
+<footer><span class="stempel">Elfen-geprüft</span><button aria-label="Zum Rezept" class="knopf">Zum Rezept ›</button></footer>
+</article></main>`;
+await mkdir(qa,{recursive:true});
+const host = await preview();
+const fehler = [], messungen = [];
+let browser;
+try {
+  browser = await launch({gpu:true});
+  for (const [name,width,height,hasTouch] of [['handy',390,844,true],['desktop',1440,900,false]]) {
+    const page = await browser.newPage({viewport:{width,height},hasTouch});
+    page.setDefaultTimeout(6000);
+    page.on('pageerror', e => fehler.push(e.message));
+    page.on('console', m => { if (m.type()==='error') fehler.push(m.location().url+': '+m.text()); });
+    page.on('response', r => { if (r.status()>=400) fehler.push(r.url()); });
+    await page.goto(host.url+'?muster');
+    await page.waitForFunction(()=>window.__R3__?.deko?.messung().frames>=10);
+    const gpu = await page.evaluate(()=>{
+      const gl=document.createElement('canvas').getContext('webgl');
+      return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL);
+    });
+    assert.doesNotMatch(gpu,/swiftshader|llvmpipe/i);
+    await page.evaluate(html=>{
+      document.querySelector('#app').hidden=true;
+      document.body.insertAdjacentHTML('afterbegin',html);
+    },muster);
+    const elf = page.locator('.elf-tipp');
+    const druck = l => hasTouch ? l.tap() : l.click();
+    await druck(elf);
+    await page.locator('#elf output').waitFor();
+    const fonts = await page.evaluate(async()=>{
+      await document.querySelector('#elf img').decode();
+      await document.fonts.ready;
+      return [...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family);
+    });
+    for (const font of ['Lora','Caveat','Mountains of Christmas']) assert(fonts.includes(font),String(fonts));
+    assert.equal(await page.locator('#deko button:not([aria-label]),#elf button:not([aria-label])').count(),0);
+    assert(await page.evaluate(()=>{
+      const box = s => document.querySelector(s).getBoundingClientRect();
+      const title = document.querySelector('#probe h1');
+      return title.scrollWidth <= title.clientWidth && box('#probe footer').bottom < box('#elf output').top
+        && box('#elf output').bottom < box('#elf .elf-rad').top;
+    }));
+    await page.screenshot({path:`${qa}/${name}.png`});
+    if (!hasTouch) {
+      const index = await (await fetch(host.url)).text();
+      await writeFile(`${qa}/muster.html`,index.replace('<head>',`<head><base href="${host.url}">`).replace('</body>',muster+'</body>'));
+    }
+    const first = await page.locator('#elf output').textContent();
+    await druck(elf);
+    assert.notEqual(await page.locator('#elf output').textContent(), first);
+    await druck(page.locator('.kette button').first());
+    await page.evaluate(()=>location.hash='/inhalt');
+    await page.locator('.staub').first().waitFor({state:'attached'});
+    const stats = await page.evaluate(()=>window.__R3__.deko.messung());
+    messungen.push({name,gpu,fonts,...stats});
+    await druck(page.locator('.elf-rad'));
+    await page.getByLabel('Schnee aus').check();
+    await page.reload();
+    await page.waitForSelector('#deko canvas',{state:'attached'});
+    assert(await page.locator('#deko canvas').isHidden());
+    await page.evaluate(()=>window.__R3__.deko.schnee(true));
+    await page.locator('#deko canvas').waitFor();
+    await druck(page.locator('.elf-rad'));
+    const ruhig = page.getByLabel('Weniger Bewegung');
+    await ruhig.check();
+    await page.reload();
+    await page.waitForSelector('html[data-ruhe]');
+    await druck(page.locator('.elf-rad'));
+    await ruhig.uncheck();
+    await page.locator('#deko canvas').waitFor();
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.locator('#deko canvas').waitFor({state:'hidden'});
+    const vor = await page.evaluate(()=>window.__R3__.deko.messung().frames);
+    await page.evaluate(()=>location.hash='/');
+    await page.waitForTimeout(200);
+    assert.equal(await page.locator('.staub').count(),0);
+    assert.equal(await page.evaluate(()=>window.__R3__.deko.messung().frames),vor);
+    await page.focus('.elf-tipp');
+    await page.keyboard.press('Shift+Tab');
+    assert.equal(await page.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle),'solid');
+    await page.close();
+  }
+  assert.deepEqual(fehler,[]);
+  console.log(JSON.stringify({messungen,fehler}));
+} finally { await browser?.close(); host.stop(); }
