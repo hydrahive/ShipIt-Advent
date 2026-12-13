@@ -100,8 +100,9 @@ try {
     assert.equal(await page.locator('.buch-streifen').count(),0);
     await fertig('#/timer');
     await tap('.buch-fuss button:last-child');
+    await page.locator(".buch-fuss button:first-child").focus();
     await page.keyboard.press('Tab');
-    assert.ok(await page.evaluate(() => document.activeElement.matches(':focus-visible') && getComputedStyle(document.activeElement).outlineStyle !== 'none'));
+    assert.ok(await page.evaluate(() => document.activeElement.matches('.buch-fuss button:focus-visible') && getComputedStyle(document.activeElement).outlineStyle !== 'none'));
     await page.setViewportSize({width:840,height:600});
     await page.waitForFunction(() => window.__R3__.buch.zustand().doppelt && document.querySelectorAll(".buch-papier").length === 2);
     assert.equal(await page.locator('.buch-papier').count(),2);
