@@ -1,0 +1,92 @@
+import assert from 'node:assert/strict';
+import { launch, preview } from './tools/browser.mjs';
+
+const gpu = process.argv.includes('--gpu');
+const server = await preview();
+const fehler = [], geraete = [];
+let browser;
+try {
+  browser = await launch({ gpu });
+  for (const [width,height,name] of [[1440,900,'desktop'],[390,844,'handy'],[820,1180,'tablet']]) {
+    const page = await browser.newPage({ viewport:{width,height}, hasTouch:true, permissions:['clipboard-read','clipboard-write'] });
+    page.setDefaultTimeout(5000);
+    page.on('pageerror', e => fehler.push(e.message));
+    page.on('console', m => { if (m.type() === 'error') fehler.push(m.text()); });
+    page.on('requestfailed', r => fehler.push(r.url()));
+    const shot = async datei => {
+      if (gpu) await page.screenshot({path:`../_work/qa/r3-engine-kochbuch/${datei}.png`});
+    };
+    await page.goto(server.url + '#/');
+    const hash = () => new URL(page.url()).hash;
+    const fertig = async vorher => {
+      await page.waitForFunction(h => location.hash !== h && !window.__R3__.buch.zustand().aktiv, vorher);
+      return hash();
+    };
+    const tap = async selector => {
+      const vorher = hash();
+      await page.locator(selector).tap();
+      return fertig(vorher);
+    };
+    if (width === 1440) await shot('einband');
+    assert.equal(await tap('.buch-knopf'), '#/inhalt');
+    const anzahl = await page.locator('.buch-papier').count();
+    assert.equal(anzahl, width >= 900 ? 2 : 1);
+    await shot(name === 'desktop' ? 'doppelseite' : name);
+    const cdp = await page.context().newCDPSession(page);
+    async function zug(anteil, maus = false) {
+      const {x,y,width:w,height:h} = await page.locator('.buch-buehne').boundingBox();
+      const rechts = x+w-9, mitte = y+h*.52;
+      if (maus) {
+        await page.mouse.move(rechts,mitte);
+        await page.mouse.down();
+        await page.mouse.move(rechts-w*anteil,mitte,{steps:9});
+        await page.mouse.up();
+      } else {
+        const touch = (type,t) => cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:rechts-t*w,y:mitte}]});
+        await touch('touchStart',0);
+        for (let i=1;i<=8;i++) await touch('touchMove',anteil*i/8);
+        await touch('touchEnd',0);
+      }
+    }
+    await zug(.25,true);
+    await page.waitForFunction(() => !window.__R3__.buch.zustand().aktiv);
+    assert.equal(hash(),'#/inhalt');
+    const folge = [];
+    for (let i=0;i<3;i++) {
+      const vorher = hash();
+      await zug(.8);
+      folge.push(await fertig(vorher));
+    }
+    await page.goBack();
+    await fertig(folge[2]);
+    assert.equal(hash(),folge[1]);
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await fertig(folge[1]),folge[2]);
+    const vorher = hash();
+    await zug(.75,true);
+    await fertig(vorher);
+    assert.equal(await tap('.buch-fuss button:first-child'),vorher);
+    await page.locator('.buch-fuss button:nth-child(2)').tap();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()),page.url());
+    if (width === 1440 && gpu) {
+      await page.evaluate(() => { const b=window.__R3__.buch; b.blaettern(1); b.anhalten(.42); });
+      await shot('mitte');
+      await page.evaluate(() => window.__R3__.buch.fortsetzen());
+      await fertig(vorher);
+    }
+    if (width < 900) await page.locator('.buch-menue').tap();
+    assert.equal(await tap('#buch-reiter a[href="#/timer"]'),'#/timer');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.evaluate(() => window.__R3__.buch.blaettern(-1));
+    assert.equal(await page.locator('.buch-streifen').count(),0);
+    await fertig('#/timer');
+    await tap('.buch-fuss button:last-child');
+    await page.setViewportSize({width:840,height:600});
+    await page.waitForFunction(() => window.__R3__.buch.zustand().doppelt);
+    assert.equal(await page.locator('.buch-papier').count(),2);
+    geraete.push({width,height,anzahl,folge});
+    await page.close();
+  }
+  assert.deepEqual(fehler,[]);
+  console.log(JSON.stringify({gpu,hasTouch:true,geraete,fehler}));
+} finally { await browser?.close(); server.stop(); }
