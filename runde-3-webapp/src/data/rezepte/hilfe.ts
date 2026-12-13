@@ -17,7 +17,8 @@ export function kategorie(kategorie:Kategorie) {
     const kekse = kategorie === 'plaetzchen';
     const schlagworte = tags.split(', ');
     if (kekse) schlagworte.push('Plätzchen','Weihnachtsgebäck','Kekse');
-    return {id,titel,untertitel,kategorie,stueck,schwierigkeit,bleche,zutaten,schritte,schlagworte,geschichte,elfentipp,
+    return {id,titel,untertitel,kategorie,stueck,schwierigkeit,bleche,zutaten,
+      schritte:schritte.map(s => s.ofen ? {...s, ofen:{...s.ofen}} : {...s}), schlagworte,geschichte,elfentipp,
       ergibt:{menge:kuchen ? 1 : stueck, einheit:kuchen ? 'kuchen' : kekse ? 'stueck' : 'portionen'}};
   };
 }

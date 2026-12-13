@@ -57,3 +57,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/002-npc-daten.md
 - **Ergebnis:** Die Suite gleicht Reihenfolge und Kategorien direkt mit der Architektur ab und prüft Grenzwerte und Ersatzkonflikte.
 - **Belege:** tests/daten.mjs
+
+### 009 · 2026-12-14 00:16 CET · Produktwahl präzisieren und Garzeit getrennt ausweisen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/002-npc-daten.md
+- **Ergebnis:** Säfte und Essig ausdrücklich vegan einkaufen; Garprüfung mit eigener Uhr und keine geteilten Schrittobjekte.
+- **Belege:** src/data/zutaten.ts src/data/rezepte/festessen.ts src/data/rezepte/hilfe.ts
