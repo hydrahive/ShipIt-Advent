@@ -36,3 +36,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/005-world-egg.md
 - **Ergebnis:** Rätsel im Impressum, Ruhemodus, stabiler Bonus und Selektoren.
 - **Belege:** src/egg/index.ts
+
+### 006 · 2026-12-14 00:21 CET · Egg: Touch am Einband
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/005-world-egg.md
+- **Ergebnis:** Mit Buch und Basisstil lokal in main eingehängt: alle drei Geräte grün, keine Fehler.
+- **Belege:** npm run build; SHIPIT_PORT=18255 node tests/egg.mjs unter Sperre; _work/qa/r3-world-egg

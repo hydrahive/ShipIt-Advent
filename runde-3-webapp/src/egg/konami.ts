@@ -6,7 +6,13 @@ export function lausche() {
   const sterne = document.createElement('div');
   sterne.id = 'egg-sterne';
   sterne.innerHTML = '<button aria-label="B">B</button><button aria-label="A">A</button>';
-  for (const b of sterne.querySelectorAll('button')) b.onclick = () => eingabe(b.textContent!.toLowerCase());
+  // Beim Blättern unterdrückt der Browser gelegentlich den synthetischen Klick.
+  let letzterTipp = -Infinity;
+  for (const b of sterne.querySelectorAll('button')) {
+    b.onclick = () => {
+      if (performance.now()-letzterTipp > 500) eingabe(b.textContent!.toLowerCase());
+    };
+  }
   let folge = '', zeit = 0, ende = 0;
   function reset() {
     clearTimeout(ende);
@@ -43,6 +49,11 @@ export function lausche() {
     const x = e.changedTouches[0].clientX - start.clientX;
     const y = e.changedTouches[0].clientY - start.clientY;
     start = undefined;
+    if (e.target instanceof HTMLButtonElement && sterne.contains(e.target) && Math.hypot(x,y)<20) {
+      letzterTipp = performance.now();
+      eingabe(e.target.textContent!.toLowerCase());
+      return;
+    }
     if (Math.max(Math.abs(x), Math.abs(y)) >= 40)
       eingabe(Math.abs(x) > Math.abs(y) ? (x > 0 ? '→' : '←') : (y > 0 ? '↓' : '↑'));
   }, passiv);
