@@ -52,7 +52,7 @@
   display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; text-align:center;
   font-size:min(7cqw,5vh); text-shadow:1px 2px 2px var(--schwarz);
 }
-.buch-praegung h1 {font:bold min(13cqw,9vh)/1.02 var(--titel, Georgia),serif; color:var(--weiss); text-shadow:0 2px var(--gold),0 4px 3px var(--schwarz); margin:0; max-width:97%; text-wrap:balance; -webkit-text-stroke:.015em currentColor}
+.buch-praegung h1 {font:bold min(12cqw,8.5vh)/1.02 var(--titel, Georgia),serif; color:var(--weiss); text-shadow:0 2px var(--gold),0 4px 3px var(--schwarz); margin:0; max-width:97%; text-wrap:balance; -webkit-text-stroke:.015em currentColor}
 .buch-knopf,.buch-fuss button,.buch-menue,#buch-reiter a {
   cursor:pointer; box-sizing:border-box; min-height:44px; border:1px solid var(--gold); border-radius:10px;
   background:var(--rot-dunkel); color:var(--weiss); padding:0 12px; text-decoration:none;

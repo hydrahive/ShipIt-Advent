@@ -64,7 +64,7 @@ try {
     const zeilen = l('.rz-mengen strong');
     assert.deepEqual(await zeilen.allTextContents(),mengen(rezept,1));
     await l('.rz-regler button').last().tap();
-    assert.equal(await l('.rz-regler output').textContent(),'50 Stück');
+    await l('.rz-regler output').filter({hasText:'50 Stück'}).waitFor();
     assert.deepEqual(await zeilen.allTextContents(),mengen(rezept,1.25));
     assert.equal(await l('.rz-allergen').count(),info(rezept).allergene.size);
     assert.match(await l('.rz-werte').textContent(),/8,12 g KH.*0,68 BE · 0,81 KE/);
@@ -87,7 +87,7 @@ try {
     await bild('zubereitung');
     assert.equal(await l('.rz-start').count(),rezept.schritte.filter(s=>s.minuten).length);
     await l('.rz-schritt').first().tap();
-    assert.equal(await l('.rz-schritt').first().getAttribute('aria-pressed'),'true');
+    await l('.rz-schritt[aria-pressed=true]').waitFor();
     await l('.rz-start').first().tap();
     await l('.uhr-band a').waitFor();
     assert.ok(await l('.rz-toast').isVisible());
