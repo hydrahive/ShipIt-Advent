@@ -15,3 +15,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/002-npc-daten.md
 - **Ergebnis:** Ausgangsmengen bleiben unverändert, Schwellenwerte werden vor der Anzeigerundung geprüft.
 - **Belege:** src/data/ableitung.ts
+
+### 003 · 2026-12-14 00:13 CET · Sechzehn Plätzchen mit Blechzeiten und Elfentipps ergänzen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/002-npc-daten.md
+- **Ergebnis:** Gemeinsame Rezeptbausteine geben dem Planer Stückzahlen und Ofenprogramme.
+- **Belege:** src/data/rezepte/hilfe.ts src/data/rezepte/plaetzchen.ts src/data/zutaten.ts

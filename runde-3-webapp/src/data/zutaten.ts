@@ -48,7 +48,7 @@ const m = fach('milch-kuehl');
 const milch: Pick<Zutat,'allergene'|'unvertraeglich'|'tierisch'> = {allergene:['milch'],unvertraeglich:['laktose'],tierisch:'vegetarisch'};
 m('butter','Butter',1,1,740,{...milch,tausch:[{gegen:'margarine',loest:['milch','laktose','vegan'],hinweis:'1:1 feste vegane Backmargarine nehmen.'}]});
 m('margarine','Vegane Backmargarine (Raps und Kokos)',0,0,720);
-m('milch','Vollmilch',4.8,4.8,64,{...milch,tausch:[
+m('milch','Vollmilch',4.8,4.8,64,{...milch,gramm:{el:15},tausch:[
   {gegen:'haferdrink',loest:['milch','laktose','vegan'],hinweis:'1:1 Haferdrink (enthält Gluten).'},
   {gegen:'mandeldrink',loest:['milch','laktose','vegan'],hinweis:'1:1 Mandeldrink (enthält Schalenfrüchte).'}]});
 m('sahne','Schlagsahne',3,3,292,{...milch,tausch:[{gegen:'reiscreme',loest:['milch','laktose','vegan'],hinweis:'Reiscreme zum Kochen, nicht zum Aufschlagen.'}]});
