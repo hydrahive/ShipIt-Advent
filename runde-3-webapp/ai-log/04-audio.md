@@ -78,3 +78,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
 - **Ergebnis:** Zwei Eingabezeilen, direkt startbare Zeiten und ein illustrierter Hinweis nutzen die leere Buchseite. Rezeptzeiten stehen ab 700 px zu zweit.
 - **Belege:** src/timer/index.ts, src/timer/timer.css
+
+### 012 · 2026-12-14 00:42 CET · Touch-Timer und Systemmeldungen auf drei Geräten prüfen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
+- **Ergebnis:** Schnellwahl und typische Zeiten antippen, drei Uhren prüfen und die Meldung direkt vom aktiven Worker lesen.
+- **Belege:** tests/timer.mjs: 390, 820 und 1440 px, 480/600/360 s, ein Alarm je Gerät, keine Fehler

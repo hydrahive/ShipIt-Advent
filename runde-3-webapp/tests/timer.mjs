@@ -1,26 +1,34 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { launch, preview } from './tools/browser.mjs';
-const dir = '../_work/qa/r3-audio-timer';
+const dir = '../_work/qa/r3-audio-pwa';
 await mkdir(dir, {recursive:true});
 const browser = await launch({gpu:true});
 const errors = [], result = [];
 let server;
 try {
   server = await preview();
-  for (const [width,height] of [[390,844],[1440,900]]) {
-    const page = await browser.newPage({viewport:{width,height}, hasTouch:width===390});
+  for (const [width,height] of [[390,844],[820,1180],[1440,900]]) {
+    const page = await browser.newPage({viewport:{width,height}, hasTouch:true});
     page.on('pageerror', e => errors.push(e.message));
     page.on('console', m => { if (m.type()==='error') errors.push(m.text()); });
     await page.goto(server.url+'#/timer');
     await page.waitForFunction(()=>window.__R3__?.timer);
-    const before = await page.evaluate(()=>{
-      const u = window.__R3__.timer;
-      u.starte('Vanillekipferl Blech 2', 4);
-      u.pause(u.starte('Zimtsterne', 9));
-      u.plus(u.starte('Punsch', 2), 1);
-      return Date.now();
-    });
+    await page.waitForFunction(()=>navigator.serviceWorker.controller,null,{timeout:10000});
+    await page.context().grantPermissions(['notifications','screen-wake-lock']);
+    await page.evaluate(()=>document.fonts.ready);
+    await page.screenshot({path:`${dir}/${width}-leer.png`});
+    const wahl = page.locator('.uhr-wahl button');
+    assert.deepEqual(await wahl.allTextContents(),['5','8','10','12','15','20','30']);
+    await page.locator('.uhr-zeiten button').first().tap();
+    assert.equal(await page.evaluate(()=>window.__R3__.timer.alle()[0].dauerMs),480000);
+    await page.locator('.uhr-stopp').tap();
+    await wahl.nth(1).tap();
+    await wahl.nth(2).tap();
+    await wahl.first().tap();
+    await page.locator('.uhr-karte').nth(1).locator('button').first().tap();
+    await page.locator('.uhr-karte').nth(2).getByText('+1 min').tap();
+    const before = await page.evaluate(()=>Date.now());
     await page.reload();
     await page.waitForFunction(()=>window.__R3__?.timer);
     const times = await page.evaluate(before=>{
@@ -28,9 +36,9 @@ try {
       return window.__R3__.timer.alle().map(t=>Math.round((t.restMs+(t.endeMs?elapsed:0))/1000));
     },before);
     assert.equal(times.length,3);
-    times.forEach((s,i)=>assert.ok(Math.abs(s-[240,540,180][i])<=1));
+    times.forEach((s,i)=>assert.ok(Math.abs(s-[480,600,360][i])<=1));
     await page.locator('.uhr-karte').nth(2).waitFor();
-    await page.evaluate(()=>window.__R3__.timer.sprung(90000));
+    await page.evaluate(()=>window.__R3__.timer.sprung(180000));
     await page.waitForTimeout(800);
     await page.screenshot({path:`${dir}/${width}.png`});
     const sound = page.locator('.ton-feld button');
@@ -45,13 +53,17 @@ try {
     },null,{timeout:5000});
     await music.uncheck();
     await sound.click();
-    await page.evaluate(()=>window.__R3__.timer.sprung(92000));
+    await page.evaluate(()=>window.__R3__.timer.sprung(182000));
     const alarm = page.locator('#leiste .uhr-alarm');
     await page.waitForFunction(()=>window.__R3__.timer.alle().some(t=>t.fertig));
     await alarm.waitFor({timeout:3000});
     assert.equal(await alarm.evaluate(el=>getComputedStyle(el).backgroundColor===getComputedStyle(document.querySelector('.uhr-aus')).backgroundColor),true);
     const fertig = await page.evaluate(()=>window.__R3__.timer.fertigEreignisse);
     assert.equal(fertig,1);
+    await page.waitForFunction(async()=>{
+      const reg=await navigator.serviceWorker.ready;
+      return (await reg.getNotifications()).some(n=>n.title.includes('5 min'));
+    },null,{timeout:5000});
     await page.screenshot({path:`${dir}/${width}-alarm.png`});
     await page.locator('.uhr-aus').click();
     await alarm.waitFor({state:'detached'});
@@ -62,7 +74,14 @@ try {
     await page.screenshot({path:`${dir}/${width}-leiste.png`});
     if (width===390) await band.first().tap(); else await band.first().click();
     await page.waitForURL('**/#/timer');
-    result.push({width,times,fertig,musik:true,leiste:true});
+    await page.waitForTimeout(800);
+    await page.goto(server.url+'#/rezept/vanillekipferl/timer');
+    await page.locator('.uhr-schritte').first().waitFor();
+    await page.waitForTimeout(800);
+    const spalten = await page.locator('.uhr-schritte').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    assert.equal(spalten,width>=700 ? 2 : 1);
+    await page.screenshot({path:`${dir}/${width}-rezept.png`});
+    result.push({width,times,fertig,musik:true,leiste:true,spalten,benachrichtigt:true});
     await page.close();
   }
   assert.deepEqual(errors,[]);
