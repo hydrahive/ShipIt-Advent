@@ -50,3 +50,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/010-fx-elf-feinschliff.md
 - **Ergebnis:** Rechtecke von Papier, Nummern, Fußleiste und Reitern gegen Blase, Figur und Zahnrad prüfen.
 - **Belege:** tests/deko.mjs, drei Routen einschließlich Einband ohne sichtbare Fußleiste.
+
+### 008 · 2026-12-14 00:42 CET · fix(r3): Platz an Zeilenzahl anpassen und Buchklick erhalten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/010-fx-elf-feinschliff.md
+- **Ergebnis:** Der freie Streifen folgt der gemessenen Blase. Erst der Klick schließt sie, damit das Buch unter dem Finger nicht vorzeitig verrutscht.
+- **Belege:** src/deko/index.ts, src/styles/deko.css; erste GPU-Matrix auf 80abca3 grün.

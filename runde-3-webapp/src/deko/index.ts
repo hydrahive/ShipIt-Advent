@@ -1,7 +1,6 @@
 import '../styles/deko.css';
 import { on } from '../core/events';
 import { load, save, KEYS } from '../core/store';
-
 import { ausHash, route } from '../core/router';
 import type { Route } from '../core/types';
 
@@ -120,6 +119,11 @@ export function init(): void {
   anwenden();
   let ende = 0, i = 0, pauseBis = performance.now() + 8000;
   let gruppe = ort[route().seite];
+  // Mehrzeilige Tipps und vergrößerte Schrift benötigen unterschiedlich viel Platz.
+  new ResizeObserver(() => {
+    if (!blase.hidden) document.documentElement.style.setProperty('--elf-platz',
+      `${Math.ceil(innerHeight - blase.getBoundingClientRect().top)}px`);
+  }).observe(blase);
   function still() {
     clearTimeout(ende);
     if (blase.contains(document.activeElement)) figur.focus({preventScroll:true});
@@ -133,9 +137,10 @@ export function init(): void {
   }
   rad.onclick = () => klappe(optionen.hidden);
   elf.querySelector<HTMLButtonElement>('.elf-zu')!.onclick = still;
-  document.addEventListener('pointerdown', e => {
+  // Erst beim Klick schließen: sonst wandert der getippte Buchknopf vor pointerup.
+  document.addEventListener('click', e => {
     if (!elf.contains(e.target as Node) && (!blase.hidden || !optionen.hidden)) klappe(false);
-  });
+  }, true);
   elf.onkeydown = ({key}) => {
     if (key !== 'Escape') return;
     if (!optionen.hidden) { klappe(false); rad.focus(); }

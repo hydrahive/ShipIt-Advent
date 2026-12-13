@@ -45,12 +45,12 @@
 #elf .elf-optionen { width:min(260px,90vw); }
 /* Schmaler Rand: das Buch bekommt bei offener Blase eine eigene freie Zeile
    unter den Blätterknöpfen. Die Figur bleibt beim Öffnen an derselben Stelle. */
-@media (max-width:1419px), (max-height:849px) {
+@media (max-width:1419px), (max-height:899px) {
   #elf .elf-tipp { width:46px; height:64px; }
   #elf .elf-blase { width:min(17rem,70vw); }
   #elf .elf-blase::after { right:24px; }
   #app:has(.buch):has(~ #elf .elf-blase:not([hidden])) {
-    box-sizing:border-box; padding-bottom:calc(10rem + env(safe-area-inset-bottom));
+    box-sizing:border-box; padding-bottom:var(--elf-platz, 10rem);
   }
 }
 /* Lesezeichen links oben frei lassen, auch während des Aufblitzens. */
