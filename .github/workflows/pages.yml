@@ -2,6 +2,7 @@
 #   https://hydrahive.github.io/ShipIt-Advent/            → Übersicht
 #   https://hydrahive.github.io/ShipIt-Advent/runde-1/    → Die Schneekugel
 #   https://hydrahive.github.io/ShipIt-Advent/runde-2/    → Nikolausabend
+#   https://hydrahive.github.io/ShipIt-Advent/runde-3/    → Die Weihnachtsbäckerei
 # Siehe docs/workflows/07-release-und-abgabe.md
 name: Pages
 
@@ -31,6 +32,7 @@ jobs:
           cache-dependency-path: |
             runde-1-diorama/package-lock.json
             runde-2-minigame/package-lock.json
+            runde-3-webapp/package-lock.json
       - name: Runde 1 bauen
         working-directory: runde-1-diorama
         run: |
@@ -38,6 +40,11 @@ jobs:
           npm run build
       - name: Runde 2 bauen
         working-directory: runde-2-minigame
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Runde 3 bauen
+        working-directory: runde-3-webapp
         run: |
           npm ci --no-audit --no-fund
           npm run build

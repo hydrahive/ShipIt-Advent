@@ -1,0 +1,7 @@
+/* Grundfarben – verbindlich in docs/STIL.md. Gehört UI/FX (schneekugel-fx). */
+:root {
+  --rot: #b3122e; --rot-dunkel: #7a0c1f; --gruen: #1f6b3a; --gruen-dunkel: #0f3d22;
+  --weiss: #fffaf2; --papier: #f6eedd; --schwarz: #141414; --gold: #c9a227;
+}
+html, body { margin: 0; height: 100%; background: var(--gruen-dunkel); color: var(--schwarz); font-family: Georgia, serif; }
+#app { height: 100%; }

@@ -2,6 +2,12 @@
 
 Meilensteine und Releases aller Runden, neueste oben. Jeder Eintrag hat einen Git-Tag.
 
+## Runde 3 – Die Weihnachtsbäckerei
+
+### [r3-m0] – 2026-12-14 · Start: Auftrag, Ziel, Architektur
+Aufgabe „Web App · Kochen & Backen“ am 13.12. um 23:46 eingegangen (N62), Idee am 13.12. um 23:56 freigegeben und erweitert (N63): Kochbuch mit Umblättern, Rezeptsuche mit Filtern für Diabetes, vegan, Allergien und Unverträglichkeiten, Konami-Easter-Egg mit Nikolaus und Plätzchen-Klicker, Elfen-Look in Rot, Grün, Weiß und Schwarz.
+- [ZIEL.md](runde-3-webapp/docs/ZIEL.md) mit den Abnahme-Punkten T, K, R, P, Z, E, G und A; [ARCHITEKTUR.md](runde-3-webapp/docs/ARCHITEKTUR.md) als Vertrag; Gerüst Vite und TypeScript; Pages-Workflow baut Runde 3 mit
+
 ## Runde 2 – Nikolausabend
 
 Zahlen je Abschnitt: `scripts/changelog-zahlen.sh <von> <bis> runde-2-minigame` (Commits auf dem Pfad, Typ aus dem Betreff, Merges getrennt).

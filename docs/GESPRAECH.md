@@ -649,3 +649,18 @@ Beim dynamischen Abgleich (`scripts/protokoll-check.sh` (g), Lead 021) mit dem g
 Danach folgte der Discord-Text der Aufgabe, wörtlich in [`runde-3-webapp/docs/AUFTRAG.md`](../runde-3-webapp/docs/AUFTRAG.md).
 ### A62 · Lead-Agent (ab 23:47)
 - Runde angelegt (`scripts/neue-runde.sh 3 webapp`), Auftrag wörtlich notiert, Plan mit Ideenvorschlag an den Auftraggeber zur Freigabe (Phase M0).
+
+## N63 · 2026-12-13 23:56 CET · Auftraggeber (Freigabe und Wünsche Runde 3)
+> ok das ist gut als grund, das ganze grafisch aufgewertet wie ein kochbuch mit umblättern, eine seite zutaten, eine seite zubereitung und eine seite timer so in der art entweder wischen oder weiter knopf, 
+> eine suche für rezepte
+> rezept suche mit filtern für
+> diabetes
+> veganer
+> und alle möglichen allergien und intolleranzen
+>
+> und ein esteregg, wenn man den konami code sucht kommt ein nikolaus macht hohoho und ein spiel geht auf und zwar das webgame coockie clicker.
+>
+> die komplette app mit grafiken und viel schnick schnak aufgewertet werden, farben weihnachtliche farben, rot grün weis schwarz als hätte ein elf die seite gebaut ;)
+### A63 · Lead-Agent (ab 23:57)
+- Freigabe übernommen: `runde-3-webapp/docs/ZIEL.md` (Abnahme-Punkte K = Kochbuch, R = Rezepte/Suche/Filter, E = Easter Egg, G = Gestaltung), `ARCHITEKTUR.md`, Gerüst, Pages-Workflow für `/runde-3/`.
+- Entscheidung Easter Egg: Das Original „Cookie Clicker“ (© Orteil/DashNet) lässt sich nicht einbetten (Antwort-Header `x-frame-options: SAMEORIGIN`, geprüft 23:58) und darf nicht kopiert werden. Gebaut wird eine eigene Hommage „Plätzchen-Klicker“ mit Verweis auf das Original.

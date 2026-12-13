@@ -1,3 +1,10 @@
 # KI-Log: Lead/Architekt (Runde 3)
 
-Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Claude Opus 5.5 (Anthropic).
+
+## 001 · 2026-12-13 23:47 – 2026-12-14 00:15 CET · M0
+- Runde angelegt (`scripts/neue-runde.sh 3 webapp`), Auftrag wörtlich (N62), Vorschlag „Weihnachtsbäckerei“ (A62), Freigabe und Wünsche (N63).
+- `ZIEL.md`, `ARCHITEKTUR.md` (Vertrag, Besitz, Rezept-IDs), Gerüst: `src/core/{types,events,store,router,seiten}.ts`, `main.ts`, `index.html`, `vite.config.ts`.
+- Testwerkzeuge kopiert aus `runde-2-minigame/tests/tools/` (Quell-Commit `3e44343`): `browser.mjs`, `mit-sperre.sh`, `port-guard.mjs`, `kachel.py`, `ab-paar.py`.
+- Cookie Clicker: `curl -sI https://orteil.dashnet.org/cookieclicker/` → `HTTP/2 403`, `x-frame-options: SAMEORIGIN` ⇒ nicht einbettbar, eigene Hommage (E3).
+- Pages: `pages.yml` und `pages-assemble.sh` bauen `runde-3-webapp` mit und legen es unter `/runde-3/` ab (R-Außen-zuerst).

@@ -1,0 +1,20 @@
+{
+  "name": "weihnachtsbaeckerei",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Die Weihnachtsbäckerei – Kochbuch-Web-App mit Rezeptsuche, Allergiefiltern, Einkaufsliste, Backplan und Timern (Ship It Adventure, Runde 3)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:daten": "node --experimental-strip-types tests/daten.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0"
+  }
+}
