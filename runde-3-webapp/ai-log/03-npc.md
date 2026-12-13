@@ -113,3 +113,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/007-npc-suche.md
 - **Ergebnis:** Nur die Dateinamen auslesen. Kontrast des Platzhalters erhöhen, Getränkefilter und Laktose per Touch prüfen.
 - **Belege:** src/suche/karten.ts src/styles/suche.css tests/suche.mjs
+
+### 017 · 2026-12-14 00:59 CET · Lead-Aufträge und direkte Nachrichten rundenweise auslesen
+- **Agent/Rolle:** schneekugel-npc / KI-Nachweis
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/014-npc-doku-werkzeuge.md
+- **Ergebnis:** Runde 3 hat keinen Buddy. Die schreibgeschützte Abfrage trennt abgelehnte Aufrufe von erteilten Aufträgen.
+- **Belege:** scripts/plattform-protokoll.py
