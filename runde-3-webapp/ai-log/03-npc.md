@@ -1,3 +1,66 @@
 # KI-Log: NPC/Narrative (Runde 3)
 
 Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+
+### 001 · 2026-12-14 00:10 CET · Zutatentabelle und Ersatzmöglichkeiten anlegen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/002-npc-daten.md
+- **Ergebnis:** Gemeinsame Basis für Einkauf, Nährwerte und Ausschlussfilter.
+- **Belege:** src/data/zutaten.ts
+
+### 002 · 2026-12-14 00:11 CET · Portionswerte, Zeiten und Küchenmaße berechnen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/002-npc-daten.md
+- **Ergebnis:** Ausgangsmengen bleiben unverändert, Schwellenwerte werden vor der Anzeigerundung geprüft.
+- **Belege:** src/data/ableitung.ts
+
+### 003 · 2026-12-14 00:13 CET · Sechzehn Plätzchen mit Blechzeiten und Elfentipps ergänzen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/002-npc-daten.md
+- **Ergebnis:** Gemeinsame Rezeptbausteine geben dem Planer Stückzahlen und Ofenprogramme.
+- **Belege:** src/data/rezepte/hilfe.ts src/data/rezepte/plaetzchen.ts src/data/zutaten.ts
+
+### 004 · 2026-12-14 00:13 CET · Stollen, Gugelhupf und Bratapfel aufnehmen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/002-npc-daten.md
+- **Ergebnis:** Scheiben je Laib und Dessertportionen trennen Backmenge von Nährwertportion.
+- **Belege:** src/data/rezepte/kuchen.ts
+
+### 005 · 2026-12-14 00:14 CET · Fünf Festgerichte vom Rotkohl bis zur Maronensuppe
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/002-npc-daten.md
+- **Ergebnis:** Beilagen, Hauptgerichte und Vorspeise erweitern die Auswahl über Gebäck hinaus.
+- **Belege:** src/data/rezepte/festessen.ts
+
+### 006 · 2026-12-14 00:14 CET · Wintergetränke und geordnetes Rezeptregister ergänzen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/002-npc-daten.md
+- **Ergebnis:** Die ID-Folge entspricht den Bildnamen und dem Inhaltsverzeichnis.
+- **Belege:** src/data/rezepte/getraenke.ts src/data/rezepte/index.ts
+
+### 007 · 2026-12-14 00:15 CET · Fehlertolerante Suche und kombinierte Ausschlussfilter
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/002-npc-daten.md
+- **Ergebnis:** Suchrang und Ersatzhinweise berücksichtigen die Zutaten statt separater Rezeptkennzeichen.
+- **Belege:** src/data/filter.ts src/data/index.ts
+
+### 008 · 2026-12-14 00:16 CET · Datenvertrag und Filter mit Node prüfen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/002-npc-daten.md
+- **Ergebnis:** Die Suite gleicht Reihenfolge und Kategorien direkt mit der Architektur ab und prüft Grenzwerte und Ersatzkonflikte.
+- **Belege:** tests/daten.mjs
+
+### 009 · 2026-12-14 00:16 CET · Produktwahl präzisieren und Garzeit getrennt ausweisen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/002-npc-daten.md
+- **Ergebnis:** Säfte und Essig ausdrücklich vegan einkaufen; Garprüfung mit eigener Uhr und keine geteilten Schrittobjekte.
+- **Belege:** src/data/zutaten.ts src/data/rezepte/festessen.ts src/data/rezepte/hilfe.ts
