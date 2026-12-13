@@ -57,3 +57,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/008-world-planer.md
 - **Ergebnis:** Helle Kacheln und rote Preise ersetzen störende Streichungen.
 - **Belege:** src/egg/egg.css
+
+### 009 · 2026-12-14 00:33 CET · Backkorb speichern und Korbzahl in der Leiste anzeigen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/008-world-planer.md
+- **Ergebnis:** Rezeptseiten und Planer teilen Faktoren über die Ereignis-API.
+- **Belege:** src/planer
