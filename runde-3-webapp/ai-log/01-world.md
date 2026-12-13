@@ -50,3 +50,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/005-world-egg.md
 - **Ergebnis:** Ein gemeinsamer Animationslauf. Offline-Test mit neun Stunden Abstand.
 - **Belege:** tests/egg.mjs
+
+### 008 · 2026-12-14 00:32 CET · Gesperrte Helfer dimmen und Nikolaus sprechen lassen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/008-world-planer.md
+- **Ergebnis:** Helle Kacheln und rote Preise ersetzen störende Streichungen.
+- **Belege:** src/egg/egg.css
