@@ -7,6 +7,8 @@ export function auftritt(root: HTMLElement, weiter: () => void) {
     flocke.style.cssText = `left:${Math.random()*100}%;animation-delay:-${Math.random()*3}s;font-size:${10+Math.random()*26}px`;
     schnee.append(flocke);
   }
+  const stimme = new Audio("./audio/hohoho.mp3");
+  void stimme.play().catch(() => { /* Sprechblase bleibt bei gesperrtem Ton. */ });
   const timer = setTimeout(weiter, 2600);
-  return () => clearTimeout(timer);
+  return () => { clearTimeout(timer); stimme.pause(); };
 }

@@ -8,3 +8,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/005-world-egg.md
 - **Ergebnis:** Dialog, Konami, sechs Helfer, vier Extras, Gold und Offline-Ertrag
 - **Belege:** src/egg
+
+### 002 · 2026-12-14 00:13 CET · Egg: Stimme
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/005-world-egg.md
+- **Ergebnis:** ffmpeg -v error -i _work/assets/r3-egg/hohoho-tts-standard.wav -af 'atrim=end=0.335,volume=7:enable=lt(t\,0.10),afade=t=out:st=0.26:d=0.075,apad=whole_len=9261,aloop=loop=2:size=9261,asetrate=18000,aresample=22050,aecho=0.86:0.91:68|134:0.21|0.09' -b:a 80k runde-3-webapp/public/audio/hohoho.mp3
+- **Belege:** ai-log/assets.jsonl
