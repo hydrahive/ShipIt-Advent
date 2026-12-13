@@ -32,10 +32,10 @@ export function init(): void {
   const meldung = buch.querySelector('[role=status]')!;
   verweise(reiter);
   // Nur im Build vorhandene Texturen anfordern; vor der Bildlieferung keine 404.
-  const bilder = import.meta.glob('/public/bilder/buch/*.webp', { query: '?url' });
+  const bilder = Object.keys(import.meta.glob('/public/bilder/buch/*.webp', { query: '?url' }));
   for (const name of ['einband', 'papier']) {
     const pfad = `./bilder/buch/${name}.webp`;
-    if (`/public${pfad.slice(1)}` in bilder) buch.style.setProperty(`--buch-${name}`, `url("${new URL(pfad, document.baseURI).href}")`);
+    if (bilder.includes(`/public${pfad.slice(1)}`)) buch.style.setProperty(`--buch-${name}`, `url("${new URL(pfad, document.baseURI).href}")`);
   }
   let aktuell: Ausgabe;
   let animation: ReturnType<typeof bewegung> | undefined;
