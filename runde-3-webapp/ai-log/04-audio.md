@@ -1,3 +1,45 @@
 # KI-Log: Audio (Runde 3)
 
-Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+Format und Regeln: `ai-log/README.md`.
+
+### 001 · 2026-12-14 00:19 CET · Endzeiten und Test für parallele Eieruhren
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/006-audio-timer.md
+- **Ergebnis:** Absolute Endzeiten überstehen inaktive Tabs und Neuladen.
+- **Belege:** src/timer/uhr.ts, tests/timer.mjs (UI folgt)
+
+### 002 · 2026-12-14 00:20 CET · Eieruhren für Rezept und Küche mit Alarmleiste
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/006-audio-timer.md
+- **Ergebnis:** Gleiche Uhren auf beiden Seiten, sichtbarer Alarm und Bildschirm-Wachschutz während der Küchenarbeit.
+- **Belege:** src/timer/index.ts, src/timer/timer.css
+
+### 003 · 2026-12-14 00:22 CET · Papier, Plopp und wiederholte Glocken per Web Audio
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/006-audio-timer.md
+- **Ergebnis:** Synthetische Klänge ohne Ladekosten, Alarm wiederholen bis zur Bestätigung.
+- **Belege:** src/audio/index.ts, src/audio/ton.css; Touchziele in timer.css
+
+### 004 · 2026-12-14 00:23 CET · O Tannenbaum als leise Musikschleife nach Knopfdruck
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/006-audio-timer.md
+- **Ergebnis:** Lyria erst auf Wunsch laden, 1,8 s Überblendung und 5 ms Randfades vermeiden einen harten Wechsel.
+- **Belege:** ffmpeg: 87,2 s, 112 kbit/s, PCM16-Sprung links/rechts 83/87
+
+### 005 · 2026-12-14 00:25 CET · Ton und Navigation auf beiden Bildschirmgrößen prüfen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/006-audio-timer.md
+- **Ergebnis:** Das kleine Buch braucht Platz links für das Lesezeichen; die Suite prüft Musikstart und Navigation per Chip.
+- **Belege:** tests/timer.mjs: 390 und 1440, je 240/540/180 s, ein Ablauf, keine Fehler
+
+### 006 · 2026-12-14 00:27 CET · GPU- und Schnittstellenprüfung
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/006-audio-timer.md
+- **Ergebnis:** Lokale Einbindung mit Kochbuch, Rezeptdaten und Basisstil: 27 Rezepte, 111 passende Eieruhren. Wake Lock einmal erhalten und freigegeben, eine Benachrichtigung, Vibration angefordert, 16 Oszillatoren für zwei Glocken in 10,5 s.
+- **Belege:** npm run build; tests/timer.mjs (390×844, 1440×900, 0 Konsolenfehler); lokale GPU-Proben _work/qa/r3-audio-timer/
