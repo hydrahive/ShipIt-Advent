@@ -83,7 +83,7 @@ Jeder Auftrag an einen Spezialisten nennt die IDs, die er erfüllen muss. Ein Pu
 - **G1** Farbpalette **Rot, Grün, Weiß, Schwarz** (Gold nur als Akzent) als CSS-Variablen in `STIL.md` festgelegt. Wirkung: handgemacht und verspielt, wie aus einer Elfenwerkstatt.
 - **G2** „Elfen-Schnickschnack“, mindestens 8 Dinge: Schneefall (abschaltbar), Zuckerstangen-Ränder, Lichterkette oben, Mehl- und Puderzucker-Staub beim Umblättern, Zuckerguss-Überschriften, Wachssiegel bzw. Stempel „Elfen-geprüft“, Lebkuchen-Knöpfe, Klebezettel und Kritzeleien des Elfen am Rand, kleiner Elf als Maskottchen mit Sprüchen und Tipps.
 - **G3** Alle Bilder sind KI-erzeugt und im Stil einheitlich (eine Stilvorgabe, eine Referenz): Rezeptfotos, Einband, Papier, Elf, Nikolaus, Verzierungen.
-- **G4** Eigene Schrift-Kombination (Handschrift für Überschriften, gut lesbare Schrift für Text), selbst gehostet, OFL.
+- **G4** Eigene Schrift-Kombination (Handschrift für Überschriften, gut lesbare Schrift für Text), selbst gehostet, freie Lizenz (OFL oder Apache-2.0; Mountains of Christmas ist Apache-2.0, Caveat und Lora OFL – Lead-Entscheidung 14.12. 00:30).
 - **G5** Ruhige Hintergrundmusik (gemeinfreie Weihnachtsmelodie, Lyria), standardmäßig aus, mit Lautsprecher-Knopf. Kurze Klänge für Umblättern, Abhaken und Timer.
 
 ### Abgabe (A)

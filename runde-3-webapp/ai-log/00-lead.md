@@ -21,3 +21,9 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
 - Auffällig, nicht blockierend: Zimtsterne 5,6 g zugesetzter Zucker/Stück → nicht „Diabetes“ (korrekt nach Regel). Elisenlebkuchen nicht in Suche „lebkuhen“ (nur Gugelhupf) → Folgeauftrag Suche.
 - Merge `9d3b9fa`. Vertrag: `RezeptInfo.jeStueck.ke` ergänzt (Wunsch npc), toter Kommentar entfernt; `'diabetes'` in `tausch.loest` abgelehnt (Berechnung über Zuckerwerte reicht).
 - 006 audio-timer verschickt (5581f92c), da Platz frei.
+
+## 004 · 2026-12-14 00:20–00:35 CET · Prüfung und Merge 003 (Stil/Deko)
+- Bericht 26cee22e: STIL.md, basis.css, 12 Schnickschnack-Elemente, 3 Elf-Posen (je ≈ 23 KB), Kontrast AA für alle Textpaare, `tests/deko.mjs` auf GPU grün. G4 als ❌ gemeldet, nur wegen der Lizenz.
+- Lead-Entscheidung G4: Mountains of Christmas steht unter Apache-2.0, nicht OFL. Beide Lizenzen sind frei und erlauben Selbst-Hosting, daher wird ZIEL G4 auf „OFL oder Apache-2.0“ präzisiert. → G4 ✅.
+- Eigene Bildprüfung `desktop.png` (analyze_image): verspielt-weihnachtlich ✓. Kleinkram für den Feinschliff: Elf-Stiefel am unteren Rand angeschnitten, Sprechblase ohne Zipfel, Elf-Kleidung säuft vor Dunkelgrün ab, Rahmenecken der Zuckerstange.
+- Merge `14ef3f5`. Vertrag: `KEYS.deko` ergänzt, Übergangs-Cast in `src/deko/index.ts` entfernt. `main.ts` hängt `deko()` ein und setzt die Rezeptfolge aus `REZEPTE`.

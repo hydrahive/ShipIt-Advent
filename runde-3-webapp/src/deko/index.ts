@@ -1,6 +1,6 @@
 import '../styles/deko.css';
 import { on } from '../core/events';
-import { load, save, type Key } from '../core/store';
+import { load, save, KEYS } from '../core/store';
 
 const tipps = [
   'Ein Stern fürs Blech, zwei für mich!', 'Kalte Ausstecher kleben weniger.',
@@ -82,8 +82,7 @@ export function init(): void {
   const optionen = elf.querySelector<HTMLElement>('.elf-optionen')!;
   const blase = elf.querySelector('output')!;
   const media = matchMedia('(prefers-reduced-motion: reduce)');
-  // Übergang bis der Lead KEYS.deko im zentralen Vertrag ergänzt.
-  const key = 'deko' as Key;
+  const key = KEYS.deko;
   const prefs = load(key, {aus:false, weniger:false});
   let ruhe = false;
   function anwenden() {

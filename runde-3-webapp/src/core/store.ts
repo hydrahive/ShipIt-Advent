@@ -9,6 +9,7 @@ export const KEYS = {
   ton: 'ton',              // { musik: boolean; klaenge: boolean }
   klicker: 'klicker',      // Spielstand Plätzchen-Klicker
   backplan: 'backplan',    // { start: string; oefen: number }
+  deko: 'deko',            // { aus: boolean; weniger: boolean } Schnee aus / weniger Bewegung
 } as const;
 export type Key = typeof KEYS[keyof typeof KEYS];
 
