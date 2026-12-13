@@ -85,3 +85,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/007-npc-suche.md
 - **Ergebnis:** Die Bildauswahl vermeidet Anfragen für noch nicht gelieferte Fotos; Ernährung und Zeit stammen aus info().
 - **Belege:** src/suche/karten.ts
+
+### 013 · 2026-12-14 00:23 CET · Suchseite mit Filtergruppen und abwählbaren Profilchips
+- **Agent/Rolle:** schneekugel-npc / Suche
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/007-npc-suche.md
+- **Ergebnis:** Soforttreffer, Gesundheitshinweis und korrigierbare Leersuche passen in eine scrollbare Buchseite.
+- **Belege:** src/suche/index.ts src/styles/suche.css
