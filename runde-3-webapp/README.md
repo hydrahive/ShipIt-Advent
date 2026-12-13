@@ -1,6 +1,6 @@
 # 🍪 Die Weihnachtsbäckerei
 
-> **Im Bau** · Live-Link folgt hier: https://hydrahive.github.io/ShipIt-Advent/runde-3/ · Abgabe bis Mi 16.12.2026, 23:59
+> **Im Bau, Vorschau live:** https://hydrahive.github.io/ShipIt-Advent/runde-3/ (täglicher Zwischenstand, noch nicht fertig) · Abgabe bis Mi 16.12.2026, 23:59
 
 Unser Beitrag zu Runde 3 von *Ship It Adventure* („Web App“, Thema Kochen & Backen) ist ein **Kochbuch zum Umblättern**, wie es ein Weihnachtself gebaut haben könnte. Es ist rot, grün, weiß und schwarz und steckt voller Schnickschnack.
 
