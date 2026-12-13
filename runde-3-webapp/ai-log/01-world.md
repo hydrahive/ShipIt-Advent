@@ -8,3 +8,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/004-realismus-bilder.md
 - **Ergebnis:** einband, papier, vorsatz
 - **Belege:** 3 WebP mit SHA256 in assets.jsonl
+
+### 002 · 2026-12-14 00:13 CET · Rezeptfotos von Vanillekipferln bis Elisenlebkuchen
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, PIL
+- **Prompt/Auftrag:** prompts/004-realismus-bilder.md
+- **Ergebnis:** vanillekipferl, zimtsterne, butterplaetzchen, spitzbuben, elisenlebkuchen
+- **Belege:** 10 WebP mit SHA256 in assets.jsonl
