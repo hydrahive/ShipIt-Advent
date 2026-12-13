@@ -71,3 +71,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
 - **Ergebnis:** Den eingeschränkten Playwright-Kontext ausweisen, echte Manifestfehler weiterhin ablehnen.
 - **Belege:** tests/pwa.mjs:38; drei gültige Icons und 1024 px Rezeptfoto offline mit 009 und 012.
+
+### 011 · 2026-12-14 00:41 CET · Schnellwahl und Backzeiten für die Eieruhren ergänzen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
+- **Ergebnis:** Zwei Eingabezeilen, direkt startbare Zeiten und ein illustrierter Hinweis nutzen die leere Buchseite. Rezeptzeiten stehen ab 700 px zu zweit.
+- **Belege:** src/timer/index.ts, src/timer/timer.css

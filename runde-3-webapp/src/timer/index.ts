@@ -63,12 +63,10 @@ function aktiv(t: Timer) {
 
 function liste(el: HTMLElement, rezeptId?: string) {
   const karten = new Map<string, ReturnType<typeof aktiv>>();
-  const leer = document.createElement('p');
-  leer.textContent = 'Noch keine Uhr gestellt. Wie lange soll es duften?';
-  if (!rezeptId) el.append(leer);
+  const leer = el.querySelector<HTMLElement>('.uhr-leer');
   function zeichne() {
     const zeiten = alle().filter(t => !rezeptId || rezeptId === t.rezeptId);
-    leer.hidden = !!zeiten.length;
+    if (leer) leer.hidden = !!zeiten.length;
     for (const [id, k] of karten) {
       if (!zeiten.some(t => t.id === id)) { k.el.remove(); karten.delete(id); }
     }
@@ -83,7 +81,9 @@ function liste(el: HTMLElement, rezeptId?: string) {
 }
 
 export function rezeptTimerSeite(rezept: Rezept, el: HTMLElement) {
-  el.innerHTML = '<h2 class="seite-titel">Eieruhren</h2><p></p><section></section>';
+  el.innerHTML = `<h2 class="seite-titel zuckerguss">Eieruhren</h2><p class="uhr-rezept"></p>
+    <section></section><div class="uhr-schritte"></div>`;
+  const schritte = el.querySelector('.uhr-schritte')!;
   el.querySelector('p')!.textContent = rezept.titel;
   rezept.schritte.forEach(({ minuten, timerName }, i) => {
     if (!minuten) return;
@@ -91,7 +91,7 @@ export function rezeptTimerSeite(rezept: Rezept, el: HTMLElement) {
     const start = knopf('▶ Start', `Start: ${name}`, () => starte(`${rezept.titel} · ${name}`, minuten, rezept.id));
     const k = karte(name, [start]);
     k.stelle(minuten * 60000, minuten * 60000, 'Bereit');
-    el.append(k.el);
+    schritte.append(k.el);
   });
   const link = document.createElement('a');
   link.href = '#/timer';
@@ -101,16 +101,54 @@ export function rezeptTimerSeite(rezept: Rezept, el: HTMLElement) {
 }
 
 function seite(el: HTMLElement) {
-  el.innerHTML = `<h2 class="seite-titel">Meine Eieruhren</h2><form class="uhr-form">
-    <input aria-label="Name der Eieruhr" maxlength="60" placeholder="Name, z. B. Blech 2">
-    <input aria-label="Minuten" required type="number" min="1" max="999" value="10"> min
-    <button aria-label="Timer starten">Start</button></form><section></section>`;
+  el.innerHTML = `<h2 class="seite-titel zuckerguss">Meine Eieruhren</h2>
+    <form class="uhr-form">
+      <input aria-label="Name der Eieruhr" maxlength="60" placeholder="Name, z. B. Blech 2">
+      <input aria-label="Minuten" required type="number" min="1" max="999" value="10"> Minuten
+      <button aria-label="Timer starten">▶ Start</button>
+    </form>
+    <div class="uhr-wahl" role="group" aria-label="Schnellwahl in Minuten"></div>
+    <section><div class="uhr-leer">
+      <div class="zettel uhr-tipp">
+        <svg aria-hidden="true" viewBox="0 0 90 100" fill="var(--rot)" stroke="var(--rot-dunkel)" stroke-width="3">
+          <path d="M22 76L17 91H30L35 79M68 76L73 91H60L55 79M36 21V13H54V21"/>
+          <rect x="30" y="6" width="30" height="10" rx="5" fill="var(--gold)"/>
+          <circle cx="45" cy="53" r="36"/><circle cx="45" cy="53" r="29" fill="var(--weiss)"/>
+          <circle cx="45" cy="53" r="24" pathLength="60" fill="none" stroke-dasharray=".6 4.4" stroke-width="6"/>
+          <path d="M45 37V53L56 61" fill="none" stroke="var(--gruen)" stroke-linecap="round" stroke-width="5"/>
+          <circle cx="45" cy="53" r="3" fill="var(--gold)"/>
+        </svg>
+        <span>Ich zähle die Minuten,<br>du die Plätzchen!</span>
+      </div>
+      <h3>Typische Backzeiten</h3>
+      <div class="uhr-zeiten"></div>
+      <small>Antippen startet die kürzere Zeit. Dann nachsehen und bei Bedarf verlängern.</small>
+    </div></section>`;
   const [name, min] = el.querySelectorAll('input');
+  function los(minuten: number, vorschlag: string) {
+    starte(name.value.trim() || vorschlag, minuten);
+    name.value = '';
+  }
   el.querySelector('form')!.onsubmit = e => {
     e.preventDefault();
-    starte(name.value, min.valueAsNumber);
-    name.value = '';
+    los(min.valueAsNumber, 'Eieruhr');
   };
+  const wahl = el.querySelector('.uhr-wahl')!;
+  for (const m of [5,8,10,12,15,20,30]) {
+    const b = knopf(String(m), `${m} Minuten starten`, () => los(m, `Eieruhr · ${m} min`));
+    b.className = 'knopf';
+    wahl.append(b);
+  }
+  const zeiten = el.querySelector('.uhr-zeiten')!;
+  for (const [titel, von, bis] of [
+    ['Plätzchen',8,12], ['Lebkuchen',15,20], ['Stollen',50,60], ['Bratapfel',25,30],
+  ] as const) {
+    const b = knopf(titel, `${titel}: ${von} Minuten starten`, () => los(von, titel));
+    const dauer = document.createElement('span');
+    dauer.textContent = `${von}–${bis} min ›`;
+    b.append(dauer);
+    zeiten.append(b);
+  }
   return liste(el.querySelector('section')!);
 }
 
