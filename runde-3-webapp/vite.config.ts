@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { offlineBuch } from './pwa/vite-plugin-sw';
+import { offlineBuch } from './pwa/vite-plugin-sw.ts';
 
 // base './' → Build läuft aus jedem Unterordner (GitHub Pages /ShipIt-Advent/runde-3/)
 export default defineConfig({

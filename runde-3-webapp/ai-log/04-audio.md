@@ -57,3 +57,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
 - **Ergebnis:** Kein automatisches Neuladen während des Backens; erste Fotos nach Übernahme sichern.
 - **Belege:** src/pwa/index.ts, src/pwa/pwa.css, src/timer/index.ts
+
+### 009 · 2026-12-14 00:40 CET · Offline-Test unter Pages-Pfad mit geleertem HTTP-Cache
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
+- **Ergebnis:** Den tatsächlichen Scope, die Offline-Navigation und das große Rezeptfoto prüfen; Plugin-Import für den nativen Vite-Loader präzisieren.
+- **Belege:** tests/pwa.mjs; vite.config.ts:2
