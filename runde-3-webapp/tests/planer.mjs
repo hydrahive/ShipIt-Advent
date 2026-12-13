@@ -63,6 +63,12 @@ try {
     await page.emulateMedia({media:'print'});
     assert(await q('[data-z=butter]').isVisible());
     assert(await q('#leiste-korb').isHidden());
+    assert(await q('[data-z=saft]').isHidden());
+    assert(await q('[data-z=abrieb]').isHidden());
+    assert(await q('[data-abteilung=obst-gemuese]').isHidden());
+    assert.match(await q('.pl-druck').innerText(),/Einkaufsliste – Die Weihnachtsbäckerei · \d+\.\d+\.\d{4}/);
+    assert.equal(await q('.pl-zutat:visible').count(),await q('.pl-zutat').count()-2);
+    assert.match(await q('[data-z=butter] .pl-name').evaluate(el=>getComputedStyle(el,'::before').content),/☐/);
     await bild('Druck');
     await page.emulateMedia({media:'screen'});
     await tap('.pl-einkauf button:text-is("Liste teilen")');

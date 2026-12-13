@@ -45,7 +45,12 @@ export function einkauf(el: HTMLElement) {
   el.insertAdjacentHTML('beforeend', '<div class="pl-hilfe">✓ Besorgt · 🏠 Schon im Vorrat</div>');
   el.append(feld);
   const [teilen, drucken] = el.querySelectorAll('button');
-  drucken.onclick = () => window.print();
+  const kopf = document.createElement('header');
+  kopf.className = 'pl-druck';
+  const datum = () => kopf.textContent = `Einkaufsliste – Die Weihnachtsbäckerei · ${new Date().toLocaleDateString('de-DE')}`;
+  datum();
+  el.prepend(kopf);
+  drucken.onclick = () => { datum(); window.print(); };
   teilen.onclick = async () => {
     const zeilen = Array.from(feld.querySelectorAll('h3,.pl-zutat'), kind => {
       const name = kind.querySelector('.pl-name')?.textContent;
@@ -111,8 +116,10 @@ export function einkauf(el: HTMLElement) {
     for (const [id, titel] of Object.entries(gruppen)) {
       const gruppe = zeilen.filter(p => !vorrat.has(p.z) && ZUTATEN[p.z].abteilung === id);
       if (!gruppe.length) continue;
-      feld.insertAdjacentHTML('beforeend', `<h3 data-abteilung="${id}">${titel}</h3>`);
-      for (const p of gruppe) feld.append(zeile(p, false));
+      const fach = document.createElement('section');
+      fach.innerHTML = `<h3 data-abteilung="${id}">${titel}</h3>`;
+      for (const p of gruppe) fach.append(zeile(p, false));
+      feld.append(fach);
     }
     if (!feld.childElementCount) feld.textContent = 'Alles da!';
   }

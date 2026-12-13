@@ -26,9 +26,12 @@
 .pl-zutat :checked { accent-color:var(--gruen); }
 .pl summary { cursor:pointer; padding:12px 0; font-weight:bold; color:var(--rot-dunkel); }
 .pl [role=status] { text-align:center; font-weight:bold; color:var(--gruen); }
+.pl-druck { display:none; }
 @media print {
+  .pl-druck { display:block; font-size:15pt; font-weight:bold; }
+  .pl-einkauf .pl-zutat:has(:checked), .pl-einkauf section:not(:has(input:not(:checked))),
   body:has(.pl-einkauf) :not(.pl-einkauf, .pl-einkauf *, :has(.pl-einkauf)),
-  .pl-einkauf :is(.pl-aktionen,details,button,[role=status],small) { display:none !important; }
+  .pl-einkauf :is(.pl-aktionen,details,button,[role=status],small,.seite-titel,.pl-hilfe) { display:none !important; }
   :is(html,body,body *):has(.pl-einkauf), .pl-einkauf, .pl-einkauf * {
     position:static !important; background:white !important; color:black !important;
     overflow:visible !important; height:auto !important; width:auto !important; max-height:none !important;
@@ -37,7 +40,6 @@
   :has(.pl-einkauf)::after,.pl-einkauf input { display:none !important; }
   .pl-zutat,.pl-zutat label { min-height:0; padding:1pt; break-inside:avoid; }
   .pl-zutat .pl-name::before { content:'☐  '; }
-  .pl-zutat :checked+span .pl-name::before { content:'☑  '; }
   .pl h3 { break-after:avoid; }
 }
 .pl-felder { display:flex; flex-wrap:wrap; gap:8px; align-items:end; }

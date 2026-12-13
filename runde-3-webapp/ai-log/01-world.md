@@ -168,3 +168,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/013-world-planer-feinschliff.md
 - **Ergebnis:** Häkchen kennzeichnen Einkäufe. Ein Haus verschiebt offene Zeilen in den Vorrat; Liste teilen unterscheidet sich vom Seitenlink.
 - **Belege:** src/planer/einkauf.ts
+
+### 025 · 2026-12-14 00:48 CET · Nur offene Einkaufszeilen mit Datum drucken
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/013-world-planer-feinschliff.md
+- **Ergebnis:** Besorgtes und Vorräte entfallen samt leeren Abteilungen. Offene Posten erhalten leere Kästchen.
+- **Belege:** src/planer/einkauf.ts
