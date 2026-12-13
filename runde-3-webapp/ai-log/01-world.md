@@ -189,3 +189,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/013-world-planer-feinschliff.md
 - **Ergebnis:** Zeitspannen und Farbpunkte verbinden die Schritte mit den Spuren. Der nächste Start wird im laufenden Tagesplan hervorgehoben.
 - **Belege:** src/planer/backplan.ts
+
+### 028 · 2026-12-14 00:51 CET · Ofenbalken, Temperaturwechsel und Teigruhe nachmessen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/013-world-planer-feinschliff.md
+- **Ergebnis:** Pixelgrenzen belegen getrennte Ofenbelegungen. Eine echte horizontale Touchgeste prüft das Scrollen ohne Blättern.
+- **Belege:** tests/planer.mjs
