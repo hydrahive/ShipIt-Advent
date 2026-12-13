@@ -105,3 +105,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/012-realismus-appbilder.md
 - **Ergebnis:** bilder/app/icon-192.png, bilder/app/icon-512.png, bilder/app/icon-maskable-512.png, favicon.png
 - **Belege:** SHA256 in assets.jsonl; Kochbuch-Icons für PWA und Browser
+
+### 016 · 2026-12-14 00:40 CET · Weihnachtskochbuch als Vorschau beim Teilen
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/012-realismus-appbilder.md
+- **Ergebnis:** bilder/app/vorschau.jpg
+- **Belege:** SHA256 in assets.jsonl; Weihnachtskochbuch als Vorschau beim Teilen
