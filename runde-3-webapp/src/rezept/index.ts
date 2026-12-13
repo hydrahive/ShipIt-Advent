@@ -1,3 +1,4 @@
+import { zubereitung } from './zubereitung';
 import { registriere } from '../core/seiten';
 import { REZEPTE } from '../data';
 import { rezeptTimerSeite } from '../timer';
@@ -14,6 +15,7 @@ export function init(): void {
     }
     switch (route.teil) {
       case 'zutaten': return zutaten(r, el);
+      case 'zubereitung': return zubereitung(r, el);
       case 'timer': return rezeptTimerSeite(r, el);
     }
   });
