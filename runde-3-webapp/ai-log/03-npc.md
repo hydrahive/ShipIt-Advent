@@ -71,3 +71,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/007-npc-suche.md
 - **Ergebnis:** Begrenzte Wortfenster finden lebkuhen in Elisenlebkuchen und Lebkuchenmännern.
 - **Belege:** src/data/filter.ts tests/daten.mjs
+
+### 011 · 2026-12-14 00:21 CET · Suchprofil und Rezeptfolge synchronisieren
+- **Agent/Rolle:** schneekugel-npc / Suche
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/007-npc-suche.md
+- **Ergebnis:** Nur Filter speichern; die freie Texteingabe darf keine Profilwarnungen auslösen.
+- **Belege:** src/suche/profil.ts
