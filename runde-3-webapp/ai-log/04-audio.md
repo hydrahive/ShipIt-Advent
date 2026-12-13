@@ -22,3 +22,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/006-audio-timer.md
 - **Ergebnis:** Synthetische Klänge ohne Ladekosten, Alarm wiederholen bis zur Bestätigung.
 - **Belege:** src/audio/index.ts, src/audio/ton.css; Touchziele in timer.css
+
+### 004 · 2026-12-14 00:23 CET · O Tannenbaum als leise Musikschleife nach Knopfdruck
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/006-audio-timer.md
+- **Ergebnis:** Lyria erst auf Wunsch laden, 1,8 s Überblendung und 5 ms Randfades vermeiden einen harten Wechsel.
+- **Belege:** ffmpeg: 87,2 s, 112 kbit/s, PCM16-Sprung links/rechts 83/87

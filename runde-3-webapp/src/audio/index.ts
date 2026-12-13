@@ -87,6 +87,29 @@ function bedienung() {
     save(KEYS.ton, ton);
     emit('ton', { an });
   }
+  // Auch eine gespeicherte Freigabe erst bei einer Nutzeraktion wiedergeben.
+  let lied: HTMLAudioElement | undefined;
+  function wiedergabe() {
+    if (!ton.musik) { lied?.pause(); return; }
+    if (!lied) {
+      lied = new Audio('./audio/musik.mp3');
+      lied.loop = true;
+      lied.volume = .23;
+      el.append(lied);
+    }
+    void lied.play().catch(() => {
+      if (lied?.paused && ton.musik) {
+        musik.checked = ton.musik = false;
+        aktualisieren();
+      }
+    });
+  }
+  musik.onchange = () => {
+    ton.musik = musik.checked;
+    aktualisieren();
+    wiedergabe();
+  };
+  if (ton.musik) taste.addEventListener('click', wiedergabe, { once: true });
   klaenge.onchange = () => {
     ton.klaenge = klaenge.checked;
     aktualisieren();
