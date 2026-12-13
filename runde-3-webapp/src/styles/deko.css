@@ -24,14 +24,39 @@
 }
 #elf button { pointer-events:auto; border:0; padding:0; border-radius:50%; color:var(--weiss); background:var(--gruen-dunkel); }
 #elf .elf-rad { width:44px; height:44px; font-size:1.5rem; border:2px solid var(--weiss); }
-#elf .elf-tipp { width:clamp(54px,8vw,112px); background:transparent; font-size:3rem; }
-#elf .elf-tipp > * { display:block; width:100%; aspect-ratio: .7; object-fit:contain; animation:wippen 5s infinite; transform-origin:bottom; }
-@keyframes wippen { 50% { transform:rotate(4deg) translateY(-3px); } }
-#elf output,#elf .elf-optionen {
-  position:absolute; right:.35rem; bottom:calc(100% + .6rem); background:var(--weiss); border:2px solid var(--gruen);
-  border-radius:1rem 1rem 0 1rem; box-shadow:var(--schatten); width:min(14rem,70vw); padding:.6rem 1rem;
+#elf .elf-tipp { width:90px; height:130px; background:transparent; }
+#elf img {
+  display:block; width:100%; height:100%; object-fit:contain; transform-origin:bottom;
+  filter:drop-shadow(0 0 1px var(--weiss)) drop-shadow(0 0 5px var(--papier)); animation:wippen 5s infinite;
 }
-#elf output { font:700 1.4rem/1.1 var(--hand); }
-#elf .elf-optionen { pointer-events:auto; }
+@keyframes wippen { 50% { transform:rotate(2deg) translateY(-2px); } }
+#elf .elf-blase,#elf .elf-optionen {
+  position:absolute; right:0; bottom:calc(100% + 10px); background:var(--weiss); border:2px solid var(--gruen);
+  border-radius:1rem; box-shadow:var(--schatten); width:min(190px,70vw); padding:6px 10px;
+  pointer-events:auto; box-sizing:border-box;
+}
+#elf .elf-blase:not([hidden]) { display:flex; align-items:center; gap:4px; padding-right:4px; }
+#elf .elf-blase::after {
+  content:''; position:absolute; right:46px; top:100%; width:18px; height:22px;
+  background:var(--weiss); clip-path:polygon(0 0,100% 0,100% 100%);
+}
+#elf output { flex:1; font:700 1.2rem/1.1 var(--hand); overflow-wrap:anywhere; }
+#elf .elf-zu { width:44px; height:44px; flex:none; }
+#elf .elf-optionen { width:min(260px,90vw); }
+/* Schmaler Rand: das Buch bekommt bei offener Blase eine eigene freie Zeile
+   unter den Blätterknöpfen. Die Figur bleibt beim Öffnen an derselben Stelle. */
+@media (max-width:1419px), (max-height:849px) {
+  #elf .elf-tipp { width:46px; height:64px; }
+  #elf .elf-blase { width:min(17rem,70vw); }
+  #elf .elf-blase::after { right:24px; }
+  #app:has(.buch):has(~ #elf .elf-blase:not([hidden])) {
+    box-sizing:border-box; padding-bottom:calc(10rem + env(safe-area-inset-bottom));
+  }
+}
+/* Lesezeichen links oben frei lassen, auch während des Aufblitzens. */
+@media (max-width:1049px), (max-height:719px) {
+  #deko .kette { padding-left:max(175px,calc(50vw - 165px)); }
+  #deko button:nth-child(n+7) { display:none; }
+}
 html[data-ruhe] :is(#deko,#elf) * { animation:none; }
 @media print { #deko,#elf { display:none; } }

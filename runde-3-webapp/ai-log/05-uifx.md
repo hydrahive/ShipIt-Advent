@@ -36,3 +36,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/010-fx-elf-feinschliff.md
 - **Ergebnis:** Der Elf wartet nach Routenwechseln acht Sekunden, außer bei direktem Tipp. Schließen per Kreuz, daneben oder Escape.
 - **Belege:** src/deko/index.ts; GPU-Prüfung nach Layoutschritt.
+
+### 006 · 2026-12-14 00:39 CET · fix(r3): Sprechblase und beleuchtete Figur am Buchrand halten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/010-fx-elf-feinschliff.md
+- **Ergebnis:** Auf schmalen Flächen erhält der Tipp Platz unter dem Buch. Lichter lassen die Menüseite frei.
+- **Belege:** src/styles/deko.css; Rechteckprüfung folgt.
