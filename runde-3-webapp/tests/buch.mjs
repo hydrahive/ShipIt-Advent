@@ -12,7 +12,7 @@ try {
     page.setDefaultTimeout(5000);
     page.on('pageerror', e => fehler.push(e.message));
     page.on('console', m => { if (m.type() === 'error') fehler.push(m.text()); });
-    page.on('requestfailed', r => fehler.push(r.url()));
+    page.on('requestfailed', r => fehler.push([r.url(), r.failure()?.errorText]));
     const shot = async datei => {
       if (gpu) await page.screenshot({path:`../_work/qa/r3-engine-kochbuch/${datei}.png`});
     };
@@ -110,7 +110,7 @@ try {
       assert.ok(await page.locator('#buch-reiter').getByRole('link',{name:label,exact:true}).isVisible());
     }
     assert.equal(await tap('#buch-reiter a[href="#/rezept/vanillekipferl/zutaten"]'),'#/rezept/vanillekipferl/zutaten');
-    await page.reload();
+    await page.reload({waitUntil:'networkidle'});
     assert.equal(await page.locator('[data-hash="#/rezept/vanillekipferl/zutaten"]').count(),1);
     geraete.push({width,height,anzahl,folge});
     await page.close();
