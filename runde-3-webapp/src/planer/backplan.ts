@@ -5,7 +5,7 @@ import { einstellung, plan, uhr } from './plan';
 
 type Timer = { starte(name:string, minuten:number, rezeptId:string): unknown };
 const module = import.meta.glob<Timer>('../timer/index.ts', { eager:true });
-const farben = ['var(--rot)', 'var(--gruen)', '#63447b', '#945319', '#245777'];
+const farben = ['var(--gruen)', '#63447b', '#945319', '#245777', 'var(--rot-dunkel)'];
 const zeit = (min:number) => uhr(min) + (min>=1440 ? ` (+${Math.floor(min/1440)} T.)` : '');
 
 export function backplan(el: HTMLElement) {
@@ -17,13 +17,14 @@ export function backplan(el: HTMLElement) {
     <label>Start<input type="time" required value="${p.start}"></label>
     <button class="chip" aria-label="15 Minuten später">+</button></div>
     <label>Öfen<select><option>1</option><option>2</option></select></label>
-    <label>Bleche je Ofen<select><option value="1">1 · Ober-/Unterhitze</option><option value="2">2 · Umluft</option></select></label>
+    <label>Heizart<select><option value="1">Ober-/Unterhitze (1 Blech)</option><option value="2">Umluft (2 Bleche)</option></select></label>
     </div><div class="pl-spur"></div>`);
   const start = el.querySelector('input')!;
   const [ofen, blech] = el.querySelectorAll('select');
   ofen.value = String(p.oefen);
   blech.value = String(p.bleche);
   const spur = el.querySelector<HTMLElement>('.pl-spur')!;
+  let aktualisieren: () => void;
   function zeichne() {
     const liste = plan(p);
     spur.replaceChildren();
@@ -35,23 +36,38 @@ export function backplan(el: HTMLElement) {
       const min = e.ende-e.start;
       const zeile = document.createElement('article');
       zeile.style.setProperty('--spur', palette.get(e.rezeptId)!);
-      zeile.innerHTML = `<time>${zeit(e.start)}<small>${zeit(e.ende)}</small></time>
-        <div><b>${titel}</b><span>${e.name} · ${min} min</span>
-        ${e.ofen ? `<strong>Ofen ${e.ofen} · ${e.grad} °C</strong>` : ''}</div>`;
+      const wartet = e.art === 'ruhen' || e.art === 'kuehlen';
+      const aufgabe = e.name.replace(/^Backen · /,'');
+      zeile.title = `${titel} · ${e.name} · ${min} min`;
+      zeile.innerHTML = `<span class="pl-zeit">${zeit(e.start)}–${zeit(e.ende)}</span>
+        <i class="pl-punkt" aria-label="${titel}" role="img"></i>
+        <span>${aufgabe}${wartet ? ' <small>läuft nebenbei</small>' : ''}
+        ${e.ofen ? `<strong>Ofen ${e.ofen} · ${e.grad} °C</strong>` : ''}</span>`;
       if (timer?.starte) {
         const btn = document.createElement('button');
         btn.className = 'chip';
-        btn.textContent = 'Timer stellen';
+        btn.textContent = '⏲';
         btn.setAttribute('aria-label', `Timer stellen: ${titel} · ${e.name}`);
         btn.onclick = () => {
           timer.starte(`${titel} · ${e.name}`, min, e.rezeptId);
-          btn.textContent = 'Gestartet ✓';
-          setTimeout(() => btn.textContent = 'Timer stellen', 1800);
+          btn.textContent = '✓';
+          setTimeout(() => btn.textContent = '⏲', 1800);
         };
-        zeile.lastElementChild!.append(btn);
+        zeile.append(btn);
       }
       spur.append(zeile);
     }
+    const zeilen = spur.querySelectorAll('article');
+    aktualisieren = () => {
+      const jetzt = new Date();
+      const min = jetzt.getHours()*60+jetzt.getMinutes();
+      const index = min < liste[0].start || min >= ende ? -1 : liste.findIndex(e => e.start >= min);
+      zeilen.forEach((zeile,i) => {
+        if (index===i) zeile.setAttribute('aria-current','step');
+        else zeile.removeAttribute('aria-current');
+      });
+    };
+    aktualisieren();
     spur.insertAdjacentHTML('beforeend', `<p class="zettel">Fertig um ${zeit(ende)} – dann Plätzchen-Party!</p>`);
   }
   el.querySelectorAll<HTMLButtonElement>('.pl-start button').forEach((btn, i) => {
@@ -68,4 +84,6 @@ export function backplan(el: HTMLElement) {
     zeichne();
   };
   zeichne();
+  const tick = window.setInterval(() => aktualisieren(), 15000);
+  return () => clearInterval(tick);
 }

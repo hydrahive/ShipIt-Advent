@@ -182,3 +182,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/013-world-planer-feinschliff.md
 - **Ergebnis:** Schraffuren zeigen Wartezeit, rote Balken die einzelnen Backvorgänge. Feste Titel begleiten das horizontale Scrollen.
 - **Belege:** src/planer
+
+### 027 · 2026-12-14 00:49 CET · Backschritte verdichten und Heizart separat wählen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/013-world-planer-feinschliff.md
+- **Ergebnis:** Zeitspannen und Farbpunkte verbinden die Schritte mit den Spuren. Der nächste Start wird im laufenden Tagesplan hervorgehoben.
+- **Belege:** src/planer/backplan.ts
