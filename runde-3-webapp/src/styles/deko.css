@@ -1,0 +1,37 @@
+#deko { position:fixed; inset:0; z-index:10; overflow:hidden; pointer-events:none; }
+#deko canvas { position:absolute; inset:0; }
+#deko .kette { display:flex; justify-content:space-around; border-top:2px solid var(--schwarz); }
+#deko button {
+  position:relative; pointer-events:auto; width:26px; height:26px; border:0; padding:0;
+  background:transparent; color:var(--weiss); animation:funkeln 4s infinite ease-in-out;
+}
+#deko button:nth-child(4n) { color:var(--gold); }
+#deko button:nth-child(4n+1) { color:var(--rot); }
+#deko button:nth-child(4n+2) { color:var(--gruen); }
+#deko button::before,#deko button::after { content:''; position:absolute; left:50%; translate:-50%; }
+#deko button::before { top:0; width:3px; height:var(--hang); background:var(--schwarz); }
+#deko button::after {
+  top:var(--hang); width:10px; height:14px; border-radius:45% 45% 60% 60%;
+  background:radial-gradient(circle at 35% 35%,white,transparent 35%), currentColor;
+  box-shadow:0 0 10px 3px currentColor, inset 0 0 3px white;
+}
+@media (max-width:720px) { #deko button:nth-child(n+11) { display:none; } }
+@keyframes funkeln { 50% { filter:brightness(1.9); } }
+#deko .staub { position:absolute; top:75%; left:50%; width:5px; height:5px; background:white; border-radius:50%; box-shadow:0 0 6px white; }
+#elf {
+  position:fixed; z-index:30; right:max(.5rem,env(safe-area-inset-right)); bottom:max(.5rem,env(safe-area-inset-bottom));
+  display:flex; align-items:end; color:var(--schwarz); pointer-events:none;
+}
+#elf button { pointer-events:auto; border:0; padding:0; border-radius:50%; color:var(--weiss); background:var(--gruen-dunkel); }
+#elf .elf-rad { width:44px; height:44px; font-size:1.5rem; border:2px solid var(--weiss); }
+#elf .elf-tipp { width:clamp(54px,8vw,112px); background:transparent; font-size:3rem; }
+#elf .elf-tipp > * { display:block; width:100%; aspect-ratio: .7; object-fit:contain; animation:wippen 5s infinite; transform-origin:bottom; }
+@keyframes wippen { 50% { transform:rotate(4deg) translateY(-3px); } }
+#elf output,#elf .elf-optionen {
+  position:absolute; right:.35rem; bottom:calc(100% + .6rem); background:var(--weiss); border:2px solid var(--gruen);
+  border-radius:1rem 1rem 0 1rem; box-shadow:var(--schatten); width:min(14rem,70vw); padding:.6rem 1rem;
+}
+#elf output { font:700 1.4rem/1.1 var(--hand); }
+#elf .elf-optionen { pointer-events:auto; }
+html[data-ruhe] :is(#deko,#elf) * { animation:none; }
+@media print { #deko,#elf { display:none; } }
