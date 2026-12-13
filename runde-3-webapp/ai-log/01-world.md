@@ -29,3 +29,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/004-realismus-bilder.md
 - **Ergebnis:** nussecken, hafer-cranberry-kekse, vegane-lebkuchenmaenner, vegane-vanillekipferl, mandelplaetzchen-ohne-zucker
 - **Belege:** 10 WebP mit SHA256 in assets.jsonl
+
+### 005 · 2026-12-14 00:18 CET · Crinkles, Stollen, Gugelhupf und Bratapfel
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, PIL
+- **Prompt/Auftrag:** prompts/004-realismus-bilder.md
+- **Ergebnis:** schoko-crinkles-glutenfrei, christstollen, veganer-stollen, lebkuchen-gugelhupf, bratapfel
+- **Belege:** 10 WebP mit SHA256 in assets.jsonl
