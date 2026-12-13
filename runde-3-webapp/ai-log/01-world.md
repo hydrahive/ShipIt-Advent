@@ -1,3 +1,52 @@
 # KI-Log: World-Builder (3D) (Runde 3)
 
 Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+
+### 001 · 2026-12-14 00:12 CET · Egg: Spielkern
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/005-world-egg.md
+- **Ergebnis:** Dialog, Konami, sechs Helfer, vier Extras, Gold und Offline-Ertrag
+- **Belege:** src/egg
+
+### 002 · 2026-12-14 00:13 CET · Egg: Stimme
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/005-world-egg.md
+- **Ergebnis:** ffmpeg -v error -i _work/assets/r3-egg/hohoho-tts-standard.wav -af 'atrim=end=0.335,volume=7:enable=lt(t\,0.10),afade=t=out:st=0.26:d=0.075,apad=whole_len=9261,aloop=loop=2:size=9261,asetrate=18000,aresample=22050,aecho=0.86:0.91:68|134:0.21|0.09' -b:a 80k runde-3-webapp/public/audio/hohoho.mp3
+- **Belege:** ai-log/assets.jsonl
+
+### 003 · 2026-12-14 00:15 CET · Egg: neun WebP
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/005-world-egg.md
+- **Ergebnis:** Drei KI-Motive, darunter ein Symbolbogen. Freistellung mit analyze_image geprüft.
+- **Belege:** ai-log/assets.jsonl
+
+### 004 · 2026-12-14 00:16 CET · Egg: GPU-Suite
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/005-world-egg.md
+- **Ergebnis:** CDP-Wischfolgen, Taps, Audiostart und Spielstand; Alpha des Hauses quantisiert.
+- **Belege:** tests/egg.mjs
+
+### 005 · 2026-12-14 00:19 CET · Egg: Zusammenspiel
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/005-world-egg.md
+- **Ergebnis:** Rätsel im Impressum, Ruhemodus, stabiler Bonus und Selektoren.
+- **Belege:** src/egg/index.ts
+
+### 006 · 2026-12-14 00:21 CET · Egg: Touch am Einband
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/005-world-egg.md
+- **Ergebnis:** Mit Buch und Basisstil lokal in main eingehängt: alle drei Geräte grün, keine Fehler.
+- **Belege:** npm run build; SHIPIT_PORT=18255 node tests/egg.mjs unter Sperre; _work/qa/r3-world-egg
+
+### 007 · 2026-12-14 00:22 CET · Egg: Partikel und Offline-Test
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/005-world-egg.md
+- **Ergebnis:** Ein gemeinsamer Animationslauf. Offline-Test mit neun Stunden Abstand.
+- **Belege:** tests/egg.mjs

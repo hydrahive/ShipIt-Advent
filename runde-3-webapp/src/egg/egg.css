@@ -1,0 +1,49 @@
+#egg-sterne button{position:fixed;z-index:100;bottom:8%;left:10px;width:54px;height:54px;border:none;background:var(--gold);color:var(--schwarz);font:bold 18px Georgia;clip-path:polygon(50% 0,64% 31%,100% 37%,74% 62%,81% 100%,50% 80%,19% 100%,26% 62%,0 37%,36% 31%)}
+#egg-sterne button+button{left:auto;right:10px}
+#egg{position:fixed;inset:0;z-index:100;margin:0;padding:0;border:none;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;background:transparent;color:var(--weiss);text-align:center}
+#egg::backdrop{background:#03150ff0}
+#egg button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
+#egg button:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+#egg .egg-zu{position:absolute;z-index:3;top:10px;right:12px;background:var(--rot);border:1px solid var(--weiss);padding:11px 18px;border-radius:22px;font-size:15px}
+.egg-inhalt{height:100%;display:grid;place-items:center;grid-template:100% / 100%}
+.egg-nikolaus{font-size:30vmin;position:relative;animation:egg-hops .6s cubic-bezier(.27,1.6,.64,1),egg-lach .48s .6s infinite}
+.egg-nikolaus strong{display:block;width:fit-content;margin:auto;background:var(--weiss);color:var(--rot);font-size:clamp(28px,6vmin,60px);padding:.25em .6em;border-radius:1em 1em 1em 0;transform:rotate(-6deg)}
+.egg-schnee,.egg-schnee i,#egg canvas{position:absolute;inset:0;pointer-events:none}
+.egg-schnee i{right:auto;bottom:auto;animation:egg-flocke 3s linear infinite}
+@keyframes egg-flocke{from{transform:translate(-5vw,-10vh)}to{transform:translate(5vw,110vh) rotate(200deg)}}
+@keyframes egg-hops{from{transform:translateY(80vh) scale(.3)}}
+@keyframes egg-lach{50%{transform:rotate(4deg) translateY(-2%)}}
+@keyframes egg-zoom{from{transform:scale(.01);border-radius:50%}}
+.egg-spiel{box-sizing:border-box;width:100%;height:100%;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns: minmax(325px,1fr) 1.25fr minmax(280px,1fr);align-content:safe center;align-items:center;gap:3vw;padding:72px 4vw 32px;background:radial-gradient(ellipse at center,var(--gruen),var(--gruen-dunkel) 74%);animation:egg-zoom .45s ease-out;transform-origin:62% 48%}
+.egg-laden,.egg-extras{padding:14px;background:var(--papier);color:var(--schwarz);border-radius:22px;box-shadow:0 12px 30px #0005,inset 0 0 0 4px var(--weiss);border:6px solid transparent;background:linear-gradient(var(--papier),var(--papier)) padding-box,repeating-linear-gradient(45deg,var(--rot) 0 9px,var(--weiss) 9px 18px) border-box}
+#egg h3{margin:4px auto 16px;font-size:26px;color:var(--rot-dunkel)}
+#egg :is(.egg-laden,.egg-extras) button{width:100%;display:flex;align-items:center;text-align:left;gap:6px;min-height:56px;padding:8px;margin:6px 0;border:none;border-radius:12px;background:var(--gruen-dunkel);color:white;box-shadow:0 2px 0 #0003;font-weight:bold}
+#egg button:disabled{background:var(--weiss);color:#4d4036;cursor:default;opacity:1}
+#egg button b{margin-left:auto;white-space:nowrap;font-size:14px}
+#egg small{display:block;font-weight:400;margin-top:3px}
+#egg p{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#egg a{color:var(--rot-dunkel)}
+.egg-mitte{font-size:22px;text-shadow:0 2px 3px #0006}
+#egg h2{margin:0 auto 20px;font-size:clamp(31px,3vw,60px);color:var(--weiss)}
+#egg-zahl{font-size:1.6em}
+#egg-rate,#egg [role=status]{font-size:17px;min-height:24px}
+#egg-keks,#egg-gold{padding:0;border:none;background:none;filter:drop-shadow(0 10px 12px #0006);border-radius:50%}
+#egg #egg-keks{display:block;margin:20px auto;font-size:20vw;width:min(30vw,45vh)}
+#egg #egg-gold{position:fixed;width:88px;font-size:68px;filter:drop-shadow(0 0 14px gold)}
+#egg-gold img{animation:egg-lach .6s infinite}
+@media(max-width:1099px){
+ .egg-spiel{grid-template-columns:min(100%,520px);justify-content:center;align-content:start;gap:16px;padding:66px 10px 24px}
+ .egg-mitte{grid-row:1}
+ #egg #egg-keks{width:min(60vw,29vh);margin:8px auto}
+ #egg h2{margin-bottom:6px}
+ .egg-laden,.egg-extras{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){#egg *{animation:none!important}.egg-schnee{display:none}}
+.egg-nikolaus img{width:min(88vw,64vh,660px);display:block;margin:10px auto}
+#egg-keks img,#egg-gold img{display:block;width:100%;pointer-events:none;user-select:none}
+#egg .egg-laden button span{overflow-wrap:anywhere}
+html[data-ruhe] #egg *{animation:none!important}
+html[data-ruhe] .egg-schnee{display:none}
+#egg button:not(:disabled):hover{box-shadow:0 0 0 2px var(--gold)}
+#egg button small{font-size:14px}
+#egg .egg-laden button,#egg .egg-extras button{line-height:1.25}
