@@ -27,3 +27,11 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
 - Lead-Entscheidung G4: Mountains of Christmas steht unter Apache-2.0, nicht OFL. Beide Lizenzen sind frei und erlauben Selbst-Hosting, daher wird ZIEL G4 auf „OFL oder Apache-2.0“ präzisiert. → G4 ✅.
 - Eigene Bildprüfung `desktop.png` (analyze_image): verspielt-weihnachtlich ✓. Kleinkram für den Feinschliff: Elf-Stiefel am unteren Rand angeschnitten, Sprechblase ohne Zipfel, Elf-Kleidung säuft vor Dunkelgrün ab, Rahmenecken der Zuckerstange.
 - Merge `14ef3f5`. Vertrag: `KEYS.deko` ergänzt, Übergangs-Cast in `src/deko/index.ts` entfernt. `main.ts` hängt `deko()` ein und setzt die Rezeptfolge aus `REZEPTE`.
+
+## 005 · 2026-12-14 00:23–00:40 CET · Prüfung und Merge 005 (Easter Egg)
+- Bericht 0ea24b2f: Konami über Tastatur und Touch (Gesten + B/A-Sterne), Nikolaus-Auftritt, Plätzchen-Klicker (6 Helfer, Upgrades, goldenes Plätzchen, Offline-Ertrag 14 400), 10 Assets registriert. E2 als ❌ gemeldet, weil `transcribe_audio` für world gesperrt ist.
+- Lead-Transkription der world-Fassung `hohoho.mp3` (erste Ho-Silbe dreimal, tiefer gestimmt): Whisper de → „Vielen Dank fürs Zuschauen.“, en → „Thank you for watching.“ – also **nicht als Sprache erkannt** (typische Whisper-Halluzination bei unklarem Audio).
+- Neu erzeugt: `generate_speech` Stimme `onyx`, Text „Ho, ho, ho! Frohe Weihnachten!“ → Transkript „Ho, ho, ho, frohe Weihnachten!“. Variante v2 (Tonhöhe −2 Halbtöne) → nur „Frohe Weihnachten!“ erkannt, verworfen. **v3** (nur leichter Hall + Lautheit, ffmpeg-Befehl im Asset-Register) → „Ho, ho, ho, frohe Weihnachten!“ ✓ → `public/audio/hohoho.mp3` (23,8 KB, 2,5 s). Rohdateien in `_work/assets/r3-hohoho/`. → **E2 ✅**.
+- Bildprüfung (analyze_image): Nikolaus sauber freigestellt, keine bekannte Figur, „Ho ho ho!“ gut lesbar. Mängel für Feinschliff: Sprechblase ohne Zipfel; **gesperrte Helfer im Klicker komplett durchgestrichen** (wirkt wie Bug); Backelf-Icon vor Dunkelgrün kontrastarm.
+- `tests/egg.mjs` angepasst: Rätselzettel erst prüfbar, wenn das Impressum (src/book) gemergt ist; `requestfailed` mit `ERR_ABORTED` (Abbruch durch reload) zählt nicht, HTTP ≥ 400 weiter Fehler. Lauf auf main: `{"egg":true,…,"ho":true,"gold":true,"offline":14400,"fehler":[]}`.
+- Merge `96d4fdc`, `main.ts` hängt `egg()` ein.
