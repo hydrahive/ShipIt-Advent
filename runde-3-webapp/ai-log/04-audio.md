@@ -43,3 +43,59 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/006-audio-timer.md
 - **Ergebnis:** Lokale Einbindung mit Kochbuch, Rezeptdaten und Basisstil: 27 Rezepte, 111 passende Eieruhren. Wake Lock einmal erhalten und freigegeben, eine Benachrichtigung, Vibration angefordert, 16 Oszillatoren für zwei Glocken in 10,5 s.
 - **Belege:** npm run build; tests/timer.mjs (390×844, 1440×900, 0 Konsolenfehler); lokale GPU-Proben _work/qa/r3-audio-timer/
+
+### 007 · 2026-12-14 00:38 CET · Offline-Hülle mit relativem Manifest und Build-Kennung
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
+- **Ergebnis:** Die Build-Liste trennt die Buchhülle von Medien und spart große Rezeptfotos beim Installieren aus.
+- **Belege:** public/sw.js, public/manifest.webmanifest, pwa/vite-plugin-sw.ts; je zwei Ergänzungen in vite.config.ts und index.html
+
+### 008 · 2026-12-14 00:39 CET · Aktualisierungen anbieten und Timer über den Worker melden
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
+- **Ergebnis:** Kein automatisches Neuladen während des Backens; erste Fotos nach Übernahme sichern.
+- **Belege:** src/pwa/index.ts, src/pwa/pwa.css, src/timer/index.ts
+
+### 009 · 2026-12-14 00:40 CET · Offline-Test unter Pages-Pfad mit geleertem HTTP-Cache
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
+- **Ergebnis:** Den tatsächlichen Scope, die Offline-Navigation und das große Rezeptfoto prüfen; Plugin-Import für den nativen Vite-Loader präzisieren.
+- **Belege:** tests/pwa.mjs; vite.config.ts:2
+
+### 010 · 2026-12-14 00:40 CET · Offline-Prüfung mit Chromium im privaten Kontext absichern
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
+- **Ergebnis:** Den eingeschränkten Playwright-Kontext ausweisen, echte Manifestfehler weiterhin ablehnen.
+- **Belege:** tests/pwa.mjs:38; drei gültige Icons und 1024 px Rezeptfoto offline mit 009 und 012.
+
+### 011 · 2026-12-14 00:41 CET · Schnellwahl und Backzeiten für die Eieruhren ergänzen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
+- **Ergebnis:** Zwei Eingabezeilen, direkt startbare Zeiten und ein illustrierter Hinweis nutzen die leere Buchseite. Rezeptzeiten stehen ab 700 px zu zweit.
+- **Belege:** src/timer/index.ts, src/timer/timer.css
+
+### 012 · 2026-12-14 00:42 CET · Touch-Timer und Systemmeldungen auf drei Geräten prüfen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
+- **Ergebnis:** Schnellwahl und typische Zeiten antippen, drei Uhren prüfen und die Meldung direkt vom aktiven Worker lesen.
+- **Belege:** tests/timer.mjs: 390, 820 und 1440 px, 480/600/360 s, ein Alarm je Gerät, keine Fehler
+
+### 013 · 2026-12-14 00:45 CET · Hinweis zur kürzeren Backzeit über die Auswahlliste setzen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
+- **Ergebnis:** Der Hinweis lag auf dem Handy hinter der Sprechblase und muss vor dem Antippen lesbar sein.
+- **Belege:** src/timer/index.ts:123, src/timer/timer.css; GPU-Befund 390×844
+
+### 014 · 2026-12-14 00:47 CET · Offline-, Update- und GPU-Abnahme
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
+- **Ergebnis:** Integrationsbuild mit 009 (c986a90), Icons 012 und lokal eingebundener PWA: 22 Hüllendateien, 37 Medien gelistet, große Fotos separat. Keine Installierbarkeitsfehler im regulären Chromium-Kontext, im privaten nur in-incognito. Test-Update nach Bestätigung mit einer weiterlaufenden Eieruhr und genau einem verbleibenden eigenen Cache.
+- **Belege:** npm run build; tests/pwa.mjs und tests/timer.mjs Exit 0; Foto 1024 px offline, Touch 390/820/1440, GPU _work/qa/r3-audio-pwa/.

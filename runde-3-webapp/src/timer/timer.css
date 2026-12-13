@@ -18,9 +18,9 @@
 .uhr-karte[data-status=Fertig] { border-color:var(--rot); color:var(--rot-dunkel) }
 .uhr-karte[data-status=Fertig] strong::before { content:'Fertig! · ' }
 .uhr-tasten { display:flex; gap:4px; margin-top:.32rem; flex-wrap:wrap }
-.uhr-form { flex-wrap:wrap }
-.uhr-form input { box-sizing:border-box; font:inherit; min-width:0; min-height:44px; width:4rem; border:1px solid var(--gruen); background:var(--weiss); color:var(--schwarz); border-radius:.5rem; padding:.3em }
-.uhr-form input:first-child { flex:1 0 7em }
+.uhr-form { display:grid; grid-template-columns:5rem auto 1fr }
+.uhr-form input { box-sizing:border-box; font:inherit; min-width:0; min-height:44px; width:100%; border:1px solid var(--gruen); background:var(--weiss); color:var(--schwarz); border-radius:.5rem; padding:.3em }
+.uhr-form input:first-child { grid-column:1/-1 }
 .uhr-tasten button, .uhr-form button { min-width:44px; min-height:44px; padding:.35em .55em; border:none; border-radius:.75rem; background:var(--gruen); color:var(--weiss); font:bold .95rem system-ui; cursor:pointer }
 .uhr-tasten .uhr-stopp { background:var(--papier); color:var(--rot-dunkel) }
 .uhr-tasten .uhr-aus { background:var(--rot) }
@@ -29,4 +29,28 @@
 @media (max-width:1049px), (max-height:719px) {
   #leiste { left:min(40vw, 156px); justify-content:flex-end }
   .uhr-band a { box-sizing:border-box; padding:0 .35em; min-height:44px; font-size:.875rem }
+}
+.uhr-wahl { display:flex; flex-wrap:wrap; gap:5px; justify-content:center; padding-bottom:.25rem }
+.uhr-wahl .knopf { flex:1; min-width:38px; padding:.25rem; border-radius:44% 51% 47% 54% }
+.uhr-tipp { display:flex; justify-content:center; align-items:center; gap:1rem; padding:.55rem; color:var(--gruen-dunkel) }
+.uhr-tipp svg { flex:none; width:clamp(54px,18%,86px); rotate:-10deg }
+.uhr-leer h3 { font:700 1.7rem var(--titel); color:var(--rot-dunkel); margin:.3em 0 }
+.uhr-zeiten { display:grid; margin-bottom:.45rem }
+@media (max-height:900px) {
+  .uhr-tipp { margin:.6rem .25rem .4rem; padding:.4rem }
+  .uhr-leer h3 { margin:.15em 0 0 }
+  .uhr-form { margin:.55rem 0 }
+}
+.uhr-zeiten button { display:flex; align-items:center; justify-content:space-between; min-height:44px; padding:0 .5em; border:none; border-bottom:1px dashed var(--gruen); background:none; color:var(--gruen-dunkel); font-weight:bold }
+.uhr-zeiten span { font-weight:normal; font-variant-numeric:tabular-nums }
+.uhr-zeiten button:is(:hover,:active) { background:var(--weiss); color:var(--rot-dunkel) }
+.uhr-rezept { margin:0 0 .6rem; color:var(--gruen-dunkel); text-align:center; font:bold 1.65rem/1.1 var(--hand) }
+.uhr-schritte { display:grid; gap:12px; margin-bottom:1rem }
+.uhr-schritte .uhr-karte { margin:0; line-height:1.2; padding:.35rem }
+.uhr-schritte .uhr-ring { width:clamp(68px,29%,88px) }
+@media (min-width:700px) {
+  .uhr-schritte { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .uhr-schritte .uhr-karte { flex-wrap:wrap; justify-content:center; text-align:center; border-radius:1rem }
+  .uhr-schritte .uhr-karte > div:last-child { flex:1 1 82px }
+  .uhr-schritte .uhr-tasten { justify-content:center }
 }
