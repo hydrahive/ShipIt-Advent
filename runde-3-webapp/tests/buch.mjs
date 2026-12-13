@@ -16,6 +16,14 @@ try {
     const shot = async datei => {
       if (gpu) await page.screenshot({path:`../_work/qa/r3-engine-kochbuch/${datei}.png`});
     };
+    await page.addInitScript(() => {
+      window.papier = 0;
+      const start = AudioBufferSourceNode.prototype.start;
+      AudioBufferSourceNode.prototype.start = function(...args) {
+        if (Math.abs(this.buffer?.duration - .32) < .001) window.papier++;
+        return start.apply(this,args);
+      };
+    });
     await page.goto(server.url + '#/');
     const hash = () => new URL(page.url()).hash;
     const fertig = async vorher => {
@@ -32,6 +40,15 @@ try {
     const anzahl = await page.locator('.buch-papier').count();
     assert.equal(anzahl, width >= 900 ? 2 : 1);
     await shot(name === 'desktop' ? 'doppelseite' : name);
+    const ton = page.locator('.ton-feld button');
+    if (await ton.count()) {
+      assert.ok(await page.evaluate(() => window.papier > 0));
+      await ton.tap();
+      await page.locator('#ton-menue input').first().uncheck();
+      await ton.tap();
+      await page.evaluate(() => window.papier = 0);
+    }
+    assert.equal(await page.locator('.buch button:not([aria-label])').count(),0);
     const cdp = await page.context().newCDPSession(page);
     async function zug(anteil, maus = false) {
       const {x,y,width:w,height:h} = await page.locator('.buch-buehne').boundingBox();
@@ -57,6 +74,7 @@ try {
       await zug(.8);
       folge.push(await fertig(vorher));
     }
+    if (await ton.count()) assert.equal(await page.evaluate(() => window.papier),0);
     await page.goBack();
     await fertig(folge[2]);
     assert.equal(hash(),folge[1]);
@@ -77,13 +95,23 @@ try {
     if (width < 900) await page.locator('.buch-menue').tap();
     assert.equal(await tap('#buch-reiter a[href="#/timer"]'),'#/timer');
     await page.emulateMedia({reducedMotion:'reduce'});
+    if (await page.locator('#deko canvas').count()) await page.locator('#deko canvas').waitFor({state:'hidden'});
     await page.evaluate(() => window.__R3__.buch.blaettern(-1));
     assert.equal(await page.locator('.buch-streifen').count(),0);
     await fertig('#/timer');
     await tap('.buch-fuss button:last-child');
+    await page.keyboard.press('Tab');
+    assert.ok(await page.evaluate(() => document.activeElement.matches(':focus-visible') && getComputedStyle(document.activeElement).outlineStyle !== 'none'));
     await page.setViewportSize({width:840,height:600});
     await page.waitForFunction(() => window.__R3__.buch.zustand().doppelt && document.querySelectorAll(".buch-papier").length === 2);
     assert.equal(await page.locator('.buch-papier').count(),2);
+    await page.locator('.buch-menue').tap();
+    for (const label of ['Plätzchen','Kuchen & Stollen','Festessen','Getränke','Einkaufsliste','Timer']) {
+      assert.ok(await page.locator('#buch-reiter').getByRole('link',{name:label,exact:true}).isVisible());
+    }
+    assert.equal(await tap('#buch-reiter a[href="#/rezept/vanillekipferl/zutaten"]'),'#/rezept/vanillekipferl/zutaten');
+    await page.reload();
+    assert.equal(await page.locator('[data-hash="#/rezept/vanillekipferl/zutaten"]').count(),1);
     geraete.push({width,height,anzahl,folge});
     await page.close();
   }
