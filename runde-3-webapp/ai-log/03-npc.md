@@ -50,3 +50,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/002-npc-daten.md
 - **Ergebnis:** Suchrang und Ersatzhinweise berücksichtigen die Zutaten statt separater Rezeptkennzeichen.
 - **Belege:** src/data/filter.ts src/data/index.ts
+
+### 008 · 2026-12-14 00:16 CET · Datenvertrag und Filter mit Node prüfen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/002-npc-daten.md
+- **Ergebnis:** Die Suite gleicht Reihenfolge und Kategorien direkt mit der Architektur ab und prüft Grenzwerte und Ersatzkonflikte.
+- **Belege:** tests/daten.mjs
