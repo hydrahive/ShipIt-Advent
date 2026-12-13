@@ -29,3 +29,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/002-npc-daten.md
 - **Ergebnis:** Scheiben je Laib und Dessertportionen trennen Backmenge von Nährwertportion.
 - **Belege:** src/data/rezepte/kuchen.ts
+
+### 005 · 2026-12-14 00:14 CET · Fünf Festgerichte vom Rotkohl bis zur Maronensuppe
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/002-npc-daten.md
+- **Ergebnis:** Beilagen, Hauptgerichte und Vorspeise erweitern die Auswahl über Gebäck hinaus.
+- **Belege:** src/data/rezepte/festessen.ts
