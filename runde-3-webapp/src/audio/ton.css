@@ -4,3 +4,6 @@
 #ton-menue { position:absolute; right:0; top:calc(100% + 6px); background:var(--weiss); color:var(--schwarz); border:2px solid var(--gold); border-radius:1rem; padding:.5rem 1rem; box-shadow:0 3px 0 var(--rot-dunkel) }
 #ton-menue label { display:flex; gap:.4rem; align-items:center; min-height:44px; cursor:pointer }
 #ton-menue input { width:1.35rem; height:1.35rem; accent-color:var(--gruen) }
+@media (max-width:1049px), (max-height:719px) {
+  .ton-feld { order:10 }
+}

@@ -25,3 +25,8 @@
 .uhr-tasten .uhr-stopp { background:var(--papier); color:var(--rot-dunkel) }
 .uhr-tasten .uhr-aus { background:var(--rot) }
 .uhr-tasten button:active, .uhr-form button:active { transform:translateY(2px) }
+/* Auf kleinen Buchseiten bleibt der Kopf links für das Lesezeichen frei. */
+@media (max-width:1049px), (max-height:719px) {
+  #leiste { left:min(40vw, 156px); justify-content:flex-end }
+  .uhr-band a { box-sizing:border-box; padding:0 .35em; min-height:44px; font-size:.875rem }
+}

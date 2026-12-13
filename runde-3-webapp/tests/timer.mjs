@@ -33,8 +33,21 @@ try {
     await page.evaluate(()=>window.__R3__.timer.sprung(90000));
     await page.waitForTimeout(800);
     await page.screenshot({path:`${dir}/${width}.png`});
+    const sound = page.locator('.ton-feld button');
+    if (width === 390) await sound.tap(); else await sound.click();
+    const music = page.locator('#ton-menue input').last();
+    assert.equal(await music.isChecked(),false);
+    assert.equal(await page.locator('.ton-feld audio').count(),0);
+    await music.check();
+    await page.waitForFunction(()=>{
+      const a = document.querySelector('.ton-feld audio');
+      return a?.loop && a.currentTime > .1;
+    },null,{timeout:5000});
+    await music.uncheck();
+    await sound.click();
     await page.evaluate(()=>window.__R3__.timer.sprung(92000));
     const alarm = page.locator('#leiste .uhr-alarm');
+    await page.waitForFunction(()=>window.__R3__.timer.alle().some(t=>t.fertig));
     await alarm.waitFor({timeout:3000});
     assert.equal(await alarm.evaluate(el=>getComputedStyle(el).backgroundColor===getComputedStyle(document.querySelector('.uhr-aus')).backgroundColor),true);
     const fertig = await page.evaluate(()=>window.__R3__.timer.fertigEreignisse);
@@ -42,7 +55,14 @@ try {
     await page.screenshot({path:`${dir}/${width}-alarm.png`});
     await page.locator('.uhr-aus').click();
     await alarm.waitFor({state:'detached'});
-    result.push({width,times,fertig});
+    await page.evaluate(()=>{location.hash='#/einkauf';});
+    await page.waitForTimeout(800);
+    const band = page.locator('.uhr-band a');
+    assert.equal(await band.count(),2);
+    await page.screenshot({path:`${dir}/${width}-leiste.png`});
+    if (width===390) await band.first().tap(); else await band.first().click();
+    await page.waitForURL('**/#/timer');
+    result.push({width,times,fertig,musik:true,leiste:true});
     await page.close();
   }
   assert.deepEqual(errors,[]);

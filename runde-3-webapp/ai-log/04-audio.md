@@ -29,3 +29,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/006-audio-timer.md
 - **Ergebnis:** Lyria erst auf Wunsch laden, 1,8 s Überblendung und 5 ms Randfades vermeiden einen harten Wechsel.
 - **Belege:** ffmpeg: 87,2 s, 112 kbit/s, PCM16-Sprung links/rechts 83/87
+
+### 005 · 2026-12-14 00:25 CET · Ton und Navigation auf beiden Bildschirmgrößen prüfen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/006-audio-timer.md
+- **Ergebnis:** Das kleine Buch braucht Platz links für das Lesezeichen; die Suite prüft Musikstart und Navigation per Chip.
+- **Belege:** tests/timer.mjs: 390 und 1440, je 240/540/180 s, ein Ablauf, keine Fehler

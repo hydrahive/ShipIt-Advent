@@ -169,7 +169,8 @@ export function init() {
   chips();
   let aktiv = false;
   on('timer:tick', () => {
-    if (aktiv !== wach()) { aktiv = !aktiv; void bildschirm(); }
+    const soll = wach();
+    if (aktiv !== soll) { aktiv = soll; void bildschirm(); }
   });
   on('timer:fertig', ({name, id}) => {
     try { navigator.vibrate?.([300,100,300]); } catch { /* optional */ }
