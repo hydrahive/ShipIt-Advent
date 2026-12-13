@@ -120,3 +120,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/014-npc-doku-werkzeuge.md
 - **Ergebnis:** Runde 3 hat keinen Buddy. Die schreibgeschützte Abfrage trennt abgelehnte Aufrufe von erteilten Aufträgen.
 - **Belege:** scripts/plattform-protokoll.py
+
+### 018 · 2026-12-14 00:59 CET · Auftragsindex aus Delegationen, Meldungen und Merges erzeugen
+- **Agent/Rolle:** schneekugel-npc / KI-Nachweis
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/014-npc-doku-werkzeuge.md
+- **Ergebnis:** Der Plattformstatus bleibt unabhängig vom Merge sichtbar. Aufrufe ohne Auftrag zählen separat.
+- **Belege:** scripts/plattform-protokoll.py runde-3-webapp/ai-log/AUFTRAEGE.md

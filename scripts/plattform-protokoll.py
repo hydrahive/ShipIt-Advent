@@ -63,6 +63,58 @@ def nachrichten(c, datei, runde):
         print('OK' if text in gespraech else 'FEHLT', cet(ts), text[:60])
 
 
+def briefing(a):
+    text = a.get('task', '')
+    pfad = re.search(r'prompts/((\d{3})-[\w.-]+\.md)', text)
+    if pfad:
+        return pfad[2], pfad[1]
+    nr = re.search(r'\bAuftrag\s+(\d{3})\b', text)
+    if nr:
+        treffer = list((REPO / 'runde-3-webapp/ai-log/prompts').glob(nr[1] + '-*.md'))
+        if len(treffer) == 1:
+            return nr[1], treffer[0].name
+    raise ValueError(f'Kein eindeutiges Briefing für {a["agent_id"]}')
+
+
+def index(c):
+    tag, _, session, _, seit = RUNDEN['3']
+    status = {}
+    for (text,) in c.execute("""SELECT content FROM messages WHERE session_id=? AND role='user'
+            AND created_at>=? AND content LIKE ? ORDER BY created_at""", (session, seit, SYSTEM + '%')):
+        for zustand, did in re.findall(r'^### [^·\n]+ · (fertig|unvollständig)[^·\n]* · Auftrag ([a-f0-9]{8})\b', text, re.M):
+            status[did] = zustand
+    merges = {}
+    log = subprocess.check_output(['git', 'log', '--merges', '--format=%h %s', '--grep=([0-9][0-9][0-9])',
+                                   tag + '..main'], cwd=REPO, text=True)
+    for zeile in log.splitlines():
+        for nr in re.findall(r'\((\d{3})\)', zeile):
+            merges.setdefault(nr, zeile.split()[0])
+    zeilen, abgelehnt = [], []
+    for zeit, a, did in auftraege(c):
+        ziel = a['agent_id']
+        if did == 'abgelehnt':
+            abgelehnt.append(f'- {zeit} CET · {ziel}: abgelehnt (keine Delegations-ID).')
+            continue
+        nr, name = briefing(a)
+        ids = ', '.join(a.get('abnahme') or []) or '—'
+        merge = f'`{merges[nr]}`' if nr in merges else '—'
+        zeilen.append(f'| {nr} | {zeit} | {ziel} | `{did}` | [{name}](prompts/{name}) | {ids} | '
+                      f'{status.get(did, "laufend")} | {merge} |')
+    if not zeilen:
+        raise ValueError('Keine Delegationen gefunden')
+    print('# Aufträge · Runde 3\n')
+    print('Direkt vom Lead an die Spezialisten. [Gemeinsame Pflichtregeln](prompts/_pflicht.md).\n')
+    print('Status laut Plattform zum Exportzeitpunkt, unabhängig vom Merge auf `main`. '
+          '„laufend“ bedeutet: noch keine Abschlussmeldung. Die ID zeigt die letzten acht Zeichen.\n')
+    print('| Nr. | Zeit CET | Spezialist | Delegations-ID | Briefing | Abnahme-IDs | Status | Merge-Commit |')
+    print('|---|---|---|---|---|---|---|---|')
+    print(*zeilen, sep='\n')
+    if abgelehnt:
+        print('\n## Abgelehnte Aufrufe (keine Aufträge)\n')
+        print(*abgelehnt, sep='\n')
+    print('\nErneut erzeugen: `python3 scripts/plattform-protokoll.py index-r3 > runde-3-webapp/ai-log/AUFTRAEGE.md`')
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else ''
     if mode == 'konfig':
@@ -86,6 +138,8 @@ def main():
                 print(did.replace('-', '')[-8:])
     elif mode == 'nachrichten':
         nachrichten(c, sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else '2')
+    elif mode == 'index-r3':
+        index(c)
     elif mode == 'auftraege':
         for zeit, a, did in auftraege(c):
             print(zeit, a['agent_id'], did, sep='\t')

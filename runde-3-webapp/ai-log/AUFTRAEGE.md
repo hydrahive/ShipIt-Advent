@@ -1,0 +1,28 @@
+# Aufträge · Runde 3
+
+Direkt vom Lead an die Spezialisten. [Gemeinsame Pflichtregeln](prompts/_pflicht.md).
+
+Status laut Plattform zum Exportzeitpunkt, unabhängig vom Merge auf `main`. „laufend“ bedeutet: noch keine Abschlussmeldung. Die ID zeigt die letzten acht Zeichen.
+
+| Nr. | Zeit CET | Spezialist | Delegations-ID | Briefing | Abnahme-IDs | Status | Merge-Commit |
+|---|---|---|---|---|---|---|---|
+| 001 | 14.12. 00:09:09 | schneekugel-engine | `a7be26e0` | [001-engine-kochbuch.md](prompts/001-engine-kochbuch.md) | K1, K2, K4, K5, T4, T6 | fertig | `612172f` |
+| 002 | 14.12. 00:09:09 | schneekugel-npc | `d2302742` | [002-npc-daten.md](prompts/002-npc-daten.md) | R1, R2, R3, R4, R5, R7, P1 | fertig | `9d3b9fa` |
+| 003 | 14.12. 00:09:09 | schneekugel-fx | `26cee22e` | [003-fx-stil.md](prompts/003-fx-stil.md) | G1, G2, G4, T6 | unvollständig | `14ef3f5` |
+| 004 | 14.12. 00:09:09 | schneekugel-realismus | `1e151d7f` | [004-realismus-bilder.md](prompts/004-realismus-bilder.md) | G3, R1, T2 | fertig | `a26953f` |
+| 005 | 14.12. 00:09:09 | schneekugel-world | `0ea24b2f` | [005-world-egg.md](prompts/005-world-egg.md) | E1, E2, E3, T4 | unvollständig | `96d4fdc` |
+| 006 | 14.12. 00:17:59 | schneekugel-audio | `5581f92c` | [006-audio-timer.md](prompts/006-audio-timer.md) | Z1, Z2, Z3, K3, G5 | fertig | `48aa57c` |
+| 007 | 14.12. 00:20:46 | schneekugel-npc | `34fa615e` | [007-npc-suche.md](prompts/007-npc-suche.md) | R2, R3, R4, R5, R6, T4 | fertig | `15a3c84` |
+| 008 | 14.12. 00:31:34 | schneekugel-world | `88058d91` | [008-world-planer.md](prompts/008-world-planer.md) | P1, P2, P3, T4 | fertig | `aa93a94` |
+| 009 | 14.12. 00:37:56 | schneekugel-engine | `edb6b95c` | [009-engine-rezeptseiten.md](prompts/009-engine-rezeptseiten.md) | K3, R3, R7, P1, K1, T4 | fertig | `02b7775` |
+| 010 | 14.12. 00:37:56 | schneekugel-fx | `18f9ea19` | [010-fx-elf-feinschliff.md](prompts/010-fx-elf-feinschliff.md) | G2, T4, T6 | fertig | `3a4d8b5` |
+| 011 | 14.12. 00:37:56 | schneekugel-audio | `14638389` | [011-audio-pwa-timer.md](prompts/011-audio-pwa-timer.md) | T5, Z1, Z2, T4 | fertig | `b109dca` |
+| 012 | 14.12. 00:37:56 | schneekugel-realismus | `b04d7856` | [012-realismus-appbilder.md](prompts/012-realismus-appbilder.md) | G3, T5, A3 | fertig | `2c4f358` |
+| 013 | 14.12. 00:46:52 | schneekugel-world | `3d96359e` | [013-world-planer-feinschliff.md](prompts/013-world-planer-feinschliff.md) | P2, P3, T4 | laufend | — |
+| 014 | 14.12. 00:57:00 | schneekugel-npc | `728a7939` | [014-npc-doku-werkzeuge.md](prompts/014-npc-doku-werkzeuge.md) | A2, A4 | laufend | — |
+
+## Abgelehnte Aufrufe (keine Aufträge)
+
+- 14.12. 00:09:09 CET · schneekugel-audio: abgelehnt (keine Delegations-ID).
+
+Erneut erzeugen: `python3 scripts/plattform-protokoll.py index-r3 > runde-3-webapp/ai-log/AUFTRAEGE.md`
