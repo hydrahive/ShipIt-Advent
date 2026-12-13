@@ -64,3 +64,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
 - **Ergebnis:** Den tatsächlichen Scope, die Offline-Navigation und das große Rezeptfoto prüfen; Plugin-Import für den nativen Vite-Loader präzisieren.
 - **Belege:** tests/pwa.mjs; vite.config.ts:2
+
+### 010 · 2026-12-14 00:40 CET · Offline-Prüfung mit Chromium im privaten Kontext absichern
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
+- **Ergebnis:** Den eingeschränkten Playwright-Kontext ausweisen, echte Manifestfehler weiterhin ablehnen.
+- **Belege:** tests/pwa.mjs:38; drei gültige Icons und 1024 px Rezeptfoto offline mit 009 und 012.

@@ -35,7 +35,7 @@ try {
     return `${bitmap.width}x${bitmap.height}`===i.sizes;
   })),manifest.icons);
   const install = await cdp.send('Page.getInstallabilityErrors');
-  if (icons.every(Boolean)) assert.deepEqual(install.installabilityErrors,[]);
+  if (icons.every(Boolean)) assert.deepEqual(install.installabilityErrors.filter(e=>e.errorId!=='in-incognito'),[]);
   const rezept = '#/rezept/vanillekipferl/zutaten';
   const bild = '.buch-text img[src$="/vanillekipferl.webp"]';
   const foto = async()=>{
