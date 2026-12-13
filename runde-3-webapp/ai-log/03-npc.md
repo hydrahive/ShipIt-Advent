@@ -22,3 +22,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/002-npc-daten.md
 - **Ergebnis:** Gemeinsame Rezeptbausteine geben dem Planer Stückzahlen und Ofenprogramme.
 - **Belege:** src/data/rezepte/hilfe.ts src/data/rezepte/plaetzchen.ts src/data/zutaten.ts
+
+### 004 · 2026-12-14 00:13 CET · Stollen, Gugelhupf und Bratapfel aufnehmen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/002-npc-daten.md
+- **Ergebnis:** Scheiben je Laib und Dessertportionen trennen Backmenge von Nährwertportion.
+- **Belege:** src/data/rezepte/kuchen.ts
