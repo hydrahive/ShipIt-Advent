@@ -51,6 +51,7 @@ export function spiel(root: HTMLElement) {
   function zeigen() {
     el('#egg-zahl').textContent = zahl(s.vorrat);
     el('#egg-rate').textContent = `${zahl(rate())} pro Sekunde · +${hand()} je Klick`;
+    ton.setAttribute('aria-pressed',String(s.ton));
     ton.textContent = `Klickton: ${s.ton?'an':'aus'}`;
     laden.forEach((b,i)=>{
       const j = i-team.length;
@@ -75,7 +76,7 @@ export function spiel(root: HTMLElement) {
     plus(n);
     zeigen();
     if (s.ton) knacken();
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!document.documentElement.hasAttribute('data-ruhe') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       keks.animate([{transform:'scale(.89,1.04)'},{transform:'scale(1)'}],180);
       kruemel(root.querySelector('canvas')!,keks,n);
     }

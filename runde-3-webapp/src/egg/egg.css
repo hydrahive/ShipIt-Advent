@@ -29,7 +29,8 @@
 #egg-rate,#egg [role=status]{font-size:17px;min-height:24px}
 #egg-keks,#egg-gold{padding:0;border:none;background:none;filter:drop-shadow(0 10px 12px #0006);border-radius:50%}
 #egg #egg-keks{display:block;margin:20px auto;font-size:20vw;width:min(30vw,45vh)}
-#egg #egg-gold{position:fixed;width:88px;font-size:68px;filter:drop-shadow(0 0 14px gold);animation:egg-lach .6s infinite}
+#egg #egg-gold{position:fixed;width:88px;font-size:68px;filter:drop-shadow(0 0 14px gold)}
+#egg-gold img{animation:egg-lach .6s infinite}
 @media(max-width:1099px){
  .egg-spiel{grid-template-columns:min(100%,520px);justify-content:center;align-content:start;gap:16px;padding:66px 10px 24px}
  .egg-mitte{grid-row:1}
@@ -41,3 +42,8 @@
 .egg-nikolaus img{width:min(88vw,64vh,660px);display:block;margin:10px auto}
 #egg-keks img,#egg-gold img{display:block;width:100%;pointer-events:none;user-select:none}
 #egg .egg-laden button span{overflow-wrap:anywhere}
+html[data-ruhe] #egg *{animation:none!important}
+html[data-ruhe] .egg-schnee{display:none}
+#egg button:not(:disabled):hover{box-shadow:0 0 0 2px var(--gold)}
+#egg button small{font-size:14px}
+#egg .egg-laden button,#egg .egg-extras button{line-height:1.25}

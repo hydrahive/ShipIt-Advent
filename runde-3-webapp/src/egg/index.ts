@@ -10,6 +10,16 @@ export function init(): void {
   dialog.setAttribute('aria-label', 'Plätzchen-Klicker');
   document.body.append(dialog);
   lausche();
+  // Der Buch-Renderer stellt auf der Impressumsseite den leeren Zettel bereit.
+  function raetsel() {
+    for (const zettel of document.querySelectorAll('#raetselzettel:empty')) {
+      zettel.classList.add('zettel');
+      zettel.textContent = 'Elfenspur: Zweimal zum Nordstern, zweimal zurück. Links, rechts, links, rechts. Wisch oder nimm die Pfeile! Dann grüße die Sterne B und A. Trödel nicht länger als vier Sekunden.';
+    }
+  }
+  on('route', () => queueMicrotask(raetsel));
+  matchMedia('(min-width: 900px), (orientation: landscape) and (min-width: 700px)').addEventListener('change', () => requestAnimationFrame(raetsel));
+  raetsel();
   let gold: (() => void) | undefined;
   on('egg:konami', () => {
     if (dialog.open) return;

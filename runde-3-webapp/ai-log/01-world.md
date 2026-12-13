@@ -29,3 +29,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/005-world-egg.md
 - **Ergebnis:** CDP-Wischfolgen, Taps, Audiostart und Spielstand; Alpha des Hauses quantisiert.
 - **Belege:** tests/egg.mjs
+
+### 005 · 2026-12-14 00:19 CET · Egg: Zusammenspiel
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/005-world-egg.md
+- **Ergebnis:** Rätsel im Impressum, Ruhemodus, stabiler Bonus und Selektoren.
+- **Belege:** src/egg/index.ts

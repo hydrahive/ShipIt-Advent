@@ -10,13 +10,10 @@ try {
     const page = await browser.newPage({viewport:{width,height}, hasTouch:true});
     page.setDefaultTimeout(7500);
     page.on('pageerror', e=>fehler.push(e.message));
-    page.on('console', m=>{ if(m.type()==='error') fehler.push(m.text()); });
+    page.on('console', m=>{ if(m.type()==='error') fehler.push([m.location().url,m.text()]); });
     page.on('requestfailed', r=>fehler.push(r.url()));
     page.on('response', r=>{ if(r.status()>=400) fehler.push(r.url()); });
     await page.addInitScript(()=>{
-      document.addEventListener('playing', ({target})=>{
-        if(target.currentSrc?.endsWith('/hohoho.mp3')) window.ho = true;
-      },true);
       const Original = window.Audio;
       window.Audio = class extends Original {
         constructor(...args) {
@@ -54,21 +51,23 @@ try {
     const pos = await page.locator('#egg-keks').boundingBox();
     for(let i=0;i<50;i++) await page.touchscreen.tap(pos.x+pos.width/2,pos.y+pos.height/2);
     assert.equal(await text('#egg-zahl'),'50');
-    await tap('.egg-laden button:first-child');
+    await tap('.egg-laden button:first-of-type');
     assert.match(await text('#egg-rate'),/^1 pro Sekunde/);
-    assert.match(await text('.egg-laden button:first-child b'),/12/);
+    assert.match(await text('.egg-laden button:first-of-type b'),/12/);
     await page.waitForTimeout(900);
     await bild(`Klicker-${name}`);
     await page.evaluate(()=>window.__R3__.egg.gold());
     if(name==='Handy') await bild('Gold');
     await tap('#egg-gold');
     assert(Number(await text('#egg-zahl'))>=200);
-    await tap('.egg-extras button:first-child');
+    await tap('.egg-extras button:first-of-type');
     assert.match(await text('#egg-rate'),/\+2 je Klick/);
     if(name==='Desktop') await page.keyboard.press('Escape'); else await tap('.egg-zu');
     await page.locator('#egg').waitFor({state:'hidden'});
     if(name==='Handy') {
+      await page.goto(server.url+'#/impressum');
       await page.reload();
+      assert.match(await text('#raetselzettel'),/B und A/);
       await page.evaluate(()=>window.__R3__.egg.ausloesen());
       assert.match(await text('#egg-rate'),/^1 pro Sekunde · \+2/);
       assert(Number(await text('#egg-zahl'))>=166);
