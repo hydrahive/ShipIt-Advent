@@ -85,3 +85,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/008-world-planer.md
 - **Ergebnis:** Wartezeiten lassen Platz für andere Teige, Temperaturwechsel belegen den Ofen zehn Minuten.
 - **Belege:** src/planer
+
+### 013 · 2026-12-14 00:36 CET · Planer mit Touch, Druck und parallelen Öfen prüfen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/008-world-planer.md
+- **Ergebnis:** Labels und Vorrat bleiben auch beim Wischblättern antippbar.
+- **Belege:** tests/planer.mjs

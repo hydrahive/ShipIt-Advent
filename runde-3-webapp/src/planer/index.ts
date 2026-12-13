@@ -38,6 +38,8 @@ function seite(name: 'backkorb'|'einkauf'|'backplan', titel: string, render: (el
     const box = document.createElement('section');
     box.className = `pl pl-${name}`;
     el.replaceChildren(box);
+    // Native Label- und Aufklappgesten nicht als Buchwischen behandeln.
+    box.onpointerdown = e => { if ((e.target as Element).closest("label,summary")) e.stopPropagation(); };
     function zeichne() {
       const fokus = box.contains(document.activeElement) && document.activeElement?.getAttribute('aria-label');
       box.innerHTML = `<h2 class="seite-titel">${titel}</h2>`;
