@@ -8,7 +8,8 @@ let browser;
 try {
   browser = await launch({ gpu });
   for (const [width,height,name] of [[1440,900,'desktop'],[390,844,'handy'],[820,1180,'tablet']]) {
-    const page = await browser.newPage({ viewport:{width,height}, hasTouch:true, permissions:['clipboard-read','clipboard-write'] });
+    const kontext = await browser.newContext({ viewport:{width,height}, hasTouch:true, permissions:['clipboard-read','clipboard-write'] });
+    const page = await kontext.newPage();
     page.setDefaultTimeout(5000);
     page.on('pageerror', e => fehler.push(e.message));
     page.on('console', m => { if (m.type() === 'error') fehler.push(m.text()); });
