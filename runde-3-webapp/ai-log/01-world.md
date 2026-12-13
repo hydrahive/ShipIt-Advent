@@ -43,3 +43,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/004-realismus-bilder.md
 - **Ergebnis:** ofen-rotkohl, kartoffelkloesse, linsen-nuss-braten, lachs-kraeuterkruste, maronensuppe
 - **Belege:** 10 WebP mit SHA256 in assets.jsonl
+
+### 007 · 2026-12-14 00:21 CET · Kinderpunsch und heiße Schokolade in zwei Größen
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, PIL
+- **Prompt/Auftrag:** prompts/004-realismus-bilder.md
+- **Ergebnis:** kinderpunsch, heisse-schokolade
+- **Belege:** 4 WebP mit SHA256 in assets.jsonl
