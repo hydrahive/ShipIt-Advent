@@ -43,3 +43,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/006-audio-timer.md
 - **Ergebnis:** Lokale Einbindung mit Kochbuch, Rezeptdaten und Basisstil: 27 Rezepte, 111 passende Eieruhren. Wake Lock einmal erhalten und freigegeben, eine Benachrichtigung, Vibration angefordert, 16 Oszillatoren für zwei Glocken in 10,5 s.
 - **Belege:** npm run build; tests/timer.mjs (390×844, 1440×900, 0 Konsolenfehler); lokale GPU-Proben _work/qa/r3-audio-timer/
+
+### 007 · 2026-12-14 00:38 CET · Offline-Hülle mit relativem Manifest und Build-Kennung
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
+- **Ergebnis:** Die Build-Liste trennt die Buchhülle von Medien und spart große Rezeptfotos beim Installieren aus.
+- **Belege:** public/sw.js, public/manifest.webmanifest, pwa/vite-plugin-sw.ts; je zwei Ergänzungen in vite.config.ts und index.html
