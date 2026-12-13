@@ -7,7 +7,7 @@ export function bewegung(alt: Ausgabe, neu: Ausgabe, vor: boolean) {
   const [a, b] = vor ? [alt, neu] : [neu, alt];
   const doppel = breit.matches;
   const deckel = a.index === 0;
-  const fade = reduziert.matches;
+  const fade = reduziert.matches || document.documentElement.hasAttribute('data-ruhe');
   const vorne = a.el.lastElementChild as HTMLElement;
   const hinten = b.el.firstElementChild as HTMLElement;
   const buehne = alt.el.parentElement!;
@@ -68,11 +68,12 @@ export function bewegung(alt: Ausgabe, neu: Ausgabe, vor: boolean) {
     const p = vor ? fortschritt : 1 - fortschritt;
     if (fade) { a.el.style.opacity = String(1 - p); return; }
     if (deckel) {
-      vorne.style.transform = `translateX(${doppel ? (1-p)*50 : 0}%) rotateY(${-172*p}deg)`;
+      vorne.style.transform = `translateX(${doppel ? p*50 : 0}%) rotateY(${-172*p}deg)`;
       b.el.style.opacity = String(Math.min(1, p*4));
       return;
     }
     const welle = Math.sin(Math.PI * p);
+    lage.style.setProperty('--falz', String(welle * .56));
     let x = 0, z = 0;
     // Tangenten eines elastischen Bogens integrieren. Gemeinsame Kanten bleiben verbunden.
     streifen.forEach((stueck, i) => {

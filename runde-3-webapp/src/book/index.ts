@@ -57,6 +57,7 @@ export function init(): void {
       if (a.hash === zuHash(r)) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
+    teilen.textContent = 'Teilen';
     meldung.textContent = titel(r);
     klappe();
   }
@@ -91,12 +92,19 @@ export function init(): void {
       if (!extern) return;
       schluss(false, false);
     }
+    zug = ziehen ? zug : undefined;
     klappe();
     if (aktuell && zuHash(aktuell.r) === zuHash(r)) return;
+    if (aktuell && Array.from(aktuell.el.children).some(el => el.getAttribute('data-hash') === zuHash(r))) {
+      // Seitenwechsel innerhalb eines Bogens: Suchfelder und Laufzeiten erhalten.
+      aktuell.r = r;
+      aktualisieren();
+      if (!extern) gehe(r);
+      return;
+    }
     ziel = ausgabe(r);
     feld.append(ziel.el);
-    if (!aktuell || Array.from(aktuell.el.children).some(el => el.getAttribute('data-hash') === zuHash(r))) {
-      aktuell?.entfernen();
+    if (!aktuell) {
       aktuell = ziel;
       aktualisieren();
       if (!extern) gehe(r);
@@ -108,6 +116,7 @@ export function init(): void {
     if (!ziehen) laufen(true, !extern);
   }
   function blaettern(richtung: number, ziehen = false) {
+    if (!aktuell || animation) return;
     const liste = folge(aktuell.r);
     const i = liste.findIndex(paar => paar.some(s => zuHash(s) === zuHash(aktuell.r)));
     const r = liste[i + richtung]?.[0];
