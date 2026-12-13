@@ -18,7 +18,7 @@ Text auf `--weiss` #fffaf2 (Felder, Knopfschrift) und `--papier` #f6eedd (Seiten
 `--gold` #c9a227 nur Schmuck, nie Text. Nicht Rot auf Grün. Auf dunklem Grund Weiß explizit setzen.
 
 ## Baukasten in src/styles/basis.css
-Lokal aus @fontsource (OFL, Latin): `--titel` Mountains of Christmas 700 für h1/h2 und `.seite-titel`, `--hand` Caveat 700 nur für Notizen, `--text` Lora 400/700 ab 16px für Fließtext. Raster 4/8/16/24/32px, `--abstand` 1rem, `--radius` .8rem, `--schatten` weicher Versatz nach unten.
+Lokal aus @fontsource (Latin; Caveat und Lora SIL OFL 1.1, Mountains of Christmas Apache-2.0 laut Paket-LICENSE, nicht OFL): `--titel` Mountains of Christmas 700 für h1/h2 und `.seite-titel`, `--hand` Caveat 700 nur für Notizen, `--text` Lora 400/700 ab 16px für Fließtext. Raster 4/8/16/24/32px, `--abstand` 1rem, `--radius` .8rem, `--schatten` weicher Versatz nach unten.
 
 - `<button class="knopf" aria-label="Weiter">Weiter ›</button>` Lebkuchen mit heller Ziernaht, optional zusätzlich `.gruen`. `.chip` mit `aria-pressed="true"` zeigt Haken. Touchhöhe mindestens 44px. Symbole als einfache gerundete Striche, immer Text oder aria-label, Schmuck aria-hidden. Fokus zweifarbig freihalten (7px).
 - `<label class="schalter"><input type="checkbox">Schnee aus</label>`; Text-, Such-, Zahlenfelder, select und textarea nativ mit grünem Rand. Sichtbares Label vorsehen.
