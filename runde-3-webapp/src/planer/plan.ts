@@ -13,7 +13,7 @@ export function einstellung() {
   return { start:/^([01]\d|2[0-3]):[0-5]\d$/.test(p?.start ?? '') ? p.start! : standard,
     oefen:p?.oefen === 2 ? 2 : 1, bleche:p?.bleche === 2 ? 2 : 1 };
 }
-interface Eintrag {
+export interface Eintrag {
   rezeptId:string; art:Schritt['art']|'heizen'; name:string; start:number; ende:number;
   ofen?:number; grad?:number;
 }

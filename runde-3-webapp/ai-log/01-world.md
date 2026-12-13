@@ -175,3 +175,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/013-world-planer-feinschliff.md
 - **Ergebnis:** Besorgtes und Vorräte entfallen samt leeren Abteilungen. Offene Posten erhalten leere Kästchen.
 - **Belege:** src/planer/einkauf.ts
+
+### 026 · 2026-12-14 00:48 CET · Rezept- und Ofenspuren auf einer Minutenachse zeichnen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/013-world-planer-feinschliff.md
+- **Ergebnis:** Schraffuren zeigen Wartezeit, rote Balken die einzelnen Backvorgänge. Feste Titel begleiten das horizontale Scrollen.
+- **Belege:** src/planer

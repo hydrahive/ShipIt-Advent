@@ -1,3 +1,4 @@
+import { gantt } from './gantt';
 import { KEYS, save } from '../core/store';
 import { korb, rezepte } from './korb';
 import { einstellung, plan, uhr } from './plan';
@@ -10,7 +11,7 @@ const zeit = (min:number) => uhr(min) + (min>=1440 ? ` (+${Math.floor(min/1440)}
 export function backplan(el: HTMLElement) {
   const timer = module['../timer/index.ts'] ?? (window as Window & {__R3__?:{timer?:Timer}}).__R3__?.timer;
   const p = einstellung();
-  const ids = korb().map(e => e.rezeptId);
+  const palette = new Map(korb().map(({rezeptId},i) => [rezeptId, farben[i%farben.length]]));
   el.insertAdjacentHTML('beforeend', `<div class="pl-felder">
     <div class="pl-start"><button class="chip" aria-label="15 Minuten früher">−</button>
     <label>Start<input type="time" required value="${p.start}"></label>
@@ -28,11 +29,12 @@ export function backplan(el: HTMLElement) {
     spur.replaceChildren();
     const ende = Math.max(...liste.map(e => e.ende));
     spur.insertAdjacentHTML('beforeend', `<p class="pl-legende">Bis ${zeit(ende)} Uhr · ${liste.length} Schritte${p.bleche === 2 ? ' · Temperaturen laut Rezept, für Umluft anpassen' : ''}</p>`);
+    spur.append(gantt(liste, palette, p.oefen));
     for (const e of liste) {
       const titel = rezepte.get(e.rezeptId)!.titel;
       const min = e.ende-e.start;
       const zeile = document.createElement('article');
-      zeile.style.setProperty('--spur', farben[ids.indexOf(e.rezeptId)%farben.length]);
+      zeile.style.setProperty('--spur', palette.get(e.rezeptId)!);
       zeile.innerHTML = `<time>${zeit(e.start)}<small>${zeit(e.ende)}</small></time>
         <div><b>${titel}</b><span>${e.name} · ${min} min</span>
         ${e.ofen ? `<strong>Ofen ${e.ofen} · ${e.grad} °C</strong>` : ''}</div>`;
