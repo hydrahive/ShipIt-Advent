@@ -43,14 +43,17 @@ try {
       await page.evaluate(h => {location.hash = h;},hash);
       await warten(hash);
     };
-    const cdp = await page.context().newCDPSession(page);
     async function wischen(teil) {
+      const cdp = await page.context().newCDPSession(page);
       const {x,y,width:w,height:h} = await l('.buch-buehne').boundingBox();
       for (let i=0;i<=8;i++) await cdp.send('Input.dispatchTouchEvent',{
         type:i?'touchMove':'touchStart',touchPoints:[{x:x+w-9-w*i/10,y:y+h*.55}]
       });
+      // Finger am Ziel kurz halten: Wischen ohne inertialen Nachlauf vor dem nächsten Tipp.
+      await page.waitForTimeout(150);
       await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
       await warten(ziel(rezept,teil));
+      await cdp.detach();
     }
     await bild('einband');
     await l('.buch-knopf').tap();
