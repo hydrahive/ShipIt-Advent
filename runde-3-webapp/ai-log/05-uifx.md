@@ -134,3 +134,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
 - **Ergebnis:** Erst mit Rezept im Korb erscheinen die Eingabefelder für Start und Ofenwahl.
 - **Belege:** tests/deko.mjs:144–149; Bildreihe *-felder.png.
+
+### 020 · 2026-12-14 01:16 CET · docs(r3): GPU-Matrix und verblindete Werkstattvergleiche belegen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Suche, Zutaten und Einband je 3:0 für die Werkstatt. Timer 2:1, beide Seitenreihenfolgen für die Werkstatt. Suchplaketten per GPU-Vorschau, Einbau durch Lead.
+- **Belege:** Vulkan RTX 5060 Ti, npm run typecheck, npm run build, SHIPIT_PORT=18263 mit-sperre.sh node tests/deko.mjs: Exit 0, fehler:[], 17,73:1. _work/qa/r3-fx-gestalt/test.log; ab-paar.py + analyze_image openai/gpt-5: Suche ABB, Zutaten ABB, Timer ABB, Einband ABB.
