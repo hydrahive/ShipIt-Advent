@@ -21,13 +21,13 @@ export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=
   const post=atmosphaere(renderer);
   const schnee=partikel(fenster,110,0xf5fbff,.028), flocken=fenster.children[fenster.children.length-1];
   const feuer=new T.PointLight(0xff943b,3,5,2);
-  feuer.position.set(0,.425,.287); k.add(feuer);
+  feuer.position.set(0,.399,.348); k.add(feuer);
   feuer.shadow.mapSize.set(384,384); feuer.shadow.camera.near=.04; feuer.shadow.camera.far=1.6;
   feuer.shadow.normalBias=.006; feuer.shadow.bias=-.001;
   feuer.shadow.autoUpdate=false;
   // Reflexion von der hellen Feuerstelle auf Sims und Steinen.
-  const saum=new T.PointLight(0xff9d50,1,2.85,2);
-  saum.position.set(0,.52,.79);k.add(saum);
+  const saum=new T.PointLight(0xff9439,1,2.85,2);
+  saum.position.set(-.04,.47,.77);k.add(saum);
   // R1 lights.ts: bewegter Lichtkegel für wandernde Schatten, statische Würfelkarte.
   const wurf=new T.SpotLight(0xff9f65,1.47,6.2,1.05,.48,2);
   wurf.target.position.set(.35,-.21,2.1);
@@ -38,7 +38,7 @@ export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=
   k.add(wurf,wurf.target);
   let schattenTakt=-1;
   const boden=new T.PointLight(0xff9f4b,1,3.9,2);
-  boden.position.set(.13,.25,.87);k.add(boden);
+  boden.position.set(.08,.30,1.04);k.add(boden);
   const ofenlicht=new T.PointLight(0xff661e,1,2.4,2);
   ofenlicht.position.set(0,.96,.26);o.add(ofenlicht);
   const kerzen=new T.PointLight(0xffbb60,2,2.9);kerzen.position.set(-.19,1.3,.74);baumgruppe.add(kerzen);
@@ -73,14 +73,14 @@ export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=
   function render(t:number,x:number,y:number) {
     const f=1+.09*Math.sin(t*7.1)+.07*Math.sin(t*13.9)+.035*Math.sin(t*22.2);
     feuer.color.setRGB(1,.27+.08*f,.075+.025*f);
-    wurf.intensity=2.65*f;
+    wurf.intensity=1.56*f;
     wurf.position.set(.043*Math.sin(t*7.7),.452+.027*Math.sin(t*13.8),.15);
     const takt=Math.floor(t*(klein?5:8));
     if(takt!==schattenTakt){wurf.shadow.needsUpdate=true; schattenTakt=takt;}
     const g=.84+.26*Math.sin(t*3.1)+.14*Math.sin(t*8.3);
-    saum.intensity=2.55*(.35+.65*f);
-    boden.intensity=1.26*(.80+.20*f);
-    feuer.intensity=2.45*f; reflex.intensity=4.75*(.65+.35*f); ofenlicht.intensity=.38*g;
+    saum.intensity=1.92*(.35+.65*f);
+    boden.intensity=1.07*(.80+.20*f);
+    feuer.intensity=1.82*f; reflex.intensity=5.28*(.65+.35*f); ofenlicht.intensity=.38*g;
     kerzen.intensity=2.65+.23*Math.cos(4.4*t);
     flamme(t,f,klein); glut(t,g,klein); tanne.update(t); brett.update(t,klein);
     flocken.visible=!document.documentElement.hasAttribute('data-schnee-aus');

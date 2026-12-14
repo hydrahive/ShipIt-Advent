@@ -23,7 +23,7 @@ export function kamin(root:T.Group,m:Stoff) {
   const stein=new Cutouts(),holz=new Cutouts(),rnd=seed(938);
   const fuge=masonry(stein,holz,0,0);
   fuge.add(box(1.19,.33,.72),0x6c4a36,0,-.165,.2);
-  fuge.add(box(.77,.71,.06),0x271c19,0,.4,-.131);
+  fuge.add(box(.77,.71,.06),0x160f0c,0,.4,-.131);
   fuge.add(box(1.13,.79,.66),0x6a4834,0,-.585,.19);
   fuge.finish(root).receiveShadow=true;
   const bruchstein=stein.finish(root,m.stein);
@@ -54,7 +54,7 @@ export function kamin(root:T.Group,m:Stoff) {
   girlande.finish(root,new T.MeshStandardMaterial({vertexColors:true,roughness:.98}));
   kerzen.finish(root,new T.MeshBasicMaterial({color:0xffe994,toneMapped:false}));
   const flamme=fireVisual(root);
-  const funken=partikel(root,10,0xffad43,.011);
+  const funken=partikel(root,10,0xffae45,.014);
   const glanz=part(root,new T.PlaneGeometry(1.54,1.31),new T.ShaderMaterial({
     transparent:true,blending:T.AdditiveBlending,depthWrite:false,
     vertexShader:'varying vec2 v;void main(){v=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -62,7 +62,7 @@ export function kamin(root:T.Group,m:Stoff) {
     fragmentShader:`varying vec2 v;uniform float zeit;void main(){
       vec2 p=v+vec2(.024*sin(zeit+v.y*11.),0.);
       float dunst=exp(-16.*dot(p,p))*(1.-smoothstep(.32,.5,length(v)));
-      gl_FragColor=vec4(1.,.34,.065,.16*dunst*(.9+.1*sin(zeit*2.+v.x*19.)));
+      gl_FragColor=vec4(1.,.29,.032,.097*dunst*(.9+.1*sin(zeit*2.+v.x*19.)));
     }`
   }),0,.41,.49);
   return (t:number,f:number,klein:boolean)=>{
