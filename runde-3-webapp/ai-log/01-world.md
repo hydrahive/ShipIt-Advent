@@ -598,3 +598,45 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/036-world-feuer-r1.md
 - **Ergebnis:** Bogen, versenkte Glut, Scharniere, Nieten und ein abstehender Griff geben der Backofentür Tiefe.
 - **Belege:** src/huette/stube/ofen.ts
+
+### 086 · 2026-12-14 05:57 CET · Lesepult aus dem DOM-Buchrechteck auf den Tisch projizieren
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036b-world-pult-desktop.md
+- **Ergebnis:** Fußlinie und Auflagefläche werden aus der Buchbox über Kamerastrahlen berechnet. Kontaktschatten, Tischschatten und --pult-unten ergänzen das Pult.
+- **Belege:** src/huette/stube/pult.ts
+
+### 087 · 2026-12-14 06:02 CET · Auflageleiste unter die Buchknöpfe verlegen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036b-world-pult-desktop.md
+- **Ergebnis:** Auf dem Handy verdeckten Zurück, Teilen und Weiter die Leiste. Die Fußlinie richtet sich jetzt nach dem unteren Rand dieser Knopfzeile.
+- **Belege:** src/huette/stube/pult.ts
+
+### 088 · 2026-12-14 06:04 CET · Pultbretter aufhellen und mit eigenem Kaminreflex beleuchten
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036b-world-pult-desktop.md
+- **Ergebnis:** Auf dem Handy erreichte kaum Feuerlicht die Lesefläche; sie wirkte wie eine schwarze Fläche.
+- **Belege:** src/huette/stube/pult.ts
+
+### 089 · 2026-12-14 06:05 CET · Pult auf schmalen Bildschirmen seitlich und oben sichtbar halten
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036b-world-pult-desktop.md
+- **Ergebnis:** Das Handybuch füllt fast die Breite; ohne Überstand war vom Pult nur ein schwarzer Rand zu sehen.
+- **Belege:** src/huette/stube/pult.ts
+
+### 090 · 2026-12-14 06:07 CET · Pultplatte auf dem Handy hinter dem Buch verbergen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036b-world-pult-desktop.md
+- **Ergebnis:** Im Blindvergleich verdeckte die hohe Platte Baum und Ofen hinter dem Buch. Auf schmalen Schirmen bleiben Leiste und Seitenstreifen.
+- **Belege:** src/huette/stube/pult.ts
+
+### 091 · 2026-12-14 06:09 CET · Pult auf dem Handy auf eine niedrige Leiste verkleinern
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036b-world-pult-desktop.md
+- **Ergebnis:** Zweiter Blindvergleich Handy: Platte und Tischschatten verdunkelten die Szene hinter dem Buch.
+- **Belege:** src/huette/stube/pult.ts
