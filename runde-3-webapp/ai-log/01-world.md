@@ -605,3 +605,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/036b-world-pult-desktop.md
 - **Ergebnis:** Fußlinie und Auflagefläche werden aus der Buchbox über Kamerastrahlen berechnet. Kontaktschatten, Tischschatten und --pult-unten ergänzen das Pult.
 - **Belege:** src/huette/stube/pult.ts
+
+### 087 · 2026-12-14 06:02 CET · Auflageleiste unter die Buchknöpfe verlegen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036b-world-pult-desktop.md
+- **Ergebnis:** Auf dem Handy verdeckten Zurück, Teilen und Weiter die Leiste. Die Fußlinie richtet sich jetzt nach dem unteren Rand dieser Knopfzeile.
+- **Belege:** src/huette/stube/pult.ts

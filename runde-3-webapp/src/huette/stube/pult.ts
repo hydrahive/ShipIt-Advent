@@ -62,7 +62,9 @@ export function pult(welt:T.Scene,m:Stoff,cam:T.PerspectiveCamera) {
     wurzel.visible=tischboden.visible=sichtbar;
     if(!sichtbar||!r) return;
     cam.updateMatrixWorld();
-    const unten=r.bottom+FUSS_PX, rand=r.width*RAND;
+    // Die Knöpfe unter dem Buch hängen an der Leiste; die Fußlinie liegt unter ihnen.
+    const fussBox=document.querySelector<HTMLElement>('.buch-fuss')?.getBoundingClientRect();
+    const unten=Math.min(h-6,Math.max(r.bottom+FUSS_PX,(fussBox?.bottom??0)+9)), rand=r.width*RAND;
     const fuss=new T.Plane(new T.Vector3(0,1,0),-(platte+.004));
     const fl=schnitt(r.left-rand,unten,w,h,fuss), fr=schnitt(r.right+rand,unten,w,h,fuss);
     if(!fl||!fr) { wurzel.visible=tischboden.visible=false; return; }
