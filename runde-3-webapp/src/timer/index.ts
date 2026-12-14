@@ -132,7 +132,7 @@ export function rezeptTimerSeite(rezept: Rezept, el: HTMLElement) {
 function seite(el: HTMLElement) {
   el.innerHTML = `<h2 class="seite-titel zuckerguss">Meine Eieruhren</h2>
     <form class="uhr-form">
-      <input aria-label="Name der Eieruhr" maxlength="60" placeholder="Name, z. B. Blech 2">
+      <input type="text" aria-label="Name der Eieruhr" maxlength="60" placeholder="Name, z. B. Blech 2">
       <input aria-label="Minuten" required type="number" min="1" max="999" value="10"> Minuten
       <button aria-label="Timer starten">▶ Start</button>
     </form>

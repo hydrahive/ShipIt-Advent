@@ -24,7 +24,7 @@
 .uhr-karte[data-status=Fertig] strong::before { content:'Fertig! · ' }
 .uhr-tasten { display:flex; gap:4px; margin-top:.32rem; flex-wrap:wrap }
 .uhr-form { display:grid; grid-template-columns:5rem auto 1fr }
-.uhr-form input { box-sizing:border-box; font:inherit; min-width:0; min-height:44px; width:100%; border:1px solid var(--gruen); background:var(--weiss); color:var(--schwarz); border-radius:.5rem; padding:.3em }
+.uhr-form input { min-width:0; width:100% }
 .uhr-form input:first-child { grid-column:1/-1 }
 .uhr-tasten button, .uhr-form button { min-width:44px; min-height:44px; padding:.35em .55em; border:none; border-radius:.75rem; background:var(--gruen); color:var(--weiss); font:bold .95rem system-ui; cursor:pointer }
 .uhr-tasten .uhr-stopp { background:var(--papier); color:var(--rot-dunkel) }

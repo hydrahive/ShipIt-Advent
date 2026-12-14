@@ -120,3 +120,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
 - **Ergebnis:** Die Backzeiten bleiben unter aktiven Uhren zugänglich. Die Schnellwahl hat sieben kreisrunde 54-Pixel-Touchziele.
 - **Belege:** src/timer/index.ts, timer.css
+
+### 018 · 2026-12-14 01:09 CET · Globale Feldgestaltung für Name und Minuten übernehmen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
+- **Ergebnis:** Nur die Platzierung im Raster bleibt lokal; Farbe, Rand, Schrift und Innenabstand kommen aus basis.css.
+- **Belege:** src/timer/timer.css, src/timer/index.ts
