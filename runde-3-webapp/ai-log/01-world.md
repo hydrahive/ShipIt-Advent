@@ -580,3 +580,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/036-world-feuer-r1.md
 - **Ergebnis:** Bogen, versenkte Glut, Scharniere, Nieten und ein abstehender Griff geben der Backofentür Tiefe.
 - **Belege:** src/huette/stube/ofen.ts
+
+### 082 · 2026-12-14 04:40 CET · Obergrenze der Hütte auf 80 Zeichenaufrufe prüfen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036-world-feuer-r1.md
+- **Ergebnis:** Der Hüttentest prüft das engere Budget aus Auftrag 036 auf allen vier Formaten.
+- **Belege:** tests/huette.mjs

@@ -67,7 +67,7 @@ try {
     }
     const info=await messung();
     assert.equal(info.typ,'3d',JSON.stringify(info));
-    assert(info.calls>0 && info.calls<120,JSON.stringify(info));
+    assert(info.calls>0 && info.calls<=80,JSON.stringify(info));
     geraete.push({name,width,height,stufe,calls:info.calls,dreiecke:info.dreiecke,...fps,gesamt,ohne,rezepte});
     const bild = suffix=>page.screenshot({path:`${pfad}/${name}-${suffix}.png`});
     await bild('Buch');
