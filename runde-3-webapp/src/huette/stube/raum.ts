@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { box,Cutouts,part,seed } from './craft';
 import { bevel,timberUV } from './holz';
-import type { Anker, Punkt, Feld } from '../buehne';
+import type { Anker, Punkt, Feld } from '../rueckfall/buehne';
 
 export function materialien(neu:()=>void) {
   const loader=new T.TextureLoader();

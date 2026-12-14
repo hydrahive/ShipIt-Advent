@@ -366,3 +366,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/030-world-huette-3d.md
 - **Ergebnis:** Die Mitte bleibt für die Seiten frei, die seitlichen Requisiten rücken im Hochformat nach innen.
 - **Belege:** src/huette/stube/tisch.ts
+
+### 053 · 2026-12-14 02:25 CET · Feuer, Ofen, Kerzen und Mond beleuchten die Stube
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** ACES-Tonemapping, Schatten am Kamin und indirektes Licht auf der Backfläche folgen dem Takt der Flammen.
+- **Belege:** src/huette/stube
