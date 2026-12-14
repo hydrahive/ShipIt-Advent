@@ -190,3 +190,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
 - **Ergebnis:** Bestehende und neue Rezeptseiten erhalten die kompakte Anzeige. Die Leiste reserviert den linken Bereich nur einmal.
 - **Belege:** src/timer/ablauf.ts, ablauf.css, index.ts, timer.css
+
+### 028 · 2026-12-14 02:02 CET · Vier normalisierte Lyria-Arrangements für das Kaminzimmer
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
+- **Ergebnis:** Neue Aufnahmen nach gemeinfreien Vorlagen mit Streichern, 112 kbit/s und nach MP3-Kodierung jeweils −18,0 LUFS.
+- **Belege:** ai-log/assets.jsonl, public/audio/klassik-1 bis 4, FFmpeg ebur128 und showspectrumpic
