@@ -213,3 +213,11 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
 - Gesamtlauf 20: deko 1 (`kopf()`: Randkritzel 30 px ragten 2 px in den Text, der jetzt höher beginnt). Lead-Fix `c6b2079`: Kritzel 22 px, `top:2px`. Lehre: Einzeltests mit `preview` nutzen das **alte dist** → vor Einzeltests bauen. **Gesamtlauf 21: 14/14 grün.**
 - Rundgang 6 (GPU, Hütte geladen): Desktop 6/10, „Buch wirkt wie ein schwebendes UI-Overlay … steht zu steil/frontal“, kein Kontaktschatten, untere Lesezeichen abgeschnitten, moderne Reste. Handy 6/10, „Ablauf ist klar“, Knopf blass, Fleck unter Schritt 2, weiße Linie, Streifen.
 - → 037 an engine (ee963eab): Sitz vor der 3D-Hütte, A/B **gegen `c6b2079` mit Hütte**. Läuft parallel zu 029C, 035, 036 (4/5).
+
+## 031 · 2026-12-14 05:02–05:55 CET · Merge 029C und 035, S1-Lücke selbst geschlossen, 036 → 036b
+- **029C** realismus (0bc9a57a): 23 Motive (8 Süßes, 15 Festessen) + Kleinversionen, Mensch-Frage 23× NEIN. Lead-Kontaktbogenprüfung: keine Menschen, kein Text, Serienstil JA. Bemängelt: pinnekjott „grau, trocken“, karpfen-blau „kaum bläulich“, coq-au-vin „Markenprägung“ → Neuerzeugung in Paket D. Merge `e882d40`.
+- **035** fx (93fc851e, „unvollständig“): Deko-Schnee nur im Fensteranker, keine Hauben im Raum, Bildprüfung „Schneit es im Raum? NEIN“ (Desktop/Handy). Offener Rest (S1): „Schnee aus“ ließ die Fensterpartikel der Hütte weiterlaufen (world-Besitz). Merge `d93c203`.
+  - **Lead-Fix `307619a`:** Deko setzt `html[data-schnee-aus]`, `stube/szene.ts` blendet die 110 Flocken aus (`flocken.visible`), `rueckfall/effekte.ts` zeichnet 0 Flocken. GPU-Messung der bewegten Fensterpixel: Desktop 1280 → 150 (Rest = Lichterkette bzw. Feuerschein), Handy 503 → 0. Damit ist **S1 erfüllt**.
+- **036** world (ee5aac1d, „unvollständig“): R1-Flammenzungen, Feuerschatten, Eier 58 mm, Ofentür; 60 FPS, ≤ 68 Calls. A/B **1/2** (Desktop „überstrahlt … flach“), R1↔R3-Kritik: „kachelartig, grellweiß, Punkteraster, kein Rauch“. **Nicht gemergt** → 036b an world (94e6a825), gleicher Branch.
+- **029D** an realismus (3e46c1ef): alle fehlenden IDs (Abgleich gegen 118) und drei Nachbesserungen.
+- **Gesamtlauf 22: 14/14 grün.** Laufend: 036b, 037, 029D (3/5).
