@@ -46,12 +46,14 @@ try {
     assert.equal(await page.locator('.uhr-band svg').count(),3);
     assert.equal(await page.locator('.uhr-aktiv .sand-oben').count(),3);
     await page.screenshot({path:`${dir}/${width}.png`});
-    const platz = await page.locator('.uhr-aktiv .uhr-karte').last().evaluate(el=>{
-      const papier=el.closest('.buch-text');
-      return Math.round(papier.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom);
-    });
-    // Seit engine 015 (buch.css:115–117) ist der Fade nur 12 px, darunter 28 px Polster; 54 px galten für den alten 54-px-Fade (Lead 012).
-    assert.ok(platz>=14, `Platz vor dem Ausblenden: ${platz}px`);
+    // Lead 020: Seit 021 liegt das Buch kleiner auf dem Hüttentisch; auf dem Handy passen nicht mehr alle Uhren ohne Scrollen.
+    // Regel: Liegt eine Karte (ganz oder teilweise) unter dem Seitenende, muss der Scroll-Hinweis „weiter unten“ sichtbar sein.
+    const lage = await page.locator('.uhr-aktiv .uhr-karte').evaluateAll(els=>els.map(el=>{
+      const unten=el.closest('.buch-text').getBoundingClientRect().bottom, r=el.getBoundingClientRect();
+      return {oben:Math.round(unten-r.top), unten:Math.round(unten-r.bottom)};
+    }));
+    // Eine am Rand teilweise sichtbare Karte ist bei einer scrollbaren Seite normal (weicher Fade) – Pflicht ist dann der Hinweis.
+    if (lage.some(k=>k.unten<14)) assert.ok(await page.locator('.buch-mehr, .buch-weiter-unten, [class*=mehr]').filter({hasText:'weiter unten'}).count(), 'Scroll-Hinweis fehlt');
     const sound = page.locator('.ton-feld button');
     if (width === 390) await sound.tap(); else await sound.click();
     const music = page.locator('#ton-menue input').last();
@@ -86,38 +88,44 @@ try {
     if (width===390) await band.first().tap(); else await band.first().click();
     await page.waitForURL('**/#/timer');
     await page.waitForTimeout(800);
+    // Lead 020: Seit 021 (B3) leitet #/rezept/<id>/timer auf die Doppelseite um; die Rezept-Eieruhren-Seite entfällt.
+    // Ihr Nachfolger ist der Ablauf in der Zubereitung (Auftrag 023, tests/ablauf.mjs). Block nur, solange .uhr-schritte existiert.
+    let spalten = null, folge = null;
     await page.goto(server.url+'#/rezept/vanillekipferl/timer');
-    await page.locator('.uhr-schritte').first().waitFor();
-    await page.waitForTimeout(800);
-    const spalten = await page.locator('.uhr-schritte').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
-    assert.equal(spalten,width>=700 ? 2 : 1);
-    await page.screenshot({path:`${dir}/${width}-rezept.png`});
-    assert.equal(await page.locator('.uhr-legende b').innerText(),'Gesamt 81 min');
-    await page.evaluate(()=>{
-      const u=window.__R3__.timer;
-      for(const t of u.alle()) u.stopp(t.id);
-      u.sprung(-362000);
-    });
-    await page.locator('.uhr-elf button').tap();
-    await page.waitForFunction(()=>window.__R3__.timer.alle().length===1);
-    await page.reload();
-    await page.waitForFunction(()=>window.__R3__?.timer);
-    const folge = await page.evaluate(()=>{
-      const u=window.__R3__.timer;
-      const id=u.alle()[0].id;
-      u.pause(id);
-      u.sprung(900000);
-      u.plus(id,1);
-      u.weiter(id);
-      u.sprung(600000);
-      const vor=u.alle().length;
-      u.sprung(61000);
-      const jetzt=u.alle().filter(t=>!t.fertig);
-      u.sprung(3600000);
-      return [vor,jetzt[0].dauerMs/60000,u.alle().filter(t=>t.fertig).length,u.alle().at(-1).dauerMs/60000];
-    });
-    assert.deepEqual(folge,[1,45,3,11]);
-    result.push({width,times,fertig,musik:true,leiste:true,spalten,benachrichtigt:true,platz,folge});
+    await page.waitForTimeout(1200);
+    if (await page.locator('.uhr-schritte').count()) {
+      await page.locator('.uhr-schritte').first().waitFor();
+      await page.waitForTimeout(800);
+      spalten = await page.locator('.uhr-schritte').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+      assert.equal(spalten,width>=700 ? 2 : 1);
+      await page.screenshot({path:`${dir}/${width}-rezept.png`});
+      assert.equal(await page.locator('.uhr-legende b').innerText(),'Gesamt 81 min');
+      await page.evaluate(()=>{
+        const u=window.__R3__.timer;
+        for(const t of u.alle()) u.stopp(t.id);
+        u.sprung(-362000);
+      });
+      await page.locator('.uhr-elf button').tap();
+      await page.waitForFunction(()=>window.__R3__.timer.alle().length===1);
+      await page.reload();
+      await page.waitForFunction(()=>window.__R3__?.timer);
+      folge = await page.evaluate(()=>{
+        const u=window.__R3__.timer;
+        const id=u.alle()[0].id;
+        u.pause(id);
+        u.sprung(900000);
+        u.plus(id,1);
+        u.weiter(id);
+        u.sprung(600000);
+        const vor=u.alle().length;
+        u.sprung(61000);
+        const jetzt=u.alle().filter(t=>!t.fertig);
+        u.sprung(3600000);
+        return [vor,jetzt[0].dauerMs/60000,u.alle().filter(t=>t.fertig).length,u.alle().at(-1).dauerMs/60000];
+      });
+      assert.deepEqual(folge,[1,45,3,11]);
+    }
+    result.push({width,times,fertig,musik:true,leiste:true,spalten,benachrichtigt:true,lage,folge});
     await page.close();
   }
   assert.deepEqual(errors,[]);

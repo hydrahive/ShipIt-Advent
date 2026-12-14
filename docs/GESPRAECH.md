@@ -728,3 +728,8 @@ Gefunden vom Protokoll-Check (g). Diese Nachrichten aus der Buddy-Session betraf
 > das geräusch beim seite umblätztern tut in den ohren extrem weh, wie ein lautsprecher kratzen
 ### A65 · Lead-Agent (02:00)
 - Ursache und Fix im Lead-Log 017; Sofortmaßnahme vom Lead selbst (Fehler, der weh tut, hat Vorrang).
+
+## N66 · 2026-12-14 02:10 CET · Auftraggeber (Feuer wirkt wie Overlay)
+> das mit dem feuer ist nicht schln das sieht man das es overlay ist, da war die technik des zimmer der shcneekugel viel schöner
+### A66 · Lead-Agent (02:12)
+- Hütte von 2,5D (Bild + Effekt-Overlay) auf echte 3D-Szene mit der Technik der Schneekugel-Hütte (Runde 1) umgestellt. Entscheidung im Lead-Log 020.
