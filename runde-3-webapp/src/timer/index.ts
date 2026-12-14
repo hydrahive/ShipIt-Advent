@@ -198,7 +198,7 @@ function chips() {
       if (!a) {
         a = document.createElement('a');
         a.href = '#/timer';
-        a.innerHTML = '<span></span><b></b>';
+        a.innerHTML = sanduhr + '<span></span><b></b>';
         a.querySelector('span')!.textContent = t.name;
         links.set(t.id, a);
         band.append(a);

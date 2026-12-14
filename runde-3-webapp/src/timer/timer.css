@@ -92,3 +92,11 @@
   .uhr-schritte { gap:8px }
   .uhr-elf { font-size:1.28rem; padding:.65rem }
 }
+.uhr-band svg { flex:none; width:24px; height:30px }
+.uhr-band b { font:bold 1rem/1.1 system-ui; font-variant-numeric:tabular-nums }
+@media (max-width:650px) {
+  .uhr-band { scroll-snap-type:x proximity }
+  .uhr-band a { flex:none; flex-direction:column; justify-content:center; gap:0; border-radius:14px; padding:0 3px; scroll-snap-align:start }
+  .uhr-band svg { width:17px; height:20px }
+  .uhr-band b { font-size:14px }
+}
