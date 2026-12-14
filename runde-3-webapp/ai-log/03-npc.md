@@ -211,3 +211,73 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
 - **Ergebnis:** Im Paketbetrieb melden wir fehlende IDs, DATEN_VOLLSTAENDIG=1 erzwingt die vollständige Lieferung.
 - **Belege:** tests/daten.mjs
+
+### 031 · 2026-12-14 02:22 CET · Ernährungsbegriffe und Ausschlüsse als Filter auswerten
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Ohne Zucker bedeutet kein Zusatz, zuckerfrei null ausgewiesener Gesamtzucker. Volltext und Profil verwenden dieselben Ausschlüsse.
+- **Belege:** src/data/filter.ts tests/daten.mjs
+
+### 032 · 2026-12-14 02:23 CET · Sulfitrisiken bei Trockenobst und Essig berücksichtigen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Die Alternative muss ausdrücklich ungeschwefelt sein. Für den Zitronensaft ist frisch gepresste Ware statt Flaschenware vorgegeben.
+- **Belege:** src/data/zutaten/basis.ts tests/daten.mjs
+
+### 033 · 2026-12-14 02:23 CET · Freien Zucker je Portion berechnen und ab drei BE warnen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Der Grenzwert berücksichtigt auch Säfte und zählt Honig und Sirup nicht doppelt. Vertrag: jeStueck.freierZucker und hinweisKH.
+- **Belege:** src/core/types.ts src/data/ableitung.ts src/data/filter.ts tests/daten.mjs
+
+### 034 · 2026-12-14 02:23 CET · Saccharose bei Fruktose berücksichtigen und HFI ausschließen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Zuckerarten und gezuckerte Mischprodukte konservativ kennzeichnen. Der Filter dient nur als grobe Orientierung bei Malabsorption.
+- **Belege:** src/data/zutaten/basis.ts src/data/filter.ts tests/daten.mjs
+
+### 035 · 2026-12-14 02:24 CET · Eier und Päckchen auf halbe Einheiten skalieren
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Bei Teilmengen nennt die Rezeptnotiz die Handhabung des letzten halben Eis. Andere Stückzutaten bleiben ganz.
+- **Belege:** src/data/ableitung.ts tests/daten.mjs
+
+### 036 · 2026-12-14 02:24 CET · Ausschluss-Schlagworte entfernen und Zubereitung präzisieren
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Eiweiß als aus Eiern ausweisen. Beim Lachs früher die Kerntemperatur prüfen, das sichere Durchgaren bleibt maßgebend.
+- **Belege:** src/data/rezepte/plaetzchen.ts src/data/rezepte/plaetzchen-welt.ts src/data/rezepte/getraenke.ts src/data/rezepte/kuchen.ts src/data/rezepte/festessen.ts tests/daten.mjs
+
+### 037 · 2026-12-14 02:24 CET · Histaminorientierung und glutenfreie Produktauswahl ergänzen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Zitrus, Mandeln, Hefe, Pilze und Haselnüsse ergänzen. Bei Brühe und Stärke ausdrücklich glutenfrei gekennzeichnete Produkte wählen.
+- **Belege:** src/data/zutaten/basis.ts src/data/zutaten/welt-1.ts tests/daten.mjs
+
+### 038 · 2026-12-14 02:25 CET · Nährwerte zur Anzeige auf eine Dezimalstelle runden
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Die Oberfläche erhält deutsche Dezimalzahlen als Text. Die Filter vergleichen weiterhin ungerundete Werte.
+- **Belege:** src/data/ableitung.ts src/data/index.ts tests/daten.mjs
+
+### 039 · 2026-12-14 02:25 CET · Textfilter auch bei Tauschtipps berücksichtigen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Alle 18 Ausschlüsse als Ohne- und Frei-Form prüfen. Bei kombinierten Ausschlüssen keine widersprüchlichen Ersatzvorschläge machen. Orangenabrieb vorsorglich einordnen.
+- **Belege:** src/data/zutaten/welt-1.ts src/data/filter.ts tests/daten.mjs
+
+### 040 · 2026-12-14 02:26 CET · Unbekannte Ausschlüsse nicht als positive Zutat suchen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Bei nicht zuordenbaren Ohne-Begriffen keine Treffer liefern. Für Mandeln, Butter und Weizen die umfassendere Allergengruppe anwenden.
+- **Belege:** src/data/filter.ts tests/daten.mjs

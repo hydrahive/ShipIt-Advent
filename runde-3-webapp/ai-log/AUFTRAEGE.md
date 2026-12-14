@@ -24,11 +24,20 @@ Status laut Plattform zum Exportzeitpunkt, unabhängig vom Merge auf `main`. „
 | 016 | 14.12. 01:06:36 | schneekugel-fx | `1795d316` | [016-fx-gestaltung-elf.md](prompts/016-fx-gestaltung-elf.md) | G1, G2, T4, T6 | fertig | `83f07cb` |
 | 017 | 14.12. 01:06:36 | schneekugel-audio | `dbc5c854` | [017-audio-gestaltung-timer.md](prompts/017-audio-gestaltung-timer.md) | Z1, K3, G2, T4 | fertig | `49881bb` |
 | 018 | 14.12. 01:11:25 | schneekugel-endabnahme | `f2e55008` | [018-endabnahme-funktion.md](prompts/018-endabnahme-funktion.md) | R1, R3, R4, R5, P1, P2, Z2, E1, T3, T4 | laufend | — |
-| 019 | 14.12. 01:34:16 | schneekugel-realismus | `fd04d6fa` | [019-realismus-huette-bilder.md](prompts/019-realismus-huette-bilder.md) | H1, H3, G3 | laufend | — |
+| 019 | 14.12. 01:34:16 | schneekugel-realismus | `fd04d6fa` | [019-realismus-huette-bilder.md](prompts/019-realismus-huette-bilder.md) | H1, H3, G3 | fertig | — |
 | 018 (Fortsetzung) | 14.12. 01:35:25 | schneekugel-endabnahme | `d0a81d8d` | [018-endabnahme-funktion.md](prompts/018-endabnahme-funktion.md) | (wie Auftrag) | laufend | — |
-| 020 | 14.12. 01:43:37 | schneekugel-npc | `91b40e7b` | [020-npc-daten-g-fundament.md](prompts/020-npc-daten-g-fundament.md) | W1, W3, R2, T1 | laufend | — |
-| 021 | 14.12. 01:43:37 | schneekugel-engine | `877a9343` | [021-engine-altes-buch.md](prompts/021-engine-altes-buch.md) | B1, B2, B3, H3, K2, T4, T6 | laufend | — |
-| 022 | 14.12. 01:43:37 | schneekugel-world | `f1188234` | [022-world-huette-effekte.md](prompts/022-world-huette-effekte.md) | H1, H2, T2, T4 | laufend | — |
+| 020 | 14.12. 01:43:37 | schneekugel-npc | `91b40e7b` | [020-npc-daten-g-fundament.md](prompts/020-npc-daten-g-fundament.md) | W1, W3, R2, T1 | fertig | `75820f3` |
+| 021 | 14.12. 01:43:37 | schneekugel-engine | `877a9343` | [021-engine-altes-buch.md](prompts/021-engine-altes-buch.md) | B1, B2, B3, H3, K2, T4, T6 | fertig | `06cbe1d` |
+| 022 | 14.12. 01:43:37 | schneekugel-world | `f1188234` | [022-world-huette-effekte.md](prompts/022-world-huette-effekte.md) | H1, H2, T2, T4 | fertig | `e4098f0` |
+| 019 | 14.12. 01:51:09 | schneekugel-realismus | `1c00dc05` | [019-realismus-huette-bilder.md](prompts/019-realismus-huette-bilder.md) | H1, G3 | fertig | — |
+| 023 | 14.12. 01:55:18 | schneekugel-audio | `b9983698` | [023-audio-ablauf-klassik.md](prompts/023-audio-ablauf-klassik.md) | Z4, Z2, Z3, M1, T4 | unvollständig | `b40cb9b` |
+| 018 (Fortsetzung) | 14.12. 01:56:22 | schneekugel-endabnahme | `7fd563eb` | [018-endabnahme-funktion.md](prompts/018-endabnahme-funktion.md) | (wie Auftrag) | fertig | — |
+| 024 | 14.12. 02:01:03 | schneekugel-fx | `823201e7` | [024-fx-licht-schnee-elf.md](prompts/024-fx-licht-schnee-elf.md) | L1, S1, E4, T6, T4 | fertig | `ba21aa0` |
+| 029 | 14.12. 02:07:58 | schneekugel-realismus | `163cb077` | [029-realismus-weltfotos.md](prompts/029-realismus-weltfotos.md) | W2, G3, T2 | laufend | — |
+| 030 | 14.12. 02:20:57 | schneekugel-world | `55f6eab6` | [030-world-huette-3d.md](prompts/030-world-huette-3d.md) | H1, H2, H3, T2, T4 | laufend | — |
+| 031 | 14.12. 02:20:57 | schneekugel-npc | `c9a4c76f` | [031-npc-korrekturen-018.md](prompts/031-npc-korrekturen-018.md) | R2, R3, R5, R7, P1 | laufend | — |
+| 025 | 14.12. 02:43:39 | schneekugel-rezepte | `2145bbb5` | [025-rezepte-kuchen.md](prompts/025-rezepte-kuchen.md) | W1, W3, R1, R7 | laufend | — |
+| 032 | 14.12. 02:44:08 | schneekugel-engine | `c85fa501` | [032-engine-buch-buehne.md](prompts/032-engine-buch-buehne.md) | H3, B2, K2, T4, T6 | laufend | — |
 
 ## Abgelehnte Aufrufe (keine Aufträge)
 

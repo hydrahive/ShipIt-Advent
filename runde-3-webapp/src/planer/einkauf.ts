@@ -78,7 +78,10 @@ export function einkauf(el: HTMLElement) {
     div.dataset.menge = String(p.menge);
     const z = ZUTATEN[p.z];
     const name = p.einheit === 'stk' && p.menge !== 1 ? z.plural ?? z.name : z.name;
-    const menge = p.einheit === 'stk' ? String(p.menge) : format(p.menge, p.einheit);
+    // Lead 023: halbe Eier (031, W3) als Bruch statt „2.5“; Stückzahlen sonst ganz.
+    const menge = p.einheit === 'stk'
+      ? (p.menge % 1 ? `${Math.floor(p.menge) || ''} ${['', '¼', '½', '¾'][Math.round((p.menge % 1) * 4)] ?? ''}`.trim() : String(p.menge))
+      : format(p.menge, p.einheit);
     const info = `<span><span class="pl-name"><b>${menge}</b> ${name}</span><small>${[...p.rezepte].join(', ')}</small></span>`;
     const aktion = da ? 'Wieder einkaufen' : 'Hab ich schon im Vorrat';
     div.innerHTML = `${da ? info : `<label><input type="checkbox">${info}</label>`}

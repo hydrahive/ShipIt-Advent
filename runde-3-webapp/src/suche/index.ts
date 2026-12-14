@@ -2,7 +2,7 @@ import '../styles/suche.css';
 import { on } from '../core/events';
 import { registriere } from '../core/seiten';
 import type { Filter, Route } from '../core/types';
-import { ALLERGEN_NAMEN, UNVERTRAEGLICH_NAMEN, HINWEIS, passt, suche } from '../data/index.ts';
+import { ALLERGEN_NAMEN, UNVERTRAEGLICH_NAMEN, HINWEIS, erkannteFilter, passt, suche } from '../data/index.ts';
 import { element, karte } from './karten';
 import { aktuellerFilter, kategorien, ladeProfil, passtProfil, setze, treffer } from './profil';
 export { aktuellerFilter, passtProfil };
@@ -110,7 +110,27 @@ function render(_route:Route, el:HTMLElement) {
       b.setAttribute('aria-label',`${a.name} entfernen`);
       return b;
     }));
-    hinweis.hidden = !f.diabetes && !f.ohne.length;
+    // Lead 023 (018 K1): Was im Suchtext als Ernährungswunsch erkannt wird („ohne ei“, „vegan“), wirkt als Filter
+    // und wird als Chip gezeigt; ein Tipp übernimmt ihn dauerhaft ins Profil.
+    const erkannt = erkannteFilter(feld.value);
+    const vorschlag: HTMLElement[] = [];
+    const nimm = (name:string, neu:Partial<typeof f>) => {
+      const b = knopf(`🔎 ${name} ✓`, 'chip suchaktiv erkannt', () => setze({...f, ...neu, text: erkannt.text}));
+      b.setAttribute('aria-label', `Aus der Suche erkannt: ${name}. Als Filter übernehmen`);
+      vorschlag.push(b);
+    };
+    if (erkannt.vegan && !f.vegan) nimm('Vegan', {vegan:true});
+    if (erkannt.vegetarisch && !f.vegetarisch) nimm('Vegetarisch', {vegetarisch:true});
+    if (erkannt.diabetes && !f.diabetes) nimm('Diabetes', {diabetes:true});
+    if (erkannt.ohneAlkohol && !f.ohneAlkohol) nimm('Ohne Alkohol', {ohneAlkohol:true});
+    for (const x of erkannt.ohne) if (!f.ohne.includes(x)) nimm(`Ohne ${(ALLERGEN_NAMEN as Record<string,string>)[x] ?? (UNVERTRAEGLICH_NAMEN as Record<string,string>)[x] ?? x}`, {ohne:[...f.ohne, x]});
+    if (erkannt.unbekannterAusschluss) {
+      const t = document.createElement('span'); t.className = 'zettel erkannt-unbekannt';
+      t.textContent = `„ohne ${erkannt.unbekannterAusschluss}“ kann ich noch nicht sicher filtern – bitte die Zutaten prüfen.`;
+      vorschlag.push(t);
+    }
+    aktiv.append(...vorschlag);
+    hinweis.hidden = !f.diabetes && !f.ohne.length && !erkannt.ohne.length && !erkannt.diabetes;
     liste.replaceChildren(...(rezepte.length ? rezepte.map(r=>karte(r,f.diabetes)) : [leer(f,aktive)]));
   }
   aktualisieren();

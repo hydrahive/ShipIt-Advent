@@ -68,7 +68,7 @@ def briefing(a):
     pfad = re.search(r'prompts/((\d{3})-[\w.-]+\.md)', text)
     if pfad:
         return pfad[2], pfad[1]
-    nr = re.search(r'\bAuftrag\s+(\d{3})\b', text)
+    nr = re.search(r'\b(?:Folge)?[Aa]uftrag\s+(\d{3})[a-z]?\b', text)
     if nr:
         treffer = list((REPO / 'runde-3-webapp/ai-log/prompts').glob(nr[1] + '-*.md'))
         if len(treffer) == 1:
@@ -104,7 +104,14 @@ def index(c):
             zeilen.append(f'| {nr} (Fortsetzung) | {zeit} | {ziel} | `{did}` | [{name_anzeige}](prompts/{name_anzeige}) | {ids} | '
                           f'{status.get(did, "laufend")} | {merge} |')
             continue
-        nr, name = briefing(a)
+        try:
+            nr, name = briefing(a)
+        except ValueError:
+            # Lead 022: Folgeaufträge ohne Pfad im Text erben den letzten Auftrag des Agenten, sonst „—“.
+            nr, name = letzte.get(ziel, ('—', '—'))
+            zeilen.append(f'| {nr} (Folge) | {zeit} | {ziel} | `{did}` | {"[" + name + "](prompts/" + name + ")" if name != "—" else "—"} | '
+                          f'{", ".join(a.get("abnahme") or []) or "—"} | {status.get(did, "laufend")} | — |')
+            continue
         letzte[ziel] = (nr, name)
         ids = ', '.join(a.get('abnahme') or []) or '—'
         merge = f'`{merges[nr]}`' if nr in merges else '—'

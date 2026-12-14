@@ -6,7 +6,7 @@ export const REZEPTE: Rezept[] = [
     [z('tee',400,'ml'),z('apfelsaft',400,'ml'),z('orangensaft',200,'ml'),z('zimtstange',1,'stk'),z('anis',1,'stk'),z('nelken',3,'stk')],
     [zeit('Tee mit beiden Säften und den ganzen Gewürzen in einem Topf bis kurz vor den Siedepunkt erhitzen.',6,'Punsch erhitzen','kochen'),
      zeit('Vom Herd nehmen und zugedeckt ziehen lassen. Durch ein feines Sieb abgießen und für Kinder lauwarm abkühlen lassen.',15,'Gewürze ziehen','ruhen')],
-    'Glühwein alkoholfrei, Früchtetee, Apfelpunsch, Weihnachtsmarkt, ohne Zuckerzusatz','Auf Weihnachtsmärkten wird Kinderpunsch als alkoholfreie Alternative zu Glühwein ausgeschenkt. Die Gewürze ziehen hier in Tee und Fruchtsaft.',
+    'Glühwein alkoholfrei, Früchtetee, Apfelpunsch, Weihnachtsmarkt','Auf Weihnachtsmärkten wird Kinderpunsch als alkoholfreie Alternative zu Glühwein ausgeschenkt. Die Gewürze ziehen hier in Tee und Fruchtsaft.',
     'Pack die Gewürze in ein Teesieb, dann muss keiner nach Nelken tauchen!'),
   tasse('heisse-schokolade',{land:'de'},'Heiße Schokolade','Dunkler Trinkkakao mit Zimt',4,1,0,
     [z('milch',800,'ml'),z('schokolade',120),z('kakao',2,'el'),z('zimt',0.5,'tl'),z('vanillezucker',1,'pck'),z('salz',1,'prise')],

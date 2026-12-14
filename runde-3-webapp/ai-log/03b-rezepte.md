@@ -1,3 +1,52 @@
 # KI-Log: Rezepte (Runde 3, zweite Datenrolle schneekugel-rezepte)
 
 Format und Regeln: `ai-log/README.md`.
+
+### 001 · 2026-12-14 02:44 CET · Panettone, Pandoro und Bûche de Noël
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
+- **Ergebnis:** Getrennte Geh- und Kühlzeiten machen die Festkuchen im Ablauf-Timer nutzbar.
+- **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
+
+### 002 · 2026-12-14 02:45 CET · Christmas Pudding, Christmas Cake und Bolo Rei
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
+- **Ergebnis:** Dampfgarung, Alkohol und kandierte Kirschen werden über Schritte und Zutaten erfasst.
+- **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
+
+### 003 · 2026-12-14 02:45 CET · Dreikönigskränze aus Spanien und Mexiko sowie Kerststol
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
+- **Ergebnis:** Getrennte Beläge und Formen unterscheiden die regionalen Festbrote.
+- **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
+
+### 004 · 2026-12-14 02:46 CET · Julekake, Makowiec und Bejgli
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
+- **Ergebnis:** Mohn und Walnuss getrennt modellieren und die zweistufige Bejgli-Glasur erklären.
+- **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
+
+### 005 · 2026-12-14 02:46 CET · Vánočka, Kozunak und Potica
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
+- **Ergebnis:** Flecht- und Wickelschritte erläutern und Kozunak als Ostertradition einordnen.
+- **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
+
+### 006 · 2026-12-14 02:47 CET · Fruitcake, Pan de Pascua und japanische Erdbeertorte
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
+- **Ergebnis:** Kaﬀee und Erdbeeren ergänzen die Zutaten für die Festkuchen aus Amerika und Japan.
+- **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
+
+### 007 · 2026-12-14 02:48 CET · Black Cake, Buccellato und Schoko-Nusskuchen
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
+- **Ergebnis:** Die letzten drei Listenplätze ergänzen Rumfrüchte, Feigen mit Sulfit-Tausch und einen Nusskuchen mit wenig Zuckerzusatz.
+- **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts

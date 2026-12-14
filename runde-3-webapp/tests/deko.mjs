@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { launch, preview } from './tools/browser.mjs';
 
-const qa = '../_work/qa/r3-fx-gestalt';
+const qa = '../_work/qa/r3-fx-licht';
 const muster = `<style>
 #probe {position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,var(--gruen),var(--gruen-dunkel));color:var(--schwarz);overflow:auto}
 #probe article {background:var(--weiss);padding:clamp(16px,4vw,48px);width:min(78vw,580px);box-shadow:0 12px 40px #0006; margin:40px auto 174px}
@@ -39,6 +39,63 @@ try {
       return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL);
     });
     assert.doesNotMatch(gpu,/swiftshader|llvmpipe/i);
+    await page.evaluate(()=>Promise.all([...document.querySelectorAll('.puppe img')].map(img=>img.decode())));
+    const wetter = await page.evaluate(()=>{
+      const d=window.__R3__.deko;
+      const vorher=d.messung();
+      d.zeitraffer(60);
+      return {vorher,nachher:d.messung()};
+    });
+    assert(wetter.nachher.hauben.buch>wetter.vorher.hauben.buch);
+    assert(wetter.nachher.hauben.kabel>0 && wetter.nachher.hauben.buch<=10);
+    assert(wetter.nachher.abtrag>0 && wetter.nachher.boeen>=4);
+    await page.screenshot({path:`${qa}/${name}-60s.png`});
+    if(name==='desktop') {
+      await page.screenshot({path:`${qa}/nah.png`,clip:{x:125,y:0,width:440,height:104}});
+      await page.evaluate(()=>{
+        const d=window.__R3__.deko;
+        for(let i=0;i<180 && Math.abs(d.messung().wind)<80;i++) d.zeitraffer(.1);
+      });
+      assert(Math.abs(await page.evaluate(()=>window.__R3__.deko.messung().wind))>50);
+      for(let i=0;i<10;i++) {
+        await page.mouse.move(i<5?40:1400,i*90);
+        if(i===2) await page.locator('.elf-tipp').click();
+        await page.waitForTimeout(100);
+        await page.screenshot({path:`${qa}/folge-${i}.png`});
+      }
+      await page.locator('.elf-zu').click();
+      // Gleicher Ausgangspunkt für die drei Spruchtests trotz Winkprobe.
+      await page.reload();
+      await page.waitForFunction(()=>window.__R3__?.deko.messung().frames>=10);
+      await page.evaluate(()=>window.__R3__.deko.zeitraffer(60));
+    }
+    const messung=await page.evaluate(()=>{
+      const d=window.__R3__.deko;
+      d.zeitraffer(90,false);
+      return d.messung();
+    });
+    assert(messung.hauben.buch<wetter.nachher.hauben.buch);
+    await page.waitForFunction(()=>window.__R3__.deko.messung().frames>=60);
+    const lauf=await page.evaluate(()=>window.__R3__.deko.messung());
+    assert(lauf.ms<=2,JSON.stringify(lauf));
+    if(name==='desktop') {
+      const fallback=await page.evaluate(()=>{
+        if(document.querySelector('#huette')) return false;
+        const h=document.createElement('div'); h.id='huette';
+        h.style.cssText='position:fixed;inset:0;background:center/cover url(./bilder/huette/quer/szene.webp)';
+        document.body.prepend(h);
+        return true;
+      });
+      await page.waitForTimeout(500);
+      assert(await page.locator('.werkbank').isHidden());
+      const fenster=await page.evaluate(()=>{
+        window.__R3__.deko.zeitraffer(60);
+        return window.__R3__.deko.messung().hauben.fenster;
+      });
+      assert(fenster>0 && fenster<=10);
+      await page.screenshot({path:`${qa}/fenster.png`});
+      if(fallback) await page.locator('#huette').evaluate(el=>el.remove());
+    }
     async function kopf() {
       const fehler = await page.evaluate(()=>{
         const box = s=>document.querySelector(s).getBoundingClientRect();
@@ -135,6 +192,7 @@ try {
     await page.goto(host.url+'?kopf#/timer');
     await page.waitForSelector('.uhr-form');
     await page.evaluate(()=>window.__R3__.planer.inKorb('vanillekipferl'));
+    await page.waitForSelector('.puppe[data-aktion=freude]');
     await druck(page.getByLabel('Timer starten',{exact:true}));
     await page.waitForSelector('.uhr-band a');
     await page.waitForSelector('#leiste-korb');
@@ -191,8 +249,8 @@ try {
     await druck(page.locator('.kette button').first());
     await page.evaluate(()=>location.hash='/inhalt');
     await page.locator('.staub').first().waitFor({state:'attached'});
-    const stats = await page.evaluate(()=>window.__R3__.deko.messung());
-    messungen.push({name,hasTouch,sprueche,kontrast,gpu,fonts,...stats});
+
+    messungen.push({name,hasTouch,sprueche,kontrast,gpu,fonts,frames:lauf.frames,ms:lauf.ms,aufbau:wetter.nachher.hauben.buch,tau:messung.hauben.buch,abtrag:lauf.abtrag,partikel:lauf.anzahl});
     await druck(page.locator('.elf-rad'));
     await page.getByLabel('Schnee aus').check();
     await page.reload();
@@ -215,6 +273,8 @@ try {
     await page.waitForTimeout(200);
     assert.equal(await page.locator('.staub').count(),0);
     assert.equal(await page.evaluate(()=>window.__R3__.deko.messung().frames),vor);
+    assert.equal(await page.evaluate(()=>document.getAnimations().filter(a=>a.effect?.target?.closest('#elf,#deko')).length),0);
+    assert.equal(await page.locator('.elf-kopf').evaluate(el=>getComputedStyle(el).transform),'none');
     await page.focus('.elf-tipp');
     await page.keyboard.press('Shift+Tab');
     assert.equal(await page.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle),'solid');
