@@ -661,3 +661,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/036b-world-feuer-desktop.md
 - **Ergebnis:** Hohe lineare Farbwerte (6,6/3,8/1,34) füllten die ACES-Schulter. Nur die heißesten Stellen erhalten jetzt einen hellen Kern.
 - **Belege:** src/huette/stube/fire.ts
+
+### 092 · 2026-12-14 05:06 CET · Flammenränder glätten und Farbstufen im Lichtsaum auflösen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036b-world-feuer-desktop.md
+- **Ergebnis:** Drei versetzte Rauschoktaven modulieren Breite und Höhe. Begrenztes HDR-Bloom und statisches Dithering halten die Farbverläufe ruhig.
+- **Belege:** src/huette/stube/fire.ts

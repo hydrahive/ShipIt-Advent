@@ -42,7 +42,7 @@ export function atmosphaere(renderer:T.WebGLRenderer) {
     for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++){
       vec3 c=clamp(texture2D(bild,v+texel*vec2(float(i),float(j))*2.).rgb,0.,6.);
       float kraft=dot(c,vec3(.39,.55,.06));
-      summe+=c*smoothstep(.72,1.75,kraft);
+      summe+=min(c,vec3(2.6,1.65,.8))*smoothstep(.85,1.88,kraft);
     }
     gl_FragColor=vec4(summe/9.,1.);
   }`);
@@ -54,11 +54,14 @@ export function atmosphaere(renderer:T.WebGLRenderer) {
       vec2 d=vec2(cos(a),sin(a))*texel;
       hof+=texture2D(bloom,v+7.*d).rgb*.0625+texture2D(bloom,v+16.*d).rgb*.03125;
     }
-    c+=hof*vec3(.245,.17,.105);
+    c+=hof*vec3(.18,.115,.063);
     c*=vec3(1.055,.986,.91)*(1.-.58*dot(v-.5,v-.5));
     gl_FragColor=vec4(c,1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
+    // Erst am Ende im Ausgabefarbraum um eine Quantisierungsstufe streuen.
+    float d=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+    gl_FragColor.rgb+=(d-.5)/255.;
   }`);
   renderer.info.autoReset=false;
   return {

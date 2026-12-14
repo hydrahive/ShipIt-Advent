@@ -9,9 +9,20 @@ export function fireVisual(root:T.Group) {
     vertexShader:`varying vec2 fireUV;
       void main(){fireUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader:`varying vec2 fireUV; uniform float intensity,clock;
-      float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-      float noise(vec2 p){vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
-        return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
+      // Glattes, gedrehtes Rauschen. Keine gemeinsame Achse der drei Oktaven.
+      float hash(vec2 p){
+        vec3 q=fract(p.xyx*vec3(.1031,.11369,.13787));
+        q+=dot(q,q.yzx+19.19);
+        return fract((q.x+q.y)*q.z);
+      }
+      float noise(vec2 p){
+        vec2 i=floor(p),f=fract(p); f=f*f*f*(f*(f*6.-15.)+10.);
+        return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);
+      }
+      float wind(vec2 p){
+        mat2 r=mat2(1.63,1.19,-1.19,1.63);
+        return .57*noise(p)+.29*noise(r*p+3.1)+.14*noise(r*r*p-7.3);
+      }
       // p.y=0 is the ember bed. Every tongue has its own moving tip and taper.
       float tongue(vec2 p,float base,float width,float height,float phase) {
         height *= .91 + .09*sin(clock*7.4+phase) + .065*sin(clock*13.8+phase*2.7);
@@ -20,12 +31,14 @@ export function fireVisual(root:T.Group) {
         float flicker=noise(vec2(rise*7.4+phase,clock*5.4));
         float span=width*(.12+.88*pow(1.-rise,.82))*(.84+.24*flicker);
         float crosswise=abs(p.x-base-bend)/max(span,.002);
-        return (1.-smoothstep(.29,1.19,crosswise))*(1.-smoothstep(.7,1.,rise));
+        return (1.-smoothstep(.16,1.32,crosswise))*(1.-smoothstep(.7,1.,rise));
       }
       void main(){vec2 p=vec2(fireUV.x-.5,fireUV.y);
         // R1-Zungen mit schmaler turbulenter Randzone; das Glutbett bleibt ortsfest.
-        p.x+=p.y*.088*(noise(8.*p-vec2(0.,clock*4.))-.5);
-        p.y+=p.y*.14*(noise(15.*p-vec2(0.,clock*6.))-.5);
+        vec2 flow=p*vec2(4.5,2.7)-vec2(.12*clock,clock*2.35);
+        float swirl=wind(flow);
+        p.x+=(.07+p.y*.23)*(swirl-.5);
+        p.y+=p.y*.31*(wind(flow.yx+3.7)-.5);
         float a=tongue(p,-.257,.137,.66,1.3);
         float b=tongue(p,-.070,.148,.95,3.8);
         float c=tongue(p,.152,.145,.79,5.1);
@@ -34,8 +47,8 @@ export function fireVisual(root:T.Group) {
         float grund=exp(-24.*p.x*p.x-29.*(p.y-.18)*(p.y-.18));
         shape=max(shape,.87*grund);
         float heat=shape*(1.-smoothstep(.06,.84,p.y));
-        float striation=noise(vec2(p.x*24.+p.y*5.,p.y*13.-clock*7.5));
-        heat*=.75+.27*striation;
+        float striation=wind(vec2(p.x*16.+p.y*4.,p.y*6.-clock*4.5));
+        heat*=.59+.47*striation+.12*swirl;
         // Lineare HDR-Werte vor ACES. Nur die heißeste Zone bekommt Blauanteil.
         float rise=smoothstep(.22,.96,p.y);
         vec3 col=mix(vec3(.48,.018,.002),vec3(2.12,.39,.016),smoothstep(.04,.75,shape));
