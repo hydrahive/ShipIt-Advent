@@ -5,6 +5,7 @@ import { kamin,partikel } from './kamin';
 import { ofen } from './ofen';
 import { baum } from './baum';
 import { tisch } from './tisch';
+import { pult } from './pult';
 
 export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=>void) {
   const renderer=new T.WebGLRenderer({canvas,context:gl,alpha:false,antialias:true});
@@ -16,7 +17,7 @@ export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=
   const m=materialien(neu), fenster=raum(welt,m);
   const k=new T.Group(),o=new T.Group(),baumgruppe=new T.Group();
   welt.add(k,o,baumgruppe);
-  const flamme=kamin(k,m), glut=ofen(o,m), tanne=baum(baumgruppe), brett=tisch(welt,m);
+  const flamme=kamin(k,m), glut=ofen(o,m), tanne=baum(baumgruppe), brett=tisch(welt,m), buchpult=pult(welt,m,cam);
   kontakte(welt,k,o,baumgruppe);
   const post=atmosphaere(renderer);
   const schnee=partikel(fenster,110,0xf5fbff,.028), flocken=fenster.children[fenster.children.length-1];
@@ -34,7 +35,7 @@ export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=
   const mond=new T.PointLight(0xa7c9ff,3.8,4.9);mond.position.set(0,.04,.47);fenster.add(mond);
   const reflex=new T.PointLight(0xff9b43,8,5.6);reflex.position.set(-1.36,1.48,1.23);
   welt.add(reflex,new T.HemisphereLight(0xffebce,0xbd7755,.46));
-  let klein=false;
+  let klein=false, breite=1, hoehe=1, pultTakt=0;
   function layout(b:number,h:number) {
     const hoch=b<h;
     klein=b<900 || h<600;
@@ -54,6 +55,7 @@ export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=
     reflex.position.set(hoch?-.84:-1.36,hoch?1.7:1.48,hoch?1.63:1.23);
     brett.layout(hoch);
     welt.updateMatrixWorld();
+    breite=b; hoehe=h; buchpult.refit(b,h);
     return anker(cam,b,h,k,o,baumgruppe,fenster,tanne.punkte);
   }
   function render(t:number,x:number,y:number) {
@@ -66,6 +68,9 @@ export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=
     flocken.visible=!document.documentElement.hasAttribute('data-schnee-aus');
     if(flocken.visible) schnee(t,klein,(i,u)=>[.99*((i*.618+u*.026)%1-.5)+.026*Math.cos(i+u),.56-1.11*((i*.328+u*(.13+.018*(i%6)))%1),.023]);
     cam.position.x=-x*.0026; cam.rotation.y=y*.00029;
+    if(++pultTakt%15===0) buchpult.pruefen(breite,hoehe);
+    cam.updateMatrixWorld();
+    buchpult.folge();
     post.render(welt,cam);
     return f;
   }

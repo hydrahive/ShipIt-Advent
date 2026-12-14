@@ -598,3 +598,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/036-world-feuer-r1.md
 - **Ergebnis:** Bogen, versenkte Glut, Scharniere, Nieten und ein abstehender Griff geben der Backofentür Tiefe.
 - **Belege:** src/huette/stube/ofen.ts
+
+### 086 · 2026-12-14 05:57 CET · Lesepult aus dem DOM-Buchrechteck auf den Tisch projizieren
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036b-world-pult-desktop.md
+- **Ergebnis:** Fußlinie und Auflagefläche werden aus der Buchbox über Kamerastrahlen berechnet. Kontaktschatten, Tischschatten und --pult-unten ergänzen das Pult.
+- **Belege:** src/huette/stube/pult.ts
