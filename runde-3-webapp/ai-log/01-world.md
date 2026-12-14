@@ -559,3 +559,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 > - Licht: rechts warmes, abgestuftes Aufhellen; links überhelle, flächige Flecken und kaum plausible Schatten.
 > - Glut: rechts sichtbares Glutbett mit einzelnen Funken; links keine echte Glut, nur helle Kleckse.
 > - Rauch: keiner sichtbar (bei beiden).
+
+### 079 · 2026-12-14 04:39 CET · Vier R1-Flammen und wandernde Feuerschatten zurückbringen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036-world-feuer-r1.md
+- **Ergebnis:** Normalmischung statt additiver Kreuzflächen, Goldton über Glut erhalten. Mobiler Lichtkegel nach R1 mit 5 bzw. 8 Schattenupdates pro Sekunde.
+- **Belege:** src/huette/stube/fire.ts

@@ -28,6 +28,15 @@ export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=
   // Reflexion von der hellen Feuerstelle auf Sims und Steinen.
   const saum=new T.PointLight(0xff9d50,1,2.85,2);
   saum.position.set(0,.52,.79);k.add(saum);
+  // R1 lights.ts: bewegter Lichtkegel für wandernde Schatten, statische Würfelkarte.
+  const wurf=new T.SpotLight(0xff9f65,1.47,6.2,1.05,.48,2);
+  wurf.target.position.set(.35,-.21,2.1);
+  wurf.shadow.mapSize.set(768,768);
+  wurf.shadow.camera.near=.10; wurf.shadow.camera.far=5.8;
+  wurf.shadow.normalBias=.006; wurf.shadow.bias=-.0006;
+  wurf.shadow.autoUpdate=false;
+  k.add(wurf,wurf.target);
+  let schattenTakt=-1;
   const ofenlicht=new T.PointLight(0xff661e,1,2.4,2);
   ofenlicht.position.set(0,.96,.26);o.add(ofenlicht);
   const kerzen=new T.PointLight(0xffbb60,2,2.9);kerzen.position.set(-.19,1.3,.74);baumgruppe.add(kerzen);
@@ -41,7 +50,10 @@ export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=
     renderer.setPixelRatio(klein?.85:Math.min(1,1600/b));
     renderer.setSize(b,h,false);
     post.layout();
-    renderer.shadowMap.enabled=feuer.castShadow=!klein;
+    renderer.shadowMap.enabled=true;
+    feuer.castShadow=!klein;
+    wurf.castShadow=true;
+    wurf.shadow.needsUpdate=true;
     feuer.shadow.needsUpdate=true;
     kamera(cam,b,h);
     const s=hoch?.66:Math.min(1,b/h/1.53);
@@ -57,10 +69,15 @@ export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=
     return anker(cam,b,h,k,o,baumgruppe,fenster,tanne.punkte);
   }
   function render(t:number,x:number,y:number) {
-    const f=.95+.118*Math.sin(7.7*t)+.07*Math.sin(11.9*t)+.038*Math.cos(t*22);
+    const f=1+.09*Math.sin(t*7.1)+.07*Math.sin(t*13.9)+.035*Math.sin(t*22.2);
+    feuer.color.setRGB(1,.27+.08*f,.075+.025*f);
+    wurf.intensity=2.65*f;
+    wurf.position.set(.043*Math.sin(t*7.7),.452+.027*Math.sin(t*13.8),.15);
+    const takt=Math.floor(t*(klein?5:8));
+    if(takt!==schattenTakt){wurf.shadow.needsUpdate=true; schattenTakt=takt;}
     const g=.84+.26*Math.sin(t*3.1)+.14*Math.sin(t*8.3);
-    saum.intensity=1.5*f;
-    feuer.intensity=2.76*f; reflex.intensity=5.1*f; ofenlicht.intensity=.38*g;
+    saum.intensity=1.95*(.35+.65*f);
+    feuer.intensity=2.15*f; reflex.intensity=4.75*(.65+.35*f); ofenlicht.intensity=.38*g;
     kerzen.intensity=2.65+.23*Math.cos(4.4*t);
     flamme(t,f,klein); glut(t,g,klein); tanne.update(t); brett.update(t,klein);
     schnee(t,klein,(i,u)=>[.99*((i*.618+u*.026)%1-.5)+.026*Math.cos(i+u),.56-1.11*((i*.328+u*(.13+.018*(i%6)))%1),.023]);
@@ -76,7 +93,7 @@ export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=
       }
     });
     for(const material of Object.values(m)) material.map?.dispose();
-    m.holz.normalMap?.dispose(); feuer.shadow.dispose(); post.dispose(); renderer.dispose();
+    m.holz.normalMap?.dispose(); feuer.shadow.dispose(); wurf.shadow.dispose(); post.dispose(); renderer.dispose();
   }
   return {layout,render,dispose,info:renderer.info.render};
 }
