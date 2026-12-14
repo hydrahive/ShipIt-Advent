@@ -244,3 +244,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
 - **Ergebnis:** Die Bühne nutzt das Format aus Auftrag 019 und berücksichtigt Beschnitt und Parallaxerand.
 - **Belege:** src/huette/buehne.ts
+
+### 036 · 2026-12-14 01:46 CET · Flammen und Luftschlieren in einem WebGL-Zug zeichnen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
+- **Ergebnis:** Lokale Rauschfelder und instanzierte Lichtpunkte vermeiden Vollbildshader und zusätzliche Bibliotheken.
+- **Belege:** src/huette/licht.ts
