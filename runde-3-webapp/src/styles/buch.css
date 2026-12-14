@@ -153,3 +153,10 @@
   .buch-praegung {padding-bottom:0; gap:5px}
   .buch-praegung .buch-knopf {min-height:44px}
 }
+.buch-inhalt h3 {display:flex; align-items:center; gap:12px; color:var(--rot-dunkel); margin:.35em 0; font-size:2rem}
+.buch-inhalt h3 img {transform:rotate(-8deg); filter:drop-shadow(1px 3px 1px var(--buch-schatten))}
+.buch-inhalt a img {border-radius:50%; object-fit:cover; flex:none; outline:1px solid var(--gold); outline-offset:1px; margin-left:3px}
+.buch-inhalt a {min-height:48px; gap:8px; hyphens:auto}
+.buch-inhalt a::before {min-width:12px}
+.buch-inhalt a span {font-weight:bold}
+.buch-inhalt .buch-konflikt img {filter:grayscale(1)}

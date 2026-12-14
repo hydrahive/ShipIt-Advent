@@ -4,6 +4,7 @@ import { kategorien, passtProfil } from '../suche/profil';
 import { scrollHinweis } from './scroll';
 import { registriere, renderer, seitenfolge, doppelseiten } from '../core/seiten';
 import { zuHash } from '../core/router';
+import { kapitelbild } from './kapitel';
 import type { Route } from '../core/types';
 
 const namen = { einband: 'Einband', inhalt: 'Inhalt', suche: 'Suche', backkorb: 'Backkorb',
@@ -47,7 +48,12 @@ export function verweise(nav: HTMLElement, inhalt = false) {
       continue;
     }
     const kopf = document.createElement('h3');
-    kopf.textContent = label;
+    const bild = document.createElement('img');
+    bild.alt = '';
+    bild.loading = 'lazy';
+    bild.width = bild.height = 72;
+    bild.src = kapitelbild(rezepte[0].kategorie);
+    kopf.append(bild, label);
     nav.append(kopf);
     for (const r of rezepte) {
       const a = link({ seite: 'rezept', id: r.id, teil: 'zutaten' }, r.titel);
@@ -57,6 +63,12 @@ export function verweise(nav: HTMLElement, inhalt = false) {
         a.setAttribute('aria-label', `${r.titel} – passt nicht zum Profil`);
         a.title = 'Passt nicht zum Profil';
       }
+      const mini = document.createElement('img');
+      mini.loading = 'lazy';
+      mini.alt = '';
+      mini.width = mini.height = 34;
+      mini.src = `./bilder/rezepte/${r.id}-klein.webp`;
+      a.prepend(mini);
     }
   }
   link({ seite: 'backkorb' });
