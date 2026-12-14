@@ -155,3 +155,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
 - **Ergebnis:** Die Lichterkette benötigt 24 px mehr Höhe. Nur bei mindestens drei Uhren rücken Titel und Formular enger zusammen.
 - **Belege:** src/timer/timer.css; GPU-Probe mit fx cc2f9ab und nur dessen oberem Leistenversatz: 59/65/74 px Reserve.
+
+### 023 · 2026-12-14 01:18 CET · Vier verblindete Bildpaare und Offline-Test
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT; Bildprüfung openai/gpt-5
+- **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md; Welche Seite wirkt mehr wie eine liebevoll gestaltete Kochbuch-Seite und warum? Bitte A oder B und einen kurzen Satz.
+- **Ergebnis:** Vier von vier für die neue Seite: B/A/A/B bei Handy leer, Handy voll, Handy Rezept, Desktop Rezept. Jeweils die per Bildhash gesetzte Position ab-3.png vor der Auswertung des Schlüssels beurteilt.
+- **Belege:** GPU _work/qa/r3-audio-gestalt/final; tests/timer.mjs und tests/pwa.mjs Exit 0; Touch 390/820/1440, Rezeptfoto 1024 px offline.
