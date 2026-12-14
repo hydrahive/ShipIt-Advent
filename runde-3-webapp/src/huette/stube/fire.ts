@@ -80,22 +80,29 @@ export function fireVisual(root:T.Group) {
     stuecke.finish(root,material).name=`glut-${gruppe}`;
     return material;
   });
-  const ash = new T.MeshBasicMaterial({color:0x9b8978,side:T.DoubleSide,transparent:true,opacity:0,depthWrite:false,forceSinglePass:true});
-  const smoke = part(root,new T.PlaneGeometry(.31,.43),ash,firePose.x,.55,firePose.z+.263);
-  const smokeClock={value:0};
-  ash.onBeforeCompile=shader=>{
-    shader.uniforms.smokeAge=smokeClock;
-    shader.vertexShader='varying vec2 smokeUv;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nsmokeUv=uv;');
-    shader.fragmentShader='varying vec2 smokeUv; uniform float smokeAge;\n'+shader.fragmentShader.replace('#include <alphamap_fragment>',`#include <alphamap_fragment>
-      float plume = smokeUv.x-.5-.21*sin(smokeUv.y*7.5-smokeAge*2.7);
-      diffuseColor.a *= (.62+.31*sin(smokeUv.y*16.-smokeAge*4.))*exp(-plume*plume*19.)*smoothstep(.0,.18,smokeUv.y)*(1.-smoothstep(.45,1.,smokeUv.y));`);
-  };
+  // Zwei räumlich versetzte, gegenläufige Schwaden im Abzug. Ihre Ränder
+  // laufen vollständig aus, bevor sie auf den Sturz treffen.
+  for(const [x,z,phase] of [[-.075,.32,0],[.085,.246,3.8]]) {
+    const rauch=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{clock,phase:{value:phase}},
+      vertexShader:`varying vec2 v; void main(){v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+      fragmentShader:`varying vec2 v;uniform float clock,phase;
+        void main(){
+          float t=clock*1.35+phase;
+          float x=v.x-.5-.15*sin(v.y*6.-t)-.052*cos(v.y*12.-1.4*t);
+          float f=exp(-x*x*mix(74.,16.,v.y));
+          f*=smoothstep(.0,.21,v.y)*(1.-smoothstep(.60,1.,v.y));
+          f*=smoothstep(0.,.16,min(v.x,1.-v.x));
+          gl_FragColor=vec4(.051,.035,.026,.29*f*(.76+.24*sin(v.y*14.-t*1.6)));
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }`});
+    const schwade=part(root,new T.PlaneGeometry(.31,.345),rauch,x,.536,z);
+    schwade.renderOrder=2;
+  }
   return (f:number,t:number)=>{
-    clock.value=t;intensity.value=f;flames.visible=f>.017;
+    clock.value=t; intensity.value=f;
     flames.scale.y=.94+.09*Math.sin(t*5.7);
     kohlen[0].color.setScalar(f*(1.31+.52*Math.sin(2.4*t)));
     kohlen[1].color.setScalar(f*(1.12+.6*Math.cos(1.81*t+.7)));
-    smoke.visible=true;
-    ash.opacity=.43+.065*Math.sin(t*2); smokeClock.value=t;
   };
 }

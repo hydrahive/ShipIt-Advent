@@ -682,3 +682,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/036b-world-feuer-desktop.md
 - **Ergebnis:** Den Abstand der Lichtquelle zur rückwärtigen Wand vergrößern. Weniger Licht im Brennraum und mehr Reflex an der Tischkante.
 - **Belege:** src/huette/stube/szene.ts
+
+### 095 · 2026-12-14 05:07 CET · Zwei feine Rauchschwaden in den Abzug leiten
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036b-world-feuer-desktop.md
+- **Ergebnis:** Weiche Ränder und unabhängige Phasen ersetzen die einzelne breite Rauchfläche.
+- **Belege:** src/huette/stube/fire.ts
