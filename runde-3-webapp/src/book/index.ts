@@ -218,6 +218,21 @@ export function init(): void {
     zug = undefined;
   };
   feld.onpointercancel = () => { if (zug?.richtung && animation) laufen(false); zug = undefined; };
+  // 039: Das Pult (huette/stube/pult.ts) legt seine Fußlinie 34 px unter die Buchunterkante. Der Seitenblock des Buchs
+  // wird bis kurz vor die Leiste verlängert, damit das Buch auf ihr steht. Nur ein CSS-Maß, die Buchlage bleibt
+  // unverändert (sonst folgte das Pult dem Buch in einer Endlosschleife).
+  let blockMass = '';
+  function blockMessen() {
+    const unten = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pult-unten'));
+    const kante = feld.getBoundingClientRect().bottom;
+    const portrait = innerWidth < 960 && innerHeight > innerWidth;
+    const px = Number.isFinite(unten) && portrait && !buch.classList.contains('nah') && !buch.classList.contains('geschlossen')
+      ? Math.round(Math.min(48, Math.max(0, unten - 15 - kante))) : 0;
+    const wert = `${px}px`;
+    if (wert !== blockMass) { blockMass = wert; buch.style.setProperty('--buch-block', wert); }
+  }
+  setInterval(blockMessen, 400);
+  addEventListener('resize', blockMessen);
   const w = window as Window & { __R3__?: Record<string, unknown> };
   (w.__R3__ ??= {}).buch = { blaettern, zustand: () => ({ route: aktuell.r, doppelt: breit.matches, aktiv: !!animation, anteil }),
     anhalten(p: number) { if (animation) { cancelAnimationFrame(frame); animation.zeige(anteil = p); } },

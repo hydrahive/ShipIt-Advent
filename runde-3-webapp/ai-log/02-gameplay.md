@@ -99,3 +99,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Kochbuch und Rezeptseiten (en
 - **Prompt/Auftrag:** prompts/037-engine-buch-sitz.md; Wo liegt das Buch glaubwürdiger auf dem Tisch und wirkt die Bedienung stimmiger?
 - **Ergebnis:** A/B 0/2: Desktop Schlüssel nachher=A, Modell B; Handy Schlüssel nachher=B, Modell A. Einzelprüfung JA/NEIN scheiterte an OpenRouter 402 und liegt nicht vor. Suiten rezept --gpu, deko, suche, buch grün; Randabstand 13/18 px; Schrift min 15,63 px, Kontrast 8,11:1.
 - **Belege:** _work/qa/r3-engine-sitz/{vorher,nachher,ab}, rezept.log, deko.log, suche.log, buch.log
+
+### 015 · 2026-12-14 06:36 CET · Buch auf der Pultleiste – Ausgangsmessung
+- **Agent/Rolle:** schneekugel-engine / Kochbuch
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/039-engine-handy-pult.md
+- **Ergebnis:** main auf GPU nach 5,8 s: Handy Buchunterkante 733,8 px, Bänder bis 795,3, --pult-unten 810,0. Pult.ts setzt unten=max(Buchunterkante+34, Bänderunterkante+9), das Pult folgt also dem Buch. Desktop 824,4 zu 890,0, Tablet 1049,8 zu 1126,4.
+- **Belege:** _work/qa/r3-engine-pult/main.log
