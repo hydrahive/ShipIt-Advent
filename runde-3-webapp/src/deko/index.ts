@@ -1,3 +1,4 @@
+import { lichter } from './licht';
 import { werkbank } from "./werkbank";
 import { plakette, symbol } from "./symbole";
 export { plakette, symbol };
@@ -183,17 +184,7 @@ export function init(): void {
     i = 0;
   });
 
-  const kette = deko.querySelector('.kette')!;
-  for (let j=0; j<20; j++) {
-    const licht = document.createElement('button');
-    licht.setAttribute('aria-label', `Licht ${j+1} aufblitzen lassen`);
-    licht.style.setProperty('--hang', `${3+10*Math.abs(Math.sin(j*Math.PI/5))}px`);
-    licht.style.animationDelay = `${-j*.73}s`;
-    licht.onclick = () => {
-      if (!ruhe) licht.animate([{filter:'brightness(3)',scale:1.6},{filter:'none',scale:1}], {duration:600});
-    };
-    kette.append(licht);
-  }
+  lichter(deko.querySelector<HTMLElement>('.kette')!);
   on('route', ({von,nach}) => {
     if (!von || von === nach || ruhe || document.hidden) return;
     for (let j=0; j<18; j++) {

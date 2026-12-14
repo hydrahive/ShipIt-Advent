@@ -141,3 +141,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Stil, Deko und Elf (fx, 003/0
 - **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
 - **Ergebnis:** Suche, Zutaten und Einband je 3:0 für die Werkstatt. Timer 2:1, beide Seitenreihenfolgen für die Werkstatt. Suchplaketten per GPU-Vorschau, Einbau durch Lead.
 - **Belege:** Vulkan RTX 5060 Ti, npm run typecheck, npm run build, SHIPIT_PORT=18263 mit-sperre.sh node tests/deko.mjs: Exit 0, fehler:[], 17,73:1. _work/qa/r3-fx-gestalt/test.log; ab-paar.py + analyze_image openai/gpt-5: Suche ABB, Zutaten ABB, Timer ABB, Einband ABB.
+
+### 021 · 2026-12-14 02:06 CET · feat(r3): Pendelnde Glaslichter mit Messing und Lichtschein
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
+- **Ergebnis:** Glühdraht, Reflexe, Lichthöfe und ein durchhängender Draht ersetzen die flachen Punkte. Bei vorhandener Hütte entfällt der Filz.
+- **Belege:** Vorher auf 83f07cb, Vulkan _work/qa/r3-fx-licht/vor-*.png; src/deko/licht.ts.
