@@ -25,7 +25,7 @@ async function lesbarkeit(page) {
     let min = Infinity;
     // Lead 021: .rz-start (kleiner Einzel-Timer-Knopf, Wunsch N64 „alle etwas kleiner“) ist Knopfbeschriftung, kein Fließtext –
     // eigene Grenze ≥ 13 px effektiv (siehe knopfMin), Fließtext bleibt ≥ 15 px.
-    for (const el of document.querySelectorAll('.buch-papier :is(.rz-mengen p,.rz-mengen strong,.rz-schritt,.rz-land,.rz-untertitel,.rz-regler output,.rz-korb,.plakette,.rz-hinweis,.rz-werte p,.rz-notiz p),.buch-papier>a,.buch-papier>small')) {
+    for (const el of document.querySelectorAll('.buch-papier :is(.ablauf-start,.rz-mengen p,.rz-mengen strong,.rz-schritt,.rz-land,.rz-untertitel,.rz-regler output,.rz-korb,.plakette,.rz-hinweis,.rz-werte p,.rz-notiz p),.buch-papier>a,.buch-papier>small')) {
       const css = getComputedStyle(el);
       if (!el.getClientRects().length) continue;
       min = Math.min(min,parseFloat(css.fontSize)*faktor);
@@ -179,6 +179,11 @@ try {
     // „Ablauf starten“ (tests/ablauf.mjs prüft den Ablauf vollständig). Hier: genau ein Startknopf, Zeitangaben als Text.
     assert.equal(await l('.rz-ablauf .ablauf-start').count(),1);
     assert.equal(await l('.rz-start:visible').count(),0);
+    const stempel = await l('.ablauf-start').evaluate(e=>{
+      const css = getComputedStyle(e);
+      return [css.backgroundColor,css.color];
+    });
+    assert.deepEqual(stempel,['rgb(122, 12, 31)','rgb(255, 250, 242)']);
     await bild('abgehakt');
     await l('.rz-ablauf .ablauf-start').first().tap();
     await l('.ablauf-aktiv').first().waitFor();
