@@ -343,3 +343,6 @@ body:has(#huette) #app .buch.nah {--hoehe:calc(100% - 188px); width:min(94vw,735
   .buch:not(.geschlossen) .buch-buehne::before {inset:96% 1px -17px; background:linear-gradient(90deg,var(--buch-schatten),transparent 6% 40%,var(--buch-schatten) 48%,var(--tinte) 50%,var(--buch-schatten) 52%,transparent 60% 94%,var(--buch-schatten)),repeating-linear-gradient(178.9deg,var(--papier) 0 2px,var(--ocker) 2px 3px,var(--papier) 3px 5px,var(--buch-schatten) 5px 6px)}
   .buch:not(.nah) .buch-papier::after {background:linear-gradient(90deg,var(--tinte),var(--buch-schatten) 2%,transparent 8%,var(--buch-licht) 17%,transparent 48%,transparent 91%,var(--buch-schatten) 105%)}
 }
+
+/* Lead 029: Seit 033 beginnt der Text höher – Randkritzel kleiner und höher, damit sie nie auf Text liegen. */
+.buch .buch-papier > :is(.rand-0,.rand-1) {top:2px; width:22px; height:22px}
