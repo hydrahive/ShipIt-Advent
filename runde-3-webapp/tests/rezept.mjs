@@ -22,6 +22,7 @@ async function lesbarkeit(page) {
       min = Math.min(min,parseFloat(css.fontSize)*faktor);
       const papier = el.closest('.buch-text') ?? el.closest('.buch-papier');
       const rand = papier.getBoundingClientRect();
+      const verdeckt = papier.classList.contains('buch-fade') ? parseFloat(getComputedStyle(papier).getPropertyValue('--buch-rest')) + 12 : 0;
       farbe.fillStyle = css.color;
       farbe.fillRect(0,0,1,1);
       const rgb = [...farbe.getImageData(0,0,1,1).data];
@@ -29,14 +30,15 @@ async function lesbarkeit(page) {
         if (kind.nodeType !== Node.TEXT_NODE || !kind.textContent.trim()) continue;
         const range = document.createRange(); range.selectNodeContents(kind);
         for (const r of range.getClientRects()) {
-          if (r.top < rand.top || r.bottom > rand.bottom - (papier.classList.contains('buch-fade') ? 28 : 0)) continue;
+          if (r.top < rand.top || r.bottom > rand.bottom - verdeckt) continue;
           zeilen.push({rgb, x:r.left, y:r.top+r.height/2, w:r.width});
         }
       }
     }
     return {min,winkel,zeilen};
   });
-  const style = await page.addStyleTag({content:'.buch-papier,.buch-papier * {-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration:none!important}'});
+  // Keine einzelne Schneeflocke oder Staubpartikel als Papierfarbe messen.
+  const style = await page.addStyleTag({content:'#deko {visibility:hidden} .buch-papier,.buch-papier * {-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration:none!important}'});
   const bild = await page.screenshot();
   await style.evaluate(el=>el.remove());
   const kontrast = await page.evaluate(async ({zeilen,png}) => {
