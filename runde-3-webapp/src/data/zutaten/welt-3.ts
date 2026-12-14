@@ -25,3 +25,12 @@ b('nougatoblate','Esspapier aus Kartoffelstärke, glutenfrei',85,0,340);
 m('pasteurisiertes-eiweiss','Eiweiß, pasteurisiert und aufschlagbar',1,1,48,{tierisch:'vegetarisch',allergene:['ei']});
 fach(ZUTATEN,'nuesse-trockenobst')('pistazien','Pistazienkerne, ungesalzen',17,8,560,{allergene:['nuesse']});
 b('rosenwasser','Rosenwasser für Speisen, alkoholfrei',0,0,0,{gramm:{tl:5}});
+v('weizenkoerner','Weizen, geschälte ganze Körner',63,2,330,{allergene:['gluten'],
+  tausch:[{gegen:'milchreis',loest:['gluten'],hinweis:'Für eine Reisvariante Rundkornreis ohne Einweichen nach Packungsangabe in Wasser garen.'}]});
+b('mohnsaat','Blaumohn, ganze Samen zum Backen',5,3,525);
+m('kondensmilch','Gezuckerte Kondensmilch',55,55,322,{...milch,zusatz:44,unvertraeglich:['laktose','fruktose']});
+m('dosenmilch','Kondensmilch, ungezuckert, 7,5 % Fett',10,10,135,milch);
+b('schokostreusel','Dunkle Schokostreusel mit Sojalecithin, vegan, glutenfrei',67,61,470,{
+  allergene:['soja'],zusatz:61,unvertraeglich:['fruktose','histamin'],
+  tausch:[{gegen:'kokos',loest:['soja'],hinweis:'Die Kugeln statt in Streuseln in reinen Kokosraspeln wälzen.'}],
+});

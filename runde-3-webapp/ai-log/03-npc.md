@@ -295,3 +295,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/026-npc-suesses.md
 - **Ergebnis:** Stückausbeute und Nährwertportion stimmen überein. Beide Nougats verwenden ausdrücklich glutenfreies Esspapier und pasteurisiertes Eiweiß.
 - **Belege:** src/data/rezepte/suesses-welt.ts src/data/zutaten/welt-3.ts
+
+### 043 · 2026-12-14 03:13 CET · Desserts 10–13: Kutia, Milchreis, Flan und Brigadeiros
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/026-npc-suesses.md
+- **Ergebnis:** Kutia mit Honig bleibt vegetarisch, nicht vegan. Kondensmilchsorten unterscheiden und zugesetzten Zucker getrennt von Laktose berechnen.
+- **Belege:** src/data/rezepte/suesses-welt.ts src/data/zutaten/welt-3.ts
