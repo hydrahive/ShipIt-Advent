@@ -87,10 +87,12 @@ try {
     const marker = await page.locator('#buch-reiter a').evaluateAll(as=>as.map(a=>a.getBoundingClientRect().height));
     assert.ok(marker.length >= 8 && Math.min(...marker)>=44);
     if (width < 900) await page.locator('.buch-menue').tap();
+    // Die breiteste Stelle liegt vorn, gewischt wird am schmaleren mittleren Querschnitt.
     const cdp = await page.context().newCDPSession(page);
     async function zug(anteil, maus = false) {
       const {x,y,width:w,height:h} = await page.locator('.buch-buehne').boundingBox();
-      const rechts = x+w-9, mitte = y+h*.52;
+      const lokal = await page.locator('.buch-buehne').evaluate(el=>el.clientWidth);
+      const rechts = x+(w+lokal)/2-12, mitte = y+h*.5;
       if (maus) {
         await page.mouse.move(rechts,mitte);
         await page.mouse.down();
