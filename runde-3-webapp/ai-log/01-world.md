@@ -543,3 +543,19 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Desktop**, Schlüssel 5/Desktop/schluessel.json, ab-3, Seed 3954139399: „A – Die Flammen wirken unregelmäßiger und heller, und ihr warmes Glühen färbt Steine, Tisch und Umgebung. In B sind die Flammen flacher und die Beleuchtung wirkt gleichmäßiger und weniger wie echtes Feuer.“
 - **Handy**, Schlüssel 5/Handy/schluessel.json, ab-3, Seed 2036011210: „A – Die warme, diffuse Lichtstimmung und der stärkere Feuerschein auf Wänden und Buch wirken natürlicher. In B ist das Licht flacher und kühler, wodurch das Feuer weniger „lebendig“ wirkt.“
 - **Einschränkung:** Mit Buch unterscheidet sich auch die Dekoration seit dem Main-Merge. Im vergrößerten Ausschnitt bleiben regelmäßige Formen an Rinde, Steinen und Nadeln sichtbar. Kachel-Maxima (32 px): Desktop Buch 169,0, Kamin 176,2, Handy Buch 67,1, Kamin 88,6 von 255.
+
+### 078 · 2026-12-14 04:38 CET · 036: Kaminvergleich vor dem Umbau
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036-world-feuer-r1.md
+- **Ergebnis:** R1 eigener GPU-Nahblick über debug und R3 Stand 38dcc09 (nur Briefings seit 215857a). Vier R1-Zungen und Licht übernehmen, Goldton und Glut erhalten.
+- **Belege:** _work/qa/r3-world-feuer/R1-R3-Vorher.png
+- **Bildkritik vor dem Umbau (openai/gpt-5), wörtlich:**
+
+> Nicht zutreffend: Das rechte Feuer wirkt glaubwürdiger.
+>
+> - Form: rechts unregelmäßige, fransige Flammenzungen; links glatte, vereinfachte Silhouetten.
+> - Farbe: rechts gelb‑orange mit Helligkeitsverlauf und dunkleren Rändern; links fast weißlich, wenig Variation.
+> - Licht: rechts warmes, abgestuftes Aufhellen; links überhelle, flächige Flecken und kaum plausible Schatten.
+> - Glut: rechts sichtbares Glutbett mit einzelnen Funken; links keine echte Glut, nur helle Kleckse.
+> - Rauch: keiner sichtbar (bei beiden).
