@@ -104,3 +104,13 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
 - 020 (91b40e7b, `bb83c5a`): `zutaten/{basis,welt-1..3,hilfe,index}.ts`, `rezepte/<sparte>-welt.ts` (leer vorbereitet), `laender.ts` (35 Länder, 6 Kontinente), Herkunft und Alkohol Pflicht (types.ts, `?` entfernt wie erlaubt), Filter land/kontinent/ohneAlkohol, 12 neue Plätzchen. `test:daten`: 39 Rezepte, 106 Zutaten, Plätzchen 28, 16 Länder, 79 fehlend (Warnung).
 - Besitz ✓. Merge ok. Gesamtlauf 9: 10/10 grün.
 - Restliche 79 Rezepte: Kuchen 21, Süßes 21, Festessen 19, Getränke 18. Pakete je ≤ 11 Rezepte (R-Zuschnitt), auf zwei Daten-Spezialisten verteilt. Zweiter Daten-Spezialist neu angelegt (npc ist ausgelastet, `recherche` darf keine Dateien im Repo besitzen bzw. hat kein file_patch).
+
+## 016 · 2026-12-14 01:56–02:25 CET · 018 zweimal pausiert, Teil B aus Artefakten ausgewertet
+- 018-Fortsetzung (d0a81d8d) erneut nach 1200 s pausiert, ohne schriftlichen Bericht. Nach der Lehre „Artefakte zuerst prüfen“: `_work/qa/r3-endabnahme/b.log`, `b2.log` (GPU, Handy/Tablet/Desktop) selbst gelesen:
+  - Suche: „platzchen“ 16, „zimt“ 6, „lebkuhen“ 4 (inkl. elisenlebkuchen), „ohne ei“ 16, vegan+ohne Gluten 4, Diabetes+ohne Nüsse 10, ohne Milch+Ei+Nüsse 5; `falsch: []` überall; Chips entfernen, Profil nach Neuladen ✓.
+  - Rezept ×2 → Backkorb → Zimtsterne → Einkauf: Mandeln 500 g (2×100 + 300 ✓), Butter 360 g (2×180 ✓), Mehl 500 g (2×250 ✓); Vorrat/Abhaken nach Neuladen ✓; Teilen „Liste kopiert!“, Druck ✓.
+  - Backplan 14:00, 1 Ofen: `ofenDoppelt: []`, `handDoppelt: []`, Kühlen vor Backen je Rezept ✓.
+  - Timer: Restzeit nach Neuladen 598455 vs. Soll 598453 ms ✓, Leiste rot, Vibration, Benachrichtigung, Wake Lock ✓; **Glocke vom Audio-Haken nicht erfasst** (offen).
+  - Konami: „Ho ho ho!“, `hohoho.mp3` gespielt, 6 Helfer, Stand nach Neuladen ✓. Konsolenfehler: 0 auf allen Geräten.
+  - Desktop/Tablet `rezept_korb`, `einkauf` mit Timeout im ersten Skript: im zweiten Lauf (b2) desktop vollständig ✓ – Selektorfrage des Prüfskripts, kein App-Fehler.
+- Letzte Fortsetzung (7fd563eb) nur noch für den **schriftlichen Teil A** (Inhalte) ohne weitere Prüfungen.
