@@ -251,3 +251,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
 - **Ergebnis:** Lokale Rauschfelder und instanzierte Lichtpunkte vermeiden Vollbildshader und zusätzliche Bibliotheken.
 - **Belege:** src/huette/licht.ts
+
+### 037 · 2026-12-14 01:46 CET · Kamin, Ofen, Baum und schwebenden Mehlstaub beleben
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
+- **Ergebnis:** Ein gemeinsamer Lichttakt verbindet die Feuerstelle mit Wand und Tisch. Kleine Displays erhalten weniger Partikel.
+- **Belege:** src/huette/effekte.ts
