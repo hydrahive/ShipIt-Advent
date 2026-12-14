@@ -211,3 +211,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
 - **Ergebnis:** Schrittnummer und Zeit erhalten eine eigene Spalte; der Sand folgt der verbliebenen Zeit.
 - **Belege:** src/timer/ablauf.ts, ablauf.css
+
+### 031 · 2026-12-14 02:11 CET · Freie Eieruhren ins kürzere Buchformat einpassen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
+- **Ergebnis:** Ab der dritten Uhr rückt die Eingabe in eine Zeile, damit das Ende der dritten Karte sichtbar bleibt.
+- **Belege:** src/timer/timer.css; Integrationsprobe mit 021

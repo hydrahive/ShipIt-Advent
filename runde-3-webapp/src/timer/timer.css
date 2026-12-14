@@ -118,3 +118,6 @@
 @media (max-width:1049px), (max-height:719px) {
   #leiste { margin-left:max(162px,calc(50vw - 176px)); }
 }
+/* Im schmaleren Satzspiegel des alten Buchs die dritte Uhr freihalten. */
+.uhr-form:has(~ .uhr-aktiv > :nth-child(3)) { grid-template-columns:minmax(0,1fr) 4rem auto auto; font-size:15px; gap:4px }
+.uhr-form:has(~ .uhr-aktiv > :nth-child(3)) input:first-child { grid-column:auto }
