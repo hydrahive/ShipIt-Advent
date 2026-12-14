@@ -141,3 +141,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/014-npc-doku-werkzeuge.md
 - **Ergebnis:** Nur aktive Dateipfade zählen. Das NPC-Log trägt nach den ersten Einträgen keinen Leerstandshinweis mehr.
 - **Belege:** scripts/r3-zahlen.sh
+
+### 021 · 2026-12-14 01:01 CET · Credits für aktive Assets, Schriften und Quellen erzeugen
+- **Agent/Rolle:** schneekugel-npc / KI-Nachweis
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/014-npc-doku-werkzeuge.md
+- **Ergebnis:** R3 behält den redaktionellen Abschnitt und zeigt pro Datei die aktuelle Prüfsumme. Vergleichsläufe für R1 und R2 sind bytegleich.
+- **Belege:** scripts/credits.py runde-3-webapp/CREDITS.md
