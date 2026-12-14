@@ -90,12 +90,22 @@ def index(c):
         for nr in re.findall(r'\((\d{3})\)', zeile):
             merges.setdefault(nr, zeile.split()[0])
     zeilen, abgelehnt = [], []
+    letzte = {}  # agent_id → (nr, name) des letzten Auftrags; Fortsetzungen per resume_token erben ihn (Lead 013)
     for zeit, a, did in auftraege(c):
         ziel = a['agent_id']
         if did == 'abgelehnt':
             abgelehnt.append(f'- {zeit} CET · {ziel}: abgelehnt (keine Delegations-ID).')
             continue
+        if a.get('resume_token') and ziel in letzte:
+            nr, name = letzte[ziel]
+            name_anzeige = name
+            ids = ', '.join(a.get('abnahme') or []) or '(wie Auftrag)'
+            merge = f'`{merges[nr]}`' if nr in merges else '—'
+            zeilen.append(f'| {nr} (Fortsetzung) | {zeit} | {ziel} | `{did}` | [{name_anzeige}](prompts/{name_anzeige}) | {ids} | '
+                          f'{status.get(did, "laufend")} | {merge} |')
+            continue
         nr, name = briefing(a)
+        letzte[ziel] = (nr, name)
         ids = ', '.join(a.get('abnahme') or []) or '—'
         merge = f'`{merges[nr]}`' if nr in merges else '—'
         zeilen.append(f'| {nr} | {zeit} | {ziel} | `{did}` | [{name}](prompts/{name}) | {ids} | '
