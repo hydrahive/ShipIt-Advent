@@ -98,9 +98,9 @@ export function ablaufAnzeige(rezept: Rezept, el: HTMLElement): () => void {
   const zeilen = schritteVorbereiten(el.parentElement!, rezept);
   el.innerHTML = `<div class="ablauf-einstieg">
     <p><strong>Backen mit Ablauf:</strong> Ich führe dich Schritt für Schritt und stelle die Uhren selbst.</p>
-    <button class="ablauf-start" aria-label="Ablauf starten">▶ Ablauf starten</button></div>
-    <div class="ablauf-kopf" hidden>
-      <div class="ablauf-info"><strong role="status"></strong> <span></span></div>
+    <button class="ablauf-start ab-start" aria-label="Ablauf starten">▶ Ablauf starten</button></div>
+    <div class="ablauf-kopf ab-lauf" hidden>
+      <div class="ablauf-info ab-info"><strong role="status"></strong> <span></span></div>
       <div class="ablauf-tasten">
         <button class="ablauf-zurueck" aria-label="Zurück" title="Zurück">⏮</button>
         <button class="ablauf-pause" aria-label="Pause">Ⅱ</button>

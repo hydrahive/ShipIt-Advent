@@ -23,10 +23,11 @@
 .ablauf-abgehakt .rz-schritt { color:color-mix(in srgb,var(--schwarz) 75%,var(--papier)) }
 .ablauf-abgehakt .rz-nummer { color:var(--gruen-dunkel); font-size:0 }
 .ablauf-abgehakt .rz-nummer::after { content:'✓'; font-size:1.45rem }
-.ablauf-erledigt { display:block; margin:.6rem auto 0 }
+.rz-zubereitung .ablauf-erledigt { display:block; margin:.6rem auto 0; color:var(--weiss); background:var(--gruen-dunkel); border:3px double var(--papier); box-shadow:none }
 .ablauf-countdown { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:.5rem; color:var(--gruen-dunkel); font:700 1.4rem/1.2 var(--text); font-variant-numeric:tabular-nums }
+.ablauf-countdown b { white-space:nowrap; flex:none }
 .ablauf-countdown svg { flex:none; width:32px }
-.ablauf-countdown small { font:1rem/1.25 var(--text) }
+.ablauf-countdown small { min-width:0; font:1rem/1.25 var(--text) }
 .uhr-band a.ablauf-chip { order:-2; flex:none; display:grid; grid-template-columns:minmax(0,1fr) auto; border-radius:12px; line-height:1.12; gap:0 6px; min-height:44px; font-size:14px; box-sizing:border-box; max-width:min(100%,24rem) }
 .ablauf-chip strong,.ablauf-chip b { font-size:14px; text-overflow:ellipsis; overflow:hidden }
 .ablauf-chip em,.ablauf-chip time { text-align:right; font:bold 14px/1.1 system-ui; font-variant-numeric:tabular-nums }

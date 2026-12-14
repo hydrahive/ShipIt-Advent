@@ -83,6 +83,7 @@ try {
     assert.equal(await p.locator('.rz-schritt[data-aktiv]').count(),1);
     await p.evaluate(()=>document.fonts.ready);
     await bild('zeit');
+    assert.ok(await aktuell.locator('.ablauf-countdown b').evaluate(b=>b.offsetHeight<35));
     await p.goto(server.url+'#/einkauf');
     await p.waitForTimeout(800);
     const chip=p.locator('#leiste .ablauf-chip');

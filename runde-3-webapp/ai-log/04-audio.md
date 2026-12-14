@@ -246,3 +246,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/034-audio-ablauf-klar.md
 - **Ergebnis:** Die Suite prüft den einzigen Einstieg, Schrittwechsel, den Countdown nach Neuladen, Fokus und Abschluss auf drei Bildschirmgrößen.
 - **Belege:** tests/ablauf.mjs; erster Handy-Durchlauf erfolgreich, Gesamtlauf wird wiederholt
+
+### 036 · 2026-12-14 03:32 CET · Countdown zusammenhalten und Weiter deutlich absetzen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/034-audio-ablauf-klar.md
+- **Ergebnis:** Kein Umbruch mitten in der Restzeit. Der dunkelgrüne Weiterknopf hebt sich vom Blatt ab; die Stempelklassen der Engine bleiben erhalten.
+- **Belege:** src/timer/ablauf.css, ablauf.ts, tests/ablauf.mjs
