@@ -6,8 +6,14 @@
 |---|---|---|
 | M0: Auftrag, Idee, Ziel, Plan | So 13.12. / Mo 14.12. früh | ✅ Freigabe N63 (23:56), [ZIEL](ZIEL.md), [ARCHITEKTUR](ARCHITEKTUR.md), Tag `r3-m0` |
 | M1: Durchstich (alle Ansichten verbunden) | Mo 14.12. | ✅ Tag `r3-m1` (`bf381af`), 14.12. 01:25 – alle Seiten echt: Kochbuch, Suche + Filter, 27 Rezepte mit Zutaten/Zubereitung/Timer/Geschichte, Backkorb, Einkauf, Backplan, Eieruhren, Offline, Easter Egg. Gesamtlauf 10/10 grün |
-| M2: MVP, alle MUST | Di 15.12. | 🔨 Gestaltungsrunde nach Bildkritik (015–017), Planer-Zeitleiste (013), KI-Nachweis-Werkzeuge (014) |
+| M2: MVP, alle MUST | Di 15.12. | 🔨 Inhalt komplett: **118 Rezepte aus 35 Ländern, 118/118 Fotos**; echte **3D-Berghütte** (Three.js) mit Kamin, Holzbackofen, Baum; altes Buch mit Fransen, Flecken, Stempeln; Ablauf-Timer; Klassik mit Streichern; Schnee nur draußen. Offen: Buch auf Lesepult (038) |
 | Freeze, Medien, Abgabe | Mi 16.12. | ⏳ |
+
+## Stand 14.12. 07:00
+- Live-Vorschau: https://hydrahive.github.io/ShipIt-Advent/runde-3/ (Stand nach Push)
+- Gesamtlauf `tests/alle.sh`: **14/14 grün** (build, daten, ablauf, buch, deko, egg, huette, klang-pegel, planer, pwa, rezept, suche-absicht, suche, timer) auf `ebce9b0`, [Lead-Log 033](../ai-log/00-lead.md)
+- Abnahme jeder Gestaltungsänderung per verblindetem A/B-Vergleich (R019). Was verliert, wird nicht übernommen: Feuer-Umbau 036/036b (0/2), Buch-Auflage 037 (0/2), Eier-Verkleinerung (Lead-A/B).
+- Ehrlich offen: Einzelprüfung „Liegt das Buch auf dem Tisch? NEIN – schwebt frontal“. Lösung in Arbeit: 3D-Lesepult (038).
 
 ## Stand 14.12. 01:06
 - Live: https://hydrahive.github.io/ShipIt-Advent/runde-3/ (installierbar, offline nutzbar nach erstem Besuch)

@@ -231,3 +231,13 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
   - **2/2.** Weiße Linie und Streifen damit indirekt als behoben bestätigt.
 - Suche-Einzelprüfung: 7/10, Suchfeld und Filter „fügen sich gut ins Papierdesign ein“, keine abgeschnittenen Elemente. **„Liegt das Buch auf dem Tisch? NEIN – schwebt frontal als flaches Overlay.“** Bleibt Restmangel B1: Ein CSS-Buch vor einer 3D-Szene erreicht die Tischflucht nicht ohne Lesbarkeitsverlust. Optionen für später: Buch als Three.js-Ebene oder echter 3D-Buchständer (world). Wird nach 036b entschieden.
 - Gesamtlauf 23 (Prüfzweig): **14/14 grün.** Merge auf main.
+
+## 033 · 2026-12-14 05:43–07:00 CET · Merge 029D, Ofentür aus 036, Feuer bleibt, 038 Lesepult
+- **029D** realismus (3e46c1ef): 22 fehlende IDs (4 Festessen, 18 Getränke) und 3 Ersatzfotos → **118/118 Fotos**, Mensch 25× NEIN. Lead-Kontaktbogen D: keine Menschen und kein Text, Serienstil durchgehend; „karpfen-blau … deutlicher Blauschimmer“, „pinnekjott … wirken saftig“. Kleinigkeiten (Eggnog dampft, Feuerzangenbowle ohne brennenden Zuckerhut) **bewusst hingenommen**: Warmer Eggnog ist üblich; der Zuckerhut ist eine Detailfrage vor dem Freeze. Merge `fc0c5cc`.
+- **036b** world (94e6a825): Feuer-A/B gegen main in zwei Läufen **0/2**, world empfiehlt selbst, nicht zu übernehmen. **Das Feuer bleibt main.** Die R1↔R3-Kritik nach 036b-Lauf 1 hält das R3-Feuer sogar für „glaubwürdiger“ als R1. Ich werte das als Zeichen, dass der main-Stand trägt. N66 wird dem Auftraggeber mit diesem Beleg gemeldet.
+- Lead-A/B für die unabhängigen 036-Teile (Ausschnitte aus Desktop-Einband, GPU, `ab-paar.py`, Seed im Schlüssel):
+  - Ofen-Ausschnitt nachher = B → Wahl **B** ✅ „feiner ausgearbeitete Ofentür … deutlich plastischer“ → `ced6480` übernommen.
+  - Tisch-Ausschnitt nachher = B → Wahl **A** ❌ „Schüssel samt Eiern in B viel zu klein und wie eine Miniatur“ → Eier zurückgenommen (`9ca9631`).
+  - Merge `ebce9b0`. Worktrees und Branches von `world-feuer`, `realismus-fotos`, `lead-ofen` entfernt (`r3/world/feuer` bleibt als Nachweis).
+- **Gesamtlauf 24: 14/14 grün.**
+- **038** an world (ed063c5c): 3D-Lesepult unter dem CSS-Buch, gegen das „schwebt frontal als Overlay“.
