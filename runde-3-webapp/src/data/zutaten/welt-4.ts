@@ -54,3 +54,9 @@ m('joghurt','Naturjoghurt, 3,5 % Fett',4.7,4.7,64,{...milch,unvertraeglich:['lak
 m('ghee','Ghee (Butterreinfett)',0,0,895,{tierisch:'vegetarisch',allergene:['milch'],
   tausch:[{gegen:'oel',loest:['milch','vegan'],hinweis:'Zum Braten die gleiche Menge Rapsöl verwenden.'}]});
 g('garam-masala','Garam Masala aus Zimt, Kardamom, Nelken, Pfeffer und Kreuzkümmel',30,3,320);
+
+v('tamari','Tamari, glutenfrei, alkoholfrei, ungesüßt',5,1,65,{allergene:['soja'],unvertraeglich:['histamin']});
+v('sojasauce','Sojasauce mit Weizen, alkoholfrei, ungesüßt',6,1,65,{allergene:['soja','gluten'],unvertraeglich:['histamin'],
+  tausch:[{gegen:'tamari',loest:['gluten'],hinweis:'Gleiche Menge zertifiziert glutenfreie Tamari nehmen. Enthält weiterhin Soja.'}]});
+f('putenbrust','Putenbrust, zum Rollen aufgeschnitten',0,0,110,fleisch);
+v('aji-panca','Ají-Panca-Paste aus Chili und Salz',12,5,70);

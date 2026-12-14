@@ -78,3 +78,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/027-rezepte-festessen.md
 - **Ergebnis:** Wein, Brühe und Ghee liefern ihre Filterdaten aus den Zutaten. Der Jollof bleibt vegan.
 - **Belege:** src/data/rezepte/festessen-welt.ts, src/data/zutaten/welt-4.ts
+
+### 012 · 2026-12-14 03:18 CET · Karaage, Pavo relleno und veganer Pilz-Wellington
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/027-rezepte-festessen.md
+- **Ergebnis:** Die letzten drei Listenplätze schließen die Sparte mit 24 Gerichten und einem Tamari-Tausch ab.
+- **Belege:** src/data/rezepte/festessen-welt.ts, src/data/zutaten/welt-4.ts
