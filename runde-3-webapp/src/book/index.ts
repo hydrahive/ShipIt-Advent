@@ -29,12 +29,13 @@ export function init(): void {
       <button aria-label="Seitenlink kopieren">Teilen</button>
       <button aria-label="Weiter">Weiter ›</button>
     </div>
+    <button class="buch-nah" aria-label="Buch näher ansehen" aria-pressed="false">Näher</button>
     <span role="status" class="buch-status"></span>
   </div>`;
   const buch = app.querySelector<HTMLElement>('.buch')!;
   const feld = buch.querySelector<HTMLElement>('.buch-buehne')!;
   const reiter = buch.querySelector<HTMLElement>('nav')!;
-  const [menue, zurueck, teilen, weiter] = buch.querySelectorAll('button');
+  const [menue, zurueck, teilen, weiter, nah] = buch.querySelectorAll('button');
   const meldung = buch.querySelector('[role=status]')!;
   zettel(reiter);
   // Nur im Build vorhandene Texturen anfordern; vor der Bildlieferung keine 404.
@@ -54,9 +55,19 @@ export function init(): void {
     menue.setAttribute('aria-expanded', String(offen));
     reiter.classList.toggle('offen', offen);
   }
+  function lesen(an: boolean) {
+    if (animation) return;
+    klappe();
+    buch.classList.toggle('nah', an);
+    nah.setAttribute('aria-pressed', String(an));
+    nah.setAttribute('aria-label', an ? 'Zurück zur Hütte' : 'Buch näher ansehen');
+    nah.textContent = an ? 'Hütte' : 'Näher';
+  }
+  nah.onclick = () => lesen(!buch.classList.contains('nah'));
   function aktualisieren() {
     const r = aktuell.r;
     buch.classList.toggle('geschlossen', r.seite === 'einband');
+    if (r.seite === 'einband') lesen(false);
     zurueck.disabled = aktuell.index === 0;
     weiter.disabled = aktuell.index === folge(r).length - 1;
     const kapitel = r.seite === 'rezept' ? REZEPTE.find(x => x.id === r.id)?.kategorie : undefined;

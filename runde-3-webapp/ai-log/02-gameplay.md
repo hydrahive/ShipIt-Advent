@@ -57,3 +57,17 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Kochbuch und Rezeptseiten (en
 - **Prompt/Auftrag:** prompts/021-engine-altes-buch.md; Welches Bild wirkt mehr wie ein altes, viel benutztes Kochbuch auf einem Hüttentisch – und ist dabei gut lesbar? Antworte mit A oder B und einem Satz Begründung.
 - **Ergebnis:** Blindwahl B/A/A = 3/3 nachher. Prüfbuild mit 2145f41, 731866a und Daten 6b4b304. Vier Formate, GPU-Minimum 16,15 px und 5,29:1 bei Stichproben auf Rezeptseiten. Messung ohne Schneepartikel und verdeckte Zeilen.
 - **Belege:** SHIPIT_PORT=18269 unter Sperre: npm run typecheck, npm run build, node tests/buch.mjs und node tests/rezept.mjs grün; Integration node tests/rezept.mjs --gpu RTX 5060 Ti. _work/qa/r3-engine-altbuch/{vorher,nachher,ab}
+
+### 009 · 2026-12-14 02:47 CET · Hütte öffnen und Bedienung ans Buch binden
+- **Agent/Rolle:** schneekugel-engine / Kochbuch
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/032-engine-buch-buehne.md
+- **Ergebnis:** Vorher auf vier GPU-Formaten, A/B vorab festgelegt: Desktop und Handy Inhalt, jeweils ab-3.
+- **Belege:** _work/qa/r3-engine-buehne/vorher
+
+### 010 · 2026-12-14 03:09 CET · Abnahme Buchbühne
+- **Agent/Rolle:** schneekugel-engine / Kochbuch
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt), analyze_image openai/gpt-5
+- **Prompt/Auftrag:** prompts/032-engine-buch-buehne.md
+- **Ergebnis:** Desktop B nachher, Handy zunächst B vorher, nach stärkerem Schatten und seitlich mehr Holz B nachher. Finale Motive 2/2. GPU mindestens 16,20 px und 7,76:1.
+- **Belege:** tests/buch.mjs und tests/rezept.mjs --gpu fehlerfrei; _work/qa/r3-engine-buehne/{nachher,mobil2,ab}
