@@ -50,3 +50,38 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
 - **Ergebnis:** Die letzten drei Listenplätze ergänzen Rumfrüchte, Feigen mit Sulfit-Tausch und einen Nusskuchen mit wenig Zuckerzusatz.
 - **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
+
+### 008 · 2026-12-14 03:15 CET · Gans, Karpfen, Kartoffelsalat und Roast Turkey
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/027-rezepte-festessen.md
+- **Ergebnis:** Die ersten vier Festessen erhalten Garproben, Timer und landestypische Zutaten.
+- **Belege:** src/data/rezepte/festessen-welt.ts, src/data/zutaten/welt-4.ts
+
+### 009 · 2026-12-14 03:16 CET · Wellington, Tamales, Bacalhau und Pierogi
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/027-rezepte-festessen.md
+- **Ergebnis:** Vier Festgerichte mit getrennten Garphasen und Milchtausch für den Blätterteig.
+- **Belege:** src/data/rezepte/festessen-welt.ts, src/data/zutaten/welt-4.ts
+
+### 010 · 2026-12-14 03:16 CET · Barszcz, Janssons frestelse, Pinnekjøtt und Lasagne
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/027-rezepte-festessen.md
+- **Ergebnis:** Die Festtafel erhält eine vegane Suppe, zwei nordische Gerichte und italienische Ofenpasta.
+- **Belege:** src/data/rezepte/festessen-welt.ts, src/data/zutaten/welt-4.ts
+
+### 011 · 2026-12-14 03:17 CET · Coq au vin, Pernil, Jollof Rice und Biryani
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/027-rezepte-festessen.md
+- **Ergebnis:** Wein, Brühe und Ghee liefern ihre Filterdaten aus den Zutaten. Der Jollof bleibt vegan.
+- **Belege:** src/data/rezepte/festessen-welt.ts, src/data/zutaten/welt-4.ts
+
+### 012 · 2026-12-14 03:18 CET · Karaage, Pavo relleno und veganer Pilz-Wellington
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/027-rezepte-festessen.md
+- **Ergebnis:** Die letzten drei Listenplätze schließen die Sparte mit 24 Gerichten und einem Tamari-Tausch ab.
+- **Belege:** src/data/rezepte/festessen-welt.ts, src/data/zutaten/welt-4.ts
