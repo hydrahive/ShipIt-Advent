@@ -79,8 +79,9 @@ export interface RezeptInfo {
   unvertraeglich: Set<Unvertraeglichkeit>;
   vegan: boolean;
   vegetarisch: boolean;
-  jeStueck: { kh: number; zucker: number; zuckerZugesetzt: number; kcal: number; be: number; ke: number }; // BE = KH/12, KE = KH/10
-  diabetesGeeignet: boolean;  // zuckerZugesetzt je Stück ≤ 5 g
+  jeStueck: { kh: number; zucker: number; zuckerZugesetzt: number; freierZucker: number; kcal: number; be: number; ke: number }; // BE = KH/12, KE = KH/10
+  diabetesGeeignet: boolean;  // freier Zucker je Stück ≤ 5 g (keine medizinische Bewertung)
+  hinweisKH: boolean;         // mindestens 3 BE pro Stück bzw. Portion
   alkohol: boolean;          // Phase G, W3 (Pflicht ab 019)
   gesamtMinuten: number;
   unbekannteZutaten: string[]; // muss leer sein (Test)
