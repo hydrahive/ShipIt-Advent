@@ -14,3 +14,20 @@ f('wiener','Wiener Würstchen, gebrüht, mit Senf und Sellerie',1,1,275,{...flei
 f('pute','Pute, küchenfertig',0,0,120,fleisch);
 o('festkochend','Kartoffeln, festkochend',15,1,73);
 g('beifuss','Beifuß, getrocknet',30,2,270);
+
+const m = fach(ZUTATEN,'milch-kuehl');
+const v = fach(ZUTATEN,'vorrat');
+const milch: Partial<Pick<Zutat,'tierisch'|'allergene'|'unvertraeglich'>> = {tierisch:'vegetarisch',allergene:['milch'],unvertraeglich:['laktose']};
+f('rinderfilet','Rinderfilet, Mittelstück',0,0,125,fleisch);
+f('parmaschinken','Parmaschinken',0,0,260,{...fleisch,unvertraeglich:['histamin']});
+m('blaetterteig-vegan','Weizenblätterteig, vegan, sojafrei, ungesüßt',38,1,390,{allergene:['gluten']});
+m('blaetterteig','Butterblätterteig aus Weizen, ungesüßt',37,1,406,{...milch,allergene:['gluten','milch'],
+  tausch:[{gegen:'blaetterteig-vegan',loest:['milch','laktose','vegan'],hinweis:'Gleiche Menge pflanzlichen Blätterteig nehmen, Zutatenliste auf Milch prüfen.'}]});
+v('masa','Nixtamalisiertes Maismehl für Tamales, glutenfrei',74,1,365);
+fach(ZUTATEN,'sonstiges')('maisblaetter','Getrocknete Maishüllblätter zum Dämpfen',0,0,0,{gramm:{stk:3}});
+f('huhn','Hähnchenkeulenfleisch, ausgelöst',0,0,165,fleisch);
+g('chili','Chilipulver, rein',30,7,310);
+v('passata','Passierte Tomaten, pur',4,4,30,{unvertraeglich:['histamin','fruktose']});
+f('bacalhau','Salzkabeljau, bereits entsalzen und gewässert',0,0,95,{...fleisch,allergene:['fisch'],unvertraeglich:['histamin']});
+o('kohl','Wirsing',3,2,27);
+m('quark','Trockener Schichtkäse (Twaróg), mikrobielles Lab',3,3,140,milch);

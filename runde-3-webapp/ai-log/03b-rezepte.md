@@ -57,3 +57,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/027-rezepte-festessen.md
 - **Ergebnis:** Die ersten vier Festessen erhalten Garproben, Timer und landestypische Zutaten.
 - **Belege:** src/data/rezepte/festessen-welt.ts, src/data/zutaten/welt-4.ts
+
+### 009 · 2026-12-14 03:16 CET · Wellington, Tamales, Bacalhau und Pierogi
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/027-rezepte-festessen.md
+- **Ergebnis:** Vier Festgerichte mit getrennten Garphasen und Milchtausch für den Blätterteig.
+- **Belege:** src/data/rezepte/festessen-welt.ts, src/data/zutaten/welt-4.ts
