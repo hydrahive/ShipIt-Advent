@@ -64,6 +64,10 @@ try {
         await page.screenshot({path:`${qa}/folge-${i}.png`});
       }
       await page.locator('.elf-zu').click();
+      // Gleicher Ausgangspunkt für die drei Spruchtests trotz Winkprobe.
+      await page.reload();
+      await page.waitForFunction(()=>window.__R3__?.deko.messung().frames>=10);
+      await page.evaluate(()=>window.__R3__.deko.zeitraffer(60));
     }
     const messung=await page.evaluate(()=>{
       const d=window.__R3__.deko;
@@ -74,6 +78,24 @@ try {
     await page.waitForFunction(()=>window.__R3__.deko.messung().frames>=60);
     const lauf=await page.evaluate(()=>window.__R3__.deko.messung());
     assert(lauf.ms<=2,JSON.stringify(lauf));
+    if(name==='desktop') {
+      const fallback=await page.evaluate(()=>{
+        if(document.querySelector('#huette')) return false;
+        const h=document.createElement('div'); h.id='huette';
+        h.style.cssText='position:fixed;inset:0;background:center/cover url(./bilder/huette/quer/szene.webp)';
+        document.body.prepend(h);
+        return true;
+      });
+      await page.waitForTimeout(500);
+      assert(await page.locator('.werkbank').isHidden());
+      const fenster=await page.evaluate(()=>{
+        window.__R3__.deko.zeitraffer(60);
+        return window.__R3__.deko.messung().hauben.fenster;
+      });
+      assert(fenster>0 && fenster<=10);
+      await page.screenshot({path:`${qa}/fenster.png`});
+      if(fallback) await page.locator('#huette').evaluate(el=>el.remove());
+    }
     async function kopf() {
       const fehler = await page.evaluate(()=>{
         const box = s=>document.querySelector(s).getBoundingClientRect();

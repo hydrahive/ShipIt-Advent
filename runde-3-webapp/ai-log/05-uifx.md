@@ -176,3 +176,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Stil, Deko und Elf (fx, 003/0
 - **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
 - **Ergebnis:** Die 32-Pixel-Kette braucht etwas mehr Abstand zum Menü. Eine Sequenz zeigt die Böe und das Winken.
 - **Belege:** tests/deko.mjs mit 60 s Schneefall und 90 s Tauphase; echter Renderpfad separat gemessen.
+
+### 026 · 2026-12-14 02:12 CET · fix(r3): Glasreflex betonen und Winkprobe vom Spruchtest trennen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
+- **Ergebnis:** Die Winkprobe verbrauchte den ersten Spruch. Ein frischer Seitenstart trennt die Prüfungen; zusätzlich Anker auf dem echten Hüttenbild messen.
+- **Belege:** tests/deko.mjs und src/styles/deko.css. Vorlauf: Spruchtest Desktop nach Winkprobe rot.

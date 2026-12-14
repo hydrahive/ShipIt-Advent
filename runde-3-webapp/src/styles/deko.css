@@ -9,8 +9,8 @@
   background:transparent; color:var(--farbe); animation:farblauf 32s var(--phase) infinite;
 }
 #deko button::before {
-  content:''; position:absolute; pointer-events:none; top:-20px; left:50%; translate:-50%; width:180px; height:180px;
-  background:radial-gradient(ellipse at 50% 30%,currentColor,transparent 68%); opacity:.16; mix-blend-mode:screen;
+  content:''; position:absolute; pointer-events:none; top:-20px; left:50%; translate:-50%; width:170px; height:225px;
+  background:radial-gradient(ellipse at 50% 20%,currentColor,transparent 71%); opacity:.23; mix-blend-mode:screen;
 }
 .fassung {
   position:absolute; left:10px; top:var(--hang); width:10px; height:6px; border-radius:2px;
@@ -19,13 +19,15 @@
 }
 .glas {
   position:absolute; top:5px; left:-2px; width:14px; height:19px; border-radius:42% 42% 56% 56%;
-  background:radial-gradient(ellipse at 25% 26%,white 2%,#fff9 7%,transparent 19%),
+  background:radial-gradient(ellipse 20% 30% at 24% 31%,white 15%,#fffb 36%,transparent 80%),
     radial-gradient(ellipse at 62% 85%,#fffc,transparent 15%),radial-gradient(ellipse at 50% 58%,#fff9b4,currentColor 42%,#38140a 92%);
   box-shadow:inset 1px 0 2px #fff9,inset -1px 0 2px #fffdba99,0 0 6px currentColor,0 0 16px 3px currentColor;
   animation:flackern 21s var(--phase) infinite;
 }
 .glas::before { content:''; position:absolute; inset:-30px; pointer-events:none; mix-blend-mode:plus-lighter;
   background:radial-gradient(closest-side,currentColor 5%,transparent 72%); opacity:.4; }
+.glas::after { content:''; position:absolute; inset:1px 2px 3px; border-radius:50%;
+  border-left:1px solid #fff9; border-bottom:1px solid #fff8; rotate:19deg; }
 .glas svg { position:relative; display:block; filter:drop-shadow(0 1px 1px #621e0b); }
 @keyframes farblauf { 42%,55% { color:var(--wechsel); } }
 @keyframes pendel { 0%,100% { transform:rotate(-7deg); } 50% { transform:rotate(8deg); } }
