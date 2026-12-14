@@ -336,7 +336,7 @@ body:has(#huette) #app .buch.nah {--hoehe:calc(100% - 188px); width:min(94vw,735
   .buch:not(.nah) #buch-reiter a {font-size:clamp(1rem,1.22vw,1.24rem); transform:rotate(-1.5deg); min-height:63px; padding:4px 2px 18px}
   .buch:not(.nah) #buch-reiter a:nth-child(even) {transform:rotate(1.5deg)}
   .buch:not(.nah) #buch-reiter a[data-kapitel="kuchen-stollen"] {max-width:5.5em}
-  .buch:not(.nah) .buch-papier :is(.buch-text,.plakette,.rz-hinweis,.rz-ofen,.ablauf-zeit,.ablauf-einstieg p),
+  .buch:not(.nah) .buch-papier :is(.buch-text,.plakette,.rz-hinweis,.rz-ofen,.ablauf-zeit,.ablauf-einstieg p,.rz-zubereitung .rz-untertitel),
   .buch:not(.nah) .buch-papier>:is(a,small) {font-size:1.14rem}
   #app .buch:not(.nah):not(.geschlossen) {--hoehe:min(680px,50dvh,calc(100% - 180px))}
   .buch:not(.nah) .rz-kopf .rz-untertitel {margin:.12em 0}
