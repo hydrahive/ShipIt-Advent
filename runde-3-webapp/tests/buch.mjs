@@ -21,7 +21,8 @@ try {
       window.papier = 0;
       const start = AudioBufferSourceNode.prototype.start;
       AudioBufferSourceNode.prototype.start = function(...args) {
-        if (Math.abs(this.buffer?.duration - .32) < .001) window.papier++;
+        // Blätter-Puffer: 0,30 s seit N65 (Lead 017), vorher 0,32 s.
+        if (Math.abs(this.buffer?.duration - .3) < .001) window.papier++;
         return start.apply(this,args);
       };
     });

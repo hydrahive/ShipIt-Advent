@@ -3,6 +3,7 @@ import './styles/basis.css';
 import { registriere, platzhalter, setzeRezeptFolge } from './core/seiten';
 import { startRouter } from './core/router';
 import { REZEPTE } from './data/index.ts';
+import { init as huette } from './huette/index';
 import { init as deko } from './deko/index';
 import { init as egg } from './egg/index';
 import { init as buch } from './book/index';
@@ -19,6 +20,7 @@ for (const [s, t] of [
 ] as const) registriere(s, platzhalter(t));
 
 setzeRezeptFolge(REZEPTE.map(r => r.id));
+huette();   // Phase G: Bühne #huette (z -1) vor allem anderen, setzt --buch-* für das Buch
 deko();
 ton();
 timer();
