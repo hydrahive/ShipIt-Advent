@@ -1,4 +1,4 @@
-# KI-Log: Rezeptdaten (Runde 3)
+# KI-Log: Rezepte (Runde 3, zweite Datenrolle schneekugel-rezepte)
 
 Format und Regeln: `ai-log/README.md`.
 
@@ -21,4 +21,11 @@ Format und Regeln: `ai-log/README.md`.
 - **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
 - **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
 - **Ergebnis:** Getrennte Beläge und Formen unterscheiden die regionalen Festbrote.
+- **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
+
+### 004 · 2026-12-14 02:46 CET · Julekake, Makowiec und Bejgli
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
+- **Ergebnis:** Mohn und Walnuss getrennt modellieren und die zweistufige Bejgli-Glasur erklären.
 - **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
