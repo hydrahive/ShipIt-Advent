@@ -20,10 +20,12 @@
 #deko .staub { position:absolute; top:75%; left:50%; width:5px; height:5px; background:white; border-radius:50%; box-shadow:0 0 6px white; }
 #elf {
   position:fixed; z-index:30; right:max(.5rem,env(safe-area-inset-right)); bottom:max(.5rem,env(safe-area-inset-bottom));
-  display:flex; align-items:end; color:var(--schwarz); pointer-events:none;
+  display:flex; gap:10px; align-items:end; color:var(--schwarz); pointer-events:none;
 }
 #elf button { pointer-events:auto; border:0; padding:0; border-radius:50%; color:var(--weiss); background:var(--gruen-dunkel); }
-#elf .elf-rad { width:44px; height:44px; font-size:1.5rem; border:2px solid var(--weiss); }
+#elf .elf-rad { width:44px; height:44px; font: bold 26px/1 var(--text); border:2px solid var(--gold);
+  background:linear-gradient(170deg,var(--rot) 48%,var(--rot-dunkel) 50%); border-radius:11px 8px;
+  box-shadow:0 3px var(--schwarz); outline:1px dashed var(--weiss); outline-offset:-5px; }
 #elf .elf-tipp { width:90px; height:130px; background:transparent; }
 #elf img {
   display:block; width:100%; height:100%; object-fit:contain; transform-origin:bottom;
@@ -46,7 +48,7 @@
 /* Schmaler Rand: das Buch bekommt bei offener Blase eine eigene freie Zeile
    unter den Blätterknöpfen. Die Figur bleibt beim Öffnen an derselben Stelle. */
 @media (max-width:1419px), (max-height:899px) {
-  #elf .elf-tipp { width:46px; height:64px; }
+  #elf .elf-tipp { width:44px; height:64px; }
   #elf .elf-blase { width:min(17rem,70vw); }
   #elf .elf-blase::after { right:24px; }
   #app:has(.buch):has(~ #elf .elf-blase:not([hidden])) {

@@ -71,3 +71,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/010-fx-elf-feinschliff.md
 - **Ergebnis:** Neun Ansichten auf drei Formaten ohne Rechteckkonflikt; Kontrast 17,73:1. Touch auf Handy und Tablet, Maus auf Desktop.
 - **Belege:** npm run typecheck, npm run build, SHIPIT_PORT=18263 mit-sperre.sh node tests/deko.mjs: Exit 0, fehler:[], Vulkan RTX 5060 Ti. Lokal _work/qa/r3-fx-elf/{handy,tablet,desktop}-{einband,inhalt,suche}.png und test.log.
+
+### 011 · 2026-12-14 01:08 CET · feat(r3): Zahnrad auf ein genähtes Werkstattschild setzen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Zehn Pixel Abstand trennen die Figur vom rot-goldenen Einstellknopf.
+- **Belege:** Vorher auf fba0186: _work/qa/r3-fx-gestalt/vorher-{handy,desktop}-*.png; src/styles/deko.css.
