@@ -113,3 +113,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
 - **Ergebnis:** Die nächste Uhr beginnt zur Endzeit der vorherigen; Pause und Verlängerung verschieben die Folge, Stopp verwirft den Rest.
 - **Belege:** src/timer/uhr.ts, index.ts, timer.css
+
+### 017 · 2026-12-14 01:09 CET · Große Lebkuchenzeiten und Backkarten mit Rezeptfotos
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
+- **Ergebnis:** Die Backzeiten bleiben unter aktiven Uhren zugänglich. Die Schnellwahl hat sieben kreisrunde 54-Pixel-Touchziele.
+- **Belege:** src/timer/index.ts, timer.css

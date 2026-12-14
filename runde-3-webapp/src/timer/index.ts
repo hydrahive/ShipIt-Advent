@@ -62,10 +62,8 @@ function aktiv(t: Timer) {
 
 function liste(el: HTMLElement, rezeptId?: string) {
   const karten = new Map<string, ReturnType<typeof aktiv>>();
-  const leer = el.querySelector<HTMLElement>('.uhr-leer');
   function zeichne() {
     const zeiten = alle().filter(t => !rezeptId || rezeptId === t.rezeptId);
-    if (leer) leer.hidden = !!zeiten.length;
     for (const [id, k] of karten) {
       if (!zeiten.some(t => t.id === id)) { k.el.remove(); karten.delete(id); }
     }
@@ -139,14 +137,15 @@ function seite(el: HTMLElement) {
       <button aria-label="Timer starten">▶ Start</button>
     </form>
     <div class="uhr-wahl" role="group" aria-label="Schnellwahl in Minuten"></div>
-    <section><div class="uhr-leer">
+    <section class="uhr-aktiv"></section>
+    <div class="uhr-leer">
       <div class="zettel uhr-tipp">
         <img loading="lazy" src="./bilder/deko/leer-eieruhr.webp" alt="">
         <span>Ich zähle die Minuten,<br>du die Plätzchen!</span>
       </div>
       <h3>Typische Backzeiten</h3><small>Antippen startet die kürzere Zeit.</small>
       <div class="uhr-zeiten"></div>
-    </div></section>`;
+    </div>`;
   const [name, min] = el.querySelectorAll('input');
   function los(minuten: number, vorschlag: string) {
     starte(name.value.trim() || vorschlag, minuten);
@@ -163,10 +162,16 @@ function seite(el: HTMLElement) {
     wahl.append(b);
   }
   const zeiten = el.querySelector('.uhr-zeiten')!;
-  for (const [titel, von, bis] of [
-    ['Plätzchen',8,12], ['Lebkuchen',15,20], ['Stollen',50,60], ['Bratapfel',25,30],
+  for (const [titel, von, bis, id] of [
+    ['Plätzchen',8,12,'butterplaetzchen'], ['Lebkuchen',15,20,'elisenlebkuchen'],
+    ['Stollen',50,60,'christstollen'], ['Bratapfel',25,30,'bratapfel'],
   ] as const) {
     const b = knopf(titel, `${titel}: ${von} Minuten starten`, () => los(von, titel));
+    const bild = document.createElement('img');
+    bild.alt = '';
+    bild.loading = 'lazy';
+    bild.src = `./bilder/rezepte/${id}-klein.webp`;
+    b.prepend(bild);
     const dauer = document.createElement('span');
     dauer.textContent = `${von}–${bis} min ›`;
     b.append(dauer);
