@@ -191,3 +191,8 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
 ## 027 · 2026-12-14 03:24–03:35 CET · Merge 027 (Festessen)
 - **027** rezepte (936fe892): 19 Festessen, Sparte festessen = 24 (3 vegan, 12 GF). Besitz ✓, gemergt. `test:daten`: **100 Rezepte**, 183 Zutaten, 34 Länder, 18 fehlend (nur Getränke).
 - Lead-Stichprobe 10: Gans 4 kg, 160 °C 2 h + 100 min + 210 °C 20 min, „mindestens 75 °C, Keule 80 °C“ ✓; Karpfen cz Fisch/Sulfite (Essig), Kern 70 °C; Beef Wellington Senf/Gluten/Milch/Ei, 63 °C; Bacalhau Fisch; Coq au vin Alkohol/Sulfite/Sellerie; Jollof Rice vegan, Sellerie (Brühe); Biryani Milch/Nüsse, 75 °C. Fachlich korrekt.
+
+## 028 · 2026-12-14 03:29–03:50 CET · Merge 028 (Getränke) – Rezeptliste vollständig
+- **028** rezepte (32ed33f1): 18 Getränke, `DATEN_VOLLSTAENDIG=1 npm run test:daten`: **118 Rezepte, 190 Zutaten, 35 Länder, fehlend 0** (28 vegan, 55 GF, 49 Diabetes, 15 mit Alkohol). Eggnog: optionaler Rum zählt vorsorglich als Alkohol (konservativ, gut).
+- Lead-Stichprobe 10: Glühwein und Feuerzangenbowle Sulfite + Alkohol, vegan; Sbiten Honig → nicht vegan; Apfel-Zimt-Tee 0 g freier Zucker → Diabetes ✓; Hafer-Kakao Gluten (Hafer) ✓; Coquito Milch + Alkohol. Plausibel.
+- Gesamtlauf 17: suche 1. `tests/suche.mjs:78` erwartete bei „hafer“ < 3 Treffer (galt bei 27 Rezepten). Sollzahl jetzt aus `suche()`+`passt()` mit dem tatsächlich aktiven Filter (vegan, ohne Nüsse) → suche 0. Alle anderen 14 Suiten grün.

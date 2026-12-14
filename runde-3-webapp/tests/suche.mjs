@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { launch, preview } from './tools/browser.mjs';
-import { REZEPTE, passt, HINWEIS, ALLERGEN_NAMEN, UNVERTRAEGLICH_NAMEN } from '../src/data/index.ts';
+import { REZEPTE, passt, suche, HINWEIS, ALLERGEN_NAMEN, UNVERTRAEGLICH_NAMEN } from '../src/data/index.ts';
 
 const gpu = process.argv.includes('--gpu');
 const bilder = '../_work/qa/r3-npc-suche';
@@ -75,7 +75,9 @@ try {
     await seite.locator('.suchpanel .knopf').tap();
     await foto('treffer');
     await feld.fill('hafer');
-    await page.waitForFunction(()=>window.__R3__.suche.treffer().length<3);
+    // Lead 028: Sollzahl aus den Daten statt fester Grenze (<3 galt bei 27 Rezepten; jetzt 118, mehrere Haferrezepte).
+    const hafer = suche('hafer').filter(r=>passt(r,{text:'',ohne:['nuesse'],vegan:true,vegetarisch:false,diabetes:false})).length;
+    await page.waitForFunction(n=>window.__R3__.suche.treffer().length===n,hafer);
     await page.reload();
     await feld.waitFor();
     assert.equal(await feld.inputValue(),'');
