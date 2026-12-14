@@ -152,3 +152,8 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
   - rezept: Gemessen wurden auch die Einzel-Timer-Knöpfe `.rz-start`, die 023 auf Wunsch N64 („alle etwas kleiner“) auf 14 px gesetzt hat. Fließtext bleibt ≥ 15 px (gemessen 16,49), Knöpfe eigene Grenze ≥ 13 px; Uhr-Symbol ≥ 12 px statt 18.
   - huette: Ursachensuche per Abschaltprobe (GPU, Desktop): alles 45 FPS, ohne `#deko` 58, ohne Elf 46, ohne Lichterkette 55, ohne Lichthöfe 51. Ursache: große Lichthof-Pseudoelemente mit `mix-blend-mode: screen/plus-lighter` über dem WebGL-Canvas (024). Fix: normale Deckkraft statt Blend (0,23→0,16 bzw. 0,4→0,32), Farbwechsel per Deckkraft einer zweiten Glasebene statt animiertem `color`. Danach huette-Test 60/60/60.
 - **Gesamtlauf 13: 13/13 grün** (build, daten, ablauf, buch, deko, egg, huette, klang-pegel, planer, pwa, rezept, suche, timer).
+
+## 022 · 2026-12-14 03:05–03:15 CET · Vergaben 025, 032; Index-Skript robuster
+- **025** an den neuen Spezialisten `schneekugel-rezepte` (2145bbb5): Kuchen, Stollen & Festbrote 4–24. **032** an engine (c85fa501): Buch kleiner und Hütte sichtbar, Elf nur einmal (Randfiguren raus), Bedienung als Bändchen am Buch, Zettel im Buchblock (Befund Rundgang 3).
+- Laufend damit: 029A Fotos, 030 3D-Hütte, 031 Datenkorrekturen, 025, 032. Warteschlange: 026 Süßes (npc, nach 031), 027 Festessen, 028 Getränke (rezepte, nach 025), 029B–D Fotos.
+- `plattform-protokoll.py index-r3` brach am Folgeauftrag 019b ab (kein Pfad im Text). Erkennt jetzt „Folgeauftrag NNNb“, Unklares wird als „(Folge)“ eingetragen statt abzubrechen. Offene Prompt-Verweise (b) betreffen nur Briefings, die erst über diesen Index referenziert werden.
