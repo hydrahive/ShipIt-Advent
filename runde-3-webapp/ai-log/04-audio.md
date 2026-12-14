@@ -162,3 +162,59 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md; Welche Seite wirkt mehr wie eine liebevoll gestaltete Kochbuch-Seite und warum? Bitte A oder B und einen kurzen Satz.
 - **Ergebnis:** Vier von vier für die neue Seite: B/A/A/B bei Handy leer, Handy voll, Handy Rezept, Desktop Rezept. Jeweils die per Bildhash gesetzte Position ab-3.png vor der Auswertung des Schlüssels beurteilt.
 - **Belege:** GPU _work/qa/r3-audio-gestalt/final; tests/timer.mjs und tests/pwa.mjs Exit 0; Touch 390/820/1440, Rezeptfoto 1024 px offline.
+
+### 024 · 2026-12-14 01:55 CET · Eigenen Speicherplatz für die Zubereitungsfolge vorsehen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
+- **Ergebnis:** Freie Eieruhren bleiben unabhängig vom geführten Ablauf.
+- **Belege:** src/core/store.ts:10
+
+### 025 · 2026-12-14 01:55 CET · Ablaufwechsel im Ereignisvertrag ergänzen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
+- **Ergebnis:** Seite und Leiste erhalten dieselbe aktuelle Schrittnummer.
+- **Belege:** src/core/events.ts
+
+### 026 · 2026-12-14 01:56 CET · Geführte Zubereitung mit Endzeiten und Handarbeit modellieren
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
+- **Ergebnis:** Arbeit wartet auf Bestätigung, zeitgebundene Schritte holen verpasste Wechsel nach. Die Suite prüft echte Rezepte per Touch und Zeitsprung.
+- **Belege:** src/timer/ablauf.ts, uhr.ts, tests/ablauf.mjs (Anzeige folgt)
+
+### 027 · 2026-12-14 01:57 CET · Ablauf in der Zubereitung und als ersten Chip zeigen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
+- **Ergebnis:** Bestehende und neue Rezeptseiten erhalten die kompakte Anzeige. Die Leiste reserviert den linken Bereich nur einmal.
+- **Belege:** src/timer/ablauf.ts, ablauf.css, index.ts, timer.css
+
+### 028 · 2026-12-14 02:02 CET · Vier normalisierte Lyria-Arrangements für das Kaminzimmer
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
+- **Ergebnis:** Neue Aufnahmen nach gemeinfreien Vorlagen mit Streichern, 112 kbit/s und nach MP3-Kodierung jeweils −18,0 LUFS.
+- **Belege:** ai-log/assets.jsonl, public/audio/klassik-1 bis 4, FFmpeg ebur128 und showspectrumpic
+
+### 029 · 2026-12-14 02:03 CET · Klassik mischen und mit drei Sekunden Überblendung spielen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
+- **Ergebnis:** Die ältere Spieluhrschleife weicht vier Streicherstücken. Zwei Spieler wechseln ohne direkte Wiederholung; Titel und Jahr stehen im Tonmenü.
+- **Belege:** src/audio/klassik.ts, index.ts, ton.css; tests/timer.mjs prüft Überlappung und Einzelstart in der Zubereitung.
+
+### 030 · 2026-12-14 02:07 CET · Restzeit auch bei langen Rezeptnamen sichtbar halten
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
+- **Ergebnis:** Schrittnummer und Zeit erhalten eine eigene Spalte; der Sand folgt der verbliebenen Zeit.
+- **Belege:** src/timer/ablauf.ts, ablauf.css
+
+### 031 · 2026-12-14 02:11 CET · Freie Eieruhren ins kürzere Buchformat einpassen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
+- **Ergebnis:** Ab der dritten Uhr rückt die Eingabe in eine Zeile, damit das Ende der dritten Karte sichtbar bleibt.
+- **Belege:** src/timer/timer.css; Integrationsprobe mit 021

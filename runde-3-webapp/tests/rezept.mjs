@@ -16,7 +16,9 @@ async function lesbarkeit(page) {
     const farbe = document.createElement('canvas').getContext('2d');
     const zeilen = [];
     let min = Infinity;
-    for (const el of document.querySelectorAll('.buch-papier :is(.rz-mengen p,.rz-mengen strong,.rz-schritt,.rz-start,.rz-land,.rz-untertitel,.rz-regler output,.rz-korb,.plakette,.rz-hinweis,.rz-werte p,.rz-notiz p),.buch-papier>a,.buch-papier>small')) {
+    // Lead 021: .rz-start (kleiner Einzel-Timer-Knopf, Wunsch N64 „alle etwas kleiner“) ist Knopfbeschriftung, kein Fließtext –
+    // eigene Grenze ≥ 13 px effektiv (siehe knopfMin), Fließtext bleibt ≥ 15 px.
+    for (const el of document.querySelectorAll('.buch-papier :is(.rz-mengen p,.rz-mengen strong,.rz-schritt,.rz-land,.rz-untertitel,.rz-regler output,.rz-korb,.plakette,.rz-hinweis,.rz-werte p,.rz-notiz p),.buch-papier>a,.buch-papier>small')) {
       const css = getComputedStyle(el);
       if (!el.getClientRects().length) continue;
       min = Math.min(min,parseFloat(css.fontSize)*faktor);
@@ -35,7 +37,10 @@ async function lesbarkeit(page) {
         }
       }
     }
-    return {min,winkel,zeilen};
+    let knopfMin = Infinity;
+    for (const el of document.querySelectorAll('.buch-papier .rz-start')) if (el.getClientRects().length)
+      knopfMin = Math.min(knopfMin, parseFloat(getComputedStyle(el).fontSize)*faktor);
+    return {min,winkel,zeilen,knopfMin};
   });
   // Keine einzelne Schneeflocke oder Staubpartikel als Papierfarbe messen.
   const style = await page.addStyleTag({content:'#deko {visibility:hidden} .buch-papier,.buch-papier * {-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration:none!important}'});
@@ -57,6 +62,7 @@ async function lesbarkeit(page) {
     return aa;
   },{zeilen:messung.zeilen,png:bild.toString('base64')});
   assert.ok(messung.zeilen.length>2 && messung.min>=15 && kontrast>=4.5, JSON.stringify({min:messung.min,kontrast}));
+  assert.ok(messung.knopfMin===Infinity || messung.knopfMin>=13, `Timer-Knopf zu klein: ${messung.knopfMin}`);
   assert.ok(messung.winkel<=4 || (messung.winkel>=7.99 && messung.winkel<=14.01));
   return {px:+messung.min.toFixed(2),grad:+messung.winkel.toFixed(2),aa:+kontrast.toFixed(2),proben:messung.zeilen.length*3};
 }
@@ -161,7 +167,8 @@ try {
     await bild('zubereitung');
     const rechts = await lesbarkeit(page);
     assert.equal(await l('.rz-start').count(),rezept.schritte.filter(s=>s.minuten).length);
-    assert.ok((await l('.rz-uhr').first().boundingBox()).width >= 18);
+    // Lead 021: Einzel-Timer seit 023 bewusst kleiner (N64 „alle etwas kleiner“, ablauf.css:14 scale .65) – Symbol ≥ 12 px.
+    assert.ok((await l('.rz-uhr').first().boundingBox()).width >= 12);
     await l('.rz-nummer').first().tap();
     await l('.rz-schritt[aria-pressed=true]').waitFor();
     await bild('abgehakt');

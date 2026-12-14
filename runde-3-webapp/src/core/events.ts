@@ -4,6 +4,7 @@ export interface Ereignisse {
   'filter': void;                       // Filter/Profil geändert
   'backkorb': void;                     // Backkorb geändert
   'timer:tick': void;                   // 4×/s solange ein Timer läuft
+  'ablauf': { rezeptId: string; schritt: number } | null; // 1-basiert, null bei Ende
   'timer:fertig': { id: string; name: string };
   'egg:konami': void;                   // Konami-Code erkannt
   'ton': { an: boolean };               // Musik/Klänge an/aus

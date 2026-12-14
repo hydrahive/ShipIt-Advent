@@ -1,3 +1,4 @@
+import { klassik } from './klassik';
 import { emit, on } from '../core/events';
 import { KEYS, load, save } from '../core/store';
 import { alle } from '../timer/uhr';
@@ -93,7 +94,7 @@ function bedienung() {
   el.innerHTML = `<button aria-label="Ton einstellen" aria-expanded="false" aria-controls="ton-menue">
     <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
     <path d="M2 9H6L12 4V20L6 15H2Z" fill="currentColor"/><path class="ton-welle" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button>
-    <div id="ton-menue" hidden><label><input type="checkbox"> Klänge</label><label><input type="checkbox"> Musik</label></div>`;
+    <div id="ton-menue" hidden><label><input type="checkbox"> Klänge</label><label><input type="checkbox"> Musik</label><small aria-live="polite"></small></div>`;
   leiste.append(el);
   const taste = el.querySelector('button')!;
   const menu = el.querySelector('div')!;
@@ -114,21 +115,14 @@ function bedienung() {
     emit('ton', { an });
   }
   // Auch eine gespeicherte Freigabe erst bei einer Nutzeraktion wiedergeben.
-  let lied: HTMLAudioElement | undefined;
+  const titel = menu.querySelector('small')!;
+  const liste = klassik(el, titel, () => {
+    musik.checked = ton.musik = false;
+    titel.textContent = 'Musik nicht verfügbar.';
+    aktualisieren();
+  });
   function wiedergabe() {
-    if (!ton.musik) { lied?.pause(); return; }
-    if (!lied) {
-      lied = new Audio('./audio/musik.mp3');
-      lied.loop = true;
-      lied.volume = .23;
-      el.append(lied);
-    }
-    void lied.play().catch(() => {
-      if (lied?.paused && ton.musik) {
-        musik.checked = ton.musik = false;
-        aktualisieren();
-      }
-    });
+    if (ton.musik) liste.an(); else liste.aus();
   }
   musik.onchange = () => {
     ton.musik = musik.checked;

@@ -6,30 +6,34 @@
 }
 #deko button {
   position:relative; pointer-events:auto; width:30px; height:32px; border:0; padding:0;
-  background:transparent; color:var(--farbe); animation:farblauf 32s var(--phase) infinite;
+  background:transparent; color:var(--farbe);
+  /* Lead 021: kein animiertes color mehr (zwang je Frame Neuzeichnen aller Schatten/Lichthöfe → 45 statt 60 FPS).
+     Farbwechsel jetzt per Deckkraft-Überblendung einer zweiten Glas-Ebene (compositor-only). */
 }
 #deko button::before {
   content:''; position:absolute; pointer-events:none; top:-20px; left:50%; translate:-50%; width:170px; height:225px;
-  background:radial-gradient(ellipse at 50% 20%,currentColor,transparent 71%); opacity:.23; mix-blend-mode:screen;
+  background:radial-gradient(ellipse at 50% 20%,currentColor,transparent 71%); opacity:.16;
+  /* Lead 021: mix-blend-mode:screen über dem WebGL-Canvas kostete ≈ 10 FPS (45 statt 55); normale Deckkraft wirkt auf dunklem Grund fast gleich. */
 }
 .fassung {
   position:absolute; left:10px; top:var(--hang); width:10px; height:6px; border-radius:2px;
   background:repeating-linear-gradient(#29170377 0 1px,transparent 1px 2px),linear-gradient(90deg,#563619,#fff2ac,#ac7435,#492917);
-  transform-origin:50% 0; animation:pendel 4.7s var(--phase) infinite ease-in-out;
+  transform-origin:50% 0; animation:pendel 4.7s var(--phase) infinite ease-in-out; will-change:transform;
 }
 .glas {
   position:absolute; top:5px; left:-2px; width:14px; height:19px; border-radius:42% 42% 56% 56%;
   background:radial-gradient(ellipse 20% 30% at 24% 31%,white 15%,#fffb 36%,transparent 80%),
     radial-gradient(ellipse at 62% 85%,#fffc,transparent 15%),radial-gradient(ellipse at 50% 58%,#fff9b4,currentColor 42%,#38140a 92%);
   box-shadow:inset 1px 0 2px #fff9,inset -1px 0 2px #fffdba99,0 0 6px currentColor,0 0 16px 3px currentColor;
-  animation:flackern 21s var(--phase) infinite;
+  animation:flackern 21s var(--phase) infinite; will-change:opacity;
 }
-.glas::before { content:''; position:absolute; inset:-30px; pointer-events:none; mix-blend-mode:plus-lighter;
-  background:radial-gradient(closest-side,currentColor 5%,transparent 72%); opacity:.4; }
+.glas.wechsel { position:absolute; inset:0; color:var(--wechsel); opacity:0; animation:wechsel 32s var(--phase) infinite; }
+.glas::before { content:''; position:absolute; inset:-30px; pointer-events:none;
+  background:radial-gradient(closest-side,currentColor 5%,transparent 72%); opacity:.32; }
 .glas::after { content:''; position:absolute; inset:1px 2px 3px; border-radius:50%;
   border-left:1px solid #fff9; border-bottom:1px solid #fff8; rotate:19deg; }
 .glas svg { position:relative; display:block; filter:drop-shadow(0 1px 1px #621e0b); }
-@keyframes farblauf { 42%,55% { color:var(--wechsel); } }
+@keyframes wechsel { 0%,36%,61%,100% { opacity:0 } 42%,55% { opacity:1 } }
 @keyframes pendel { 0%,100% { transform:rotate(-7deg); } 50% { transform:rotate(8deg); } }
 @keyframes flackern { 79%,80%,81% { opacity:1 } 79.5%,80.5% { opacity:.58 } }
 body:has(#huette) .werkbank { display:none; }

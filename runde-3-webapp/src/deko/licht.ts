@@ -19,7 +19,7 @@ export function lichter(kette: HTMLElement) {
       licht.innerHTML = `<span class="fassung"><i class="glas"><svg aria-hidden="true" viewBox="0 0 16 21">
         <path d="M6 1L4 13M10 1L12 13" stroke="#593016"/>
         <path d="M4 13L6 10L8 14L10 10L12 13" stroke="#ffffdf" fill="none" stroke-width="1.3"/>
-      </svg></i></span>`;
+      </svg><i class="glas wechsel" aria-hidden="true"></i></i></span>`;
       licht.onclick = () => {
         if (!document.documentElement.hasAttribute('data-ruhe'))
           licht.animate([{filter:'brightness(2)'},{filter:'none'}],{duration:600});

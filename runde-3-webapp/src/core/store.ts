@@ -6,6 +6,7 @@ export const KEYS = {
   vorrat: 'vorrat',        // string[] Zutat-IDs „hab ich“
   abgehakt: 'abgehakt',    // string[] Einkaufszeilen
   timer: 'timer',          // Timer[]
+  ablauf: 'ablauf',      // Rezept, Schrittnummer, Endzeit oder Pausenrest
   ton: 'ton',              // { musik: boolean; klaenge: boolean }
   klicker: 'klicker',      // Spielstand Plätzchen-Klicker
   backplan: 'backplan',    // { start: string; oefen: number }
