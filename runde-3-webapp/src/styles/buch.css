@@ -328,21 +328,45 @@ body:has(#huette) #app .buch.nah {--hoehe:calc(100% - 188px); width:min(94vw,735
    dem schmaleren, weiter hinten liegenden Buchschnitt. */
 @media (min-width:960px) and (min-height:640px) {
   #app .buch:not(.nah) {
-    perspective:max(800px,97dvh);
-    --winkel:clamp(11.5deg,atan2(var(--flucht-y,22vh),90vh),12deg);
-    width:clamp(52vw,var(--buch-b,54vw),min(54.5vw,1160px));
+    perspective:max(695px,88dvh);
+    --winkel:clamp(12deg,atan2(calc(100vh - var(--flucht-y,22vh)),380vh),13.9deg);
+    width:clamp(52vw,var(--buch-b,53vw),min(53.8vw,1160px));
   }
   .buch:not(.nah) #buch-reiter {inset-inline:3%; bottom:calc(100% - 24px); gap:5px}
   .buch:not(.nah) #buch-reiter a {font-size:clamp(1rem,1.22vw,1.24rem); transform:rotate(-1.5deg); min-height:63px; padding:4px 2px 18px}
   .buch:not(.nah) #buch-reiter a:nth-child(even) {transform:rotate(1.5deg)}
   .buch:not(.nah) #buch-reiter a[data-kapitel="kuchen-stollen"] {max-width:5.5em}
-  .buch:not(.nah) .buch-papier .buch-text {font-size:1.1rem}
+  .buch:not(.nah) .buch-papier :is(.buch-text,.plakette,.rz-hinweis,.rz-ofen,.ablauf-zeit,.ablauf-einstieg p),
+  .buch:not(.nah) .buch-papier>:is(a,small) {font-size:1.14rem}
+  #app .buch:not(.nah):not(.geschlossen) {--hoehe:min(680px,50dvh,calc(100% - 180px))}
+  .buch:not(.nah) .rz-kopf .rz-untertitel {margin:.12em 0}
+  .buch:not(.nah) .rz-mengen p {padding:.04em 0; line-height:1.34}
   .buch-bogen>.buch-papier:not(:only-child) {transform:skewY(1.1deg); transform-origin:right center}
   .buch-bogen>.buch-papier:last-child:not(:only-child) {transform:skewY(-1.1deg); transform-origin:left center}
-  .buch:not(.geschlossen) .buch-buehne {background:linear-gradient(90deg,var(--rot-dunkel),var(--tinte) 50%,var(--rot-dunkel)); box-shadow:0 0 0 6px var(--rot-dunkel),0 19px 0 4px var(--tinte),3px 26px 8px var(--buch-schatten),14px 36px 29px 11px var(--buch-schatten)}
+  .buch:not(.geschlossen) .buch-buehne {background:linear-gradient(90deg,var(--rot-dunkel),var(--tinte) 50%,var(--rot-dunkel)); box-shadow:0 0 0 5px var(--rot-dunkel),0 17px 0 5px var(--tinte),0 22px 2px 6px var(--schwarz),3px 24px 12px 9px var(--buch-schatten)}
   .buch:not(.geschlossen) .buch-buehne::before {inset:96% 1px -17px; background:linear-gradient(90deg,var(--buch-schatten),transparent 6% 40%,var(--buch-schatten) 48%,var(--tinte) 50%,var(--buch-schatten) 52%,transparent 60% 94%,var(--buch-schatten)),repeating-linear-gradient(178.9deg,var(--papier) 0 2px,var(--ocker) 2px 3px,var(--papier) 3px 5px,var(--buch-schatten) 5px 6px)}
   .buch:not(.nah) .buch-papier::after {background:linear-gradient(90deg,var(--tinte),var(--buch-schatten) 2%,transparent 8%,var(--buch-licht) 17%,transparent 48%,transparent 91%,var(--buch-schatten) 105%)}
 }
 
 /* Lead 029: Seit 033 beginnt der Text höher – Randkritzel kleiner und höher, damit sie nie auf Text liegen. */
 .buch .buch-papier > :is(.rand-0,.rand-1) {top:2px; width:22px; height:22px}
+/* Auflagebrett und sein Schatten liegen auf dem Tisch, nicht auf den Blättern.
+   Die breite Halbschattenzone geht am Bund in den schmalen Kontaktkern über. */
+.buch:not(.geschlossen)::before,.buch:not(.geschlossen)::after {content:''; position:absolute; pointer-events:none}
+.buch:not(.geschlossen)::before {
+  inset:8% -10% -12%; border-radius:12%; filter:blur(11px);
+  background:radial-gradient(ellipse 52% 9% at 50% 91%,var(--schwarz) 12%,transparent),
+    radial-gradient(ellipse 72% 45% at 50% 66%,var(--schwarz) 40%,transparent 78%);
+}
+.buch:not(.geschlossen)::after {
+  inset:4% -4% -5%; border-radius:3%; z-index:0;
+  background:linear-gradient(90deg,var(--tinte),var(--ocker) 6%,var(--tinte) 48%,var(--schwarz) 51%,var(--tinte) 93%,var(--ocker) 99%,var(--tinte));
+  clip-path:polygon(8% 0,92% 0,100% 97%,99% 100%,1% 100%,0 97%);
+  box-shadow:inset 0 -7px 5px var(--tinte);
+}
+.buch-fuss {z-index:1}
+@media (min-width:960px) and (min-height:640px) {
+  .buch:not(.nah):not(.geschlossen)::after {inset:2% -5.7% -7.6%}
+  .buch:not(.nah) #buch-reiter {inset-inline:4%; bottom:calc(100% - 28px)}
+  .buch:not(.nah) .buch-buehne::after {content:''; position:absolute; inset:auto -1% -26px; height:8px; border-radius:50%; pointer-events:none; background:radial-gradient(ellipse at center,var(--schwarz),transparent 74%); filter:blur(2px)}
+}
