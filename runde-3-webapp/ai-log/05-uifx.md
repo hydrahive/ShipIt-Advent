@@ -127,3 +127,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
 - **Ergebnis:** Auch mit laufendem Timer und vollem Korb müssen die Bedienelemente getrennt bleiben.
 - **Belege:** tests/deko.mjs; drei Geräte unter Vulkan.
+
+### 019 · 2026-12-14 01:15 CET · test(r3): Backplanfelder mit gefülltem Korb ablichten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Erst mit Rezept im Korb erscheinen die Eingabefelder für Start und Ofenwahl.
+- **Belege:** tests/deko.mjs:144–149; Bildreihe *-felder.png.

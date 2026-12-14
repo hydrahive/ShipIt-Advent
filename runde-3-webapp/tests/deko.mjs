@@ -140,6 +140,12 @@ try {
     await page.waitForSelector('#leiste-korb');
     await kopf();
     await page.screenshot({path:`${qa}/${name}-kopf.png`});
+    await page.goto(host.url+'?felder#/backplan');
+    await page.waitForSelector('.pl-felder input');
+    await kopf();
+    assert(await page.evaluate(()=>[...document.querySelectorAll('.pl-felder input,.pl-felder select')]
+      .every(el=>getComputedStyle(el).borderBottomStyle==='double' && el.clientHeight>=40)));
+    await page.screenshot({path:`${qa}/${name}-felder.png`});
     await page.goto(host.url+'?muster');
     await elf.waitFor();
     await page.evaluate(html=>{
