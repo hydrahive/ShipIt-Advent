@@ -218,3 +218,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Stil, Deko und Elf (fx, 003/0
 - **Prompt/Auftrag:** prompts/035-fx-schnee-draussen.md
 - **Ergebnis:** Der GPU-Kaltstart lieferte leere Hilfsbilder. Direkt gezeichnete Kreise und weiche Verläufe brauchen keine separaten Sprite-Kontexte.
 - **Belege:** Pixeltest Handy: vor der Änderung 0 Innenpixel bei 56 × 78 px; erneuter GPU-Lauf folgt.
+
+### 032 · 2026-12-14 04:39 CET · test(r3): Abgeschnittenes Fenster im Bildrückfall prüfen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/035-fx-schnee-draussen.md
+- **Ergebnis:** Beim Tablet liegt das Fenster des Hochformatfotos oberhalb des sichtbaren Ausschnitts. Dort darf kein Ersatzschnee erscheinen.
+- **Belege:** tests/deko.mjs; bei sichtbarem Fenster unverändert Pixelprüfung, sonst unsichtbarer Canvas.

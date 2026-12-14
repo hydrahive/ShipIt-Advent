@@ -270,7 +270,13 @@ try {
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.goto(host.url+'?huette=bild#/inhalt');
     await page.waitForFunction(()=>window.__R3__?.huette?.messung().foto);
-    await scheibe('bild');
+    const ausserhalb=await page.evaluate(()=>{
+      const [x,y,w,h]=window.__R3__.huette.anker().fenster;
+      return x+w<=0 || y+h<=0 || x>=innerWidth || y>=innerHeight;
+    });
+    // Bei mittigem Cover kann das gesamte Fenster oberhalb des Tablets liegen.
+    if(ausserhalb) assert(await page.locator('#fensterschnee').isHidden());
+    else await scheibe('bild');
     if(name==='handy') {
       await page.setViewportSize({width:844,height:390});
       await page.waitForFunction(()=>window.__R3__.huette.messung().format==='quer' && document.querySelector('#huette img')?.src.includes('/quer/'));
