@@ -170,7 +170,7 @@
     perspective:max(960px,125dvh);
     width:clamp(53vw,var(--buch-b,55vw),min(55.2vw,1180px));
     left:clamp(calc((100% - 100vw)/2),calc(var(--buch-x,50vw) - 50vw),4vw);
-    top:clamp(0px,calc(var(--buch-y,66vh) - 50vh),calc(50% - var(--hoehe)/2 - 68px));
+    top:clamp(0px,calc(var(--buch-y,66vh) - 50vh),calc(50% - var(--hoehe)/2 - 83px));
   }
   #app .buch.geschlossen {--hoehe:min(750px,58dvh,calc(100% - 156px))}
 }
@@ -230,7 +230,7 @@ body:has(#huette) {isolation:isolate}
     width:clamp(89vw,var(--buch-b,92vw),94vw);
     max-width:690px;
     --hoehe:min(810px,61dvh,calc(100% - 194px));
-    top:clamp(0px,calc(var(--buch-y,66vh) - 50vh),calc(50% - var(--hoehe)/2 - 68px));
+    top:clamp(0px,calc(var(--buch-y,66vh) - 50vh),calc(50% - var(--hoehe)/2 - 83px));
   }
 }
 /* Tischansicht und stufenlose Fahrt zum Lesen. Kein Skalieren der Schrift. */
