@@ -286,3 +286,14 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
 - **Ergebnis:** Die Übernahme durch den Worker kann vor dem Dekodieren erfolgen. Offline bleibt bei fehlendem Format die Ersatzbühne sichtbar.
 - **Belege:** src/huette/buehne.ts
+
+### 042 · 2026-12-14 01:59 CET · Vulkan-Folge und Offline-Wiederkehr mit Bild und Buch
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
+- **Ergebnis:** Kopie 9982fcb mit 019 (2145f41) und 021 (3035d3b), huette vor deko. 181 Frames in 3016–3017 ms auf drei Touchgrößen. Handy 1576145 Bytes, ohne Bilder 223161. PWA samt zusätzlicher Offline-Fotoprüfung grün.
+- **Belege:** SHIPIT_PORT=18258 unter Sperre: npm run typecheck; npm run build; node tests/huette.mjs; node tests/pwa.mjs; _work/qa/r3-world-huette/
+- **Bildurteil Desktop-Folge (openai/gpt-5):** „Ja: Kaminfeuer und Ofenglut sichtbar, warm und glaubhaft. Funken kaum erkennbar. Baumlichter sichtbar, leicht zu gleichmäßig – etwas künstlich. Mehlstaub vorhanden, aber statisch/zu ordentlich. Lichtflackern nur minimal zwischen den Frames. Insgesamt stimmig, aber leicht ins Inszenierte, nicht kitschig.“
+- **Bildurteil Handy-Folge (openai/gpt-5):** „Kaminfeuer und Ofenglut klar sichtbar, wirken warm und plausibel. Funken kaum erkennbar. Baumlichter stimmig, nicht übertrieben. Mehlstaub sichtbar, aber sehr gleichmäßig – etwas gestellt. Lichtflackern lässt sich in Standbildern kaum beurteilen; die drei Zeitpunkte zeigen kaum Veränderung. Insgesamt eher natürlich, leicht inszeniert.“
+- **Ausschnitt Handy:** „Drei nebeneinander stehende Aufnahmen eines Kaminfeuers: brennende Holzscheite, lodernde Flammen, aufsteigende Funken, unten Glut; dahinter eine gemauerte Feuerstelle.“
+- **Kachel-Maximum** (32 px, Frames 1/8): Desktop gesamt 33,3, Feuer 29,9; Handy gesamt 16,0, Feuer 12,0 von 255.
