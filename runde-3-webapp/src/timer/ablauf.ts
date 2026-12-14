@@ -1,4 +1,4 @@
-import { emit } from '../core/events';
+import { emit, on } from '../core/events';
 import { KEYS, load, save } from '../core/store';
 import type { Rezept } from '../core/types';
 import { REZEPTE } from '../data';
@@ -79,4 +79,93 @@ export function initAblauf() {
   document.addEventListener('visibilitychange', () => aktualisieren(false));
   window.addEventListener('pageshow', () => aktualisieren(false));
   aktualisieren();
+}
+
+import { sanduhr } from './sand';
+import './ablauf.css';
+
+function restzeit(ms: number) {
+  const s = Math.ceil(ms / 1000);
+  return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+}
+
+const ansichten = new Map<HTMLElement, () => void>();
+export function ablaufAnzeige(rezept: Rezept, el: HTMLElement): () => void {
+  ansichten.get(el)?.();
+  el.innerHTML = `<button class="knopf gruen ab-start" aria-label="Ablauf starten">▶ Ablauf starten</button>
+    <div class="ab-lauf" hidden><div class="ab-info">${sanduhr}<strong></strong></div>
+    <div class="ab-tasten"><button aria-label="Zurück">⏮</button><button aria-label="Pause">Ⅱ</button>
+    <button aria-label="Erledigt">Erledigt ✓</button><button aria-label="Überspringen">⏭</button>
+    <button aria-label="Abbrechen">✕</button></div></div>`;
+  const [start, vor, halt, ok, auslassen, ende] = el.querySelectorAll('button');
+  const block = el.querySelector<HTMLElement>('.ab-lauf')!;
+  const info = block.querySelector('strong')!;
+  start.onclick = () => {
+    const alt = zustand();
+    if (!alt || confirm(`Ablauf „${alt.titel}“ beenden und „${rezept.titel}“ starten?`)) starteAblauf(rezept.id);
+  };
+  vor.onclick = zurueck;
+  halt.onclick = () => zustand()?.laeuft ? pause() : fortsetzen();
+  ok.onclick = auslassen.onclick = weiter;
+  ende.onclick = abbrechen;
+  function zeichne() {
+    const z = zustand();
+    const aktiv = z?.rezeptId === rezept.id;
+    start.hidden = aktiv;
+    block.hidden = !aktiv;
+    el.parentElement?.querySelectorAll('.rz-schritt').forEach((e,i) => e.toggleAttribute('data-aktiv', aktiv && i+1 === z.schritt));
+    if (!aktiv) return;
+    const rest = z.zeit ? `noch ${restzeit(z.restMs)}` : z.minuten ? `ca. ${z.minuten} min` : 'Handarbeit';
+    const text = `Schritt ${z.schritt} von ${z.von} · ${z.name} · ${z.laeuft ? '' : 'Pause · '}${rest}`;
+    if (info.textContent !== text) info.textContent = text;
+    vor.disabled = z.schritt === 1;
+    ok.hidden = z.zeit;
+    ok.disabled = !z.laeuft;
+    halt.setAttribute('aria-label', z.laeuft ? 'Pause' : 'Fortsetzen');
+    halt.textContent = z.laeuft ? 'Ⅱ' : '▶';
+  }
+  zeichne();
+  const aus = on('ablauf', zeichne);
+  const entfernen = () => { aus(); ansichten.delete(el); };
+  ansichten.set(el, entfernen);
+  return entfernen;
+}
+
+export function andocken(band: HTMLElement) {
+  const chip = document.createElement('a');
+  chip.className = 'ablauf-chip';
+  chip.innerHTML = '<strong></strong><b></b>';
+  on('ablauf', () => {
+    const z = zustand();
+    if (!z) return chip.remove();
+    if (!chip.isConnected) { band.prepend(chip); band.scrollLeft = 0; }
+    chip.href = `#/rezept/${z.rezeptId}/zubereitung`;
+    const titel = `${z.titel} · ${z.schritt}/${z.von}`;
+    const text = `${z.name}${z.zeit ? ' '+restzeit(z.restMs) : ''}${z.laeuft ? '' : ' Ⅱ'}`;
+    if (chip.firstChild!.textContent !== titel) chip.firstChild!.textContent = titel;
+    if (chip.lastChild!.textContent !== text) chip.lastChild!.textContent = text;
+    chip.title = `${titel} ${text}`;
+  });
+  // Auch Doppelseiten und vom Buch nach der Animation eingesetzte Seiten erfassen.
+  function verbinden() {
+    for (const [el, aus] of ansichten) if (!el.isConnected) aus();
+    document.querySelectorAll<HTMLElement>('.rz-zubereitung').forEach(seite => {
+      let platz = seite.querySelector<HTMLElement>('.rz-ablauf');
+      if (platz && ansichten.has(platz)) return;
+      const hash = seite.closest<HTMLElement>('[data-hash]')?.dataset.hash;
+      const rezept = finde(platz?.dataset.rezept ?? hash?.split('/')[2] ?? '');
+      if (!rezept) return;
+      if (!platz) {
+        platz = document.createElement('section');
+        platz.className = 'rz-ablauf';
+        seite.querySelector('.rz-schritte')!.before(platz);
+      }
+      ablaufAnzeige(rezept, platz);
+    });
+  }
+  on('route', () => requestAnimationFrame(verbinden));
+  new MutationObserver(changes => {
+    if (changes.some(c => [...c.addedNodes, ...c.removedNodes].some(n => n instanceof Element &&
+      (n.matches('.rz-zubereitung') || n.querySelector('.rz-zubereitung'))))) verbinden();
+  }).observe(document.getElementById('app')!, {childList:true, subtree:true});
 }

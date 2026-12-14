@@ -183,3 +183,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
 - **Ergebnis:** Arbeit wartet auf Bestätigung, zeitgebundene Schritte holen verpasste Wechsel nach. Die Suite prüft echte Rezepte per Touch und Zeitsprung.
 - **Belege:** src/timer/ablauf.ts, uhr.ts, tests/ablauf.mjs (Anzeige folgt)
+
+### 027 · 2026-12-14 01:57 CET · Ablauf in der Zubereitung und als ersten Chip zeigen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
+- **Ergebnis:** Bestehende und neue Rezeptseiten erhalten die kompakte Anzeige. Die Leiste reserviert den linken Bereich nur einmal.
+- **Belege:** src/timer/ablauf.ts, ablauf.css, index.ts, timer.css

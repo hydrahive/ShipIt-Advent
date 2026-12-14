@@ -1,3 +1,5 @@
+import { andocken, initAblauf, zustand } from './ablauf';
+export { ablaufAnzeige } from './ablauf';
 import { starteFolge } from './uhr';
 import { sanduhr, fuellung } from './sand';
 import { on } from '../core/events';
@@ -187,6 +189,7 @@ function chips() {
   band.className = 'uhr-band';
   band.setAttribute('aria-label', 'Eieruhren');
   leiste.append(band);
+  andocken(band);
   const links = new Map<string, HTMLAnchorElement>();
   on('timer:tick', () => {
     const zeiten = alle();
@@ -214,7 +217,7 @@ function chips() {
 
 let sperre: WakeLockSentinel | undefined;
 let warte = false;
-const wach = () => !document.hidden && alle().some(laeuft);
+const wach = () => !document.hidden && (alle().some(laeuft) || !!zustand()?.laeuft);
 async function bildschirm() {
   if (!navigator.wakeLock || warte) return;
   if (sperre?.released) sperre = undefined;
@@ -234,10 +237,12 @@ export function init() {
   registriere('timer', (_, el) => seite(el));
   chips();
   let aktiv = false;
-  on('timer:tick', () => {
+  function wachPruefen() {
     const soll = wach();
     if (aktiv !== soll) { aktiv = soll; void bildschirm(); }
-  });
+  }
+  on('timer:tick', wachPruefen);
+  on('ablauf', wachPruefen);
   on('timer:fertig', ({name, id}) => {
     try { navigator.vibrate?.([300,100,300]); } catch { /* optional */ }
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
@@ -252,4 +257,5 @@ export function init() {
     }).catch(direkt);
   });
   startUhr();
+  initAblauf();
 }
