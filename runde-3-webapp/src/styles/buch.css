@@ -226,3 +226,15 @@
   #buch-reiter a[aria-current] {translate:0 -10px; box-shadow:0 9px var(--papier),0 10px 5px var(--buch-schatten)}
 }
 .buch.geschlossen #buch-reiter,.buch.geschlossen .buch-menue {display:none}
+/* Die Hütte gehört der Szenenebene. Ohne Szene bleibt der alte Tisch erhalten. */
+body:has(#huette) #app:has(.buch) {background:transparent}
+body:has(#huette) :is(.werkbank,.buch .buch-tisch) {display:none}
+body:has(#huette) {isolation:isolate}
+@media (max-width:899px) and (orientation:portrait) {
+  body:has(#huette) #app .buch {
+    width:clamp(89vw,var(--buch-b,92vw),94vw);
+    max-width:690px;
+    --hoehe:min(810px,69dvh,calc(100% - 194px));
+    top:clamp(0px,calc(var(--buch-y,66vh) - 50vh),calc(50% - var(--hoehe)/2 - 84px));
+  }
+}
