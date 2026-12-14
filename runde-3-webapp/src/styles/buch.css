@@ -370,3 +370,5 @@ body:has(#huette) #app .buch.nah {--hoehe:calc(100% - 188px); width:min(94vw,735
   .buch:not(.nah) #buch-reiter {inset-inline:4%; bottom:calc(100% - 28px)}
   .buch:not(.nah) .buch-buehne::after {content:''; position:absolute; inset:auto -1% -26px; height:8px; border-radius:50%; pointer-events:none; background:radial-gradient(ellipse at center,var(--schwarz),transparent 74%); filter:blur(2px)}
 }
+/* Die kleinste Satzspiegel-Einrückung ist 17px. */
+.buch-randzone {position:absolute; top:0; bottom:0; width:15px; overflow:hidden; pointer-events:none}

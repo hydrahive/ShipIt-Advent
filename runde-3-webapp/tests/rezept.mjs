@@ -139,6 +139,12 @@ try {
     await warten(ziel(rezept,'zutaten'));
     await bild('zutaten');
     const links = await lesbarkeit(page);
+    const flecken = await l('.buch-fleck').evaluateAll(els=>els.map(f=>{
+      const rand=f.parentElement, satz=rand.closest('.buch-papier').querySelector('.buch-text');
+      const css=getComputedStyle(satz);
+      return getComputedStyle(rand).overflow==='hidden' && rand.offsetWidth <= Math.min(parseFloat(css.paddingLeft),parseFloat(css.paddingRight));
+    }));
+    assert.ok(flecken.length>=3 && flecken.every(Boolean));
     if (rezept.herkunft) {
       assert.equal(await l('.rz-land img').count(),1);
       assert.ok(await l('.rz-land img').evaluate(async img=>{await img.decode();return img.naturalWidth>0}));

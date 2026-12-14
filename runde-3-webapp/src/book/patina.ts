@@ -27,8 +27,13 @@ export function patina(blatt: HTMLElement, nummer: number) {
     fleck.className = `buch-fleck spur-${arten[(nummer+i*2)%arten.length]}`;
     fleck.setAttribute('aria-hidden','true');
     fleck.style.top = `${8 + i*29 + zufall()*12}%`;
-    fleck.style.setProperty((nummer+i)%2 ? 'right' : 'left', '-19px');
+    // Die feste Maske bleibt außerhalb des Textsatzes, nur der Abdruck dreht sich.
+    const randzone = document.createElement('span');
+    randzone.className = 'buch-randzone';
+    randzone.style.setProperty((nummer+i)%2 ? 'right' : 'left', '0');
+    fleck.style.setProperty((nummer+i)%2 ? 'right' : 'left', '-28px');
     fleck.style.rotate = `${zufall()*70-35}deg`;
-    blatt.append(fleck);
+    randzone.append(fleck);
+    blatt.append(randzone);
   }
 }
