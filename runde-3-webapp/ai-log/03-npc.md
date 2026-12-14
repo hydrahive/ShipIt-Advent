@@ -183,3 +183,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
 - **Ergebnis:** Süße, Schalenfrüchte, Getreide, Schmalz und alkoholhaltige Zutaten werden unabhängig vom Rezept bewertet.
 - **Belege:** src/data/zutaten/welt-1.ts
+
+### 027 · 2026-12-14 01:47 CET · Plätzchen 17–22 von Basler Brunsli bis Ricciarelli
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
+- **Ergebnis:** Die griechische Sirupvariante verwendet Petimezi statt Honig; Weinbrand im Buttergebäck bleibt gekennzeichnet.
+- **Belege:** src/data/rezepte/plaetzchen-welt.ts
