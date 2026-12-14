@@ -1,8 +1,6 @@
-import { geschichte } from './geschichte';
 import { zubereitung } from './zubereitung';
 import { registriere } from '../core/seiten';
 import { REZEPTE } from '../data';
-import { rezeptTimerSeite } from '../timer';
 import { zutaten } from './zutaten';
 import '../styles/rezept.css';
 
@@ -17,8 +15,6 @@ export function init(): void {
     switch (route.teil) {
       case 'zutaten': return zutaten(r, el);
       case 'zubereitung': return zubereitung(r, el);
-      case 'timer': return rezeptTimerSeite(r, el);
-      case 'geschichte': return geschichte(r, el);
     }
   });
 }

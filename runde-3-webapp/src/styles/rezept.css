@@ -10,7 +10,7 @@
 .rz-kopf .rz-untertitel {text-align:left; font:700 1.35rem/1.05 var(--hand); color:var(--gruen-dunkel)}
 .rz-kopf .rz-foto {margin:0; width:100%; box-sizing:border-box; transform:rotate(4deg); padding:5px 5px 10px}
 .rz-kopf .rz-foto::before {height:16px; top:-6px; transform:rotate(-12deg)}
-.rz-kopf img {aspect-ratio:4/3}
+.rz-kopf .rz-foto img {aspect-ratio:4/3}
 .rz-mengen {border-top:2px solid var(--gruen); padding:4px 0}
 .rz-mengen h3 {font:700 1.45rem var(--hand); margin:.28em 0 .1em}
 .rz-mengen p::before {content:'✧'; color:var(--rot-dunkel); margin-right:.4em}
@@ -51,7 +51,15 @@
 .rz-geschichte .seite-titel {margin:0 auto .12em; font-size:clamp(1.9rem,4vw,2.7rem)}
 .rz-vignette {display:block; width:auto; height:clamp(70px,14dvh,148px); margin:auto; transform:rotate(-4deg)}
 .rz-geschichte p {margin:.45em auto; text-wrap:pretty}
-.rz-geschichte .zettel {margin:15px 3px 12px; padding:.7em .5em .4em; font-size:1.32rem}
+.rz-land {display:flex; align-items:center; gap:7px; color:var(--gruen-dunkel); font-weight:bold; margin:.35em 0}
+.rz-land img {box-shadow:0 1px 3px var(--buch-schatten); flex:none}
+.rz-notiz {margin:24px 6px 12px; padding:16px; background:linear-gradient(90deg,transparent 5%,var(--buch-licht) 5.5%,transparent 6%),repeating-linear-gradient(transparent 0 25px,color-mix(in srgb,var(--gruen) 18%,transparent) 25px 26px),var(--papier); font:700 1.36rem/26px var(--hand); color:var(--tinte); rotate:-1.6deg}
+.rz-notiz h3 {margin:.3em auto; color:var(--rot-dunkel)}
+.rz-notiz .rz-tipp {text-align:left; color:var(--gruen-dunkel)}
+.rz-notiz .rz-vignette {height:92px}
+.rz-ablauf:empty {display:none}
+.rz-schritt[data-aktiv] {background:var(--papier); outline:2px solid var(--gold)}
+.rz .rz-start {min-height:32px; padding:2px 14px; line-height:1.15}
 .rz-geschichte .stempel {display:table; margin:.6em auto .2em; transform:rotate(-4deg)}
 .rz-daten {text-align:center; font-weight:bold; color:var(--gruen-dunkel)}
 .rz-sterne {font-size:1.4rem; color:var(--rot-dunkel); letter-spacing:.12em; text-shadow:1px 1px var(--gold)}

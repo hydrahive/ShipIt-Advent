@@ -4,7 +4,7 @@ import { REZEPTE } from '../data';
 import { on } from '../core/events';
 import { ausHash, gehe, route, zuHash } from '../core/router';
 import type { Route } from '../core/types';
-import { ausgabe, breit, eigeneSeiten, folge, titel, type Ausgabe } from './seiten';
+import { aktuell as buchroute, ausgabe, breit, eigeneSeiten, folge, titel, type Ausgabe } from './seiten';
 import { bewegung } from './blatt';
 
 export function init(): void {
@@ -136,11 +136,16 @@ export function init(): void {
     const r = liste[i + richtung]?.[0];
     if (r) zeigen(r, false, ziehen);
   }
-  on('route', ({ nach }) => zeigen(ausHash(nach), true));
+  on('route', ({ nach }) => {
+    const alt = ausHash(nach);
+    const neu = buchroute(alt);
+    if (neu !== alt) history.replaceState(history.state, '', zuHash(neu));
+    zeigen(neu, true);
+  });
   breit.addEventListener('change', () => {
     schluss(false, false);
     aktuell.entfernen();
-    aktuell = ausgabe(route());
+    aktuell = ausgabe(buchroute(route()));
     feld.append(aktuell.el);
     aktualisieren();
   });
@@ -166,7 +171,7 @@ export function init(): void {
   buch.addEventListener('click', e => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#/"]');
-    if (a) { e.preventDefault(); zeigen(ausHash(a.hash)); }
+    if (a) { e.preventDefault(); zeigen(buchroute(ausHash(a.hash))); }
   });
   feld.onpointerdown = e => {
     klappe();

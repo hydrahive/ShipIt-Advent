@@ -13,17 +13,24 @@ const namen = { einband: 'Einband', inhalt: 'Inhalt', suche: 'Suche', backkorb: 
 export const titel = (r: Route) => r.seite === 'rezept' ? r.teil[0].toUpperCase() + r.teil.slice(1) : namen[r.seite];
 export const breit = matchMedia('(min-width:900px), (min-width:700px) and (orientation:landscape)');
 // Der Einband zählt nicht mit. Inhaltsverzeichnis und Papier benutzen dieselbe Folge.
+export function aktuell(r: Route): Route {
+  if (r.seite !== 'rezept') return r;
+  if (r.teil === 'geschichte') return { ...r, teil:'zutaten' };
+  if (r.teil === 'timer') return { ...r, teil:'zubereitung' };
+  return r;
+}
+const imBuch = (r: Route) => aktuell(r) === r;
 function nummern() {
-  return new Map(seitenfolge().map((s, i) => [zuHash(s), i]));
+  return new Map(seitenfolge().filter(imBuch).map((s, i) => [zuHash(s), i]));
 }
 
 export function folge(r: Route): Route[][] {
-  const liste = breit.matches ? doppelseiten().map(([l, rechts]) => rechts ? [l, rechts] : [l])
-    : seitenfolge().map(s => [s]);
+  const liste = breit.matches ? doppelseiten().filter(([l]) => imBuch(l)).map(([l, rechts]) => rechts ? [l, rechts] : [l])
+    : seitenfolge().filter(imBuch).map(s => [s]);
   // Direktlinks außerhalb der aktuellen Filterfolge bleiben lesbar.
   if (r.seite === 'rezept' && !nummern().has(zuHash(r))) {
-    const teile = (['zutaten','zubereitung','timer','geschichte'] as const).map(teil => ({ ...r, teil }));
-    liste.splice(breit.matches ? 2 : 3, 0, ... (breit.matches ? [teile.slice(0,2), teile.slice(2)] : teile.map(s => [s])));
+    const teile = (['zutaten','zubereitung'] as const).map(teil => ({ ...r, teil }));
+    liste.splice(breit.matches ? 2 : 3, 0, ...(breit.matches ? [teile] : teile.map(s => [s])));
   }
   return liste;
 }
