@@ -654,3 +654,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/036b-world-feuer-desktop.md
 - **Ergebnis:** Auftrag 036b: main 92e5384, flocken.visible und der Rückfall bleiben erhalten.
 - **Belege:** ai-log/01-world.md
+
+### 091 · 2026-12-14 05:06 CET · Glühkugel entfernen und den heißen Kern auf Gold begrenzen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036b-world-feuer-desktop.md
+- **Ergebnis:** Hohe lineare Farbwerte (6,6/3,8/1,34) füllten die ACES-Schulter. Nur die heißesten Stellen erhalten jetzt einen hellen Kern.
+- **Belege:** src/huette/stube/fire.ts
