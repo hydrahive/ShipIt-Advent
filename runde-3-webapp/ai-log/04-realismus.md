@@ -33,3 +33,10 @@
 - **Prompt/Auftrag:** prompts/029d-realismus-fotos-d.md
 - **Ergebnis:** atole, kakao-hafer-vegan, apfel-zimt-tee, lebkuchen-latte, sbiten
 - **Belege:** Mensch-Frage je Motiv: NEIN. SHA256 in assets.jsonl
+
+### 006 · 2026-12-14 05:24 CET · Weltfotos D – Cola de mono, Sorrel und drei Ersatzfotos
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/029d-realismus-fotos-d.md
+- **Ergebnis:** cola-de-mono, sorrel, pinnekjott, karpfen-blau, coq-au-vin
+- **Belege:** Mensch-Frage je Motiv: NEIN. SHA256 in assets.jsonl
