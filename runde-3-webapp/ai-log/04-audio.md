@@ -239,3 +239,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/034-audio-ablauf-klar.md
 - **Ergebnis:** Das Ende des letzten Schritts unterscheidet sich sichtbar vom Abbruch. Die Fertig-Ansicht bleibt für den aktuellen Besuch erhalten.
 - **Belege:** src/timer/ablauf.ts, ablauf.css
+
+### 035 · 2026-12-14 03:32 CET · Touchpfad bis zum Abschluss und Neustart prüfen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/034-audio-ablauf-klar.md
+- **Ergebnis:** Die Suite prüft den einzigen Einstieg, Schrittwechsel, den Countdown nach Neuladen, Fokus und Abschluss auf drei Bildschirmgrößen.
+- **Belege:** tests/ablauf.mjs; erster Handy-Durchlauf erfolgreich, Gesamtlauf wird wiederholt

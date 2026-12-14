@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {launch, preview} from './tools/browser.mjs';
-const dir='../_work/qa/r3-audio-ablauf';
+const dir='../_work/qa/r3-audio-klar';
 await mkdir(dir,{recursive:true});
 const browser=await launch({gpu:true});
 const errors=[], result=[];
@@ -9,7 +9,7 @@ let server;
 try {
   server=await preview();
   for (const [width,height] of [[390,844],[820,1180],[1440,900]]) {
-    const p=await browser.newPage({viewport:{width,height},hasTouch:true});
+    const p=await browser.newPage({viewport:{width,height},hasTouch:true,reducedMotion:width===820?'reduce':'no-preference'});
     p.on('pageerror',e=>errors.push(e.message));
     p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
     await p.context().grantPermissions(['notifications','screen-wake-lock']);
@@ -22,8 +22,13 @@ try {
       document.dispatchEvent(new Event('visibilitychange'));
     },ms);
     const status=()=>p.evaluate(()=>window.__R3__.ablauf.zustand());
-    const tippe=label=>p.locator(`.rz-ablauf [aria-label="${label}"]`).first().tap({timeout:5000});
+    const tippe=label=>p.locator(`.rz-zubereitung [aria-label="${label}"]`).first().tap({timeout:5000});
     const rezept=id=>p.goto(server.url+`#/rezept/${id}/zubereitung`);
+    const bild=async name=>{
+      await p.evaluate(()=>document.fonts.ready);
+      await p.waitForTimeout(600);
+      await p.screenshot({path:`${dir}/${width}-${name}.png`});
+    };
     await rezept('krumkake');
     await p.waitForFunction(()=>navigator.serviceWorker.controller);
     await tippe('Ablauf starten');
@@ -31,7 +36,7 @@ try {
     assert.equal((await status()).schritt,2);
     await sprung(900000);
     assert.equal((await status()).schritt,2);
-    await tippe('Erledigt');
+    await tippe('Erledigt – weiter');
     assert.equal((await status()).schritt,3);
     await tippe('Pause');
     const rest=(await status()).restMs;
@@ -45,8 +50,28 @@ try {
     assert.equal(await status(),null);
     await rezept('vanillekipferl');
     await p.waitForTimeout(800);
+    const seite=p.locator('.rz-zubereitung');
+    assert.equal(await seite.locator('button:visible').count(),1);
+    assert.equal(await seite.locator('.rz-start,.rz-uhr,[aria-pressed]').count(),0);
+    assert.equal(await seite.locator('.ablauf-zeit').count(),4);
+    await seite.locator('.rz-schritt').first().tap();
+    assert.equal(await status(),null);
+    await bild('vor');
     await tippe('Ablauf starten');
-    await tippe('Erledigt');
+    assert.equal((await status()).schritt,1);
+    const aktuell=seite.locator('[aria-current=step]');
+    assert.equal(await aktuell.locator('.ablauf-erledigt').count(),1);
+    await bild('arbeit');
+    assert.ok(await aktuell.evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      return r.top >= document.querySelector('.ablauf-kopf').getBoundingClientRect().bottom-1 &&
+        r.bottom <= el.closest('.buch-text').getBoundingClientRect().bottom;
+    }));
+    await tippe('Erledigt – weiter');
+    assert.equal((await status()).schritt,2);
+    assert.equal(await seite.locator('.ablauf-abgehakt').count(),1);
+    assert.equal(await seite.locator('.ablauf-erledigt').count(),0);
+    assert.equal(await aktuell.locator('.ablauf-countdown').count(),1);
     await sprung(1950000);
     const vorher=(await status()).restMs;
     const zeit=Date.now();
@@ -57,7 +82,7 @@ try {
     assert.ok(Math.abs(z.restMs+Date.now()-zeit-vorher)<1000 && Math.abs(z.restMs-750000)<5000);
     assert.equal(await p.locator('.rz-schritt[data-aktiv]').count(),1);
     await p.evaluate(()=>document.fonts.ready);
-    await p.screenshot({path:`${dir}/${width}.png`});
+    await bild('zeit');
     await p.goto(server.url+'#/einkauf');
     await p.waitForTimeout(800);
     const chip=p.locator('#leiste .ablauf-chip');
@@ -66,7 +91,26 @@ try {
     await chip.tap();
     await p.waitForURL('**/#/rezept/vanillekipferl/zubereitung');
     await p.waitForTimeout(800);
+    await sprung(751000);
+    assert.equal((await status()).schritt,3);
+    await bild('formen');
+    await tippe('Erledigt – weiter');
+    assert.equal((await status()).schritt,4);
+    await bild('backen');
+    await sprung(661000);
+    assert.equal(await status(),null);
+    await bild('fertig');
+    assert.equal(await seite.locator('.ablauf-abgehakt').count(),4);
+    assert.match(await seite.locator('.ablauf-fertig').innerText(),/Guten Appetit/);
+    assert.equal(await seite.locator('.ablauf-korb').getAttribute('href'),'#/backkorb');
+    await tippe('Nochmal');
+    assert.equal((await status()).schritt,1);
     await tippe('Abbrechen');
+    assert.ok(await seite.locator('.ablauf-start').isVisible());
+    assert.equal(await seite.locator('button:not([aria-label])').count(),0);
+    await p.keyboard.press('Tab');
+    await seite.locator('.ablauf-start').focus();
+    assert.ok(await seite.locator('.ablauf-start').evaluate(b=>b.matches(':focus-visible') && parseFloat(getComputedStyle(b).outlineWidth)>=2));
     await p.evaluate(()=>window.__R3__.ablauf.starteAblauf('maronensuppe'));
     await p.evaluate(()=>window.__R3__.ablauf.weiter());
     await sprung(25*60000);
@@ -76,7 +120,7 @@ try {
     await sprung(181000);
     assert.equal(await status(),null);
     assert.equal(await chip.count(),0);
-    result.push({width,reload:Math.round(z.restMs/1000),nachgeholt:nach.schritt,rest:Math.round(nach.restMs/1000)});
+    result.push({width,start:1,fertig:true,fokus:true,reload:Math.round(z.restMs/1000),nachgeholt:nach.schritt,rest:Math.round(nach.restMs/1000)});
     await p.close();
   }
   assert.deepEqual(errors,[]);
