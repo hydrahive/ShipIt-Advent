@@ -280,3 +280,15 @@ body:has(#huette) #app .buch.nah {--hoehe:calc(100% - 188px); width:min(94vw,735
   #buch-reiter a:focus-visible {outline-offset:-3px!important}
   #buch-reiter a[data-kapitel="kuchen-stollen"] {max-width:6em}
 }
+/* Auf dem schmalen Tisch bleibt beidseits Holz sichtbar. Der Schatten fällt
+   nach rechts unten, die Nahansicht nutzt weiterhin die volle Lesebreite. */
+@media (max-width:480px) and (orientation:portrait) {
+  body:has(#huette) #app .buch:not(.nah) {
+    width:85vw; --hoehe:min(56dvh,calc(100% - 194px)); --winkel:3.9deg;
+  }
+  .buch:not(.nah) .buch-buehne {box-shadow:0 0 0 5px var(--rot-dunkel),0 11px 0 4px var(--tinte),5px 15px 6px var(--buch-schatten),10px 24px 24px var(--schwarz)}
+  .buch:not(.nah) .buch-text {padding-inline:17px}
+  .buch:not(.nah) .buch-fuss {width:calc(100% - 77px)}
+  .buch:not(.nah) .buch-menue {font-size:1.16rem; padding-inline:8px; left:5%}
+  .buch:not(.nah) .buch-nah {right:5%; font-size:1.16rem}
+}
