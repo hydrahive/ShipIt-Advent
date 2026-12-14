@@ -203,7 +203,7 @@
   position:relative; border:0; border-radius:3px 1px 5px 0; background:var(--zettel);
   box-shadow:inset 0 -7px 10px var(--linie),1px 3px 5px var(--buch-schatten); transform:rotate(-3deg);
 }
-.buch .buch-menue {position:absolute; bottom:calc(100% + 6px); left:0; padding-inline:10px}
+.buch .buch-menue {position:absolute; bottom:calc(100% - 10px); left:3%; padding:6px 11px 16px; min-height:58px; z-index:1}
 #buch-reiter a:nth-child(even) {transform:rotate(3deg); --zettel:var(--papier); background:repeating-linear-gradient(transparent 0 10px,var(--linie) 10px 11px),var(--zettel)}
 #buch-reiter a:nth-child(3n) {--zettel:color-mix(in srgb,var(--gruen) 18%,var(--weiss)); background:repeating-linear-gradient(90deg,transparent 0 8px,var(--linie) 8px 9px),repeating-linear-gradient(transparent 0 8px,var(--linie) 8px 9px),var(--zettel)}
 #buch-reiter a:nth-child(5n) {background:color-mix(in srgb,var(--rot) 15%,var(--papier)); border:3px double var(--ocker)}
@@ -211,10 +211,10 @@
 #buch-reiter a[aria-current],#buch-reiter a:hover {color:var(--rot-dunkel); background:var(--weiss); text-decoration:underline; text-underline-offset:4px; z-index:2}
 @media (min-width:960px) and (min-height:640px) {
   .buch .buch-menue {display:none}
-  #buch-reiter,#buch-reiter.offen {display:flex; align-items:end; justify-content:center; inset:auto 0 99%; padding:0 5px; background:none; overflow:visible; gap:4px}
-  #buch-reiter a {font-size:clamp(1.15rem,1.42vw,1.4rem); padding:4px 5px 8px; min-height:54px; flex:auto}
-  #buch-reiter a:nth-child(3n) {min-height:59px}
-  #buch-reiter a[aria-current] {translate:0 -10px; box-shadow:0 9px var(--papier),0 10px 5px var(--buch-schatten)}
+  #buch-reiter,#buch-reiter.offen {display:flex; align-items:end; justify-content:center; inset:auto 1% calc(100% - 14px); padding:0 3px; background:none; overflow:visible; gap:2px; z-index:1}
+  #buch-reiter a {font-size:clamp(1.03rem,1.34vw,1.32rem); padding:5px 3px 17px; min-height:60px; flex:1 1 auto; min-width:0; hyphens:auto; box-shadow:inset 0 -18px 12px -9px var(--buch-schatten),2px 2px 4px var(--buch-schatten)}
+  #buch-reiter a:nth-child(3n) {min-height:64px}
+  #buch-reiter a[aria-current] {translate:0 -6px; box-shadow:inset 0 -13px 10px -8px var(--buch-schatten),0 9px var(--papier),0 10px 5px var(--buch-schatten)}
 }
 .buch.geschlossen #buch-reiter,.buch.geschlossen .buch-menue {display:none}
 /* Die Hütte gehört der Szenenebene. Ohne Szene bleibt der alte Tisch erhalten. */
@@ -274,4 +274,9 @@ body:has(#huette) #app .buch.nah {--hoehe:calc(100% - 188px); width:min(94vw,735
 @media (max-width:720px) {
   .buch-fuss {left:0; width:calc(100% - 95px)}
   .buch-fuss button {flex:1; min-width:0; padding-inline:2px; font-size:clamp(.94rem,4.6vw,1.14rem)}
+}
+@media (min-width:960px) and (min-height:640px) {
+  #buch-reiter a::before {top:auto; bottom:7px; height:15px; width:68%; left:16%; transform:rotate(-5deg)}
+  #buch-reiter a:focus-visible {outline-offset:-3px!important}
+  #buch-reiter a[data-kapitel="kuchen-stollen"] {max-width:6em}
 }
