@@ -260,3 +260,5 @@ body:has(#huette) #app .buch.nah {--hoehe:calc(100% - 188px); width:min(94vw,735
 @media (prefers-reduced-motion:no-preference) {
   html:not([data-ruhe]) .buch:not(.geschlossen) {transition:width .42s ease, height .42s ease, top .42s ease}
 }
+/* deko/rand.ts setzt auch die Kritzeleien. Nur die doppelten Figuren entfallen. */
+.buch .elf-rand {display:none}
