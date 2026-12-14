@@ -3,7 +3,7 @@ Empfänger: schneekugel-rezepte · Worktree `_wt/r3-rezepte-getraenke` (neu, von
 Abnahme: W1 (Teil), W3, R1, R7
 
 ## Ziel
-Die Rezepte **Nr. 3–20 der Sparte „Getränke“** aus `docs/REZEPTLISTE.md` (gluehwein … sorrel) in `src/data/rezepte/getraenke-welt.ts`, neue Zutaten **nur** in `src/data/zutaten/welt-5.ts (neu anlegen, in `zutaten/index.ts` eintragen)`.
+Die Rezepte **Nr. 3–20 der Sparte „Getränke“** aus `docs/REZEPTLISTE.md` (gluehwein … sorrel) in `src/data/rezepte/getraenke-welt.ts`, neue Zutaten **nur** in `src/data/zutaten/welt-5.ts` (vom Lead angelegt und eingetragen).
 - **Vorlage und Muster:** `src/data/rezepte/plaetzchen-welt.ts` (gleiche Helfer `kategorie(...)`, `zeit`, `ofen`, `z` aus `hilfe.ts`; Herkunft als zweites Argument `{land:'it', region:'Mailand'}`), Zutaten-Helfer `fach(ZUTATEN, abteilung)` aus `zutaten/hilfe.ts` (Beispiel `zutaten/welt-1.ts`). Bestehende Zutaten-IDs **wiederverwenden** (`grep` in `src/data/zutaten/*.ts`), keine Dubletten. Der Ladevorgang wirft bei doppelter ID.
 - **Fachlich korrekt:** echte, landestypische Rezepte, in eigenen Worten (nicht abschreiben), Mengen backbar, Gehzeiten bei Hefeteig realistisch (Panettone braucht lange; eine vereinfachte Hausvariante ist ok und wird im Untertitel ehrlich benannt), Temperaturen und Zeiten plausibel, Schritte mit `minuten`, `art` (`arbeit|ruhen|kuehlen|backen|kochen`) und `timerName`. Bei Hefe-Gehzeiten `art:'ruhen'`. Recherche mit `web_search` ist erlaubt, um Zutaten und Abläufe zu prüfen.
 - **Allergene nach LMIV sorgfältig** (Wein, Rum, Brandy → `alkohol:true`, Wein → Sulfite; Eggnog: Ei, Milch, ggf. Alkohol → als alkoholfreie Grundversion mit optionalem Schuss, Alkohol nur als optionale Zutat mit `notiz:'optional'`; prüfe, ob `info()` dann trotzdem Alkohol meldet, und berichte; Coquito: Kokosmilch, Kondensmilch, Rum; Champurrado und Atole: Masa (glutenfrei), Milch; Salep: Milch, Orchideenknollenmehl → Ersatz Speisestärke ehrlich benennen; Masala Chai: Milch; Sbiten: Honig → nicht vegan; Sorrel: Hibiskus, Ingwer, vegan). Mengen in Litern bzw. Portionen, Zeiten kurz.
@@ -16,7 +16,7 @@ Die Rezepte **Nr. 3–20 der Sparte „Getränke“** aus `docs/REZEPTLISTE.md` 
 Das sind viele Rezepte. **Commit nach je 3–4 Rezepten** (mit Zutaten), Test nach jedem Commit (`npm run test:daten`, Node, keine Sperre). Bei Zeitnot Teilstand committen und die fehlenden IDs melden; der Rest kommt als Folgeauftrag an dich.
 
 ## Besitz
-`src/data/rezepte/getraenke-welt.ts`, `src/data/zutaten/welt-5.ts (neu anlegen, in `zutaten/index.ts` eintragen)`, `ai-log/03b-rezepte.md`. NICHT andere Zutaten- bzw. Rezeptdateien, `tests/daten.mjs` (Fehler im Test melden).
+`src/data/rezepte/getraenke-welt.ts`, `src/data/zutaten/welt-5.ts` (vom Lead angelegt und eingetragen), `ai-log/03b-rezepte.md`. NICHT andere Zutaten- bzw. Rezeptdateien, `tests/daten.mjs` (Fehler im Test melden).
 
 ## Lieferung
 Branch und Hashes, `npm run test:daten`-Ausgabe (Sparte getraenke vollständig), Tabelle der neuen Rezepte (Land, vegan, GF, Diabetes, Alkohol, Allergene, KH je Portion bzw. Stück), fehlende IDs.
