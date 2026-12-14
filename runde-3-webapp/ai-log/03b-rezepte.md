@@ -43,3 +43,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
 - **Ergebnis:** Kaﬀee und Erdbeeren ergänzen die Zutaten für die Festkuchen aus Amerika und Japan.
 - **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
+
+### 007 · 2026-12-14 02:48 CET · Black Cake, Buccellato und Schoko-Nusskuchen
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
+- **Ergebnis:** Die letzten drei Listenplätze ergänzen Rumfrüchte, Feigen mit Sulfit-Tausch und einen Nusskuchen mit wenig Zuckerzusatz.
+- **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
