@@ -723,3 +723,8 @@ Gefunden vom Protokoll-Check (g). Diese Nachrichten aus der Buddy-Session betraf
 > der niedliche elf unten rechts könnte schönder animiert sein eventuell 3d ?
 ### A64 · Lead-Agent (ab 01:15)
 - Wörtlich aus der Plattform übernommen. Umsetzung als Gestaltungsphase G mit neuen Abnahme-Punkten H (Hütte), B (altes Buch), W (Weltrezepte), A (Ablauf-Timer), L/S/E (Licht, Schnee, Elf) in `runde-3-webapp/docs/ZIEL.md`. Entscheidungen des Leads und Plan in der Antwort und im Lead-Log 011.
+
+## N65 · 2026-12-14 01:58 CET · Auftraggeber (Fehler Ton)
+> das geräusch beim seite umblätztern tut in den ohren extrem weh, wie ein lautsprecher kratzen
+### A65 · Lead-Agent (02:00)
+- Ursache und Fix im Lead-Log 017; Sofortmaßnahme vom Lead selbst (Fehler, der weh tut, hat Vorrang).

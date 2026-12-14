@@ -13,6 +13,7 @@ function freigabe() {
   } catch { /* Auch ohne AudioContext bleibt die Alarmleiste sichtbar. */ }
 }
 
+let letztesBlaettern = 0;
 export function spiele(klang: 'blaettern'|'plopp'|'glocke'|'gloeckchen') {
   if (!ton.klaenge || !ctx && !navigator.userActivation?.hasBeenActive) return;
   freigabe();
@@ -28,18 +29,43 @@ export function spiele(klang: 'blaettern'|'plopp'|'glocke'|'gloeckchen') {
     return gain;
   }
   if (klang === 'blaettern') {
-    const quelle = c.createBufferSource();
-    const papier = c.createBuffer(1, Math.floor(c.sampleRate * .32), c.sampleRate);
+    // N65 (Auftraggeber 14.12. 01:58: „tut in den ohren extrem weh, wie ein lautsprecher kratzen“).
+    // Vorher: weißes Rauschen, Bandpass 900→4400 Hz, drei harte Einsätze (9 ms) übereinander, Pegel bis ≈ 0,39.
+    // Jetzt: weiches, tiefes Papierrascheln – rosa-ähnliches Rauschen, Tiefpass ≤ 1800 Hz, Hochpass 180 Hz gegen Rumpeln,
+    // ein einziger Einsatz mit 40 ms Anstieg und 220 ms Ausklang, Spitze ≈ −19 dBFS (vorher +1,5 dBFS = Übersteuerung), Sperre gegen Daumenkino-Serien.
+    const jetzt = performance.now();
+    if (jetzt - letztesBlaettern < 260) return;
+    letztesBlaettern = jetzt;
+    const dauer = .3;
+    const papier = c.createBuffer(1, Math.floor(c.sampleRate * dauer), c.sampleRate);
     const daten = papier.getChannelData(0);
-    for (let i=0; i<daten.length; i++) daten[i] = Math.random()*2-1;
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < daten.length; i++) {
+      const weiss = Math.random() * 2 - 1;            // Paul-Kellet-Näherung für rosa Rauschen (weniger Höhen)
+      b0 = .99765 * b0 + weiss * .099046; b1 = .963 * b1 + weiss * .2965164; b2 = .57 * b2 + weiss * 1.0526913;
+      const t = i / daten.length;
+      const knistern = 1 + .35 * Math.sin(t * 38) * Math.sin(t * 11);   // leichte Faserstruktur statt Zischen
+      daten[i] = (b0 + b1 + b2 + weiss * .1848) * .18 * knistern;
+    }
+    const quelle = c.createBufferSource();
     quelle.buffer = papier;
-    const filter = c.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.setValueAtTime(900, start);
-    filter.frequency.linearRampToValueAtTime(4400, start+.2);
-    quelle.connect(filter);
-    for (const dt of [0,.054,.14]) filter.connect(huelle(start+dt,.18,.13));
-    quelle.start();
+    quelle.playbackRate.value = .9 + Math.random() * .15;
+    const tief = c.createBiquadFilter();
+    tief.type = 'lowpass';
+    tief.Q.value = .5;
+    tief.frequency.setValueAtTime(1400, start);
+    tief.frequency.linearRampToValueAtTime(1800, start + .12);
+    tief.frequency.linearRampToValueAtTime(900, start + dauer);
+    const hoch = c.createBiquadFilter();
+    hoch.type = 'highpass';
+    hoch.frequency.value = 180;
+    const gain = c.createGain();
+    gain.gain.setValueAtTime(0, start);
+    gain.gain.linearRampToValueAtTime(.16, start + .04);
+    gain.gain.setTargetAtTime(0, start + .08, .07);
+    quelle.connect(hoch).connect(tief).connect(gain).connect(c.destination);
+    quelle.start(start);
+    quelle.stop(start + dauer + .05);
     return;
   }
   const plopp = klang === 'plopp';

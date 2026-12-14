@@ -114,3 +114,11 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
   - Konami: „Ho ho ho!“, `hohoho.mp3` gespielt, 6 Helfer, Stand nach Neuladen ✓. Konsolenfehler: 0 auf allen Geräten.
   - Desktop/Tablet `rezept_korb`, `einkauf` mit Timeout im ersten Skript: im zweiten Lauf (b2) desktop vollständig ✓ – Selektorfrage des Prüfskripts, kein App-Fehler.
 - Letzte Fortsetzung (7fd563eb) nur noch für den **schriftlichen Teil A** (Inhalte) ohne weitere Prüfungen.
+
+## 017 · 2026-12-14 01:58–02:20 CET · N65 Blätter-Geräusch „kratzt“ – Sofort-Fix vom Lead
+- Ursache `src/audio/index.ts:30–43` (audio 006): Weißes Rauschen durch einen **Bandpass, der auf 4,4 kHz hochfährt**, drei harte Einsätze (Anstieg 9 ms) mit je 0,13 Gain, die sich überlagern.
+- Messung offline (OfflineAudioContext, 48 kHz, Mittel aus 5 Renderings, `_work/qa/r3-n65/messen.mjs` → `messung.json`): **alt: Spitze +1,3 dBFS (übersteuert → Kratzen), RMS −16,8 dBFS, Anteil über 3 kHz 29,6 %**.
+- Neu: rosa Rauschen (Paul-Kellet) mit leichter Faserstruktur, Hochpass 180 Hz, Tiefpass 1,4→1,8→0,9 kHz, **ein** Einsatz mit 40 ms Anstieg und weichem Ausklang, leichte Tonhöhen-Variation, Sperre 260 ms gegen Daumenkino-Serien. **Messung neu: Spitze −18,8 dBFS, RMS −37,4 dBFS, Anteil über 3 kHz 5,2 %**, also 20 dB leiser in der Spitze, ohne Übersteuerung, kaum Höhen.
+- Gegenprobe der übrigen Klänge (Worst-Case-Summe der Teiltöne): Glocke −6,4 dBFS, Glöckchen −16,1, Plopp −21,4. Keine Übersteuerung. Die Glocke ist bewusst laut (Timer-Alarm).
+- Regressionstest `tests/klang-pegel.mjs` (kein Bandpass, Tiefpass da, Gain ≤ 0,2, Sperre), läuft im Gesamtlauf mit.
+- Hinweis an audio (023 läuft auf `src/audio`): Fix per `git merge main` übernehmen.
