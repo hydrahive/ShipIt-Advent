@@ -183,3 +183,7 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
   - Handy Zubereitung **6,5/10**: „Logik … unklar: Wie hängen ‚Ablauf starten‘, das manuelle Abhaken und der ‚10 min‘-Button zusammen?“, „riesige leere Fläche unter Schritt 1, obwohl ‚weiter unten ↓‘“, „heller runder Fleck beim ‚10 min‘-Button“, Worttrennungen in schmaler Spalte.
 - Weißen Linien „über dem Fenster“ bzw. „im Baum“: wahrscheinlich das Lichterkabel aus fx (#deko) bzw. die 2,5D-Hütte; 3D-Hütte (030b) kommt ohnehin.
 - → **033** engine: Buchperspektive bzw. Liegen, Ränder sichtbar ausgefranst, Knöpfe im Buchstil, Leerfläche bzw. Scroll-Logik, Kleinkram. → **034** audio: Ablauf-Bedienung verständlich (eine klare Hierarchie), Knopf-Artefakt.
+
+## 026 · 2026-12-14 03:23–03:35 CET · Merge 026 (Süßes)
+- **026** npc (36e5a370): 21 Desserts, Sparte suesses = 22 aus 15 Ländern, 5 vegan, 13 GF, 3 mit ≤ 5 g freiem Zucker. Besitz ✓, gemergt. `test:daten`: **81 Rezepte**, 142 Zutaten, 31 Länder, 37 fehlend.
+- Lead-Stichprobe 10: Turrón es Nüsse/Ei (Esspapier aus Kartoffelstärke, glutenfrei, Zuckersirup 150 °C mit Thermometer-Hinweis), Dominosteine Milch/Ei/Gluten/Nüsse/Soja, Mince Pies Sulfite + Alkohol, Kutia Gluten/Sulfite/Nüsse, Chia-Pudding vegan, 0 g freier Zucker. Fachlich plausibel.
