@@ -92,3 +92,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
 - **Ergebnis:** Eindeutige Schlüssel und Klartext ersetzen die gemischten Präfixe ohne Änderungen an der Datenquelle.
 - **Belege:** src/deko/symbole.ts; SVG-Pfade als Quellcode, keine Fremdassets.
+
+### 014 · 2026-12-14 01:09 CET · feat(r3): Papierfelder mit Federstrich und Caveat gestalten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Die Felder behalten die lesbare Eingabeschrift und den zweifarbigen Fokus.
+- **Belege:** src/styles/basis.css, nur Formularfelder innerhalb des Buchpapiers.
