@@ -281,3 +281,45 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
 - **Ergebnis:** Bei nicht zuordenbaren Ohne-Begriffen keine Treffer liefern. Für Mandeln, Butter und Weizen die umfassendere Allergengruppe anwenden.
 - **Belege:** src/data/filter.ts tests/daten.mjs
+
+### 041 · 2026-12-14 03:12 CET · Desserts 2–5: Reiscremes, Pavlova und Weihnachts-Tiramisu
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/026-npc-suesses.md
+- **Ergebnis:** Die norwegische Riskrem und den schwedischen Namen im Text unterscheiden. Spekulatius als zusammengesetzte Zutat erfassen.
+- **Belege:** src/data/rezepte/suesses-welt.ts src/data/zutaten/welt-3.ts
+
+### 042 · 2026-12-14 03:12 CET · Desserts 6–9: Honignougat und deutsches Weihnachtskonfekt
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/026-npc-suesses.md
+- **Ergebnis:** Stückausbeute und Nährwertportion stimmen überein. Beide Nougats verwenden ausdrücklich glutenfreies Esspapier und pasteurisiertes Eiweiß.
+- **Belege:** src/data/rezepte/suesses-welt.ts src/data/zutaten/welt-3.ts
+
+### 043 · 2026-12-14 03:13 CET · Desserts 10–13: Kutia, Milchreis, Flan und Brigadeiros
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/026-npc-suesses.md
+- **Ergebnis:** Kutia mit Honig bleibt vegetarisch, nicht vegan. Kondensmilchsorten unterscheiden und zugesetzten Zucker getrennt von Laktose berechnen.
+- **Belege:** src/data/rezepte/suesses-welt.ts src/data/zutaten/welt-3.ts
+
+### 044 · 2026-12-14 03:14 CET · Desserts 14–16: Rabanadas, Malva Pudding und Gulab Jamun
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/026-npc-suesses.md
+- **Ergebnis:** Pfannen- und Ofenverfahren trennen. Die Milchpulvervariante und die nur teilweise Aufnahme des Frittieröls ausdrücklich nennen.
+- **Belege:** src/data/rezepte/suesses-welt.ts src/data/zutaten/welt-3.ts
+
+### 045 · 2026-12-14 03:15 CET · Desserts 17–19: Treacle Tart, Mince Pies und Baklava
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/026-npc-suesses.md
+- **Ergebnis:** Frische Brotkrume statt trockener Brösel verwenden. Mince Pies enthalten Sulfite und Weinbrand, Baklava Weizen, Butter und Pistazien.
+- **Belege:** src/data/rezepte/suesses-welt.ts src/data/zutaten/welt-3.ts
+
+### 046 · 2026-12-14 03:15 CET · Desserts 20–22: Marktmandeln, Chia-Pudding und Ofenbirnen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/026-npc-suesses.md
+- **Ergebnis:** Den Chiapudding präzise als ohne Zuckerzusatz beschreiben. Die Birnen werden im eigenen Sud gegart.
+- **Belege:** src/data/rezepte/suesses-welt.ts src/data/zutaten/welt-3.ts
