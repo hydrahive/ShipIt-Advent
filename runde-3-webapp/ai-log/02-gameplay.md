@@ -50,3 +50,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Kochbuch und Rezeptseiten (en
 - **Prompt/Auftrag:** prompts/021-engine-altes-buch.md
 - **Ergebnis:** GPU-Vorher mit unverändertem Build, drei Motive vorab festgelegt: Desktop Einband, Desktop Zutaten und Tablet quer Zubereitung, jeweils ab-3.
 - **Belege:** _work/qa/r3-engine-altbuch/vorher
+
+### 008 · 2026-12-14 02:01 CET · Abnahme Buch mit Hütte und Herkunft
+- **Agent/Rolle:** schneekugel-engine / Kochbuch
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt), analyze_image openai/gpt-5
+- **Prompt/Auftrag:** prompts/021-engine-altes-buch.md; Welches Bild wirkt mehr wie ein altes, viel benutztes Kochbuch auf einem Hüttentisch – und ist dabei gut lesbar? Antworte mit A oder B und einem Satz Begründung.
+- **Ergebnis:** Blindwahl B/A/A = 3/3 nachher. Prüfbuild mit 2145f41, 731866a und Daten 6b4b304. Vier Formate, GPU-Minimum 16,15 px und 5,29:1 bei Stichproben auf Rezeptseiten. Messung ohne Schneepartikel und verdeckte Zeilen.
+- **Belege:** SHIPIT_PORT=18269 unter Sperre: npm run typecheck, npm run build, node tests/buch.mjs und node tests/rezept.mjs grün; Integration node tests/rezept.mjs --gpu RTX 5060 Ti. _work/qa/r3-engine-altbuch/{vorher,nachher,ab}
