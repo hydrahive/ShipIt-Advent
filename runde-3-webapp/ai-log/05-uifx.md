@@ -183,3 +183,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Stil, Deko und Elf (fx, 003/0
 - **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
 - **Ergebnis:** Die Winkprobe verbrauchte den ersten Spruch. Ein frischer Seitenstart trennt die Prüfungen; zusätzlich Anker auf dem echten Hüttenbild messen.
 - **Belege:** tests/deko.mjs und src/styles/deko.css. Vorlauf: Spruchtest Desktop nach Winkprobe rot.
+
+### 027 · 2026-12-14 02:19 CET · docs(r3): GPU-Zeiten und verblindete Gegenproben festhalten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
+- **Ergebnis:** Lichter und Elf je 3:0, Schnee 2:1 für Nachher. Die inkonsistente Schnee-Gegenprobe wird durch gemessenen Aufbau und Abtrag ergänzt.
+- **Belege:** tests/deko.mjs unter Sperre, Port 18263, Exit 0, RTX 5060 Ti: Handy 0,280, Tablet 0,522, Desktop 0,513 ms pro Schneeframe (je 60), Maximum Haube 10 px, danach 7,12/7,12/5,79 px. Bildpaare gegen 83f07cb, ab-paar.py + openai/gpt-5: ABA/BBB/ABB. _work/qa/r3-fx-licht/test.log, folge-0 bis -9.
