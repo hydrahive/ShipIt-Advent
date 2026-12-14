@@ -260,3 +260,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
 - **Ergebnis:** Zitrus, Mandeln, Hefe, Pilze und Haselnüsse ergänzen. Bei Brühe und Stärke ausdrücklich glutenfrei gekennzeichnete Produkte wählen.
 - **Belege:** src/data/zutaten/basis.ts src/data/zutaten/welt-1.ts tests/daten.mjs
+
+### 038 · 2026-12-14 02:25 CET · Nährwerte zur Anzeige auf eine Dezimalstelle runden
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Die Oberfläche erhält deutsche Dezimalzahlen als Text. Die Filter vergleichen weiterhin ungerundete Werte.
+- **Belege:** src/data/ableitung.ts src/data/index.ts tests/daten.mjs

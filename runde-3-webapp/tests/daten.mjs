@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { REZEPTE as alle, ZUTATEN, info, skaliere, format, suche, sucheMitFiltern, erkannteFilter, normalisiere, passt,
+import { REZEPTE as alle, ZUTATEN, info, skaliere, format, rundeAnzeige, suche, sucheMitFiltern, erkannteFilter, normalisiere, passt,
   LAENDER, KONTINENTE, ALKOHOL_NAME, tauschTipps, ALLERGEN_NAMEN, UNVERTRAEGLICH_NAMEN, HINWEIS } from '../src/data/index.ts';
 
 import { ORDNUNG } from '../src/data/rezepte/index.ts';
@@ -157,6 +157,9 @@ assert.equal(skaliere(probe('zimt',1,'tl'),0.6)[0].menge,0.5);
 assert.equal(format(0.5,'tl'),'½ TL');
 assert.equal(format(1.25,'el'),'1 ¼ EL');
 assert.equal(format(2,'stk','ei'),'2 Eier');
+assert.equal(rundeAnzeige(8.12),'8,1');
+assert.equal(rundeAnzeige(0.68),'0,7');
+assert.equal(rundeAnzeige(5),'5,0');
 const tipps = tauschTipps(kipferl,{...profil,vegan:true,diabetes:true,ohne:['gluten','nuesse']}).join(' ');
 for (const wort of ['Leinsamen','Backmargarine','Mehlmischung','Sonnenblumenkerne','Erythrit']) assert.ok(tipps.includes(wort),wort);
 assert.deepEqual(tauschTipps(probe('milch',100,'ml'),{...profil,ohne:['milch','gluten','nuesse']}),[]);

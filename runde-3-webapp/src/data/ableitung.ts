@@ -57,3 +57,9 @@ export function format(menge: number, einheit: Einheit, z?: string): string {
   const zahl = bruch ? (menge >= 1 ? `${Math.floor(menge)} ` : '') + bruch : menge.toLocaleString('de-DE');
   return `${zahl} ${etikett[einheit]}`;
 }
+
+// Nur zur Anzeige; Grenzwerte immer an den ungerundeten Daten prüfen.
+const anzeige = new Intl.NumberFormat('de-DE',{minimumFractionDigits:1, maximumFractionDigits:1});
+export function rundeAnzeige(wert:number): string {
+  return anzeige.format(wert);
+}
