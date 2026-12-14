@@ -10,7 +10,7 @@ export function materialien(neu:()=>void) {
     const url=new URL(`./textures/huette/${name}.webp`,document.baseURI);
     // Der Worker hält die Texturen im Shell-Cache, beantwortet aber nur /bilder und /assets.
     void (async()=>{
-      const treffer=!navigator.onLine && 'caches' in window ? await caches.match(url) : undefined;
+      const treffer='caches' in window ? await caches.match(url) : undefined;
       if(!treffer && !navigator.onLine) return;
       const img=new Image();
       const objekt=treffer ? URL.createObjectURL(await treffer.blob()) : null;
