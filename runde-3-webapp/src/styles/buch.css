@@ -171,13 +171,13 @@
 .buch-papier .buch-text {padding-inline:clamp(20px,3vw,42px)}
 @media (min-width:900px), (min-width:700px) and (orientation:landscape) {
   #app .buch {
-    --hoehe:min(760px,64dvh,calc(100% - 195px));
+    --hoehe:min(720px,53dvh,calc(100% - 180px));
     --winkel:clamp(8deg,atan2(calc(var(--flucht-y,32vh) - 5vh),145vh),14deg);
-    width:clamp(min(90vw,936px),var(--buch-b,62vw),min(94vw,1240px));
+    width:clamp(54vw,var(--buch-b,56vw),min(57vw,1180px));
     left:clamp(calc((100% - 100vw)/2),calc(var(--buch-x,50vw) - 50vw),4vw);
-    top:clamp(0px,calc(var(--buch-y,66vh) - 50vh),calc(50% - var(--hoehe)/2 - 84px));
+    top:clamp(0px,calc(var(--buch-y,66vh) - 50vh),calc(50% - var(--hoehe)/2 - 68px));
   }
-  #app .buch.geschlossen {--hoehe:min(750px,68dvh,calc(100% - 156px))}
+  #app .buch.geschlossen {--hoehe:min(750px,58dvh,calc(100% - 156px))}
 }
 @media (max-height:550px) {
   #app .buch {--hoehe:calc(100% - 140px)}
@@ -234,7 +234,29 @@ body:has(#huette) {isolation:isolate}
   body:has(#huette) #app .buch {
     width:clamp(89vw,var(--buch-b,92vw),94vw);
     max-width:690px;
-    --hoehe:min(810px,69dvh,calc(100% - 194px));
-    top:clamp(0px,calc(var(--buch-y,66vh) - 50vh),calc(50% - var(--hoehe)/2 - 84px));
+    --hoehe:min(810px,61dvh,calc(100% - 194px));
+    top:clamp(0px,calc(var(--buch-y,66vh) - 50vh),calc(50% - var(--hoehe)/2 - 68px));
   }
+}
+/* Tischansicht und stufenlose Fahrt zum Lesen. Kein Skalieren der Schrift. */
+.buch-nah {position:absolute; right:6px; bottom:calc(100% - 6px); min-height:50px; border:1px solid var(--ocker); border-radius:5px; background:var(--papier); color:var(--tinte); padding:3px 12px 8px 36px; font:700 1.33rem var(--hand); rotate:2deg; box-shadow:1px 3px 4px var(--buch-schatten)}
+.buch-nah::before,.buch-nah::after {content:''; position:absolute; border:2px solid currentColor; left:10px; top:12px; border-radius:50%; width:12px; height:12px}
+.buch-nah::after {border:0; background:currentColor; width:10px; height:3px; border-radius:2px; left:21px; top:27px; rotate:45deg}
+.buch.geschlossen .buch-nah {display:none}
+body:has(#huette) #app .buch.nah {--hoehe:calc(100% - 188px); width:min(94vw,735px); top:25px}
+@media (min-width:900px), (min-width:700px) and (orientation:landscape) {
+  body:has(#huette) #app .buch.nah {width:min(90vw,1240px)}
+  .buch:not(.nah) .buch-text {padding-inline:clamp(18px,1.8vw,32px)}
+  .buch:not(.nah) .rz-kopf {padding:6px 0 8px}
+  .buch:not(.nah) .rz-mengen p {padding:.1em 0}
+  .buch:not(.nah) .rz-zubereitung .seite-titel {font-size:2rem}
+}
+@media (min-width:960px) and (min-height:640px) {
+  .buch-nah {bottom:auto; top:100%; right:2%; padding-block:8px 3px; rotate:-2deg}
+}
+@media (min-width:700px) and (max-width:959px) and (orientation:landscape) {
+  #app .buch {width:86vw; --hoehe:calc(100% - 180px)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-ruhe]) .buch:not(.geschlossen) {transition:width .42s ease, height .42s ease, top .42s ease}
 }
