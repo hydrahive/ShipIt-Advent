@@ -1,6 +1,6 @@
 # KI-Log: World-Builder (3D) (Runde 3)
 
-Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 005, Planer 008/013).
 
 ### 001 · 2026-12-14 00:12 CET · Egg: Spielkern
 - **Agent/Rolle:** schneekugel-world / World

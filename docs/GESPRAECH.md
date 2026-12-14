@@ -664,3 +664,44 @@ Danach folgte der Discord-Text der Aufgabe, wörtlich in [`runde-3-webapp/docs/A
 ### A63 · Lead-Agent (ab 23:57)
 - Freigabe übernommen: `runde-3-webapp/docs/ZIEL.md` (Abnahme-Punkte K = Kochbuch, R = Rezepte/Suche/Filter, E = Easter Egg, G = Gestaltung), `ARCHITEKTUR.md`, Gerüst, Pages-Workflow für `/runde-3/`.
 - Entscheidung Easter Egg: Das Original „Cookie Clicker“ (© Orteil/DashNet) lässt sich nicht einbetten (Antwort-Header `x-frame-options: SAMEORIGIN`, geprüft 23:58) und darf nicht kopiert werden. Gebaut wird eine eigene Hommage „Plätzchen-Klicker“ mit Verweis auf das Original.
+
+## Nachtrag zu N62 · Rohfassung aus der Plattform (eingetragen 14.12. 01:15 CET)
+Beim Protokoll-Check (Auftrag 014) fiel auf, dass N62 oben nur mit dem ersten Satz steht und der Rest auf `AUFTRAG.md` verweist. Der ältere Eintrag bleibt unverändert, denn es wird nur angehängt. Hier steht die Nachricht zeichengenau aus der Lead-Session (`sessions.db`, 2026-12-13T22:46:16 UTC):
+
+> runde 3 ist da : 
+>
+>  Ship It Adventure: Aufgabe 3 ist da! 
+> @Matrose @Ankündigungs-Ping Ahoi Matrosen! Es ist der 3. Advent und die dritte Aufgabe legt ab, diesmal ein paar Minuten früher als gewohnt, also ab sofort!
+>
+>  Aufgabe 3: Web App
+> Thema: Kochen & Backen
+> Eine Web App ist eine kleine Anwendung, die direkt im Browser läuft: nichts installieren, Link öffnen und benutzen. Sie nimmt Eingaben entgegen und liefert ein Ergebnis. Eure Web App dreht sich um Kochen und Backen an Weihnachten und wird mit KI gebaut.
+>
+>  Ideen zum Anfangen: Plätzchen-Rezepte, Einkaufsliste, Backzeit-Timer. Ihr dürft aber völlig frei denken, Hauptsache es passt zum Thema und läuft im Browser.
+>
+>  Zeitplan
+> • Start: jetzt, So 13.12.
+> • Abgabe bis: Mi 16.12., 23:59
+> • Voting bis: Sa 19.12., 20:00
+>
+>  Das gehört in deinen Post
+> 1) Ergebnis: Link zur Web App oder Datei
+> 2) KI-Nachweis: Chat-Link oder Screenshot
+>
+> Ohne diese beiden zählt die Abgabe nicht.
+> Gern dazu, aber freiwillig: welche Tools du benutzt hast und in ein, zwei Sätzen, wie du vorgegangen bist.
+
+## Nachtrag · Nachrichten nach der Abgabe von Runde 2 (07.12. 23:26 – 08.12. 01:15 CET, eingetragen 14.12. 01:20)
+Gefunden vom Protokoll-Check (g). Diese Nachrichten aus der Buddy-Session betrafen die Modul-Sichtung bzw. HydraHive-dev (siehe N59–N61), nicht Runde 2 oder 3. Hier stehen sie wörtlich, damit die Protokollpflicht vollständig ist:
+
+**07.12. 23:26:01 CET**
+> ja soll im dev laufen is ja hydra projekt nicht shipit ^^ hab umgeschaltet
+
+**07.12. 23:36:35 CET**
+> ja beauftrage das mal  und zeig mal die ergebnisse
+
+**08.12. 00:04:59 CET**
+> teste mal estella was macht das ?
+
+**08.12. 01:15:07 CET**
+> ok lösche den kram weg behalte nur die infos

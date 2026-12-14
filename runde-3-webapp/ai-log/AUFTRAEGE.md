@@ -18,8 +18,11 @@ Status laut Plattform zum Exportzeitpunkt, unabhängig vom Merge auf `main`. „
 | 010 | 14.12. 00:37:56 | schneekugel-fx | `18f9ea19` | [010-fx-elf-feinschliff.md](prompts/010-fx-elf-feinschliff.md) | G2, T4, T6 | fertig | `3a4d8b5` |
 | 011 | 14.12. 00:37:56 | schneekugel-audio | `14638389` | [011-audio-pwa-timer.md](prompts/011-audio-pwa-timer.md) | T5, Z1, Z2, T4 | fertig | `b109dca` |
 | 012 | 14.12. 00:37:56 | schneekugel-realismus | `b04d7856` | [012-realismus-appbilder.md](prompts/012-realismus-appbilder.md) | G3, T5, A3 | fertig | `2c4f358` |
-| 013 | 14.12. 00:46:52 | schneekugel-world | `3d96359e` | [013-world-planer-feinschliff.md](prompts/013-world-planer-feinschliff.md) | P2, P3, T4 | laufend | — |
-| 014 | 14.12. 00:57:00 | schneekugel-npc | `728a7939` | [014-npc-doku-werkzeuge.md](prompts/014-npc-doku-werkzeuge.md) | A2, A4 | laufend | — |
+| 013 | 14.12. 00:46:52 | schneekugel-world | `3d96359e` | [013-world-planer-feinschliff.md](prompts/013-world-planer-feinschliff.md) | P2, P3, T4 | fertig | `1c128a4` |
+| 014 | 14.12. 00:57:00 | schneekugel-npc | `728a7939` | [014-npc-doku-werkzeuge.md](prompts/014-npc-doku-werkzeuge.md) | A2, A4 | unvollständig | `ae9c1eb` |
+| 015 | 14.12. 01:06:35 | schneekugel-engine | `f2d49dcd` | [015-engine-gestaltung-buch.md](prompts/015-engine-gestaltung-buch.md) | K1, K3, G2, T4 | laufend | — |
+| 016 | 14.12. 01:06:36 | schneekugel-fx | `1795d316` | [016-fx-gestaltung-elf.md](prompts/016-fx-gestaltung-elf.md) | G1, G2, T4, T6 | laufend | — |
+| 017 | 14.12. 01:06:36 | schneekugel-audio | `dbc5c854` | [017-audio-gestaltung-timer.md](prompts/017-audio-gestaltung-timer.md) | Z1, K3, G2, T4 | laufend | — |
 
 ## Abgelehnte Aufrufe (keine Aufträge)
 

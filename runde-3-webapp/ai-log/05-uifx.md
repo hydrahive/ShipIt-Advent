@@ -1,6 +1,6 @@
 # KI-Log: UI/FX (Runde 3)
 
-Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+Format und Regeln: `ai-log/README.md`. In Runde 3: Stil, Deko und Elf (fx, 003/010/016).
 
 ### 001 · 2026-12-14 00:10 CET · feat(r3): Elfenwerkstatt mit Typografie und Komponenten festlegen
 - **Agent/Rolle:** schneekugel-fx / UI/FX

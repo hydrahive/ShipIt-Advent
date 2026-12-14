@@ -1,6 +1,6 @@
 # KI-Log: Gameplay (Runde 3)
 
-Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+Format und Regeln: `ai-log/README.md`. In Runde 3: Kochbuch und Rezeptseiten (engine, 001/009/015).
 
 ### 001 · 2026-12-14 00:10 CET · Kochbuch und Navigation
 - **Agent/Rolle:** schneekugel-engine / Kochbuch
