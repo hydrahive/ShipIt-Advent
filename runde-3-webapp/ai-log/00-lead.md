@@ -241,3 +241,12 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
   - Merge `ebce9b0`. Worktrees und Branches von `world-feuer`, `realismus-fotos`, `lead-ofen` entfernt (`r3/world/feuer` bleibt als Nachweis).
 - **Gesamtlauf 24: 14/14 grün.**
 - **038** an world (ed063c5c): 3D-Lesepult unter dem CSS-Buch, gegen das „schwebt frontal als Overlay“.
+
+## 034 · 2026-12-14 06:17–06:55 CET · 038 Lesepult (Timeout, Lead-Abnahme) gemergt
+- **038** world (ed063c5c) pausiert nach 1800 s. Commits waren vorhanden: `2249cd0` Pult aus DOM-Buchrechteck projiziert, `4a5df6c`, `a5afb87` eigener Kaminreflex, `210c722`, `711f862`, `8c079a3` Handy nur Leiste. Laut world-Zwischenmeldung Desktop-A/B 1/1 und Handy-A/B 1/1, Handy-Einzelprüfung „NEIN“.
+- **Lead-Abnahme statt Fortsetzung** (Lehre: zuerst die vorhandenen Artefakte prüfen): main in den Branch gemergt, Vorher/Nachher selbst auf GPU aufgenommen (`_wt/r3-world-pult/_work/qa/r3-lead-pult`).
+  - A/B Desktop Inhalt, nachher = B → **B** ✅ „ruht das Buch auf einem hölzernen Buchständer mit sichtbarer Ablageleiste …, wodurch es räumlich auf dem Tisch verankert wirkt“.
+  - A/B Handy Zubereitung, nachher = B → **B** ✅ „sichtbare, warm beleuchtete Tischkante … als läge das Buch physisch auf dem Backtisch“. **2/2.**
+  - Einzelprüfung Desktop: **„JA. Das Buch steht auf einem hölzernen Buchständer“**, 6/10, Rest „Kontaktschatten fehlt, Buch etwas flach“.
+  - Einzelprüfung Handy: **„NEIN … flaches 2D-Overlay“**. Das Hochformat zeigt das Pult nur als Leiste.
+- Gesamtlauf 25: 14/14 grün. Merge. Rest Handy → 039 (engine, CSS: Buch auf dem Handy unten auf der Leiste aufsetzen, Schatten).
