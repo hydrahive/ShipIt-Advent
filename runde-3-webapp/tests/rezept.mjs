@@ -135,7 +135,8 @@ try {
     await l('[data-hash="#/inhalt"] .buch-mehr').waitFor();
     assert.equal(await l('.buch-inhalt a[href^="#/rezept/"]').count(),REZEPTE.length);
     await bild('inhalt');
-    await l('.buch-inhalt a[href$="/vanillekipferl/zutaten"]').tap();
+    // Lead 037: Unter SwiftShader wechselt die Hütte nach ~5 s auf die Bildfassung, das Buch rückt dabei – Tipp darf warten, bis es ruht.
+    await l('.buch-inhalt a[href$="/vanillekipferl/zutaten"]').tap({timeout:15000});
     await warten(ziel(rezept,'zutaten'));
     await bild('zutaten');
     const links = await lesbarkeit(page);
