@@ -4,8 +4,9 @@
 
 Unser Beitrag zu Runde 3 von *Ship It Adventure* („Web App“, Thema Kochen & Backen) ist ein **Kochbuch zum Umblättern**, wie es ein Weihnachtself gebaut haben könnte. Es ist rot, grün, weiß und schwarz und steckt voller Schnickschnack.
 
+- **118 Rezepte aus 35 Ländern** mit Foto, in einer **Berghütte in 3D** (Kamin, Holzbackofen, Weihnachtsbaum), das Kochbuch steht auf einem Lesepult
 - **Rezepte suchen und filtern:** vegan, für Diabetes (BE pro Stück), ohne die 14 Hauptallergene, ohne Laktose, Fruktose, Sorbit oder Histamin
-- **Jedes Rezept als Kochbuch-Seiten:** Zutaten → Zubereitung → Timer, per Wischen oder Weiter-Knopf
+- **Jedes Rezept als Kochbuch-Seiten:** Zutaten → Zubereitung → Timer, per Wischen oder Weiter-Knopf; „▶ Ablauf starten“ führt Schritt für Schritt und stellt die Uhren selbst
 - **Backkorb:** mehrere Rezepte sammeln, daraus eine gemeinsame Einkaufsliste und einen Backplan mit Uhrzeiten machen
 - **Mehrere Backzeit-Timer gleichzeitig**, auch wenn das Handy kurz gesperrt ist
 - Und irgendwo ein Geheimnis … ↑↑↓↓←→←→ 🎅

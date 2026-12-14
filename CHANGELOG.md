@@ -4,6 +4,18 @@ Meilensteine und Releases aller Runden, neueste oben. Jeder Eintrag hat einen Gi
 
 ## Runde 3 – Die Weihnachtsbäckerei
 
+### [r3-m2] – 2026-12-14 07:05 · MVP: alle MUST, Berghütte in 3D (`cd1cbce`)
+Phase G nach Auftraggeber-Wunsch N64–N66: Berghütte, altes Buch, Rezepte aus aller Welt, Ablauf-Timer, Klassik.
+- **118 Rezepte aus 35 Ländern** in fünf Sparten (Plätzchen, Kuchen & Stollen, Süßes, Festessen, Getränke), jeweils mit Herkunftsland, **118/118 KI-Fotos** im einheitlichen Serienstil (keine Menschen, jedes Bild einzeln geprüft)
+- **Echte 3D-Berghütte** (Three.js): Kamin mit Feuer und Feuerschatten, Holzbackofen mit Gusseisentür, Weihnachtsbaum mit Zuckerstangen, Lametta und Holzschmuck, Holztisch mit Mehl und Backzeug, **Lesepult für das Kochbuch**; 60 FPS, ≤ 80 Draw Calls; Bildfassung als Rückfall bei schwachen Geräten
+- **Altes Kochbuch**: vergilbtes Papier, Fasern, Eselsohren, Küchenflecken am Rand, Zettel-Reiter statt Tabs, Stempel-Knöpfe; blättern per Wischen oder Weiter-Knopf
+- **Backen mit Ablauf**: „▶ Ablauf starten“ führt Schritt für Schritt und stellt die Uhren selbst (kleine Timer, der Reihe nach, mit Schrittanzeige)
+- Lichterkette und Schnee mit Böen, Schnee nur draußen vor dem Fenster, „Schnee aus“-Schalter für alles; Elf in 2,5D animiert
+- Gemafreie Klassik (KI-Arrangements gemeinfreier Werke, Streicher), sauberes Blättergeräusch (N65)
+- Suchabsicht als Chips, freier Zucker (≤ 5 g-Plakette), Sulfite, Fruktose/HFI
+- Abnahme jeder Gestaltungsänderung per **verblindetem A/B-Vergleich**; verloren und deshalb nicht übernommen: Feuer-Umbau (0/2, zwei Anläufe), flaches Auflagebrett, kleinere Eier
+- Gesamtlauf **14/14 grün** (`tests/alle.sh`); seit r3-m1 (`scripts/changelog-zahlen.sh r3-m1 r3-m2 runde-3-webapp`): 271 Commits auf dem Pfad, davon 27 Merges; ohne Merges 244 (120 feat, 56 fix, 14 test, 1 asset, 15 docs, 37 log, 1 chore). 42 Briefings, 311 Assets mit sha256
+
 ### [r3-m1] – 2026-12-14 01:25 · Durchstich: alle Seiten echt (`bf381af`)
 - Kochbuch mit 3D-Umblättern (Wischen, Knöpfe, Pfeiltasten), Einband, Lesebändchen, Inhaltsverzeichnis
 - 27 Rezepte, 90 Zutaten; Allergene, vegan und Zucker werden aus den Zutaten **berechnet**; KI-Foto je Rezept
