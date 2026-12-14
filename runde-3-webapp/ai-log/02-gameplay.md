@@ -29,3 +29,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/009-engine-rezeptseiten.md
 - **Ergebnis:** Mengen 40 auf 50, Timer Kneten, Nussprofil und 16 Diabetes-Treffer geprüft. Beide Suiten grün, GPU zusätzlich mit Planer im isolierten Prüfbuild auf 2c4f358.
 - **Belege:** SHIPIT_PORT=18269 unter Testsperre: npm run typecheck, npm run build, node tests/rezept.mjs, node tests/buch.mjs und Integration node tests/rezept.mjs --gpu: je drei Geräte, fehler: []. 24 Bilder in _work/qa/r3-engine-rezept/.
+
+### 005 · 2026-12-14 01:08 CET · Gestaltungsrunde A
+- **Agent/Rolle:** schneekugel-engine / Kochbuch
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/015-engine-gestaltung-buch.md
+- **Ergebnis:** Vorher auf GPU gesichert. A/B vorab festgelegt: Desktop Einband/Geschichte, Handy Inhalt/Zutaten/Zubereitung, jeweils zufälliges ab-3.
+- **Belege:** _work/qa/r3-engine-gestalt/vorher

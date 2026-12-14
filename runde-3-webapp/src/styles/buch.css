@@ -112,7 +112,9 @@
 @media (max-width:355px) {
   body:has(#elf) .buch-fuss button:nth-child(2) {position:absolute; left:150px; bottom:calc(100% + 24px + 100dvh - 150px)}
 }
-.buch-fade {mask-image:linear-gradient(to bottom,var(--schwarz) calc(100% - 54px),transparent); scroll-padding-bottom:54px}
+.buch-papier .buch-text {scroll-padding-bottom:28px; scrollbar-color:var(--gruen) transparent}
+.buch-papier .buch-text:not(:has(>.rezeptsuche))::after {display:block; content:""; height:28px}
+.buch-fade {mask-image:linear-gradient(to bottom,var(--schwarz) calc(100% - var(--buch-rest) - 12px),transparent calc(100% - var(--buch-rest)))}
 .buch-mehr {position:absolute; bottom:1px; right:22px; min-height:44px; padding:0 10px; font-weight:bold; font-size:1rem; border:2px solid var(--gruen-dunkel); border-radius:22px; color:var(--weiss); background:var(--gruen-dunkel); z-index:1}
 .buch-inhalt h3 {color:var(--rot-dunkel); font:700 1.8rem var(--hand); margin:.6em 0 .1em; border-bottom:1px solid var(--gold)}
 .buch-inhalt a.buch-konflikt {color:color-mix(in srgb,var(--schwarz) 70%,var(--papier)); font-style:italic; font-size:1rem}

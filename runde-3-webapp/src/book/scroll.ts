@@ -13,7 +13,21 @@ export function scrollHinweis(papier: HTMLElement, blatt: HTMLElement) {
   blatt.append(mehr);
   function messen() {
     const weiter = flaeche.scrollHeight - flaeche.clientHeight - flaeche.scrollTop > 2;
-    if (mehr.hidden === weiter) mehr.hidden = !weiter;
+    mehr.hidden = !weiter;
+    // Die letzte angeschnittene Zeile ganz ins nächste Scrollfenster verschieben.
+    // Keine Änderung der Layout-Höhe: der Scrollbereich bleibt stabil.
+    if (weiter) {
+      const rand = flaeche.getBoundingClientRect().bottom;
+      let abstand = 0;
+      const zeilen = '.buch-inhalt a,.buch-inhalt h3,.rz-mengen p,.rz-schritte li,.rz-plaketten span,.rz-regler,.rz-korb,.rz-werte p,.stempel,.zettel,.uhr-karte,.suchkarte';
+      for (const zeile of flaeche.querySelectorAll(zeilen)) {
+        const {top, bottom} = zeile.getBoundingClientRect();
+        if (top < rand && bottom > rand - 5 && rand - top < flaeche.clientHeight / 3) {
+          abstand = Math.max(abstand, rand - top);
+        }
+      }
+      flaeche.style.setProperty('--buch-rest', `${Math.ceil(abstand)}px`);
+    }
     flaeche.classList.toggle('buch-fade', weiter);
   }
   const groesse = new ResizeObserver(messen);
