@@ -25,14 +25,14 @@ export function zeichne(zug:ReturnType<typeof lichtzug>, a:Anker, t:number, klei
   punkt(x+.5*b,y+.83*h,.68*b,.26*h,0xff4406,.28+.15*sin(t*3.5));
   punkt(ox+ob*.5,oy+oh*.56,ob*.65,oh*.72,0xff4b09,.36+.17*sin(2.4*t)+.08*cos(4.5*t));
   if (!still) {
-    punkt(x+b*.5,y+h*.44,b*.52,h*.56,0,.43+.28*flackern,Art.Feuer);
+    punkt(x+b*.5,y+h*.44,b*.52,h*.56,0,.28+.23*flackern,Art.Feuer);
     // Funken: langsamer Auftrieb mit gelegentlichem kurzen Funkenstoß.
     for (let i=0;i<(klein?12:24);i++) {
       const u = anteil(samen[i]+t*(.42+.45*samen[i+11]));
       const px = x+b*(.21+.53*samen[i+3]+.07*sin(8*u+i));
-      const py = y+h*(.84-u*(.5+.54*samen[i+7]));
-      const hell = sin(PI*u)**2*(i%3 ? .95 : Math.max(0,cos(t*1.8))**9);
-      punkt(px,py,2.1*s,3.8*s,0xffce65,hell);
+      const py = y+h*(.84-u*(.82+.53*samen[i+7]));
+      const hell = sin(PI*u)**1.35*(i%3 ? .95 : Math.max(0,cos(t*1.8))**9);
+      punkt(px,py,2.3*s,4.2*s,0xffce65,hell*1.16);
       punkt(px,py,6*s,6*s,0xff6405,.26*hell);
     }
     for (let i=0;i<6;i++) {
@@ -57,8 +57,8 @@ export function zeichne(zug:ReturnType<typeof lichtzug>, a:Anker, t:number, klei
     }
   }
   a.baumlichter.forEach(([px,py],i)=>{
-    const hell=still?.24:.42+.22*sin(t*2.7+i*19)+.13*sin(t*5.2+i);
-    const r=(14+18*hell)*s;
+    const hell=still ? .24 : .34+.24*sin(t*(1.9+samen[i])+i*19)+.15*sin(t*5.2+i);
+    const r=(10+9*samen[i+1]+18*hell)*s;
     punkt(px,py,r,r,0xffab3d,hell*.6);
     punkt(px,py,4*s,5*s,0xffedbd,hell);
     if(still) return;

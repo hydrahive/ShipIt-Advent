@@ -75,7 +75,7 @@ export function init():void {
     anker=projektion(quelle.anker,quelle.bild,breite,hoehe);
     schein.style.setProperty('--quelle',anker.kamin_licht.map(n=>`${n}px`).join(' '));
     klein=breite<900 || hoehe<600;
-    const skala=klein?.8:Math.max(.5,Math.min(1,1600/breite));
+    const skala=klein ? .8 : Math.max(.5,Math.min(1,1600/breite));
     const b=breite+2*rand, h=hoehe+2*rand;
     canvas.width=Math.round(b*skala);
     canvas.height=Math.round(h*skala);
@@ -92,6 +92,10 @@ export function init():void {
     zielX=(.5-e.clientX/innerWidth)*10;
     zielY=(.5-e.clientY/innerHeight)*10;
   },{passive:true});
+  // Der erste Aufruf kann vor der Übernahme durch den Offline-Worker liegen.
+  navigator.serviceWorker?.addEventListener('controllerchange',()=>{
+    if(format && quelle?.bild) void fetch(`./bilder/huette/${format}/anker.json`).catch(()=>{});
+  });
   window.addEventListener('resize',layout);
   document.addEventListener('visibilitychange',zustand);
   media.addEventListener('change',zustand);

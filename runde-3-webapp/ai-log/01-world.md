@@ -272,3 +272,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
 - **Ergebnis:** Drei Sekunden Bildtakt mit kompletter App, isolierte Sequenzen, Ankerprüfung und Stillstand im Ruhemodus.
 - **Belege:** tests/huette.mjs
+
+### 040 · 2026-12-14 01:51 CET · Funken aus dem Feuer lösen und die Flammen abdämpfen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
+- **Ergebnis:** Weniger Überstrahlung, individuelle Kerzenrhythmen und Anker im Laufzeitcache. Messung nach Abklingen der Parallaxe.
+- **Belege:** src/huette

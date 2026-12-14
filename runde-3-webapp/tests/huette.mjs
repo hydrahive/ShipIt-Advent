@@ -61,6 +61,10 @@ try {
         requestAnimationFrame(ende);
       });
     }));
+    if(name==='Handy') {
+      assert(gesamt>0 && gesamt<2500000 && ohne<1000000);
+      assert.equal(rezepte,0);
+    }
     const info=await messung();
     geraete.push({name,width,height,stufe,foto:info.foto,...fps,gesamt,ohne,rezepte});
     const bild = suffix=>page.screenshot({path:`${pfad}/${name}-${suffix}.png`});
@@ -70,6 +74,7 @@ try {
     assert(Math.abs((await messung()).x)<=8);
     // Bühnenfolge ohne die davor liegenden fremden Module; FPS oben mit kompletter App.
     const nurRaum = await page.addStyleTag({content:'body > :not(#huette,#huette-licht) { visibility:hidden !important; }'});
+    await page.waitForTimeout(1400); // Parallaxe vor Sequenz zur Ruhe kommen lassen
     const start=Date.now();
     for(let i=0;i<(name==='Tablet'?1:10);i++) {
       await page.waitForTimeout(Math.max(0,start+i*550-Date.now()));
@@ -98,6 +103,12 @@ try {
     await pause();
     await page.locator('.buch-knopf[href="#/inhalt"]').first().tap();
     await page.waitForURL(/#\/inhalt$/);
+    if(name==='Handy') {
+      await page.setViewportSize({width:844,height:390});
+      await page.waitForFunction(()=>window.__R3__.huette.messung().format==='quer' &&
+        (!document.querySelector('#huette img') || document.querySelector('#huette img').src.includes('/quer/')));
+      await pause();
+    }
     await page.close();
   }
   assert.deepEqual(fehler,[]);
