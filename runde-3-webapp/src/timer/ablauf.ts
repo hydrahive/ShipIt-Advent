@@ -93,18 +93,32 @@ function restzeit(ms: number) {
 const ansichten = new Map<HTMLElement, () => void>();
 export function ablaufAnzeige(rezept: Rezept, el: HTMLElement): () => void {
   ansichten.get(el)?.();
-  schritteVorbereiten(el.parentElement!, rezept);
+  const zeilen = schritteVorbereiten(el.parentElement!, rezept);
   el.innerHTML = `<div class="ablauf-einstieg">
     <p><strong>Backen mit Ablauf:</strong> Ich führe dich Schritt für Schritt und stelle die Uhren selbst.</p>
     <button class="ablauf-start" aria-label="Ablauf starten">▶ Ablauf starten</button></div>
-    <div class="ab-lauf" hidden><div class="ab-info">${sanduhr}<strong></strong></div>
-    <div class="ab-tasten"><button aria-label="Zurück">⏮</button><button aria-label="Pause">Ⅱ</button>
-    <button aria-label="Erledigt">Erledigt ✓</button><button aria-label="Überspringen">⏭</button>
-    <button aria-label="Abbrechen">✕</button></div></div>`;
-  const [start, vor, halt, ok, auslassen, ende] = el.querySelectorAll('button');
-  const block = el.querySelector<HTMLElement>('.ab-lauf')!;
+    <div class="ablauf-kopf" hidden>
+      <div class="ablauf-info"><strong role="status"></strong> <span></span></div>
+      <div class="ablauf-tasten">
+        <button class="ablauf-zurueck" aria-label="Zurück" title="Zurück">⏮</button>
+        <button class="ablauf-pause" aria-label="Pause">Ⅱ</button>
+        <button class="ablauf-sprung" aria-label="Überspringen" title="Überspringen">⏭</button>
+        <button class="ablauf-abbruch" aria-label="Abbrechen" title="Abbrechen">✕</button>
+      </div>
+    </div>`;
+  const [start, vor, halt, auslassen, ende] = el.querySelectorAll('button');
+  const block = el.querySelector<HTMLElement>('.ablauf-kopf')!;
   const info = block.querySelector('strong')!;
-  const sand = fuellung(block);
+  const zusatz = block.querySelector('span')!;
+  const ok = document.createElement('button');
+  ok.className = 'ablauf-erledigt';
+  ok.textContent = 'Erledigt ✓ – weiter';
+  ok.setAttribute('aria-label', 'Erledigt – weiter');
+  const uhr = document.createElement('div');
+  uhr.className = 'ablauf-countdown';
+  uhr.innerHTML = `${sanduhr}<b role="timer"></b><small>Danach geht’s automatisch weiter.</small>`;
+  const ziffern = uhr.querySelector('b')!;
+  const sand = fuellung(uhr);
   start.onclick = () => {
     const alt = zustand();
     if (!alt || confirm(`Ablauf „${alt.titel}“ beenden und „${rezept.titel}“ starten?`)) starteAblauf(rezept.id);
@@ -113,21 +127,52 @@ export function ablaufAnzeige(rezept: Rezept, el: HTMLElement): () => void {
   halt.onclick = () => zustand()?.laeuft ? pause() : fortsetzen();
   ok.onclick = auslassen.onclick = weiter;
   ende.onclick = abbrechen;
+
+  let vorher = -1;
   function zeichne() {
     const z = zustand();
     const aktiv = z?.rezeptId === rezept.id;
-    start.parentElement!.hidden = aktiv;
-    block.hidden = !aktiv;
-    el.parentElement?.querySelectorAll('.rz-schritt').forEach((e,i) => e.toggleAttribute('data-aktiv', aktiv && i+1 === z.schritt));
+    const nr = aktiv ? z.schritt : 0;
+    const wechsel = nr !== vorher;
+    if (wechsel) {
+      const fokus = el.contains(document.activeElement) || document.activeElement === ok;
+      vorher = nr;
+      start.parentElement!.hidden = aktiv;
+      block.hidden = !aktiv;
+      el.classList.toggle('ablauf-laeuft', aktiv);
+      ok.remove();
+      uhr.remove();
+      zeilen.forEach((zeile,i) => {
+        const aktuell = i+1 === nr;
+        const text = zeile.querySelector<HTMLElement>('.rz-schritt')!;
+        text.toggleAttribute('data-aktiv', aktuell);
+        zeile.classList.toggle('ablauf-aktiv', aktuell);
+        zeile.classList.toggle('ablauf-abgehakt', i+1 < nr);
+        if (aktuell) zeile.setAttribute('aria-current','step');
+        else zeile.removeAttribute('aria-current');
+      });
+      if (aktiv) {
+        const ziel = zeilen[nr-1];
+        ziel.append(z.zeit ? uhr : ok);
+        info.textContent = `Schritt ${nr} von ${z.von} · ${z.name}`;
+        if (fokus) (z.zeit ? halt : ok).focus({preventScroll:true});
+        requestAnimationFrame(() => schrittZeigen(el, ziel));
+      } else if (fokus) start.focus({preventScroll:true});
+    }
     if (!aktiv) return;
-    sand(z.zeit ? z.restMs / (z.minuten * 60000) : 1);
-    const rest = z.zeit ? `noch ${restzeit(z.restMs)}` : z.minuten ? `ca. ${z.minuten} min` : 'Handarbeit';
-    const text = `Schritt ${z.schritt} von ${z.von} · ${z.name} · ${z.laeuft ? '' : 'Pause · '}${rest}`;
-    if (info.textContent !== text) info.textContent = text;
-    vor.disabled = z.schritt === 1;
-    ok.hidden = z.zeit;
+    const dauer = z.zeit ? `noch ${restzeit(z.restMs)}` : z.minuten ? `ca. ${z.minuten} min` : 'Handarbeit';
+    const text = `· ${z.laeuft ? '' : 'Pause · '}${dauer}`;
+    if (zusatz.textContent !== text) zusatz.textContent = text;
+    if (z.zeit) {
+      sand(z.restMs / (z.minuten * 60000));
+      const zeit = restzeit(z.restMs);
+      if (ziffern.textContent !== zeit) ziffern.textContent = zeit;
+      uhr.dataset.status = z.laeuft ? 'Läuft' : 'Pause';
+    }
+    vor.disabled = nr === 1;
     ok.disabled = !z.laeuft;
-    halt.setAttribute('aria-label', z.laeuft ? 'Pause' : 'Fortsetzen');
+    halt.title = z.laeuft ? 'Pause' : 'Fortsetzen';
+    halt.setAttribute('aria-label', halt.title);
     const symbol = z.laeuft ? 'Ⅱ' : '▶';
     if (halt.textContent !== symbol) halt.textContent = symbol;
   }
@@ -136,6 +181,19 @@ export function ablaufAnzeige(rezept: Rezept, el: HTMLElement): () => void {
   const entfernen = () => { aus(); ansichten.delete(el); };
   ansichten.set(el, entfernen);
   return entfernen;
+}
+
+// Nur das Buchblatt bewegen, nicht den gesamten Tisch oder die Nachbarseite.
+function schrittZeigen(kopf: HTMLElement, ziel: HTMLElement) {
+  const blatt = kopf.closest<HTMLElement>('.buch-text');
+  if (!blatt || !ziel.isConnected || !ziel.classList.contains('ablauf-aktiv')) return;
+  const rand = blatt.getBoundingClientRect();
+  const bereich = ziel.getBoundingClientRect();
+  const oben = rand.top + kopf.offsetHeight + 12;
+  const unten = rand.bottom - 42;
+  if (bereich.top >= oben && bereich.bottom <= unten) return;
+  const ruhig = document.documentElement.hasAttribute('data-ruhe') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  blatt.scrollBy({top:bereich.top - oben, behavior:ruhig ? 'instant' : 'smooth'});
 }
 
 export function andocken(band: HTMLElement) {

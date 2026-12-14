@@ -225,3 +225,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/034-audio-ablauf-klar.md
 - **Ergebnis:** Die Schrittliste wird Lesetext mit Zeitangaben. Nur das aufklappbare Menü stellt eine Einzeluhr, ohne das frühere Uhrsymbol.
 - **Belege:** src/timer/schritte.ts, ablauf.ts, ablauf.css, tests/timer.mjs
+
+### 033 · 2026-12-14 03:26 CET · Aktuellen Schritt mit Weiter-Taste oder laufender Sanduhr zeigen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/034-audio-ablauf-klar.md
+- **Ergebnis:** Die Steuerung bleibt oben, Handarbeit wird nur am aktiven Schritt bestätigt. Der Schrittwechsel scrollt ausschließlich im Blatt und berücksichtigt reduzierte Bewegung.
+- **Belege:** src/timer/ablauf.ts, ablauf.css
