@@ -1,3 +1,5 @@
+import { plakette, symbol } from "./symbole";
+export { plakette, symbol };
 import { randEinrichten } from "./rand";
 export { elfRand } from "./rand";
 import '../styles/deko.css';
@@ -200,5 +202,5 @@ export function init(): void {
     }
   });
   const w = window as Window & {__R3__?: Record<string,unknown>};
-  (w.__R3__ ??= {}).deko = { sage, messung:schnee.messung, schnee(an:boolean) { prefs.aus = !an; speichern(); } };
+  (w.__R3__ ??= {}).deko = { plakette, symbol, sage, messung:schnee.messung, schnee(an:boolean) { prefs.aus = !an; speichern(); } };
 }

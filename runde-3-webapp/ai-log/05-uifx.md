@@ -85,3 +85,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
 - **Ergebnis:** Drei Posen begleiten die Seiten; zufällige Motive bleiben in den freien Kopfecken.
 - **Belege:** src/deko/rand.ts und src/styles/deko.css; vorhandene registrierte Elfengrafiken.
+
+### 013 · 2026-12-14 01:09 CET · feat(r3): 21 gezeichnete Ernährungszeichen und Plaketten liefern
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Eindeutige Schlüssel und Klartext ersetzen die gemischten Präfixe ohne Änderungen an der Datenquelle.
+- **Belege:** src/deko/symbole.ts; SVG-Pfade als Quellcode, keine Fremdassets.
