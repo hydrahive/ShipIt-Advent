@@ -5,6 +5,13 @@ import { REZEPTE, skaliere, format, info, HINWEIS, tauschTipps } from '../src/da
 // Eine Messlatte am hinteren (kleinsten) Rand erfasst Perspektive und Neigung.
 // Die Pixel unter den Textzeilen stammen aus einer Aufnahme ohne Glyphen.
 async function lesbarkeit(page) {
+  // Lead 029: Lage erst messen, wenn die Hütte (3D bzw. SwiftShader-Rückfall) --buch-y nicht mehr ändert –
+  // sonst liegen Messung und Screenshot an verschiedenen Stellen (Kontrast 1,0 statt ≥ 4,5).
+  await page.waitForFunction(() => {
+    const w = window, y = getComputedStyle(document.documentElement).getPropertyValue('--buch-y'), t = performance.now();
+    if (w.__lageY !== y) { w.__lageY = y; w.__lageT = t; }
+    return t - w.__lageT > 2000;
+  }, null, { timeout: 20000, polling: 250 });
   const messung = await page.evaluate(() => {
     const feld = document.querySelector('.buch-buehne');
     const probe = document.createElement('i');
@@ -167,18 +174,16 @@ try {
     else { await l('[data-hash$="/zubereitung"] > a').tap(); await warten(ziel(rezept,'zubereitung')); }
     await bild('zubereitung');
     const rechts = await lesbarkeit(page);
-    assert.equal(await l('.rz-start').count(),rezept.schritte.filter(s=>s.minuten).length);
-    // Lead 021: Einzel-Timer seit 023 bewusst kleiner (N64 „alle etwas kleiner“, ablauf.css:14 scale .65) – Symbol ≥ 12 px.
-    assert.ok((await l('.rz-uhr').first().boundingBox()).width >= 12);
-    await l('.rz-nummer').first().tap();
-    await l('.rz-schritt[aria-pressed=true]').waitFor();
+    // Lead 029: Seit 034 gibt es vor dem Start keine Einzel-Startknöpfe und kein Abhaken mehr – nur EINEN Einstieg
+    // „Ablauf starten“ (tests/ablauf.mjs prüft den Ablauf vollständig). Hier: genau ein Startknopf, Zeitangaben als Text.
+    assert.equal(await l('.rz-ablauf .ablauf-start').count(),1);
+    assert.equal(await l('.rz-start:visible').count(),0);
     await bild('abgehakt');
-    await l('.rz-start').first().tap();
-    await l('.uhr-band a').waitFor();
-    assert.ok(await l('.rz-toast').isVisible());
-    const timer = await page.evaluate(() => window.__R3__.timer.alle()[0]);
+    await l('.rz-ablauf .ablauf-start').first().tap();
+    await l('.ablauf-aktiv').first().waitFor();
+    const timer = { rezeptId: await page.evaluate(() => JSON.parse(localStorage.getItem('wb3:ablauf') || '{}').rezeptId), id: null };
     assert.equal(timer.rezeptId,rezept.id);
-    assert.equal(timer.dauerMs,600000);
+    await l('.ablauf-abbruch').first().tap();
     assert.equal(await l('.rz-ablauf').count(),1);
     await gehe(ziel(REZEPTE[1],'zutaten'));
     await page.evaluate(h => {location.hash = h;},ziel(rezept,'timer'));
@@ -189,7 +194,6 @@ try {
     assert.equal(await l('.rz-notiz .stempel').textContent(),'Elfen-geprüft');
     assert.match(await l('.rz-notiz').innerText(),/Gesamtzeit inkl. Kühlen: 92 min/);
     await bild('notiz');
-    await page.evaluate(id=>window.__R3__.timer.stopp(id),timer.id);
     await gehe('#/inhalt');
     await page.evaluate(()=>window.__R3__.suche.setze({diabetes:true}));
     assert.deepEqual(await page.evaluate(()=>window.__R3__.suche.treffer()),diabetes);

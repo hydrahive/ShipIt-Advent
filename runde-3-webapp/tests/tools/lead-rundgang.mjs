@@ -12,7 +12,7 @@ try {
     page.on('pageerror', e => fehler.push(name + ': ' + e.message));
     page.on('response', r => { if (r.status() >= 400) fehler.push(name + ': ' + r.status() + ' ' + r.url()); });
     for (const s of seiten) {
-      await page.goto(srv.url + s); await page.waitForTimeout(1600);
+      await page.goto(srv.url + s); await page.waitForTimeout(Number(process.env.WARTE ?? 1600));
       await page.screenshot({ path: `${out}/${name}-${s.replace(/[#/]+/g, '_').replace(/^_|_$/g, '') || 'einband'}.png` });
     }
     await page.close();

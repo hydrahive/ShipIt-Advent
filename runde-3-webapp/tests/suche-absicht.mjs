@@ -1,7 +1,7 @@
 // Lead 023 (Prüfung 018 K1): Ernährungswünsche im Suchtext wirken als Filter und erscheinen als Chip; 0 unpassende Treffer.
 import assert from 'node:assert/strict';
 import { launch, preview } from './tools/browser.mjs';
-import { REZEPTE, info } from '../src/data/index.ts';
+import { REZEPTE, info, suche } from '../src/data/index.ts';
 const srv = await preview(Number(process.env.SHIPIT_PORT ?? 18266)); const b = await launch();
 const fehler = []; const erg = {};
 try {
@@ -11,7 +11,10 @@ try {
   const feld = p.locator('.rezeptsuche input, input[type=search]').first();
   const pruef = { 'ohne ei': r => !info(r).allergene.has('ei'), 'vegan': r => info(r).vegan, 'ohne nuss': r => !info(r).allergene.has('nuesse'), 'ohne milch': r => !info(r).allergene.has('milch') };
   for (const [q, ok] of Object.entries(pruef)) {
-    await feld.fill(q); await p.waitForTimeout(400);
+    await feld.fill(q);
+    // Lead 029: unter Last kam die Messung vor der Entprellung (120 ms) – warten, bis die Trefferliste den Filter widerspiegelt.
+    const soll = suche(q).length;
+    await p.waitForFunction(n => window.__R3__.suche.treffer().length === n, soll, { timeout: 8000 });
     const ids = await p.evaluate(() => window.__R3__.suche.treffer());
     const falsch = ids.filter(id => !ok(REZEPTE.find(r => r.id === id)));
     const chip = await p.locator('.chip.erkannt').count();

@@ -49,6 +49,15 @@ try {
       });
       return page.locator('.buch-buehne').boundingBox();
     }
+    // Lead 029: Die 3D-Hütte (030b) wird nachgeladen und setzt --buch-* erst dann; vorher misst man den Fallback.
+    await page.waitForFunction(() => !window.__R3__?.huette || window.__R3__.huette.anker(), null, { timeout: 15000 });
+    // Ohne GPU (SwiftShader) fällt die Hütte auf schwachen Formaten nach einigen Sekunden < 24 FPS absichtlich auf die
+    // Bildfassung zurück (src/huette/index.ts:54) und setzt --buch-y neu. Warten, bis die Lage 2 s stabil ist.
+    await page.waitForFunction(() => {
+      const w = window, y = getComputedStyle(document.documentElement).getPropertyValue('--buch-y'), t = performance.now();
+      if (w.__lageY !== y) { w.__lageY = y; w.__lageT = t; }
+      return t - w.__lageT > 2000;
+    }, null, { timeout: 20000, polling: 250 });
     const tisch = await messen();
     assert.ok(tisch.y >= height * (width >= 900 ? 1/3 : .25),JSON.stringify(tisch));
     if (width >= 900) assert.ok(tisch.width <= width*.58 && tisch.height <= height*.7);
