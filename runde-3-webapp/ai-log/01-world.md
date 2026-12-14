@@ -258,3 +258,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
 - **Ergebnis:** Ein gemeinsamer Lichttakt verbindet die Feuerstelle mit Wand und Tisch. Kleine Displays erhalten weniger Partikel.
 - **Belege:** src/huette/effekte.ts
+
+### 038 · 2026-12-14 01:47 CET · Hüttenlicht mit Parallaxe und Ruhemodus steuern
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
+- **Ergebnis:** Ein gemeinsamer Takt pausiert im Hintergrund. Nach WebGL-Kontextverlust werden Lichtzug und Textur neu aufgebaut.
+- **Belege:** src/huette/index.ts
