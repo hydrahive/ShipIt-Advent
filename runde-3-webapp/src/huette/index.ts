@@ -92,10 +92,6 @@ export function init():void {
     zielX=(.5-e.clientX/innerWidth)*10;
     zielY=(.5-e.clientY/innerHeight)*10;
   },{passive:true});
-  // Der erste Aufruf kann vor der Übernahme durch den Offline-Worker liegen.
-  navigator.serviceWorker?.addEventListener('controllerchange',()=>{
-    if(format && quelle?.bild) void fetch(`./bilder/huette/${format}/anker.json`).catch(()=>{});
-  });
   window.addEventListener('resize',layout);
   document.addEventListener('visibilitychange',zustand);
   media.addEventListener('change',zustand);

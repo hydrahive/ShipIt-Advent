@@ -279,3 +279,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
 - **Ergebnis:** Weniger Überstrahlung, individuelle Kerzenrhythmen und Anker im Laufzeitcache. Messung nach Abklingen der Parallaxe.
 - **Belege:** src/huette
+
+### 041 · 2026-12-14 01:56 CET · Bild und Anker beim ersten Workerstart zusammen puffern
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
+- **Ergebnis:** Die Übernahme durch den Worker kann vor dem Dekodieren erfolgen. Offline bleibt bei fehlendem Format die Ersatzbühne sichtbar.
+- **Belege:** src/huette/buehne.ts

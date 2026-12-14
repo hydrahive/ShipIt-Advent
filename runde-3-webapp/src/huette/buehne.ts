@@ -18,10 +18,22 @@ export async function lade(format:Format) {
   const pfad = `/bilder/huette/${format}/`;
   const bild = new Image();
   bild.alt = '';
-  if (['anker.json','szene.webp'].every(name => dateien.has('/public'+pfad+name))) {
+  const namen = ['anker.json','szene.webp'];
+  if (namen.every(name => dateien.has('/public'+pfad+name))) {
     try {
-      bild.src = `.${pfad}szene.webp`;
-      const [anker] = await Promise.all([fetch(`.${pfad}anker.json`).then(r=>r.json() as Promise<Anker>),bild.decode()]);
+      const [json,foto] = namen.map(name=>new URL(`.${pfad}${name}`,document.baseURI).href);
+      // Früher Erstaufruf: beide Dateien nach clients.claim() durch den Worker leiten,
+      // auch wenn die Bilddekodierung noch nicht fertig ist.
+      if (navigator.serviceWorker && !navigator.serviceWorker.controller) {
+        navigator.serviceWorker.addEventListener('controllerchange',()=>{
+          for (const url of [json,foto]) void fetch(url).catch(()=>{});
+        },{once:true});
+      }
+      if (!navigator.onLine && (!('caches' in window) || !await caches.match(json) || !await caches.match(foto))) {
+        return {bild:null,anker:ersatz};
+      }
+      bild.src = foto;
+      const [anker] = await Promise.all([fetch(json).then(r=>r.json() as Promise<Anker>),bild.decode()]);
       return {bild,anker};
     } catch { /* Offline ohne Bild: warme Grundfarbe behalten. */ }
   }
