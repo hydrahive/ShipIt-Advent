@@ -8,3 +8,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
 - **Ergebnis:** Getrennte Geh- und Kühlzeiten machen die Festkuchen im Ablauf-Timer nutzbar.
 - **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
+
+### 002 · 2026-12-14 02:45 CET · Christmas Pudding, Christmas Cake und Bolo Rei
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
+- **Ergebnis:** Dampfgarung, Alkohol und kandierte Kirschen werden über Schritte und Zutaten erfasst.
+- **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
