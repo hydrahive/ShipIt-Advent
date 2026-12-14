@@ -38,3 +38,5 @@ v('weissbrot','Weißbrot vom Vortag aus Weizen, Wasser, Hefe und Salz',49,4,255,
 m('milchpulver','Vollmilchpulver, ungesüßt',38,38,496,milch);
 v('goldensirup','Golden Syrup, heller Rohrzuckersirup',80,80,320,{zusatz:80,unvertraeglich:['fruktose']});
 m('filo','Dünner Baklava-Filoteig aus Weizen, Wasser und Salz',55,1,285,{allergene:['gluten']});
+v('chia','Chiasamen, glutenfrei',5,0,450);
+o('birne','Birne',12,10,57,{plural:'Birnen',gramm:{stk:170},unvertraeglich:['fruktose','sorbit']});

@@ -316,3 +316,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/026-npc-suesses.md
 - **Ergebnis:** Frische Brotkrume statt trockener Brösel verwenden. Mince Pies enthalten Sulfite und Weinbrand, Baklava Weizen, Butter und Pistazien.
 - **Belege:** src/data/rezepte/suesses-welt.ts src/data/zutaten/welt-3.ts
+
+### 046 · 2026-12-14 03:15 CET · Desserts 20–22: Marktmandeln, Chia-Pudding und Ofenbirnen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/026-npc-suesses.md
+- **Ergebnis:** Den Chiapudding präzise als ohne Zuckerzusatz beschreiben. Die Birnen werden im eigenen Sud gegart.
+- **Belege:** src/data/rezepte/suesses-welt.ts src/data/zutaten/welt-3.ts
