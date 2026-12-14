@@ -265,3 +265,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
 - **Ergebnis:** Ein gemeinsamer Takt pausiert im Hintergrund. Nach WebGL-Kontextverlust werden Lichtzug und Textur neu aufgebaut.
 - **Belege:** src/huette/index.ts
+
+### 039 · 2026-12-14 01:48 CET · Hüttenbühne auf drei Touchgrößen mit Vulkan prüfen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
+- **Ergebnis:** Drei Sekunden Bildtakt mit kompletter App, isolierte Sequenzen, Ankerprüfung und Stillstand im Ruhemodus.
+- **Belege:** tests/huette.mjs
