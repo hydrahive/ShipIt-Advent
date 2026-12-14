@@ -1,3 +1,5 @@
+import { geschichte } from './geschichte';
+import { herkunft } from './herkunft';
 import { on } from '../core/events';
 import type { Rezept } from '../core/types';
 import { ALLERGEN_NAMEN, UNVERTRAEGLICH_NAMEN, HINWEIS, ZUTATEN, format, info, skaliere, tauschTipps } from '../data';
@@ -45,6 +47,7 @@ export function zutaten(r: Rezept, el: HTMLElement) {
   const kopf = element('header', 'rz-kopf');
   const titel = element('div');
   titel.append(element('h2', 'seite-titel zuckerguss', r.titel), element('p', 'rz-untertitel', r.untertitel));
+  herkunft(r, titel);
   kopf.append(titel, foto(r));
   seite.append(kopf, warnung);
 
@@ -96,6 +99,7 @@ export function zutaten(r: Rezept, el: HTMLElement) {
     element('p', '', `Diabetes-Filter: ${werte.diabetesGeeignet ? 'passt (≤ 5 g' : 'passt nicht (> 5 g'} zugesetzter Zucker je ${pro}).`),
     element('p', 'rz-hinweis', HINWEIS));
   seite.append(plaketten, tipps, kasten);
+  geschichte(r, seite);
   el.append(seite);
   return on('filter', profil);
 }

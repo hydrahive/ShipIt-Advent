@@ -1,9 +1,10 @@
+import { zettel } from './reiter';
 import '../styles/buch.css';
 import { REZEPTE } from '../data';
 import { on } from '../core/events';
 import { ausHash, gehe, route, zuHash } from '../core/router';
 import type { Route } from '../core/types';
-import { ausgabe, breit, eigeneSeiten, folge, titel, verweise, type Ausgabe } from './seiten';
+import { aktuell as buchroute, ausgabe, breit, eigeneSeiten, folge, titel, type Ausgabe } from './seiten';
 import { bewegung } from './blatt';
 
 export function init(): void {
@@ -21,7 +22,7 @@ export function init(): void {
       <img src="./bilder/deko/kapitel-kuchen.webp" alt="" width="320" height="320">
     </div>
     <div class="buch-buehne"></div>
-    <button class="buch-menue" aria-label="Lesezeichen" aria-controls="buch-reiter" aria-expanded="false">☰ Lesezeichen</button>
+    <button class="buch-menue" aria-label="Zettelstapel" aria-controls="buch-reiter" aria-expanded="false">☰ Zettelstapel</button>
     <nav id="buch-reiter" aria-label="Lesezeichen"></nav>
     <div class="buch-fuss">
       <button aria-label="Zurück">‹ Zurück</button>
@@ -35,7 +36,7 @@ export function init(): void {
   const reiter = buch.querySelector<HTMLElement>('nav')!;
   const [menue, zurueck, teilen, weiter] = buch.querySelectorAll('button');
   const meldung = buch.querySelector('[role=status]')!;
-  verweise(reiter);
+  zettel(reiter);
   // Nur im Build vorhandene Texturen anfordern; vor der Bildlieferung keine 404.
   const bilder = Object.keys(import.meta.glob('/public/bilder/buch/*.webp', { query: '?url' }));
   for (const name of ['einband', 'papier']) {
@@ -47,7 +48,7 @@ export function init(): void {
   let frame = 0;
   let anteil = 0;
   let ziel: Ausgabe;
-  let zug: { x: number; y: number; id: number; richtung: number } | undefined;
+  let zug: { x: number; y: number; id: number; richtung: number; breite: number } | undefined;
 
   function klappe(offen = false) {
     menue.setAttribute('aria-expanded', String(offen));
@@ -135,11 +136,16 @@ export function init(): void {
     const r = liste[i + richtung]?.[0];
     if (r) zeigen(r, false, ziehen);
   }
-  on('route', ({ nach }) => zeigen(ausHash(nach), true));
+  on('route', ({ nach }) => {
+    const alt = ausHash(nach);
+    const neu = buchroute(alt);
+    if (neu !== alt) history.replaceState(history.state, '', zuHash(neu));
+    zeigen(neu, true);
+  });
   breit.addEventListener('change', () => {
     schluss(false, false);
     aktuell.entfernen();
-    aktuell = ausgabe(route());
+    aktuell = ausgabe(buchroute(route()));
     feld.append(aktuell.el);
     aktualisieren();
   });
@@ -165,12 +171,16 @@ export function init(): void {
   buch.addEventListener('click', e => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#/"]');
-    if (a) { e.preventDefault(); zeigen(ausHash(a.hash)); }
+    if (a) { e.preventDefault(); zeigen(buchroute(ausHash(a.hash))); }
   });
   feld.onpointerdown = e => {
     klappe();
     if (animation || !e.isPrimary || e.button !== 0 || (e.target as Element).closest('button,a,input,select,textarea,[contenteditable],[role=slider]')) return;
-    zug = { x: e.clientX, y: e.clientY, id: e.pointerId, richtung: 0 };
+    // Am oberen Rand ist der projizierte Bogen schmaler als unten.
+    const rect = feld.getBoundingClientRect();
+    const t = (e.clientY - rect.top) / rect.height;
+    const breite = feld.clientWidth + (rect.width - feld.clientWidth) * (2*t - 1);
+    zug = { x: e.clientX, y: e.clientY, id: e.pointerId, richtung: 0, breite };
     feld.setPointerCapture(e.pointerId);
   };
   feld.onpointermove = e => {
@@ -181,7 +191,7 @@ export function init(): void {
       zug.richtung = Math.sign(dx);
       blaettern(zug.richtung, true);
     }
-    anteil = Math.min(1, Math.max(0, dx * zug.richtung / feld.clientWidth));
+    anteil = Math.min(1, Math.max(0, dx * zug.richtung / zug.breite));
     animation?.zeige(anteil);
   };
   feld.onpointerup = e => {

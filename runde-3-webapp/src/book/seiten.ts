@@ -1,3 +1,4 @@
+import { patina } from './patina';
 import { on } from '../core/events';
 import { REZEPTE } from '../data';
 import { kategorien, passtProfil } from '../suche/profil';
@@ -12,28 +13,35 @@ const namen = { einband: 'Einband', inhalt: 'Inhalt', suche: 'Suche', backkorb: 
 export const titel = (r: Route) => r.seite === 'rezept' ? r.teil[0].toUpperCase() + r.teil.slice(1) : namen[r.seite];
 export const breit = matchMedia('(min-width:900px), (min-width:700px) and (orientation:landscape)');
 // Der Einband zählt nicht mit. Inhaltsverzeichnis und Papier benutzen dieselbe Folge.
+export function aktuell(r: Route): Route {
+  if (r.seite !== 'rezept') return r;
+  if (r.teil === 'geschichte') return { ...r, teil:'zutaten' };
+  if (r.teil === 'timer') return { ...r, teil:'zubereitung' };
+  return r;
+}
+const imBuch = (r: Route) => aktuell(r) === r;
 function nummern() {
-  return new Map(seitenfolge().map((s, i) => [zuHash(s), i]));
+  return new Map(seitenfolge().filter(imBuch).map((s, i) => [zuHash(s), i]));
 }
 
 export function folge(r: Route): Route[][] {
-  const liste = breit.matches ? doppelseiten().map(([l, rechts]) => rechts ? [l, rechts] : [l])
-    : seitenfolge().map(s => [s]);
+  const liste = breit.matches ? doppelseiten().filter(([l]) => imBuch(l)).map(([l, rechts]) => rechts ? [l, rechts] : [l])
+    : seitenfolge().filter(imBuch).map(s => [s]);
   // Direktlinks außerhalb der aktuellen Filterfolge bleiben lesbar.
   if (r.seite === 'rezept' && !nummern().has(zuHash(r))) {
-    const teile = (['zutaten','zubereitung','timer','geschichte'] as const).map(teil => ({ ...r, teil }));
-    liste.splice(breit.matches ? 2 : 3, 0, ... (breit.matches ? [teile.slice(0,2), teile.slice(2)] : teile.map(s => [s])));
+    const teile = (['zutaten','zubereitung'] as const).map(teil => ({ ...r, teil }));
+    liste.splice(breit.matches ? 2 : 3, 0, ...(breit.matches ? [teile] : teile.map(s => [s])));
   }
   return liste;
 }
 
-export function verweise(nav: HTMLElement, inhalt = false) {
+function verweise(nav: HTMLElement) {
   const seiten = nummern();
   function link(r: Route, label = titel(r)) {
     const a = document.createElement('a');
     a.href = zuHash(r);
     a.textContent = label;
-    if (inhalt) {
+    {
       const nr = document.createElement('span');
       nr.textContent = String(seiten.get(zuHash(r)) ?? '–');
       a.append(nr);
@@ -41,16 +49,10 @@ export function verweise(nav: HTMLElement, inhalt = false) {
     nav.append(a);
     return a;
   }
-  if (!inhalt) link({ seite: 'inhalt' });
-  link({ seite: 'suche' }, inhalt ? 'Rezepte suchen' : 'Suche');
+  link({ seite: 'suche' }, 'Rezepte suchen');
   for (const [kategorie, label] of Object.entries(kategorien)) {
     const rezepte = REZEPTE.filter(r => r.kategorie === kategorie);
     if (!rezepte.length) continue;
-    if (!inhalt) {
-      const a = link({ seite: 'rezept', id: rezepte[0].id, teil: 'zutaten' }, label);
-      a.dataset.kapitel = kategorie;
-      continue;
-    }
     const kopf = document.createElement('h3');
     const bild = document.createElement('img');
     bild.alt = '';
@@ -77,9 +79,9 @@ export function verweise(nav: HTMLElement, inhalt = false) {
   }
   link({ seite: 'backkorb' });
   link({ seite: 'einkauf' });
-  if (inhalt) link({ seite: 'backplan' });
+  link({ seite: 'backplan' });
   link({ seite: 'timer' });
-  if (inhalt) link({ seite: 'impressum' });
+  link({ seite: 'impressum' });
 }
 
 export function eigeneSeiten() {
@@ -96,7 +98,7 @@ export function eigeneSeiten() {
     const nav = el.querySelector('nav')!;
     function zeichne() {
       nav.replaceChildren();
-      verweise(nav, true);
+      verweise(nav);
     }
     zeichne();
     return on('filter', zeichne);
@@ -135,8 +137,9 @@ export function ausgabe(r: Route) {
       nummerieren();
       aufraeumen.push(on('filter', nummerieren));
       blatt.append(kopf, fuss);
+      patina(blatt, nummern().get(zuHash(s)) ?? 1);
     }
-    blatt.insertBefore(papier, blatt.lastChild);
+    blatt.insertBefore(papier, blatt.querySelector(":scope > small"));
     for (const rand of ["links", "rechts"]) {
       const griff = document.createElement("span");
       griff.className = `buch-griff ${rand}`;

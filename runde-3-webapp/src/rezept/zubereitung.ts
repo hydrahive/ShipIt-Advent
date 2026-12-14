@@ -45,7 +45,9 @@ export function zubereitung(r: Rezept, el: HTMLElement) {
     }
     liste.append(zeile);
   });
-  seite.append(element('h2', 'seite-titel zuckerguss', r.titel),
+  const ablauf = element('section', 'rz-ablauf');
+  ablauf.dataset.rezept = r.id;
+  seite.append(element('h2', 'seite-titel zuckerguss', r.titel), ablauf,
     element('p', 'rz-untertitel', 'Zum Abhaken auf den Schritt tippen.'), liste, toast);
   el.append(seite);
   return () => clearTimeout(timeout);

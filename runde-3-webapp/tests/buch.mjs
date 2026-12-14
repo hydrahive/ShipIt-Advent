@@ -7,7 +7,7 @@ const fehler = [], geraete = [];
 let browser;
 try {
   browser = await launch({ gpu });
-  for (const [width,height,name] of [[1440,900,'desktop'],[390,844,'handy'],[820,1180,'tablet']]) {
+  for (const [width,height,name] of [[1440,900,'desktop'],[1180,820,'quer'],[390,844,'handy'],[820,1180,'tablet']]) {
     const kontext = await browser.newContext({ viewport:{width,height}, hasTouch:true, permissions:['clipboard-read','clipboard-write'] });
     const page = await kontext.newPage();
     page.setDefaultTimeout(5000);
@@ -53,6 +53,10 @@ try {
     // Jeder Knopf braucht einen zugänglichen Namen (aria-label ODER sichtbarer Text). Lead 006: Seiteninhalte
     // anderer Module (z. B. Filter-Chips der Suche) haben Text statt aria-label – das ist barrierefrei.
     assert.deepEqual(await page.$$eval('.buch button', bs => bs.filter(b => !(b.getAttribute('aria-label') || b.textContent.trim())).map(b => b.outerHTML.slice(0, 80))), []);
+    if (width < 900) await page.locator('.buch-menue').tap();
+    const marker = await page.locator('#buch-reiter a').evaluateAll(as=>as.map(a=>a.getBoundingClientRect().height));
+    assert.ok(marker.length >= 8 && Math.min(...marker)>=44);
+    if (width < 900) await page.locator('.buch-menue').tap();
     const cdp = await page.context().newCDPSession(page);
     async function zug(anteil, maus = false) {
       const {x,y,width:w,height:h} = await page.locator('.buch-buehne').boundingBox();
@@ -79,6 +83,7 @@ try {
       folge.push(await fertig(vorher));
     }
     if (await ton.count()) assert.equal(await page.evaluate(() => window.papier),0);
+    assert.match(folge[2],width >= 900 ? /\/zutaten$/ : /\/zubereitung$/);
     await page.goBack();
     await fertig(folge[2]);
     assert.equal(hash(),folge[1]);
@@ -96,7 +101,7 @@ try {
       await page.evaluate(() => window.__R3__.buch.fortsetzen());
       await fertig(vorher);
     }
-    if (width < 900) await page.locator('.buch-menue').tap();
+    if (await page.locator('.buch-menue').isVisible()) await page.locator('.buch-menue').tap();
     assert.equal(await tap('#buch-reiter a[href="#/timer"]'),'#/timer');
     await page.emulateMedia({reducedMotion:'reduce'});
     if (await page.locator('#deko canvas').count()) await page.locator('#deko canvas').waitFor({state:'hidden'});
@@ -111,7 +116,7 @@ try {
     await page.waitForFunction(() => window.__R3__.buch.zustand().doppelt && document.querySelectorAll(".buch-papier").length === 2);
     assert.equal(await page.locator('.buch-papier').count(),2);
     await page.locator('.buch-menue').tap();
-    for (const label of ['Plätzchen','Kuchen & Stollen','Festessen','Getränke','Einkaufsliste','Timer']) {
+    for (const label of ['Plätzchen','Kuchen & Stollen','Festessen','Getränke','Einkaufsliste','Uhren']) {
       assert.ok(await page.locator('#buch-reiter').getByRole('link',{name:label,exact:true}).isVisible());
     }
     assert.equal(await tap('#buch-reiter a[href="#/rezept/vanillekipferl/zutaten"]'),'#/rezept/vanillekipferl/zutaten');
