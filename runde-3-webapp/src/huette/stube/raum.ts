@@ -39,9 +39,19 @@ export function raum(root:T.Scene, m:Stoff) {
   const balken=(x:number,y:number,z:number,b:number,h:number,t:number,farbe=0xeecf9e)=>{
     wand.add(timberUV(bevel(b,h,t,.018),t>b?'z':'x',rnd()*7),farbe,x,y,z);
   };
+  const farben=[0xedc89c,0xc59874,0xffddb5,0xd7ae8f,0xe5b286,0xb58d71];
+  const ton=()=>farben[Math.floor(rnd()*farben.length)];
+  let unten=-.12;
+  // Zurückliegende dunkle Bohlen schließen die ungleichen Fugen.
+  wand.add(box(8,3.8,.08),0x402a1d,0,1.66,-1.54);
   for(let i=0;i<17;i++) {
-    balken(0,i*.216,-1.37,8,.215,.22,i%2?0xe8c99e:0xffe6cb);
-    for(const s of [-1,1]) balken(3.55*s,i*.216,1,.2,.214,5);
+    const h=.19+.051*rnd(), y=unten+h/2;
+    balken(0,y,-1.37+rnd()*.012,8,h-.005,.21+.028*rnd(),ton());
+    for(const s of [-1,1]) {
+      balken(3.55*s,y,1,.2,h-.004,5,ton());
+      if(!i) balken(3.7*s,1.66,1,.09,3.8,5,0x382519);
+    }
+    unten+=h;
     balken(0,-.08,i*.31-1.18,7.2,.15,.307);
     balken(0,3.06,i*.31-1.18,7.2,.15,.307);
   }

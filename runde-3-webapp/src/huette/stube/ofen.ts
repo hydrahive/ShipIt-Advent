@@ -14,8 +14,8 @@ export function ofen(root:T.Group,m:Stoff) {
     ziegel.add(bevel(.16,.095,.15).rotateZ(a),i%2?0xb7633e:0xd68157,.41*Math.cos(a),.97+.39*Math.sin(a),-.013);
   }
   ziegel.finish(root,m.stein).receiveShadow=true;
-  eisen.add(cylinder(.108,.13,1.41,18),0x43332a,0,2.18,-.46);
-  for(const y of [1.71,2.23,2.78]) eisen.add(cylinder(.14,.14,.045,20),0x867162,0,y,-.46);
+  eisen.add(cylinder(.108,.13,1.41,36),0x312c29,0,2.18,-.46);
+  for(const y of [1.71,2.23,2.78]) eisen.add(cylinder(.14,.14,.035,36),0x594a40,0,y,-.46);
   const form=new T.Shape(); form.moveTo(-.355,-.22);form.lineTo(.355,-.22);form.lineTo(.355,0);form.absarc(0,0,.355,0,Math.PI,false);
   eisen.add(new T.ExtrudeGeometry(form,{depth:.025,bevelSize:.009,bevelThickness:.008,bevelSegments:2}),0x252326,0,.97,-.04);
   for(let i=0;i<9;i++) eisen.add(box(.019,.22,.038),0x33211a,(i-4)*.068,.94,.055);
@@ -23,7 +23,7 @@ export function ofen(root:T.Group,m:Stoff) {
   eisen.add(new T.TorusGeometry(.064,.012,6,18),0xb98d4f,0,1.19,.052);
   eisen.add(box(.58,.28,.05),0x181416,0,.33,-.036);
   for(let i=0;i<8;i++) eisen.add(cylinder(.042,.05,.22).rotateX(1.57),0xac7245,(i%4-1.5)*.117,.263+Math.floor(i/4)*.10,.004);
-  eisen.finish(root,new T.MeshStandardMaterial({vertexColors:true,metalness:.48,roughness:.48}));
+  eisen.finish(root,new T.MeshStandardMaterial({vertexColors:true,metalness:.24,roughness:.89}));
   part(root,box(.58,.2,.018),new T.MeshBasicMaterial({color:0x9e2408}),0,.94,.007);
   for(let i=0;i<72;i++) glut.add(ball(.014+rnd()*.021),i%3?0xff610c:0xffba39,(rnd()-.5)*.54,.856+rnd()*.105,.022);
   const asche=glut.finish(root,new T.MeshBasicMaterial({vertexColors:true}));

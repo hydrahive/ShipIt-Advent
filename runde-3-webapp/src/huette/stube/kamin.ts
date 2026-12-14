@@ -32,18 +32,27 @@ export function kamin(root:T.Group,m:Stoff) {
   brennholz(root);
   // Kleine Tannengirlande am Kaminsims mit Hagebutten und Kerzen.
   const girlande=new Cutouts(),kerzen=new Cutouts();
-  for(let i=0;i<165;i++) {
-    const x=rnd()*1.14-.57;
-    const y=.925-.036*Math.cos(x*11)+rnd()*.035;
-    girlande.add(cylinder(.002,.016,.105,5).rotateZ(rnd()*3),i%2?0x40602a:0x26452c,x,y,.39);
-    if(i%9===0) girlande.add(new T.IcosahedronGeometry(.017,1),0xc21513,x,y,.419);
+  // Büschel feiner, schräg aufgefächerter Nadeln an halb verdeckten Zweigen.
+  const nadeln=[0x3c5632,0x223d25,0x5d713d,0x324924];
+  for(let i=0;i<74;i++) {
+    const x=i*.0154-.56, y=.917-.041*Math.cos(x*11)+rnd()*.026;
+    const richtung=x>0?1:-1;
+    for(let j=0;j<20;j++) {
+      const a=richtung*(.42+rnd()*2.2),l=.035+rnd()*.054;
+      const nadel=cylinder(.0003,.0033,l,4).rotateX(rnd()*1.08).rotateZ(a);
+      girlande.add(nadel,nadeln[j%4],x-.39*l*Math.sin(a),y+.39*l*Math.cos(a),.375+rnd()*.036);
+    }
+    if(i%11===2) for(const dx of [-.012,.003,.018]) {
+      girlande.add(new T.IcosahedronGeometry(.009+rnd()*.004,1),0x70221d,x+dx,y+rnd()*.024,.431);
+    }
   }
   for(const x of [-.49,-.41,.4,.49]) {
     const h=.12+rnd()*.12;
     girlande.add(cylinder(.026,.026,h),0xffca87,x,.93+h*.5,.28);
     kerzen.add(new T.SphereGeometry(.014,8,6).scale(1,2,1),0xffdf80,x,.95+h,.28);
   }
-  girlande.finish(root);kerzen.finish(root,new T.MeshBasicMaterial({color:0xffe994,toneMapped:false}));
+  girlande.finish(root,new T.MeshStandardMaterial({vertexColors:true,roughness:.98}));
+  kerzen.finish(root,new T.MeshBasicMaterial({color:0xffe994,toneMapped:false}));
   const flamme=fireVisual(root);
   const funken=partikel(root,26,0xff9a32,.019);
   const glanz=part(root,new T.PlaneGeometry(1.18,1.04),new T.ShaderMaterial({
