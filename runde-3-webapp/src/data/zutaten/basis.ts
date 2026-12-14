@@ -34,8 +34,8 @@ b('kakao','Backkakao',14,1,330,{unvertraeglich:histamin,gramm:{el:7}});
 b('schokolade','Zartbitterschokolade 70 % mit Sojalecithin, vegan',34,29,575,{allergene:['soja'],unvertraeglich:histamin,zusatz:29,tausch:[{gegen:'schokopur',loest:['soja'],hinweis:'Schokolade ohne Sojalecithin wählen.'}]});
 b('schokopur','Bitterschokolade 70 % ohne Lecithin, vegan',34,29,575,{unvertraeglich:histamin,zusatz:29});
 b('marzipan','Marzipanrohmasse aus Mandeln',39,35,460,{allergene:nuss,zusatz:33});
-b('orangeat','Orangeat, ungeschwefelt',80,75,325,{zusatz:70,unvertraeglich:fruktose});
-b('zitronat','Zitronat, ungeschwefelt',80,75,325,{zusatz:70,unvertraeglich:fruktose});
+b('orangeat','Orangeat',80,75,325,{zusatz:70,unvertraeglich:fruktose});
+b('zitronat','Zitronat',80,75,325,{zusatz:70,unvertraeglich:fruktose});
 b('gelatine','Gelatine',0,0,340,{tierisch:'fleisch'});
 const m = fach(ZUTATEN, 'milch-kuehl');
 const milch: Pick<Zutat,'allergene'|'unvertraeglich'|'tierisch'> = {allergene:['milch'],unvertraeglich:['laktose'],tierisch:'vegetarisch'};
@@ -58,10 +58,10 @@ n('walnuss','Walnusskerne',7,3,655,{allergene:nuss,unvertraeglich:histamin});
 n('kokos','Kokosraspel',8,7,660);
 n('leinsamen','Leinsamen, geschrotet',2,2,530,{gramm:{el:8}});
 n('sesam','Sesam',10,0,575,{allergene:['sesam']});
-n('rosinen','Rosinen, ungeschwefelt',75,60,300,{unvertraeglich:fruktose});
-n('aprikosen','Getrocknete Aprikosen, geschwefelt',55,53,240,{allergene:['sulfite'],unvertraeglich:['fruktose','sorbit'],tausch:[{gegen:'rosinen',loest:['sulfite'],hinweis:'Ungeschwefelte Rosinen nehmen, Etikett prüfen.'}]});
-n('pflaumen','Trockenpflaumen, ungeschwefelt',57,38,240,{unvertraeglich:['fruktose','sorbit']});
-n('cranberry','Cranberrys, getrocknet, gesüßt und ungeschwefelt',78,68,330,{zusatz:60,unvertraeglich:fruktose});
+n('rosinen','Rosinen',75,60,300,{unvertraeglich:fruktose});
+n('aprikosen','Getrocknete Aprikosen',55,53,240,{unvertraeglich:['fruktose','sorbit']});
+n('pflaumen','Trockenpflaumen',57,38,240,{unvertraeglich:['fruktose','sorbit']});
+n('cranberry','Cranberrys, getrocknet, gesüßt',78,68,330,{zusatz:60,unvertraeglich:fruktose});
 const v = fach(ZUTATEN, 'vorrat');
 v('honig','Honig',82,82,310,{tierisch:'vegetarisch',zusatz:82,unvertraeglich:fruktose,tausch:[{gegen:'ahorn',loest:['vegan'],hinweis:'Ahornsirup ist dünner; übrige Flüssigkeit etwas reduzieren.'}]});
 v('ahorn','Ahornsirup',67,65,265,{zusatz:65,gramm:{el:20},unvertraeglich:fruktose});
@@ -74,14 +74,14 @@ v('oel','Rapsöl',0,0,828,{gramm:{el:15,tl:5}});
 v('aquafaba','Kichererbsenwasser (Aquafaba)',3,0,18);
 v('bruehe','Gemüsebrühe mit Sellerie, vegan, ohne Zucker',1,0,6,{allergene:['sellerie'],tausch:[{gegen:'wasser',loest:['sellerie'],hinweis:'Wasser mit Salz und frischen Kräutern verwenden.'}]});
 v('senf','Senf, mittelscharf, vegan, ohne Zucker und Sulfite',4,2,100,{allergene:['senf'],unvertraeglich:histamin,gramm:{tl:5,el:15}});
-v('essig','Apfelessig, vegan und ungeschwefelt',1,1,20,{unvertraeglich:histamin,gramm:{el:15}});
+v('essig','Apfelessig, vegan',1,1,20,{unvertraeglich:histamin,gramm:{el:15}});
 v('linsen','Braune Linsen, gekocht und abgetropft',13,2,116);
 v('maronen','Maronen, vorgegart',34,8,180);
 const o = fach(ZUTATEN, 'obst-gemuese');
 o('apfel','Apfel',12,10,52,{gramm:{stk:160},plural:'Äpfel',unvertraeglich:['fruktose','sorbit']});
 o('orange','Bio-Orange',9,9,47,{gramm:{stk:150},plural:'Bio-Orangen',unvertraeglich:fruktose});
 o('abrieb','Bio-Zitronenabrieb',6,4,47,{gramm:{tl:2}});
-o('saft','Zitronensaft',3,2,22,{gramm:{tl:5,el:15},unvertraeglich:fruktose});
+o('saft','Zitronensaft, frisch gepresst',3,2,22,{gramm:{tl:5,el:15},unvertraeglich:fruktose});
 o('rotkohl','Rotkohl',5,4,31);
 o('kartoffeln','Kartoffeln, mehligkochend',15,1,73);
 o('zwiebel','Zwiebel',8,4,40,{gramm:{stk:90},plural:'Zwiebeln'});
@@ -113,3 +113,14 @@ d('apfelsaft','Apfeldirektsaft, vegan',11,10,46,{unvertraeglich:['fruktose','sor
 d('orangensaft','Orangendirektsaft, vegan',10,9,45,{unvertraeglich:fruktose});
 d('tee','Hagebuttentee, aufgebrüht',0,0,1);
 d('wein','Rotwein, vegan',3,1,85,{alkohol:true,allergene:['sulfite'],unvertraeglich:histamin});
+
+// Vorsorgliche Auswahl für Handelsware, kein analytischer Sulfitnachweis.
+// Die ausdrücklich ungeschwefelte Alternative behält alle weiteren Ausschlüsse.
+for (const id of ['orangeat','zitronat','rosinen','aprikosen','pflaumen','cranberry','essig']) {
+  const original = ZUTATEN[id];
+  const gegen = `${id}-ungeschwefelt`;
+  if (Object.hasOwn(ZUTATEN,gegen)) throw new Error(`Doppelte Zutat-ID: ${gegen}`);
+  ZUTATEN[gegen] = {...original, id:gegen, name:`${original.name}, ungeschwefelt`};
+  original.allergene = [...original.allergene,'sulfite'];
+  original.tausch = [{gegen,loest:['sulfite'],hinweis:'Nur ausdrücklich ungeschwefelte Ware nehmen und auf Sulfitangaben prüfen.'}];
+}

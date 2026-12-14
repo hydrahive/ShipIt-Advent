@@ -37,6 +37,10 @@ const ohne = (...ohne) => mit({ohne});
 for (const a of Object.values(ZUTATEN)) {
   assert.equal(typeof a.alkohol,'boolean',a.id);
   assert.equal(ZUTATEN[a.id],a);
+  // Weinbrand ist ein Destillat, kein Wein. Tauschvarianten sind explizit gekennzeichnet.
+  const kennung = `${a.id} ${a.name}`;
+  if (/orangeat|zitronat|rosin|essig|(?<!sch)wein(?!brand)|sherry|trocken(pflaumen|obst|früchte)|getrocknete? (aprikosen|feigen|datteln)|cranberry|zitronensaft.*flasche/i.test(kennung)
+      && !/ungeschwefelt/i.test(a.name)) assert.ok(a.allergene.includes('sulfite'),`Sulfit prüfen: ${a.id}`);
   const {kh,zucker,zuckerZugesetzt,kcal} = a.naehrwert;
   assert.ok(kh >= zucker && zucker >= zuckerZugesetzt && zuckerZugesetzt >= 0 && kcal >= 0,a.id);
   for (const t of a.tausch ?? []) assert.ok(ZUTATEN[t.gegen],t.gegen);
@@ -128,6 +132,16 @@ assert.equal(format(2,'stk','ei'),'2 Eier');
 const tipps = tauschTipps(kipferl,{...profil,vegan:true,diabetes:true,ohne:['gluten','nuesse']}).join(' ');
 for (const wort of ['Leinsamen','Backmargarine','Mehlmischung','Sonnenblumenkerne','Erythrit']) assert.ok(tipps.includes(wort),wort);
 assert.deepEqual(tauschTipps(probe('milch',100,'ml'),{...profil,ohne:['milch','gluten','nuesse']}),[]);
+const sulfitProfil={...profil,ohne:['sulfite']};
+assert.deepEqual(suche('ohne Sulfite'),ohne('sulfite'));
+for (const id of ['christstollen','veganer-stollen','elisenlebkuchen','ofen-rotkohl','bratapfel','hafer-cranberry-kekse']) {
+  const r=alle.find(r=>r.id===id);
+  assert.ok(!passt(r,sulfitProfil),id);
+  assert.ok(tauschTipps(r,sulfitProfil).some(t=>t.includes('ungeschwefelt')),id);
+}
+assert.match(ZUTATEN.saft.name,/frisch gepresst/);
+assert.ok(!ZUTATEN.saft.allergene.includes('sulfite'));
+assert.deepEqual(tauschTipps(probe('rosinen',50),{...profil,ohne:['sulfite','fruktose']}),[]);
 assert.ok(ALKOHOL_NAME);
 for (const alkohol of ['wein','rum','weinbrand','likoer','sherry','bier']) {
   const r = probe(alkohol,10,'ml');

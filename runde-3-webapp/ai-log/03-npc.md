@@ -218,3 +218,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
 - **Ergebnis:** Ohne Zucker bedeutet kein Zusatz, zuckerfrei null ausgewiesener Gesamtzucker. Volltext und Profil verwenden dieselben Ausschlüsse.
 - **Belege:** src/data/filter.ts tests/daten.mjs
+
+### 032 · 2026-12-14 02:23 CET · Sulfitrisiken bei Trockenobst und Essig berücksichtigen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Die Alternative muss ausdrücklich ungeschwefelt sein. Für den Zitronensaft ist frisch gepresste Ware statt Flaschenware vorgegeben.
+- **Belege:** src/data/zutaten/basis.ts tests/daten.mjs
