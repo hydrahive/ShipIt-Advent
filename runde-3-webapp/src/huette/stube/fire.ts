@@ -31,7 +31,7 @@ export function fireVisual(root:T.Group) {
         float flicker=noise(vec2(rise*7.4+phase,clock*5.4));
         float span=width*(.12+.88*pow(1.-rise,.82))*(.84+.24*flicker);
         float crosswise=abs(p.x-base-bend)/max(span,.002);
-        return (1.-smoothstep(.16,1.32,crosswise))*(1.-smoothstep(.7,1.,rise));
+        return (1.-smoothstep(.34,1.08,crosswise))*(1.-smoothstep(.7,1.,rise));
       }
       void main(){vec2 p=vec2(fireUV.x-.5,fireUV.y);
         // R1-Zungen mit schmaler turbulenter Randzone; das Glutbett bleibt ortsfest.
@@ -73,7 +73,7 @@ export function fireVisual(root:T.Group) {
       const r=.006+.022*rng()**1.4;
       const g=ball(r).scale(.62+.52*rng(),.34+.31*rng(),1.1+.92*rng());
       g.rotateY(rng()*Math.PI).rotateZ((rng()-.5)*.49);
-      stuecke.add(g,[0x872404,0xff7214,0xc73106,0xffae36][Math.floor(rng()*4)],
+      stuecke.add(g,[0xb83a07,0xff8a24,0xe24a0a,0xffd05a][Math.floor(rng()*4)],
         (rng()-.5)*.54,.145+.012*rng(),.21+rng()*.225);
     }
     const material=new T.MeshBasicMaterial({vertexColors:true});
@@ -92,17 +92,17 @@ export function fireVisual(root:T.Group) {
           float f=exp(-x*x*mix(74.,16.,v.y));
           f*=smoothstep(.0,.21,v.y)*(1.-smoothstep(.60,1.,v.y));
           f*=smoothstep(0.,.16,min(v.x,1.-v.x));
-          gl_FragColor=vec4(.051,.035,.026,.29*f*(.76+.24*sin(v.y*14.-t*1.6)));
+          gl_FragColor=vec4(.19,.145,.112,.62*f*(.76+.24*sin(v.y*14.-t*1.6)));
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }`});
-    const schwade=part(root,new T.PlaneGeometry(.31,.345),rauch,x,.536,z);
+    const schwade=part(root,new T.PlaneGeometry(.36,.4),rauch,x,.55,z);
     schwade.renderOrder=2;
   }
   return (f:number,t:number)=>{
     clock.value=t; intensity.value=f;
     flames.scale.y=.94+.09*Math.sin(t*5.7);
-    kohlen[0].color.setScalar(f*(1.31+.52*Math.sin(2.4*t)));
-    kohlen[1].color.setScalar(f*(1.12+.6*Math.cos(1.81*t+.7)));
+    kohlen[0].color.setScalar(f*(1.78+.62*Math.sin(2.4*t)));
+    kohlen[1].color.setScalar(f*(1.58+.7*Math.cos(1.81*t+.7)));
   };
 }

@@ -689,3 +689,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/036b-world-feuer-desktop.md
 - **Ergebnis:** Weiche Ränder und unabhängige Phasen ersetzen die einzelne breite Rauchfläche.
 - **Belege:** src/huette/stube/fire.ts
+
+### 096 · 2026-12-14 05:22 CET · Glut aufhellen und Flammen sowie Rauch deutlicher zeichnen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036b-world-feuer-desktop.md
+- **Ergebnis:** Nach dem ersten Blindvergleich 0/2: Das Glutbett wirkte stumpf, die Zungen zu weich, der Rauch unsichtbar.
+- **Belege:** src/huette/stube/fire.ts
