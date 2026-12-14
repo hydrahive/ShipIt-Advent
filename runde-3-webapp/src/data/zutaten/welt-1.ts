@@ -4,7 +4,7 @@ import { fach } from './hilfe.ts';
 // Wie in basis.ts: Richtwerte je 100 g/ml, verwertbare KH ohne Ballaststoffe.
 export const ZUTATEN: Record<string, Zutat> = Object.create(null);
 const n = fach(ZUTATEN,'nuesse-trockenobst');
-n('mandelkerne','Mandelkerne, blanchiert',6,4,605,{allergene:['nuesse']});
+n('mandelkerne','Mandelkerne, blanchiert',6,4,605,{allergene:['nuesse'],unvertraeglich:['histamin']});
 n('pekan','Pekannusskerne',4,4,691,{allergene:['nuesse']});
 const v = fach(ZUTATEN,'vorrat');
 v('olivenoel','Olivenöl, mild',0,0,824,{gramm:{el:15,tl:5}});
@@ -21,5 +21,5 @@ d('matcha','Matcha, ungesüßt',5,0,320,{gramm:{tl:2}});
 d('weinbrand','Weinbrand, 38 % vol',0,0,210,{alkohol:true,gramm:{el:15,tl:5}});
 d('rum','Rum, 40 % vol, ungesüßt',0,0,221,{alkohol:true,gramm:{el:15,tl:5}});
 d('sherry','Sherry, trocken, vegan',2,1,115,{alkohol:true,allergene:['sulfite'],unvertraeglich:['histamin'],gramm:{el:15}});
-d('likoer','Orangenlikör, vegan',25,25,300,{alkohol:true,zusatz:25,unvertraeglich:['fruktose'],gramm:{el:15,tl:5}});
+d('likoer','Orangenlikör, vegan',25,25,300,{alkohol:true,zusatz:25,unvertraeglich:['fruktose','histamin'],gramm:{el:15,tl:5}});
 d('bier','Gerstenbier, vegan',3,0,43,{alkohol:true,allergene:['gluten'],unvertraeglich:['histamin']});

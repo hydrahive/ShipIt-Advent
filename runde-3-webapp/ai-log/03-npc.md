@@ -253,3 +253,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
 - **Ergebnis:** Eiweiß als aus Eiern ausweisen. Beim Lachs früher die Kerntemperatur prüfen, das sichere Durchgaren bleibt maßgebend.
 - **Belege:** src/data/rezepte/plaetzchen.ts src/data/rezepte/plaetzchen-welt.ts src/data/rezepte/getraenke.ts src/data/rezepte/kuchen.ts src/data/rezepte/festessen.ts tests/daten.mjs
+
+### 037 · 2026-12-14 02:24 CET · Histaminorientierung und glutenfreie Produktauswahl ergänzen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Zitrus, Mandeln, Hefe, Pilze und Haselnüsse ergänzen. Bei Brühe und Stärke ausdrücklich glutenfrei gekennzeichnete Produkte wählen.
+- **Belege:** src/data/zutaten/basis.ts src/data/zutaten/welt-1.ts tests/daten.mjs

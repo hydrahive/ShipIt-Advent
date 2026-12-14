@@ -42,6 +42,9 @@ for (const a of Object.values(ZUTATEN)) {
   if (/orangeat|zitronat|rosin|essig|(?<!sch)wein(?!brand)|sherry|trocken(pflaumen|obst|früchte)|getrocknete? (aprikosen|feigen|datteln)|cranberry|zitronensaft.*flasche/i.test(kennung)
       && !/ungeschwefelt/i.test(a.name)) assert.ok(a.allergene.includes('sulfite'),`Sulfit prüfen: ${a.id}`);
   const {kh,zucker,zuckerZugesetzt,kcal} = a.naehrwert;
+  if (/erdnuss|erdnüsse|walnuss|haseln|kakao|champignon|hefe|zitronensaft|orangensaft/i.test(a.name)) {
+    assert.ok(a.unvertraeglich.includes('histamin'),`Histamin prüfen: ${a.id}`);
+  }
   if (zuckerZugesetzt > 50 || ['zucker','braun','puder','vanillezucker'].includes(a.id)) {
     assert.ok(a.unvertraeglich.includes('fruktose'),`Fruktose prüfen: ${a.id}`);
   }
@@ -167,6 +170,11 @@ for (const id of ['christstollen','veganer-stollen','elisenlebkuchen','ofen-rotk
 assert.match(ZUTATEN.saft.name,/frisch gepresst/);
 assert.ok(!ZUTATEN.saft.allergene.includes('sulfite'));
 assert.deepEqual(tauschTipps(probe('rosinen',50),{...profil,ohne:['sulfite','fruktose']}),[]);
+for (const id of ['reis','staerke','mais','bruehe','backpulver']) {
+  assert.match(ZUTATEN[id].name,/glutenfrei/);
+  assert.ok(!ZUTATEN[id].allergene.includes('gluten'));
+}
+assert.ok(info(alle.find(r=>r.id==='kinderpunsch')).unvertraeglich.has('histamin'));
 assert.ok(ALKOHOL_NAME);
 for (const alkohol of ['wein','rum','weinbrand','likoer','sherry','bier']) {
   const r = probe(alkohol,10,'ml');
