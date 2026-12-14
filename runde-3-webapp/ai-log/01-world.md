@@ -359,3 +359,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/030-world-huette-3d.md
 - **Ergebnis:** tree-fir.ts f5fd5e5 mit angepasster Nadeldichte und Sterngeometrie aus tree-decor.ts c5fc9c7. Kerzen werden instanziert.
 - **Belege:** src/huette/stube
+
+### 052 · 2026-12-14 02:25 CET · Bohlen, Mehlstaub und Backzutaten am Tischrand verteilen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** Die Mitte bleibt für die Seiten frei, die seitlichen Requisiten rücken im Hochformat nach innen.
+- **Belege:** src/huette/stube/tisch.ts
