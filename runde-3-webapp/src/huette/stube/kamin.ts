@@ -1,3 +1,4 @@
+import { brennholz } from './scheite';
 import * as T from 'three';
 import { box, Cutouts, cylinder, part, seed } from './craft';
 import { fireVisual } from './fire';
@@ -19,7 +20,7 @@ export function partikel(root:T.Object3D,n:number,farbe:number,r:number) {
   };
 }
 export function kamin(root:T.Group,m:Stoff) {
-  const stein=new Cutouts(),holz=new Cutouts(),scheite=new Cutouts(),rnd=seed(938);
+  const stein=new Cutouts(),holz=new Cutouts(),rnd=seed(938);
   const fuge=masonry(stein,holz,0,0);
   fuge.add(box(1.19,.33,.72),0x6c4a36,0,-.165,.2);
   fuge.add(box(.77,.71,.06),0x271c19,0,.4,-.131);
@@ -27,15 +28,7 @@ export function kamin(root:T.Group,m:Stoff) {
   fuge.finish(root).receiveShadow=true;
   stein.finish(root,m.stein).receiveShadow=true;
   holz.finish(root,m.holz);
-  for(let i=0;i<5;i++) {
-    const log=cylinder(.042,.049,.46+rnd()*.1,10).rotateZ(1.5+rnd()*.25).rotateY((i%2?1:-1)*.44);
-    scheite.add(log,i<3?0x462015:0x321917,0,.153+.035*i,.12+.04*i);
-  }
-  for(let i=0;i<15;i++) {
-    const x=(rnd()-.5)*.51;
-    scheite.add(box(.045,.004,.012).rotateY(rnd()),0xc44111,x,.19+rnd()*.08,.32);
-  }
-  scheite.finish(root,m.holz).castShadow=true;
+  brennholz(root);
   // Kleine Tannengirlande am Kaminsims mit Hagebutten und Kerzen.
   const girlande=new Cutouts(),kerzen=new Cutouts();
   for(let i=0;i<165;i++) {

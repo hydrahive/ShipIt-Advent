@@ -456,3 +456,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/030-world-huette-3d.md
 - **Ergebnis:** 030b/1: Phasenversetzte Zungen, körnige Glut und eine stärkere Lichtquelle direkt im Feuerraum.
 - **Belege:** src/huette/stube/fire.ts
+
+### 066 · 2026-12-14 03:17 CET · Rinde, Jahresringe und Asche statt glatter Scheite
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** 030b/2: Unregelmäßige Silhouetten und längs aufreißende Rinde, getrennte UV-Bereiche für die Schnittflächen.
+- **Belege:** src/huette/stube/scheite.ts
