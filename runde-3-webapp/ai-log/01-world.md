@@ -345,3 +345,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/030-world-huette-3d.md
 - **Ergebnis:** Adaption von fire.ts 1ea69f1 und propsMasonry.ts f21f014: Rauch auch bei brennenden Scheiten, Funken im Brennraum.
 - **Belege:** src/huette/stube
+
+### 050 · 2026-12-14 02:23 CET · Backofen mit Ziegelbogen und glimmender Gusstür bauen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** Flackernde Kohlen sitzen hinter den Gitterstäben. Ein Rauchrohr führt bis zur Holzdecke.
+- **Belege:** src/huette/stube/ofen.ts
