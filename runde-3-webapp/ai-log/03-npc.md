@@ -176,3 +176,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
 - **Ergebnis:** Alle 35 ISO-Codes der Rezeptliste sind einem Filtergebiet zugeordnet. Skandinavien umfasst Dänemark, Norwegen und Schweden.
 - **Belege:** src/data/laender.ts src/data/index.ts src/data/filter.ts
+
+### 026 · 2026-12-14 01:45 CET · Zutaten für Weltgebäck und alkoholische Getränke erfassen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
+- **Ergebnis:** Süße, Schalenfrüchte, Getreide, Schmalz und alkoholhaltige Zutaten werden unabhängig vom Rezept bewertet.
+- **Belege:** src/data/zutaten/welt-1.ts
