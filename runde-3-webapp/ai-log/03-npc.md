@@ -239,3 +239,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
 - **Ergebnis:** Zuckerarten und gezuckerte Mischprodukte konservativ kennzeichnen. Der Filter dient nur als grobe Orientierung bei Malabsorption.
 - **Belege:** src/data/zutaten/basis.ts src/data/filter.ts tests/daten.mjs
+
+### 035 · 2026-12-14 02:24 CET · Eier und Päckchen auf halbe Einheiten skalieren
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Bei Teilmengen nennt die Rezeptnotiz die Handhabung des letzten halben Eis. Andere Stückzutaten bleiben ganz.
+- **Belege:** src/data/ableitung.ts tests/daten.mjs

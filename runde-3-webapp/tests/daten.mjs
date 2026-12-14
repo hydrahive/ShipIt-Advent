@@ -138,7 +138,13 @@ for (const s of ['vanilekipferl','vanillekipferll','vanillakipferl','vanillekipf
 assert.ok(suche('weizenmehl',[kipferl]).includes(kipferl));
 assert.deepEqual(suche('  '),alle);
 assert.deepEqual(suche('xyzzy'),[]);
-assert.equal(skaliere(kipferl,0.5).find(a=>a.z==='ei').menge,1);
+const halbesEi = skaliere(kipferl,0.5).find(a=>a.z==='ei');
+assert.equal(halbesEi.menge,0.5);
+assert.equal(halbesEi.notiz,'½ Ei: verquirlen, Hälfte nehmen');
+assert.equal(format(halbesEi.menge,'stk','ei'),'½ Ei');
+assert.equal(skaliere(probe('ei',3,'stk'),0.5)[0].menge,1.5);
+assert.equal(skaliere(probe('backpulver',1,'pck'),0.5)[0].menge,0.5);
+assert.equal(format(0.5,'pck'),'½ Päckchen');
 assert.equal(skaliere(probe('butter',125),0.5)[0].menge,65);
 assert.equal(skaliere(probe('butter',22),0.5)[0].menge,11);
 assert.equal(skaliere(probe('zimt',1,'tl'),0.6)[0].menge,0.5);
