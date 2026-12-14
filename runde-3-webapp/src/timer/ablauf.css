@@ -1,17 +1,36 @@
 .rz-ablauf { margin:.5rem 0; color:var(--gruen-dunkel) }
 .rz-ablauf [hidden] { display:none }
-.ab-start { width:100% }
-.ab-lauf { background:var(--weiss); border:1px solid var(--gold); border-radius:12px 6px; padding:.35rem .5rem; box-shadow:0 2px var(--gold) }
-.ab-info,.ab-tasten { display:flex; align-items:center; gap:5px; justify-content:center }
-.ab-info { font:700 1rem/1.35 var(--text); font-variant-numeric:tabular-nums }
-.ab-info svg { width:30px; flex:none }
-.ab-tasten { margin-top:.3rem; flex-wrap:wrap }
-.ab-tasten button { min-width:40px; min-height:38px; border:0; border-radius:.6rem; color:var(--weiss); background:var(--gruen); padding:.25em .45em; font:bold .95rem system-ui }
-.ab-tasten button:last-child { background:var(--rot-dunkel) }
-.ab-tasten button:disabled { background:var(--papier); color:var(--schwarz) }
-.rz-zubereitung .rz-schritt[data-aktiv] { background:var(--weiss); border-radius:12px; box-shadow:0 0 0 2px var(--gruen); text-decoration:none }
-.rz-zubereitung .rz-start { height:32px; min-height:32px; font-size:14px; padding:0 12px; gap:4px; transform:none; outline:none }
-.rz-start .rz-uhr { scale:.65 }
+.ablauf-einstieg p { margin:.4rem 0; line-height:1.35 }
+.rz-zubereitung .rz-schritt { box-sizing:border-box; cursor:default }
+.ablauf-zeit { display:flex; flex-wrap:wrap; align-items:center; gap:.3em; margin-left:50px; color:var(--gruen-dunkel); font:700 1rem/1.3 var(--text) }
+.ablauf-menue summary { list-style:none; display:grid; place-items:center; min-width:44px; min-height:44px; cursor:pointer; font:700 1.4rem/1 var(--text) }
+.ablauf-menue summary::-webkit-details-marker { display:none }
+.ablauf-menue[open] { flex-basis:100% }
+.rz-zubereitung :is(.ablauf-start,.ablauf-einzeluhr,.ablauf-erledigt,.ablauf-nochmal) {
+  min-height:44px; border:2px solid currentColor; border-radius:8px 4px; background:var(--papier);
+  color:var(--gruen-dunkel); font:bold 1rem/1.2 var(--text); padding:.4rem .8rem;
+}
+.ablauf-start { width:100% }
+.rz-ablauf.ablauf-laeuft { position:sticky; top:0; z-index:2 }
+.ablauf-kopf { background:var(--papier); border-block:1px solid var(--gruen-dunkel); padding:.3rem; text-align:center; font:1rem/1.3 var(--text); font-variant-numeric:tabular-nums }
+.ablauf-tasten { display:flex; gap:8px; justify-content:center; padding-top:.25rem }
+.ablauf-tasten button { min-width:44px; min-height:44px; background:var(--weiss); border:1px solid currentColor; border-radius:6px; color:var(--gruen-dunkel); font:bold 1rem system-ui }
+.ablauf-tasten .ablauf-abbruch { color:var(--rot-dunkel) }
+.ablauf-tasten button:disabled { border-style:dotted }
+.rz-schritte li.ablauf-aktiv { margin:.6rem 0; padding:.65rem; background:var(--weiss); border:2px solid var(--gruen-dunkel); border-radius:10px 5px 13px 6px }
+.ablauf-aktiv .rz-schritt[data-aktiv] { background:none; outline:none; font-size:1.55rem }
+.ablauf-aktiv .ablauf-zeit,.ablauf-abgehakt .ablauf-zeit { display:none }
+.ablauf-abgehakt .rz-schritt { color:color-mix(in srgb,var(--schwarz) 75%,var(--papier)) }
+.ablauf-abgehakt .rz-nummer { color:var(--gruen-dunkel); font-size:0 }
+.ablauf-abgehakt .rz-nummer::after { content:'✓'; font-size:1.45rem }
+.rz-zubereitung .ablauf-erledigt { display:block; margin:.6rem auto 0; color:var(--weiss); background:var(--gruen-dunkel); border:3px double var(--papier); box-shadow:none }
+.ablauf-countdown { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:.5rem; color:var(--gruen-dunkel); font:700 1.4rem/1.2 var(--text); font-variant-numeric:tabular-nums }
+.ablauf-countdown b { white-space:nowrap; flex:none }
+.ablauf-countdown svg { flex:none; width:32px }
+.ablauf-countdown small { min-width:0; font:1rem/1.25 var(--text) }
 .uhr-band a.ablauf-chip { order:-2; flex:none; display:grid; grid-template-columns:minmax(0,1fr) auto; border-radius:12px; line-height:1.12; gap:0 6px; min-height:44px; font-size:14px; box-sizing:border-box; max-width:min(100%,24rem) }
 .ablauf-chip strong,.ablauf-chip b { font-size:14px; text-overflow:ellipsis; overflow:hidden }
 .ablauf-chip em,.ablauf-chip time { text-align:right; font:bold 14px/1.1 system-ui; font-variant-numeric:tabular-nums }
+.ablauf-fertig { padding:.65rem; background:var(--papier); border:3px double currentColor; text-align:center; border-radius:8px 5px }
+.ablauf-fertig h3 { margin:.25rem auto .5rem; font:bold 1.65rem/1.2 var(--titel) }
+.ablauf-korb { display:inline-flex; align-items:center; min-height:44px; margin-inline:.5rem; color:var(--rot-dunkel); font-weight:bold }

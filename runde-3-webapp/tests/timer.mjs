@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { launch, preview } from './tools/browser.mjs';
-const dir = '../_work/qa/r3-audio-ablauf/frei';
+const dir = '../_work/qa/r3-audio-klar/frei';
 await mkdir(dir, {recursive:true});
 const browser = await launch({gpu:true});
 const errors = [], result = [];
@@ -105,12 +105,13 @@ try {
     if (width===390) await band.first().tap(); else await band.first().click();
     await page.waitForURL('**/#/timer');
     await page.waitForTimeout(800);
-    // Lead 021: Rezept-Eieruhrseite entfällt (B3); geprüft wird der kleine Einzel-Timer in der Zubereitung (audio 023).
     await page.goto(server.url+'#/rezept/vanillekipferl/zubereitung');
     await page.waitForTimeout(800);
-    const einzeln=page.locator('.rz-zubereitung .rz-start').first();
-    assert.ok(await einzeln.evaluate(b=>b.offsetHeight<=32));
+    const einzeln=page.locator('.ablauf-einzeluhr').first();
+    assert.equal(await einzeln.isVisible(),false);
+    await page.locator('.ablauf-menue summary').first().tap();
     await einzeln.tap();
+    assert.equal(await einzeln.isVisible(),false);
     await page.waitForFunction(()=>window.__R3__.timer.alle().length===3);
     assert.equal(await page.evaluate(()=>window.__R3__.timer.alle().at(-1).dauerMs),600000);
     result.push({width,times,fertig,musik:true,leiste:true,einzeln:true,benachrichtigt:true,lage});

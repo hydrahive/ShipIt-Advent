@@ -218,3 +218,45 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
 - **Ergebnis:** Ab der dritten Uhr rückt die Eingabe in eine Zeile, damit das Ende der dritten Karte sichtbar bleibt.
 - **Belege:** src/timer/timer.css; Integrationsprobe mit 021
+
+### 032 · 2026-12-14 03:25 CET · Eine Startaktion statt konkurrierender Schrittknöpfe anbieten
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/034-audio-ablauf-klar.md
+- **Ergebnis:** Die Schrittliste wird Lesetext mit Zeitangaben. Nur das aufklappbare Menü stellt eine Einzeluhr, ohne das frühere Uhrsymbol.
+- **Belege:** src/timer/schritte.ts, ablauf.ts, ablauf.css, tests/timer.mjs
+
+### 033 · 2026-12-14 03:26 CET · Aktuellen Schritt mit Weiter-Taste oder laufender Sanduhr zeigen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/034-audio-ablauf-klar.md
+- **Ergebnis:** Die Steuerung bleibt oben, Handarbeit wird nur am aktiven Schritt bestätigt. Der Schrittwechsel scrollt ausschließlich im Blatt und berücksichtigt reduzierte Bewegung.
+- **Belege:** src/timer/ablauf.ts, ablauf.css
+
+### 034 · 2026-12-14 03:26 CET · Abschluss mit Neustart und Backkorb anzeigen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/034-audio-ablauf-klar.md
+- **Ergebnis:** Das Ende des letzten Schritts unterscheidet sich sichtbar vom Abbruch. Die Fertig-Ansicht bleibt für den aktuellen Besuch erhalten.
+- **Belege:** src/timer/ablauf.ts, ablauf.css
+
+### 035 · 2026-12-14 03:32 CET · Touchpfad bis zum Abschluss und Neustart prüfen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/034-audio-ablauf-klar.md
+- **Ergebnis:** Die Suite prüft den einzigen Einstieg, Schrittwechsel, den Countdown nach Neuladen, Fokus und Abschluss auf drei Bildschirmgrößen.
+- **Belege:** tests/ablauf.mjs; erster Handy-Durchlauf erfolgreich, Gesamtlauf wird wiederholt
+
+### 036 · 2026-12-14 03:32 CET · Countdown zusammenhalten und Weiter deutlich absetzen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/034-audio-ablauf-klar.md
+- **Ergebnis:** Kein Umbruch mitten in der Restzeit. Der dunkelgrüne Weiterknopf hebt sich vom Blatt ab; die Stempelklassen der Engine bleiben erhalten.
+- **Belege:** src/timer/ablauf.css, ablauf.ts, tests/ablauf.mjs
+
+### 037 · 2026-12-14 03:42 CET · GPU- und Verständnistest des geführten Backens
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT; Bildprüfung openai/gpt-5
+- **Prompt/Auftrag:** prompts/034-audio-ablauf-klar.md; Was passiert, wenn ich hier tippe? Ist klar, wie man das Rezept Schritt für Schritt backt?
+- **Ergebnis:** Handybild: geführter Ablauf und automatische Uhren erkannt. Die Buchnavigation unten wurde als Schrittwechsel interpretiert; Erledigt im Arbeitsschritt selbst ist klar erkennbar. Hinweis an Lead: tests/rezept.mjs erwartet noch alte Einzelknöpfe und Abhaken.
+- **Belege:** npm run build; tests/ablauf.mjs und tests/timer.mjs: 390/820/1440, Start 1, Fertig und Fokus true, Rest 750/180 s, keine Fehler; _work/qa/r3-audio-klar/
