@@ -696,3 +696,16 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/036b-world-feuer-desktop.md
 - **Ergebnis:** Nach dem ersten Blindvergleich 0/2: Das Glutbett wirkte stumpf, die Zungen zu weich, der Rauch unsichtbar.
 - **Belege:** src/huette/stube/fire.ts
+
+### 097 · 2026-12-14 05:29 CET · 036b: Blindvergleich gegen main nicht bestanden, nicht übernehmen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036b-world-feuer-desktop.md
+- **Ergebnis:** Zwei Läufe (8543c11..96e5334, bd5424d) und 036-Stand e813731 gegen main 92e5384: Bildmodell wählte jeweils main (0/2 je Lauf). 60 FPS, 63/68 Calls.
+- **Belege:** _work/qa/r3-world-feuer/036b/{lauf1,Desktop,Handy,bDesktop,bHandy}/
+- **Blindvergleich gegen main 92e5384, Frage „Wo brennt das Feuer echter und beleuchtet den Raum glaubwürdiger?“ (openai/gpt-5). Ergebnis: 0/2 je Lauf, nicht übernehmen.**
+- Lauf 1 (96e5334), Desktop (nachher = B), Urteil A = main: „In A haben die Flammen deutlich mehr Struktur und Dynamik … (auch wenn die Gluttextur am Boden etwas gitterartig wirkt). In B bestehen die Flammen dagegen nur aus sehr weichgezeichneten, glatten Formen ohne feine Details.“ Handy (nachher = B), Urteil A = main: „In A strahlt das Feuer ein weiches, natürliches Licht … ab … In B wirkt die Umgebung gleichmäßiger und zu flächig aufgehellt.“
+- Lauf 2 (bd5424d, Glut heller, Rauch deutlicher), Desktop (nachher = B), Urteil A = main: „In B wirken die Flammen dagegen wie glatte, vereinfachte Farbflächen mit einem künstlich wirkenden grauen Rauchschleier.“ Handy (nachher = A), Urteil B = main: „In B strahlt das Feuer ein warmes, weiches Licht ab, das die Rückwand … aufhellt … In A bleibt die Kaminrückwand trotz der Flammen dunkel und flach.“
+- 036-Stand e813731 gegen main, Desktop (nachher = B), Urteil A = main: „In B wirken die Flammen dagegen stark überstrahlt, verwaschen und zu simpel (ohne Funken).“ Handy (nachher = B), Urteil A = main: „… statt wie in B zu einer überbelichteten, flachen und verwaschenen Fläche zu verschmelzen.“
+- R1↔R3 (Lauf 1), rechts R3: „Links überstrahlt ein rosastichiger Schein unnatürlich Steine und Tischbein; rechts beleuchtet das Feuer Holz und Steine stimmiger.“ · „Rauch: Auf beiden Bildern nicht sichtbar.“ Die Kritik nennt nicht mehr „kachelartig“, „Banding“ oder „Punkteraster“, bewertet R3 aber ausdrücklich als glaubwürdiger als R1.
+- Ursache der Überstrahlung auf Desktop: `fire.ts` (e813731) setzte lineare Kernwerte 6,6/3,8/1,34 mit Normal-Mischung plus eine zusätzliche additive Kugel (Alpha .72), `atmosphaere.ts` addierte darüber das Bloom. In 8543c11 entfernt. Pegel im Desktopausschnitt: weiße Pixel 3965 → 44.
