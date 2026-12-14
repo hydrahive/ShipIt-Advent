@@ -4,6 +4,17 @@ Meilensteine und Releases aller Runden, neueste oben. Jeder Eintrag hat einen Gi
 
 ## Runde 3 – Die Weihnachtsbäckerei
 
+### [r3-m1] – 2026-12-14 01:25 · Durchstich: alle Seiten echt (`bf381af`)
+- Kochbuch mit 3D-Umblättern (Wischen, Knöpfe, Pfeiltasten), Einband, Lesebändchen, Inhaltsverzeichnis
+- 27 Rezepte, 90 Zutaten; Allergene, vegan und Zucker werden aus den Zutaten **berechnet**; KI-Foto je Rezept
+- Suche mit Tippfehler-Toleranz; Filter Diabetes (BE/KE je Stück), vegan/vegetarisch, 14 Allergene, Laktose/Fruktose/Sorbit/Histamin; Profil gespeichert
+- Rezeptseiten Zutaten (Portionsregler, Tauschtipps), Zubereitung (Eieruhr-Knöpfe), Timer, Geschichte
+- Backkorb → gemeinsame Einkaufsliste (nach Abteilung, abhaken, Vorrat, teilen, drucken) → Backplan mit Ofenbelegung
+- Mehrere Eieruhren gleichzeitig (überstehen Neuladen), Klänge, Lyria-Musik nach gemeinfreier Melodie
+- Easter Egg: Konami-Code (auch per Wischgesten) → Nikolaus „Ho, ho, ho!“ → Plätzchen-Klicker (eigene Hommage an Cookie Clicker)
+- Offline-fähig (Service Worker), installierbar (Manifest, Icons), Vorschaubild für Discord
+- Gesamtlauf 10/10 grün; 15 Aufträge an 6 Spezialisten ([Briefings](runde-3-webapp/ai-log/prompts/))
+
 ### [r3-m0] – 2026-12-14 · Start: Auftrag, Ziel, Architektur
 Aufgabe „Web App · Kochen & Backen“ am 13.12. um 23:46 eingegangen (N62), Idee am 13.12. um 23:56 freigegeben und erweitert (N63): Kochbuch mit Umblättern, Rezeptsuche mit Filtern für Diabetes, vegan, Allergien und Unverträglichkeiten, Konami-Easter-Egg mit Nikolaus und Plätzchen-Klicker, Elfen-Look in Rot, Grün, Weiß und Schwarz.
 - [ZIEL.md](runde-3-webapp/docs/ZIEL.md) mit den Abnahme-Punkten T, K, R, P, Z, E, G und A; [ARCHITEKTUR.md](runde-3-webapp/docs/ARCHITEKTUR.md) als Vertrag; Gerüst Vite und TypeScript; Pages-Workflow baut Runde 3 mit
