@@ -169,3 +169,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Stil, Deko und Elf (fx, 003/0
 - **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
 - **Ergebnis:** Gelenke, Lidbewegung, Atem, Teigrolle, Winken und Ereignissprünge reagieren auf Eingabe und Bewegungseinstellungen.
 - **Belege:** src/deko/elf.ts, src/styles/deko.css; ankerabhängiges Randlicht und Tischschatten.
+
+### 025 · 2026-12-14 02:08 CET · test(r3): Schneeprofile, Ereignissprung und Bewegungspause prüfen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
+- **Ergebnis:** Die 32-Pixel-Kette braucht etwas mehr Abstand zum Menü. Eine Sequenz zeigt die Böe und das Winken.
+- **Belege:** tests/deko.mjs mit 60 s Schneefall und 90 s Tauphase; echter Renderpfad separat gemessen.

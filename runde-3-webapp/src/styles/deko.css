@@ -88,9 +88,9 @@ body:has(#huette) #app:has(.buch) { background:none; }
   }
 }
 /* Eigene Zeile für den Lichterdraht über der Bedienleiste. */
-#app:has(.buch) { box-sizing:border-box; padding-top:calc(24px + env(safe-area-inset-top)); }
+#app:has(.buch) { box-sizing:border-box; padding-top:calc(34px + env(safe-area-inset-top)); }
 @media (max-height:550px) {
-  #app:has(.buch) { padding-top:calc(32px + env(safe-area-inset-top)); }
+  #app:has(.buch) { padding-top:calc(50px + env(safe-area-inset-top)); }
 }
 html[data-ruhe] :is(#deko,#elf) * { animation:none; }
 @media print { #deko,#elf { display:none; } }
