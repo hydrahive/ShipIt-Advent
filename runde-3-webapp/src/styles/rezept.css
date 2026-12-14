@@ -76,3 +76,14 @@
 .rz .rz-ablauf .ab-start:hover {color:var(--gruen-dunkel); background:var(--papier)}
 .rz .ab-lauf {background:var(--papier); border:3px double var(--ocker); box-shadow:1px 2px 3px var(--buch-schatten)}
 .rz .ab-info {font-size:1.08rem}
+.rz,.rz-schritt {hyphens:manual}
+.rz-mengen {hyphens:none}
+.rz-zubereitung .rz-untertitel {margin:.3em auto; font-size:1.07rem; line-height:1.2}
+.rz-zubereitung .rz-schritte li {padding-block:6px 8px}
+.rz-zubereitung .rz-schritt {font-size:1.37rem; line-height:1.13; padding-left:46px}
+@media (max-width:480px) {
+  .rz-zubereitung .seite-titel {font-size:1.95rem; margin-block:0}
+  .rz-zubereitung .rz-untertitel {text-wrap:balance}
+  .rz-zubereitung .rz-start {margin-top:4px}
+  .rz-zubereitung .rz-schritt {font-size:1.31rem}
+}

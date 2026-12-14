@@ -21,11 +21,23 @@ export function scrollHinweis(papier: HTMLElement, blatt: HTMLElement) {
     if (weiter) {
       const rand = flaeche.getBoundingClientRect().bottom;
       let abstand = 0;
-      const zeilen = '.buch-inhalt a,.buch-inhalt h3,.rz-mengen p,.rz-schritte li,.rz-plaketten span,.rz-regler,.rz-korb,.rz-werte p,.stempel,.zettel,.uhr-karte,.suchkarte';
+      const zeilen = '.buch-inhalt a,.buch-inhalt h3,.rz-mengen p,.rz-start,.rz-ofen,.rz-plaketten span,.rz-regler,.rz-korb,.rz-werte p,.stempel,.zettel,.uhr-karte,.suchkarte';
       for (const zeile of flaeche.querySelectorAll(zeilen)) {
         const {top, bottom} = zeile.getBoundingClientRect();
         if (top < rand && bottom > rand - 5 && rand - top < flaeche.clientHeight / 3) {
           abstand = Math.max(abstand, rand - top);
+        }
+      }
+      // Nicht den gesamten Schritt wegmaskieren, sondern nur die letzte
+      // unvollständige Textzeile. Ein Schritt kann höher als das Fenster sein.
+      for (const schritt of flaeche.querySelectorAll('.rz-schritt')) {
+        const box = schritt.getBoundingClientRect();
+        if (box.top >= rand || box.bottom <= rand) continue;
+        const range = document.createRange();
+        range.selectNodeContents(schritt);
+        for (const zeile of range.getClientRects()) {
+          if (zeile.top < rand && zeile.bottom > rand && zeile.height <= 36)
+            abstand = Math.max(abstand, rand - zeile.top);
         }
       }
       flaeche.style.setProperty('--buch-rest', `${Math.ceil(abstand)}px`);

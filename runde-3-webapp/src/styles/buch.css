@@ -95,7 +95,7 @@
 .buch-papier>small {justify-self:start; margin-left:12%}
 .buch-mehr {position:absolute; bottom:2px; left:58%; transform:translateX(-50%) rotate(-2deg); min-height:44px; min-width:44px; padding:0 6px; font:700 1.32rem var(--hand); white-space:nowrap; border:0; color:var(--gruen-dunkel); background:transparent; z-index:1}
 .buch-mehr::after {content:' ↓'; font-size:1.28rem}
-.buch-bogen:has(.buch-aktuell>.buch-mehr:not([hidden])) .buch-papier:not(.buch-aktuell)>.buch-mehr span {display:none}
+.buch-bogen:has(.buch-aktuell>.buch-mehr:not([hidden])) .buch-papier:not(.buch-aktuell)>.buch-mehr {display:none}
 .buch-mehr:hover {text-decoration:underline}
 .buch-inhalt h3 {color:var(--rot-dunkel); font:700 1.8rem var(--hand); margin:.6em 0 .1em; border-bottom:1px solid var(--gold)}
 .buch-inhalt a.buch-konflikt {color:color-mix(in srgb,var(--schwarz) 70%,var(--papier)); font-style:italic; font-size:1rem}
