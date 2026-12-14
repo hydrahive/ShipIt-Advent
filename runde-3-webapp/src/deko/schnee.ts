@@ -5,28 +5,8 @@ export function anker() {
   return w.__R3__?.huette?.anker();
 }
 
-// Weiche Tiefensprites einmalig rasterisieren, kein blur im Zeichenpfad.
-function sprite(schicht:number) {
-  const feld = document.createElement('canvas');
-  feld.width = feld.height = 32;
-  const g = feld.getContext('2d')!;
-  const licht = g.createRadialGradient(16,16,0,16,16,16);
-  licht.addColorStop(0,'white');
-  licht.addColorStop([.1,.55,.7,.82][schicht],'#fff9ecdd');
-  licht.addColorStop(1,'#e2f5ff00');
-  g.fillStyle = licht;
-  g.fillRect(0,0,32,32);
-  if (schicht===2) {
-    g.strokeStyle='white'; g.lineWidth=2; g.translate(16,16);
-    for(let i=0;i<6;i++) {
-      g.beginPath(); g.moveTo(0,0); g.lineTo(0,16); g.stroke(); g.rotate(Math.PI/3);
-    }
-  }
-  return feld;
-}
-
 export function schneefall(canvas: HTMLCanvasElement) {
-  const ctx=canvas.getContext('2d')!, bilder=[0,1,2,3].map(sprite);
+  const ctx=canvas.getContext('2d')!;
   // World zeichnet bereits feinen Fensterschnee und Mehlstaub. Hier nur die Böen
   // und das äußere Fensterbrett, in einem auf die Scheibe begrenzten Raster.
   const flocken=Array.from({length:44},(_,i)=>({x:Math.random(),y:Math.random(),
@@ -87,7 +67,13 @@ export function schneefall(canvas: HTMLCanvasElement) {
     for(let i=0;i<anzahl;i++) {
       const f=flocken[i], r=[1.8,1.3,2.4,4][f.s]*(1+.2*Math.sin(zeit*3+f.p));
       ctx.globalAlpha=[.5,.75,.9,.16][f.s];
-      ctx.drawImage(bilder[f.s],f.x*w-r,f.y*h-r,2*r,2*r);
+      const x=f.x*w, y=f.y*h;
+      if(f.s===0 || f.s===3) {
+        const licht=ctx.createRadialGradient(x,y,0,x,y,r);
+        licht.addColorStop(0,'white'); licht.addColorStop(1,'#e2f5ff00');
+        ctx.fillStyle=licht;
+      } else ctx.fillStyle='#f6fbff';
+      ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
     }
     ctx.restore();
   }

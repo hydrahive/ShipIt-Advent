@@ -211,3 +211,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Stil, Deko und Elf (fx, 003/0
 - **Prompt/Auftrag:** prompts/035-fx-schnee-draussen.md
 - **Ergebnis:** Der Gesamtlauf 20 meldet einen Konflikt der Kritzelei mit dem Textfeld. Kleinere Motive schaffen Abstand, der Rechtecktest bleibt streng.
 - **Belege:** Hauptcheckout _work/qa/r3-gesamt-20/deko.log, src/styles/deko.css:106.
+
+### 031 · 2026-12-14 04:37 CET · fix(r3): Flocken direkt auf die kleine Fensterfläche zeichnen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/035-fx-schnee-draussen.md
+- **Ergebnis:** Der GPU-Kaltstart lieferte leere Hilfsbilder. Direkt gezeichnete Kreise und weiche Verläufe brauchen keine separaten Sprite-Kontexte.
+- **Belege:** Pixeltest Handy: vor der Änderung 0 Innenpixel bei 56 × 78 px; erneuter GPU-Lauf folgt.
