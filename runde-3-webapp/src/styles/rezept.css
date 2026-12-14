@@ -5,18 +5,26 @@
 .rz-foto {position:relative; margin:1.2rem auto; padding:7px 7px 14px; background:var(--weiss); box-shadow:var(--schatten); transform:rotate(-1.6deg); width:86%}
 .rz-foto::before {content:''; position:absolute; top:-8px; left:33%; width:34%; height:24px; transform:rotate(5deg); background:color-mix(in srgb,var(--gold) 55%,transparent)}
 .rz-foto img {display:block; width:100%; height:auto; object-fit:cover}
-.rz-zutaten img {height:clamp(124px,20dvh,210px)}
-.rz-regler {display:flex; align-items:center; justify-content:center; gap:12px; margin:.8em 0}
+.rz-kopf {display:grid; grid-template-columns:minmax(0,1fr) 40%; align-items:center; gap:10px; padding:10px 0 14px; container-type:inline-size}
+.rz-kopf .seite-titel {font-size:clamp(1.7rem,8.5cqw,2.7rem); text-align:left}
+.rz-kopf .rz-untertitel {text-align:left; font:700 1.35rem/1.05 var(--hand); color:var(--gruen-dunkel)}
+.rz-kopf .rz-foto {margin:0; width:100%; box-sizing:border-box; transform:rotate(4deg); padding:5px 5px 10px}
+.rz-kopf .rz-foto::before {height:16px; top:-6px; transform:rotate(-12deg)}
+.rz-kopf img {aspect-ratio:4/3}
+.rz-mengen {border-top:2px solid var(--gruen); padding:4px 0}
+.rz-mengen h3 {font:700 1.45rem var(--hand); margin:.28em 0 .1em}
+.rz-mengen p::before {content:'✧'; color:var(--rot-dunkel); margin-right:.4em}
+.rz-regler {display:flex; align-items:center; justify-content:center; gap:10px; margin:.55em 0}
 .rz-regler .knopf {width:50px; min-height:48px; font-size:1.6rem; line-height:1}
 .rz-regler output {min-width:6em; text-align:center; font-weight:bold; color:var(--gruen-dunkel)}
 .rz-korb {display:flex; margin:auto}
 .rz-meldung {display:block; text-align:center; color:var(--gruen-dunkel)}
-.rz-plaketten {display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:1em 0}
+.rz-plaketten {display:flex; flex-wrap:wrap; gap:4px; justify-content:center; margin:.6em 0}
 .rz-plaketten span,.rz-ofen {font-size:.92rem; font-weight:bold; border:1px solid; padding:3px 8px; border-radius:12px; background:var(--weiss); max-width:100%}
 .rz-gruen {color:var(--gruen-dunkel)}
 .rz-allergen,.rz-ofen {color:var(--rot-dunkel)}
 .rz-warnung {background:var(--rot-dunkel); color:var(--weiss); border-radius:8px; padding:.7em; font-weight:bold}
-.rz-mengen p {margin:0; border-bottom:1px dotted var(--gruen); padding:.38em 0}
+.rz-mengen p {margin:0; border-bottom:1px dotted var(--gruen); padding:.17em 0}
 .rz-mengen strong {color:var(--rot-dunkel)}
 .rz-werte {margin:1em 0; padding:.75em 1em; background:var(--weiss); border:3px double var(--gruen); border-radius:12px}
 .rz-werte h3 {margin-top:0}

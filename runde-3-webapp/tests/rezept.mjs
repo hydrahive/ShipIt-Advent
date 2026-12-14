@@ -64,6 +64,11 @@ try {
     await l('.buch-inhalt a[href$="/vanillekipferl/zutaten"]').tap();
     await warten(ziel(rezept,'zutaten'));
     await bild('zutaten');
+    const sichtbar = await l('.rz-mengen p').evaluateAll(ps => ps.filter(p => {
+      const rand = p.closest('.buch-text').getBoundingClientRect().bottom;
+      return p.getBoundingClientRect().bottom <= rand - 28;
+    }).length);
+    assert.ok(sichtbar >= 5);
     const zeilen = l('.rz-mengen strong');
     assert.deepEqual(await zeilen.allTextContents(),mengen(rezept,1));
     await l('.rz-regler button').last().tap();
@@ -124,7 +129,7 @@ try {
     await bild('seitenzahlen');
     await page.evaluate(()=>window.__R3__.suche.setze({diabetes:true}));
     assert.equal((await zahlen()).at(-1), 6 + 4*diabetes.length);
-    geraete.push({name,width,height,menge:50,timer:timer.name,korb});
+    geraete.push({name,width,height,sichtbar,menge:50,timer:timer.name,korb});
     await page.close();
   }
   assert.deepEqual(fehler,[]);

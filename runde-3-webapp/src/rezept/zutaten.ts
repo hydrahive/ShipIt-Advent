@@ -41,8 +41,11 @@ export function zutaten(r: Rezept, el: HTMLElement) {
     tipps.replaceChildren(element('strong', '', 'Tauschtipps vom Elf'), ...liste.map(t => element('p', '', t)));
   }
   profil();
-  seite.append(element('h2', 'seite-titel zuckerguss', r.titel), warnung,
-    element('p', 'rz-untertitel', r.untertitel), foto(r));
+  const kopf = element('header', 'rz-kopf');
+  const titel = element('div');
+  titel.append(element('h2', 'seite-titel zuckerguss', r.titel), element('p', 'rz-untertitel', r.untertitel));
+  kopf.append(titel, foto(r));
+  seite.append(kopf, warnung);
 
   const { menge: basis, einheit } = r.ergibt;
   let menge = mengen.get(r.id) ?? basis;
@@ -67,7 +70,7 @@ export function zutaten(r: Rezept, el: HTMLElement) {
     meldung.textContent = '';
   }
   aktualisiere(0);
-  seite.append(regler);
+  seite.append(zutatenblock, regler);
   {
     const knopf = taste('In den Backkorb', 'In den Backkorb', () => {
       inKorb(r.id, menge / basis);
@@ -88,7 +91,7 @@ export function zutaten(r: Rezept, el: HTMLElement) {
     element('strong', '', `${dezimal.format(n.be)} BE · ${dezimal.format(n.ke)} KE`),
     element('p', '', `Diabetes-Filter: ${werte.diabetesGeeignet ? 'passt (≤ 5 g' : 'passt nicht (> 5 g'} zugesetzter Zucker je ${pro}).`),
     element('p', 'rz-hinweis', HINWEIS));
-  seite.append(plaketten, tipps, zutatenblock, kasten);
+  seite.append(plaketten, tipps, kasten);
   el.append(seite);
   return on('filter', profil);
 }
