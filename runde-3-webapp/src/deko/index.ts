@@ -1,3 +1,8 @@
+import { werkbank } from "./werkbank";
+import { plakette, symbol } from "./symbole";
+export { plakette, symbol };
+import { randEinrichten } from "./rand";
+export { elfRand } from "./rand";
 import '../styles/deko.css';
 import { on } from '../core/events';
 import { load, save, KEYS } from '../core/store';
@@ -73,6 +78,8 @@ function schneefall(canvas: HTMLCanvasElement) {
 }
 
 export function init(): void {
+  randEinrichten();
+  werkbank();
   if (!document.querySelector('link[rel~="icon"]')) {
     const icon = document.createElement('link');
     icon.rel = 'icon';
@@ -197,5 +204,5 @@ export function init(): void {
     }
   });
   const w = window as Window & {__R3__?: Record<string,unknown>};
-  (w.__R3__ ??= {}).deko = { sage, messung:schnee.messung, schnee(an:boolean) { prefs.aus = !an; speichern(); } };
+  (w.__R3__ ??= {}).deko = { plakette, symbol, sage, messung:schnee.messung, schnee(an:boolean) { prefs.aus = !an; speichern(); } };
 }

@@ -50,7 +50,8 @@ try {
       const papier=el.closest('.buch-text');
       return Math.round(papier.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom);
     });
-    assert.ok(platz>=54, `Platz vor dem Ausblenden: ${platz}px`);
+    // Seit engine 015 (buch.css:115–117) ist der Fade nur 12 px, darunter 28 px Polster; 54 px galten für den alten 54-px-Fade (Lead 012).
+    assert.ok(platz>=14, `Platz vor dem Ausblenden: ${platz}px`);
     const sound = page.locator('.ton-feld button');
     if (width === 390) await sound.tap(); else await sound.click();
     const music = page.locator('#ton-menue input').last();

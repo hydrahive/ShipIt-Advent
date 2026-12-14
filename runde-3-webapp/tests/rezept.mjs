@@ -74,7 +74,8 @@ try {
     await l('.rz-regler button').last().tap();
     await l('.rz-regler output').filter({hasText:'50 Stück'}).waitFor();
     assert.deepEqual(await zeilen.allTextContents(),mengen(rezept,1.25));
-    assert.equal(await l('.rz-allergen').count(),info(rezept).allergene.size);
+    // Plaketten seit Lead 012 einheitlich über plakette() (fx 016): .plakette[data-zeichen=<allergen>]
+    assert.equal(await l('.rz-plaketten .plakette').evaluateAll((els,ids) => els.filter(e => ids.includes(e.dataset.zeichen)).length, [...info(rezept).allergene]),info(rezept).allergene.size);
     assert.match(await l('.rz-werte').textContent(),/8,12 g KH.*0,68 BE · 0,81 KE/);
     assert.equal(await l('.rz-hinweis').textContent(),HINWEIS);
     const korb = await page.evaluate(() => !!window.__R3__.planer?.korb?.inKorb);

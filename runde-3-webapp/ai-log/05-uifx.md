@@ -71,3 +71,73 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Stil, Deko und Elf (fx, 003/0
 - **Prompt/Auftrag:** prompts/010-fx-elf-feinschliff.md
 - **Ergebnis:** Neun Ansichten auf drei Formaten ohne Rechteckkonflikt; Kontrast 17,73:1. Touch auf Handy und Tablet, Maus auf Desktop.
 - **Belege:** npm run typecheck, npm run build, SHIPIT_PORT=18263 mit-sperre.sh node tests/deko.mjs: Exit 0, fehler:[], Vulkan RTX 5060 Ti. Lokal _work/qa/r3-fx-elf/{handy,tablet,desktop}-{einband,inhalt,suche}.png und test.log.
+
+### 011 · 2026-12-14 01:08 CET · feat(r3): Zahnrad auf ein genähtes Werkstattschild setzen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Zehn Pixel Abstand trennen die Figur vom rot-goldenen Einstellknopf.
+- **Belege:** Vorher auf fba0186: _work/qa/r3-fx-gestalt/vorher-{handy,desktop}-*.png; src/styles/deko.css.
+
+### 012 · 2026-12-14 01:08 CET · feat(r3): Elfen und sechs Kritzeleien am Papierrand platzieren
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Drei Posen begleiten die Seiten; zufällige Motive bleiben in den freien Kopfecken.
+- **Belege:** src/deko/rand.ts und src/styles/deko.css; vorhandene registrierte Elfengrafiken.
+
+### 013 · 2026-12-14 01:09 CET · feat(r3): 21 gezeichnete Ernährungszeichen und Plaketten liefern
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Eindeutige Schlüssel und Klartext ersetzen die gemischten Präfixe ohne Änderungen an der Datenquelle.
+- **Belege:** src/deko/symbole.ts; SVG-Pfade als Quellcode, keine Fremdassets.
+
+### 014 · 2026-12-14 01:09 CET · feat(r3): Papierfelder mit Federstrich und Caveat gestalten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Die Felder behalten die lesbare Eingabeschrift und den zweifarbigen Fokus.
+- **Belege:** src/styles/basis.css, nur Formularfelder innerhalb des Buchpapiers.
+
+### 015 · 2026-12-14 01:10 CET · fix(r3): Lichterkette und Bedienleiste getrennt anordnen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Eine eigene Zeile hält die Lichter frei; das Timerband lässt links Platz für die Lesezeichen.
+- **Belege:** src/timer/timer.css nur oberer Versatz und linker Abstand, src/styles/deko.css.
+
+### 016 · 2026-12-14 01:10 CET · feat(r3): Eine Filzwerkbank unter das Kochbuch legen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Gewebter Filz, Ausstecher, Beerenzweige und Zuckerstange rahmen den Desktop von hinten ein.
+- **Belege:** src/deko/werkbank.ts und src/styles/deko.css; Inline-SVG mit CSS-Farben.
+
+### 017 · 2026-12-14 01:11 CET · docs(r3): Werkstattfarben, Randfiguren und Symbol-API erklären
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Beispiele zur Übernahme der Helfer durch Suche und Rezept.
+- **Belege:** docs/STIL.md, Abschnitt Elfenwerkstatt.
+
+### 018 · 2026-12-14 01:11 CET · test(r3): Kopfleiste, Randabstände und 21 Plaketten prüfen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Auch mit laufendem Timer und vollem Korb müssen die Bedienelemente getrennt bleiben.
+- **Belege:** tests/deko.mjs; drei Geräte unter Vulkan.
+
+### 019 · 2026-12-14 01:15 CET · test(r3): Backplanfelder mit gefülltem Korb ablichten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Erst mit Rezept im Korb erscheinen die Eingabefelder für Start und Ofenwahl.
+- **Belege:** tests/deko.mjs:144–149; Bildreihe *-felder.png.
+
+### 020 · 2026-12-14 01:16 CET · docs(r3): GPU-Matrix und verblindete Werkstattvergleiche belegen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Suche, Zutaten und Einband je 3:0 für die Werkstatt. Timer 2:1, beide Seitenreihenfolgen für die Werkstatt. Suchplaketten per GPU-Vorschau, Einbau durch Lead.
+- **Belege:** Vulkan RTX 5060 Ti, npm run typecheck, npm run build, SHIPIT_PORT=18263 mit-sperre.sh node tests/deko.mjs: Exit 0, fehler:[], 17,73:1. _work/qa/r3-fx-gestalt/test.log; ab-paar.py + analyze_image openai/gpt-5: Suche ABB, Zutaten ABB, Timer ABB, Einband ABB.

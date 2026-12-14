@@ -1,4 +1,4 @@
-#leiste { position:fixed; z-index:20; inset: max(4px, env(safe-area-inset-top)) 8px auto; display:flex; align-items:center; justify-content:center; gap:6px; pointer-events:none }
+#leiste { position:fixed; z-index:20; inset: calc(32px + env(safe-area-inset-top)) 8px auto; display:flex; align-items:center; justify-content:center; gap:6px; pointer-events:none }
 #leiste > * { pointer-events:auto }
 .uhr-band { display:flex; min-width:0; gap:4px; overflow-x:auto; scrollbar-width:none }
 .uhr-band:empty { display:none }
@@ -113,4 +113,8 @@
 @media (max-width:699px) and (max-height:900px) {
   .buch-text:has(.uhr-aktiv > :nth-child(3)) .seite-titel { margin:.12em 0 }
   .uhr-form:has(~ .uhr-aktiv > :nth-child(3)) { margin:.3rem 0 }
+}
+/* Neben dem Lesezeichen Platz für Korb, Ton und das scrollbare Timerband. */
+@media (max-width:1049px), (max-height:719px) {
+  #leiste { margin-left:max(162px,calc(50vw - 176px)); }
 }

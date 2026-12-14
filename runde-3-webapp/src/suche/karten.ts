@@ -1,6 +1,7 @@
 import { gehe } from '../core/router';
 import type { Rezept } from '../core/types';
 import { ALLERGEN_NAMEN, info } from '../data/index.ts';
+import { plakette } from '../deko/index';
 
 // Nur beim Build vorhandene Bilder anfordern. Bei späteren Ladefehlern
 // bleibt der farbige Platzhalter unter dem Bild sichtbar.
@@ -36,15 +37,13 @@ export function karte(r:Rezept, diabetes:boolean) {
   const details = element('span','suchdetails');
   const stufe = ['','Leicht','Mittel','Anspruchsvoll'][r.schwierigkeit];
   details.append(titel,element('span','',r.untertitel),
-    element('span','suchzeit',`${a.gesamtMinuten} Min. · ${stufe}${a.vegan ? ' · 🌱 Vegan' : ''}`));
-  const allergene = [...a.allergene].map(x => ALLERGEN_NAMEN[x]);
-  if (allergene.length) {
-    const liste = element('span','suchallergene',allergene.map(x => x.split(' ')[0]).join(' '));
-    liste.title = `Enthält: ${allergene.join(', ')}`;
-    liste.setAttribute('role','img');
-    liste.setAttribute('aria-label',liste.title);
-    details.append(liste);
-  }
+    element('span','suchzeit',`${a.gesamtMinuten} Min. · ${stufe}`));
+  // Einheitliche, gezeichnete Symbole (fx 016); Name steht als Text in der Plakette (sichtbar bzw. per CSS kompakt).
+  const liste = element('span','suchallergene');
+  if (a.vegan) liste.append(plakette('vegan','Vegan'));
+  for (const x of a.allergene) liste.append(plakette(x, ALLERGEN_NAMEN[x]));
+  if (a.allergene.size) liste.title = `Enthält: ${[...a.allergene].map(x => ALLERGEN_NAMEN[x]).join(', ')}`;
+  if (liste.childElementCount) details.append(liste);
   knopf.append(bild(r),details);
   if (diabetes) {
     const {kh,be,ke} = a.jeStueck;

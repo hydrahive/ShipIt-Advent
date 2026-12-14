@@ -4,6 +4,7 @@ import { ALLERGEN_NAMEN, UNVERTRAEGLICH_NAMEN, HINWEIS, ZUTATEN, format, info, s
 import { aktuellerFilter, passtProfil } from '../suche/profil';
 import { element, foto, taste } from './papier';
 import { inKorb } from '../planer/korb';
+import { plakette } from '../deko/index';
 
 // Pro Rezept merken, auch wenn der Leser kurz zur Eieruhr blättert.
 const mengen = new Map<string, number>();
@@ -80,9 +81,12 @@ export function zutaten(r: Rezept, el: HTMLElement) {
     seite.append(knopf, meldung);
   }
   const plaketten = element('div', 'rz-plaketten');
-  if (werte.vegan || werte.vegetarisch) plaketten.append(element('span', 'rz-gruen', werte.vegan ? '🌱 Vegan' : '🌿 Vegetarisch'));
-  for (const a of werte.allergene) plaketten.append(element('span', 'rz-allergen', ALLERGEN_NAMEN[a]));
-  for (const u of werte.unvertraeglich) plaketten.append(element('span', '', UNVERTRAEGLICH_NAMEN[u]));
+  // Einheitliche, gezeichnete Symbole (fx 016) statt Emoji/Kürzel-Mischung.
+  if (werte.vegan) plaketten.append(plakette('vegan', 'Vegan'));
+  else if (werte.vegetarisch) plaketten.append(plakette('vegetarisch', 'Vegetarisch'));
+  if (werte.diabetesGeeignet) plaketten.append(plakette('diabetes', 'Zuckerarm'));
+  for (const a of werte.allergene) plaketten.append(plakette(a, ALLERGEN_NAMEN[a]));
+  for (const u of werte.unvertraeglich) plaketten.append(plakette(u, UNVERTRAEGLICH_NAMEN[u]));
   const n = werte.jeStueck;
   const kasten = element('section', 'rz-werte');
   const pro = einheit === 'portionen' ? 'Portion' : 'Stück';
