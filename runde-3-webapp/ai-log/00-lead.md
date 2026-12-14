@@ -221,3 +221,13 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
 - **036** world (ee5aac1d, „unvollständig“): R1-Flammenzungen, Feuerschatten, Eier 58 mm, Ofentür; 60 FPS, ≤ 68 Calls. A/B **1/2** (Desktop „überstrahlt … flach“), R1↔R3-Kritik: „kachelartig, grellweiß, Punkteraster, kein Rauch“. **Nicht gemergt** → 036b an world (94e6a825), gleicher Branch.
 - **029D** an realismus (3e46c1ef): alle fehlenden IDs (Abgleich gegen 118) und drei Nachbesserungen.
 - **Gesamtlauf 22: 14/14 grün.** Laufend: 036b, 037, 029D (3/5).
+
+## 032 · 2026-12-14 05:27–06:20 CET · 037 teilweise übernommen (Lead-A/B 2/2)
+- **037** engine (ee963eab, „unvollständig“): A/B gegen `c6b2079` **0/2**. Die Einzelprüfung fiel aus (OpenRouter 402 „in_flight_budget_exhausted“, durch parallele Bildanfragen; beim Lead kurz ebenfalls, danach wieder frei). Umgesetzt waren Auflagebrett mit Kontaktschatten und 13,7° Neigung (`8540bb5`), roter Stempel, Randflecken-Maske (15 px), Laschen und Papierlagen, Randabstand 13 px, Papier-Suche.
+- **Lead-Entscheidung:** Die Modellbegründungen loben am alten Stand „Schatten und Verankerung“. Vermutete Ursache für 0/2 ist die Auflage-Geometrie. Prüfzweig `r3/lead/sitz` = engine-Branch + main, nur die Teile aus `8540bb5` zurückgenommen (Perspektive 11,5°, Breite, alter `box-shadow`, `::before`/`::after`-Brett). Die Laschen-Lage bleibt (`830b765`).
+- **Lead-A/B gegen `c6b2079`** (engine-Vorher-Bilder, gleiche GPU-Hütte; `tests/tools/ab-paar.py`, `ab-3`):
+  - Desktop Inhalt, Seed 1129696700, nachher = B → Wahl **B** ✅: „Das Buch liegt vollständig und mit sichtbarem Abstand sowie Schatten auf dem Tisch, ohne dass die unteren Navigationslaschen am Bildrand abgeschnitten werden oder eine überstehende Linie neben den oberen Reitern stört …“
+  - Handy Zubereitung, Seed 14081821, nachher = A → Wahl **A** ✅: „… die unteren Buchseiten [zeigen] eine glatte, plastische Rundung mit Schatten (statt der weißen Linie oben und der gestreiften Grafikfehler unten in B), und die Bedienung wirkt durch den kontraststarken roten ‚Ablauf starten‘-Button stimmiger.“
+  - **2/2.** Weiße Linie und Streifen damit indirekt als behoben bestätigt.
+- Suche-Einzelprüfung: 7/10, Suchfeld und Filter „fügen sich gut ins Papierdesign ein“, keine abgeschnittenen Elemente. **„Liegt das Buch auf dem Tisch? NEIN – schwebt frontal als flaches Overlay.“** Bleibt Restmangel B1: Ein CSS-Buch vor einer 3D-Szene erreicht die Tischflucht nicht ohne Lesbarkeitsverlust. Optionen für später: Buch als Three.js-Ebene oder echter 3D-Buchständer (world). Wird nach 036b entschieden.
+- Gesamtlauf 23 (Prüfzweig): **14/14 grün.** Merge auf main.
