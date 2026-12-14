@@ -1,3 +1,4 @@
+import { starteFolge } from './uhr';
 import { sanduhr, fuellung } from './sand';
 import { on } from '../core/events';
 import { registriere } from '../core/seiten';
@@ -72,6 +73,9 @@ function liste(el: HTMLElement, rezeptId?: string) {
       let k = karten.get(t.id);
       if (!k) { k = aktiv(t); karten.set(t.id, k); el.append(k.el); }
       k.aktualisiere(t);
+      if (t.folge?.length) {
+        k.el.querySelector('strong')!.textContent = `${t.name} · noch ${t.folge.length} danach`;
+      }
     }
   }
   zeichne();
@@ -80,17 +84,46 @@ function liste(el: HTMLElement, rezeptId?: string) {
 
 export function rezeptTimerSeite(rezept: Rezept, el: HTMLElement) {
   el.innerHTML = `<h2 class="seite-titel zuckerguss">Eieruhren</h2><p class="uhr-rezept"></p>
-    <section></section><div class="uhr-schritte"></div>`;
+    <div class="uhr-plan"><div class="uhr-balken" aria-hidden="true"></div><div class="uhr-legende"></div></div>
+    <section></section><div class="uhr-schritte"></div>
+    <div class="zettel uhr-elf">Tipp: Stell alle Uhren auf einmal – ich pass auf!</div>`;
+  const folge: {name:string; minuten:number}[] = [];
+  const balken = el.querySelector('.uhr-balken')!;
+  const legende = el.querySelector('.uhr-legende')!;
+  const arten = {arbeit:'Arbeit', kuehlen:'Kühlen', ruhen:'Ruhen', backen:'Backen', kochen:'Kochen'};
+  const summen = new Map<string, number>();
   const schritte = el.querySelector('.uhr-schritte')!;
   el.querySelector('p')!.textContent = rezept.titel;
-  rezept.schritte.forEach(({ minuten, timerName }, i) => {
+  rezept.schritte.forEach(({ minuten, timerName, art = 'arbeit' }, i) => {
     if (!minuten) return;
     const name = timerName || `Schritt ${i+1}`;
+    folge.push({name:`${rezept.titel} · ${name}`, minuten});
+    const segment = document.createElement('span');
+    segment.dataset.art = art;
+    segment.style.flexGrow = String(minuten);
+    segment.title = `${name} · ${minuten} min`;
+    balken.append(segment);
+    summen.set(art, (summen.get(art) ?? 0) + minuten);
     const start = knopf('▶ Start', `Start: ${name}`, () => starte(`${rezept.titel} · ${name}`, minuten, rezept.id));
     const k = karte(name, [start]);
     k.stelle(minuten * 60000, minuten * 60000, 'Bereit');
     schritte.append(k.el);
   });
+  for (const [art, minuten] of summen) {
+    const punkt = document.createElement('span');
+    punkt.dataset.art = art;
+    punkt.textContent = `${arten[art as keyof typeof arten]} ${minuten}′`;
+    legende.append(punkt);
+  }
+  const gesamt = document.createElement('b');
+  gesamt.textContent = `Gesamt ${folge.reduce((n, s) => n+s.minuten, 0)} min`;
+  legende.append(gesamt);
+  const starten = knopf('Alle starten', 'Alle starten – nacheinander', () => {
+    starteFolge(folge, rezept.id);
+    el.querySelector('section')!.scrollIntoView({block:'nearest'});
+  });
+  starten.className = 'knopf';
+  el.querySelector('.uhr-elf')!.append(starten);
   const link = document.createElement('a');
   link.href = '#/timer';
   link.textContent = 'Alle Eieruhren & eigene Zeit →';

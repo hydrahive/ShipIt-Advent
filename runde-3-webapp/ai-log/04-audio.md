@@ -106,3 +106,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
 - **Ergebnis:** Tuschekonturen und Stechpalmen ersetzen den Ring, der Sand folgt der Restzeit. Die Leeransicht verwendet die vorhandene Illustration.
 - **Belege:** src/timer/sand.ts, index.ts, timer.css; GPU-Vorherbilder unter _work/qa/r3-audio-gestalt/vorher/
+
+### 016 · 2026-12-14 01:08 CET · Rezeptzeiten mit Zeitleiste und gespeicherter Folge starten
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
+- **Ergebnis:** Die nächste Uhr beginnt zur Endzeit der vorherigen; Pause und Verlängerung verschieben die Folge, Stopp verwirft den Rest.
+- **Belege:** src/timer/uhr.ts, index.ts, timer.css
