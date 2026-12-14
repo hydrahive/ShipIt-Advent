@@ -401,3 +401,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/029-realismus-weltfotos.md – Paket B
 - **Ergebnis:** coquito-flan, brigadeiros, rabanadas
 - **Belege:** Mensch-Frage je Motiv: NEIN. SHA256 in assets.jsonl
+
+### 058 · 2026-12-14 03:26 CET · Weltfotos B – WebP-Größen optimiert
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / Pillow
+- **Prompt/Auftrag:** prompts/029-realismus-weltfotos.md – Paket B
+- **Ergebnis:** 23 große Bilder aus den gleichen Originalen in Q70, Kleinversionen unverändert
+- **Belege:** 389606 Bytes gespart; SHA256 in assets.jsonl
