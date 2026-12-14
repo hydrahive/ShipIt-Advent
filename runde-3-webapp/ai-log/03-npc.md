@@ -197,3 +197,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
 - **Ergebnis:** Krumkake nutzt ein Waffeleisen statt des Ofens. Die Matcha-Variante ist als moderne Interpretation ausgewiesen.
 - **Belege:** src/data/rezepte/plaetzchen-welt.ts
+
+### 029 · 2026-12-14 01:48 CET · Exakte Herkunftsbegriffe von unscharfen Treffern trennen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
+- **Ergebnis:** Asien darf nicht über ähnlich geschriebene Zutaten auf anderen Kontinenten landen.
+- **Belege:** src/data/filter.ts

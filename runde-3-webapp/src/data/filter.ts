@@ -1,4 +1,4 @@
-import { LAENDER, herkunftsbegriffe } from './laender.ts';
+import { LAENDER, KONTINENTE, herkunftsbegriffe } from './laender.ts';
 import type { Allergen, Filter, Rezept, Unvertraeglichkeit, Zutat } from '../core/types.ts';
 import { info } from './ableitung.ts';
 import { REZEPTE } from './rezepte/index.ts';
@@ -42,12 +42,18 @@ function teilwort(wort:string, kandidat:string): boolean {
   }
   return false;
 }
+// Eindeutige Ortsnamen nicht unscharf mit Zutaten (z. B. Asien / Prisen) verwechseln.
+const ortsnamen = new Set([
+  ...Object.values(LAENDER).map(l => l.name), ...Object.values(KONTINENTE), 'Skandinavien',
+].map(normalisiere));
 function rang(r:Rezept, woerter:string[]): number {
   if (!woerter.length) return 1;
-  const felder = [r.titel, r.untertitel ?? '', [...r.schlagworte,herkunftsbegriffe(r.herkunft)].join(' '),
+  const ort = herkunftsbegriffe(r.herkunft);
+  const felder = [r.titel, r.untertitel ?? '', [...r.schlagworte,ort].join(' '),
     r.zutaten.map(({z}) => ZUTATEN[z]?.name).join(' ')].map(normalisiere);
   let summe = 0;
   for (const wort of woerter) {
+    if (ortsnamen.has(wort) && !normalisiere(ort).split(' ').includes(wort)) return 0;
     let bester = 0;
     for (const [i, feld] of felder.entries()) {
       const basis = (felder.length-i)*4;
