@@ -71,3 +71,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Kochbuch und Rezeptseiten (en
 - **Prompt/Auftrag:** prompts/032-engine-buch-buehne.md
 - **Ergebnis:** Desktop B nachher, Handy zunächst B vorher, nach stärkerem Schatten und seitlich mehr Holz B nachher. Finale Motive 2/2. GPU mindestens 16,20 px und 7,76:1.
 - **Belege:** tests/buch.mjs und tests/rezept.mjs --gpu fehlerfrei; _work/qa/r3-engine-buehne/{nachher,mobil2,ab}
+
+### 011 · 2026-12-14 03:24 CET · Buch auf dem Tisch – Projektionsdiagnose
+- **Agent/Rolle:** schneekugel-engine / Kochbuch
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/033-engine-buch-liegt.md
+- **Ergebnis:** Vorher Panettone: 8° aktiv, bei 3800px Distanz hinten 813,69 und vorn 828,03px. Handy: 83px Maskenrest verdeckt den nächsten Schritt. A/B Desktop Panettone, Handy Vanillekipferl, jeweils ab-3.
+- **Belege:** _work/qa/r3-engine-liegt/vorher.log

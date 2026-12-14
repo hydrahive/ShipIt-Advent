@@ -112,8 +112,9 @@ try {
     async function wischen(teil) {
       const cdp = await page.context().newCDPSession(page);
       const {x,y,width:w,height:h} = await l('.buch-buehne').boundingBox();
+      const lokal = await l('.buch-buehne').evaluate(e=>e.clientWidth);
       for (let i=0;i<=8;i++) await cdp.send('Input.dispatchTouchEvent',{
-        type:i?'touchMove':'touchStart',touchPoints:[{x:x+w-9-w*i/10,y:y+h*.55}]
+        type:i?'touchMove':'touchStart',touchPoints:[{x:x+(w+lokal)/2-12-w*i/10,y:y+h*.55}]
       });
       // Finger am Ziel kurz halten: Wischen ohne inertialen Nachlauf vor dem nächsten Tipp.
       await page.waitForTimeout(150);

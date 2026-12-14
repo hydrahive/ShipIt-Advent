@@ -63,3 +63,5 @@
 .rz-geschichte .stempel {display:table; margin:.6em auto .2em; transform:rotate(-4deg)}
 .rz-daten {text-align:center; font-weight:bold; color:var(--gruen-dunkel)}
 .rz-sterne {font-size:1.4rem; color:var(--rot-dunkel); letter-spacing:.12em; text-shadow:1px 1px var(--gold)}
+/* Reserve für die perspektivische Verkürzung am hinteren Buchrand. */
+.buch .rz-zubereitung .rz-start {font-size:15px}
