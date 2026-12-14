@@ -85,3 +85,17 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Kochbuch und Rezeptseiten (en
 - **Prompt/Auftrag:** prompts/033-engine-buch-liegt.md; Welches Bild zeigt eher ein altes, benutztes Kochbuch, das wirklich auf dem Hüttentisch liegt, und ist dabei gut lesbar? Antworte mit A oder B und einem Satz Begründung.
 - **Ergebnis:** Desktop zuerst B vorher, nach stärkerer Flucht und eingerückten Markern B nachher. Handy B nachher. Final 2/2; 11,5 Grad, Breite hinten 744,26 vorn 830,00. Handy-Maske 23 statt 83px.
 - **Belege:** SHIPIT_PORT=18269 unter Sperre: node tests/rezept.mjs --gpu und node tests/buch.mjs grün, mindestens 15,14px und 8,10:1 in den Rezeptstichproben. _work/qa/r3-engine-liegt/{vorher,nachher,entwurf2,ab}
+
+### 013 · 2026-12-14 05:04 CET · Buchauflage auf dem Tisch der Three.js-Hütte
+- **Agent/Rolle:** schneekugel-engine / Kochbuch
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/037-engine-buch-sitz.md
+- **Ergebnis:** Vorher auf vier Geräten mit 199012 Dreiecken gemessen. Blindvergleich ab-3: Desktop Inhalt und Handy Vanillekipferl Zubereitung.
+- **Belege:** _work/qa/r3-engine-sitz/vorher.log
+
+### 014 · 2026-12-14 05:26 CET · Abnahme Buchauflage – A/B nicht bestanden
+- **Agent/Rolle:** schneekugel-engine / Kochbuch
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt), analyze_image openai/gpt-5
+- **Prompt/Auftrag:** prompts/037-engine-buch-sitz.md; Wo liegt das Buch glaubwürdiger auf dem Tisch und wirkt die Bedienung stimmiger?
+- **Ergebnis:** A/B 0/2: Desktop Schlüssel nachher=A, Modell B; Handy Schlüssel nachher=B, Modell A. Einzelprüfung JA/NEIN scheiterte an OpenRouter 402 und liegt nicht vor. Suiten rezept --gpu, deko, suche, buch grün; Randabstand 13/18 px; Schrift min 15,63 px, Kontrast 8,11:1.
+- **Belege:** _work/qa/r3-engine-sitz/{vorher,nachher,ab}, rezept.log, deko.log, suche.log, buch.log

@@ -67,6 +67,8 @@ try {
     assert.equal(await page.locator('.buch-mehr span:visible').count(),1);
     const band = await page.locator('.buch-fuss').boundingBox();
     assert.ok(band.y <= tisch.y+tisch.height && band.y+band.height <= height);
+    const luft = await page.locator('.buch-fuss button,.buch-nah').evaluateAll(els=>Math.min(...els.map(el=>innerHeight-el.getBoundingClientRect().bottom)));
+    assert.ok(luft >= 8, `Randabstand ${luft}px`);
     await page.locator('.buch-nah').tap();
     const nah = await messen();
     assert.ok(nah.height > tisch.height && nah.y < tisch.y, JSON.stringify({tisch,nah}));
@@ -158,7 +160,7 @@ try {
     direkt.on('console', m => { if (m.type() === 'error') fehler.push(m.text()); });
     await direkt.goto(page.url(),{waitUntil:'networkidle'});
     assert.equal(await direkt.locator('[data-hash="#/rezept/vanillekipferl/zutaten"]').count(),1);
-    geraete.push({width,height,anzahl,folge,buch:[tisch.width,tisch.height,tisch.y].map(Math.round),nah:Math.round(nah.height)});
+    geraete.push({width,height,anzahl,folge,luft:Math.floor(luft),buch:[tisch.width,tisch.height,tisch.y].map(Math.round),nah:Math.round(nah.height)});
     await page.context().close();
   }
   assert.deepEqual(fehler,[]);

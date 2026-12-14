@@ -33,3 +33,27 @@
 .suchleer { grid-column: 1/-1; text-align: center; font: 700 1.5rem var(--hand); }
 .suchleer .chip { font-family: var(--text); }
 .suchkopf input::placeholder { color: #56514b; opacity: 1; }
+/* Suchblatt: ein liniertes Schreibfeld, Tintenstempel und eingeklebte Karten. */
+.buch-papier .suchkopf input[type=search] {
+  flex-basis:8rem; background:linear-gradient(transparent 90%,var(--buch-licht) 90%),color-mix(in srgb,var(--papier) 50%,transparent);
+  border:0; border-bottom:3px double var(--tinte); border-radius:0;
+  padding-inline:.35em; box-shadow:none; color:var(--tinte); font-size:1.15rem;
+}
+.rezeptsuche .suchkopf .knopf {
+  background:transparent; color:var(--rot-dunkel); border:3px double currentColor;
+  border-radius:4px 7px 3px 6px; outline:none; box-shadow:none; padding:.25em .6em;
+  font:700 1.35rem/1.1 var(--hand); transform:rotate(2deg);
+}
+.rezeptsuche .suchkopf .knopf[aria-expanded=true] {background:var(--rot-dunkel); color:var(--weiss)}
+.rezeptsuche .suchpanel .chip {border-width:1px; border-radius:2px 6px; font-size:1.14rem}
+.rezeptsuche .suchpanel .chip[aria-pressed=false] {background:var(--papier); color:var(--tinte)}
+.rezeptsuche .suchkarte {
+  position:relative; border:0; border-radius:2px 5px 1px 3px;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--gold) 19%,var(--papier)),var(--papier) 15% 92%,color-mix(in srgb,var(--ocker) 12%,var(--papier)));
+  box-shadow:1px 3px 4px var(--buch-schatten); font-size:1.14rem;
+}
+.suchkarte::before {content:''; position:absolute; top:-5px; left:37%; width:25%; height:12px; background:color-mix(in srgb,var(--gold) 42%,transparent); transform:rotate(-4deg)}
+.suchkarte .suchbild {transform:rotate(-4deg); background:var(--papier); border:3px solid var(--weiss); border-radius:1px; box-shadow:0 2px 4px var(--buch-schatten)}
+.suchkarte .suchbild img {border-radius:1px}
+.suchkarte .suchdetails strong {font:700 1.55rem/1.05 var(--hand)}
+.suchkarte:hover .suchdetails strong {text-decoration:underline}
