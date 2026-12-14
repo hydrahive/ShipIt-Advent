@@ -46,6 +46,11 @@ try {
     assert.equal(await page.locator('.uhr-band svg').count(),3);
     assert.equal(await page.locator('.uhr-aktiv .sand-oben').count(),3);
     await page.screenshot({path:`${dir}/${width}.png`});
+    const platz = await page.locator('.uhr-aktiv .uhr-karte').last().evaluate(el=>{
+      const papier=el.closest('.buch-text');
+      return Math.round(papier.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom);
+    });
+    assert.ok(platz>=54, `Platz vor dem Ausblenden: ${platz}px`);
     const sound = page.locator('.ton-feld button');
     if (width === 390) await sound.tap(); else await sound.click();
     const music = page.locator('#ton-menue input').last();
@@ -111,7 +116,7 @@ try {
       return [vor,jetzt[0].dauerMs/60000,u.alle().filter(t=>t.fertig).length,u.alle().at(-1).dauerMs/60000];
     });
     assert.deepEqual(folge,[1,45,3,11]);
-    result.push({width,times,fertig,musik:true,leiste:true,spalten,benachrichtigt:true,folge});
+    result.push({width,times,fertig,musik:true,leiste:true,spalten,benachrichtigt:true,platz,folge});
     await page.close();
   }
   assert.deepEqual(errors,[]);

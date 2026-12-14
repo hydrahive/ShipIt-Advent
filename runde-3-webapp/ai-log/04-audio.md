@@ -141,3 +141,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
 - **Ergebnis:** Der Test prüft die Folge auch nach Reload und über mehrere verstrichene Schritte sowie Sanduhren, Fotokarten und Touchgrößen.
 - **Belege:** tests/timer.mjs: Folge 1/45/3/11 auf allen Geräten
+
+### 021 · 2026-12-14 01:14 CET · Dritte Sanduhr oberhalb der Ausblendung halten
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
+- **Ergebnis:** Name und Restzeit teilen sich eine Zeile. Der Test misst die Reserve vor dem unteren Seitenrand.
+- **Belege:** tests/timer.mjs: 65/65/98 px Restplatz bei 54 px Ausblendung

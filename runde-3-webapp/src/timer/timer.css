@@ -58,10 +58,14 @@
   .uhr-leer h3 { margin:.15em 0 0 }
   .uhr-form { margin:.55rem 0 }
 }
-@media (max-width:699px) {
-  .uhr-aktiv .uhr-karte { margin:.48rem 0; padding:.33rem .45rem }
-  .uhr-aktiv .uhr-glas { width:73px }
-  .uhr-aktiv .uhr-tasten { margin-top:.12rem }
+@media (max-width:699px), (max-height:960px) {
+  .uhr-aktiv .uhr-karte { margin:.36rem 0; padding:.16rem .42rem }
+  .uhr-aktiv .uhr-glas { width:56px }
+  .uhr-aktiv .uhr-karte > div:last-child { flex:1; display:grid; grid-template-columns:1fr auto; align-items:center; gap:3px }
+  .uhr-aktiv .uhr-karte strong { font-size:.94rem }
+  .uhr-aktiv .uhr-karte b { font-size:1.26rem }
+  .uhr-aktiv .uhr-tasten { grid-column:1/-1; margin:0 }
+  .uhr-aktiv .uhr-tasten button:nth-child(2) { flex:1 }
 }
 .uhr-rezept { margin:0 0 .6rem; color:var(--gruen-dunkel); text-align:center; font:bold 1.65rem/1.1 var(--hand) }
 .uhr-schritte { display:grid; gap:12px; margin-bottom:1rem }
@@ -99,4 +103,9 @@
   .uhr-band a { flex:none; flex-direction:column; justify-content:center; gap:0; border-radius:14px; padding:0 3px; scroll-snap-align:start }
   .uhr-band svg { width:17px; height:20px }
   .uhr-band b { font-size:14px }
+}
+@media (min-width:700px) and (max-height:960px) {
+  .uhr-aktiv .uhr-karte { padding:.28rem .65rem; margin:.65rem 0; gap:1rem }
+  .uhr-aktiv .uhr-glas { width:68px }
+  .uhr-aktiv .uhr-tasten { gap:.6rem }
 }
