@@ -753,3 +753,8 @@ Gefunden vom Protokoll-Check (g). Diese Nachrichten aus der Buddy-Session betraf
 > abgegeben
 ### A70 · Lead-Agent (11:48)
 - Abgabe-Tag `r3-abgabe` auf dem Stand von `r3-live` (Web App unverändert), Release, CHANGELOG-Zeile, Rückblick [RETRO-R3.md](RETRO-R3.md).
+
+## N71 · 2026-12-14 11:51 CET · Auftraggeber (README unvollständig)
+> die readme in git ist noch nicht fertig da fehlen die neusten infos und der screenshot
+### A71 · Lead-Agent (12:05)
+- Haupt-README: Runde 3 in „Jetzt spielen“, Rundenzeile auf „abgegeben 14.12.“, eigener Absatz Runde 3, Screenshot in der Bildreihe, Ordnerbaum, Tags, Startbefehl, RETRO-R3. Runden-README `runde-3-webapp/README.md` im Aufbau wie Runde 2: Screenshot oben, Bildergalerie Desktop und Handy (10 Bilder), Funktionen, Bedienung, Technik, Tests, bekannte Grenzen, KI-Nachweis. Pages-Übersicht ohne „im Bau“. Toten Link in CREDITS repariert (Link-Prüfung 274/274).

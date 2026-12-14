@@ -180,7 +180,7 @@ Die Web-App liefert die Schriften lokal über [Fontsource](https://fontsource.or
 
 ## Nährwertangaben
 
-Die [Zutatentabelle](src/data/zutaten.ts) enthält gerundete Richtwerte je 100 g bzw. 100 ml nach [USDA FoodData Central](https://fdc.nal.usda.gov/) und dem [Bundeslebensmittelschlüssel](https://www.blsdb.de/). Die Kohlenhydrate verstehen sich ohne Ballaststoffe. Mischprodukte, Zuckerzusatz und Stückgewichte sind geschätzt. Unverträglichkeiten sind nur grob eingestuft.
+Die [Zutatentabelle](src/data/zutaten/) enthält gerundete Richtwerte je 100 g bzw. 100 ml nach [USDA FoodData Central](https://fdc.nal.usda.gov/) und dem [Bundeslebensmittelschlüssel](https://www.blsdb.de/). Die Kohlenhydrate verstehen sich ohne Ballaststoffe. Mischprodukte, Zuckerzusatz und Stückgewichte sind geschätzt. Unverträglichkeiten sind nur grob eingestuft.
 
 Angaben ohne Gewähr, keine medizinische Beratung, Verpackung prüfen (Spuren).
 
