@@ -28,13 +28,13 @@ export function folge(r: Route): Route[][] {
   return liste;
 }
 
-export function verweise(nav: HTMLElement, inhalt = false) {
+function verweise(nav: HTMLElement) {
   const seiten = nummern();
   function link(r: Route, label = titel(r)) {
     const a = document.createElement('a');
     a.href = zuHash(r);
     a.textContent = label;
-    if (inhalt) {
+    {
       const nr = document.createElement('span');
       nr.textContent = String(seiten.get(zuHash(r)) ?? '–');
       a.append(nr);
@@ -42,16 +42,10 @@ export function verweise(nav: HTMLElement, inhalt = false) {
     nav.append(a);
     return a;
   }
-  if (!inhalt) link({ seite: 'inhalt' });
-  link({ seite: 'suche' }, inhalt ? 'Rezepte suchen' : 'Suche');
+  link({ seite: 'suche' }, 'Rezepte suchen');
   for (const [kategorie, label] of Object.entries(kategorien)) {
     const rezepte = REZEPTE.filter(r => r.kategorie === kategorie);
     if (!rezepte.length) continue;
-    if (!inhalt) {
-      const a = link({ seite: 'rezept', id: rezepte[0].id, teil: 'zutaten' }, label);
-      a.dataset.kapitel = kategorie;
-      continue;
-    }
     const kopf = document.createElement('h3');
     const bild = document.createElement('img');
     bild.alt = '';
@@ -78,9 +72,9 @@ export function verweise(nav: HTMLElement, inhalt = false) {
   }
   link({ seite: 'backkorb' });
   link({ seite: 'einkauf' });
-  if (inhalt) link({ seite: 'backplan' });
+  link({ seite: 'backplan' });
   link({ seite: 'timer' });
-  if (inhalt) link({ seite: 'impressum' });
+  link({ seite: 'impressum' });
 }
 
 export function eigeneSeiten() {
@@ -97,7 +91,7 @@ export function eigeneSeiten() {
     const nav = el.querySelector('nav')!;
     function zeichne() {
       nav.replaceChildren();
-      verweise(nav, true);
+      verweise(nav);
     }
     zeichne();
     return on('filter', zeichne);

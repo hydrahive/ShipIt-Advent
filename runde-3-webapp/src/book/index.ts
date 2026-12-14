@@ -1,9 +1,10 @@
+import { zettel } from './reiter';
 import '../styles/buch.css';
 import { REZEPTE } from '../data';
 import { on } from '../core/events';
 import { ausHash, gehe, route, zuHash } from '../core/router';
 import type { Route } from '../core/types';
-import { ausgabe, breit, eigeneSeiten, folge, titel, verweise, type Ausgabe } from './seiten';
+import { ausgabe, breit, eigeneSeiten, folge, titel, type Ausgabe } from './seiten';
 import { bewegung } from './blatt';
 
 export function init(): void {
@@ -21,7 +22,7 @@ export function init(): void {
       <img src="./bilder/deko/kapitel-kuchen.webp" alt="" width="320" height="320">
     </div>
     <div class="buch-buehne"></div>
-    <button class="buch-menue" aria-label="Lesezeichen" aria-controls="buch-reiter" aria-expanded="false">☰ Lesezeichen</button>
+    <button class="buch-menue" aria-label="Zettelstapel" aria-controls="buch-reiter" aria-expanded="false">☰ Zettelstapel</button>
     <nav id="buch-reiter" aria-label="Lesezeichen"></nav>
     <div class="buch-fuss">
       <button aria-label="Zurück">‹ Zurück</button>
@@ -35,7 +36,7 @@ export function init(): void {
   const reiter = buch.querySelector<HTMLElement>('nav')!;
   const [menue, zurueck, teilen, weiter] = buch.querySelectorAll('button');
   const meldung = buch.querySelector('[role=status]')!;
-  verweise(reiter);
+  zettel(reiter);
   // Nur im Build vorhandene Texturen anfordern; vor der Bildlieferung keine 404.
   const bilder = Object.keys(import.meta.glob('/public/bilder/buch/*.webp', { query: '?url' }));
   for (const name of ['einband', 'papier']) {
