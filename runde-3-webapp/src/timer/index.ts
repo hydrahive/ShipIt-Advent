@@ -1,3 +1,4 @@
+import { sanduhr, fuellung } from './sand';
 import { on } from '../core/events';
 import { registriere } from '../core/seiten';
 import type { Rezept, Timer } from '../core/types';
@@ -18,23 +19,20 @@ function knopf(text: string, label: string, aktion: () => void) {
   return b;
 }
 
-// Der Ring ist gleichzeitig Zifferblatt und Fortschrittsanzeige.
+
 function karte(name: string, knoepfe: HTMLElement[]) {
   const el = document.createElement('article');
   el.className = 'uhr-karte';
-  el.innerHTML = `<div class="uhr-ring"><svg viewBox="0 0 100 100" aria-hidden="true">
-    <circle cx="50" cy="50" r="44" fill="var(--weiss)" stroke="var(--papier)" stroke-width="8"/>
-    <circle cx="50" cy="50" r="44" pathLength="100" stroke="currentColor" fill="none" stroke-width="8" stroke-dasharray="100" transform="rotate(-90 50 50)"/>
-    <circle cx="50" cy="50" r="35" pathLength="60" stroke="var(--gold)" fill="none" stroke-width="4" stroke-dasharray=".5 4.5"/>
-    </svg><b role="timer"></b></div><div><strong></strong><div class="uhr-tasten"></div></div>`;
+  el.innerHTML = `<div class="uhr-glas">${sanduhr}</div>
+    <div><strong></strong><b role="timer"></b><div class="uhr-tasten"></div></div>`;
   el.querySelector('strong')!.textContent = name;
   el.querySelector('.uhr-tasten')!.append(...knoepfe);
-  const ring = el.querySelectorAll('circle')[1];
+  const sand = fuellung(el);
   const feld = el.querySelector('b')!;
   function stelle(ms: number, dauer: number, status: string) {
     const text = zeit(ms);
     if (feld.textContent !== text) feld.textContent = text;
-    ring.style.strokeDashoffset = String(100 * (1 - Math.min(1, ms / dauer)));
+    sand(ms / dauer);
     el.dataset.status = status;
   }
   return { el, stelle };
@@ -110,14 +108,7 @@ function seite(el: HTMLElement) {
     <div class="uhr-wahl" role="group" aria-label="Schnellwahl in Minuten"></div>
     <section><div class="uhr-leer">
       <div class="zettel uhr-tipp">
-        <svg aria-hidden="true" viewBox="0 0 90 100" fill="var(--rot)" stroke="var(--rot-dunkel)" stroke-width="3">
-          <path d="M22 76L17 91H30L35 79M68 76L73 91H60L55 79M36 21V13H54V21"/>
-          <rect x="30" y="6" width="30" height="10" rx="5" fill="var(--gold)"/>
-          <circle cx="45" cy="53" r="36"/><circle cx="45" cy="53" r="29" fill="var(--weiss)"/>
-          <circle cx="45" cy="53" r="24" pathLength="60" fill="none" stroke-dasharray=".6 4.4" stroke-width="6"/>
-          <path d="M45 37V53L56 61" fill="none" stroke="var(--gruen)" stroke-linecap="round" stroke-width="5"/>
-          <circle cx="45" cy="53" r="3" fill="var(--gold)"/>
-        </svg>
+        <img loading="lazy" src="./bilder/deko/leer-eieruhr.webp" alt="">
         <span>Ich zähle die Minuten,<br>du die Plätzchen!</span>
       </div>
       <h3>Typische Backzeiten</h3><small>Antippen startet die kürzere Zeit.</small>

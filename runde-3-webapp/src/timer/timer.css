@@ -9,12 +9,17 @@
 @media (prefers-reduced-motion:no-preference) { html:not([data-ruhe]) .uhr-alarm { animation:uhr-blink .75s infinite alternate } }
 @keyframes uhr-blink { to { border-color:var(--weiss); box-shadow:inset 0 0 0 3px var(--rot-dunkel) } }
 .uhr-karte, .uhr-form { display:flex; align-items:center; gap:.45rem; margin:.75rem 0; color:var(--schwarz) }
-.uhr-karte { padding:.5rem .3rem; background:var(--weiss); border:1px solid var(--gold); border-radius:3rem 1rem 1rem 3rem; box-shadow:0 3px 0 var(--gold); overflow-wrap:anywhere }
-.uhr-ring { width:clamp(78px,30%,110px); flex:none; position:relative; display:grid; place-items:center; color:var(--gruen); container-type:inline-size }
-.uhr-ring svg { width:100%; display:block }
-.uhr-ring b { position:absolute; font:bold 18cqi system-ui; font-variant-numeric:tabular-nums; color:var(--schwarz) }
-.uhr-ring b::after { content:'✦'; position:absolute; left:0; right:0; text-align:center; top:90%; font-size:11cqi; color:var(--rot) }
-.uhr-karte[data-status=Pause] .uhr-ring { color:var(--gold) }
+.uhr-karte { position:relative; padding:.45rem .7rem; border:1px solid var(--gold); border-radius:1rem .7rem 1rem .8rem; box-shadow:0 3px 0 var(--gold),var(--schatten); background:var(--weiss); overflow-wrap:anywhere; line-height:1.15 }
+.uhr-karte strong { color:var(--gruen-dunkel) }
+.uhr-karte b { display:block; font:bold 1.45rem/1.2 var(--text); font-variant-numeric:tabular-nums; color:var(--rot-dunkel) }
+.uhr-glas { width:clamp(68px,29%,106px); flex:none; rotate:-4deg }
+.uhr-glas svg { display:block; width:100% }
+.sand-rieselt { display:none }
+[data-status="Läuft"] .sand-rieselt { display:block }
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-ruhe]) [data-status="Läuft"] .sand-rieselt { animation:rieseln .45s linear infinite }
+}
+@keyframes rieseln { to { stroke-dashoffset:-10 } }
 .uhr-karte[data-status=Fertig] { border-color:var(--rot); color:var(--rot-dunkel) }
 .uhr-karte[data-status=Fertig] strong::before { content:'Fertig! · ' }
 .uhr-tasten { display:flex; gap:4px; margin-top:.32rem; flex-wrap:wrap }
@@ -33,7 +38,7 @@
 .uhr-wahl { display:flex; flex-wrap:wrap; gap:5px; justify-content:center; padding-bottom:.25rem }
 .uhr-wahl .knopf { flex:1; min-width:38px; padding:.25rem; border-radius:44% 51% 47% 54% }
 .uhr-tipp { display:flex; justify-content:center; align-items:center; gap:1rem; padding:.55rem; color:var(--gruen-dunkel) }
-.uhr-tipp svg { flex:none; width:clamp(54px,18%,86px); rotate:-10deg }
+.uhr-tipp img { width:28%; max-height:95px; object-fit:contain; rotate:-6deg }
 .uhr-leer h3 { font:700 1.7rem var(--titel); color:var(--rot-dunkel); margin:.3em 0 }
 .uhr-zeiten { display:grid; margin-bottom:.45rem }
 @media (max-height:900px) {
@@ -47,7 +52,7 @@
 .uhr-rezept { margin:0 0 .6rem; color:var(--gruen-dunkel); text-align:center; font:bold 1.65rem/1.1 var(--hand) }
 .uhr-schritte { display:grid; gap:12px; margin-bottom:1rem }
 .uhr-schritte .uhr-karte { margin:0; line-height:1.2; padding:.35rem }
-.uhr-schritte .uhr-ring { width:clamp(68px,29%,88px) }
+.uhr-schritte .uhr-glas { width:clamp(64px,34%,94px) }
 @media (min-width:700px) {
   .uhr-schritte { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .uhr-schritte .uhr-karte { flex-wrap:wrap; justify-content:center; text-align:center; border-radius:1rem }

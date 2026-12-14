@@ -99,3 +99,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
 - **Ergebnis:** Integrationsbuild mit 009 (c986a90), Icons 012 und lokal eingebundener PWA: 22 Hüllendateien, 37 Medien gelistet, große Fotos separat. Keine Installierbarkeitsfehler im regulären Chromium-Kontext, im privaten nur in-incognito. Test-Update nach Bestätigung mit einer weiterlaufenden Eieruhr und genau einem verbleibenden eigenen Cache.
 - **Belege:** npm run build; tests/pwa.mjs und tests/timer.mjs Exit 0; Foto 1024 px offline, Touch 390/820/1440, GPU _work/qa/r3-audio-pwa/.
+
+### 015 · 2026-12-14 01:07 CET · Gezeichnete Sanduhren zeigen den Füllstand der Eieruhren
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
+- **Ergebnis:** Tuschekonturen und Stechpalmen ersetzen den Ring, der Sand folgt der Restzeit. Die Leeransicht verwendet die vorhandene Illustration.
+- **Belege:** src/timer/sand.ts, index.ts, timer.css; GPU-Vorherbilder unter _work/qa/r3-audio-gestalt/vorher/
