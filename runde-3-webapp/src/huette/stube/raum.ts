@@ -4,9 +4,22 @@ import { bevel,timberUV } from './holz';
 import type { Anker, Punkt, Feld } from '../rueckfall/buehne';
 
 export function materialien(neu:()=>void) {
-  const loader=new T.TextureLoader();
+
   function map(name:string, normal=false) {
-    const tex=loader.load(`./textures/huette/${name}.webp`,neu);
+    const tex=new T.Texture();
+    const url=new URL(`./textures/huette/${name}.webp`,document.baseURI);
+    // Der Worker hält die Texturen im Shell-Cache, beantwortet aber nur /bilder und /assets.
+    void (async()=>{
+      const treffer=!navigator.onLine && 'caches' in window ? await caches.match(url) : undefined;
+      if(!treffer && !navigator.onLine) return;
+      const img=new Image();
+      const objekt=treffer ? URL.createObjectURL(await treffer.blob()) : null;
+      try {
+        img.src=objekt ?? url.href;
+        await img.decode();
+        tex.image=img; tex.needsUpdate=true; neu();
+      } finally { if(objekt) URL.revokeObjectURL(objekt); }
+    })().catch(()=>{});
     tex.wrapS=tex.wrapT=T.RepeatWrapping;
     tex.anisotropy=4;
     if(!normal) tex.colorSpace=T.SRGBColorSpace;

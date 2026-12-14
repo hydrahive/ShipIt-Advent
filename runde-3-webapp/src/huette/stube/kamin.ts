@@ -23,7 +23,7 @@ export function kamin(root:T.Group,m:Stoff) {
   const fuge=masonry(stein,holz,0,0);
   fuge.add(box(1.19,.33,.72),0x6c4a36,0,-.165,.2);
   fuge.add(box(.77,.71,.06),0x271c19,0,.4,-.131);
-  fuge.add(box(1.13,.53,.66),0x6a4834,0,-.585,.19);
+  fuge.add(box(1.13,.79,.66),0x6a4834,0,-.585,.19);
   fuge.finish(root).receiveShadow=true;
   stein.finish(root,m.stein).receiveShadow=true;
   holz.finish(root,m.holz);
@@ -36,6 +36,20 @@ export function kamin(root:T.Group,m:Stoff) {
     scheite.add(box(.045,.004,.012).rotateY(rnd()),0xc44111,x,.19+rnd()*.08,.32);
   }
   scheite.finish(root,m.holz).castShadow=true;
+  // Kleine Tannengirlande am Kaminsims mit Hagebutten und Kerzen.
+  const girlande=new Cutouts(),kerzen=new Cutouts();
+  for(let i=0;i<165;i++) {
+    const x=rnd()*1.14-.57;
+    const y=.925-.036*Math.cos(x*11)+rnd()*.035;
+    girlande.add(cylinder(.002,.016,.105,5).rotateZ(rnd()*3),i%2?0x40602a:0x26452c,x,y,.39);
+    if(i%9===0) girlande.add(new T.IcosahedronGeometry(.017,1),0xc21513,x,y,.419);
+  }
+  for(const x of [-.49,-.41,.4,.49]) {
+    const h=.12+rnd()*.12;
+    girlande.add(cylinder(.026,.026,h),0xffca87,x,.93+h*.5,.28);
+    kerzen.add(new T.SphereGeometry(.014,8,6).scale(1,2,1),0xffdf80,x,.95+h,.28);
+  }
+  girlande.finish(root);kerzen.finish(root,new T.MeshBasicMaterial({color:0xffe994,toneMapped:false}));
   const flamme=fireVisual(root);
   const funken=partikel(root,26,0xff9a32,.019);
   const glanz=part(root,new T.PlaneGeometry(1.18,1.04),new T.ShaderMaterial({

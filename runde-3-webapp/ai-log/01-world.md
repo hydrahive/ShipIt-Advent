@@ -394,3 +394,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/030-world-huette-3d.md
 - **Ergebnis:** Die Tischrequisiten erhalten weiche Auflageschatten. Weniger Umgebungslicht und mehr Mondlicht trennen Wärme und Nacht.
 - **Belege:** src/huette/stube
+
+### 057 · 2026-12-14 02:35 CET · Kaminlicht über die Platte führen und Texturen offline laden
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** Nach dem ersten Blindvergleich weniger Grundlicht, tiefere Flammen und eine Tannengirlande am Sims. Texturen bei Offline-Aufruf aus dem Shell-Cache dekodieren.
+- **Belege:** src/huette/stube

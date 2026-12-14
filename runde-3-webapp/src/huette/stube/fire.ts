@@ -43,6 +43,9 @@ export function fireVisual(root:T.Group) {
   const flames=new T.Group();flames.name='cabin-flame';flames.position.set(firePose.x,.183,firePose.z+.271);root.add(flames);
   const card=new T.PlaneGeometry(.57,.48).translate(0,.24,0);
   part(flames,card,fire).renderOrder=1;
+  // Zweite, seitlich gedrehte Flammenreihe zwischen den hinteren Holzscheiten.
+  const hinten=part(flames,card,fire,.015,-.015,-.13);
+  hinten.rotation.y=-.48; hinten.scale.set(-.84,.77,1);
   const glowMat=new T.MeshBasicMaterial({color:new T.Color().setRGB(.83,.095,.013),transparent:true,opacity:.18,depthWrite:false});
   const glow=part(root,ball(1).scale(.22,.017,.106),glowMat,firePose.x,.141,firePose.z+.133);glow.name='cabin-glow';
   const coals=new Cutouts(),rng=seed(7489);
