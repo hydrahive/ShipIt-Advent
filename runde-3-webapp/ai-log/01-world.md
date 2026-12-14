@@ -484,3 +484,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/030-world-huette-3d.md
 - **Ergebnis:** 030b/5: Warmlicht-Schwelle nach R1 post.ts fbf86e0, Viertelauflösung und zwei Durchläufe. Renderstatistik zählt Posteffekte mit.
 - **Belege:** src/huette/stube/atmosphaere.ts
+
+### 070 · 2026-12-14 03:26 CET · Schneeanker auch mit der 3D-Hütte offline bereitstellen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** 030b: Die beiden kleinen Ankerdateien gelangen nach der ersten Worker-Übernahme in den Laufzeitcache, ohne die Bildfassung zu laden.
+- **Belege:** src/huette/index.ts

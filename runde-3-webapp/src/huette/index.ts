@@ -8,6 +8,15 @@ export function init():void {
   const canvas=document.createElement('canvas');
   const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'});
   if(!gl) return bild();
+  // Auch im 3D-Modus lädt der Schnee die Ersatzanker vor der ersten SW-Übernahme.
+  // Beide Formate nach clients.claim() in den Laufzeitcache aufnehmen (ohne Fotos).
+  if(navigator.serviceWorker && !navigator.serviceWorker.controller) {
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{
+      for(const format of ['hoch','quer']) {
+        void fetch(`./bilder/huette/${format}/anker.json`).catch(()=>{});
+      }
+    },{once:true});
+  }
   const raum=document.createElement('div'),schein=document.createElement('div');
   raum.id='huette'; schein.id='huette-licht';
   for(const el of [raum,schein]) el.setAttribute('aria-hidden','true');
