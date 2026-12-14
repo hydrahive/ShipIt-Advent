@@ -15,3 +15,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
 - **Ergebnis:** Dampfgarung, Alkohol und kandierte Kirschen werden über Schritte und Zutaten erfasst.
 - **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
+
+### 003 · 2026-12-14 02:45 CET · Dreikönigskränze aus Spanien und Mexiko sowie Kerststol
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
+- **Ergebnis:** Getrennte Beläge und Formen unterscheiden die regionalen Festbrote.
+- **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
