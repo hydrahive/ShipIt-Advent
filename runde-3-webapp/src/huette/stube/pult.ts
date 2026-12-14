@@ -5,7 +5,7 @@ import { platte, type Stoff } from './raum';
 
 // Das DOM-Buch bleibt unverändert. Aus seinem Rechteck wird die Lage des Pultes
 // berechnet: Fußlinie auf dem Tisch, Auflagefläche in fester Neigung nach hinten.
-const NEIGUNG=Math.PI*.30, FUSS_PX=34, RAND=.03;
+const NEIGUNG=Math.PI*.30, FUSS_PX=34;
 
 export function pult(welt:T.Scene,m:Stoff,cam:T.PerspectiveCamera) {
   const wurzel=new T.Group(); wurzel.visible=false; welt.add(wurzel);
@@ -39,7 +39,7 @@ export function pult(welt:T.Scene,m:Stoff,cam:T.PerspectiveCamera) {
       vertexShader:'varying vec2 p;void main(){p=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader:`varying vec2 p;uniform vec2 abmessung;void main(){
         vec2 m=p*abmessung;
-        vec2 innen=vec2(${(RAND*1.0).toFixed(3)}*abmessung.x+.03,.073);
+        vec2 innen=vec2(0.03*abmessung.x+.03,.073);
         vec2 d=max(max(innen-m,m-(abmessung-vec2(innen.x,.062))),vec2(0.));
         float a=.64*exp(-length(d)*29.)*step(.001,length(d)+.02);
         gl_FragColor=vec4(.02,.008,.003,a);
@@ -67,14 +67,14 @@ export function pult(welt:T.Scene,m:Stoff,cam:T.PerspectiveCamera) {
     cam.updateMatrixWorld();
     // Die Knöpfe unter dem Buch hängen an der Leiste; die Fußlinie liegt unter ihnen.
     const fussBox=document.querySelector<HTMLElement>('.buch-fuss')?.getBoundingClientRect();
-    const unten=Math.min(h-6,Math.max(r.bottom+FUSS_PX,(fussBox?.bottom??0)+9)), rand=r.width*RAND;
+    const unten=Math.min(h-6,Math.max(r.bottom+FUSS_PX,(fussBox?.bottom??0)+9)), rand=r.width*(w<h?.075:.03);
     const fuss=new T.Plane(new T.Vector3(0,1,0),-(platte+.004));
     const fl=schnitt(r.left-rand,unten,w,h,fuss), fr=schnitt(r.right+rand,unten,w,h,fuss);
     if(!fl||!fr) { wurzel.visible=tischboden.visible=false; return; }
     const s0=new T.Vector3(0,Math.sin(NEIGUNG),-Math.cos(NEIGUNG)), n0=new T.Vector3(0,Math.cos(NEIGUNG),Math.sin(NEIGUNG));
     const mitteFuss=fl.clone().lerp(fr,.5);
     ebene.setFromNormalAndCoplanarPoint(n0,mitteFuss);
-    const ol=schnitt(r.left-rand,r.top-r.height*.045,w,h,ebene), or=schnitt(r.right+rand,r.top-r.height*.045,w,h,ebene);
+    const ol=schnitt(r.left-rand,r.top-r.height*(w<h?.1:.045),w,h,ebene), or=schnitt(r.right+rand,r.top-r.height*(w<h?.1:.045),w,h,ebene);
     if(!ol||!or) { wurzel.visible=tischboden.visible=false; return; }
     const laenge=Math.max(.2,(ol.clone().add(or).multiplyScalar(.5).sub(mitteFuss)).dot(s0));
     const breite=fr.x-fl.x;

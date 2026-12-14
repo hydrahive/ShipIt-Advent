@@ -619,3 +619,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/036b-world-pult-desktop.md
 - **Ergebnis:** Auf dem Handy erreichte kaum Feuerlicht die Lesefläche; sie wirkte wie eine schwarze Fläche.
 - **Belege:** src/huette/stube/pult.ts
+
+### 089 · 2026-12-14 06:05 CET · Pult auf schmalen Bildschirmen seitlich und oben sichtbar halten
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036b-world-pult-desktop.md
+- **Ergebnis:** Das Handybuch füllt fast die Breite; ohne Überstand war vom Pult nur ein schwarzer Rand zu sehen.
+- **Belege:** src/huette/stube/pult.ts
