@@ -103,7 +103,7 @@ html[data-ruhe] :is(#deko,#elf) * { animation:none; }
 
 /* Freie Ecken der Kopf- und Foliozeile, nicht der scrollende Satzspiegel. */
 .elf-rand { position:absolute; pointer-events:none; left:6%; bottom:2px; width:36px; height:42px; object-fit:contain; rotate:-5deg; }
-.buch-papier > :is(.rand-0,.rand-1) { position:absolute; top:7px; width:30px; height:30px; rotate:10deg; }
+.buch-papier > :is(.rand-0,.rand-1) { position:absolute; top:5px; width:24px; height:24px; rotate:10deg; }
 .rand-0 { right:5%; color:var(--rot); }
 .rand-1 { left:5%; color:var(--gruen); }
 :is(.kritzel-stern,.kritzel-herz,.kritzel-pfeil,.kritzel-flocke,.kritzel-mehl,.kritzel-kakao) {

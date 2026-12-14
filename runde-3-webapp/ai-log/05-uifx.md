@@ -204,3 +204,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Stil, Deko und Elf (fx, 003/0
 - **Prompt/Auftrag:** prompts/035-fx-schnee-draussen.md
 - **Ergebnis:** Nur innerhalb der Fensterprojektion sind gezeichnete Schneepixel zulässig. Tests erhalten Zeit für den asynchronen Szenenstart.
 - **Belege:** tests/deko.mjs: Einband, Inhalt nach fünf Sekunden, Resize, Fensterbank und 1-ms-Budget.
+
+### 030 · 2026-12-14 04:36 CET · fix(r3): Randmotive in der Kopfzeile des 3D-Buchs halten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/035-fx-schnee-draussen.md
+- **Ergebnis:** Der Gesamtlauf 20 meldet einen Konflikt der Kritzelei mit dem Textfeld. Kleinere Motive schaffen Abstand, der Rechtecktest bleibt streng.
+- **Belege:** Hauptcheckout _work/qa/r3-gesamt-20/deko.log, src/styles/deko.css:106.

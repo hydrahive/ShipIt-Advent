@@ -94,7 +94,7 @@ try {
           const rand = seite.querySelectorAll(':scope > :is(.rand-0,.rand-1,.elf-rand)');
           if (rand.length<2 || rand.length>3) return 'Rand fehlt';
           for (const el of rand) for (const text of seite.querySelectorAll(':scope > :is(a,small,.buch-text,.buch-mehr)')) {
-            if (kreuz(el.getBoundingClientRect(),text.getBoundingClientRect())) return [el.className,text.tagName];
+            if (kreuz(el.getBoundingClientRect(),text.getBoundingClientRect())) return [el.className,text.className,el.getBoundingClientRect(),text.getBoundingClientRect()];
           }
         }
       });
