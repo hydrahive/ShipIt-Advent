@@ -1,3 +1,4 @@
+import { gliederpuppe } from './elf';
 import { schneefall } from './schnee';
 import { lichter } from './licht';
 import { werkbank } from "./werkbank";
@@ -56,13 +57,13 @@ export function init(): void {
       <label class="schalter"><input type="checkbox">Schnee aus</label>
       <label class="schalter"><input type="checkbox">Weniger Bewegung</label>
     </div>
-    <button class="elf-tipp" aria-label="Nächster Elfentipp"><img loading="lazy" src="./bilder/figuren/elf-winkt.webp" alt=""></button>
+    <button class="elf-tipp" aria-label="Nächster Elfentipp"></button>
     <div class="elf-blase" hidden><output aria-live="polite"></output>
       <button class="elf-zu" aria-label="Elfentipp schließen">✕</button>
     </div>`;
   const [aus, weniger] = elf.querySelectorAll('input');
   const [rad, figur] = elf.querySelectorAll('button');
-  const bild = figur.querySelector('img')!;
+  const bewege = gliederpuppe(figur);
   const optionen = elf.querySelector<HTMLElement>('.elf-optionen')!;
   const blase = elf.querySelector<HTMLElement>('.elf-blase')!;
   const spruch = elf.querySelector('output')!;
@@ -77,6 +78,7 @@ export function init(): void {
     weniger.disabled = media.matches;
     aus.checked = ruhe || prefs.aus;
     aus.disabled = ruhe;
+    bewege(!ruhe && !document.hidden);
     schnee.aktiv(!aus.checked && !document.hidden);
     if (ruhe) deko.querySelectorAll('.staub').forEach(el => el.remove());
   }
@@ -97,7 +99,6 @@ export function init(): void {
     clearTimeout(ende);
     if (blase.contains(document.activeElement)) figur.focus({preventScroll:true});
     blase.hidden = true;
-    bild.src = './bilder/figuren/elf-winkt.webp';
   }
   function klappe(offen: boolean) {
     optionen.hidden = !offen;
@@ -115,9 +116,8 @@ export function init(): void {
     if (!optionen.hidden) { klappe(false); rad.focus(); }
     else still();
   };
-  function sage(text: string, pose = 'zeigt') {
+  function sage(text: string) {
     if (!optionen.hidden || document.hidden) return;
-    bild.src = `./bilder/figuren/elf-${pose}.webp`;
     spruch.textContent = text;
     blase.hidden = false;
     clearTimeout(ende);
@@ -125,7 +125,7 @@ export function init(): void {
   }
   function tipp() {
     const auswahl = [...gruppe, ...tipps];
-    sage(auswahl[i % auswahl.length], i++ % 2 ? 'zeigt' : 'backt');
+    sage(auswahl[i++ % auswahl.length]);
   }
   figur.onclick = () => { klappe(false); tipp(); };
   setInterval(() => {

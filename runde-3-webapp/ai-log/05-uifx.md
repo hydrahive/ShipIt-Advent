@@ -162,3 +162,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Stil, Deko und Elf (fx, 003/0
 - **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
 - **Ergebnis:** Die Originalfigur bleibt durch transparente Polygonzuschnitte in gemeinsamer Bildgröße erhalten.
 - **Belege:** scripts/ailog.sh asset ×6, scripts/credits.py; Originale elf-winkt und elf-backt.
+
+### 024 · 2026-12-14 02:08 CET · feat(r3): Elfen mit Blickkontakt und gefederter Mütze beleben
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
+- **Ergebnis:** Gelenke, Lidbewegung, Atem, Teigrolle, Winken und Ereignissprünge reagieren auf Eingabe und Bewegungseinstellungen.
+- **Belege:** src/deko/elf.ts, src/styles/deko.css; ankerabhängiges Randlicht und Tischschatten.
