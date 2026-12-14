@@ -571,3 +571,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/029-realismus-weltfotos.md – Paket C
 - **Ergebnis:** pierogi, barszcz, janssons-frestelse, pinnekjott, lasagne-natale
 - **Belege:** Mensch-Frage je Motiv: NEIN. SHA256 in assets.jsonl
+
+### 082 · 2026-12-14 04:39 CET · Weltfotos C – Coq au vin, Pernil und Jollof Rice
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/029-realismus-weltfotos.md – Paket C
+- **Ergebnis:** coq-au-vin, pernil, jollof-rice
+- **Belege:** Mensch-Frage je Motiv: NEIN. SHA256 in assets.jsonl
