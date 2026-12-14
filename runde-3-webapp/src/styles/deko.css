@@ -1,5 +1,5 @@
 #deko { position:fixed; inset:0; z-index:10; overflow:hidden; pointer-events:none; }
-#deko canvas { position:absolute; inset:0; }
+#fensterschnee { position:fixed; z-index:-1; pointer-events:none; }
 #deko .kette {
   display:flex; justify-content:space-around; height:32px;
   background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'><path id='k' d='M0 3Q50 13 100 3' fill='none' stroke='%23110e09' stroke-width='4'/><use href='%23k' stroke-dasharray='1 1' opacity='.6' transform='translate(0 -1)'/><path d='M0 2Q50 12 100 2' fill='none' stroke='%2387794c' stroke-width='1.5' stroke-dasharray='1 1'/></svg>") top left/25% 12px repeat-x;
@@ -99,7 +99,7 @@ body:has(#huette) #app:has(.buch) { background:none; }
   #app:has(.buch) { padding-top:calc(50px + env(safe-area-inset-top)); }
 }
 html[data-ruhe] :is(#deko,#elf) * { animation:none; }
-@media print { #deko,#elf { display:none; } }
+@media print { #fensterschnee,#deko,#elf { display:none; } }
 
 /* Freie Ecken der Kopf- und Foliozeile, nicht der scrollende Satzspiegel. */
 .elf-rand { position:absolute; pointer-events:none; left:6%; bottom:2px; width:36px; height:42px; object-fit:contain; rotate:-5deg; }

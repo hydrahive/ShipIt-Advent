@@ -1,22 +1,8 @@
-import { kabel } from './licht';
-
 type Anker = { fenster:number[]; kamin_licht:number[] };
-type Kante = { x:number; y:number; breite:number; profil:Float32Array; art:string };
-let ersatz: Anker | undefined;
 export function anker() {
-  const w = window as Window & {__R3__?:{huette?:{anker():Anker}}};
-  return w.__R3__?.huette?.anker() ?? ersatz;
-}
-async function laden() {
-  const quer = innerWidth>=innerHeight;
-  try {
-    const bild:Anker = await (await fetch(`./bilder/huette/${quer?'quer':'hoch'}/anker.json`)).json();
-    const format = quer ? 2560/1440 : 1080/2340;
-    const w = Math.max(innerWidth,innerHeight*format), h = w/format;
-    const x = (innerWidth-w)/2, y = (innerHeight-h)/2;
-    const [fx,fy,fw,fh] = bild.fenster;
-    ersatz = {fenster:[x+fx*w,y+fy*h,fw*w,fh*h],kamin_licht:[x+bild.kamin_licht[0]*w,y+bild.kamin_licht[1]*h]};
-  } catch { /* Ohne Hütte und ohne Netz bleibt nur die Tischszene. */ }
+  const w = window as Window & {__R3__?:{huette?:{anker():Anker|undefined}}};
+  // Auch der Bildrückfall liefert Bildschirmkoordinaten. Beim Laden nicht raten.
+  return w.__R3__?.huette?.anker();
 }
 
 // Weiche Tiefensprites einmalig rasterisieren, kein blur im Zeichenpfad.
@@ -41,119 +27,89 @@ function sprite(schicht:number) {
 
 export function schneefall(canvas: HTMLCanvasElement) {
   const ctx=canvas.getContext('2d')!, bilder=[0,1,2,3].map(sprite);
-  const flocken=Array.from({length:185},(_,i)=>({x:0,y:0,s:i%43===0?3:i%9<5?0:i%9<8?1:2,p:Math.random()*6.28}));
-  let kanten:Kante[]=[], anzahl=0, zeit=0, neu=0, frames=0, ms=0, raf=0, zuletzt=0;
+  // World zeichnet bereits feinen Fensterschnee und Mehlstaub. Hier nur die Böen
+  // und das äußere Fensterbrett, in einem auf die Scheibe begrenzten Raster.
+  const flocken=Array.from({length:44},(_,i)=>({x:Math.random(),y:Math.random(),
+    s:i===0?3:i%9<5?0:i%9<8?1:2,p:Math.random()*6.28}));
+  const profil=new Float32Array(32);
+  let anzahl=0, zeit=0, frames=0, ms=0, raf=0, zuletzt=0;
   let naechste=6, richtung=1, wind=0, abtrag=0, boeen=0;
-  function groesse() {
-    canvas.width=innerWidth; canvas.height=innerHeight;
-    anzahl=innerWidth<600?76:flocken.length;
-    for(const f of flocken) { f.x=Math.random()*innerWidth; f.y=Math.random()*innerHeight; }
-    neu=0;
-    void laden();
-  }
-  groesse(); addEventListener('resize',groesse);
-  function messen() {
-    const alt=kanten;
-    kanten=[];
-    function kante(art:string,x:number,y:number,breite:number) {
-      if(breite<8 || y<0 || y>innerHeight) return;
-      const n=Math.ceil(breite/7)+1;
-      const vorher=alt.find(k=>k.art===art && k.profil.length===n);
-      kanten.push({art,x,y,breite,profil:vorher?.profil??new Float32Array(n)});
+  let links=-1, oben=-1;
+  function ausrichten() {
+    const feld=anker()?.fenster;
+    if(!feld || feld.length!==4 || !feld.every(Number.isFinite)) return false;
+    const [x,y,b,h]=feld;
+    // Innenabstand für Holzrahmen, Kamerabewegung und ganzzahlige Pixel.
+    const l=Math.ceil(x+b*.065), o=Math.ceil(y+h*.06);
+    const breite=Math.floor(x+b*.935)-l, hoehe=Math.floor(y+h*.94)-o;
+    if(breite<8 || hoehe<8 || l>=innerWidth || o>=innerHeight || l+breite<=0 || o+hoehe<=0) return false;
+    if(links!==l || oben!==o) {
+      links=l; oben=o;
+      canvas.style.left=`${l}px`; canvas.style.top=`${o}px`;
     }
-    kante('kabel',0,0,innerWidth);
-    const buch=document.querySelector('.buch-einband,.buch-papier')?.closest('.buch-bogen');
-    const deckel=document.querySelector('.buch-einband');
-    const b=(deckel??buch??document.querySelector('.buch'))?.getBoundingClientRect();
-    if(b) kante('buch',b.left,b.top-7,b.width);
-    document.querySelectorAll('#buch-reiter a,.buch-zettel,.zettel-reiter').forEach((el,i)=>{
-      const r=el.getBoundingClientRect();
-      if(r.width && (!b || r.left>=b.right-8 || r.top<b.top)) kante('reiter'+i,r.left,r.top,r.width);
-    });
-    const fenster=anker()?.fenster;
-    if(fenster && document.querySelector('#huette')) {
-      const [x,y,w,h]=fenster;
-      kante('fenster',x,y+h,w);
-    }
+    if(canvas.width!==breite) canvas.width=breite;
+    if(canvas.height!==hoehe) canvas.height=hoehe;
+    anzahl=Math.min(flocken.length,Math.max(14,Math.round(breite*hoehe/600)));
+    return true;
   }
-  function hoehe(k:Kante,u:number) { return k.art==='kabel'?kabel(u):k.y; }
-  function schritt(dt:number, niederschlag=true) {
+  function schritt(dt:number, fall=true) {
     zeit+=dt;
     if(zeit>=naechste) { richtung*=-1; boeen++; naechste=zeit+6+9*Math.random(); }
     const stoss=Math.max(0,1-Math.abs(naechste-zeit-1.6)/1.6);
-    wind=richtung*(10+stoss*185)+Math.sin(zeit*2.7)*6;
-    const feuer=anker()?.kamin_licht;
-    for(const k of kanten) {
-      const p=k.profil;
-      for(let i=0;i<p.length;i++) {
-        const u=i/(p.length-1), x=k.x+u*k.breite;
-        const hitze=feuer?Math.max(0,1-Math.hypot((x-feuer[0])/innerWidth,(k.y-feuer[1])/innerHeight)*1.8):0;
-        const zuwachs=niederschlag ? .16+.06*Math.sin(x*.036)+Math.random()*.09 : 0;
-        p[i]=Math.max(0,Math.min(10,p[i]+dt*(zuwachs-.032-.165*hitze)));
-        if(stoss>.7 && p[i]>.7 && Math.random()<dt*.12) {
-          p[i]-=.6;
-          const f=flocken[abtrag++%anzahl]; f.x=x; f.y=hoehe(k,u)-p[i]-2;
-        }
+    wind=richtung*(6+stoss*65)+Math.sin(zeit*2.7)*4;
+    for(let i=0;i<profil.length;i++) {
+      const wachstum=fall ? .08+.03*Math.sin(i)+Math.random()*.04 : 0;
+      profil[i]=Math.max(0,Math.min(5,profil[i]+dt*(wachstum-.035)));
+      if(stoss>.7 && profil[i]>.7 && Math.random()<dt*.12) {
+        profil[i]-=.6;
+        const f=flocken[abtrag++%anzahl];
+        f.x=i/profil.length; f.y=1-(profil[i]+2)/canvas.height;
       }
     }
     for(let i=0;i<anzahl;i++) {
       const f=flocken[i], tiefe=.55+f.s*.37;
-      const wirbel=zeit*3+f.p+f.y*.017;
-      const altY=f.y;
-      f.x=(f.x+innerWidth+dt*tiefe*(wind+Math.sin(wirbel)*(16+78*stoss)))%innerWidth;
-      f.y+=dt*tiefe*(43+f.p*3+Math.cos(wirbel)*stoss*125);
-      for(const k of kanten) {
-        const u=(f.x-k.x)/k.breite;
-        if(u<0 || u>1) continue;
-        const j=Math.round(u*(k.profil.length-1)), y=hoehe(k,u)-k.profil[j];
-        if(niederschlag && altY<=y && f.y>=y && Math.random()<.32) {
-          k.profil[j]=Math.min(10,k.profil[j]+.6); f.y=-6; break;
-        }
-      }
-      if(f.y>innerHeight+8) f.y=-8;
+      const wirbel=zeit*3+f.p+f.y*4;
+      f.x=(1+f.x+dt*tiefe*(wind+Math.sin(wirbel)*(8+30*stoss))/canvas.width)%1;
+      f.y=(1+f.y+dt*tiefe*(21+f.p*2+Math.cos(wirbel)*stoss*55)/canvas.height)%1;
     }
   }
   function malen() {
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.globalAlpha=1;
-    for(const k of kanten) {
-      const p=k.profil;
-      ctx.beginPath();
-      for(let i=0;i<p.length;i++) {
-        const u=i/(p.length-1);
-        ctx.lineTo(k.x+u*k.breite,hoehe(k,u)-p[i]);
-      }
-      for(let i=p.length-1;i>=0;i--) {
-        const u=i/(p.length-1); ctx.lineTo(k.x+u*k.breite,hoehe(k,u));
-      }
-      ctx.closePath(); ctx.fillStyle='#fffcf4ef'; ctx.fill();
-      ctx.strokeStyle='#d5efff65'; ctx.lineWidth=1.5; ctx.stroke();
-    }
+    const {width:w,height:h}=canvas;
+    ctx.clearRect(0,0,w,h);
+    ctx.save();
+    // Die beiden Stege des Fensterkreuzes bleiben vor den Flocken.
+    ctx.beginPath();
+    for(const x of [0,.54]) for(const y of [0,.54]) ctx.rect(x*w,y*h,.46*w,.46*h);
+    ctx.clip();
+    ctx.beginPath(); ctx.moveTo(0,h);
+    for(let i=0;i<profil.length;i++) ctx.lineTo(i*w/(profil.length-1),h-profil[i]);
+    ctx.lineTo(w,h); ctx.fillStyle='#fffcf4da'; ctx.fill();
     for(let i=0;i<anzahl;i++) {
-      const f=flocken[i], r=[2.6,2.1,4,11][f.s]*(1+.2*Math.sin(zeit*3+f.p));
-      ctx.globalAlpha=[.42,.78,.85,.18][f.s];
-      ctx.drawImage(bilder[f.s],f.x-r,f.y-r,2*r,2*r);
+      const f=flocken[i], r=[1.8,1.3,2.4,4][f.s]*(1+.2*Math.sin(zeit*3+f.p));
+      ctx.globalAlpha=[.5,.75,.9,.16][f.s];
+      ctx.drawImage(bilder[f.s],f.x*w-r,f.y*h-r,2*r,2*r);
     }
+    ctx.restore();
   }
   function zeichne(t:number) {
     raf=requestAnimationFrame(zeichne);
-    if(t-zuletzt<(anzahl<100?32:15)) return;
     const start=performance.now();
-    if(t>=neu) { messen(); neu=t+350; }
+    if(!ausrichten()) { canvas.hidden=true; return; }
+    if(!canvas.hidden && t-zuletzt<32) return;
+    canvas.hidden=false;
     schritt(Math.min(.06,(t-zuletzt)/1000)); zuletzt=t;
     malen(); frames++; ms+=performance.now()-start;
   }
   return {
     messung:()=>({frames,ms:ms/Math.max(1,frames),anzahl,wind,boeen,abtrag,
-      hauben:Object.fromEntries(kanten.map(k=>[k.art,Math.max(...k.profil)]))}),
+      hauben:{fenster:Math.max(...profil)}}),
     zeitraffer(sekunden:number,fall=true) {
-      if(canvas.hidden) return;
-      messen();
+      if(canvas.hidden || !ausrichten()) return;
       for(let i=0;i<Math.min(120,sekunden)*30;i++) schritt(1/30,fall);
       malen();
     },
     aktiv(an:boolean) {
-      cancelAnimationFrame(raf); canvas.hidden=!an;
+      cancelAnimationFrame(raf); canvas.hidden=true;
       if(an) raf=requestAnimationFrame(zeichne);
     }
   };

@@ -190,3 +190,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Stil, Deko und Elf (fx, 003/0
 - **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
 - **Ergebnis:** Lichter und Elf je 3:0, Schnee 2:1 für Nachher. Die inkonsistente Schnee-Gegenprobe wird durch gemessenen Aufbau und Abtrag ergänzt.
 - **Belege:** tests/deko.mjs unter Sperre, Port 18263, Exit 0, RTX 5060 Ti: Handy 0,280, Tablet 0,522, Desktop 0,513 ms pro Schneeframe (je 60), Maximum Haube 10 px, danach 7,12/7,12/5,79 px. Bildpaare gegen 83f07cb, ab-paar.py + openai/gpt-5: ABA/BBB/ABB. _work/qa/r3-fx-licht/test.log, folge-0 bis -9.
+
+### 028 · 2026-12-14 04:28 CET · fix(r3): Schneeböen auf die äußeren Fensterscheiben begrenzen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/035-fx-schnee-draussen.md
+- **Ergebnis:** Nur der aktive Hüttenanker bestimmt das Raster hinter dem Buch. Ohne Anker bleibt es unsichtbar, auch auf dem Einband. World liefert bereits Mehlstaub.
+- **Belege:** src/deko/schnee.ts, index.ts und src/styles/deko.css; src/huette/stube/tisch.ts:65–72 unverändert.

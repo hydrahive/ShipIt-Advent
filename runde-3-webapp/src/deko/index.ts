@@ -50,8 +50,13 @@ export function init(): void {
     document.head.append(icon);
   }
   const deko = ebene('deko'), elf = ebene('elf');
-  deko.innerHTML = '<canvas aria-hidden="true"></canvas><div class="kette"></div>';
-  const schnee = schneefall(deko.querySelector('canvas')!);
+  deko.innerHTML = '<div class="kette"></div>';
+  // Hinter Buch und Zetteln, auch beim Heranzoomen der Leseseite.
+  const feld = document.createElement('canvas');
+  feld.id = 'fensterschnee';
+  feld.setAttribute('aria-hidden','true');
+  document.body.insertBefore(feld,document.getElementById('app'));
+  const schnee = schneefall(feld);
   elf.innerHTML = `<button class="elf-rad" aria-expanded="false" aria-label="Schnee und Bewegung">⚙</button>
     <div class="elf-optionen" hidden>
       <label class="schalter"><input type="checkbox">Schnee aus</label>
