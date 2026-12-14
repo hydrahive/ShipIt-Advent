@@ -1,3 +1,5 @@
+import { starteFolge } from './uhr';
+import { sanduhr, fuellung } from './sand';
 import { on } from '../core/events';
 import { registriere } from '../core/seiten';
 import type { Rezept, Timer } from '../core/types';
@@ -18,23 +20,20 @@ function knopf(text: string, label: string, aktion: () => void) {
   return b;
 }
 
-// Der Ring ist gleichzeitig Zifferblatt und Fortschrittsanzeige.
+
 function karte(name: string, knoepfe: HTMLElement[]) {
   const el = document.createElement('article');
   el.className = 'uhr-karte';
-  el.innerHTML = `<div class="uhr-ring"><svg viewBox="0 0 100 100" aria-hidden="true">
-    <circle cx="50" cy="50" r="44" fill="var(--weiss)" stroke="var(--papier)" stroke-width="8"/>
-    <circle cx="50" cy="50" r="44" pathLength="100" stroke="currentColor" fill="none" stroke-width="8" stroke-dasharray="100" transform="rotate(-90 50 50)"/>
-    <circle cx="50" cy="50" r="35" pathLength="60" stroke="var(--gold)" fill="none" stroke-width="4" stroke-dasharray=".5 4.5"/>
-    </svg><b role="timer"></b></div><div><strong></strong><div class="uhr-tasten"></div></div>`;
+  el.innerHTML = `<div class="uhr-glas">${sanduhr}</div>
+    <div><strong></strong><b role="timer"></b><div class="uhr-tasten"></div></div>`;
   el.querySelector('strong')!.textContent = name;
   el.querySelector('.uhr-tasten')!.append(...knoepfe);
-  const ring = el.querySelectorAll('circle')[1];
+  const sand = fuellung(el);
   const feld = el.querySelector('b')!;
   function stelle(ms: number, dauer: number, status: string) {
     const text = zeit(ms);
     if (feld.textContent !== text) feld.textContent = text;
-    ring.style.strokeDashoffset = String(100 * (1 - Math.min(1, ms / dauer)));
+    sand(ms / dauer);
     el.dataset.status = status;
   }
   return { el, stelle };
@@ -63,10 +62,8 @@ function aktiv(t: Timer) {
 
 function liste(el: HTMLElement, rezeptId?: string) {
   const karten = new Map<string, ReturnType<typeof aktiv>>();
-  const leer = el.querySelector<HTMLElement>('.uhr-leer');
   function zeichne() {
     const zeiten = alle().filter(t => !rezeptId || rezeptId === t.rezeptId);
-    if (leer) leer.hidden = !!zeiten.length;
     for (const [id, k] of karten) {
       if (!zeiten.some(t => t.id === id)) { k.el.remove(); karten.delete(id); }
     }
@@ -74,6 +71,9 @@ function liste(el: HTMLElement, rezeptId?: string) {
       let k = karten.get(t.id);
       if (!k) { k = aktiv(t); karten.set(t.id, k); el.append(k.el); }
       k.aktualisiere(t);
+      if (t.folge?.length) {
+        k.el.querySelector('strong')!.textContent = `${t.name} · noch ${t.folge.length} danach`;
+      }
     }
   }
   zeichne();
@@ -82,17 +82,46 @@ function liste(el: HTMLElement, rezeptId?: string) {
 
 export function rezeptTimerSeite(rezept: Rezept, el: HTMLElement) {
   el.innerHTML = `<h2 class="seite-titel zuckerguss">Eieruhren</h2><p class="uhr-rezept"></p>
-    <section></section><div class="uhr-schritte"></div>`;
+    <div class="uhr-plan"><div class="uhr-balken" aria-hidden="true"></div><div class="uhr-legende"></div></div>
+    <section></section><div class="uhr-schritte"></div>
+    <div class="zettel uhr-elf">Tipp: Stell alle Uhren auf einmal – ich pass auf!</div>`;
+  const folge: {name:string; minuten:number}[] = [];
+  const balken = el.querySelector('.uhr-balken')!;
+  const legende = el.querySelector('.uhr-legende')!;
+  const arten = {arbeit:'Arbeit', kuehlen:'Kühlen', ruhen:'Ruhen', backen:'Backen', kochen:'Kochen'};
+  const summen = new Map<string, number>();
   const schritte = el.querySelector('.uhr-schritte')!;
   el.querySelector('p')!.textContent = rezept.titel;
-  rezept.schritte.forEach(({ minuten, timerName }, i) => {
+  rezept.schritte.forEach(({ minuten, timerName, art = 'arbeit' }, i) => {
     if (!minuten) return;
     const name = timerName || `Schritt ${i+1}`;
+    folge.push({name:`${rezept.titel} · ${name}`, minuten});
+    const segment = document.createElement('span');
+    segment.dataset.art = art;
+    segment.style.flexGrow = String(minuten);
+    segment.title = `${name} · ${minuten} min`;
+    balken.append(segment);
+    summen.set(art, (summen.get(art) ?? 0) + minuten);
     const start = knopf('▶ Start', `Start: ${name}`, () => starte(`${rezept.titel} · ${name}`, minuten, rezept.id));
     const k = karte(name, [start]);
     k.stelle(minuten * 60000, minuten * 60000, 'Bereit');
     schritte.append(k.el);
   });
+  for (const [art, minuten] of summen) {
+    const punkt = document.createElement('span');
+    punkt.dataset.art = art;
+    punkt.textContent = `${arten[art as keyof typeof arten]} ${minuten}′`;
+    legende.append(punkt);
+  }
+  const gesamt = document.createElement('b');
+  gesamt.textContent = `Gesamt ${folge.reduce((n, s) => n+s.minuten, 0)} min`;
+  legende.append(gesamt);
+  const starten = knopf('Alle starten', 'Alle starten – nacheinander', () => {
+    starteFolge(folge, rezept.id);
+    el.querySelector('section')!.scrollIntoView({block:'nearest'});
+  });
+  starten.className = 'knopf';
+  el.querySelector('.uhr-elf')!.append(starten);
   const link = document.createElement('a');
   link.href = '#/timer';
   link.textContent = 'Alle Eieruhren & eigene Zeit →';
@@ -103,26 +132,20 @@ export function rezeptTimerSeite(rezept: Rezept, el: HTMLElement) {
 function seite(el: HTMLElement) {
   el.innerHTML = `<h2 class="seite-titel zuckerguss">Meine Eieruhren</h2>
     <form class="uhr-form">
-      <input aria-label="Name der Eieruhr" maxlength="60" placeholder="Name, z. B. Blech 2">
+      <input type="text" aria-label="Name der Eieruhr" maxlength="60" placeholder="Name, z. B. Blech 2">
       <input aria-label="Minuten" required type="number" min="1" max="999" value="10"> Minuten
       <button aria-label="Timer starten">▶ Start</button>
     </form>
     <div class="uhr-wahl" role="group" aria-label="Schnellwahl in Minuten"></div>
-    <section><div class="uhr-leer">
+    <section class="uhr-aktiv"></section>
+    <div class="uhr-leer">
       <div class="zettel uhr-tipp">
-        <svg aria-hidden="true" viewBox="0 0 90 100" fill="var(--rot)" stroke="var(--rot-dunkel)" stroke-width="3">
-          <path d="M22 76L17 91H30L35 79M68 76L73 91H60L55 79M36 21V13H54V21"/>
-          <rect x="30" y="6" width="30" height="10" rx="5" fill="var(--gold)"/>
-          <circle cx="45" cy="53" r="36"/><circle cx="45" cy="53" r="29" fill="var(--weiss)"/>
-          <circle cx="45" cy="53" r="24" pathLength="60" fill="none" stroke-dasharray=".6 4.4" stroke-width="6"/>
-          <path d="M45 37V53L56 61" fill="none" stroke="var(--gruen)" stroke-linecap="round" stroke-width="5"/>
-          <circle cx="45" cy="53" r="3" fill="var(--gold)"/>
-        </svg>
+        <img loading="lazy" src="./bilder/deko/leer-eieruhr.webp" alt="">
         <span>Ich zähle die Minuten,<br>du die Plätzchen!</span>
       </div>
       <h3>Typische Backzeiten</h3><small>Antippen startet die kürzere Zeit.</small>
       <div class="uhr-zeiten"></div>
-    </div></section>`;
+    </div>`;
   const [name, min] = el.querySelectorAll('input');
   function los(minuten: number, vorschlag: string) {
     starte(name.value.trim() || vorschlag, minuten);
@@ -139,10 +162,16 @@ function seite(el: HTMLElement) {
     wahl.append(b);
   }
   const zeiten = el.querySelector('.uhr-zeiten')!;
-  for (const [titel, von, bis] of [
-    ['Plätzchen',8,12], ['Lebkuchen',15,20], ['Stollen',50,60], ['Bratapfel',25,30],
+  for (const [titel, von, bis, id] of [
+    ['Plätzchen',8,12,'butterplaetzchen'], ['Lebkuchen',15,20,'elisenlebkuchen'],
+    ['Stollen',50,60,'christstollen'], ['Bratapfel',25,30,'bratapfel'],
   ] as const) {
     const b = knopf(titel, `${titel}: ${von} Minuten starten`, () => los(von, titel));
+    const bild = document.createElement('img');
+    bild.alt = '';
+    bild.loading = 'lazy';
+    bild.src = `./bilder/rezepte/${id}-klein.webp`;
+    b.prepend(bild);
     const dauer = document.createElement('span');
     dauer.textContent = `${von}–${bis} min ›`;
     b.append(dauer);
@@ -169,7 +198,7 @@ function chips() {
       if (!a) {
         a = document.createElement('a');
         a.href = '#/timer';
-        a.innerHTML = '<span></span><b></b>';
+        a.innerHTML = sanduhr + '<span></span><b></b>';
         a.querySelector('span')!.textContent = t.name;
         links.set(t.id, a);
         band.append(a);

@@ -99,3 +99,66 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/011-audio-pwa-timer.md
 - **Ergebnis:** Integrationsbuild mit 009 (c986a90), Icons 012 und lokal eingebundener PWA: 22 Hüllendateien, 37 Medien gelistet, große Fotos separat. Keine Installierbarkeitsfehler im regulären Chromium-Kontext, im privaten nur in-incognito. Test-Update nach Bestätigung mit einer weiterlaufenden Eieruhr und genau einem verbleibenden eigenen Cache.
 - **Belege:** npm run build; tests/pwa.mjs und tests/timer.mjs Exit 0; Foto 1024 px offline, Touch 390/820/1440, GPU _work/qa/r3-audio-pwa/.
+
+### 015 · 2026-12-14 01:07 CET · Gezeichnete Sanduhren zeigen den Füllstand der Eieruhren
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
+- **Ergebnis:** Tuschekonturen und Stechpalmen ersetzen den Ring, der Sand folgt der Restzeit. Die Leeransicht verwendet die vorhandene Illustration.
+- **Belege:** src/timer/sand.ts, index.ts, timer.css; GPU-Vorherbilder unter _work/qa/r3-audio-gestalt/vorher/
+
+### 016 · 2026-12-14 01:08 CET · Rezeptzeiten mit Zeitleiste und gespeicherter Folge starten
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
+- **Ergebnis:** Die nächste Uhr beginnt zur Endzeit der vorherigen; Pause und Verlängerung verschieben die Folge, Stopp verwirft den Rest.
+- **Belege:** src/timer/uhr.ts, index.ts, timer.css
+
+### 017 · 2026-12-14 01:09 CET · Große Lebkuchenzeiten und Backkarten mit Rezeptfotos
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
+- **Ergebnis:** Die Backzeiten bleiben unter aktiven Uhren zugänglich. Die Schnellwahl hat sieben kreisrunde 54-Pixel-Touchziele.
+- **Belege:** src/timer/index.ts, timer.css
+
+### 018 · 2026-12-14 01:09 CET · Globale Feldgestaltung für Name und Minuten übernehmen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
+- **Ergebnis:** Nur die Platzierung im Raster bleibt lokal; Farbe, Rand, Schrift und Innenabstand kommen aus basis.css.
+- **Belege:** src/timer/timer.css, src/timer/index.ts
+
+### 019 · 2026-12-14 01:09 CET · Mini-Sanduhren mit Restzeit in die Timer-Leiste setzen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
+- **Ergebnis:** Im schmalen Kopf stehen Glas und Ziffern übereinander. Die Leiste bleibt seitlich verschiebbar.
+- **Belege:** src/timer/index.ts und timer.css
+
+### 020 · 2026-12-14 01:12 CET · Serienstart, Pause und Ablauf auf drei Touchgrößen prüfen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
+- **Ergebnis:** Der Test prüft die Folge auch nach Reload und über mehrere verstrichene Schritte sowie Sanduhren, Fotokarten und Touchgrößen.
+- **Belege:** tests/timer.mjs: Folge 1/45/3/11 auf allen Geräten
+
+### 021 · 2026-12-14 01:14 CET · Dritte Sanduhr oberhalb der Ausblendung halten
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
+- **Ergebnis:** Name und Restzeit teilen sich eine Zeile. Der Test misst die Reserve vor dem unteren Seitenrand.
+- **Belege:** tests/timer.mjs: 65/65/98 px Restplatz bei 54 px Ausblendung
+
+### 022 · 2026-12-14 01:17 CET · Mit globalem Feldstil Platz vor dem Scrollhinweis sichern
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
+- **Ergebnis:** Die Lichterkette benötigt 24 px mehr Höhe. Nur bei mindestens drei Uhren rücken Titel und Formular enger zusammen.
+- **Belege:** src/timer/timer.css; GPU-Probe mit fx cc2f9ab und nur dessen oberem Leistenversatz: 59/65/74 px Reserve.
+
+### 023 · 2026-12-14 01:18 CET · Vier verblindete Bildpaare und Offline-Test
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT; Bildprüfung openai/gpt-5
+- **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md; Welche Seite wirkt mehr wie eine liebevoll gestaltete Kochbuch-Seite und warum? Bitte A oder B und einen kurzen Satz.
+- **Ergebnis:** Vier von vier für die neue Seite: B/A/A/B bei Handy leer, Handy voll, Handy Rezept, Desktop Rezept. Jeweils die per Bildhash gesetzte Position ab-3.png vor der Auswertung des Schlüssels beurteilt.
+- **Belege:** GPU _work/qa/r3-audio-gestalt/final; tests/timer.mjs und tests/pwa.mjs Exit 0; Touch 390/820/1440, Rezeptfoto 1024 px offline.

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { launch, preview } from './tools/browser.mjs';
-const dir = '../_work/qa/r3-audio-pwa';
+const dir = '../_work/qa/r3-audio-gestalt/nachher';
 await mkdir(dir, {recursive:true});
 const browser = await launch({gpu:true});
 const errors = [], result = [];
@@ -17,9 +17,12 @@ try {
     await page.waitForFunction(()=>navigator.serviceWorker.controller,null,{timeout:10000});
     await page.context().grantPermissions(['notifications','screen-wake-lock']);
     await page.evaluate(()=>document.fonts.ready);
+    await page.locator('.uhr-tipp img').evaluate(img=>img.decode());
     await page.screenshot({path:`${dir}/${width}-leer.png`});
     const wahl = page.locator('.uhr-wahl button');
     assert.deepEqual(await wahl.allTextContents(),['5','8','10','12','15','20','30']);
+    assert.ok(await wahl.evaluateAll(bs=>bs.every(b=>b.offsetWidth>=52 && b.offsetHeight>=52)));
+    assert.equal(await page.locator('.uhr-zeiten img').count(),4);
     await page.locator('.uhr-zeiten button').first().tap();
     assert.equal(await page.evaluate(()=>window.__R3__.timer.alle()[0].dauerMs),480000);
     await page.locator('.uhr-stopp').tap();
@@ -40,7 +43,14 @@ try {
     await page.locator('.uhr-karte').nth(2).waitFor();
     await page.evaluate(()=>window.__R3__.timer.sprung(180000));
     await page.waitForTimeout(800);
+    assert.equal(await page.locator('.uhr-band svg').count(),3);
+    assert.equal(await page.locator('.uhr-aktiv .sand-oben').count(),3);
     await page.screenshot({path:`${dir}/${width}.png`});
+    const platz = await page.locator('.uhr-aktiv .uhr-karte').last().evaluate(el=>{
+      const papier=el.closest('.buch-text');
+      return Math.round(papier.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom);
+    });
+    assert.ok(platz>=54, `Platz vor dem Ausblenden: ${platz}px`);
     const sound = page.locator('.ton-feld button');
     if (width === 390) await sound.tap(); else await sound.click();
     const music = page.locator('#ton-menue input').last();
@@ -81,7 +91,32 @@ try {
     const spalten = await page.locator('.uhr-schritte').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
     assert.equal(spalten,width>=700 ? 2 : 1);
     await page.screenshot({path:`${dir}/${width}-rezept.png`});
-    result.push({width,times,fertig,musik:true,leiste:true,spalten,benachrichtigt:true});
+    assert.equal(await page.locator('.uhr-legende b').innerText(),'Gesamt 81 min');
+    await page.evaluate(()=>{
+      const u=window.__R3__.timer;
+      for(const t of u.alle()) u.stopp(t.id);
+      u.sprung(-362000);
+    });
+    await page.locator('.uhr-elf button').tap();
+    await page.waitForFunction(()=>window.__R3__.timer.alle().length===1);
+    await page.reload();
+    await page.waitForFunction(()=>window.__R3__?.timer);
+    const folge = await page.evaluate(()=>{
+      const u=window.__R3__.timer;
+      const id=u.alle()[0].id;
+      u.pause(id);
+      u.sprung(900000);
+      u.plus(id,1);
+      u.weiter(id);
+      u.sprung(600000);
+      const vor=u.alle().length;
+      u.sprung(61000);
+      const jetzt=u.alle().filter(t=>!t.fertig);
+      u.sprung(3600000);
+      return [vor,jetzt[0].dauerMs/60000,u.alle().filter(t=>t.fertig).length,u.alle().at(-1).dauerMs/60000];
+    });
+    assert.deepEqual(folge,[1,45,3,11]);
+    result.push({width,times,fertig,musik:true,leiste:true,spalten,benachrichtigt:true,platz,folge});
     await page.close();
   }
   assert.deepEqual(errors,[]);

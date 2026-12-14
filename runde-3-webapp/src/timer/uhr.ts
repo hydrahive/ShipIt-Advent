@@ -2,7 +2,9 @@ import { emit, on } from '../core/events';
 import { KEYS, load, save } from '../core/store';
 import type { Timer } from '../core/types';
 
-const liste = load<Timer[]>(KEYS.timer, []);
+type Abschnitt = { name: string; minuten: number };
+type Kuechenuhr = Timer & { folge?: Abschnitt[] };
+const liste = load<Kuechenuhr[]>(KEYS.timer, []);
 let versatz = 0;
 let takt: number | undefined;
 const jetzt = () => Date.now() + versatz;
@@ -12,8 +14,17 @@ export const alle = () => liste.map(t => ({ ...t, restMs: rest(t) }));
 
 // Nur Änderungen persistieren. Auch nach einem Zeitsprung pro Ablauf genau ein Ereignis.
 function tick(aenderung = false) {
-  const fertig = liste.filter(t => laeuft(t) && !rest(t));
-  for (const t of fertig) Object.assign(t, { fertig: true, endeMs: null, restMs: 0 });
+  const fertig: Timer[] = [];
+  // Auch beim Aufwachen mehrere verstrichene Schritte ohne Zeitverlust nachholen.
+  for (const t of liste) {
+    if (t.endeMs === null || t.fertig || rest(t)) continue;
+    const ende = t.endeMs;
+    const folge = t.folge;
+    delete t.folge;
+    Object.assign(t, { fertig: true, endeMs: null, restMs: 0 });
+    fertig.push(t);
+    if (folge?.length) anlegen(folge, ende, t.rezeptId);
+  }
   if (aenderung || fertig.length) save(KEYS.timer, liste);
   if (!liste.some(laeuft)) {
     clearInterval(takt);
@@ -24,11 +35,22 @@ function tick(aenderung = false) {
 }
 
 let gefragt = false;
-export function starte(name: string, minuten: number, rezeptId?: string) {
-  const dauerMs = Math.round(minuten * 60000);
-  if (!Number.isSafeInteger(dauerMs) || dauerMs <= 0) return;
+function anlegen([schritt, ...folge]: Abschnitt[], beginn: number, rezeptId?: string) {
+  const dauerMs = Math.round(schritt.minuten * 60000);
   const id = crypto.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
-  liste.push({ id, name: name.trim() || 'Eieruhr', rezeptId, dauerMs, endeMs: jetzt() + dauerMs, restMs: dauerMs, fertig: false });
+  liste.push({ id, name: schritt.name.trim() || 'Eieruhr', rezeptId, dauerMs,
+    endeMs: beginn + dauerMs, restMs: dauerMs, fertig: false, folge });
+  return id;
+}
+export function starte(name: string, minuten: number, rezeptId?: string) {
+  return starteFolge([{name, minuten}], rezeptId);
+}
+export function starteFolge(schritte: Abschnitt[], rezeptId?: string) {
+  if (!schritte.length || schritte.some(s => {
+    const ms = Math.round(s.minuten * 60000);
+    return !Number.isSafeInteger(ms) || ms <= 0;
+  })) return;
+  const id = anlegen(schritte, jetzt(), rezeptId);
   tick(true);
   if (!gefragt && 'Notification' in window && Notification.permission === 'default') {
     gefragt = true;
