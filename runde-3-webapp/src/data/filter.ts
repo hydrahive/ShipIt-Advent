@@ -3,6 +3,7 @@ import { info } from './ableitung.ts';
 import { REZEPTE } from './rezepte/index.ts';
 import { ZUTATEN } from './zutaten/index.ts';
 
+export const ALKOHOL_NAME = 'Alkohol';
 export const ALLERGEN_NAMEN: Record<Allergen,string> = {
   gluten:'🌾 Gluten', krebstiere:'🦐 Krebstiere', ei:'🥚 Ei', fisch:'🐟 Fisch', erdnuss:'🥜 Erdnuss',
   soja:'🫘 Soja', milch:'🥛 Milch', nuesse:'🌰 Schalenfrüchte/Nüsse', sellerie:'[Se] Sellerie',
@@ -71,6 +72,7 @@ function konflikt(a:Pick<Zutat,'allergene'|'unvertraeglich'|'tierisch'>, f:Filte
 export function passt(r:Rezept, f:Filter): boolean {
   if (f.kategorie && f.kategorie !== r.kategorie) return false;
   const a = info(r);
+  if (f.ohneAlkohol && (a.alkohol || a.unbekannteZutaten.length)) return false;
   if (a.unbekannteZutaten.length && (f.ohne.length || f.vegan || f.vegetarisch || f.diabetes)) return false;
   return (!f.vegan || a.vegan) && (!f.vegetarisch || a.vegetarisch) && (!f.diabetes || a.diabetesGeeignet) &&
     ![...a.allergene,...a.unvertraeglich].some(x => f.ohne.includes(x)) && rang(r,begriffe(f.text)) > 0;

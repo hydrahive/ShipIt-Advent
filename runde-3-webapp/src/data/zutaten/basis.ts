@@ -112,4 +112,4 @@ d('wasser','Wasser',0,0,0,{gramm:{el:15,tl:5}});
 d('apfelsaft','Apfeldirektsaft, vegan',11,10,46,{unvertraeglich:['fruktose','sorbit']});
 d('orangensaft','Orangendirektsaft, vegan',10,9,45,{unvertraeglich:fruktose});
 d('tee','Hagebuttentee, aufgebrüht',0,0,1);
-d('wein','Rotwein, vegan',3,1,85,{allergene:['sulfite'],unvertraeglich:histamin});
+d('wein','Rotwein, vegan',3,1,85,{alkohol:true,allergene:['sulfite'],unvertraeglich:histamin});

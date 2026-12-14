@@ -155,3 +155,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
 - **Ergebnis:** Drei Zutatenpakete und fünf Sparten können unabhängig wachsen. Die ID-Reihenfolge folgt der Rezeptliste.
 - **Belege:** src/data
+
+### 023 · 2026-12-14 01:44 CET · Herkunft und Alkohol verpflichtend machen und Alkohol ableiten
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
+- **Ergebnis:** Wein ist gekennzeichnet. Ohne-Alkohol-Filter schließt auch unvollständige Zutatenlisten aus.
+- **Belege:** src/core/types.ts src/data

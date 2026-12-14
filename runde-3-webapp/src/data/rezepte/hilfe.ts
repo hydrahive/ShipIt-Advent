@@ -11,7 +11,7 @@ export function ofen(grad:number, minuten:number, text:string): Schritt {
     ofen:{grad, modus:'ober-unter'}};
 }
 export function kategorie(kategorie:Kategorie) {
-  return (id:string, herkunft:NonNullable<Rezept['herkunft']>, titel:string, untertitel:string, stueck:number, schwierigkeit:Rezept['schwierigkeit'],
+  return (id:string, herkunft:Rezept['herkunft'], titel:string, untertitel:string, stueck:number, schwierigkeit:Rezept['schwierigkeit'],
     bleche:number, zutaten:RezeptZutat[], schritte:Schritt[], tags:string, geschichte:string, elfentipp:string): Rezept => {
     const kuchen = kategorie === 'kuchen-stollen';
     const kekse = kategorie === 'plaetzchen';
