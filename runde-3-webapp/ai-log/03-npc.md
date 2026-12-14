@@ -148,3 +148,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/014-npc-doku-werkzeuge.md
 - **Ergebnis:** R3 behält den redaktionellen Abschnitt und zeigt pro Datei die aktuelle Prüfsumme. Vergleichsläufe für R1 und R2 sind bytegleich.
 - **Belege:** scripts/credits.py runde-3-webapp/CREDITS.md
+
+### 022 · 2026-12-14 01:44 CET · Datenpakete trennen und 27 Rezepten ihre Herkunft zuordnen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
+- **Ergebnis:** Drei Zutatenpakete und fünf Sparten können unabhängig wachsen. Die ID-Reihenfolge folgt der Rezeptliste.
+- **Belege:** src/data

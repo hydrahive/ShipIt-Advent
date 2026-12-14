@@ -11,13 +11,13 @@ export function ofen(grad:number, minuten:number, text:string): Schritt {
     ofen:{grad, modus:'ober-unter'}};
 }
 export function kategorie(kategorie:Kategorie) {
-  return (id:string, titel:string, untertitel:string, stueck:number, schwierigkeit:Rezept['schwierigkeit'],
+  return (id:string, herkunft:NonNullable<Rezept['herkunft']>, titel:string, untertitel:string, stueck:number, schwierigkeit:Rezept['schwierigkeit'],
     bleche:number, zutaten:RezeptZutat[], schritte:Schritt[], tags:string, geschichte:string, elfentipp:string): Rezept => {
     const kuchen = kategorie === 'kuchen-stollen';
     const kekse = kategorie === 'plaetzchen';
     const schlagworte = tags.split(', ');
     if (kekse) schlagworte.push('Plätzchen','Weihnachtsgebäck','Kekse');
-    return {id,titel,untertitel,kategorie,stueck,schwierigkeit,bleche,zutaten,
+    return {id,herkunft,titel,untertitel,kategorie,stueck,schwierigkeit,bleche,zutaten,
       schritte:schritte.map(s => s.ofen ? {...s, ofen:{...s.ofen}} : {...s}), schlagworte,geschichte,elfentipp,
       ergibt:{menge:kuchen ? 1 : stueck, einheit:kuchen ? 'kuchen' : kekse ? 'stueck' : 'portionen'}};
   };

@@ -1,5 +1,5 @@
 import type { Einheit, Rezept, RezeptInfo, RezeptZutat } from '../core/types.ts';
-import { ZUTATEN } from './zutaten.ts';
+import { ZUTATEN } from './zutaten/index.ts';
 
 // KE fehlt noch im Kernvertrag. Lokal ergänzen, ohne den gemeinsamen Typ zu ändern.
 type Info = RezeptInfo & { jeStueck: RezeptInfo['jeStueck'] & { ke: number } };

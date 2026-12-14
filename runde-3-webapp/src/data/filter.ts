@@ -1,7 +1,7 @@
 import type { Allergen, Filter, Rezept, Unvertraeglichkeit, Zutat } from '../core/types.ts';
 import { info } from './ableitung.ts';
 import { REZEPTE } from './rezepte/index.ts';
-import { ZUTATEN } from './zutaten.ts';
+import { ZUTATEN } from './zutaten/index.ts';
 
 export const ALLERGEN_NAMEN: Record<Allergen,string> = {
   gluten:'🌾 Gluten', krebstiere:'🦐 Krebstiere', ei:'🥚 Ei', fisch:'🐟 Fisch', erdnuss:'🥜 Erdnuss',
