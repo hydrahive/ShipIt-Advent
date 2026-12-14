@@ -8,3 +8,5 @@ n('belegkirschen','Kandierte Kirschen, geschwefelt',75,70,305,{zusatz:65,allerge
   tausch:[{gegen:'orangenabrieb',loest:['sulfite'],hinweis:'Für den Duft etwas frischen Abrieb nehmen und die kandierte Dekoration weglassen.'}]});
 // Mohn kann Allergien auslösen, gehört aber nicht zu den 14 LMIV-Hauptallergenen.
 n('backmohn','Blaumohn, gemahlen, ungesüßt',5,3,525);
+fach(ZUTATEN,'obst-gemuese')('erdbeeren','Erdbeeren, frisch',6,5,32,{unvertraeglich:['fruktose','histamin']});
+fach(ZUTATEN,'getraenke')('kaffee-schwarz','Kaffee, aufgebrüht, ungesüßt',0,0,2);

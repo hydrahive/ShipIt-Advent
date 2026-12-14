@@ -36,3 +36,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
 - **Ergebnis:** Flecht- und Wickelschritte erläutern und Kozunak als Ostertradition einordnen.
 - **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
+
+### 006 · 2026-12-14 02:47 CET · Fruitcake, Pan de Pascua und japanische Erdbeertorte
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
+- **Ergebnis:** Kaﬀee und Erdbeeren ergänzen die Zutaten für die Festkuchen aus Amerika und Japan.
+- **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
