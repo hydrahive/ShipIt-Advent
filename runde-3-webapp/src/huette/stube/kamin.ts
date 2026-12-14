@@ -26,7 +26,8 @@ export function kamin(root:T.Group,m:Stoff) {
   fuge.add(box(.77,.71,.06),0x271c19,0,.4,-.131);
   fuge.add(box(1.13,.79,.66),0x6a4834,0,-.585,.19);
   fuge.finish(root).receiveShadow=true;
-  stein.finish(root,m.stein).receiveShadow=true;
+  const bruchstein=stein.finish(root,m.stein);
+  bruchstein.castShadow=bruchstein.receiveShadow=true;
   holz.finish(root,m.holz);
   brennholz(root);
   // Kleine Tannengirlande am Kaminsims mit Hagebutten und Kerzen.

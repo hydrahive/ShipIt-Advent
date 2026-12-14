@@ -9,11 +9,21 @@ export function masonry(stone: Cutouts, timber: Cutouts, x: number, z: number) {
     const points=[[-.42,-.50],[.35,-.50],[.49,-.28],[.48,.29],[.29,.49],[-.34,.49],[-.49,.28],[-.49,-.27]];
     points.forEach(([a,b],i)=>{const xx=w*(a+(rng()-.5)*.10), yy=h*(b+(rng()-.5)*.13);if(i)outline.lineTo(xx,yy);else outline.moveTo(xx,yy);});
     outline.closePath();
-    const g=new T.ExtrudeGeometry(outline,{depth:d,bevelEnabled:true,bevelSize:.006,bevelThickness:.008,bevelSegments:1,steps:1});
+    const g=new T.ExtrudeGeometry(outline,{depth:d,bevelEnabled:true,bevelSize:Math.min(.009,h*.09),bevelThickness:Math.min(.011,h*.12),bevelSegments:4,steps:1});
     g.rotateZ((rng()-.5)*.22);
     const uv=g.attributes.uv, pos=g.attributes.position, u0=rng(),v0=rng();
-    for(let i=0;i<uv.count;i++) uv.setXY(i,u0+(pos.getX(i)+.38*pos.getZ(i))*2.2,v0+pos.getY(i)*2.1);
-    const color=new T.Color().setRGB(.72+rng()*.24,.67+rng()*.21,.61+rng()*.19).multiplyScalar(1-soot*.78);
+    // Orthogonale UV-Basis je Dreieck: auch die Laibung behält den Maßstab.
+    const n=g.attributes.normal;
+    for(let i=0;i<uv.count;i++) {
+      const nx=Math.abs(n.getX(i)),ny=Math.abs(n.getY(i)),nz=Math.abs(n.getZ(i));
+      const u=nx>ny && nx>nz ? pos.getZ(i) : pos.getX(i);
+      const v=ny>nx && ny>nz ? pos.getZ(i) : pos.getY(i);
+      uv.setXY(i,u0+u*.88,v0+v*.88);
+    }
+    const rand=Math.max(0,1-Math.abs(px-x)/.57);
+    const russ=soot+.36*rand*Math.exp(-Math.abs(y-.68)*5);
+    const color=new T.Color().setRGB(.72+rng()*.24,.67+rng()*.21,.61+rng()*.19)
+      .multiplyScalar(Math.max(.085,1-russ*.88));
     stone.add(g,color.getHex(),px,y,pz);
   };
   const row=(a:number,b:number,y:number,h:number,depth:number,soot=0)=>{

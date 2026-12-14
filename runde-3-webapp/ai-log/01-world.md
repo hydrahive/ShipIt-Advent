@@ -463,3 +463,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/030-world-huette-3d.md
 - **Ergebnis:** 030b/2: Unregelmäßige Silhouetten und längs aufreißende Rinde, getrennte UV-Bereiche für die Schnittflächen.
 - **Belege:** src/huette/stube/scheite.ts
+
+### 067 · 2026-12-14 03:18 CET · Bruchstein facettieren und Ruß am Feuerbogen vertiefen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** 030b/3: Vier Fasensegmente, flächenbezogene UVs, Relief und ein Rußverlauf an der heißen Öffnung.
+- **Belege:** src/huette/stube/mauer.ts

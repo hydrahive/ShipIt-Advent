@@ -27,7 +27,8 @@ export function materialien(neu:()=>void) {
   }
   const holz=new T.MeshStandardMaterial({map:map('walnut-albedo'),normalMap:map('eiche-normal',true),
     normalScale:new T.Vector2(.29,.29),vertexColors:true,roughness:.78});
-  const stein=new T.MeshStandardMaterial({map:map('stein-albedo'),vertexColors:true,roughness:.94});
+  const stein=new T.MeshStandardMaterial({map:map('stein-albedo'),bumpScale:.0018,vertexColors:true,roughness:.94});
+  stein.bumpMap=stein.map;
   const nacht=new T.MeshBasicMaterial({map:map('window-winter'),color:0x9abbee,toneMapped:false});
   return {holz,stein,nacht};
 }
