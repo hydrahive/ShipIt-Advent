@@ -65,3 +65,14 @@
 .rz-sterne {font-size:1.4rem; color:var(--rot-dunkel); letter-spacing:.12em; text-shadow:1px 1px var(--gold)}
 /* Reserve für die perspektivische Verkürzung am hinteren Buchrand. */
 .buch .rz-zubereitung .rz-start {font-size:15px}
+/* Der Ablauf bleibt ein echter Knopf, sieht aber wie ein Tintenstempel aus. */
+.rz .rz-ablauf {text-align:center; margin:5px 0}
+.rz .rz-ablauf .ab-start {
+  width:auto; min-height:44px; padding:3px 20px; rotate:-1.6deg;
+  background:color-mix(in srgb,var(--papier) 70%,transparent); color:var(--rot-dunkel);
+  border:3px double currentColor; border-radius:6px 3px 8px 4px; box-shadow:none;
+  outline:1px dashed currentColor; outline-offset:-6px; font:700 1.38rem/1.1 var(--hand);
+}
+.rz .rz-ablauf .ab-start:hover {color:var(--gruen-dunkel); background:var(--papier)}
+.rz .ab-lauf {background:var(--papier); border:3px double var(--ocker); box-shadow:1px 2px 3px var(--buch-schatten)}
+.rz .ab-info {font-size:1.08rem}
