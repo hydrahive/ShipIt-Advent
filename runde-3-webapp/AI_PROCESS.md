@@ -38,17 +38,17 @@
 **Zahlen** (erzeugt mit `scripts/r3-zahlen.sh` über `scripts/r3-doku.sh`):
 
 <!-- r3-zahlen:start -->
-### Runde 3 aus den Quellen · `2d5c2a7`
+### Runde 3 aus den Quellen · `6e11693`
 
 Git: `r3-m0..HEAD` auf dem Pfad `runde-3-webapp/`, ohne Tag-Commit. Dateien: aktueller Worktree.
 
 | Kennzahl | Wert |
 |---|---:|
-| Commits | 393 |
-| Mit Agent- und Modell-Trailer | 393/393 (100.0%) |
+| Commits | 395 |
+| Mit Agent- und Modell-Trailer | 395/395 (100.0%) |
 | Agenten (Namen vor /) | 8 |
 | Nummerierte Briefings | 39 |
-| Log-Einträge (00-lead.md) | 34 |
+| Log-Einträge (00-lead.md) | 35 |
 | Log-Einträge (01-world.md) | 91 |
 | Log-Einträge (02-gameplay.md) | 14 |
 | Log-Einträge (03-npc.md) | 46 |
@@ -64,5 +64,5 @@ Git: `r3-m0..HEAD` auf dem Pfad `runde-3-webapp/`, ohne Tag-Commit. Dateien: akt
 | TypeScript-Zeilen in src/ | 7078 |
 | Rezepte | 118 |
 | Zutaten | 190 |
-Stand: `2d5c2a7`, 14.12.2026 06:33 CET.
+Stand: `6e11693`, 14.12.2026 07:02 CET.
 <!-- r3-zahlen:end -->
