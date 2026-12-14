@@ -8,3 +8,4 @@ fach(ZUTATEN,'getraenke')('hibiskus','Hibiskuskelche, getrocknet, für Tee',0,0,
 fach(ZUTATEN,'obst-gemuese')('guave','Guave, frisch',9,9,68,{unvertraeglich:['fruktose']});
 // Kokos zählt nicht zu den Schalenfrüchten nach LMIV.
 fach(ZUTATEN,'vorrat')('kokosmilch','Kokosmilch, ungesüßt, nur Kokos und Wasser',3,2,185);
+fach(ZUTATEN,'getraenke')('schwarztee','Schwarzer Assam-Tee, lose',0,0,0,{unvertraeglich:['histamin']}); // Blätter abseihen.
