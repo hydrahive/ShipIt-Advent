@@ -106,3 +106,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Kochbuch und Rezeptseiten (en
 - **Prompt/Auftrag:** prompts/039-engine-handy-pult.md
 - **Ergebnis:** main auf GPU nach 5,8 s: Handy Buchunterkante 733,8 px, Bänder bis 795,3, --pult-unten 810,0. Pult.ts setzt unten=max(Buchunterkante+34, Bänderunterkante+9), das Pult folgt also dem Buch. Desktop 824,4 zu 890,0, Tablet 1049,8 zu 1126,4.
 - **Belege:** _work/qa/r3-engine-pult/main.log
+
+### 016 · 2026-12-14 06:57 CET · Buch auf der Pultleiste – Teilstand
+- **Agent/Rolle:** schneekugel-engine / Kochbuch
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/039-engine-handy-pult.md
+- **Ergebnis:** Handy-Einzelprüfung Zwischenstand v2: JA. A/B main vs. nachher nicht ausgeführt (Zeitlimit, OpenRouter 402 bei Modellangabe). buch und rezept --gpu grün; deko vor der letzten CSS-Änderung grün.
+- **Belege:** _work/qa/r3-engine-pult/{main,v1,v2}, buch.log, rezept.log
