@@ -197,3 +197,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
 - **Ergebnis:** Neue Aufnahmen nach gemeinfreien Vorlagen mit Streichern, 112 kbit/s und nach MP3-Kodierung jeweils −18,0 LUFS.
 - **Belege:** ai-log/assets.jsonl, public/audio/klassik-1 bis 4, FFmpeg ebur128 und showspectrumpic
+
+### 029 · 2026-12-14 02:03 CET · Klassik mischen und mit drei Sekunden Überblendung spielen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
+- **Ergebnis:** Die ältere Spieluhrschleife weicht vier Streicherstücken. Zwei Spieler wechseln ohne direkte Wiederholung; Titel und Jahr stehen im Tonmenü.
+- **Belege:** src/audio/klassik.ts, index.ts, ton.css; tests/timer.mjs prüft Überlappung und Einzelstart in der Zubereitung.

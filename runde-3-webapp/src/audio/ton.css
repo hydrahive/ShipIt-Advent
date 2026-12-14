@@ -7,3 +7,4 @@
 @media (max-width:1049px), (max-height:719px) {
   .ton-feld { order:10 }
 }
+#ton-menue small:not(:empty) { display:block; width:min(13rem,56vw); font-size:.9rem; line-height:1.35; padding:.45rem 0; border-top:1px dashed var(--gruen); color:var(--gruen-dunkel) }

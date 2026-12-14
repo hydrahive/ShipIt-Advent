@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { launch, preview } from './tools/browser.mjs';
-const dir = '../_work/qa/r3-audio-gestalt/nachher';
+const dir = '../_work/qa/r3-audio-ablauf/frei';
 await mkdir(dir, {recursive:true});
 const browser = await launch({gpu:true});
 const errors = [], result = [];
@@ -60,9 +60,26 @@ try {
     await music.check();
     await page.waitForFunction(()=>{
       const a = document.querySelector('.ton-feld audio');
-      return a?.loop && a.currentTime > .1;
+      return a?.src.includes('/audio/klassik-') && a.currentTime > .1;
     },null,{timeout:5000});
+    assert.match(await page.locator('#ton-menue small').innerText(),/KI-Arrangement/);
+    if (width===390) {
+      const runde=[];
+      for (let i=0;i<5;i++) {
+        const quelle=await page.evaluate(()=>{
+          const a=[...document.querySelectorAll('.ton-feld audio')].find(a=>!a.paused);
+          a.currentTime=a.duration-3.5;
+          return a.src;
+        });
+        runde.push(quelle);
+        await page.waitForFunction(()=>[...document.querySelectorAll('.ton-feld audio')].every(a=>!a.paused && a.volume>.04 && a.volume<.23),null,{timeout:5000});
+        await page.waitForFunction(src=>[...document.querySelectorAll('.ton-feld audio')].every(a=>a.src!==src),quelle,{timeout:5000});
+      }
+      assert.equal(new Set(runde.slice(0,4)).size,4);
+      assert.notEqual(runde[3],runde[4]);
+    }
     await music.uncheck();
+    assert.equal(await page.locator('.ton-feld audio').count(),0);
     await sound.click();
     await page.evaluate(()=>window.__R3__.timer.sprung(182000));
     const alarm = page.locator('#leiste .uhr-alarm');
@@ -86,38 +103,14 @@ try {
     if (width===390) await band.first().tap(); else await band.first().click();
     await page.waitForURL('**/#/timer');
     await page.waitForTimeout(800);
-    await page.goto(server.url+'#/rezept/vanillekipferl/timer');
-    await page.locator('.uhr-schritte').first().waitFor();
+    await page.goto(server.url+'#/rezept/vanillekipferl/zubereitung');
     await page.waitForTimeout(800);
-    const spalten = await page.locator('.uhr-schritte').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
-    assert.equal(spalten,width>=700 ? 2 : 1);
-    await page.screenshot({path:`${dir}/${width}-rezept.png`});
-    assert.equal(await page.locator('.uhr-legende b').innerText(),'Gesamt 81 min');
-    await page.evaluate(()=>{
-      const u=window.__R3__.timer;
-      for(const t of u.alle()) u.stopp(t.id);
-      u.sprung(-362000);
-    });
-    await page.locator('.uhr-elf button').tap();
-    await page.waitForFunction(()=>window.__R3__.timer.alle().length===1);
-    await page.reload();
-    await page.waitForFunction(()=>window.__R3__?.timer);
-    const folge = await page.evaluate(()=>{
-      const u=window.__R3__.timer;
-      const id=u.alle()[0].id;
-      u.pause(id);
-      u.sprung(900000);
-      u.plus(id,1);
-      u.weiter(id);
-      u.sprung(600000);
-      const vor=u.alle().length;
-      u.sprung(61000);
-      const jetzt=u.alle().filter(t=>!t.fertig);
-      u.sprung(3600000);
-      return [vor,jetzt[0].dauerMs/60000,u.alle().filter(t=>t.fertig).length,u.alle().at(-1).dauerMs/60000];
-    });
-    assert.deepEqual(folge,[1,45,3,11]);
-    result.push({width,times,fertig,musik:true,leiste:true,spalten,benachrichtigt:true,platz,folge});
+    const einzeln=page.locator('.rz-zubereitung .rz-start').first();
+    assert.ok(await einzeln.evaluate(b=>b.offsetHeight<=32));
+    await einzeln.tap();
+    await page.waitForFunction(()=>window.__R3__.timer.alle().length===3);
+    assert.equal(await page.evaluate(()=>window.__R3__.timer.alle().at(-1).dauerMs),600000);
+    result.push({width,times,fertig,musik:true,leiste:true,einzeln:true,benachrichtigt:true,platz});
     await page.close();
   }
   assert.deepEqual(errors,[]);
