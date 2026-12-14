@@ -155,3 +155,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Stil, Deko und Elf (fx, 003/0
 - **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
 - **Ergebnis:** Tiefensprites und Höhenprofile simulieren Ablagerung, Windabtrag und ankerabhängiges Tauen; reduzierte Partikelzahl für Handy.
 - **Belege:** src/deko/schnee.ts; Anker-API oder cover-Umrechnung der lokalen JSON-Datei.
+
+### 023 · 2026-12-14 02:08 CET · asset(r3): Sechs Ebenen aus den registrierten Elfen freistellen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
+- **Ergebnis:** Die Originalfigur bleibt durch transparente Polygonzuschnitte in gemeinsamer Bildgröße erhalten.
+- **Belege:** scripts/ailog.sh asset ×6, scripts/credits.py; Originale elf-winkt und elf-backt.

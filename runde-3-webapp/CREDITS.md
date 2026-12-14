@@ -2,6 +2,12 @@
 
 Automatisch erzeugt aus `ai-log/assets.jsonl` (`scripts/credits.py`). Jede Datei ist mit Prüfsumme belegt.
 
+## 019b; Referenz hoch/szene.webp
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/bilder/huette/quer/szene.webp` | generate_image / google/gemini-3-pro-image-preview | KI-generiert | 019b; Referenz hoch/szene.webp (2145f41), 1376×768 auf 2560×1440, Tischanteil stufenlos angepasst, WebP Q81 | `b33521d39be3` |
+
 ## KI, Freistellung und PNG mit Pillow
 
 | Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
@@ -21,6 +27,12 @@ Automatisch erzeugt aus `ai-log/assets.jsonl` (`scripts/credits.py`). Jede Datei
 | `public/bilder/deko/kapitel-plaetzchen.webp` | generate_image / google/gemini-3-pro-image-preview | KI-generiert | KI, Referenz elf-backt.webp, freigestellt mit Pillow | `ede45bfdd1f4` |
 | `public/bilder/deko/leer-eieruhr.webp` | generate_image / google/gemini-3-pro-image-preview | KI-generiert | KI, Referenz elf-backt.webp, freigestellt mit Pillow | `164ca57e60cf` |
 | `public/bilder/deko/leer-korb.webp` | generate_image / google/gemini-3-pro-image-preview | KI-generiert | KI, Referenz elf-backt.webp, freigestellt mit Pillow | `5e4e179e37ee` |
+
+## KI, Referenz quer/szene.webp, 704×1520 auf 1080×2340 skaliert, Tischanteil angepasst, WebP Q80
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/bilder/huette/hoch/szene.webp` | generate_image / google/gemini-3-pro-image-preview | KI-generiert | KI, Referenz quer/szene.webp, 704×1520 auf 1080×2340 skaliert, Tischanteil angepasst, WebP Q80 | `4446ec336ef5` |
 
 ## KI, Referenz vanillekipferl.webp
 
@@ -138,6 +150,22 @@ Automatisch erzeugt aus `ai-log/assets.jsonl` (`scripts/credits.py`). Jede Datei
 | `public/bilder/deko/helfer-ofen.webp` | generate_image / google/gemini-3-pro-image-preview | KI-Eigenerzeugnis | _work/assets/r3-egg/s.png → Pillow Zuschnitt/WebP | `6234e21bde9a` |
 | `public/bilder/deko/helfer-rentier.webp` | generate_image / google/gemini-3-pro-image-preview | KI-Eigenerzeugnis | _work/assets/r3-egg/s.png → Pillow Zuschnitt/WebP | `70ef26f4be1a` |
 | `public/bilder/deko/helfer-schlitten.webp` | generate_image / google/gemini-3-pro-image-preview | KI-Eigenerzeugnis | _work/assets/r3-egg/s.png → Pillow Zuschnitt/WebP | `7f38bf0788dc` |
+
+## public/bilder/figuren/elf-backt.webp
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/bilder/figuren/elf-teil-rolle.webp` | Pillow / Zuschnitt aus google/gemini-3-pro-image-preview | KI-generiert, eigener Zuschnitt | public/bilder/figuren/elf-backt.webp | `b472bc65879e` |
+
+## public/bilder/figuren/elf-winkt.webp
+
+| Datei | Werkzeug / Modell | Lizenz | Herkunft | sha256 (Anfang) |
+|---|---|---|---|---|
+| `public/bilder/figuren/elf-teil-arm.webp` | Pillow / Zuschnitt aus google/gemini-3-pro-image-preview | KI-generiert, eigener Zuschnitt | public/bilder/figuren/elf-winkt.webp | `ae07924e265e` |
+| `public/bilder/figuren/elf-teil-hand.webp` | Pillow / Zuschnitt aus google/gemini-3-pro-image-preview | KI-generiert, eigener Zuschnitt | public/bilder/figuren/elf-winkt.webp | `ecccc399f0e6` |
+| `public/bilder/figuren/elf-teil-hut.webp` | Pillow / Zuschnitt aus google/gemini-3-pro-image-preview | KI-generiert, eigener Zuschnitt | public/bilder/figuren/elf-winkt.webp | `6e176a497569` |
+| `public/bilder/figuren/elf-teil-kopf.webp` | Pillow / Zuschnitt aus google/gemini-3-pro-image-preview | KI-generiert, eigener Zuschnitt | public/bilder/figuren/elf-winkt.webp | `910c5c0cde7b` |
+| `public/bilder/figuren/elf-teil-rumpf.webp` | Pillow / Zuschnitt aus google/gemini-3-pro-image-preview | KI-generiert, eigener Zuschnitt | public/bilder/figuren/elf-winkt.webp | `bae3dfc1c946` |
 
 <!-- R3: redaktionelle Nachweise -->
 ## Schriften
