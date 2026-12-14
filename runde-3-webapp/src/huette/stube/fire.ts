@@ -64,29 +64,22 @@ export function fireVisual(root:T.Group) {
   const flames=new T.Group();flames.name='cabin-flame';flames.position.set(firePose.x,.162,firePose.z+.289);root.add(flames);
   const card=new T.PlaneGeometry(.61,.53).translate(0,.265,0);
   part(flames,card,fire).renderOrder=1;
-  const bett=new T.ShaderMaterial({uniforms:{clock,intensity},
-    vertexShader:`varying vec2 v; void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader:`varying vec2 v; uniform float clock,intensity;
-      float hash(vec2 p){return fract(sin(dot(p,vec2(41.8,77.4)))*8391.57);}
-      void main(){
-        vec2 g=v*vec2(32.,17.);
-        g+=vec2(sin(g.y*1.6)+.4*sin(g.x),sin(g.x*1.43));
-        vec2 i=floor(g),u=smoothstep(vec2(0.),vec2(1.),fract(g));
-        float facette=mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);
-        float hitze=facette*(.68+.26*sin(clock*3.+facette*13.))*intensity;
-        gl_FragColor=vec4(.15+hitze*3.1,.022+hitze*hitze*.67,.003+.022*hitze,1.);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }`});
-  part(root,new T.PlaneGeometry(.63,.39).rotateX(-Math.PI/2),bett,0,.142,.228);
-  const coals=new Cutouts(),rng=seed(7489);
-  for(let i=0;i<34;i++) {
-    const r=.005+rng()*.016;
-    coals.add(ball(r).scale(.7,.35,1.9).rotateY(rng()*6),[0xa32208,0xeb4c0d,0xff9b32][i%3],
-      firePose.x+(rng()-.5)*.50,.124+rng()*.033,firePose.z+.294+rng()*.115);
-  }
-  const char=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,emissive:0xff5414,emissiveIntensity:1});
-  const coal=coals.finish(root,char);coal.name='cabin-coal-cracks';
+  // Schwarze Asche zwischen vereinzelten, glimmenden Bruchstücken. Zwei
+  // gegensinnig pulsierende Gruppen, jede mit eigenen Kerntemperaturen.
+  const rng=seed(7489);
+  const kohlen=[0,1].map(gruppe=>{
+    const stuecke=new Cutouts();
+    for(let i=0;i<13;i++) {
+      const r=.006+.022*rng()**1.4;
+      const g=ball(r).scale(.62+.52*rng(),.34+.31*rng(),1.1+.92*rng());
+      g.rotateY(rng()*Math.PI).rotateZ((rng()-.5)*.49);
+      stuecke.add(g,[0x872404,0xff7214,0xc73106,0xffae36][Math.floor(rng()*4)],
+        (rng()-.5)*.54,.145+.012*rng(),.21+rng()*.225);
+    }
+    const material=new T.MeshBasicMaterial({vertexColors:true});
+    stuecke.finish(root,material).name=`glut-${gruppe}`;
+    return material;
+  });
   const ash = new T.MeshBasicMaterial({color:0x9b8978,side:T.DoubleSide,transparent:true,opacity:0,depthWrite:false,forceSinglePass:true});
   const smoke = part(root,new T.PlaneGeometry(.31,.43),ash,firePose.x,.55,firePose.z+.263);
   const smokeClock={value:0};
@@ -97,10 +90,11 @@ export function fireVisual(root:T.Group) {
       float plume = smokeUv.x-.5-.21*sin(smokeUv.y*7.5-smokeAge*2.7);
       diffuseColor.a *= (.62+.31*sin(smokeUv.y*16.-smokeAge*4.))*exp(-plume*plume*19.)*smoothstep(.0,.18,smokeUv.y)*(1.-smoothstep(.45,1.,smokeUv.y));`);
   };
-  return (f:number,t:number,sinceOff:number)=>{
+  return (f:number,t:number)=>{
     clock.value=t;intensity.value=f;flames.visible=f>.017;
     flames.scale.y=.94+.09*Math.sin(t*5.7);
-    char.emissiveIntensity=.69*f + (sinceOff<9 ? .34*Math.exp(-sinceOff*.8):0);
+    kohlen[0].color.setScalar(f*(1.31+.52*Math.sin(2.4*t)));
+    kohlen[1].color.setScalar(f*(1.12+.6*Math.cos(1.81*t+.7)));
     smoke.visible=true;
     ash.opacity=.43+.065*Math.sin(t*2); smokeClock.value=t;
   };

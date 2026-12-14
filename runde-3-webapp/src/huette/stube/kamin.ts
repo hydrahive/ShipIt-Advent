@@ -67,7 +67,7 @@ export function kamin(root:T.Group,m:Stoff) {
   }),0,.41,.49);
   return (t:number,f:number,klein:boolean)=>{
     (glanz.material as T.ShaderMaterial).uniforms.zeit.value=t;
-    flamme(.89+.11*f,t,10); glanz.scale.setScalar(.91+.14*f);
+    flamme(.89+.11*f,t); glanz.scale.setScalar(.91+.14*f);
     funken(t,klein,(i,zeit)=>{
       const u=(i*.618+zeit*(.43+.08*(i%4)))%1;
       return [.13*Math.sin(i*17)+.025*Math.sin(zeit*3+i),.17+.42*u,.23+.055*Math.cos(i)];

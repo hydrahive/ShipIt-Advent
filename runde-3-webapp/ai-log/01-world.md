@@ -668,3 +668,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/036b-world-feuer-desktop.md
 - **Ergebnis:** Drei versetzte Rauschoktaven modulieren Breite und Höhe. Begrenztes HDR-Bloom und statisches Dithering halten die Farbverläufe ruhig.
 - **Belege:** src/huette/stube/fire.ts
+
+### 093 · 2026-12-14 05:07 CET · Glutraster durch einzelne pulsierende Kohlestücke ersetzen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036b-world-feuer-desktop.md
+- **Ergebnis:** 26 unregelmäßige Bruchstücke mit verschiedenen Temperaturen und zwei langsamen Rhythmen sitzen im Aschebett.
+- **Belege:** src/huette/stube/fire.ts
