@@ -134,3 +134,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
 - **Ergebnis:** Im schmalen Kopf stehen Glas und Ziffern übereinander. Die Leiste bleibt seitlich verschiebbar.
 - **Belege:** src/timer/index.ts und timer.css
+
+### 020 · 2026-12-14 01:12 CET · Serienstart, Pause und Ablauf auf drei Touchgrößen prüfen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
+- **Ergebnis:** Der Test prüft die Folge auch nach Reload und über mehrere verstrichene Schritte sowie Sanduhren, Fotokarten und Touchgrößen.
+- **Belege:** tests/timer.mjs: Folge 1/45/3/11 auf allen Geräten
