@@ -1,6 +1,6 @@
 # Status Runde 3 „Web App · Kochen & Backen“
 
-**🟡 Feinschliff bis Freeze Mi 12:00** (M0 ✅ `r3-m0` 14.12. 00:15 · M1 ✅ `r3-m1` 14.12. 01:25 · M2 ✅ `r3-m2` 14.12. 07:05) · Aufgabe eingegangen am 13.12.2026, 23:46 CET · Abgabe bis Mi 16.12.2026, 23:59 · [Auftrag wörtlich](AUFTRAG.md)
+**🔵 Gestaltung eingefroren (14.12. 09:35, OpenRouter-Guthaben leer, N68) · Abgabe-Vorbereitung** (M0 ✅ `r3-m0` 14.12. 00:15 · M1 ✅ `r3-m1` 14.12. 01:25 · M2 ✅ `r3-m2` 14.12. 07:05) · Aufgabe eingegangen am 13.12.2026, 23:46 CET · Abgabe bis Mi 16.12.2026, 23:59 · [Auftrag wörtlich](AUFTRAG.md)
 
 | Meilenstein | Termin | Status |
 |---|---|---|

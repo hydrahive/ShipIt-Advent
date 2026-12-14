@@ -733,3 +733,13 @@ Gefunden vom Protokoll-Check (g). Diese Nachrichten aus der Buddy-Session betraf
 > das mit dem feuer ist nicht schln das sieht man das es overlay ist, da war die technik des zimmer der shcneekugel viel schöner
 ### A66 · Lead-Agent (02:12)
 - Hütte von 2,5D (Bild + Effekt-Overlay) auf echte 3D-Szene mit der Technik der Schneekugel-Hütte (Runde 1) umgestellt. Entscheidung im Lead-Log 020.
+
+## N67 · 2026-12-14 09:30 CET · Auftraggeber (alles ins Git)
+> ok merge das aööes mal ins git
+### A67 · Lead-Agent (09:32)
+- Alles Abgenommene war schon auf `main` und gepusht (`819c894`). Die beiden verworfenen R3-Fassungen `r3/world/feuer` (Feuer, A/B 0/2) und `r3/engine/pult` (Handy-Pult, A/B verloren, Bänder verdecken Text) wurden als eigene Branches gepusht, **nicht** in `main` gemergt, damit die Live-Seite nicht schlechter wird. Unberührt blieben `Screenshots/` (Nutzerdateien) und alte R1/R2-Probebranches.
+
+## N68 · 2026-12-14 09:34 CET · Auftraggeber (OpenRouter leer)
+> open router ist erst mal leer
+### A68 · Lead-Agent (09:35)
+- Wird nicht aufgeladen. Folgen: keine Bildprüfung, keine Bild-, Musik- oder Sprach-Erzeugung über OpenRouter, also auch kein verblindeter A/B-Vergleich (R019). **Gestaltung ist damit eingefroren** (Stand `r3-m2` + Doku). Weiter nur, was ohne OpenRouter geht: Tests, Doku, Post-Text, Playwright-Screenshots, Abgabe. Lead-Log 036.

@@ -257,3 +257,8 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
 - Desktop-A/B nicht mehr möglich: **OpenRouter HTTP 402 „weight_exceeds_budget … Add credits“**, das Guthaben ist erschöpft. Pixelvergleich Desktop vorher/nachher nur 0,15 % (weicher Schatten), ohne Bewertung nicht übernommen.
 - **Folgen:** Keine Bildprüfung und keine Bilderzeugung mehr, bis Guthaben aufgeladen ist. Aufladen ist eine Kostenentscheidung des Auftraggebers und wird gemeldet. Bis dahin nur Arbeit ohne OpenRouter: Doku, Post-Text, Screenshots über Playwright, Tests.
 - Bekannter Restmangel: Handy-Einzelprüfung „Buch schwebt“ (B1 nur auf dem Desktop erfüllt). Wird im Post nicht beschönigt.
+
+## 036 · 2026-12-14 09:30–09:40 CET · N67 „alles ins Git“, N68 „OpenRouter leer“ → Gestaltungs-Freeze
+- N67: `main` = `origin/main` (`819c894`). Verworfene Fassungen `r3/world/feuer` und `r3/engine/pult` als Branches gepusht (Nachweis), nicht gemergt.
+- N68: OpenRouter bleibt vorerst leer. **Gestaltungs-Freeze vorgezogen**: Ohne Bildprüfung gibt es keine Abnahme nach R019, also keine weiteren Design-Aufträge. Bekannter Restmangel bleibt offen und ist dokumentiert: Handy „Buch schwebt“.
+- Weiter ohne OpenRouter: Abgabe-Vorbereitung (POST.md-Freigabe, CHANGELOG, Release-Tag), Stabilität (Gesamtlauf vor dem Tag).
