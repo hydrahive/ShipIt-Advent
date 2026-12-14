@@ -250,3 +250,10 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
   - Einzelprüfung Desktop: **„JA. Das Buch steht auf einem hölzernen Buchständer“**, 6/10, Rest „Kontaktschatten fehlt, Buch etwas flach“.
   - Einzelprüfung Handy: **„NEIN … flaches 2D-Overlay“**. Das Hochformat zeigt das Pult nur als Leiste.
 - Gesamtlauf 25: 14/14 grün. Merge. Rest Handy → 039 (engine, CSS: Buch auf dem Handy unten auf der Leiste aufsetzen, Schatten).
+
+## 035 · 2026-12-14 06:57–07:25 CET · 039 verworfen, OpenRouter-Guthaben erschöpft
+- **039** engine (99311fe6, „unvollständig“): `707e66d`, `e609243`. Ursache sauber gemessen: Das Pult folgt den Bändern unter dem Buch (`pult.ts:70–71`), daher eine Lücke von 76 px auf dem Handy. Lösung von engine: Bänder ins Fußfeld des Blatts, Seitenblock bis zur Leiste. A/B fehlte, Einzelprüfung „JA“ nur für einen Zwischenstand.
+- **Lead-A/B** (GPU, main `d132ba3` vs. `e609243`, `_work/qa/r3-lead-pult2`): Handy Zubereitung, nachher = **A** → Wahl **B** ❌, wörtlich: „In Variante B ruht das Buch mit einer plastischen, leicht schattierten Buchunterkante glaubwürdig auf der Holzleiste, während die Navigations-Tabs als physische Lesezeichen unter den Seiten heraushängen, statt wie in A als flaches UI-Overlay den Seitentext zu verdecken.“ → In der neuen Fassung **verdecken die Bänder Text**, das ist eine Regression. **Nicht gemergt**, Branch `r3/engine/pult` bleibt als Nachweis.
+- Desktop-A/B nicht mehr möglich: **OpenRouter HTTP 402 „weight_exceeds_budget … Add credits“**, das Guthaben ist erschöpft. Pixelvergleich Desktop vorher/nachher nur 0,15 % (weicher Schatten), ohne Bewertung nicht übernommen.
+- **Folgen:** Keine Bildprüfung und keine Bilderzeugung mehr, bis Guthaben aufgeladen ist. Aufladen ist eine Kostenentscheidung des Auftraggebers und wird gemeldet. Bis dahin nur Arbeit ohne OpenRouter: Doku, Post-Text, Screenshots über Playwright, Tests.
+- Bekannter Restmangel: Handy-Einzelprüfung „Buch schwebt“ (B1 nur auf dem Desktop erfüllt). Wird im Post nicht beschönigt.
