@@ -41,8 +41,8 @@ export function fireVisual(root:T.Group) {
         heat*=.64+.42*striation;
         float filaments=smoothstep(.04,.77,swirl*.52+striation*.33+heat*.5);
         vec3 col=mix(vec3(.48,.016,.002),vec3(2.4,.48,.026),smoothstep(.025,.56,shape));
-        col=mix(col,vec3(3.2,1.62,.49),smoothstep(.44,.94,heat));
-        gl_FragColor=vec4(col,shape*envelope*intensity*filaments*.85);
+        col=mix(col,vec3(3.2,1.46,.27),smoothstep(.44,.94,heat));
+        gl_FragColor=vec4(col,shape*envelope*intensity*filaments*.74);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`});

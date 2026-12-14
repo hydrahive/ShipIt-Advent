@@ -55,12 +55,18 @@ export function kamin(root:T.Group,m:Stoff) {
   kerzen.finish(root,new T.MeshBasicMaterial({color:0xffe994,toneMapped:false}));
   const flamme=fireVisual(root);
   const funken=partikel(root,26,0xff9a32,.019);
-  const glanz=part(root,new T.PlaneGeometry(1.18,1.04),new T.ShaderMaterial({
+  const glanz=part(root,new T.PlaneGeometry(1.54,1.31),new T.ShaderMaterial({
     transparent:true,blending:T.AdditiveBlending,depthWrite:false,
     vertexShader:'varying vec2 v;void main(){v=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:'varying vec2 v;void main(){gl_FragColor=vec4(1.,.32,.04,.32*exp(-20.*dot(v,v)));}'
-  }),0,.36,.33);
+    uniforms:{zeit:{value:0}},
+    fragmentShader:`varying vec2 v;uniform float zeit;void main(){
+      vec2 p=v+vec2(.024*sin(zeit+v.y*11.),0.);
+      float dunst=exp(-16.*dot(p,p))*(1.-smoothstep(.32,.5,length(v)));
+      gl_FragColor=vec4(1.,.34,.065,.16*dunst*(.9+.1*sin(zeit*2.+v.x*19.)));
+    }`
+  }),0,.41,.49);
   return (t:number,f:number,klein:boolean)=>{
+    (glanz.material as T.ShaderMaterial).uniforms.zeit.value=t;
     flamme(f,t,10); glanz.scale.setScalar(.91+.14*f);
     funken(t,klein,(i,zeit)=>{
       const u=(i*.618+zeit*(.43+.08*(i%4)))%1;

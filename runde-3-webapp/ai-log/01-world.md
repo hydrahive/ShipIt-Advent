@@ -477,3 +477,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/030-world-huette-3d.md
 - **Ergebnis:** 030b/4: Unregelmäßige Schattenfugen, rußiges Eisen mit Rauheit 0,89 sowie kleine matte Hagebutten zwischen feinen Nadeln.
 - **Belege:** src/huette/stube/ofen.ts
+
+### 069 · 2026-12-14 03:23 CET · Kaminreflex, Kontaktschatten und warmes HDR-Bloom ergänzen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** 030b/5: Warmlicht-Schwelle nach R1 post.ts fbf86e0, Viertelauflösung und zwei Durchläufe. Renderstatistik zählt Posteffekte mit.
+- **Belege:** src/huette/stube/atmosphaere.ts
