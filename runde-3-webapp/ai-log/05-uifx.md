@@ -78,3 +78,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
 - **Ergebnis:** Zehn Pixel Abstand trennen die Figur vom rot-goldenen Einstellknopf.
 - **Belege:** Vorher auf fba0186: _work/qa/r3-fx-gestalt/vorher-{handy,desktop}-*.png; src/styles/deko.css.
+
+### 012 · 2026-12-14 01:08 CET · feat(r3): Elfen und sechs Kritzeleien am Papierrand platzieren
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Drei Posen begleiten die Seiten; zufällige Motive bleiben in den freien Kopfecken.
+- **Belege:** src/deko/rand.ts und src/styles/deko.css; vorhandene registrierte Elfengrafiken.

@@ -1,3 +1,5 @@
+import { randEinrichten } from "./rand";
+export { elfRand } from "./rand";
 import '../styles/deko.css';
 import { on } from '../core/events';
 import { load, save, KEYS } from '../core/store';
@@ -73,6 +75,7 @@ function schneefall(canvas: HTMLCanvasElement) {
 }
 
 export function init(): void {
+  randEinrichten();
   if (!document.querySelector('link[rel~="icon"]')) {
     const icon = document.createElement('link');
     icon.rel = 'icon';
