@@ -29,3 +29,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
 - **Ergebnis:** Mohn und Walnuss getrennt modellieren und die zweistufige Bejgli-Glasur erklären.
 - **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
+
+### 005 · 2026-12-14 02:46 CET · Vánočka, Kozunak und Potica
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
+- **Ergebnis:** Flecht- und Wickelschritte erläutern und Kozunak als Ostertradition einordnen.
+- **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
