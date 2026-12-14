@@ -594,3 +594,22 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/036-world-feuer-r1.md
 - **Ergebnis:** Erster Blindvergleich 0/2: Durchgängige helle Basis, weiche Zungenspitzen und eigener R1-Bodenreflex statt punktförmiger Kohlen.
 - **Belege:** src/huette/stube/fire.ts
+
+### 084 · 2026-12-14 04:45 CET · 036: Vergleich nach dem Umbau – 1/2, nicht übernehmen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036-world-feuer-r1.md
+- **Ergebnis:** R1 fire.ts 1ea69f1 und lights.ts 66a9cb1 angepasst. Erster A/B 0/2, nach Glut- und Lichtkorrektur 1/2. Kein Merge empfohlen. 60 FPS auf vier Größen, 63–68 Calls.
+- **Belege:** _work/qa/r3-world-feuer/R1-R3-Nachher.png, Desktop/ab-3.png, Handy/ab-3.png; node tests/huette.mjs
+- **R1 links, R3 rechts, nachher (openai/gpt-5), wörtlich:**
+
+> - Form: Links geschwungene, variierende Flammenzungen; rechts kantige, kachelartige Segmente und harte Abrisse.
+> - Farbe: Links sauberer Übergang von weiß/gelb zu orange; rechts fast nur grellweiß/gelb mit Banding.
+> - Licht: Links weiches, warmes Bounce‑Light und plausibler Helligkeitsabfall auf Boden/Steinen; rechts flacher, überbelichteter Kern und ein unmotiviert heller Fleck im Hintergrund.
+> - Glut: Links wenige, unterschiedlich helle Glutstücke; rechts homogenes, musterhaftes Punkteraster ohne Tiefe.
+> - Rauch: keiner sichtbar.
+> - Bewegung: im Standbild nicht beurteilbar.
+> - Zusatz: Links kleine Funken in der Luft; rechts fehlen sie.
+
+- **Desktop (A neu, B alt):** „B – Die Flammen haben Struktur und Farbverlauf, werfen warme Highlights und Schatten auf Holz und Steine. In A ist die Flamme überstrahlt und beleuchtet die Umgebung kaum, wirkt flach.“
+- **Handy (B neu, A alt):** „B – Der Brand wirkt heißer (heller Kern) und wirft deutliches, warmes Spill‑Light auf Steine und Holz. In A ist das Feuer zu dunkel und beleuchtet die Feuerkammer kaum, dadurch wirkt die Szene flacher und weniger glaubwürdig.“
