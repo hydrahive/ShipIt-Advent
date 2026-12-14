@@ -225,3 +225,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
 - **Ergebnis:** Die Alternative muss ausdrücklich ungeschwefelt sein. Für den Zitronensaft ist frisch gepresste Ware statt Flaschenware vorgegeben.
 - **Belege:** src/data/zutaten/basis.ts tests/daten.mjs
+
+### 033 · 2026-12-14 02:23 CET · Freien Zucker je Portion berechnen und ab drei BE warnen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Der Grenzwert berücksichtigt auch Säfte und zählt Honig und Sirup nicht doppelt. Vertrag: jeStueck.freierZucker und hinweisKH.
+- **Belege:** src/core/types.ts src/data/ableitung.ts src/data/filter.ts tests/daten.mjs

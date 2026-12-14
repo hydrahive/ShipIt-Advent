@@ -56,9 +56,11 @@ for (const r of alle) {
     if (s.art === 'backen') assert.ok(s.ofen.grad && r.bleche > 0);
   }
   assert.ok(a.jeStueck.kh > 0 && a.jeStueck.kcal > 0);
+  assert.ok(a.jeStueck.freierZucker >= a.jeStueck.zuckerZugesetzt && a.jeStueck.freierZucker <= a.jeStueck.zucker,r.id);
+  assert.equal(a.hinweisKH,a.jeStueck.kh>=36);
   assert.equal(a.jeStueck.be,a.jeStueck.kh/12);
   assert.equal(a.jeStueck.ke,a.jeStueck.kh/10);
-  assert.equal(passt(r,{...profil,diabetes:true}),a.jeStueck.zuckerZugesetzt <= 5);
+  assert.equal(passt(r,{...profil,diabetes:true}),a.jeStueck.freierZucker <= 5);
   assert.equal(a.vegan,r.zutaten.every(({z}) => ZUTATEN[z].tierisch === 'nein'));
   assert.equal(a.vegetarisch,r.zutaten.every(({z}) => ZUTATEN[z].tierisch !== 'fleisch'));
   assert.deepEqual(skaliere(r,1),r.zutaten);
@@ -87,6 +89,15 @@ for (const [feld,namen] of [['allergene',ALLERGEN_NAMEN],['unvertraeglich',UNVER
   }
 }
 const probe = (z,menge,einheit='g') => ({...kipferl,stueck:1,zutaten:[{z,menge,einheit}]});
+assert.equal(info(probe('honig',100)).jeStueck.freierZucker,82);
+assert.equal(info(probe('ahorn',100)).jeStueck.freierZucker,65);
+assert.equal(info(probe('apfelsaft',50,'ml')).diabetesGeeignet,true);
+assert.equal(info(probe('apfelsaft',51,'ml')).diabetesGeeignet,false);
+assert.equal(info(probe('apfel',100)).jeStueck.freierZucker,0);
+assert.equal(info(probe('zucker',36)).hinweisKH,true);
+assert.equal(info(probe('zucker',35.99)).hinweisKH,false);
+assert.ok(info(alle.find(r=>r.id==='kartoffelkloesse')).hinweisKH);
+assert.equal(info(alle.find(r=>r.id==='kinderpunsch')).diabetesGeeignet,false);
 assert.ok(info(probe('zucker',5)).diabetesGeeignet);
 assert.ok(!info(probe('zucker',5.01)).diabetesGeeignet);
 assert.equal(info(probe('zucker',1,'el')).jeStueck.kh,15);

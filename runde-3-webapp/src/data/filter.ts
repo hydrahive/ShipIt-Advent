@@ -13,7 +13,7 @@ export const ALLERGEN_NAMEN: Record<Allergen,string> = {
 export const UNVERTRAEGLICH_NAMEN: Record<Unvertraeglichkeit,string> = {
   laktose:'[L] Laktose', fruktose:'[F] Fruktose', sorbit:'[S] Sorbit', histamin:'[H] Histamin',
 };
-export const HINWEIS = 'Angaben ohne Gewähr, keine medizinische Beratung, Verpackung prüfen (Spuren). Unverträglichkeiten sind nur grob eingestuft. Diabetes-Filter: bis 5 g zugesetzter Zucker pro Stück oder Portion; gesamte Kohlenhydrate beachten.';
+export const HINWEIS = 'Angaben ohne Gewähr, keine medizinische Beratung, Verpackung prüfen (Spuren). Unverträglichkeiten sind nur grob eingestuft. Diabetes-Filter: bis 5 g freier Zucker pro Stück oder Portion; gesamte Kohlenhydrate beachten.';
 
 export function normalisiere(s:string): string {
   return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ß','ss')
