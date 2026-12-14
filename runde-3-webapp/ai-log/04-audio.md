@@ -162,3 +162,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md; Welche Seite wirkt mehr wie eine liebevoll gestaltete Kochbuch-Seite und warum? Bitte A oder B und einen kurzen Satz.
 - **Ergebnis:** Vier von vier für die neue Seite: B/A/A/B bei Handy leer, Handy voll, Handy Rezept, Desktop Rezept. Jeweils die per Bildhash gesetzte Position ab-3.png vor der Auswertung des Schlüssels beurteilt.
 - **Belege:** GPU _work/qa/r3-audio-gestalt/final; tests/timer.mjs und tests/pwa.mjs Exit 0; Touch 390/820/1440, Rezeptfoto 1024 px offline.
+
+### 024 · 2026-12-14 01:55 CET · Eigenen Speicherplatz für die Zubereitungsfolge vorsehen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
+- **Ergebnis:** Freie Eieruhren bleiben unabhängig vom geführten Ablauf.
+- **Belege:** src/core/store.ts:10
