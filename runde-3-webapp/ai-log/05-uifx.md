@@ -148,3 +148,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Stil, Deko und Elf (fx, 003/0
 - **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
 - **Ergebnis:** Glühdraht, Reflexe, Lichthöfe und ein durchhängender Draht ersetzen die flachen Punkte. Bei vorhandener Hütte entfällt der Filz.
 - **Belege:** Vorher auf 83f07cb, Vulkan _work/qa/r3-fx-licht/vor-*.png; src/deko/licht.ts.
+
+### 022 · 2026-12-14 02:07 CET · feat(r3): Schnee in Böen über Buch und Kabel verwehen lassen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
+- **Ergebnis:** Tiefensprites und Höhenprofile simulieren Ablagerung, Windabtrag und ankerabhängiges Tauen; reduzierte Partikelzahl für Handy.
+- **Belege:** src/deko/schnee.ts; Anker-API oder cover-Umrechnung der lokalen JSON-Datei.

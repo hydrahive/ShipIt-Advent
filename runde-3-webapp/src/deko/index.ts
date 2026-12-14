@@ -1,3 +1,4 @@
+import { schneefall } from './schnee';
 import { lichter } from './licht';
 import { werkbank } from "./werkbank";
 import { plakette, symbol } from "./symbole";
@@ -36,46 +37,6 @@ function ebene(id: string) {
   const el = document.getElementById(id) ?? document.body.appendChild(document.createElement('div'));
   el.id = id;
   return el;
-}
-
-function schneefall(canvas: HTMLCanvasElement) {
-  const ctx = canvas.getContext('2d')!;
-  const flocken = Array.from({length: 66}, () => ({x: Math.random(), y: Math.random(), r: .75 + Math.random()*1.8}));
-  function groesse() {
-    canvas.width = innerWidth;
-    canvas.height = innerHeight;
-  }
-  groesse();
-  addEventListener('resize', groesse);
-  let raf = 0, zuletzt = 0, frames = 0, ms = 0;
-  function zeichne(t: number) {
-    raf = requestAnimationFrame(zeichne);
-    if (t - zuletzt < 32) return;
-    const start = performance.now();
-    const dt = Math.min(60,t-zuletzt);
-    zuletzt = t;
-    const {width:w, height:h} = canvas;
-    ctx.clearRect(0,0,w,h);
-    ctx.fillStyle = '#fffaf2af';
-    ctx.beginPath();
-    for (const f of flocken) {
-      f.y = (f.y + dt*.018*f.r/h) % 1;
-      const x = f.x*w + 12*Math.sin(t*.0007+f.r*8);
-      ctx.moveTo(x+f.r,f.y*h);
-      ctx.arc(x,f.y*h,f.r,0,Math.PI*2);
-    }
-    ctx.fill();
-    frames++;
-    ms += performance.now()-start;
-  }
-  return {
-    messung: () => ({frames, ms:ms/frames}),
-    aktiv(an: boolean) {
-      cancelAnimationFrame(raf);
-      canvas.hidden = !an;
-      if (an) raf = requestAnimationFrame(zeichne);
-    }
-  };
 }
 
 export function init(): void {
@@ -195,5 +156,5 @@ export function init(): void {
     }
   });
   const w = window as Window & {__R3__?: Record<string,unknown>};
-  (w.__R3__ ??= {}).deko = { plakette, symbol, sage, messung:schnee.messung, schnee(an:boolean) { prefs.aus = !an; speichern(); } };
+  (w.__R3__ ??= {}).deko = { plakette, symbol, sage, zeitraffer:schnee.zeitraffer, messung:schnee.messung, schnee(an:boolean) { prefs.aus = !an; speichern(); } };
 }
