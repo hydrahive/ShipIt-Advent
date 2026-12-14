@@ -148,3 +148,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
 - **Ergebnis:** Name und Restzeit teilen sich eine Zeile. Der Test misst die Reserve vor dem unteren Seitenrand.
 - **Belege:** tests/timer.mjs: 65/65/98 px Restplatz bei 54 px Ausblendung
+
+### 022 · 2026-12-14 01:17 CET · Mit globalem Feldstil Platz vor dem Scrollhinweis sichern
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/017-audio-gestaltung-timer.md
+- **Ergebnis:** Die Lichterkette benötigt 24 px mehr Höhe. Nur bei mindestens drei Uhren rücken Titel und Formular enger zusammen.
+- **Belege:** src/timer/timer.css; GPU-Probe mit fx cc2f9ab und nur dessen oberem Leistenversatz: 59/65/74 px Reserve.

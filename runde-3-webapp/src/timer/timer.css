@@ -109,3 +109,8 @@
   .uhr-aktiv .uhr-glas { width:68px }
   .uhr-aktiv .uhr-tasten { gap:.6rem }
 }
+/* Reserve für die höhere Lichterkette, wenn drei Uhren gestellt sind. */
+@media (max-width:699px) and (max-height:900px) {
+  .buch-text:has(.uhr-aktiv > :nth-child(3)) .seite-titel { margin:.12em 0 }
+  .uhr-form:has(~ .uhr-aktiv > :nth-child(3)) { margin:.3rem 0 }
+}
