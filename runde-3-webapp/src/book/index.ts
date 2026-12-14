@@ -47,7 +47,7 @@ export function init(): void {
   let frame = 0;
   let anteil = 0;
   let ziel: Ausgabe;
-  let zug: { x: number; y: number; id: number; richtung: number } | undefined;
+  let zug: { x: number; y: number; id: number; richtung: number; breite: number } | undefined;
 
   function klappe(offen = false) {
     menue.setAttribute('aria-expanded', String(offen));
@@ -170,7 +170,11 @@ export function init(): void {
   feld.onpointerdown = e => {
     klappe();
     if (animation || !e.isPrimary || e.button !== 0 || (e.target as Element).closest('button,a,input,select,textarea,[contenteditable],[role=slider]')) return;
-    zug = { x: e.clientX, y: e.clientY, id: e.pointerId, richtung: 0 };
+    // Am oberen Rand ist der projizierte Bogen schmaler als unten.
+    const rect = feld.getBoundingClientRect();
+    const t = (e.clientY - rect.top) / rect.height;
+    const breite = feld.clientWidth + (rect.width - feld.clientWidth) * (2*t - 1);
+    zug = { x: e.clientX, y: e.clientY, id: e.pointerId, richtung: 0, breite };
     feld.setPointerCapture(e.pointerId);
   };
   feld.onpointermove = e => {
@@ -181,7 +185,7 @@ export function init(): void {
       zug.richtung = Math.sign(dx);
       blaettern(zug.richtung, true);
     }
-    anteil = Math.min(1, Math.max(0, dx * zug.richtung / feld.clientWidth));
+    anteil = Math.min(1, Math.max(0, dx * zug.richtung / zug.breite));
     animation?.zeige(anteil);
   };
   feld.onpointerup = e => {

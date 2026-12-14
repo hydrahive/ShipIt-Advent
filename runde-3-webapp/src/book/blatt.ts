@@ -17,7 +17,7 @@ export function bewegung(alt: Ausgabe, neu: Ausgabe, vor: boolean) {
   buehne.append(lage);
   alt.el.inert = neu.el.inert = true;
   a.el.style.zIndex = '2';
-  const breite = vorne.getBoundingClientRect().width;
+  const breite = vorne.offsetWidth; // Streifen liegen im lokalen, nicht im projizierten Raum.
   const anzahl = doppel ? 14 : 10;
   const streifen: HTMLElement[] = [];
   const sprung = Math.abs(a.index - b.index) > 1;

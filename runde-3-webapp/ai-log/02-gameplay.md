@@ -43,3 +43,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Kochbuch und Rezeptseiten (en
 - **Prompt/Auftrag:** prompts/015-engine-gestaltung-buch.md; Welches Bild wirkt mehr wie ein hochwertiges, verspieltes Elfen-Kochbuch und warum? Antworte mit A oder B und einem Satz Begründung.
 - **Ergebnis:** Erster Versuch 4/5 nachher. Reihenfolge Einband, Inhalt, Zutaten, Zubereitung, Geschichte: Wahl B/B/B/B/A, Schlüssel nachher B/A/B/B/A. Inhalt verlor wegen höherer Bilddichte. Alle 8 Zutaten auf drei Geräten sichtbar.
 - **Belege:** SHIPIT_PORT=18269 unter Sperre: npm run typecheck, npm run build, node tests/buch.mjs, node tests/rezept.mjs sowie --gpu fehlerfrei. RTX 5060 Ti. _work/qa/r3-engine-gestalt/{vorher,nachher,ab}
+
+### 007 · 2026-12-14 01:45 CET · Phase G: altes Buch
+- **Agent/Rolle:** schneekugel-engine / Kochbuch
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt)
+- **Prompt/Auftrag:** prompts/021-engine-altes-buch.md
+- **Ergebnis:** GPU-Vorher mit unverändertem Build, drei Motive vorab festgelegt: Desktop Einband, Desktop Zutaten und Tablet quer Zubereitung, jeweils ab-3.
+- **Belege:** _work/qa/r3-engine-altbuch/vorher
