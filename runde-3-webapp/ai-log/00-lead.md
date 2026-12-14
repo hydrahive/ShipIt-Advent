@@ -122,3 +122,8 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
 - Gegenprobe der übrigen Klänge (Worst-Case-Summe der Teiltöne): Glocke −6,4 dBFS, Glöckchen −16,1, Plopp −21,4. Keine Übersteuerung. Die Glocke ist bewusst laut (Timer-Alarm).
 - Regressionstest `tests/klang-pegel.mjs` (kein Bandpass, Tiefpass da, Gain ≤ 0,2, Sperre), läuft im Gesamtlauf mit.
 - Hinweis an audio (023 läuft auf `src/audio`): Fix per `git merge main` übernehmen.
+
+## 018 · 2026-12-14 01:59–02:25 CET · 019b geprüft und gemergt
+- 019b (1c00dc05, `f3e3555`, `f4bf81e`): Querbild neu (Hochbild als Referenz, Prompt „empty room, no people …“), Anker neu vermessen, Asset neu registriert (alter Eintrag bleibt).
+- Lead-Gegenprüfung: Gesamtbild „1) NEIN“ (Mensch), alle 7 Elemente „ja“, Fotorealismus 6/10, Gemütlichkeit 7/10, größter Mangel „unstimmige Perspektive zwischen Tisch und Hintergrund“. Drei Ausschnitte (links/Mitte/rechts, obere 70 %): je **NEIN**.
+- Merge des Branches `r3/realismus/huette` (quer neu, hoch `2145f41`). Perspektive als bekannter Mangel festgehalten: Die Hütten-Effekte (022) und die Buch-Perspektive (021) können ihn mildern (Tischkante bzw. Vignette). Ein Neubild nur, wenn danach Zeit bleibt.
