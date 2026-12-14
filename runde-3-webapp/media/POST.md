@@ -1,7 +1,7 @@
-# Discord-Post Runde 3 „Die Weihnachtsbäckerei“ (ENTWURF, Stand r3-m2)
+# Discord-Post Runde 3 „Die Weihnachtsbäckerei“ (fertig zum Einfügen)
 
 > **Format wie Runde 1 und 2:** eine Nachricht, Gliederung 1) Ergebnis 2) Tools 3) Wie erstellt? 4) KI-Nachweis.
-> **Entwurf vom Lead, 14.12.2026 07:05.** Die Freigabe des Wortlauts liegt beim Auftraggeber. Zahlen vor der Abgabe mit `scripts/r3-zahlen.sh` aktualisieren; die Länge prüft `scripts/r3-doku.sh` (< 2000 Zeichen).
+> **Fertig vom Lead, 14.12.2026 09:55**, Auftraggeber: „nein das reicht so“ (N69). Zahlen per `scripts/r3-zahlen.sh`: 398 Commits auf dem Pfad, also „fast 400“. Die Länge prüft `scripts/r3-doku.sh` (< 2000 Zeichen).
 >
 > **Anhänge (Vorschlag):**
 > 1. `02-inhalt.webp`: Hütte mit Buch auf dem Lesepult

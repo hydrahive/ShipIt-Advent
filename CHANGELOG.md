@@ -4,6 +4,13 @@ Meilensteine und Releases aller Runden, neueste oben. Jeder Eintrag hat einen Gi
 
 ## Runde 3 – Die Weihnachtsbäckerei
 
+### [r3-live] – 2026-12-14 09:55 · Fertig, Gestaltung eingefroren (N68/N69)
+Abgeschlossen auf Wunsch des Auftraggebers („nein das reicht so“, N69). Die OpenRouter-Guthaben sind leer (N68), deshalb gibt es keine weiteren Bildprüfungen oder Bilderzeugungen. App-Code unverändert seit `r3-m2`, danach nur Doku, Medien und ein stabilerer Test.
+- Live: https://hydrahive.github.io/ShipIt-Advent/runde-3/ · Post-Text: [media/POST.md](runde-3-webapp/media/POST.md) · 7 Screenshots in [media/](runde-3-webapp/media/)
+- Gesamtlauf **14/14 grün** (Lauf 27); Protokoll-Check grün (N1–N69)
+- Gesamte Runde (`scripts/changelog-zahlen.sh r3-m0 r3-live runde-3-webapp`): 398 Commits auf dem Pfad, davon 39 Merges; ohne Merges 359 (173 feat, 75 fix, 31 test, 3 asset, 23 docs, 47 log, 3 perf, 2 build, 1 refactor, 1 chore). Alle 398 mit `Agent:`/`Modell:`, 8 Agenten, 39 nummerierte Briefings
+- Bekannter Restmangel: Auf dem Handy wirkt das Buch noch wie vor die Hütte gelegt (auf dem Desktop steht es laut Bildprüfung auf dem Lesepult). Zwei Lösungsversuche verloren den Blindvergleich und liegen als Branches `r3/engine/pult` und `r3/world/feuer` (Feuer) vor.
+
 ### [r3-m2] – 2026-12-14 07:05 · MVP: alle MUST, Berghütte in 3D (`cd1cbce`)
 Phase G nach Auftraggeber-Wunsch N64–N66: Berghütte, altes Buch, Rezepte aus aller Welt, Ablauf-Timer, Klassik.
 - **118 Rezepte aus 35 Ländern** in fünf Sparten (Plätzchen, Kuchen & Stollen, Süßes, Festessen, Getränke), jeweils mit Herkunftsland, **118/118 KI-Fotos** im einheitlichen Serienstil (keine Menschen, jedes Bild einzeln geprüft)
