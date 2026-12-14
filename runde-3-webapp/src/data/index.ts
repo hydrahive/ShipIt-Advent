@@ -1,5 +1,6 @@
+export { LAENDER, KONTINENTE } from './laender.ts';
 export { REZEPTE } from './rezepte/index.ts';
-export { ZUTATEN } from './zutaten.ts';
+export { ZUTATEN } from './zutaten/index.ts';
 export { info, skaliere, format } from './ableitung.ts';
 export * from './filter.ts';
 

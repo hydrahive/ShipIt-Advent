@@ -148,3 +148,66 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/014-npc-doku-werkzeuge.md
 - **Ergebnis:** R3 behält den redaktionellen Abschnitt und zeigt pro Datei die aktuelle Prüfsumme. Vergleichsläufe für R1 und R2 sind bytegleich.
 - **Belege:** scripts/credits.py runde-3-webapp/CREDITS.md
+
+### 022 · 2026-12-14 01:44 CET · Datenpakete trennen und 27 Rezepten ihre Herkunft zuordnen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
+- **Ergebnis:** Drei Zutatenpakete und fünf Sparten können unabhängig wachsen. Die ID-Reihenfolge folgt der Rezeptliste.
+- **Belege:** src/data
+
+### 023 · 2026-12-14 01:44 CET · Herkunft und Alkohol verpflichtend machen und Alkohol ableiten
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
+- **Ergebnis:** Wein ist gekennzeichnet. Ohne-Alkohol-Filter schließt auch unvollständige Zutatenlisten aus.
+- **Belege:** src/core/types.ts src/data
+
+### 024 · 2026-12-14 01:45 CET · Zwischenstand für parallele Rezeptpakete festhalten
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
+- **Ergebnis:** Schritte 1+2: c76f504, c2407a9. Typprüfung und test:daten mit 27 Rezepten grün. In welt-2/3 fach(ZUTATEN, abteilung) aus hilfe.ts verwenden, Herkunft als zweites Rezeptargument.
+- **Belege:** ai-log/03-npc.md
+
+### 025 · 2026-12-14 01:45 CET · Länder, Regionen und Kontinente in Suche und Filter aufnehmen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
+- **Ergebnis:** Alle 35 ISO-Codes der Rezeptliste sind einem Filtergebiet zugeordnet. Skandinavien umfasst Dänemark, Norwegen und Schweden.
+- **Belege:** src/data/laender.ts src/data/index.ts src/data/filter.ts
+
+### 026 · 2026-12-14 01:45 CET · Zutaten für Weltgebäck und alkoholische Getränke erfassen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
+- **Ergebnis:** Süße, Schalenfrüchte, Getreide, Schmalz und alkoholhaltige Zutaten werden unabhängig vom Rezept bewertet.
+- **Belege:** src/data/zutaten/welt-1.ts
+
+### 027 · 2026-12-14 01:47 CET · Plätzchen 17–22 von Basler Brunsli bis Ricciarelli
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
+- **Ergebnis:** Die griechische Sirupvariante verwendet Petimezi statt Honig; Weinbrand im Buttergebäck bleibt gekennzeichnet.
+- **Belege:** src/data/rezepte/plaetzchen-welt.ts
+
+### 028 · 2026-12-14 01:47 CET · Plätzchen 23–28 aus Mexiko, Europa, Japan und Marokko
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
+- **Ergebnis:** Krumkake nutzt ein Waffeleisen statt des Ofens. Die Matcha-Variante ist als moderne Interpretation ausgewiesen.
+- **Belege:** src/data/rezepte/plaetzchen-welt.ts
+
+### 029 · 2026-12-14 01:48 CET · Exakte Herkunftsbegriffe von unscharfen Treffern trennen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
+- **Ergebnis:** Asien darf nicht über ähnlich geschriebene Zutaten auf anderen Kontinenten landen.
+- **Belege:** src/data/filter.ts
+
+### 030 · 2026-12-14 01:49 CET · Rezeptliste, ISO-Flaggen und Alkoholfilter dynamisch prüfen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
+- **Ergebnis:** Im Paketbetrieb melden wir fehlende IDs, DATEN_VOLLSTAENDIG=1 erzwingt die vollständige Lieferung.
+- **Belege:** tests/daten.mjs

@@ -1,18 +1,17 @@
 import type { Einheit, Rezept, RezeptInfo, RezeptZutat } from '../core/types.ts';
-import { ZUTATEN } from './zutaten.ts';
+import { ZUTATEN } from './zutaten/index.ts';
 
-// KE fehlt noch im Kernvertrag. Lokal ergänzen, ohne den gemeinsamen Typ zu ändern.
-type Info = RezeptInfo & { jeStueck: RezeptInfo['jeStueck'] & { ke: number } };
-export function info(r: Rezept): Info {
+export function info(r: Rezept): RezeptInfo {
   const jeStueck = { kh:0, zucker:0, zuckerZugesetzt:0, kcal:0, be:0, ke:0 };
-  const wert: Info = { allergene:new Set(), unvertraeglich:new Set(), vegan:true,
-    vegetarisch:true, jeStueck, diabetesGeeignet:false, unbekannteZutaten:[],
+  const wert: RezeptInfo = { allergene:new Set(), unvertraeglich:new Set(), vegan:true,
+    vegetarisch:true, alkohol:false, jeStueck, diabetesGeeignet:false, unbekannteZutaten:[],
     gesamtMinuten:r.schritte.reduce((sum,s) => sum + (s.minuten ?? 0) * (s.art === 'backen' ? r.bleche ?? 1 : 1), 0) };
   for (const { z, menge, einheit } of r.zutaten) {
     const a = ZUTATEN[z];
     if (!a) { wert.unbekannteZutaten.push(z); continue; }
     a.allergene.forEach(x => wert.allergene.add(x));
     a.unvertraeglich.forEach(x => wert.unvertraeglich.add(x));
+    wert.alkohol ||= a.alkohol;
     wert.vegan &&= a.tierisch === 'nein';
     wert.vegetarisch &&= a.tierisch !== 'fleisch';
     const gewicht = einheit === 'g' || einheit === 'ml' ? 1 : a.gramm?.[einheit];

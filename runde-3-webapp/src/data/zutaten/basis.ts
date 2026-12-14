@@ -1,18 +1,11 @@
 // Gerundete Orientierungswerte je 100 g/ml nach USDA FoodData Central (https://fdc.nal.usda.gov/)
 // und Bundeslebensmittelschlüssel. Verfügbare KH ohne Ballaststoffe; Mischprodukte,
 // Zuckerzusatz und Stückgewichte geschätzt. Keine Spurenprüfung, Unverträglichkeiten grob.
-import type { Abteilung, Zutat } from '../core/types.ts';
+import type { Zutat } from '../../core/types.ts';
+import { fach } from './hilfe.ts';
 
 export const ZUTATEN: Record<string, Zutat> = Object.create(null);
-function fach(abteilung: Abteilung) {
-  return (id: string, name: string, kh: number, zucker: number, kcal: number,
-    extra: Partial<Pick<Zutat, 'allergene'|'unvertraeglich'|'tierisch'|'gramm'|'plural'|'tausch'>> & { zusatz?: number } = {}) => {
-    const { zusatz = 0, ...felder } = extra;
-    ZUTATEN[id] = { id, name, abteilung, allergene: [], unvertraeglich: [], tierisch: 'nein',
-      naehrwert: { kh, zucker, zuckerZugesetzt: zusatz, kcal }, ...felder };
-  };
-}
-const b = fach('backzutaten');
+const b = fach(ZUTATEN, 'backzutaten');
 const gluten: Zutat['allergene'] = ['gluten'];
 const nuss: Zutat['allergene'] = ['nuesse'];
 const histamin: Zutat['unvertraeglich'] = ['histamin'];
@@ -44,7 +37,7 @@ b('marzipan','Marzipanrohmasse aus Mandeln',39,35,460,{allergene:nuss,zusatz:33}
 b('orangeat','Orangeat, ungeschwefelt',80,75,325,{zusatz:70,unvertraeglich:fruktose});
 b('zitronat','Zitronat, ungeschwefelt',80,75,325,{zusatz:70,unvertraeglich:fruktose});
 b('gelatine','Gelatine',0,0,340,{tierisch:'fleisch'});
-const m = fach('milch-kuehl');
+const m = fach(ZUTATEN, 'milch-kuehl');
 const milch: Pick<Zutat,'allergene'|'unvertraeglich'|'tierisch'> = {allergene:['milch'],unvertraeglich:['laktose'],tierisch:'vegetarisch'};
 m('butter','Butter',1,1,740,{...milch,tausch:[{gegen:'margarine',loest:['milch','laktose','vegan'],hinweis:'1:1 feste vegane Backmargarine nehmen.'}]});
 m('margarine','Vegane Backmargarine (Raps und Kokos)',0,0,720);
@@ -57,7 +50,7 @@ m('haferdrink','Haferdrink ungesüßt',7,4,46,{allergene:gluten});
 m('mandeldrink','Mandeldrink ungesüßt',1,0,16,{allergene:nuss});
 m('ei','Ei',1,0,145,{plural:'Eier',gramm:{stk:55},tierisch:'vegetarisch',allergene:['ei'],tausch:[{gegen:'leinsamen',loest:['ei','vegan'],hinweis:'Zum Binden je Ei 1 EL Leinsamen in 3 EL Wasser quellen lassen. Nicht für Eischnee.'}]});
 m('eiweiss','Eiweiß',1,1,48,{gramm:{stk:33},tierisch:'vegetarisch',allergene:['ei'],tausch:[{gegen:'aquafaba',loest:['ei','vegan'],hinweis:'Je Eiweiß 30 ml Aquafaba steif schlagen, Konsistenz prüfen.'}]});
-const n = fach('nuesse-trockenobst');
+const n = fach(ZUTATEN, 'nuesse-trockenobst');
 n('mandeln','Mandeln, gemahlen',6,4,605,{allergene:nuss,tausch:[{gegen:'sonnenblume',loest:nuss,hinweis:'Gleiche Menge gemahlene Sonnenblumenkerne probieren.'}]});
 n('sonnenblume','Sonnenblumenkerne',12,3,585);
 n('hasel','Haselnüsse, gemahlen',7,4,635,{allergene:nuss});
@@ -69,7 +62,7 @@ n('rosinen','Rosinen, ungeschwefelt',75,60,300,{unvertraeglich:fruktose});
 n('aprikosen','Getrocknete Aprikosen, geschwefelt',55,53,240,{allergene:['sulfite'],unvertraeglich:['fruktose','sorbit'],tausch:[{gegen:'rosinen',loest:['sulfite'],hinweis:'Ungeschwefelte Rosinen nehmen, Etikett prüfen.'}]});
 n('pflaumen','Trockenpflaumen, ungeschwefelt',57,38,240,{unvertraeglich:['fruktose','sorbit']});
 n('cranberry','Cranberrys, getrocknet, gesüßt und ungeschwefelt',78,68,330,{zusatz:60,unvertraeglich:fruktose});
-const v = fach('vorrat');
+const v = fach(ZUTATEN, 'vorrat');
 v('honig','Honig',82,82,310,{tierisch:'vegetarisch',zusatz:82,unvertraeglich:fruktose,tausch:[{gegen:'ahorn',loest:['vegan'],hinweis:'Ahornsirup ist dünner; übrige Flüssigkeit etwas reduzieren.'}]});
 v('ahorn','Ahornsirup',67,65,265,{zusatz:65,gramm:{el:20},unvertraeglich:fruktose});
 v('agave','Agavendicksaft',76,75,310,{zusatz:75,unvertraeglich:fruktose});
@@ -84,7 +77,7 @@ v('senf','Senf, mittelscharf, vegan, ohne Zucker und Sulfite',4,2,100,{allergene
 v('essig','Apfelessig, vegan und ungeschwefelt',1,1,20,{unvertraeglich:histamin,gramm:{el:15}});
 v('linsen','Braune Linsen, gekocht und abgetropft',13,2,116);
 v('maronen','Maronen, vorgegart',34,8,180);
-const o = fach('obst-gemuese');
+const o = fach(ZUTATEN, 'obst-gemuese');
 o('apfel','Apfel',12,10,52,{gramm:{stk:160},plural:'Äpfel',unvertraeglich:['fruktose','sorbit']});
 o('orange','Bio-Orange',9,9,47,{gramm:{stk:150},plural:'Bio-Orangen',unvertraeglich:fruktose});
 o('abrieb','Bio-Zitronenabrieb',6,4,47,{gramm:{tl:2}});
@@ -99,8 +92,8 @@ o('petersilie','Petersilie',3,1,36);
 o('dill','Dill',5,1,43);
 o('ingwer','Ingwer',16,2,80);
 o('pilze','Champignons',2,2,22);
-fach('fleisch-fisch')('lachs','Lachsfilet ohne Haut',0,0,208,{tierisch:'fleisch',allergene:['fisch'],unvertraeglich:histamin});
-const g = fach('gewuerze');
+fach(ZUTATEN, 'fleisch-fisch')('lachs','Lachsfilet ohne Haut',0,0,208,{tierisch:'fleisch',allergene:['fisch'],unvertraeglich:histamin});
+const g = fach(ZUTATEN, 'gewuerze');
 const pulver = {gramm:{tl:2,prise:0.2}};
 g('salz','Salz',0,0,0,{gramm:{tl:6,prise:0.4}});
 g('zimt','Zimt, gemahlen',28,2,247,{gramm:{tl:3,prise:0.2}});
@@ -114,9 +107,9 @@ g('nelken','Gewürznelke',32,2,274,{gramm:{stk:0.2},plural:'Gewürznelken'});
 g('zimtstange','Zimtstange',28,2,247,{gramm:{stk:3},plural:'Zimtstangen'});
 g('anis','Sternanis',35,0,337,{gramm:{stk:1}});
 g('thymian','Thymian, getrocknet',27,2,276,pulver);
-const d = fach('getraenke');
+const d = fach(ZUTATEN, 'getraenke');
 d('wasser','Wasser',0,0,0,{gramm:{el:15,tl:5}});
 d('apfelsaft','Apfeldirektsaft, vegan',11,10,46,{unvertraeglich:['fruktose','sorbit']});
 d('orangensaft','Orangendirektsaft, vegan',10,9,45,{unvertraeglich:fruktose});
 d('tee','Hagebuttentee, aufgebrüht',0,0,1);
-d('wein','Rotwein, vegan',3,1,85,{allergene:['sulfite'],unvertraeglich:histamin});
+d('wein','Rotwein, vegan',3,1,85,{alkohol:true,allergene:['sulfite'],unvertraeglich:histamin});

@@ -1,8 +1,10 @@
+import { LAENDER, KONTINENTE, herkunftsbegriffe } from './laender.ts';
 import type { Allergen, Filter, Rezept, Unvertraeglichkeit, Zutat } from '../core/types.ts';
 import { info } from './ableitung.ts';
 import { REZEPTE } from './rezepte/index.ts';
-import { ZUTATEN } from './zutaten.ts';
+import { ZUTATEN } from './zutaten/index.ts';
 
+export const ALKOHOL_NAME = 'Alkohol';
 export const ALLERGEN_NAMEN: Record<Allergen,string> = {
   gluten:'🌾 Gluten', krebstiere:'🦐 Krebstiere', ei:'🥚 Ei', fisch:'🐟 Fisch', erdnuss:'🥜 Erdnuss',
   soja:'🫘 Soja', milch:'🥛 Milch', nuesse:'🌰 Schalenfrüchte/Nüsse', sellerie:'[Se] Sellerie',
@@ -40,12 +42,18 @@ function teilwort(wort:string, kandidat:string): boolean {
   }
   return false;
 }
+// Eindeutige Ortsnamen nicht unscharf mit Zutaten (z. B. Asien / Prisen) verwechseln.
+const ortsnamen = new Set([
+  ...Object.values(LAENDER).map(l => l.name), ...Object.values(KONTINENTE), 'Skandinavien',
+].map(normalisiere));
 function rang(r:Rezept, woerter:string[]): number {
   if (!woerter.length) return 1;
-  const felder = [r.titel, r.untertitel ?? '', r.schlagworte.join(' '),
+  const ort = herkunftsbegriffe(r.herkunft);
+  const felder = [r.titel, r.untertitel ?? '', [...r.schlagworte,ort].join(' '),
     r.zutaten.map(({z}) => ZUTATEN[z]?.name).join(' ')].map(normalisiere);
   let summe = 0;
   for (const wort of woerter) {
+    if (ortsnamen.has(wort) && !normalisiere(ort).split(' ').includes(wort)) return 0;
     let bester = 0;
     for (const [i, feld] of felder.entries()) {
       const basis = (felder.length-i)*4;
@@ -70,7 +78,10 @@ function konflikt(a:Pick<Zutat,'allergene'|'unvertraeglich'|'tierisch'>, f:Filte
 }
 export function passt(r:Rezept, f:Filter): boolean {
   if (f.kategorie && f.kategorie !== r.kategorie) return false;
+  if (f.land && f.land !== r.herkunft.land) return false;
+  if (f.kontinent && f.kontinent !== LAENDER[r.herkunft.land].kontinent) return false;
   const a = info(r);
+  if (f.ohneAlkohol && (a.alkohol || a.unbekannteZutaten.length)) return false;
   if (a.unbekannteZutaten.length && (f.ohne.length || f.vegan || f.vegetarisch || f.diabetes)) return false;
   return (!f.vegan || a.vegan) && (!f.vegetarisch || a.vegetarisch) && (!f.diabetes || a.diabetesGeeignet) &&
     ![...a.allergene,...a.unvertraeglich].some(x => f.ohne.includes(x)) && rang(r,begriffe(f.text)) > 0;
