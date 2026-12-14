@@ -225,3 +225,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Stil, Deko und Elf (fx, 003/0
 - **Prompt/Auftrag:** prompts/035-fx-schnee-draussen.md
 - **Ergebnis:** Beim Tablet liegt das Fenster des Hochformatfotos oberhalb des sichtbaren Ausschnitts. Dort darf kein Ersatzschnee erscheinen.
 - **Belege:** tests/deko.mjs; bei sichtbarem Fenster unverändert Pixelprüfung, sonst unsichtbarer Canvas.
+
+### 033 · 2026-12-14 04:43 CET · docs(r3): GPU-Nachweis für Schnee hinter dem Fenster festhalten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/035-fx-schnee-draussen.md
+- **Ergebnis:** Auf allen drei Formaten null Deko-Schneepixel außerhalb der Scheibe. Die Hüttenszene besitzt eigene Fensterpartikel, deren Abschaltung world integrieren muss.
+- **Belege:** npm run typecheck, npm run build, SHIPIT_PORT=18263 mit-sperre.sh node tests/deko.mjs: Exit 0, fehler:[], Ø 0,090/0,110/0,130 ms. _work/qa/r3-fx-draussen/{handy,desktop}-inhalt-5s.png; openai/gpt-5 jeweils: Schneit es im Raum? NEIN. Ist Schneetreiben im Fenster sichtbar? JA.
