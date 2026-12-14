@@ -169,3 +169,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
 - **Ergebnis:** Schritte 1+2: c76f504, c2407a9. Typprüfung und test:daten mit 27 Rezepten grün. In welt-2/3 fach(ZUTATEN, abteilung) aus hilfe.ts verwenden, Herkunft als zweites Rezeptargument.
 - **Belege:** ai-log/03-npc.md
+
+### 025 · 2026-12-14 01:45 CET · Länder, Regionen und Kontinente in Suche und Filter aufnehmen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
+- **Ergebnis:** Alle 35 ISO-Codes der Rezeptliste sind einem Filtergebiet zugeordnet. Skandinavien umfasst Dänemark, Norwegen und Schweden.
+- **Belege:** src/data/laender.ts src/data/index.ts src/data/filter.ts

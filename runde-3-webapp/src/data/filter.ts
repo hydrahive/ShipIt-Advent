@@ -1,3 +1,4 @@
+import { LAENDER, herkunftsbegriffe } from './laender.ts';
 import type { Allergen, Filter, Rezept, Unvertraeglichkeit, Zutat } from '../core/types.ts';
 import { info } from './ableitung.ts';
 import { REZEPTE } from './rezepte/index.ts';
@@ -43,7 +44,7 @@ function teilwort(wort:string, kandidat:string): boolean {
 }
 function rang(r:Rezept, woerter:string[]): number {
   if (!woerter.length) return 1;
-  const felder = [r.titel, r.untertitel ?? '', r.schlagworte.join(' '),
+  const felder = [r.titel, r.untertitel ?? '', [...r.schlagworte,herkunftsbegriffe(r.herkunft)].join(' '),
     r.zutaten.map(({z}) => ZUTATEN[z]?.name).join(' ')].map(normalisiere);
   let summe = 0;
   for (const wort of woerter) {
@@ -71,6 +72,8 @@ function konflikt(a:Pick<Zutat,'allergene'|'unvertraeglich'|'tierisch'>, f:Filte
 }
 export function passt(r:Rezept, f:Filter): boolean {
   if (f.kategorie && f.kategorie !== r.kategorie) return false;
+  if (f.land && f.land !== r.herkunft.land) return false;
+  if (f.kontinent && f.kontinent !== LAENDER[r.herkunft.land].kontinent) return false;
   const a = info(r);
   if (f.ohneAlkohol && (a.alkohol || a.unbekannteZutaten.length)) return false;
   if (a.unbekannteZutaten.length && (f.ohne.length || f.vegan || f.vegetarisch || f.diabetes)) return false;
