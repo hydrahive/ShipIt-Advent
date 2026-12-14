@@ -449,3 +449,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/029-realismus-weltfotos.md – Paket A
 - **Ergebnis:** kerststol, julekake, makowiec
 - **Belege:** Mensch-Frage je Motiv: NEIN. SHA256 in assets.jsonl
+
+### 065 · 2026-12-14 03:14 CET · Feuer aus drei weichen Flammenschichten aufbauen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** 030b/1: Phasenversetzte Zungen, körnige Glut und eine stärkere Lichtquelle direkt im Feuerraum.
+- **Belege:** src/huette/stube/fire.ts
