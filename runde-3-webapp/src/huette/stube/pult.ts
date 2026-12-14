@@ -67,14 +67,14 @@ export function pult(welt:T.Scene,m:Stoff,cam:T.PerspectiveCamera) {
     cam.updateMatrixWorld();
     // Die Knöpfe unter dem Buch hängen an der Leiste; die Fußlinie liegt unter ihnen.
     const fussBox=document.querySelector<HTMLElement>('.buch-fuss')?.getBoundingClientRect();
-    const unten=Math.min(h-6,Math.max(r.bottom+FUSS_PX,(fussBox?.bottom??0)+9)), rand=r.width*(w<h?.075:.03);
+    const unten=Math.min(h-6,Math.max(r.bottom+FUSS_PX,(fussBox?.bottom??0)+9)), rand=r.width*(w<h?.045:.03);
     const fuss=new T.Plane(new T.Vector3(0,1,0),-(platte+.004));
     const fl=schnitt(r.left-rand,unten,w,h,fuss), fr=schnitt(r.right+rand,unten,w,h,fuss);
     if(!fl||!fr) { wurzel.visible=tischboden.visible=false; return; }
     const s0=new T.Vector3(0,Math.sin(NEIGUNG),-Math.cos(NEIGUNG)), n0=new T.Vector3(0,Math.cos(NEIGUNG),Math.sin(NEIGUNG));
     const mitteFuss=fl.clone().lerp(fr,.5);
     ebene.setFromNormalAndCoplanarPoint(n0,mitteFuss);
-    const ol=schnitt(r.left-rand,r.top-r.height*(w<h?.1:.045),w,h,ebene), or=schnitt(r.right+rand,r.top-r.height*(w<h?.1:.045),w,h,ebene);
+    const ol=schnitt(r.left-rand,(w<h?r.top+r.height*.16:r.top-r.height*.045),w,h,ebene), or=schnitt(r.right+rand,(w<h?r.top+r.height*.16:r.top-r.height*.045),w,h,ebene);
     if(!ol||!or) { wurzel.visible=tischboden.visible=false; return; }
     const laenge=Math.max(.2,(ol.clone().add(or).multiplyScalar(.5).sub(mitteFuss)).dot(s0));
     const breite=fr.x-fl.x;

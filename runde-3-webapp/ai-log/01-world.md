@@ -626,3 +626,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/036b-world-pult-desktop.md
 - **Ergebnis:** Das Handybuch füllt fast die Breite; ohne Überstand war vom Pult nur ein schwarzer Rand zu sehen.
 - **Belege:** src/huette/stube/pult.ts
+
+### 090 · 2026-12-14 06:07 CET · Pultplatte auf dem Handy hinter dem Buch verbergen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036b-world-pult-desktop.md
+- **Ergebnis:** Im Blindvergleich verdeckte die hohe Platte Baum und Ofen hinter dem Buch. Auf schmalen Schirmen bleiben Leiste und Seitenstreifen.
+- **Belege:** src/huette/stube/pult.ts
