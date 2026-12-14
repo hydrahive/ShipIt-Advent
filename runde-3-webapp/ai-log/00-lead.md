@@ -69,3 +69,15 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
 - Besitz ✓, Merges ok. Lead-Nacharbeit: Kopfzeilen 01/02/05 auf den echten R3-Umfang gesetzt; **Nachtrag N62 wörtlich** aus `sessions.db` (nur angehängt); `AUFTRAEGE.md` neu erzeugt (17 Aufträge, 1 abgelehnt). → `protokoll-check.sh runde-3-webapp main`: **(a)–(g) alle ✅**.
 - R2-Gegenprobe: (g) 21/25. Vier Nachrichten nach der R2-Abgabe (07.12. 23:26 – 08.12. 01:15, Modul-Sichtung/dev) fehlten seit R2, sind also keine Regression durch 014. Als wörtlicher Nachtrag angehängt → R2-Check **alles grün**.
 - Gesamtlauf 6: 10/10 grün. `r3-zahlen.sh`: 137 Commits, 137/137 mit Trailern, 7 Agenten, 82 aktive Assets, 9 Suiten, dist 6,2 MB, 3109 TS-Zeilen, 27 Rezepte, 90 Zutaten.
+
+## 011 · 2026-12-14 01:15–01:45 CET · N64 Umgestaltung: Phase G geplant
+- N64 (01:11) wörtlich aus `sessions.db` in GESPRAECH. Protokoll (f)/(g) grün (N1–N64, 3/3).
+- **Entscheidungen** (auch in ZIEL „Phase G“):
+  - Hütte als 2,5D: KI-Bild je Format mit Ankern, Echtzeit-Effekte darüber. Kein modellierter 3D-Raum, weil das Bild fotorealistischer wirkt und weniger Risiko trägt (R1/R2-Lehren).
+  - Elf als 2,5D-Gliederpuppe statt `image_to_3d` (Lehren image3d-schleife/-views). 3D nur nach gewonnenem A/B.
+  - Rezept = Doppelseite (Zutaten | Zubereitung mit Ablauf-Timern). Alte Adressen `timer`/`geschichte` leiten um.
+  - Musik: Lyria-Arrangements gemeinfreier Klassik. Keine fremden Aufnahmen, denn auch alte Aufnahmen gemeinfreier Werke sind oft noch leistungsschutzrechtlich geschützt.
+  - Sparten bleiben die bestehenden 5 Kategorien (Typ unverändert). Je Sparte 20–28 Rezepte, gesamt **118** (27 vorhanden + 91 neu), aus ≥ 35 Ländern → `docs/REZEPTLISTE.md` (Vertrag für Daten und Bilder).
+- Vertrag: `Rezept.herkunft`, `Zutat.alkohol`, `RezeptInfo.alkohol`, `Filter.ohneAlkohol/land/kontinent`, `Kontinent` (optional bis Datenauftrag; dann Pflicht per Test). `flag-icons` 7.8 (MIT) und `three` 0.187 (MIT, Reserve für Feuer-Shader bzw. Elf) installiert.
+- Laufende Gestaltungsaufträge 015–017 nicht abgebrochen, denn sie sind fast fertig (Commits liegen vor). Übernommen wird, was in Phase G weiter trägt: Tintenkreise, Symbolsatz, Feldstile, Sanduhren, Scroll-Fixes. Werkbank-Hintergrund und rechte Reiter werden in Phase G ersetzt.
+- Reihenfolge (Limit 5 parallel): 019 Hütten-Bilder (realismus) sofort → danach Rezeptdaten in 4–5 Paketen (npc + zweite Datenrolle), Hütten-Effekte (world), altes Buch + Zettel-Reiter + Doppelseite + Perspektive (engine), Lichterkette/Schnee/Elf (fx), Ablauf-Timer + Klassik-Playlist (audio), 91 Rezeptfotos (realismus, mehrere Pakete).
