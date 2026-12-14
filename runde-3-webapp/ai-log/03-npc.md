@@ -1,6 +1,6 @@
 # KI-Log: NPC/Narrative (Runde 3)
 
-Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+Format und Regeln: `ai-log/README.md`.
 
 ### 001 · 2026-12-14 00:10 CET · Zutatentabelle und Ersatzmöglichkeiten anlegen
 - **Agent/Rolle:** schneekugel-npc / Daten
@@ -113,3 +113,38 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/007-npc-suche.md
 - **Ergebnis:** Nur die Dateinamen auslesen. Kontrast des Platzhalters erhöhen, Getränkefilter und Laktose per Touch prüfen.
 - **Belege:** src/suche/karten.ts src/styles/suche.css tests/suche.mjs
+
+### 017 · 2026-12-14 00:59 CET · Lead-Aufträge und direkte Nachrichten rundenweise auslesen
+- **Agent/Rolle:** schneekugel-npc / KI-Nachweis
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/014-npc-doku-werkzeuge.md
+- **Ergebnis:** Runde 3 hat keinen Buddy. Die schreibgeschützte Abfrage trennt abgelehnte Aufrufe von erteilten Aufträgen.
+- **Belege:** scripts/plattform-protokoll.py
+
+### 018 · 2026-12-14 00:59 CET · Auftragsindex aus Delegationen, Meldungen und Merges erzeugen
+- **Agent/Rolle:** schneekugel-npc / KI-Nachweis
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/014-npc-doku-werkzeuge.md
+- **Ergebnis:** Der Plattformstatus bleibt unabhängig vom Merge sichtbar. Aufrufe ohne Auftrag zählen separat.
+- **Belege:** scripts/plattform-protokoll.py runde-3-webapp/ai-log/AUFTRAEGE.md
+
+### 019 · 2026-12-14 01:00 CET · Protokoll je Runde gegen die richtige Plattformquelle prüfen
+- **Agent/Rolle:** schneekugel-npc / KI-Nachweis
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/014-npc-doku-werkzeuge.md
+- **Ergebnis:** R3 zählt nummerierte Lead-Abschnitte, erkennt unbesetzte Reserve-Rollen und prüft jede Delegation einzeln. R2 bleibt im Buddy-Modus.
+- **Belege:** scripts/protokoll-check.sh
+
+### 020 · 2026-12-14 01:01 CET · R3-Kennzahlen direkt aus Git, Register, Build und Datentest
+- **Agent/Rolle:** schneekugel-npc / KI-Nachweis
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/014-npc-doku-werkzeuge.md
+- **Ergebnis:** Nur aktive Dateipfade zählen. Das NPC-Log trägt nach den ersten Einträgen keinen Leerstandshinweis mehr.
+- **Belege:** scripts/r3-zahlen.sh
+
+### 021 · 2026-12-14 01:01 CET · Credits für aktive Assets, Schriften und Quellen erzeugen
+- **Agent/Rolle:** schneekugel-npc / KI-Nachweis
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/014-npc-doku-werkzeuge.md
+- **Ergebnis:** R3 behält den redaktionellen Abschnitt und zeigt pro Datei die aktuelle Prüfsumme. Vergleichsläufe für R1 und R2 sind bytegleich.
+- **Belege:** scripts/credits.py runde-3-webapp/CREDITS.md

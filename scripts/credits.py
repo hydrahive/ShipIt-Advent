@@ -16,6 +16,20 @@ reg = runde / "ai-log" / "assets.jsonl"
 eintraege = [json.loads(l) for l in reg.read_text(encoding="utf-8").splitlines() if l.strip()]
 eintraege = [e for e in eintraege if e.get("status") != "verworfen"]
 
+# R3: Nur die letzte nicht verworfene Fassung je Pfad wie in protokoll-check.sh.
+# Bei erneuter Generierung bleiben die redaktionellen Nachweise erhalten.
+ziel = runde / "CREDITS.md"
+marker = "<!-- R3: redaktionelle Nachweise -->"
+zusatz = ""
+if runde.name == "runde-3-webapp":
+    eintraege = list({e["file"]: e for e in eintraege}.values())
+    if ziel.exists():
+        _, trennung, rest = ziel.read_text(encoding="utf-8").partition(marker)
+        zusatz = trennung + rest
+    for e in eintraege:
+        for feld in ("tool", "model", "license", "source"):
+            e[feld] = e[feld].replace("|", r"\|").replace("\n", " ")
+
 gruppen = defaultdict(list)
 for e in eintraege:
     gruppen[e["source"].split(" (")[0]].append(e)
@@ -29,5 +43,5 @@ for quelle in sorted(gruppen):
     out.append("")
 if not eintraege:
     out.append("_Noch keine Assets registriert._")
-(runde / "CREDITS.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+ziel.write_text("\n".join(out) + "\n" + zusatz, encoding="utf-8")
 print(f"{runde.name}/CREDITS.md: {len(eintraege)} Assets")
