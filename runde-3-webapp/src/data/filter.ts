@@ -70,6 +70,7 @@ type Ausschluss = Filter['ohne'][number];
 type Absicht = Ausschluss | 'alkohol' | 'zucker' | 'zuckerzusatz' | 'mehl';
 const alias:Record<string,Absicht> = {
   eier:'ei', eiern:'ei', eiweiss:'ei', fische:'fisch', krebstier:'krebstiere', krebstieren:'krebstiere',
+  mandeln:'nuesse', mandel:'nuesse', haselnusse:'nuesse', walnusse:'nuesse', butter:'milch', weizen:'gluten',
   nuss:'nuesse', nusse:'nuesse', nussen:'nuesse', nuessen:'nuesse', schalenfruchte:'nuesse',
   schalenfruechte:'nuesse', erdnusse:'erdnuss', erdnuesse:'erdnuss', erdnussen:'erdnuss',
   schalenfruchten:'nuesse', schalenfruechten:'nuesse', erdnuessen:'erdnuss', milchprodukte:'milch', milchprodukten:'milch', sulfit:'sulfite', sulfiten:'sulfite',
@@ -80,7 +81,7 @@ function absicht(wort:string): Absicht | undefined {
   if (Object.hasOwn(ALLERGEN_NAMEN,wort) || Object.hasOwn(UNVERTRAEGLICH_NAMEN,wort)) return wort as Ausschluss;
   if (wort==='alkohol' || wort==='zucker' || wort==='zuckerzusatz' || wort==='mehl') return wort;
 }
-export type Suchfilter = Filter & { ohneZuckerzusatz?:boolean; zuckerfrei?:boolean; ohneMehl?:boolean };
+export type Suchfilter = Filter & { ohneZuckerzusatz?:boolean; zuckerfrei?:boolean; ohneMehl?:boolean; unbekannterAusschluss?:string };
 
 /** Filter für Chips; text enthält nur die übrigen, normalisierten Suchwörter. */
 export function erkannteFilter(text:string): Suchfilter {
@@ -113,7 +114,7 @@ export function erkannteFilter(text:string): Suchfilter {
       continue;
     }
     // Nicht unterstützte Ausschlüsse nie als positive Zutat suchen.
-    if (ohne && (i===0 || ['ohne','und','oder'].includes(woerter[i-1]))) rest.push('ohne',w);
+    if (frei || getrennt || (ohne && ['ohne','und','oder'].includes(woerter[i-1]))) f.unbekannterAusschluss=w;
     else rest.push(w);
     ohne=false;
   }
@@ -142,6 +143,7 @@ export function passt(r:Rezept, f:Suchfilter): boolean {
   return erfuellt(r,f) && erfuellt(r,erkannt) && rang(r,begriffe(erkannt.text)) > 0;
 }
 function erfuellt(r:Rezept, f:Suchfilter): boolean {
+  if (f.unbekannterAusschluss) return false;
   if (f.kategorie && f.kategorie !== r.kategorie) return false;
   if (f.land && f.land !== r.herkunft.land) return false;
   if (f.kontinent && f.kontinent !== LAENDER[r.herkunft.land].kontinent) return false;

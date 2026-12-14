@@ -168,6 +168,11 @@ for (const wort of [...Object.keys(ALLERGEN_NAMEN),...Object.keys(UNVERTRAEGLICH
   assert.deepEqual(suche(`ohne ${wort}`),ohne(wort),wort);
   assert.deepEqual(suche(`${wort}-frei`),ohne(wort),wort);
 }
+assert.deepEqual(suche('ohne Mandeln'),ohne('nuesse'));
+assert.deepEqual(suche('ohne Butter'),ohne('milch'));
+assert.deepEqual(suche('ohne Weizen'),ohne('gluten'));
+assert.deepEqual(suche('ohne Kakao'),[]);
+assert.equal(erkannteFilter('ohne Kakao').unbekannterAusschluss,'kakao');
 assert.deepEqual(suche('glutenfrei und laktosefrei'),ohne('gluten','laktose'));
 assert.deepEqual(suche('ohne Sulfite'),ohne('sulfite'));
 for (const id of ['christstollen','veganer-stollen','elisenlebkuchen','ofen-rotkohl','bratapfel','hafer-cranberry-kekse']) {

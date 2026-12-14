@@ -274,3 +274,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
 - **Ergebnis:** Alle 18 Ausschlüsse als Ohne- und Frei-Form prüfen. Bei kombinierten Ausschlüssen keine widersprüchlichen Ersatzvorschläge machen. Orangenabrieb vorsorglich einordnen.
 - **Belege:** src/data/zutaten/welt-1.ts src/data/filter.ts tests/daten.mjs
+
+### 040 · 2026-12-14 02:26 CET · Unbekannte Ausschlüsse nicht als positive Zutat suchen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Bei nicht zuordenbaren Ohne-Begriffen keine Treffer liefern. Für Mandeln, Butter und Weizen die umfassendere Allergengruppe anwenden.
+- **Belege:** src/data/filter.ts tests/daten.mjs
