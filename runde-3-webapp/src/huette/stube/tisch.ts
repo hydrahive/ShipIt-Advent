@@ -37,22 +37,9 @@ export function tisch(root:T.Scene,m:Stoff) {
   }
   stahl.finish(links,new T.MeshStandardMaterial({color:0xe9c9ae,metalness:.28,roughness:.27}));
   const schale=new T.LatheGeometry([[0,0],[.09,0],[.16,.065],[.2,.17],[.196,.18],[.18,.175],[.14,.08],[.06,.025],[0,.025]].map(([x,y])=>new T.Vector2(x,y)),48);
-  // Kleine Keramikschale, Eier mit 58 mm Längsachse, auch im Hochformat.
-  const korb=new T.Group(); rechts.add(korb); korb.position.x=.04;
-  const keramik=new Cutouts();
-  keramik.add(schale.scale(.46,.35,.46),0x24654e,0,0,0);
-  keramik.add(new T.TorusGeometry(.089,.003,8,42).rotateX(1.57),0xf8dbad,0,.06,0);
-  for(const [x,y,z,neigung,farbe] of [
-    [-.028,.036,-.018,.85,0xf5c990],[.027,.036,-.019,-.69,0xffe6c6],
-    [0,.036,.027,1.42,0xc89056],[0,.075,0,.97,0xffddaa]
-  ]) {
-    const ei=new T.LatheGeometry(Array.from({length:21},(_,i)=>{
-      const a=i*Math.PI/20;
-      return new T.Vector2(.0215*Math.sin(a)*(1+.12*Math.cos(a)),-.029*Math.cos(a));
-    }),24);
-    keramik.add(ei.rotateZ(neigung),farbe,x,y,z);
-  }
-  const topf=keramik.finish(korb);topf.castShadow=topf.receiveShadow=true;
+  zeug.add(schale,0x23624e,.04,0,0);
+  zeug.add(new T.TorusGeometry(.194,.008,8,42).rotateX(1.57),0xf8dbad,.04,.171,0);
+  for(let i=0;i<3;i++) zeug.add(new T.SphereGeometry(.062,16,12).scale(1,1.3,1).rotateZ(i*.7),i%2?0xffe6c6:0xdb9460,.04+.113*(i-1),.124,.047*(i%2));
   for(let i=0;i<3;i++) zeug.add(cylinder(.014,.014,.235).rotateZ(1.57).rotateY(.6+i*.13),0x943817,-.18,.014,.21+.034*i);
   for(let i=0;i<8;i++) zeug.add(cylinder(.002,.012,.046,5).rotateX(1.57).rotateY(i*.785),0x74341a,-.25+.023*Math.sin(i*.785),.015,.423+.023*Math.cos(i*.785));
   zeug.add(box(.25,.003,.17).rotateY(.24),0xffeed3,-.17,.003,-.32);
@@ -73,7 +60,7 @@ export function tisch(root:T.Scene,m:Stoff) {
   ao(links,-.04,.24,.87,.29,.51+Math.PI/2);
   ao(links,-.06,-.41,.22,.46);
   for(let i=0;i<2;i++) ao(links,.18-i*.16,-.22-i*.15,.22,.21);
-  ao(korb,0,.005,.215,.195);ao(rechts,-.17,.25,.37,.15,.7);
+  ao(rechts,.055,.01,.51,.47);ao(rechts,-.17,.25,.37,.15,.7);
   ao(rechts,-.16,-.31,.38,.26,.24);ao(rechts,-.25,.423,.127,.106);
   const staub=partikel(root,56,0xffdb94,.012);
   return {layout(hoch:boolean) {
@@ -81,7 +68,6 @@ export function tisch(root:T.Scene,m:Stoff) {
     links.position.set(hoch?-.57:-.94,platte,hoch?2.36:1.75);
     rechts.position.set(hoch?.59:1.06,platte,hoch?2.36:1.74);
     for(const g of [links,rechts]) g.scale.setScalar(s);
-    korb.scale.setScalar(1/s);
   },update(t:number,klein:boolean){
     staub(t,klein,(i,u)=>[Math.cos(i*3.48)+.09*Math.sin(u+i),platte+.16+.095*Math.cos(i+u*.44),mitte+.43*Math.cos(i*17+u*.31)]);
   }};
