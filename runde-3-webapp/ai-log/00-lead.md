@@ -187,3 +187,7 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
 ## 026 · 2026-12-14 03:23–03:35 CET · Merge 026 (Süßes)
 - **026** npc (36e5a370): 21 Desserts, Sparte suesses = 22 aus 15 Ländern, 5 vegan, 13 GF, 3 mit ≤ 5 g freiem Zucker. Besitz ✓, gemergt. `test:daten`: **81 Rezepte**, 142 Zutaten, 31 Länder, 37 fehlend.
 - Lead-Stichprobe 10: Turrón es Nüsse/Ei (Esspapier aus Kartoffelstärke, glutenfrei, Zuckersirup 150 °C mit Thermometer-Hinweis), Dominosteine Milch/Ei/Gluten/Nüsse/Soja, Mince Pies Sulfite + Alkohol, Kutia Gluten/Sulfite/Nüsse, Chia-Pudding vegan, 0 g freier Zucker. Fachlich plausibel.
+
+## 027 · 2026-12-14 03:24–03:35 CET · Merge 027 (Festessen)
+- **027** rezepte (936fe892): 19 Festessen, Sparte festessen = 24 (3 vegan, 12 GF). Besitz ✓, gemergt. `test:daten`: **100 Rezepte**, 183 Zutaten, 34 Länder, 18 fehlend (nur Getränke).
+- Lead-Stichprobe 10: Gans 4 kg, 160 °C 2 h + 100 min + 210 °C 20 min, „mindestens 75 °C, Keule 80 °C“ ✓; Karpfen cz Fisch/Sulfite (Essig), Kern 70 °C; Beef Wellington Senf/Gluten/Milch/Ei, 63 °C; Bacalhau Fisch; Coq au vin Alkohol/Sulfite/Sellerie; Jollof Rice vegan, Sellerie (Brühe); Biryani Milch/Nüsse, 75 °C. Fachlich korrekt.
