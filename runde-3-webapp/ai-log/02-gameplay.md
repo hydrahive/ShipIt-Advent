@@ -64,3 +64,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Kochbuch und Rezeptseiten (en
 - **Prompt/Auftrag:** prompts/032-engine-buch-buehne.md
 - **Ergebnis:** Vorher auf vier GPU-Formaten, A/B vorab festgelegt: Desktop und Handy Inhalt, jeweils ab-3.
 - **Belege:** _work/qa/r3-engine-buehne/vorher
+
+### 010 · 2026-12-14 03:09 CET · Abnahme Buchbühne
+- **Agent/Rolle:** schneekugel-engine / Kochbuch
+- **Modell/Tool:** OpenAI API (Modell-ID nicht offengelegt), analyze_image openai/gpt-5
+- **Prompt/Auftrag:** prompts/032-engine-buch-buehne.md
+- **Ergebnis:** Desktop B nachher, Handy zunächst B vorher, nach stärkerem Schatten und seitlich mehr Holz B nachher. Finale Motive 2/2. GPU mindestens 16,20 px und 7,76:1.
+- **Belege:** tests/buch.mjs und tests/rezept.mjs --gpu fehlerfrei; _work/qa/r3-engine-buehne/{nachher,mobil2,ab}
