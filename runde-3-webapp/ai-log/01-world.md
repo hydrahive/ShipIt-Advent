@@ -331,3 +331,38 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Bildurteil Handy-Folge (openai/gpt-5):** „Kaminfeuer und Ofenglut klar sichtbar, wirken warm und plausibel. Funken kaum erkennbar. Baumlichter stimmig, nicht übertrieben. Mehlstaub sichtbar, aber sehr gleichmäßig – etwas gestellt. Lichtflackern lässt sich in Standbildern kaum beurteilen; die drei Zeitpunkte zeigen kaum Veränderung. Insgesamt eher natürlich, leicht inszeniert.“
 - **Ausschnitt Handy:** „Drei nebeneinander stehende Aufnahmen eines Kaminfeuers: brennende Holzscheite, lodernde Flammen, aufsteigende Funken, unten Glut; dahinter eine gemauerte Feuerstelle.“
 - **Kachel-Maximum** (32 px, Frames 1/8): Desktop gesamt 33,3, Feuer 29,9; Handy gesamt 16,0, Feuer 12,0 von 255.
+
+### 048 · 2026-12-14 02:13 CET · Weltfotos A – Basler Brunsli bis Polvorones
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/029-realismus-weltfotos.md – Paket A
+- **Ergebnis:** basler-brunsli, pepparkakor, melomakarona, kourabiedes, polvorones
+- **Belege:** Mensch-Frage je Motiv: NEIN. SHA256 in assets.jsonl
+
+### 049 · 2026-12-14 02:16 CET · Weltfotos A – Ricciarelli bis Piparkoogid
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/029-realismus-weltfotos.md – Paket A
+- **Ergebnis:** ricciarelli, mexican-wedding-cookies, shortbread, krumkake, piparkook
+- **Belege:** Mensch-Frage je Motiv: NEIN. SHA256 in assets.jsonl
+
+### 050 · 2026-12-14 02:22 CET · Weltfotos A – Matcha-Schneebälle bis Bûche de Noël
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/029-realismus-weltfotos.md – Paket A
+- **Ergebnis:** snowball-matcha, ghoriba, panettone, pandoro, buche-de-noel
+- **Belege:** Mensch-Frage je Motiv: NEIN. SHA256 in assets.jsonl
+
+### 051 · 2026-12-14 02:24 CET · Weltfotos A – Christmas Pudding bis Rosca de Reyes
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/029-realismus-weltfotos.md – Paket A
+- **Ergebnis:** christmas-pudding, christmas-cake, bolo-rei, roscon-de-reyes, rosca-de-reyes
+- **Belege:** Mensch-Frage je Motiv: NEIN. SHA256 in assets.jsonl
+
+### 052 · 2026-12-14 02:24 CET · Weltfotos A – Kerststol, Julekake und Makowiec
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/029-realismus-weltfotos.md – Paket A
+- **Ergebnis:** kerststol, julekake, makowiec
+- **Belege:** Mensch-Frage je Motiv: NEIN. SHA256 in assets.jsonl
