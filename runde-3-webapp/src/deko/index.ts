@@ -1,3 +1,6 @@
+import { gliederpuppe } from './elf';
+import { schneefall } from './schnee';
+import { lichter } from './licht';
 import { werkbank } from "./werkbank";
 import { plakette, symbol } from "./symbole";
 export { plakette, symbol };
@@ -37,46 +40,6 @@ function ebene(id: string) {
   return el;
 }
 
-function schneefall(canvas: HTMLCanvasElement) {
-  const ctx = canvas.getContext('2d')!;
-  const flocken = Array.from({length: 66}, () => ({x: Math.random(), y: Math.random(), r: .75 + Math.random()*1.8}));
-  function groesse() {
-    canvas.width = innerWidth;
-    canvas.height = innerHeight;
-  }
-  groesse();
-  addEventListener('resize', groesse);
-  let raf = 0, zuletzt = 0, frames = 0, ms = 0;
-  function zeichne(t: number) {
-    raf = requestAnimationFrame(zeichne);
-    if (t - zuletzt < 32) return;
-    const start = performance.now();
-    const dt = Math.min(60,t-zuletzt);
-    zuletzt = t;
-    const {width:w, height:h} = canvas;
-    ctx.clearRect(0,0,w,h);
-    ctx.fillStyle = '#fffaf2af';
-    ctx.beginPath();
-    for (const f of flocken) {
-      f.y = (f.y + dt*.018*f.r/h) % 1;
-      const x = f.x*w + 12*Math.sin(t*.0007+f.r*8);
-      ctx.moveTo(x+f.r,f.y*h);
-      ctx.arc(x,f.y*h,f.r,0,Math.PI*2);
-    }
-    ctx.fill();
-    frames++;
-    ms += performance.now()-start;
-  }
-  return {
-    messung: () => ({frames, ms:ms/frames}),
-    aktiv(an: boolean) {
-      cancelAnimationFrame(raf);
-      canvas.hidden = !an;
-      if (an) raf = requestAnimationFrame(zeichne);
-    }
-  };
-}
-
 export function init(): void {
   randEinrichten();
   werkbank();
@@ -94,13 +57,13 @@ export function init(): void {
       <label class="schalter"><input type="checkbox">Schnee aus</label>
       <label class="schalter"><input type="checkbox">Weniger Bewegung</label>
     </div>
-    <button class="elf-tipp" aria-label="Nächster Elfentipp"><img loading="lazy" src="./bilder/figuren/elf-winkt.webp" alt=""></button>
+    <button class="elf-tipp" aria-label="Nächster Elfentipp"></button>
     <div class="elf-blase" hidden><output aria-live="polite"></output>
       <button class="elf-zu" aria-label="Elfentipp schließen">✕</button>
     </div>`;
   const [aus, weniger] = elf.querySelectorAll('input');
   const [rad, figur] = elf.querySelectorAll('button');
-  const bild = figur.querySelector('img')!;
+  const bewege = gliederpuppe(figur);
   const optionen = elf.querySelector<HTMLElement>('.elf-optionen')!;
   const blase = elf.querySelector<HTMLElement>('.elf-blase')!;
   const spruch = elf.querySelector('output')!;
@@ -115,6 +78,7 @@ export function init(): void {
     weniger.disabled = media.matches;
     aus.checked = ruhe || prefs.aus;
     aus.disabled = ruhe;
+    bewege(!ruhe && !document.hidden);
     schnee.aktiv(!aus.checked && !document.hidden);
     if (ruhe) deko.querySelectorAll('.staub').forEach(el => el.remove());
   }
@@ -135,7 +99,6 @@ export function init(): void {
     clearTimeout(ende);
     if (blase.contains(document.activeElement)) figur.focus({preventScroll:true});
     blase.hidden = true;
-    bild.src = './bilder/figuren/elf-winkt.webp';
   }
   function klappe(offen: boolean) {
     optionen.hidden = !offen;
@@ -153,9 +116,8 @@ export function init(): void {
     if (!optionen.hidden) { klappe(false); rad.focus(); }
     else still();
   };
-  function sage(text: string, pose = 'zeigt') {
+  function sage(text: string) {
     if (!optionen.hidden || document.hidden) return;
-    bild.src = `./bilder/figuren/elf-${pose}.webp`;
     spruch.textContent = text;
     blase.hidden = false;
     clearTimeout(ende);
@@ -163,7 +125,7 @@ export function init(): void {
   }
   function tipp() {
     const auswahl = [...gruppe, ...tipps];
-    sage(auswahl[i % auswahl.length], i++ % 2 ? 'zeigt' : 'backt');
+    sage(auswahl[i++ % auswahl.length]);
   }
   figur.onclick = () => { klappe(false); tipp(); };
   setInterval(() => {
@@ -183,17 +145,7 @@ export function init(): void {
     i = 0;
   });
 
-  const kette = deko.querySelector('.kette')!;
-  for (let j=0; j<20; j++) {
-    const licht = document.createElement('button');
-    licht.setAttribute('aria-label', `Licht ${j+1} aufblitzen lassen`);
-    licht.style.setProperty('--hang', `${3+10*Math.abs(Math.sin(j*Math.PI/5))}px`);
-    licht.style.animationDelay = `${-j*.73}s`;
-    licht.onclick = () => {
-      if (!ruhe) licht.animate([{filter:'brightness(3)',scale:1.6},{filter:'none',scale:1}], {duration:600});
-    };
-    kette.append(licht);
-  }
+  lichter(deko.querySelector<HTMLElement>('.kette')!);
   on('route', ({von,nach}) => {
     if (!von || von === nach || ruhe || document.hidden) return;
     for (let j=0; j<18; j++) {
@@ -204,5 +156,5 @@ export function init(): void {
     }
   });
   const w = window as Window & {__R3__?: Record<string,unknown>};
-  (w.__R3__ ??= {}).deko = { plakette, symbol, sage, messung:schnee.messung, schnee(an:boolean) { prefs.aus = !an; speichern(); } };
+  (w.__R3__ ??= {}).deko = { plakette, symbol, sage, zeitraffer:schnee.zeitraffer, messung:schnee.messung, schnee(an:boolean) { prefs.aus = !an; speichern(); } };
 }

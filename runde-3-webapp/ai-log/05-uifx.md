@@ -141,3 +141,52 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Stil, Deko und Elf (fx, 003/0
 - **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
 - **Ergebnis:** Suche, Zutaten und Einband je 3:0 für die Werkstatt. Timer 2:1, beide Seitenreihenfolgen für die Werkstatt. Suchplaketten per GPU-Vorschau, Einbau durch Lead.
 - **Belege:** Vulkan RTX 5060 Ti, npm run typecheck, npm run build, SHIPIT_PORT=18263 mit-sperre.sh node tests/deko.mjs: Exit 0, fehler:[], 17,73:1. _work/qa/r3-fx-gestalt/test.log; ab-paar.py + analyze_image openai/gpt-5: Suche ABB, Zutaten ABB, Timer ABB, Einband ABB.
+
+### 021 · 2026-12-14 02:06 CET · feat(r3): Pendelnde Glaslichter mit Messing und Lichtschein
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
+- **Ergebnis:** Glühdraht, Reflexe, Lichthöfe und ein durchhängender Draht ersetzen die flachen Punkte. Bei vorhandener Hütte entfällt der Filz.
+- **Belege:** Vorher auf 83f07cb, Vulkan _work/qa/r3-fx-licht/vor-*.png; src/deko/licht.ts.
+
+### 022 · 2026-12-14 02:07 CET · feat(r3): Schnee in Böen über Buch und Kabel verwehen lassen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
+- **Ergebnis:** Tiefensprites und Höhenprofile simulieren Ablagerung, Windabtrag und ankerabhängiges Tauen; reduzierte Partikelzahl für Handy.
+- **Belege:** src/deko/schnee.ts; Anker-API oder cover-Umrechnung der lokalen JSON-Datei.
+
+### 023 · 2026-12-14 02:08 CET · asset(r3): Sechs Ebenen aus den registrierten Elfen freistellen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
+- **Ergebnis:** Die Originalfigur bleibt durch transparente Polygonzuschnitte in gemeinsamer Bildgröße erhalten.
+- **Belege:** scripts/ailog.sh asset ×6, scripts/credits.py; Originale elf-winkt und elf-backt.
+
+### 024 · 2026-12-14 02:08 CET · feat(r3): Elfen mit Blickkontakt und gefederter Mütze beleben
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
+- **Ergebnis:** Gelenke, Lidbewegung, Atem, Teigrolle, Winken und Ereignissprünge reagieren auf Eingabe und Bewegungseinstellungen.
+- **Belege:** src/deko/elf.ts, src/styles/deko.css; ankerabhängiges Randlicht und Tischschatten.
+
+### 025 · 2026-12-14 02:08 CET · test(r3): Schneeprofile, Ereignissprung und Bewegungspause prüfen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
+- **Ergebnis:** Die 32-Pixel-Kette braucht etwas mehr Abstand zum Menü. Eine Sequenz zeigt die Böe und das Winken.
+- **Belege:** tests/deko.mjs mit 60 s Schneefall und 90 s Tauphase; echter Renderpfad separat gemessen.
+
+### 026 · 2026-12-14 02:12 CET · fix(r3): Glasreflex betonen und Winkprobe vom Spruchtest trennen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
+- **Ergebnis:** Die Winkprobe verbrauchte den ersten Spruch. Ein frischer Seitenstart trennt die Prüfungen; zusätzlich Anker auf dem echten Hüttenbild messen.
+- **Belege:** tests/deko.mjs und src/styles/deko.css. Vorlauf: Spruchtest Desktop nach Winkprobe rot.
+
+### 027 · 2026-12-14 02:19 CET · docs(r3): GPU-Zeiten und verblindete Gegenproben festhalten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
+- **Ergebnis:** Lichter und Elf je 3:0, Schnee 2:1 für Nachher. Die inkonsistente Schnee-Gegenprobe wird durch gemessenen Aufbau und Abtrag ergänzt.
+- **Belege:** tests/deko.mjs unter Sperre, Port 18263, Exit 0, RTX 5060 Ti: Handy 0,280, Tablet 0,522, Desktop 0,513 ms pro Schneeframe (je 60), Maximum Haube 10 px, danach 7,12/7,12/5,79 px. Bildpaare gegen 83f07cb, ab-paar.py + openai/gpt-5: ABA/BBB/ABB. _work/qa/r3-fx-licht/test.log, folge-0 bis -9.

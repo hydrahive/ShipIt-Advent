@@ -1,22 +1,39 @@
 #deko { position:fixed; inset:0; z-index:10; overflow:hidden; pointer-events:none; }
 #deko canvas { position:absolute; inset:0; }
-#deko .kette { display:flex; justify-content:space-around; border-top:2px solid var(--schwarz); }
+#deko .kette {
+  display:flex; justify-content:space-around; height:32px;
+  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'><path id='k' d='M0 3Q50 13 100 3' fill='none' stroke='%23110e09' stroke-width='4'/><use href='%23k' stroke-dasharray='1 1' opacity='.6' transform='translate(0 -1)'/><path d='M0 2Q50 12 100 2' fill='none' stroke='%2387794c' stroke-width='1.5' stroke-dasharray='1 1'/></svg>") top left/25% 12px repeat-x;
+}
 #deko button {
-  position:relative; pointer-events:auto; width:26px; height:26px; border:0; padding:0;
-  background:transparent; color:var(--weiss); animation:funkeln 4s infinite ease-in-out;
+  position:relative; pointer-events:auto; width:30px; height:32px; border:0; padding:0;
+  background:transparent; color:var(--farbe); animation:farblauf 32s var(--phase) infinite;
 }
-#deko button:nth-child(4n) { color:var(--gold); }
-#deko button:nth-child(4n+1) { color:var(--rot); }
-#deko button:nth-child(4n+2) { color:var(--gruen); }
-#deko button::before,#deko button::after { content:''; position:absolute; left:50%; translate:-50%; }
-#deko button::before { top:0; width:3px; height:var(--hang); background:var(--schwarz); }
-#deko button::after {
-  top:var(--hang); width:10px; height:14px; border-radius:45% 45% 60% 60%;
-  background:radial-gradient(circle at 35% 35%,white,transparent 35%), currentColor;
-  box-shadow:0 0 10px 3px currentColor, inset 0 0 3px white;
+#deko button::before {
+  content:''; position:absolute; pointer-events:none; top:-20px; left:50%; translate:-50%; width:170px; height:225px;
+  background:radial-gradient(ellipse at 50% 20%,currentColor,transparent 71%); opacity:.23; mix-blend-mode:screen;
 }
-@media (max-width:720px) { #deko button:nth-child(n+11) { display:none; } }
-@keyframes funkeln { 50% { filter:brightness(1.9); } }
+.fassung {
+  position:absolute; left:10px; top:var(--hang); width:10px; height:6px; border-radius:2px;
+  background:repeating-linear-gradient(#29170377 0 1px,transparent 1px 2px),linear-gradient(90deg,#563619,#fff2ac,#ac7435,#492917);
+  transform-origin:50% 0; animation:pendel 4.7s var(--phase) infinite ease-in-out;
+}
+.glas {
+  position:absolute; top:5px; left:-2px; width:14px; height:19px; border-radius:42% 42% 56% 56%;
+  background:radial-gradient(ellipse 20% 30% at 24% 31%,white 15%,#fffb 36%,transparent 80%),
+    radial-gradient(ellipse at 62% 85%,#fffc,transparent 15%),radial-gradient(ellipse at 50% 58%,#fff9b4,currentColor 42%,#38140a 92%);
+  box-shadow:inset 1px 0 2px #fff9,inset -1px 0 2px #fffdba99,0 0 6px currentColor,0 0 16px 3px currentColor;
+  animation:flackern 21s var(--phase) infinite;
+}
+.glas::before { content:''; position:absolute; inset:-30px; pointer-events:none; mix-blend-mode:plus-lighter;
+  background:radial-gradient(closest-side,currentColor 5%,transparent 72%); opacity:.4; }
+.glas::after { content:''; position:absolute; inset:1px 2px 3px; border-radius:50%;
+  border-left:1px solid #fff9; border-bottom:1px solid #fff8; rotate:19deg; }
+.glas svg { position:relative; display:block; filter:drop-shadow(0 1px 1px #621e0b); }
+@keyframes farblauf { 42%,55% { color:var(--wechsel); } }
+@keyframes pendel { 0%,100% { transform:rotate(-7deg); } 50% { transform:rotate(8deg); } }
+@keyframes flackern { 79%,80%,81% { opacity:1 } 79.5%,80.5% { opacity:.58 } }
+body:has(#huette) .werkbank { display:none; }
+body:has(#huette) #app:has(.buch) { background:none; }
 #deko .staub { position:absolute; top:75%; left:50%; width:5px; height:5px; background:white; border-radius:50%; box-shadow:0 0 6px white; }
 #elf {
   position:fixed; z-index:30; right:max(.5rem,env(safe-area-inset-right)); bottom:max(.5rem,env(safe-area-inset-bottom));
@@ -27,11 +44,28 @@
   background:linear-gradient(170deg,var(--rot) 48%,var(--rot-dunkel) 50%); border-radius:11px 8px;
   box-shadow:0 3px var(--schwarz); outline:1px dashed var(--weiss); outline-offset:-5px; }
 #elf .elf-tipp { width:90px; height:130px; background:transparent; }
-#elf img {
-  display:block; width:100%; height:100%; object-fit:contain; transform-origin:bottom;
-  filter:drop-shadow(0 0 1px var(--weiss)) drop-shadow(0 0 5px var(--papier)); animation:wippen 5s infinite;
-}
-@keyframes wippen { 50% { transform:rotate(2deg) translateY(-2px); } }
+#elf .elf-tipp { position:relative; }
+.elf-tipp::before { content:''; position:absolute; bottom:0; left:9%; width:90%; height:10%; background:radial-gradient(ellipse,#170c03cb,transparent 70%); }
+.puppe,.puppe img,.elf-kopf { position:absolute; inset:0; display:block; width:100%; height:100%; pointer-events:none; }
+.puppe { transform-origin:50% 97%; animation:atmen 3.2s ease-in-out infinite; filter:drop-shadow(0 0 3px #fff3c994); }
+.elf-kopf { transform-origin:52% 42%; }
+.teil-hut { transform-origin:47% 20%; }
+.teil-hand { transform-origin:67% 46%; }
+.teil-arm { transform-origin:36% 50%; animation:baumeln 4s ease-in-out infinite; }
+.elf-kopf i { position:absolute; top:27.5%; left:44%; width:5%; height:3.8%; background:#efad73; border-radius:50%;
+  box-shadow:inset 0 -2px #4e2917; opacity:0; animation:blinzeln 4.3s infinite; }
+.elf-kopf i+i { left:62.6%; top:24.6%; }
+.teil-rolle { opacity:0; transform-origin:55% 56%; }
+[data-aktion=backen] .teil-rolle { opacity:1; animation:kneten .8s ease-in-out infinite; }
+[data-aktion=backen] :is(.teil-hand,.teil-arm) { opacity:0; }
+[data-aktion=winken] .teil-hand { animation:winken .42s ease-in-out 3; }
+.puppe[data-aktion=freude] { animation:huepfen .52s ease-in-out 2; }
+@keyframes atmen { 50% { transform:scale(.987,1.022); } }
+@keyframes baumeln { 50% { transform:rotate(5deg); } }
+@keyframes blinzeln { 93%,97% { opacity:0; } 94%,96% { opacity:1; } }
+@keyframes kneten { 50% { transform:rotate(-9deg) translateY(3%); } }
+@keyframes winken { 50% { transform:rotate(-29deg); } }
+@keyframes huepfen { 15% { transform:scaleY(.94); } 52% { transform:translateY(-13%) rotate(-5deg); } }
 #elf .elf-blase,#elf .elf-optionen {
   position:absolute; right:0; bottom:calc(100% + 10px); background:var(--weiss); border:2px solid var(--gruen);
   border-radius:1rem; box-shadow:var(--schatten); width:min(190px,70vw); padding:6px 10px;
@@ -56,9 +90,9 @@
   }
 }
 /* Eigene Zeile für den Lichterdraht über der Bedienleiste. */
-#app:has(.buch) { box-sizing:border-box; padding-top:calc(24px + env(safe-area-inset-top)); }
+#app:has(.buch) { box-sizing:border-box; padding-top:calc(34px + env(safe-area-inset-top)); }
 @media (max-height:550px) {
-  #app:has(.buch) { padding-top:calc(32px + env(safe-area-inset-top)); }
+  #app:has(.buch) { padding-top:calc(50px + env(safe-area-inset-top)); }
 }
 html[data-ruhe] :is(#deko,#elf) * { animation:none; }
 @media print { #deko,#elf { display:none; } }
