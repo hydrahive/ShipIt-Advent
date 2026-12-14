@@ -1,3 +1,4 @@
+import { schritteVorbereiten } from './schritte';
 import { sanduhr, fuellung } from './sand';
 import './ablauf.css';
 import { emit, on } from '../core/events';
@@ -92,7 +93,10 @@ function restzeit(ms: number) {
 const ansichten = new Map<HTMLElement, () => void>();
 export function ablaufAnzeige(rezept: Rezept, el: HTMLElement): () => void {
   ansichten.get(el)?.();
-  el.innerHTML = `<button class="knopf gruen ab-start" aria-label="Ablauf starten">▶ Ablauf starten</button>
+  schritteVorbereiten(el.parentElement!, rezept);
+  el.innerHTML = `<div class="ablauf-einstieg">
+    <p><strong>Backen mit Ablauf:</strong> Ich führe dich Schritt für Schritt und stelle die Uhren selbst.</p>
+    <button class="ablauf-start" aria-label="Ablauf starten">▶ Ablauf starten</button></div>
     <div class="ab-lauf" hidden><div class="ab-info">${sanduhr}<strong></strong></div>
     <div class="ab-tasten"><button aria-label="Zurück">⏮</button><button aria-label="Pause">Ⅱ</button>
     <button aria-label="Erledigt">Erledigt ✓</button><button aria-label="Überspringen">⏭</button>
@@ -112,7 +116,7 @@ export function ablaufAnzeige(rezept: Rezept, el: HTMLElement): () => void {
   function zeichne() {
     const z = zustand();
     const aktiv = z?.rezeptId === rezept.id;
-    start.hidden = aktiv;
+    start.parentElement!.hidden = aktiv;
     block.hidden = !aktiv;
     el.parentElement?.querySelectorAll('.rz-schritt').forEach((e,i) => e.toggleAttribute('data-aktiv', aktiv && i+1 === z.schritt));
     if (!aktiv) return;

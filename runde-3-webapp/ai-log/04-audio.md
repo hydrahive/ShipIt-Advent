@@ -218,3 +218,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
 - **Ergebnis:** Ab der dritten Uhr rückt die Eingabe in eine Zeile, damit das Ende der dritten Karte sichtbar bleibt.
 - **Belege:** src/timer/timer.css; Integrationsprobe mit 021
+
+### 032 · 2026-12-14 03:25 CET · Eine Startaktion statt konkurrierender Schrittknöpfe anbieten
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/034-audio-ablauf-klar.md
+- **Ergebnis:** Die Schrittliste wird Lesetext mit Zeitangaben. Nur das aufklappbare Menü stellt eine Einzeluhr, ohne das frühere Uhrsymbol.
+- **Belege:** src/timer/schritte.ts, ablauf.ts, ablauf.css, tests/timer.mjs
