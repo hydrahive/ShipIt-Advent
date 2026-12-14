@@ -42,6 +42,27 @@ try {
     const anzahl = await page.locator('.buch-papier').count();
     assert.equal(anzahl, width >= 900 ? 2 : 1);
     await shot(name === 'desktop' ? 'doppelseite' : name);
+    async function messen() {
+      await page.evaluate(async () => {
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        await Promise.all(document.querySelector('.buch').getAnimations().map(a=>a.finished));
+      });
+      return page.locator('.buch-buehne').boundingBox();
+    }
+    const tisch = await messen();
+    assert.ok(tisch.y >= height * (width >= 900 ? 1/3 : .25),JSON.stringify(tisch));
+    if (width >= 900) assert.ok(tisch.width <= width*.58 && tisch.height <= height*.7);
+    assert.equal(await page.locator('.elf-rand:visible').count(),0);
+    assert.equal(await page.locator('#elf .elf-tipp:visible').count(),1);
+    assert.ok(await page.locator('.buch-papier .rand-0:visible').count());
+    assert.equal(await page.locator('.buch-mehr span:visible').count(),1);
+    const band = await page.locator('.buch-fuss').boundingBox();
+    assert.ok(band.y <= tisch.y+tisch.height && band.y+band.height <= height);
+    await page.locator('.buch-nah').tap();
+    const nah = await messen();
+    assert.ok(nah.height > tisch.height && nah.y < tisch.y, JSON.stringify({tisch,nah}));
+    await page.locator('.buch-nah').tap();
+    assert.deepEqual(await messen(),tisch);
     const ton = page.locator('.ton-feld button');
     if (await ton.count()) {
       assert.ok(await page.evaluate(() => window.papier > 0));
@@ -126,7 +147,7 @@ try {
     direkt.on('console', m => { if (m.type() === 'error') fehler.push(m.text()); });
     await direkt.goto(page.url(),{waitUntil:'networkidle'});
     assert.equal(await direkt.locator('[data-hash="#/rezept/vanillekipferl/zutaten"]').count(),1);
-    geraete.push({width,height,anzahl,folge});
+    geraete.push({width,height,anzahl,folge,buch:[tisch.width,tisch.height,tisch.y].map(Math.round),nah:Math.round(nah.height)});
     await page.context().close();
   }
   assert.deepEqual(fehler,[]);
