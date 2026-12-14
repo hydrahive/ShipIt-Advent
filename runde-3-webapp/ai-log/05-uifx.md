@@ -99,3 +99,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
 - **Ergebnis:** Die Felder behalten die lesbare Eingabeschrift und den zweifarbigen Fokus.
 - **Belege:** src/styles/basis.css, nur Formularfelder innerhalb des Buchpapiers.
+
+### 015 · 2026-12-14 01:10 CET · fix(r3): Lichterkette und Bedienleiste getrennt anordnen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Eine eigene Zeile hält die Lichter frei; das Timerband lässt links Platz für die Lesezeichen.
+- **Belege:** src/timer/timer.css nur oberer Versatz und linker Abstand, src/styles/deko.css.

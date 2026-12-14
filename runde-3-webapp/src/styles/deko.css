@@ -55,10 +55,10 @@
     box-sizing:border-box; padding-bottom:var(--elf-platz, 10rem);
   }
 }
-/* Lesezeichen links oben frei lassen, auch während des Aufblitzens. */
-@media (max-width:1049px), (max-height:719px) {
-  #deko .kette { padding-left:max(175px,calc(50vw - 165px)); }
-  #deko button:nth-child(n+7) { display:none; }
+/* Eigene Zeile für den Lichterdraht über der Bedienleiste. */
+#app:has(.buch) { box-sizing:border-box; padding-top:calc(24px + env(safe-area-inset-top)); }
+@media (max-height:550px) {
+  #app:has(.buch) { padding-top:calc(32px + env(safe-area-inset-top)); }
 }
 html[data-ruhe] :is(#deko,#elf) * { animation:none; }
 @media print { #deko,#elf { display:none; } }
