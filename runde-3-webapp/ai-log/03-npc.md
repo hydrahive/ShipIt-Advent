@@ -127,3 +127,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/014-npc-doku-werkzeuge.md
 - **Ergebnis:** Der Plattformstatus bleibt unabhängig vom Merge sichtbar. Aufrufe ohne Auftrag zählen separat.
 - **Belege:** scripts/plattform-protokoll.py runde-3-webapp/ai-log/AUFTRAEGE.md
+
+### 019 · 2026-12-14 01:00 CET · Protokoll je Runde gegen die richtige Plattformquelle prüfen
+- **Agent/Rolle:** schneekugel-npc / KI-Nachweis
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/014-npc-doku-werkzeuge.md
+- **Ergebnis:** R3 zählt nummerierte Lead-Abschnitte, erkennt unbesetzte Reserve-Rollen und prüft jede Delegation einzeln. R2 bleibt im Buddy-Modus.
+- **Belege:** scripts/protokoll-check.sh
