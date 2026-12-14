@@ -8,3 +8,6 @@
   .ton-feld { order:10 }
 }
 #ton-menue small:not(:empty) { display:block; width:min(13rem,56vw); font-size:.9rem; line-height:1.35; padding:.45rem 0; border-top:1px dashed var(--gruen); color:var(--gruen-dunkel) }
+
+/* Lead 023: Hinweis Ton-Freigabe nach Neuladen (018 W4) */
+.ton-hinweis { pointer-events:auto; font:700 1rem var(--hand, cursive); padding:.4rem .8rem; border:0; cursor:pointer; rotate:-1deg; }

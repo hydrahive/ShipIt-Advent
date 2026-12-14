@@ -156,6 +156,22 @@ export function init() {
     }
   }
   on('timer:tick', pruefe);
+  // Lead 023 (Prüfung 018 W4): Nach dem Neuladen darf der Browser erst nach einer Berührung Ton abspielen.
+  // Laufen dann Timer, zeigen wir einen deutlichen Hinweis, bis einmal getippt wurde.
+  const tonHinweis = () => {
+    if (!ton.klaenge || navigator.userActivation?.hasBeenActive || document.getElementById('ton-hinweis')) return;
+    if (!alle().length) return;
+    const h = document.createElement('button');
+    h.id = 'ton-hinweis'; h.type = 'button'; h.className = 'zettel ton-hinweis';
+    h.textContent = '🔔 Einmal tippen, damit die Eieruhr klingeln darf';
+    h.setAttribute('aria-label', 'Ton für die Eieruhren freigeben');
+    h.onclick = () => { freigabe(); h.remove(); };
+    (document.getElementById('leiste') ?? document.body).append(h);
+    const weg = () => { h.remove(); removeEventListener('pointerdown', weg, true); };
+    addEventListener('pointerdown', weg, true);
+  };
+  setTimeout(tonHinweis, 600);
+  on('timer:fertig', tonHinweis);
   on('timer:fertig', () => spiele('glocke'));
   pruefe();
 }

@@ -157,3 +157,15 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
 - **025** an den neuen Spezialisten `schneekugel-rezepte` (2145bbb5): Kuchen, Stollen & Festbrote 4–24. **032** an engine (c85fa501): Buch kleiner und Hütte sichtbar, Elf nur einmal (Randfiguren raus), Bedienung als Bändchen am Buch, Zettel im Buchblock (Befund Rundgang 3).
 - Laufend damit: 029A Fotos, 030 3D-Hütte, 031 Datenkorrekturen, 025, 032. Warteschlange: 026 Süßes (npc, nach 031), 027 Festessen, 028 Getränke (rezepte, nach 025), 029B–D Fotos.
 - `plattform-protokoll.py index-r3` brach am Folgeauftrag 019b ab (kein Pfad im Text). Erkennt jetzt „Folgeauftrag NNNb“, Unklares wird als „(Folge)“ eingetragen statt abzubrechen. Offene Prompt-Verweise (b) betreffen nur Briefings, die erst über diesen Index referenziert werden.
+
+## 023 · 2026-12-14 02:44–03:35 CET · Merge 031 (Datenkorrekturen 018) und 029A (23 Weltfotos); Oberfläche dazu
+- **031** npc (c9a4c76f): K1 Suchabsicht („ohne ei“, „vegan“ …) wird als Filter erkannt, 0 unpassende Treffer; K2 Sulfite an Orangeat, Zitronat, Rosinen, Trockenfrüchten, Essig (6 von 39 Rezepten jetzt ausgeschlossen); W1 `freierZucker` und `hinweisKH` im Vertrag, Diabetes-Filter 23 → 22; W2 Fruktose an Zuckerarten und HFI-Hinweis; W3 halbe Eier; N1–N8.
+- **029A** realismus (163cb077): 23 Fotos, Mensch-Frage 23× NEIN. Lead-Kontaktbogen-Prüfung: „Alle 23 Motive passen landestypisch exakt … Einheitlichkeit 9/10“, nur `piparkook` minimal abweichend (Tuch statt Karo).
+- **Lead-Oberfläche für 031:**
+  - Suche: Erkannte Wünsche erscheinen als Chip „🔎 Ohne Ei ✓“, ein Tipp übernimmt sie ins Profil; „ohne <unbekannt>“ zeigt einen Warnzettel. Neuer Test `tests/suche-absicht.mjs`: „ohne ei“ 21, „vegan“ 11, „ohne nuss“ 20, „ohne milch“ 19 Treffer, **0 falsch**, Chip da, Übernahme ins Profil ✓.
+  - Rezept: Plakette heißt jetzt „≤ 5 g freier Zucker · x BE“ statt „Zuckerarm“, dazu Zeile „davon x g frei (zugesetzt, Saft, Honig, Sirup)“, Hinweis ab 3 BE, eine Nachkommastelle.
+  - Ton: Nach dem Neuladen mit gestellten Uhren erscheint „🔔 Einmal tippen, damit die Eieruhr klingeln darf“ (018 W4).
+- Gesamtlauf 14: planer 1, rezept 1, Ursachen:
+  - planer: „2.5 Eier“, denn halbe Eier aus 031 trafen auf eine Stückanzeige ohne Bruch (echter Anzeigefehler) → `src/planer/einkauf.ts` zeigt „2 ½ Eier“, Test prüft „kein Dezimalpunkt“. Zitronensaft heißt jetzt „…, frisch gepresst“.
+  - rezept: Soll-Werte auf eine Nachkommastelle; Diabetes-Liste über `info().diabetesGeeignet` (Kinderpunsch fällt jetzt wegen Saftzucker richtig raus); **`tauschTipps` stürzte bei Teilfiltern ohne `text` ab** (031) → robust gemacht.
+- **Gesamtlauf 15: 13/13 grün** (+ neuer Test suche-absicht grün).

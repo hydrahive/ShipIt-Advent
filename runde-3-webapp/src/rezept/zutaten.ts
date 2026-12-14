@@ -10,7 +10,8 @@ import { plakette } from '../deko/index';
 
 // Pro Rezept merken, auch wenn der Leser kurz zur Eieruhr blättert.
 const mengen = new Map<string, number>();
-const dezimal = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
+// Lead 023 (Prüfung 018, N2): eine Nachkommastelle – die Werte sind Schätzungen.
+const dezimal = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 });
 
 function mengenListe(r: Rezept, faktor: number) {
   const liste = element('div', 'rz-mengen');
@@ -87,16 +88,18 @@ export function zutaten(r: Rezept, el: HTMLElement) {
   // Einheitliche, gezeichnete Symbole (fx 016) statt Emoji/Kürzel-Mischung.
   if (werte.vegan) plaketten.append(plakette('vegan', 'Vegan'));
   else if (werte.vegetarisch) plaketten.append(plakette('vegetarisch', 'Vegetarisch'));
-  if (werte.diabetesGeeignet) plaketten.append(plakette('diabetes', 'Zuckerarm'));
+  // Lead 023 (018 W1): nicht „Zuckerarm“ – genau sagen, was geprüft wird, BE daneben.
+  if (werte.diabetesGeeignet) plaketten.append(plakette('diabetes', `≤ 5 g freier Zucker · ${dezimal.format(werte.jeStueck.be)} BE`));
   for (const a of werte.allergene) plaketten.append(plakette(a, ALLERGEN_NAMEN[a]));
   for (const u of werte.unvertraeglich) plaketten.append(plakette(u, UNVERTRAEGLICH_NAMEN[u]));
   const n = werte.jeStueck;
   const kasten = element('section', 'rz-werte');
   const pro = einheit === 'portionen' ? 'Portion' : 'Stück';
   kasten.append(element('h3', '', `Nährwerte je ${pro}`),
-    element('p', '', `${dezimal.format(n.kh)} g KH · ${dezimal.format(n.zucker)} g Zucker`),
+    element('p', '', `${dezimal.format(n.kh)} g KH · ${dezimal.format(n.zucker)} g Zucker, davon ${dezimal.format(n.freierZucker)} g frei (zugesetzt, Saft, Honig, Sirup)`),
     element('strong', '', `${dezimal.format(n.be)} BE · ${dezimal.format(n.ke)} KE`),
-    element('p', '', `Diabetes-Filter: ${werte.diabetesGeeignet ? 'passt (≤ 5 g' : 'passt nicht (> 5 g'} zugesetzter Zucker je ${pro}).`),
+    element('p', '', `Diabetes-Filter: ${werte.diabetesGeeignet ? 'passt (≤ 5 g' : 'passt nicht (> 5 g'} freier Zucker je ${pro}).`),
+    ...(werte.hinweisKH ? [element('p', 'rz-hinweis rz-kh', `Achtung: ${dezimal.format(n.be)} BE je ${pro} – viele Kohlenhydrate, auch wenn wenig Zucker zugesetzt ist.`)] : []),
     element('p', 'rz-hinweis', HINWEIS));
   seite.append(plaketten, tipps, kasten);
   geschichte(r, seite);

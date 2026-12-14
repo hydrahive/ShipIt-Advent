@@ -44,7 +44,9 @@ try {
     assert.deepEqual(await q('[data-abteilung]').evaluateAll(els=>els.map(e=>e.dataset.abteilung)),
       ['obst-gemuese','nuesse-trockenobst','backzutaten','gewuerze','milch-kuehl']);
     assert.equal(await q('[data-z=butter] .pl-name').innerText(),`${butter} g Butter`);
-    assert.match(await q('[data-z=ei] .pl-name').innerText(),/^2 /);
+    // Lead 023: seit 031 halbe Eier möglich (Vanillekipferl ×1,25) – Anzeige als Bruch, nie als Dezimalpunkt.
+    assert.match(await q('[data-z=ei] .pl-name').innerText(),/^2( ½)? /);
+    assert.doesNotMatch(await q('[data-z=ei] .pl-name').innerText(),/\d\.\d/);
     assert.match(await q('[data-z=vanille] .pl-name').innerText(),/^¾ TL/);
     await tap('[data-z=saft] label b');
     assert(await q('[data-z=saft] input').isChecked());
@@ -174,7 +176,7 @@ try {
     assert.equal(await q('.pl-karte').count(),2);
     if(name==='Desktop') {
       await page.evaluate(()=>window.__R3__.planer.inKorb('pfeffernuesse'));
-      assert.equal(await q('[data-z=saft] .pl-name').innerText(),'20 g Zitronensaft');
+      assert.equal(await q('[data-z=saft] .pl-name').innerText(),'20 g Zitronensaft, frisch gepresst');
     }
     geraete.push(`${width}x${height}`);
     await page.close();

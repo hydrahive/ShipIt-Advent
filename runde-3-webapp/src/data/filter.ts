@@ -160,8 +160,9 @@ function erfuellt(r:Rezept, f:Suchfilter): boolean {
 }
 
 export function tauschTipps(r:Rezept, f:Filter): string[] {
-  const erkannt=erkannteFilter(f.text);
-  f={...f,ohne:[...f.ohne,...erkannt.ohne],vegan:f.vegan || erkannt.vegan,
+  // Lead 023: Teilfilter (z. B. {ohne:['nuesse']}) dürfen nicht abstürzen – fehlende Felder als leer behandeln.
+  const erkannt=erkannteFilter(f.text ?? '');
+  f={...f,ohne:[...(f.ohne ?? []),...erkannt.ohne],vegan:f.vegan || erkannt.vegan,
     vegetarisch:f.vegetarisch || erkannt.vegetarisch,diabetes:f.diabetes || erkannt.diabetes,
     ohneAlkohol:f.ohneAlkohol || erkannt.ohneAlkohol};
   const tipps = new Set<string>();

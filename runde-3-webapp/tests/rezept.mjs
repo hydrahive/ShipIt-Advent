@@ -74,7 +74,8 @@ const geraete = [], fehler = [];
 const rezept = REZEPTE.find(r => r.id === 'vanillekipferl');
 const ziel = (r, teil) => `#/rezept/${r.id}/${teil}`;
 const mengen = (r,f) => skaliere(r,f).map(({menge,einheit,z}) => format(menge,einheit,z));
-const diabetes = REZEPTE.filter(r => info(r).jeStueck.zuckerZugesetzt <= 5).map(r => r.id);
+// Lead 023: Diabetes-Filter rechnet seit 031 mit freiem Zucker (zugesetzt + Saft/Honig/Sirup, Prüfung 018 W1).
+const diabetes = REZEPTE.filter(r => info(r).diabetesGeeignet).map(r => r.id);
 let browser, renderer;
 try {
   browser = await launch({gpu});
@@ -147,7 +148,7 @@ try {
     assert.deepEqual(await zeilen.allTextContents(),mengen(rezept,1.25));
     // Plaketten seit Lead 012 einheitlich über plakette() (fx 016): .plakette[data-zeichen=<allergen>]
     assert.equal(await l('.rz-plaketten .plakette').evaluateAll((els,ids) => els.filter(e => ids.includes(e.dataset.zeichen)).length, [...info(rezept).allergene]),info(rezept).allergene.size);
-    assert.match(await l('.rz-werte').textContent(),/8,12 g KH.*0,68 BE · 0,81 KE/);
+    assert.match(await l('.rz-werte').textContent(),/8,1 g KH.*0,7 BE · 0,8 KE/);
     assert.equal(await l('.rz-hinweis').textContent(),HINWEIS);
     const korb = await page.evaluate(() => !!window.__R3__.planer?.korb?.inKorb);
     assert.equal(await l('.rz-korb').count(),Number(korb));
