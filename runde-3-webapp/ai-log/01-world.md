@@ -380,3 +380,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/030-world-huette-3d.md
 - **Ergebnis:** 022 bleibt unter ?huette=bild verfügbar. Vier langsame Sekunden auf kleiner Stufe lösen den Wechsel aus. Ohne WebGL2 bleibt das Gemälde.
 - **Belege:** src/huette
+
+### 055 · 2026-12-14 02:30 CET · Bühnenvergleich und Zeichenaufrufe auf Vulkan prüfen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** Messung erfordert echten 3D-Pfad und prüft den expliziten Bildmodus separat. Start wartet bei kaltem Vulkan-Kontext auf Wiederherstellung.
+- **Belege:** src/huette/index.ts

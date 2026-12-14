@@ -10,11 +10,11 @@ const bytes = readdirSync('dist',{recursive:true}).reduce((sum,name)=>{
   const s = statSync('dist/'+name);
   return sum+(s.isFile()?s.size:0);
 },0);
-const pfad = '../_work/qa/r3-world-huette';
+const pfad = '../_work/qa/r3-world-huette3d';
 let browser;
 try {
   browser = await launch({gpu:true});
-  for(const [name,width,height] of [['Desktop',1440,900],['Handy',390,844],['Tablet',820,1180]]) {
+  for(const [name,width,height] of [['Desktop',1440,900],['Handy',390,844],['Tablet',820,1180],['TabletQuer',1180,820]]) {
     const page = await browser.newPage({viewport:{width,height},hasTouch:true});
     page.setDefaultTimeout(7500);
     page.on('pageerror',e=>fehler.push(e.message));
@@ -35,12 +35,12 @@ try {
       const summe = liste=>liste.reduce((n,r)=>n+r.encodedBodySize,0);
       return {a,stufe:window.__R3__.huette.stufe,renderer:gl.getParameter(ext?.UNMASKED_RENDERER_WEBGL??gl.RENDERER),
         buch:['buch-x','buch-y','buch-b','flucht-y'].map(k=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--'+k))),
-        gesamt:summe(lade),ohne:summe(lade.filter(r=>!r.name.includes('/bilder/'))),
+        gesamt:summe(lade),ohne:summe(lade.filter(r=>!r.name.includes('/bilder/') && !r.name.includes('/textures/'))),
         rezepte:lade.filter(r=>r.name.includes('/bilder/rezepte/')).length};
     });
     assert(!/SwiftShader|llvmpipe/i.test(daten.renderer),daten.renderer);
     const {a,buch,stufe,gesamt,ohne,rezepte} = daten;
-    assert.equal(stufe,name==='Desktop'?'voll':'klein');
+    assert.equal(stufe,width>=900?'voll':'klein');
     const innen = ([x,y])=>x>=0 && y>=0 && x<=width && y<=height;
     for (const punkt of [a.kamin_licht,a.tisch_buch.mitte]) assert(innen(punkt),JSON.stringify(punkt));
     for (const key of ['feuer','ofen_glut','baum','mehl_licht']) {
@@ -66,7 +66,9 @@ try {
       assert.equal(rezepte,0);
     }
     const info=await messung();
-    geraete.push({name,width,height,stufe,foto:info.foto,...fps,gesamt,ohne,rezepte});
+    assert.equal(info.typ,'3d',JSON.stringify(info));
+    assert(info.calls>0 && info.calls<120,JSON.stringify(info));
+    geraete.push({name,width,height,stufe,calls:info.calls,dreiecke:info.dreiecke,...fps,gesamt,ohne,rezepte});
     const bild = suffix=>page.screenshot({path:`${pfad}/${name}-${suffix}.png`});
     await bild('Buch');
     await page.mouse.move(20,20);
@@ -76,7 +78,7 @@ try {
     const nurRaum = await page.addStyleTag({content:'body > :not(#huette,#huette-licht) { visibility:hidden !important; }'});
     await page.waitForTimeout(1400); // Parallaxe vor Sequenz zur Ruhe kommen lassen
     const start=Date.now();
-    for(let i=0;i<(name==='Tablet'?1:10);i++) {
+    for(let i=0;i<(name.startsWith('Tablet')?1:10);i++) {
       await page.waitForTimeout(Math.max(0,start+i*550-Date.now()));
       await bild(i);
     }
@@ -108,6 +110,15 @@ try {
       await page.waitForFunction(()=>window.__R3__.huette.messung().format==='quer' &&
         (!document.querySelector('#huette img') || document.querySelector('#huette img').src.includes('/quer/')));
       await pause();
+    }
+    if(name==='Handy'||name==='Desktop') {
+      await page.setViewportSize({width,height});
+      await page.goto(server.url+'?huette=bild');
+      await page.waitForFunction(()=>window.__R3__?.huette?.messung().foto);
+      assert.equal((await messung()).typ,'bild');
+      await page.evaluate(()=>document.fonts.ready);
+      await page.waitForTimeout(1000);
+      await bild('Bild');
     }
     await page.close();
   }

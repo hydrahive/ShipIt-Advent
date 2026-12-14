@@ -69,9 +69,11 @@ export function init():void {
   media.addEventListener('change',zustand,{signal});
   document.addEventListener('visibilitychange',zustand,{signal});
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();zustand();},{signal});
-  void import('./stube/szene').then(({szene})=>{
+  void import('./stube/szene').then(async ({szene})=>{
+    // Vulkan kann den ersten Kontext noch vor dem Laden des Renderers verlieren.
+    if(gl.isContextLost()) await new Promise<void>(ok=>canvas.addEventListener('webglcontextrestored',()=>ok(),{once:true}));
     stube=szene(canvas,gl,()=>{if(ruhe()) zeichne();});
     canvas.addEventListener('webglcontextrestored',layout,{signal});
     layout();
-  }).catch(wechsel);
+  }).catch(e=>{ console.warn('3D-Bühne nicht verfügbar:',e); wechsel(); });
 }
