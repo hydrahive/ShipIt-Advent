@@ -387,3 +387,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/030-world-huette-3d.md
 - **Ergebnis:** Messung erfordert echten 3D-Pfad und prüft den expliziten Bildmodus separat. Start wartet bei kaltem Vulkan-Kontext auf Wiederherstellung.
 - **Belege:** src/huette/index.ts
+
+### 056 · 2026-12-14 02:32 CET · Kontaktschatten setzen und Feuerlicht abstimmen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** Die Tischrequisiten erhalten weiche Auflageschatten. Weniger Umgebungslicht und mehr Mondlicht trennen Wärme und Nacht.
+- **Belege:** src/huette/stube

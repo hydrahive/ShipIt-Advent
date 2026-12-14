@@ -13,7 +13,7 @@ export function materialien(neu:()=>void) {
     return tex;
   }
   const holz=new T.MeshStandardMaterial({map:map('walnut-albedo'),normalMap:map('eiche-normal',true),
-    normalScale:new T.Vector2(.29,.29),vertexColors:true,roughness:.65});
+    normalScale:new T.Vector2(.29,.29),vertexColors:true,roughness:.78});
   const stein=new T.MeshStandardMaterial({map:map('stein-albedo'),vertexColors:true,roughness:.94});
   const nacht=new T.MeshBasicMaterial({map:map('window-winter'),color:0x9abbee,toneMapped:false});
   return {holz,stein,nacht};
@@ -68,7 +68,7 @@ export function anker(cam:T.PerspectiveCamera,w:number,h:number,k:T.Group,o:T.Gr
     const [l,oben]=punkt(obj,x-b/2,y+t/2,z), [r,unten]=punkt(obj,x+b/2,y-t/2,z);
     return [l,oben,r-l,unten-oben];
   }
-  const breit=w<h?.64:1.64;
+  const breit=w<h?1.52:1.64;
   const buch={mitte:punkt(null,0,platte,mitte),breite:punkt(null,breit/2,platte,mitte)[0]*2-w,
     flucht_y:punkt(null,0,platte,-1000)[1]};
   const vars={'buch-x':buch.mitte[0],'buch-y':buch.mitte[1],'buch-b':buch.breite,'flucht-y':buch.flucht_y};

@@ -23,6 +23,7 @@ export function kamin(root:T.Group,m:Stoff) {
   const fuge=masonry(stein,holz,0,0);
   fuge.add(box(1.19,.33,.72),0x6c4a36,0,-.165,.2);
   fuge.add(box(.77,.71,.06),0x271c19,0,.4,-.131);
+  fuge.add(box(1.13,.53,.66),0x6a4834,0,-.585,.19);
   fuge.finish(root).receiveShadow=true;
   stein.finish(root,m.stein).receiveShadow=true;
   holz.finish(root,m.holz);

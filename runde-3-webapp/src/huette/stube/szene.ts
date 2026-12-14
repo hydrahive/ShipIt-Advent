@@ -25,9 +25,9 @@ export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=
   const ofenlicht=new T.PointLight(0xff661e,1,2.4,2);
   ofenlicht.position.set(0,.96,.26);o.add(ofenlicht);
   const kerzen=new T.PointLight(0xffbb60,2,2.9);kerzen.position.set(-.19,1.3,.74);baumgruppe.add(kerzen);
-  const mond=new T.PointLight(0x93bdff,4.7,4.9);mond.position.set(0,.04,.47);fenster.add(mond);
+  const mond=new T.PointLight(0x93bdff,6.1,4.9);mond.position.set(0,.04,.47);fenster.add(mond);
   const reflex=new T.PointLight(0xffbd78,8,6.4);reflex.position.set(-1.1,2.15,1.4);
-  welt.add(reflex,new T.HemisphereLight(0xffebce,0xbd7755,1.08));
+  welt.add(reflex,new T.HemisphereLight(0xffebce,0xbd7755,.76));
   let klein=false;
   function layout(b:number,h:number) {
     const hoch=b<h;
@@ -39,11 +39,11 @@ export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=
     kamera(cam,b,h);
     const s=hoch?.66:Math.min(1,b/h/1.53);
     const abstand=hoch?1.06:2.08*s;
-    k.position.set(-abstand,hoch?.8:.45,-.76); k.rotation.y=.27;
+    k.position.set(-abstand,hoch?.92:.45,-.76); k.rotation.y=.27;
     k.scale.setScalar(hoch?1.12:1.55*s);
     o.position.set(hoch?-.17:-.5,.04,-.42);o.scale.setScalar(hoch?.68:1);
     fenster.position.set(hoch?.47:.74,hoch?1.83:1.82,-1.205);fenster.scale.setScalar(hoch?.56:1);
-    baumgruppe.position.set(abstand,hoch?.48:0,-.19);baumgruppe.scale.setScalar(hoch?.68:1.1*s);
+    baumgruppe.position.set(abstand,hoch?.64:0,-.19);baumgruppe.scale.setScalar(hoch?.68:1.1*s);
     brett.layout(hoch);
     welt.updateMatrixWorld();
     return anker(cam,b,h,k,o,baumgruppe,fenster,tanne.punkte);
@@ -51,8 +51,8 @@ export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=
   function render(t:number,x:number,y:number) {
     const f=.94+.085*Math.sin(7.7*t)+.07*Math.sin(11.9*t)+.038*Math.cos(t*22);
     const g=.84+.26*Math.sin(t*3.1)+.14*Math.sin(t*8.3);
-    feuer.intensity=2.2*f; reflex.intensity=8*f; ofenlicht.intensity=.64*g;
-    kerzen.intensity=2+.23*Math.cos(4.4*t);
+    feuer.intensity=1.56*f; reflex.intensity=6.9*f; ofenlicht.intensity=.38*g;
+    kerzen.intensity=2.65+.23*Math.cos(4.4*t);
     flamme(t,f,klein); glut(t,g,klein); tanne.update(t); brett.update(t,klein);
     schnee(t,klein,(i,u)=>[.99*((i*.618+u*.026)%1-.5)+.026*Math.cos(i+u),.56-1.11*((i*.328+u*(.13+.018*(i%6)))%1),.023]);
     cam.position.x=-x*.0026; cam.rotation.y=y*.00029;
