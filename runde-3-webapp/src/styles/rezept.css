@@ -5,32 +5,53 @@
 .rz-foto {position:relative; margin:1.2rem auto; padding:7px 7px 14px; background:var(--weiss); box-shadow:var(--schatten); transform:rotate(-1.6deg); width:86%}
 .rz-foto::before {content:''; position:absolute; top:-8px; left:33%; width:34%; height:24px; transform:rotate(5deg); background:color-mix(in srgb,var(--gold) 55%,transparent)}
 .rz-foto img {display:block; width:100%; height:auto; object-fit:cover}
-.rz-zutaten img {height:clamp(124px,20dvh,210px)}
-.rz-regler {display:flex; align-items:center; justify-content:center; gap:12px; margin:.8em 0}
+.rz-kopf {display:grid; grid-template-columns:minmax(0,1fr) 40%; align-items:center; gap:10px; padding:10px 0 14px; container-type:inline-size}
+.rz-kopf .seite-titel {font-size:clamp(1.7rem,8.5cqw,2.7rem); text-align:left}
+.rz-kopf .rz-untertitel {text-align:left; font:700 1.35rem/1.05 var(--hand); color:var(--gruen-dunkel)}
+.rz-kopf .rz-foto {margin:0; width:100%; box-sizing:border-box; transform:rotate(4deg); padding:5px 5px 10px}
+.rz-kopf .rz-foto::before {height:16px; top:-6px; transform:rotate(-12deg)}
+.rz-kopf img {aspect-ratio:4/3}
+.rz-mengen {border-top:2px solid var(--gruen); padding:4px 0}
+.rz-mengen h3 {font:700 1.45rem var(--hand); margin:.28em 0 .1em}
+.rz-mengen p::before {content:'✧'; color:var(--rot-dunkel); margin-right:.4em}
+.rz-regler {display:flex; align-items:center; justify-content:center; gap:10px; margin:.55em 0}
 .rz-regler .knopf {width:50px; min-height:48px; font-size:1.6rem; line-height:1}
 .rz-regler output {min-width:6em; text-align:center; font-weight:bold; color:var(--gruen-dunkel)}
 .rz-korb {display:flex; margin:auto}
 .rz-meldung {display:block; text-align:center; color:var(--gruen-dunkel)}
-.rz-plaketten {display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:1em 0}
+.rz-plaketten {display:flex; flex-wrap:wrap; gap:4px; justify-content:center; margin:.6em 0}
 .rz-plaketten span,.rz-ofen {font-size:.92rem; font-weight:bold; border:1px solid; padding:3px 8px; border-radius:12px; background:var(--weiss); max-width:100%}
 .rz-gruen {color:var(--gruen-dunkel)}
 .rz-allergen,.rz-ofen {color:var(--rot-dunkel)}
 .rz-warnung {background:var(--rot-dunkel); color:var(--weiss); border-radius:8px; padding:.7em; font-weight:bold}
-.rz-mengen p {margin:0; border-bottom:1px dotted var(--gruen); padding:.38em 0}
+.rz-mengen p {margin:0; border-bottom:1px dotted var(--gruen); padding:.17em 0}
 .rz-mengen strong {color:var(--rot-dunkel)}
 .rz-werte {margin:1em 0; padding:.75em 1em; background:var(--weiss); border:3px double var(--gruen); border-radius:12px}
 .rz-werte h3 {margin-top:0}
 .rz-werte p,.rz-tipps p {margin:.4em 0}
 .rz-hinweis {font-size:.94rem; border-top:1px solid var(--gruen); padding-top:.5em}
-.rz-schritte {padding:0; list-style:none; counter-reset:schritt}
-.rz-schritte li {position:relative; padding:10px 0 14px 42px; border-bottom:1px dotted var(--rot-dunkel); counter-increment:schritt}
-.rz-schritte li::before {content:counter(schritt); position:absolute; left:0; top:12px; width:34px; line-height:34px; border-radius:50%; background:var(--gruen-dunkel); color:var(--weiss); font-weight:bold; text-align:center}
-.rz-schritt {font:700 1.48rem/1.2 var(--hand); color:var(--schwarz); border:0; background:none; padding:0; min-height:44px; width:100%; text-align:left; display:block; cursor:pointer}
+.rz-schritte {padding:0; list-style:none; margin:0}
+.rz-schritte li {padding:8px 0 12px; border-bottom:1px dotted var(--rot-dunkel)}
+.rz-schritt {font:700 1.48rem/1.16 var(--hand); color:var(--schwarz); border:0; background:none; padding:0 0 0 50px; min-height:46px; width:100%; text-align:left; display:block; cursor:pointer; position:relative}
+.rz-nummer {position:absolute; left:3px; top:4px; width:34px; line-height:34px; text-align:center; border-radius:46% 56% 51% 47%; transform:rotate(-8deg); border:2px solid currentColor; color:var(--rot-dunkel); font-size:1.75rem}
+.rz-nummer::before {content:""; position:absolute; inset:-4px -1px -2px -3px; border:1px solid; border-radius:60% 48% 58% 49%; transform:rotate(22deg)}
+.rz-schritte li:nth-child(even) .rz-nummer {transform:rotate(6deg)}
 .rz-schritt[aria-pressed=true] {text-decoration:line-through; color:var(--gruen-dunkel)}
-.rz-schritte li:has([aria-pressed=true])::before {content:'✓'}
-.rz-start,.rz-ofen {display:inline-block; margin:8px 6px 0 0}
+.rz-schritt[aria-pressed=true] .rz-nummer {background:var(--gruen); color:var(--weiss); font-size:0; border-color:var(--gruen-dunkel)}
+.rz-schritt[aria-pressed=true] .rz-nummer::after {content:"✓"; font: bold 26px/34px var(--text)}
+.rz-start,.rz-ofen {margin:7px 0 0 50px; vertical-align:middle}
+.rz-start {gap:10px; border-radius:24px; padding:4px 18px; transform:rotate(-1deg)}
+.rz-ofen {display:inline-block}
+.rz-uhr {width:19px; height:19px; border:2px solid; border-radius:50%; position:relative}
+.rz-uhr::before {content:""; position:absolute; width:5px; height:6px; left:8px; top:2px; border-left:2px solid; border-bottom:2px solid; transform:skewY(24deg)}
+.rz-uhr::after {content:""; position:absolute; left:6px; top:-6px; width:7px; height:3px; background:currentColor; border-radius:2px}
 .rz-toast {position:sticky; bottom:34px; margin:auto; width:fit-content; color:var(--weiss); background:var(--gruen-dunkel); border-radius:10px; pointer-events:none; box-shadow:var(--schatten)}
 .rz-toast:not(:empty) {padding:10px 18px}
-.rz-geschichte .stempel {display:table; margin:1.2em auto; transform:rotate(-4deg)}
+.rz-geschichte {text-align:center; line-height:1.35; padding-bottom:6px}
+.rz-geschichte .seite-titel {margin:0 auto .12em; font-size:clamp(1.9rem,4vw,2.7rem)}
+.rz-vignette {display:block; width:auto; height:clamp(70px,14dvh,148px); margin:auto; transform:rotate(-4deg)}
+.rz-geschichte p {margin:.45em auto; text-wrap:pretty}
+.rz-geschichte .zettel {margin:15px 3px 12px; padding:.7em .5em .4em; font-size:1.32rem}
+.rz-geschichte .stempel {display:table; margin:.6em auto .2em; transform:rotate(-4deg)}
 .rz-daten {text-align:center; font-weight:bold; color:var(--gruen-dunkel)}
 .rz-sterne {font-size:1.4rem; color:var(--rot-dunkel); letter-spacing:.12em; text-shadow:1px 1px var(--gold)}

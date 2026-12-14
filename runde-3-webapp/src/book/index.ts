@@ -16,6 +16,10 @@ export function init(): void {
   }
   const app = document.getElementById('app')!;
   app.innerHTML = `<div class="buch">
+    <div class="buch-tisch" aria-hidden="true">
+      <img src="./bilder/deko/kapitel-getraenke.webp" alt="" width="320" height="320">
+      <img src="./bilder/deko/kapitel-kuchen.webp" alt="" width="320" height="320">
+    </div>
     <div class="buch-buehne"></div>
     <button class="buch-menue" aria-label="Lesezeichen" aria-controls="buch-reiter" aria-expanded="false">☰ Lesezeichen</button>
     <nav id="buch-reiter" aria-label="Lesezeichen"></nav>
@@ -55,9 +59,16 @@ export function init(): void {
     zurueck.disabled = aktuell.index === 0;
     weiter.disabled = aktuell.index === folge(r).length - 1;
     const kapitel = r.seite === 'rezept' ? REZEPTE.find(x => x.id === r.id)?.kategorie : undefined;
-    for (const a of reiter.querySelectorAll('a')) {
-      if (a.hash === zuHash(r) || (kapitel && a.dataset.kapitel === kapitel)) a.setAttribute('aria-current', 'page');
+    // Die explizite Route gewinnt, niemals die zufällig mitgedruckte Nachbarseite.
+    const links = Array.from(reiter.querySelectorAll('a'));
+    const aktiv = links.find(a => a.hash === zuHash(r))
+      ?? (kapitel && links.find(a => a.dataset.kapitel === kapitel));
+    for (const a of links) {
+      if (a === aktiv) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
+    }
+    for (const blatt of aktuell.el.children) {
+      blatt.classList.toggle('buch-aktuell', blatt.getAttribute('data-hash') === zuHash(r));
     }
     teilen.textContent = 'Teilen';
     meldung.textContent = titel(r);

@@ -1,6 +1,7 @@
 import type { Rezept } from '../core/types';
 import { info } from '../data';
-import { element, foto } from './papier';
+import { kapitelbild } from '../book/kapitel';
+import { element } from './papier';
 
 export function geschichte(r: Rezept, el: HTMLElement) {
   const seite = element('article', 'rz rz-geschichte');
@@ -8,8 +9,14 @@ export function geschichte(r: Rezept, el: HTMLElement) {
   sterne.setAttribute('role', 'img');
   sterne.setAttribute('aria-label', `Schwierigkeit ${r.schwierigkeit} von 3`);
   const daten = element('p', 'rz-daten');
-  daten.append(sterne, ` · ${info(r).gesamtMinuten} min insgesamt`);
-  seite.append(element('h2', 'seite-titel zuckerguss', r.titel), foto(r), daten);
+  const bild = element('img', 'rz-vignette');
+  bild.loading = 'lazy';
+  bild.alt = '';
+  bild.width = bild.height = 140;
+  bild.src = kapitelbild(r.kategorie);
+  const kuehlen = r.schritte.some(s => s.art === 'kuehlen') ? ' inkl. Kühlen' : '';
+  daten.append('Schwierigkeit ', sterne, element('br'), `Gesamtzeit${kuehlen}: ${info(r).gesamtMinuten} min`);
+  seite.append(element('h2', 'seite-titel zuckerguss', r.titel), bild, daten);
   if (r.geschichte) seite.append(element('p', '', r.geschichte));
   if (r.elfentipp) seite.append(element('aside', 'zettel', `Elfentipp: ${r.elfentipp}`));
   seite.append(element('span', 'stempel', 'Elfen-geprüft'));

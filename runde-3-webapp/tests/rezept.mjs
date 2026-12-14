@@ -36,7 +36,7 @@ try {
       await page.evaluate(() => document.fonts.ready);
       await page.evaluate(() => Promise.all([...document.querySelectorAll('.rz-foto img')].map(img => img.decode())));
       assert.deepEqual(await l('.buch-text').evaluateAll(els => els.filter(e => e.scrollWidth > e.clientWidth+1).map(e => e.parentNode.dataset.hash)),[]);
-      if (gpu) await page.screenshot({path:`../_work/qa/r3-engine-rezept/${name}-${teil}.png`});
+      if (gpu) await page.screenshot({path:`../_work/qa/r3-engine-gestalt/nachher/${name}-${teil}.png`});
     };
     const warten = hash => page.waitForFunction(h => location.hash === h && !window.__R3__.buch.zustand().aktiv && document.querySelector(`[data-hash="${h}"]`), hash);
     const gehe = async hash => {
@@ -64,6 +64,11 @@ try {
     await l('.buch-inhalt a[href$="/vanillekipferl/zutaten"]').tap();
     await warten(ziel(rezept,'zutaten'));
     await bild('zutaten');
+    const sichtbar = await l('.rz-mengen p').evaluateAll(ps => ps.filter(p => {
+      const rand = p.closest('.buch-text').getBoundingClientRect().bottom;
+      return p.getBoundingClientRect().bottom <= rand - 28;
+    }).length);
+    assert.ok(sichtbar >= 5);
     const zeilen = l('.rz-mengen strong');
     assert.deepEqual(await zeilen.allTextContents(),mengen(rezept,1));
     await l('.rz-regler button').last().tap();
@@ -89,8 +94,10 @@ try {
     else { await l('[data-hash$="/zubereitung"] > a').tap(); await warten(ziel(rezept,'zubereitung')); }
     await bild('zubereitung');
     assert.equal(await l('.rz-start').count(),rezept.schritte.filter(s=>s.minuten).length);
-    await l('.rz-schritt').first().tap();
+    assert.ok((await l('.rz-uhr').first().boundingBox()).width >= 18);
+    await l('.rz-nummer').first().tap();
     await l('.rz-schritt[aria-pressed=true]').waitFor();
+    await bild('abgehakt');
     await l('.rz-start').first().tap();
     await l('.uhr-band a').waitFor();
     assert.ok(await l('.rz-toast').isVisible());
@@ -103,6 +110,9 @@ try {
     if (width < 900) await wischen('geschichte');
     else { await l('[data-hash$="/geschichte"] > a').tap(); await warten(ziel(rezept,'geschichte')); }
     assert.equal(await l('.rz-geschichte .stempel').textContent(),'Elfen-geprüft');
+    assert.match(await l('.rz-vignette').getAttribute('src'),/kapitel-plaetzchen/);
+    assert.match(await l('.rz-daten').innerText(),/Gesamtzeit inkl. Kühlen: 92 min/);
+    assert.ok(await l('.rz-geschichte .stempel').evaluate(s=>s.getBoundingClientRect().bottom <= s.closest('.buch-text').getBoundingClientRect().bottom));
     await bild('geschichte');
     await page.evaluate(id=>window.__R3__.timer.stopp(id),timer.id);
     await gehe('#/inhalt');
@@ -116,7 +126,20 @@ try {
     assert.deepEqual(await l('.rz-tipps p').allTextContents(),tauschTipps(REZEPTE.find(r=>r.id==='zimtsterne'),{ohne:['nuesse']}));
     assert.match(await l('.rz-tipps').innerText(),/Sonnenblumenkerne/);
     await bild('profil');
-    geraete.push({name,width,height,menge:50,timer:timer.name,korb});
+    // Bei zwei Rezepten folgen auf 2 + 8 Buchseiten vier Planerseiten.
+    await page.evaluate(()=>window.__R3__.suche.setze({kategorie:'getraenke'}));
+    await gehe('#/timer');
+    const zahlen = () => l('.buch-papier > small').evaluateAll(ns => ns.map(n => Number(n.textContent.replace(/\D/g,''))));
+    assert.deepEqual(await zahlen(),width >= 900 ? [13,14] : [14]);
+    assert.equal(await l('#buch-reiter [aria-current]').textContent(),'Timer');
+    await bild('seitenzahlen');
+    await gehe('#/rezept/kinderpunsch/geschichte');
+    assert.equal(await l('#buch-reiter [aria-current]').textContent(),'Getränke');
+    await bild('reiter');
+    await gehe('#/timer');
+    await page.evaluate(()=>window.__R3__.suche.setze({diabetes:true}));
+    assert.equal((await zahlen()).at(-1), 6 + 4*diabetes.length);
+    geraete.push({name,width,height,sichtbar,menge:50,timer:timer.name,korb});
     await page.close();
   }
   assert.deepEqual(fehler,[]);
