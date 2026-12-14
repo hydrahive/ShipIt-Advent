@@ -1,0 +1,8 @@
+body:has(#huette) { isolation:isolate; }
+body:has(#huette) :is(.werkbank,.buch-tisch) { display:none; }
+body:has(#huette) #app:has(.buch) { background:none; }
+#huette { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:-1; background:radial-gradient(ellipse at 20% 40%,#944b23,#321c12 50%,#190e0c); }
+#huette>div { position:absolute; will-change:transform; }
+#huette :is(img,canvas) { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+#huette-licht { position:fixed; inset:0; pointer-events:none; z-index:1; mix-blend-mode:soft-light; background:radial-gradient(ellipse 75% 85% at var(--quelle),#ffbc63,transparent); }
+@media print { #huette,#huette-licht { display:none !important; } }

@@ -272,3 +272,62 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** 019b – menschenfreies Querbild, Mittelprüfung und neue Anker; Folgeauftrag zu prompts/019-realismus-huette-bilder.md
 - **Ergebnis:** Korrektur: Fensterfläche auf freien Teil beschränkt, Lichtpunkte auf neun reduziert und Buchzone auf 58 % angepasst. Detail: „Ja, passt: Cyan auf Feuer, Magenta-Rechteck auf Ofenglut, Magenta-Kreis über dem Ofen am Abzugsrohr.“ Endprüfung: „NEIN. Ja – cyan auf Feuer links, magenta auf Glut, gelb im Fenster, grün auf Baum, weiß auf leerer Tischmitte.“ „Ja, die Buch-Stellprobe liegt plausibel auf dem Tisch und verdeckt keine Hintergrundmotive.“ GPU Desktop: „Mensch/Körperteil: NEIN“; Handy: „Mensch/Körperteil: NEIN.“
 - **Belege:** _work/qa/r3-019b/{anker-quer,quer,hoch,quer-stellprobe}.png; dist auf Port 18274, neun Lichtpunkte je Format
+### 035 · 2026-12-14 01:45 CET · Hüttenbild und Buchanker gemeinsam auf den Bildschirm projizieren
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
+- **Ergebnis:** Die Bühne nutzt das Format aus Auftrag 019 und berücksichtigt Beschnitt und Parallaxerand.
+- **Belege:** src/huette/buehne.ts
+
+### 036 · 2026-12-14 01:46 CET · Flammen und Luftschlieren in einem WebGL-Zug zeichnen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
+- **Ergebnis:** Lokale Rauschfelder und instanzierte Lichtpunkte vermeiden Vollbildshader und zusätzliche Bibliotheken.
+- **Belege:** src/huette/licht.ts
+
+### 037 · 2026-12-14 01:46 CET · Kamin, Ofen, Baum und schwebenden Mehlstaub beleben
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
+- **Ergebnis:** Ein gemeinsamer Lichttakt verbindet die Feuerstelle mit Wand und Tisch. Kleine Displays erhalten weniger Partikel.
+- **Belege:** src/huette/effekte.ts
+
+### 038 · 2026-12-14 01:47 CET · Hüttenlicht mit Parallaxe und Ruhemodus steuern
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
+- **Ergebnis:** Ein gemeinsamer Takt pausiert im Hintergrund. Nach WebGL-Kontextverlust werden Lichtzug und Textur neu aufgebaut.
+- **Belege:** src/huette/index.ts
+
+### 039 · 2026-12-14 01:48 CET · Hüttenbühne auf drei Touchgrößen mit Vulkan prüfen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
+- **Ergebnis:** Drei Sekunden Bildtakt mit kompletter App, isolierte Sequenzen, Ankerprüfung und Stillstand im Ruhemodus.
+- **Belege:** tests/huette.mjs
+
+### 040 · 2026-12-14 01:51 CET · Funken aus dem Feuer lösen und die Flammen abdämpfen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
+- **Ergebnis:** Weniger Überstrahlung, individuelle Kerzenrhythmen und Anker im Laufzeitcache. Messung nach Abklingen der Parallaxe.
+- **Belege:** src/huette
+
+### 041 · 2026-12-14 01:56 CET · Bild und Anker beim ersten Workerstart zusammen puffern
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
+- **Ergebnis:** Die Übernahme durch den Worker kann vor dem Dekodieren erfolgen. Offline bleibt bei fehlendem Format die Ersatzbühne sichtbar.
+- **Belege:** src/huette/buehne.ts
+
+### 042 · 2026-12-14 01:59 CET · Vulkan-Folge und Offline-Wiederkehr mit Bild und Buch
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
+- **Ergebnis:** Kopie 9982fcb mit 019 (2145f41) und 021 (3035d3b), huette vor deko. 181 Frames in 3016–3017 ms auf drei Touchgrößen. Handy 1576145 Bytes, ohne Bilder 223161. PWA samt zusätzlicher Offline-Fotoprüfung grün.
+- **Belege:** SHIPIT_PORT=18258 unter Sperre: npm run typecheck; npm run build; node tests/huette.mjs; node tests/pwa.mjs; _work/qa/r3-world-huette/
+- **Bildurteil Desktop-Folge (openai/gpt-5):** „Ja: Kaminfeuer und Ofenglut sichtbar, warm und glaubhaft. Funken kaum erkennbar. Baumlichter sichtbar, leicht zu gleichmäßig – etwas künstlich. Mehlstaub vorhanden, aber statisch/zu ordentlich. Lichtflackern nur minimal zwischen den Frames. Insgesamt stimmig, aber leicht ins Inszenierte, nicht kitschig.“
+- **Bildurteil Handy-Folge (openai/gpt-5):** „Kaminfeuer und Ofenglut klar sichtbar, wirken warm und plausibel. Funken kaum erkennbar. Baumlichter stimmig, nicht übertrieben. Mehlstaub sichtbar, aber sehr gleichmäßig – etwas gestellt. Lichtflackern lässt sich in Standbildern kaum beurteilen; die drei Zeitpunkte zeigen kaum Veränderung. Insgesamt eher natürlich, leicht inszeniert.“
+- **Ausschnitt Handy:** „Drei nebeneinander stehende Aufnahmen eines Kaminfeuers: brennende Holzscheite, lodernde Flammen, aufsteigende Funken, unten Glut; dahinter eine gemauerte Feuerstelle.“
+- **Kachel-Maximum** (32 px, Frames 1/8): Desktop gesamt 33,3, Feuer 29,9; Handy gesamt 16,0, Feuer 12,0 von 255.
