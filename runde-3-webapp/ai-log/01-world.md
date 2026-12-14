@@ -633,3 +633,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/036b-world-pult-desktop.md
 - **Ergebnis:** Im Blindvergleich verdeckte die hohe Platte Baum und Ofen hinter dem Buch. Auf schmalen Schirmen bleiben Leiste und Seitenstreifen.
 - **Belege:** src/huette/stube/pult.ts
+
+### 091 · 2026-12-14 06:09 CET · Pult auf dem Handy auf eine niedrige Leiste verkleinern
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036b-world-pult-desktop.md
+- **Ergebnis:** Zweiter Blindvergleich Handy: Platte und Tischschatten verdunkelten die Szene hinter dem Buch.
+- **Belege:** src/huette/stube/pult.ts

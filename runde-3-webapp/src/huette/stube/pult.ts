@@ -64,6 +64,7 @@ export function pult(welt:T.Scene,m:Stoff,cam:T.PerspectiveCamera) {
     letzteBox=schluessel;
     wurzel.visible=tischboden.visible=sichtbar;
     if(!sichtbar||!r) return;
+    tischboden.visible=w>=h;
     cam.updateMatrixWorld();
     // Die Knöpfe unter dem Buch hängen an der Leiste; die Fußlinie liegt unter ihnen.
     const fussBox=document.querySelector<HTMLElement>('.buch-fuss')?.getBoundingClientRect();
@@ -74,7 +75,7 @@ export function pult(welt:T.Scene,m:Stoff,cam:T.PerspectiveCamera) {
     const s0=new T.Vector3(0,Math.sin(NEIGUNG),-Math.cos(NEIGUNG)), n0=new T.Vector3(0,Math.cos(NEIGUNG),Math.sin(NEIGUNG));
     const mitteFuss=fl.clone().lerp(fr,.5);
     ebene.setFromNormalAndCoplanarPoint(n0,mitteFuss);
-    const ol=schnitt(r.left-rand,(w<h?r.top+r.height*.16:r.top-r.height*.045),w,h,ebene), or=schnitt(r.right+rand,(w<h?r.top+r.height*.16:r.top-r.height*.045),w,h,ebene);
+    const ol=schnitt(r.left-rand,(w<h?r.bottom-r.height*.035:r.top-r.height*.045),w,h,ebene), or=schnitt(r.right+rand,(w<h?r.bottom-r.height*.035:r.top-r.height*.045),w,h,ebene);
     if(!ol||!or) { wurzel.visible=tischboden.visible=false; return; }
     const laenge=Math.max(.2,(ol.clone().add(or).multiplyScalar(.5).sub(mitteFuss)).dot(s0));
     const breite=fr.x-fl.x;
