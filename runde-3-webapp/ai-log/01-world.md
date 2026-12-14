@@ -332,6 +332,89 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Ausschnitt Handy:** „Drei nebeneinander stehende Aufnahmen eines Kaminfeuers: brennende Holzscheite, lodernde Flammen, aufsteigende Funken, unten Glut; dahinter eine gemauerte Feuerstelle.“
 - **Kachel-Maximum** (32 px, Frames 1/8): Desktop gesamt 33,3, Feuer 29,9; Handy gesamt 16,0, Feuer 12,0 von 255.
 
+### 048 · 2026-12-14 02:22 CET · Blockstube und Tischprojektion in Metern aufbauen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** R1 craft.ts 6ebc7a5 und propsWood.ts f09beca, Texturen aus Snapshot fb8fa77. Die Kamera projiziert die Buchfläche für das DOM.
+- **Belege:** src/huette/stube
+
+### 049 · 2026-12-14 02:23 CET · R1-Kamin mit Scheiten, Glut und Flammenzungen bauen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** Adaption von fire.ts 1ea69f1 und propsMasonry.ts f21f014: Rauch auch bei brennenden Scheiten, Funken im Brennraum.
+- **Belege:** src/huette/stube
+
+### 050 · 2026-12-14 02:23 CET · Backofen mit Ziegelbogen und glimmender Gusstür bauen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** Flackernde Kohlen sitzen hinter den Gitterstäben. Ein Rauchrohr führt bis zur Holzdecke.
+- **Belege:** src/huette/stube/ofen.ts
+
+### 051 · 2026-12-14 02:24 CET · R2-Tanne mit Kerzen, Äpfeln und Zuckerstangen schmücken
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** tree-fir.ts f5fd5e5 mit angepasster Nadeldichte und Sterngeometrie aus tree-decor.ts c5fc9c7. Kerzen werden instanziert.
+- **Belege:** src/huette/stube
+
+### 052 · 2026-12-14 02:25 CET · Bohlen, Mehlstaub und Backzutaten am Tischrand verteilen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** Die Mitte bleibt für die Seiten frei, die seitlichen Requisiten rücken im Hochformat nach innen.
+- **Belege:** src/huette/stube/tisch.ts
+
+### 053 · 2026-12-14 02:25 CET · Feuer, Ofen, Kerzen und Mond beleuchten die Stube
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** ACES-Tonemapping, Schatten am Kamin und indirektes Licht auf der Backfläche folgen dem Takt der Flammen.
+- **Belege:** src/huette/stube
+
+### 054 · 2026-12-14 02:26 CET · 3D-Bühne laden und bei schwacher GPU zurückfallen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** 022 bleibt unter ?huette=bild verfügbar. Vier langsame Sekunden auf kleiner Stufe lösen den Wechsel aus. Ohne WebGL2 bleibt das Gemälde.
+- **Belege:** src/huette
+
+### 055 · 2026-12-14 02:30 CET · Bühnenvergleich und Zeichenaufrufe auf Vulkan prüfen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** Messung erfordert echten 3D-Pfad und prüft den expliziten Bildmodus separat. Start wartet bei kaltem Vulkan-Kontext auf Wiederherstellung.
+- **Belege:** src/huette/index.ts
+
+### 056 · 2026-12-14 02:32 CET · Kontaktschatten setzen und Feuerlicht abstimmen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** Die Tischrequisiten erhalten weiche Auflageschatten. Weniger Umgebungslicht und mehr Mondlicht trennen Wärme und Nacht.
+- **Belege:** src/huette/stube
+
+### 057 · 2026-12-14 02:35 CET · Kaminlicht über die Platte führen und Texturen offline laden
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** Nach dem ersten Blindvergleich weniger Grundlicht, tiefere Flammen und eine Tannengirlande am Sims. Texturen bei Offline-Aufruf aus dem Shell-Cache dekodieren.
+- **Belege:** src/huette/stube
+
+### 058 · 2026-12-14 02:37 CET · Hüttentexturen unabhängig vom Netzwerkstatus im Cache suchen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** Browser können trotz getrennter Verbindung online melden. Der bereits gefüllte Shell-Cache hat deshalb Vorrang.
+- **Belege:** src/huette/stube/raum.ts
+
+### 059 · 2026-12-14 02:45 CET · GPU-Messung und nicht bestandenen Blindvergleich melden
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** Bei 60 FPS und 47 Draw Calls blieben Hütte, Rezept und PWA grün. Blindvergleich ab-3 mit Buch (76161af): Desktop A statt B, Handy B statt A. 0/2, nicht übernehmen. Vite warnt vor 604-kB-Chunk. Quelle der R1-Texturen: f27bcd8, 6cfaa7f, 52f4f31.
+- **Belege:** ai-log/01-world.md
 ### 048 · 2026-12-14 02:13 CET · Weltfotos A – Basler Brunsli bis Polvorones
 - **Agent/Rolle:** schneekugel-realismus / Bilder
 - **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
@@ -408,3 +491,55 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/029-realismus-weltfotos.md – Paket B
 - **Ergebnis:** 23 große Bilder aus den gleichen Originalen in Q70, Kleinversionen unverändert
 - **Belege:** 389606 Bytes gespart; SHA256 in assets.jsonl
+### 065 · 2026-12-14 03:14 CET · Feuer aus drei weichen Flammenschichten aufbauen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** 030b/1: Phasenversetzte Zungen, körnige Glut und eine stärkere Lichtquelle direkt im Feuerraum.
+- **Belege:** src/huette/stube/fire.ts
+
+### 066 · 2026-12-14 03:17 CET · Rinde, Jahresringe und Asche statt glatter Scheite
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** 030b/2: Unregelmäßige Silhouetten und längs aufreißende Rinde, getrennte UV-Bereiche für die Schnittflächen.
+- **Belege:** src/huette/stube/scheite.ts
+
+### 067 · 2026-12-14 03:18 CET · Bruchstein facettieren und Ruß am Feuerbogen vertiefen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** 030b/3: Vier Fasensegmente, flächenbezogene UVs, Relief und ein Rußverlauf an der heißen Öffnung.
+- **Belege:** src/huette/stube/mauer.ts
+
+### 068 · 2026-12-14 03:18 CET · Bohlen variieren, Gusseisen mattieren und Nadeln auffächern
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** 030b/4: Unregelmäßige Schattenfugen, rußiges Eisen mit Rauheit 0,89 sowie kleine matte Hagebutten zwischen feinen Nadeln.
+- **Belege:** src/huette/stube/ofen.ts
+
+### 069 · 2026-12-14 03:23 CET · Kaminreflex, Kontaktschatten und warmes HDR-Bloom ergänzen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** 030b/5: Warmlicht-Schwelle nach R1 post.ts fbf86e0, Viertelauflösung und zwei Durchläufe. Renderstatistik zählt Posteffekte mit.
+- **Belege:** src/huette/stube/atmosphaere.ts
+
+### 070 · 2026-12-14 03:26 CET · Schneeanker auch mit der 3D-Hütte offline bereitstellen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** 030b: Die beiden kleinen Ankerdateien gelangen nach der ersten Worker-Übernahme in den Laufzeitcache, ohne die Bildfassung zu laden.
+- **Belege:** src/huette/index.ts
+
+### 071 · 2026-12-14 03:32 CET · 030b: Vergleich der 3D-Stände und Leistung
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** a50aa67 gegen 4be7285, jeweils ab-3: zweimal A = nachher. Auf 83c6a4d (nur Cache ergänzt) Tests auf vier Formaten je 60 FPS und 63 Calls, Offline-Test grün.
+- **Belege:** SHIPIT_PORT=18259 unter Sperre: npm run typecheck; npm run build; node tests/huette.mjs; node tests/pwa.mjs; _work/qa/r3-world-huette3d-030b/
+- **A/B-Frage** (openai/gpt-5): Welche Szene wirkt mehr wie eine echte, gemütliche Berghütte, in der das Feuer wirklich brennt? Wähle A oder B mit kurzer Begründung.
+- **Desktop**, Schlüssel 5/Desktop/schluessel.json, ab-3, Seed 3954139399: „A – Die Flammen wirken unregelmäßiger und heller, und ihr warmes Glühen färbt Steine, Tisch und Umgebung. In B sind die Flammen flacher und die Beleuchtung wirkt gleichmäßiger und weniger wie echtes Feuer.“
+- **Handy**, Schlüssel 5/Handy/schluessel.json, ab-3, Seed 2036011210: „A – Die warme, diffuse Lichtstimmung und der stärkere Feuerschein auf Wänden und Buch wirken natürlicher. In B ist das Licht flacher und kühler, wodurch das Feuer weniger „lebendig“ wirkt.“
+- **Einschränkung:** Mit Buch unterscheidet sich auch die Dekoration seit dem Main-Merge. Im vergrößerten Ausschnitt bleiben regelmäßige Formen an Rinde, Steinen und Nadeln sichtbar. Kachel-Maxima (32 px): Desktop Buch 169,0, Kamin 176,2, Handy Buch 67,1, Kamin 88,6 von 255.
