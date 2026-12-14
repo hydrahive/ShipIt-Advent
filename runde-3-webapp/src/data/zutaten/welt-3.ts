@@ -34,3 +34,5 @@ b('schokostreusel','Dunkle Schokostreusel mit Sojalecithin, vegan, glutenfrei',6
   allergene:['soja'],zusatz:61,unvertraeglich:['fruktose','histamin'],
   tausch:[{gegen:'kokos',loest:['soja'],hinweis:'Die Kugeln statt in Streuseln in reinen Kokosraspeln wälzen.'}],
 });
+v('weissbrot','Weißbrot vom Vortag aus Weizen, Wasser, Hefe und Salz',49,4,255,{allergene:['gluten'],unvertraeglich:['histamin']});
+m('milchpulver','Vollmilchpulver, ungesüßt',38,38,496,milch);
