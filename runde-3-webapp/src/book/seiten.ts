@@ -1,3 +1,4 @@
+import { patina } from './patina';
 import { on } from '../core/events';
 import { REZEPTE } from '../data';
 import { kategorien, passtProfil } from '../suche/profil';
@@ -135,8 +136,9 @@ export function ausgabe(r: Route) {
       nummerieren();
       aufraeumen.push(on('filter', nummerieren));
       blatt.append(kopf, fuss);
+      patina(blatt, nummern().get(zuHash(s)) ?? 1);
     }
-    blatt.insertBefore(papier, blatt.lastChild);
+    blatt.insertBefore(papier, blatt.querySelector(":scope > small"));
     for (const rand of ["links", "rechts"]) {
       const griff = document.createElement("span");
       griff.className = `buch-griff ${rand}`;

@@ -95,7 +95,8 @@ export function bewegung(alt: Ausgabe, neu: Ausgabe, vor: boolean) {
   return { zeige, dauer: fade ? 110 : deckel ? 780 : sprung ? 720 : 650,
     ende() {
       lage.remove();
-      for (const el of [a.el, b.el, vorne, hinten]) el.removeAttribute('style');
+      a.el.style.zIndex = a.el.style.opacity = b.el.style.opacity = '';
+      vorne.style.visibility = hinten.style.visibility = vorne.style.transform = '';
       alt.el.inert = neu.el.inert = false;
     } };
 }

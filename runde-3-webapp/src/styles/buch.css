@@ -197,3 +197,22 @@
 @media (max-height:550px) {
   #app .buch {--hoehe:calc(100% - 140px)}
 }
+/* Die Mitte bleibt hell, die dünnen Fasern am Rand nehmen mehr Farbe an. */
+.buch {--tinte:color-mix(in srgb,var(--schwarz) 64%,var(--rot-dunkel)); --ocker:color-mix(in srgb,var(--gold) 68%,var(--rot-dunkel))}
+.buch-papier {
+  color:var(--tinte); border-radius:15px 19px 24px 12px;
+  background-color:color-mix(in srgb,var(--papier) 86%,var(--gold));
+  background-image:radial-gradient(ellipse at 48% 47%,var(--buch-licht) 28%,transparent 65%,color-mix(in srgb,var(--ocker) 35%,transparent) 100%),var(--buch-papier,none);
+  background-blend-mode:normal,soft-light;
+  box-shadow:inset 0 0 6px var(--ocker),inset 0 0 32px color-mix(in srgb,var(--ocker) 55%,transparent);
+}
+.buch-fleck {position:absolute; width:112px; height:97px; border-radius:48% 50% 62% 44%; opacity:.17; mix-blend-mode:multiply; pointer-events:none; color:var(--ocker)}
+.spur-kakao {background:radial-gradient(ellipse at center,transparent 58%,var(--tinte) 60%,transparent 64%,var(--tinte) 65%,transparent 68%); mask-image:conic-gradient(var(--schwarz),transparent 16%,var(--schwarz) 23% 64%,transparent 70%,var(--schwarz))}
+.spur-fett {background:radial-gradient(ellipse,currentColor 32%,transparent 67%),radial-gradient(ellipse at 65% 58%,currentColor 25%,transparent 42%)}
+.spur-wasser {background:radial-gradient(ellipse,transparent 32%,currentColor 60%,var(--tinte) 62%,transparent 64%); opacity:.12}
+.spur-mehl {width:52px; height:70px; mix-blend-mode:screen; opacity:.65; background:repeating-radial-gradient(ellipse at 40% 42%,var(--weiss) 0 1px,transparent 2px 3px); mask-image:radial-gradient(ellipse,var(--schwarz) 29%,transparent 72%)}
+.spur-teig {background:radial-gradient(circle at 30% 54%,currentColor 9%,transparent 11%),radial-gradient(circle at 46% 38%,currentColor 4%,transparent 6%),radial-gradient(circle at 51% 64%,currentColor 2%,transparent 4%),radial-gradient(circle at 65% 28%,currentColor 3%,transparent 5%)}
+.buch-einband {border-radius:8px 26px 23px 10px; box-shadow:inset 0 0 9px 3px var(--ocker),inset 0 0 24px var(--tinte),0 0 0 5px var(--rot-dunkel),0 12px 0 4px var(--tinte),12px 25px 28px var(--buch-schatten)}
+.buch-einband::before {opacity:.65; border-radius:inherit;
+ background:radial-gradient(circle at top right,var(--papier),transparent 7%),radial-gradient(circle at bottom left,var(--papier),transparent 9%),radial-gradient(circle at 100% 100%,var(--gold),transparent 8%),repeating-linear-gradient(86deg,var(--buch-licht) 0 1px,transparent 1px 5px),repeating-linear-gradient(2deg,var(--buch-schatten) 0 1px,transparent 1px 4px)}
+.buch-einband .buch-text::before {content:''; position:absolute; left:0; top:22%; width:12px; height:14%; background:var(--papier); clip-path:polygon(5% 0,38% 31%,15% 34%,89% 55%,26% 48%,59% 100%,0 60%)}
