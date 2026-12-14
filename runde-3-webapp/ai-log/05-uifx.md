@@ -106,3 +106,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
 - **Ergebnis:** Eine eigene Zeile hält die Lichter frei; das Timerband lässt links Platz für die Lesezeichen.
 - **Belege:** src/timer/timer.css nur oberer Versatz und linker Abstand, src/styles/deko.css.
+
+### 016 · 2026-12-14 01:10 CET · feat(r3): Eine Filzwerkbank unter das Kochbuch legen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Gewebter Filz, Ausstecher, Beerenzweige und Zuckerstange rahmen den Desktop von hinten ein.
+- **Belege:** src/deko/werkbank.ts und src/styles/deko.css; Inline-SVG mit CSS-Farben.

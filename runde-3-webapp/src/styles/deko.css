@@ -87,3 +87,17 @@ html[data-ruhe] :is(#deko,#elf) * { animation:none; }
 }
 .plakette svg { flex:none; }
 .plakette:is([data-zeichen=vegan],[data-zeichen=vegetarisch]) { color:var(--gruen-dunkel); }
+
+.werkbank { display:none; }
+@media screen and (min-width:1050px) {
+  .werkbank {
+    display:flex; justify-content:space-between; position:fixed; inset:0; pointer-events:none;
+    background:
+      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='none' stroke='%23141414' opacity='.25' stroke-width='2' d='M20 9l4 9 10 2-8 6 1 11-8-6-10 5 3-10-7-8 10-1Z M66 60c-9-14-26 1 0 19 24-19 9-33 0-19Z'/></svg>") 0 0/112px,
+      repeating-linear-gradient(45deg,#14141420 0 1px,transparent 1px 4px),
+      repeating-linear-gradient(-45deg,#fffaf20a 0 1px,transparent 1px 4px),var(--gruen-dunkel);
+  }
+  .werkbank svg { width:min(21vw,30vh); height:100%; filter:drop-shadow(3px 6px 4px #14141490); }
+  .werkbank svg:last-child { transform:scaleX(-1); }
+  body:has(.werkbank) #app:has(.buch) { background:radial-gradient(ellipse at center,var(--gruen),transparent 66%); }
+}

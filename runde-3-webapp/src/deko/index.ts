@@ -1,3 +1,4 @@
+import { werkbank } from "./werkbank";
 import { plakette, symbol } from "./symbole";
 export { plakette, symbol };
 import { randEinrichten } from "./rand";
@@ -78,6 +79,7 @@ function schneefall(canvas: HTMLCanvasElement) {
 
 export function init(): void {
   randEinrichten();
+  werkbank();
   if (!document.querySelector('link[rel~="icon"]')) {
     const icon = document.createElement('link');
     icon.rel = 'icon';
