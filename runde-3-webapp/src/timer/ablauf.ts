@@ -9,6 +9,7 @@ import { erlaubeMeldung } from './uhr';
 
 type Stand = { rezeptId: string; schritt: number; ende: number | null; pauseRest: number | null };
 let stand = load<Stand | null>(KEYS.ablauf, null);
+let fertigId: string | null = null;
 let takt: number | undefined;
 const finde = (id: string) => REZEPTE.find(r => r.id === id);
 
@@ -28,6 +29,7 @@ function setze(r: Rezept, schritt: number, start: number) {
   const s = r.schritte[schritt - 1];
   // Handarbeit auch mit Schätzwert erst nach Bestätigung abschließen.
   const ende = s?.minuten && s.art !== 'arbeit' ? start + s.minuten * 60000 : null;
+  fertigId = s ? null : r.id;
   stand = s ? { rezeptId:r.id, schritt, ende, pauseRest:null } : null;
 }
 
@@ -105,8 +107,14 @@ export function ablaufAnzeige(rezept: Rezept, el: HTMLElement): () => void {
         <button class="ablauf-sprung" aria-label="Überspringen" title="Überspringen">⏭</button>
         <button class="ablauf-abbruch" aria-label="Abbrechen" title="Abbrechen">✕</button>
       </div>
+    </div>
+    <div class="ablauf-fertig" hidden>
+      <h3 role="status">Fertig! 🎄 Guten Appetit</h3>
+      <button class="ablauf-nochmal" aria-label="Nochmal">Nochmal</button>
+      <a class="ablauf-korb" href="#/backkorb">Zum Backkorb</a>
     </div>`;
-  const [start, vor, halt, auslassen, ende] = el.querySelectorAll('button');
+  const fertig = el.querySelector<HTMLElement>('.ablauf-fertig')!;
+  const [start, vor, halt, auslassen, ende, nochmal] = el.querySelectorAll('button');
   const block = el.querySelector<HTMLElement>('.ablauf-kopf')!;
   const info = block.querySelector('strong')!;
   const zusatz = block.querySelector('span')!;
@@ -123,6 +131,7 @@ export function ablaufAnzeige(rezept: Rezept, el: HTMLElement): () => void {
     const alt = zustand();
     if (!alt || confirm(`Ablauf „${alt.titel}“ beenden und „${rezept.titel}“ starten?`)) starteAblauf(rezept.id);
   };
+  nochmal.onclick = () => starteAblauf(rezept.id);
   vor.onclick = zurueck;
   halt.onclick = () => zustand()?.laeuft ? pause() : fortsetzen();
   ok.onclick = auslassen.onclick = weiter;
@@ -132,12 +141,14 @@ export function ablaufAnzeige(rezept: Rezept, el: HTMLElement): () => void {
   function zeichne() {
     const z = zustand();
     const aktiv = z?.rezeptId === rezept.id;
-    const nr = aktiv ? z.schritt : 0;
+    const abgeschlossen = fertigId === rezept.id;
+    const nr = aktiv ? z.schritt : abgeschlossen ? zeilen.length + 1 : 0;
     const wechsel = nr !== vorher;
     if (wechsel) {
       const fokus = el.contains(document.activeElement) || document.activeElement === ok;
       vorher = nr;
-      start.parentElement!.hidden = aktiv;
+      start.parentElement!.hidden = aktiv || abgeschlossen;
+      fertig.hidden = !abgeschlossen;
       block.hidden = !aktiv;
       el.classList.toggle('ablauf-laeuft', aktiv);
       ok.remove();
@@ -157,7 +168,10 @@ export function ablaufAnzeige(rezept: Rezept, el: HTMLElement): () => void {
         info.textContent = `Schritt ${nr} von ${z.von} · ${z.name}`;
         if (fokus) (z.zeit ? halt : ok).focus({preventScroll:true});
         requestAnimationFrame(() => schrittZeigen(el, ziel));
-      } else if (fokus) start.focus({preventScroll:true});
+      } else {
+        if (fokus) (abgeschlossen ? nochmal : start).focus({preventScroll:true});
+        if (abgeschlossen || fokus) el.closest('.buch-text')?.scrollTo({top:0});
+      }
     }
     if (!aktiv) return;
     const dauer = z.zeit ? `noch ${restzeit(z.restMs)}` : z.minuten ? `ca. ${z.minuten} min` : 'Handarbeit';

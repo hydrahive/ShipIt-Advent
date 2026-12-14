@@ -232,3 +232,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/034-audio-ablauf-klar.md
 - **Ergebnis:** Die Steuerung bleibt oben, Handarbeit wird nur am aktiven Schritt bestätigt. Der Schrittwechsel scrollt ausschließlich im Blatt und berücksichtigt reduzierte Bewegung.
 - **Belege:** src/timer/ablauf.ts, ablauf.css
+
+### 034 · 2026-12-14 03:26 CET · Abschluss mit Neustart und Backkorb anzeigen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/034-audio-ablauf-klar.md
+- **Ergebnis:** Das Ende des letzten Schritts unterscheidet sich sichtbar vom Abbruch. Die Fertig-Ansicht bleibt für den aktuellen Besuch erhalten.
+- **Belege:** src/timer/ablauf.ts, ablauf.css

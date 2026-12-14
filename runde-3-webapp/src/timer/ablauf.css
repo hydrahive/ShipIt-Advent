@@ -30,3 +30,6 @@
 .uhr-band a.ablauf-chip { order:-2; flex:none; display:grid; grid-template-columns:minmax(0,1fr) auto; border-radius:12px; line-height:1.12; gap:0 6px; min-height:44px; font-size:14px; box-sizing:border-box; max-width:min(100%,24rem) }
 .ablauf-chip strong,.ablauf-chip b { font-size:14px; text-overflow:ellipsis; overflow:hidden }
 .ablauf-chip em,.ablauf-chip time { text-align:right; font:bold 14px/1.1 system-ui; font-variant-numeric:tabular-nums }
+.ablauf-fertig { padding:.65rem; background:var(--papier); border:3px double currentColor; text-align:center; border-radius:8px 5px }
+.ablauf-fertig h3 { margin:.25rem auto .5rem; font:bold 1.65rem/1.2 var(--titel) }
+.ablauf-korb { display:inline-flex; align-items:center; min-height:44px; margin-inline:.5rem; color:var(--rot-dunkel); font-weight:bold }
