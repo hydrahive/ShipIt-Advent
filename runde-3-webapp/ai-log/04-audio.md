@@ -169,3 +169,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
 - **Ergebnis:** Freie Eieruhren bleiben unabhängig vom geführten Ablauf.
 - **Belege:** src/core/store.ts:10
+
+### 025 · 2026-12-14 01:55 CET · Ablaufwechsel im Ereignisvertrag ergänzen
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
+- **Ergebnis:** Seite und Leiste erhalten dieselbe aktuelle Schrittnummer.
+- **Belege:** src/core/events.ts
