@@ -2,6 +2,63 @@ import assert from 'node:assert/strict';
 import { launch, preview } from './tools/browser.mjs';
 import { REZEPTE, skaliere, format, info, HINWEIS, tauschTipps } from '../src/data/index.ts';
 
+// Eine Messlatte am hinteren (kleinsten) Rand erfasst Perspektive und Neigung.
+// Die Pixel unter den Textzeilen stammen aus einer Aufnahme ohne Glyphen.
+async function lesbarkeit(page) {
+  const messung = await page.evaluate(() => {
+    const feld = document.querySelector('.buch-buehne');
+    const probe = document.createElement('i');
+    probe.style.cssText = 'position:absolute;top:0;left:50%;height:16px;width:1px;pointer-events:none';
+    feld.append(probe);
+    const faktor = probe.getBoundingClientRect().height/16;
+    probe.remove();
+    const winkel = Math.acos(new DOMMatrix(getComputedStyle(feld).transform).m22)*180/Math.PI;
+    const farbe = document.createElement('canvas').getContext('2d');
+    const zeilen = [];
+    let min = Infinity;
+    for (const el of document.querySelectorAll('.buch-papier :is(.rz-mengen p,.rz-mengen strong,.rz-schritt,.rz-start,.rz-land,.rz-untertitel,.rz-regler output,.rz-korb,.plakette,.rz-hinweis,.rz-werte p,.rz-notiz p),.buch-papier>a,.buch-papier>small')) {
+      const css = getComputedStyle(el);
+      if (!el.getClientRects().length) continue;
+      min = Math.min(min,parseFloat(css.fontSize)*faktor);
+      const papier = el.closest('.buch-text') ?? el.closest('.buch-papier');
+      const rand = papier.getBoundingClientRect();
+      farbe.fillStyle = css.color;
+      farbe.fillRect(0,0,1,1);
+      const rgb = [...farbe.getImageData(0,0,1,1).data];
+      for (const kind of el.childNodes) {
+        if (kind.nodeType !== Node.TEXT_NODE || !kind.textContent.trim()) continue;
+        const range = document.createRange(); range.selectNodeContents(kind);
+        for (const r of range.getClientRects()) {
+          if (r.top < rand.top || r.bottom > rand.bottom - (papier.classList.contains('buch-fade') ? 28 : 0)) continue;
+          zeilen.push({rgb, x:r.left, y:r.top+r.height/2, w:r.width});
+        }
+      }
+    }
+    return {min,winkel,zeilen};
+  });
+  const style = await page.addStyleTag({content:'.buch-papier,.buch-papier * {-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration:none!important}'});
+  const bild = await page.screenshot();
+  await style.evaluate(el=>el.remove());
+  const kontrast = await page.evaluate(async ({zeilen,png}) => {
+    const img = new Image();img.src = 'data:image/png;base64,'+png;await img.decode();
+    const c = document.createElement('canvas');c.width=img.width;c.height=img.height;
+    const ctx = c.getContext('2d');ctx.drawImage(img,0,0);
+    function hell(rgb) {
+      const [r,g,b] = Array.from(rgb,x=>x/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+      return .2126*r+.7152*g+.0722*b;
+    }
+    let aa=Infinity;
+    for(const {rgb,x,y,w} of zeilen) for(const t of [.2,.5,.8]) {
+      const a=hell(rgb),b=hell(ctx.getImageData(Math.round(x+w*t),Math.round(y),1,1).data);
+      aa=Math.min(aa,(Math.max(a,b)+.05)/(Math.min(a,b)+.05));
+    }
+    return aa;
+  },{zeilen:messung.zeilen,png:bild.toString('base64')});
+  assert.ok(messung.zeilen.length>2 && messung.min>=15 && kontrast>=4.5, JSON.stringify({min:messung.min,kontrast}));
+  assert.ok(messung.winkel<=4 || (messung.winkel>=7.99 && messung.winkel<=14.01));
+  return {px:+messung.min.toFixed(2),grad:+messung.winkel.toFixed(2),aa:+kontrast.toFixed(2),proben:messung.zeilen.length*3};
+}
+
 const gpu = process.argv.includes('--gpu');
 const helfer = gpu ? await import('../../runde-1-diorama/tests/tools/gpu-page.mjs') : null;
 const server = await preview();
@@ -13,7 +70,7 @@ const diabetes = REZEPTE.filter(r => info(r).jeStueck.zuckerZugesetzt <= 5).map(
 let browser, renderer;
 try {
   browser = await launch({gpu});
-  for (const [name,width,height] of [['handy',390,844],['desktop',1440,900],['tablet',820,1180]]) {
+  for (const [name,width,height] of [['handy',390,844],['desktop',1440,900],['quer',1180,820],['tablet',820,1180]]) {
     const page = await browser.newPage({viewport:{width,height}, hasTouch:true, isMobile:width < 900});
     page.setDefaultTimeout(6000);
     page.on('console', m => { if (m.type() === 'error') fehler.push(m.text()); });
@@ -64,6 +121,7 @@ try {
     await l('.buch-inhalt a[href$="/vanillekipferl/zutaten"]').tap();
     await warten(ziel(rezept,'zutaten'));
     await bild('zutaten');
+    const links = await lesbarkeit(page);
     if (rezept.herkunft) {
       assert.equal(await l('.rz-land img').count(),1);
       assert.ok(await l('.rz-land img').evaluate(async img=>{await img.decode();return img.naturalWidth>0}));
@@ -99,6 +157,7 @@ try {
     if (width < 900) await wischen('zubereitung');
     else { await l('[data-hash$="/zubereitung"] > a').tap(); await warten(ziel(rezept,'zubereitung')); }
     await bild('zubereitung');
+    const rechts = await lesbarkeit(page);
     assert.equal(await l('.rz-start').count(),rezept.schritte.filter(s=>s.minuten).length);
     assert.ok((await l('.rz-uhr').first().boundingBox()).width >= 18);
     await l('.rz-nummer').first().tap();
@@ -146,7 +205,7 @@ try {
     await gehe('#/timer');
     await page.evaluate(()=>window.__R3__.suche.setze({diabetes:true}));
     assert.equal((await zahlen()).at(-1), 6 + 2*diabetes.length);
-    geraete.push({name,width,height,sichtbar,menge:50,timer:timer.name,korb});
+    geraete.push({name,width,height,links,rechts,sichtbar,menge:50,timer:timer.name,korb});
     await page.close();
   }
   assert.deepEqual(fehler,[]);
