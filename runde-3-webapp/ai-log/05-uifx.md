@@ -113,3 +113,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
 - **Ergebnis:** Gewebter Filz, Ausstecher, Beerenzweige und Zuckerstange rahmen den Desktop von hinten ein.
 - **Belege:** src/deko/werkbank.ts und src/styles/deko.css; Inline-SVG mit CSS-Farben.
+
+### 017 · 2026-12-14 01:11 CET · docs(r3): Werkstattfarben, Randfiguren und Symbol-API erklären
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Beispiele zur Übernahme der Helfer durch Suche und Rezept.
+- **Belege:** docs/STIL.md, Abschnitt Elfenwerkstatt.

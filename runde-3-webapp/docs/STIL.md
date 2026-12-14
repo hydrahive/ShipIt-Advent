@@ -24,3 +24,11 @@ Lokal aus @fontsource (Latin; Caveat und Lora SIL OFL 1.1, Mountains of Christma
 - `<label class="schalter"><input type="checkbox">Schnee aus</label>`; Text-, Such-, Zahlenfelder, select und textarea nativ mit grünem Rand. Sichtbares Label vorsehen.
 - Auf Papier: `.zuckerguss` auf Überschrift, `.zuckerstange` am Rahmen, `.zettel` um kurze Tipps, `.kritzel` an Randnotiz, `<span class="stempel">Elfen-geprüft</span>` und `.siegel` mit kurzem Zeichen ★.
 - Bewegungen bei prefers-reduced-motion oder `html[data-ruhe]` auch in JS überspringen, insbesondere beim Blättern.
+
+## Elfenwerkstatt – öffentliche Helfer (`src/deko/index.ts`)
+`--rot: #b3122e`, `--gruen: #1f6b3a`, `--weiss: #fffaf2`, `--schwarz: #141414`; `--gold: #c9a227` nur als Zierkante. Auf dem dunkelgrünen Filz liegen SVG-Werkzeuge hinter dem Buch. Papierfelder tragen rote Naht und doppelte grüne Grundlinie; Caveat nur für Platzhalter.
+
+- `symbol(name)` liefert ein dekoratives, einfarbiges 20×20-SVG (`currentColor`, `aria-hidden`). Immer mit zugänglicher Textalternative einsetzen. Schlüssel: `Allergen | Unvertraeglichkeit | 'vegan' | 'vegetarisch' | 'diabetes'` (Typ `Zeichen` in `deko/symbole.ts`).
+- `plakette(name, text)` liefert ein `span.plakette` mit Symbol und sichtbarem Text. Beispiel: `liste.append(plakette(a, ALLERGEN_NAMEN[a]))`. Auch die unveränderten Datenlabels mit Emoji oder `[L]` sind möglich: nur das Präfix wird weggelassen. Ernährung ausschließlich aus den Daten ableiten, kein medizinisches Gütesiegel.
+- `elfRand(el, pose)` hängt ein dekoratives Bild (`winkt`, `backt`, `zeigt`) in die untere linke Ecke eines positionierten Containers. 46 px Fußzeile freihalten. Buchpapier wird automatisch ausgestattet, dort nicht erneut aufrufen.
+- Für dekorative `i` mit `aria-hidden="true"`: `.kritzel-stern`, `.kritzel-herz`, `.kritzel-pfeil`, `.kritzel-flocke`, `.kritzel-mehl`, `.kritzel-kakao`. Auf Buchseiten werden ein bis zwei Motive selbständig gesetzt.
