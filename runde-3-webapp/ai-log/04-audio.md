@@ -253,3 +253,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/034-audio-ablauf-klar.md
 - **Ergebnis:** Kein Umbruch mitten in der Restzeit. Der dunkelgrüne Weiterknopf hebt sich vom Blatt ab; die Stempelklassen der Engine bleiben erhalten.
 - **Belege:** src/timer/ablauf.css, ablauf.ts, tests/ablauf.mjs
+
+### 037 · 2026-12-14 03:42 CET · GPU- und Verständnistest des geführten Backens
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT; Bildprüfung openai/gpt-5
+- **Prompt/Auftrag:** prompts/034-audio-ablauf-klar.md; Was passiert, wenn ich hier tippe? Ist klar, wie man das Rezept Schritt für Schritt backt?
+- **Ergebnis:** Handybild: geführter Ablauf und automatische Uhren erkannt. Die Buchnavigation unten wurde als Schrittwechsel interpretiert; Erledigt im Arbeitsschritt selbst ist klar erkennbar. Hinweis an Lead: tests/rezept.mjs erwartet noch alte Einzelknöpfe und Abhaken.
+- **Belege:** npm run build; tests/ablauf.mjs und tests/timer.mjs: 390/820/1440, Start 1, Fertig und Fokus true, Rest 750/180 s, keine Fehler; _work/qa/r3-audio-klar/
