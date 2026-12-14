@@ -21,3 +21,7 @@ b('spekulatiuskekse','Gewürzspekulatius aus Weizen mit Butter und Ei',70,30,480
   tausch:[{gegen:'glutenfreie-kekse',loest:['gluten','milch','laktose','ei','vegan'],hinweis:'Reiskekse mit etwas Spekulatiusgewürz bestäuben und nur kurz befeuchten.'}],
 });
 b('glutenfreie-kekse','Reiskekse aus Reismehl, Rapsöl und Zucker, glutenfrei',75,22,445,{zusatz:22,unvertraeglich:['fruktose']});
+b('nougatoblate','Esspapier aus Kartoffelstärke, glutenfrei',85,0,340);
+m('pasteurisiertes-eiweiss','Eiweiß, pasteurisiert und aufschlagbar',1,1,48,{tierisch:'vegetarisch',allergene:['ei']});
+fach(ZUTATEN,'nuesse-trockenobst')('pistazien','Pistazienkerne, ungesalzen',17,8,560,{allergene:['nuesse']});
+b('rosenwasser','Rosenwasser für Speisen, alkoholfrei',0,0,0,{gramm:{tl:5}});

@@ -288,3 +288,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/026-npc-suesses.md
 - **Ergebnis:** Die norwegische Riskrem und den schwedischen Namen im Text unterscheiden. Spekulatius als zusammengesetzte Zutat erfassen.
 - **Belege:** src/data/rezepte/suesses-welt.ts src/data/zutaten/welt-3.ts
+
+### 042 · 2026-12-14 03:12 CET · Desserts 6–9: Honignougat und deutsches Weihnachtskonfekt
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/026-npc-suesses.md
+- **Ergebnis:** Stückausbeute und Nährwertportion stimmen überein. Beide Nougats verwenden ausdrücklich glutenfreies Esspapier und pasteurisiertes Eiweiß.
+- **Belege:** src/data/rezepte/suesses-welt.ts src/data/zutaten/welt-3.ts
