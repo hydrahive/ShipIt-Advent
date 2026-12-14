@@ -573,3 +573,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/036-world-feuer-r1.md
 - **Ergebnis:** Die Schale behält auf beiden Kamerastufen denselben Maßstab. Vier einzeln geneigte Eier ersetzen die großen Kugeln.
 - **Belege:** src/huette/stube/tisch.ts
+
+### 081 · 2026-12-14 04:40 CET · Gusseisentür mit Falz und offener Glutfuge modellieren
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036-world-feuer-r1.md
+- **Ergebnis:** Bogen, versenkte Glut, Scharniere, Nieten und ein abstehender Griff geben der Backofentür Tiefe.
+- **Belege:** src/huette/stube/ofen.ts
