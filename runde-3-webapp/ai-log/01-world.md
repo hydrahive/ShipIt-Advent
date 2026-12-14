@@ -237,3 +237,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/013-world-planer-feinschliff.md
 - **Ergebnis:** SwiftShader und Vulkan: je drei Touchgrößen ohne Fehler. Druck ohne Saft und Abrieb; Endzeit 17:12, Temperaturfolgen 175/140/180 °C, Ofenbalken ohne Überschneidung.
 - **Belege:** npm run typecheck; npm run build; SHIPIT_PORT=18257 unter Sperre: node tests/planer.mjs und PLANER_GPU=1 node tests/planer.mjs; _work/qa/r3-world-planer2/
+
+### 035 · 2026-12-14 01:45 CET · Hüttenbild und Buchanker gemeinsam auf den Bildschirm projizieren
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/022-world-huette-effekte.md
+- **Ergebnis:** Die Bühne nutzt das Format aus Auftrag 019 und berücksichtigt Beschnitt und Parallaxerand.
+- **Belege:** src/huette/buehne.ts
