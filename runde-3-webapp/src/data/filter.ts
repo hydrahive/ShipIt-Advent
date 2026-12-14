@@ -50,14 +50,14 @@ function rang(r:Rezept, woerter:string[]): number {
   if (!woerter.length) return 1;
   const ort = herkunftsbegriffe(r.herkunft);
   const felder = [r.titel, r.untertitel ?? '', [...r.schlagworte,ort].join(' '),
-    r.zutaten.map(({z}) => ZUTATEN[z]?.name).join(' ')].map(normalisiere);
+    r.zutaten.map(({z}) => ZUTATEN[z]?.name.split(',')[0]).join(' ')].map(normalisiere);
   let summe = 0;
   for (const wort of woerter) {
     if (ortsnamen.has(wort) && !normalisiere(ort).split(' ').includes(wort)) return 0;
     let bester = 0;
     for (const [i, feld] of felder.entries()) {
       const basis = (felder.length-i)*4;
-      if (feld.includes(wort)) bester = Math.max(bester, basis + (feld.startsWith(wort) ? 2 : 1));
+      if (wort.length < 3 ? feld.split(' ').includes(wort) : feld.includes(wort)) bester = Math.max(bester, basis + (feld.startsWith(wort) ? 2 : 1));
       else if (wort.length >= 5 && feld.split(' ').some(w => teilwort(wort,w))) bester = Math.max(bester,basis);
     }
     if (!bester) return 0;
@@ -66,25 +66,94 @@ function rang(r:Rezept, woerter:string[]): number {
   return summe;
 }
 const begriffe = (text:string) => normalisiere(text).split(' ').filter(Boolean);
-export function suche(text:string, rezepte:readonly Rezept[] = REZEPTE): Rezept[] {
+type Ausschluss = Filter['ohne'][number];
+type Absicht = Ausschluss | 'alkohol' | 'zucker' | 'zuckerzusatz' | 'mehl';
+const alias:Record<string,Absicht> = {
+  eier:'ei', eiern:'ei', eiweiss:'ei', fische:'fisch', krebstier:'krebstiere', krebstieren:'krebstiere',
+  nuss:'nuesse', nusse:'nuesse', nussen:'nuesse', nuessen:'nuesse', schalenfruchte:'nuesse',
+  schalenfruechte:'nuesse', erdnusse:'erdnuss', erdnuesse:'erdnuss', erdnussen:'erdnuss',
+  soja:'soja', milchprodukte:'milch', milchprodukten:'milch', sulfit:'sulfite', sulfiten:'sulfite',
+  lupinen:'lupine', weichtier:'weichtiere', weichtieren:'weichtiere', lactose:'laktose', fructose:'fruktose',
+};
+function absicht(wort:string): Absicht | undefined {
+  if (Object.hasOwn(alias,wort)) return alias[wort];
+  if (Object.hasOwn(ALLERGEN_NAMEN,wort) || Object.hasOwn(UNVERTRAEGLICH_NAMEN,wort)) return wort as Ausschluss;
+  if (wort==='alkohol' || wort==='zucker' || wort==='zuckerzusatz' || wort==='mehl') return wort;
+}
+export type Suchfilter = Filter & { ohneZuckerzusatz?:boolean; zuckerfrei?:boolean; ohneMehl?:boolean };
+
+/** Filter für Chips; text enthält nur die übrigen, normalisierten Suchwörter. */
+export function erkannteFilter(text:string): Suchfilter {
+  const f:Suchfilter = {text:'',ohne:[],vegan:false,vegetarisch:false,diabetes:false};
   const woerter = begriffe(text);
-  return rezepte.map(r => ({r, punkte:rang(r,woerter)})).filter(t => t.punkte)
+  const rest:string[] = [];
+  let ohne = false;
+  for (let i=0; i<woerter.length; i++) {
+    const w=woerter[i];
+    if (/^vegan(e|er|es|en|em)?$/.test(w)) { f.vegan=true; continue; }
+    if (/^vegetarisch(e|er|es|en|em)?$/.test(w)) { f.vegetarisch=true; continue; }
+    if (w==='diabetes' || w==='zuckerarm') { f.diabetes=true; continue; }
+    if (w==='ohne') { ohne=true; continue; }
+    if (ohne && (w==='und' || w==='oder')) continue;
+    if (ohne && /^zugesetzt(e|en|em|er)?$/.test(w) && woerter[i+1]==='zucker') {
+      f.ohneZuckerzusatz=true; i++; continue;
+    }
+    const frei = w.match(/^(.+?)frei(?:e|er|es|en|em)?$/);
+    const getrennt = /^frei(?:e|er|es|en|em)?$/.test(woerter[i+1]);
+    let art = absicht(frei ? frei[1] : w);
+    if (art && (ohne || frei || getrennt)) {
+      if (getrennt) i++;
+      if (woerter[i+1]==='zusatz') { i++; if (art==='zucker') art='zuckerzusatz'; }
+      if (art==='alkohol') f.ohneAlkohol=true;
+      else if (art==='zuckerzusatz' || (art==='zucker' && !frei && !getrennt)) f.ohneZuckerzusatz=true;
+      else if (art==='zucker') f.zuckerfrei=true;
+      else if (art==='mehl') f.ohneMehl=true;
+      else if (!f.ohne.includes(art)) f.ohne.push(art);
+      continue;
+    }
+    // Nicht unterstützte Ausschlüsse nie als positive Zutat suchen.
+    if (ohne && (i===0 || ['ohne','und','oder'].includes(woerter[i-1]))) rest.push('ohne',w);
+    else rest.push(w);
+    ohne=false;
+  }
+  f.text=rest.join(' ');
+  return f;
+}
+
+/** Kompatible Array-API; für die Oberfläche zusätzlich erkannteFilter(text). */
+export function suche(text:string, rezepte:readonly Rezept[] = REZEPTE): Rezept[] {
+  const f = erkannteFilter(text);
+  const woerter = begriffe(f.text);
+  return rezepte.filter(r=>erfuellt(r,f)).map(r => ({r, punkte:rang(r,woerter)})).filter(t => t.punkte)
     .sort((a,b) => b.punkte-a.punkte).map(t => t.r);
+}
+export function sucheMitFiltern(text:string, rezepte:readonly Rezept[] = REZEPTE) {
+  return {treffer:suche(text,rezepte), erkannteFilter:erkannteFilter(text)};
 }
 
 function konflikt(a:Pick<Zutat,'allergene'|'unvertraeglich'|'tierisch'>, f:Filter): boolean {
   return (f.vegan && a.tierisch !== 'nein') || (f.vegetarisch && a.tierisch === 'fleisch') ||
     [...a.allergene,...a.unvertraeglich].some(x => f.ohne.includes(x));
 }
-export function passt(r:Rezept, f:Filter): boolean {
+export function passt(r:Rezept, f:Suchfilter): boolean {
+  if (!f.text) return erfuellt(r,f);
+  const erkannt=erkannteFilter(f.text);
+  return erfuellt(r,f) && erfuellt(r,erkannt) && rang(r,begriffe(erkannt.text)) > 0;
+}
+function erfuellt(r:Rezept, f:Suchfilter): boolean {
   if (f.kategorie && f.kategorie !== r.kategorie) return false;
   if (f.land && f.land !== r.herkunft.land) return false;
   if (f.kontinent && f.kontinent !== LAENDER[r.herkunft.land].kontinent) return false;
+  if (!f.ohne.length && !f.vegan && !f.vegetarisch && !f.diabetes && !f.ohneAlkohol &&
+      !f.ohneZuckerzusatz && !f.zuckerfrei && !f.ohneMehl) return true;
   const a = info(r);
-  if (f.ohneAlkohol && (a.alkohol || a.unbekannteZutaten.length)) return false;
-  if (a.unbekannteZutaten.length && (f.ohne.length || f.vegan || f.vegetarisch || f.diabetes)) return false;
+  if (a.unbekannteZutaten.length) return false;
+  if (f.ohneAlkohol && a.alkohol) return false;
+  if (f.ohneZuckerzusatz && a.jeStueck.zuckerZugesetzt > 0) return false;
+  if (f.zuckerfrei && a.jeStueck.zucker > 0) return false;
+  if (f.ohneMehl && r.zutaten.some(({z})=>/mehl/i.test(ZUTATEN[z].name))) return false;
   return (!f.vegan || a.vegan) && (!f.vegetarisch || a.vegetarisch) && (!f.diabetes || a.diabetesGeeignet) &&
-    ![...a.allergene,...a.unvertraeglich].some(x => f.ohne.includes(x)) && rang(r,begriffe(f.text)) > 0;
+    ![...a.allergene,...a.unvertraeglich].some(x => f.ohne.includes(x));
 }
 
 export function tauschTipps(r:Rezept, f:Filter): string[] {

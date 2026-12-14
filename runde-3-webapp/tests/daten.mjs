@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { REZEPTE as alle, ZUTATEN, info, skaliere, format, suche, normalisiere, passt,
+import { REZEPTE as alle, ZUTATEN, info, skaliere, format, suche, sucheMitFiltern, erkannteFilter, normalisiere, passt,
   LAENDER, KONTINENTE, ALKOHOL_NAME, tauschTipps, ALLERGEN_NAMEN, UNVERTRAEGLICH_NAMEN, HINWEIS } from '../src/data/index.ts';
 
 import { ORDNUNG } from '../src/data/rezepte/index.ts';
@@ -89,6 +89,26 @@ assert.equal(info(probe('zucker',1,'el')).jeStueck.kh,15);
 assert.deepEqual(info(probe('fehlt',1)).unbekannteZutaten,['fehlt']);
 assert.ok(!passt(probe('fehlt',1),{...profil,ohne:['ei']}));
 assert.match(HINWEIS,/keine medizinische Beratung/);
+// Ausschlüsse sind keine Teilwortsuche. Die erwarteten Mengen unabhängig bestimmen.
+for (const [text,ok] of [
+  ['ohne ei',a=>!a.allergene.has('ei')], ['vegan',a=>a.vegan], ['vegetarisch',a=>a.vegetarisch],
+  ['ohne nuss',a=>!a.allergene.has('nuesse')], ['ohne milch',a=>!a.allergene.has('milch')],
+  ['ohne zucker',a=>a.jeStueck.zuckerZugesetzt===0], ['ohne Zucker-Zusatz',a=>a.jeStueck.zuckerZugesetzt===0],
+  ['zuckerfrei',a=>a.jeStueck.zucker===0], ['glutenfrei',a=>!a.allergene.has('gluten')],
+  ['laktose-frei',a=>!a.unvertraeglich.has('laktose')], ['alkoholfrei',a=>!a.alkohol],
+  ['ohne Eier und Nüsse',a=>!a.allergene.has('ei') && !a.allergene.has('nuesse')],
+]) {
+  const erwartet=alle.filter(r=>ok(info(r)));
+  assert.deepEqual(suche(text),erwartet,text);
+  assert.deepEqual(mit({text}),erwartet,text);
+}
+const kombi=sucheMitFiltern('vegane Plätzchen ohne Nüsse');
+assert.equal(kombi.erkannteFilter.text,'platzchen');
+assert.equal(kombi.erkannteFilter.vegan,true);
+assert.deepEqual(kombi.erkannteFilter.ohne,['nuesse']);
+assert.ok(kombi.treffer.length && kombi.treffer.every(r=>info(r).vegan && !info(r).allergene.has('nuesse')));
+assert.equal(erkannteFilter('ohne Alkohol').ohneAlkohol,true);
+assert.deepEqual(suche('ei',[probe('weizenmehl-405',100)]),[]);
 assert.equal(normalisiere('ÄÖÜ ß Café'),'aou ss cafe');
 assert.equal(suche('platzchen').filter(r=>r.kategorie==='plaetzchen').length,ergebnis.plaetzchen);
 assert.ok(suche('lebkuhen').some(r => r.id === 'elisenlebkuchen'));

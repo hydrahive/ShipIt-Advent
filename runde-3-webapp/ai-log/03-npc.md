@@ -211,3 +211,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
 - **Ergebnis:** Im Paketbetrieb melden wir fehlende IDs, DATEN_VOLLSTAENDIG=1 erzwingt die vollständige Lieferung.
 - **Belege:** tests/daten.mjs
+
+### 031 · 2026-12-14 02:22 CET · Ernährungsbegriffe und Ausschlüsse als Filter auswerten
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Ohne Zucker bedeutet kein Zusatz, zuckerfrei null ausgewiesener Gesamtzucker. Volltext und Profil verwenden dieselben Ausschlüsse.
+- **Belege:** src/data/filter.ts tests/daten.mjs
