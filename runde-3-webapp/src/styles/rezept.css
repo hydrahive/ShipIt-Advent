@@ -47,6 +47,11 @@
 .rz-uhr::after {content:""; position:absolute; left:6px; top:-6px; width:7px; height:3px; background:currentColor; border-radius:2px}
 .rz-toast {position:sticky; bottom:34px; margin:auto; width:fit-content; color:var(--weiss); background:var(--gruen-dunkel); border-radius:10px; pointer-events:none; box-shadow:var(--schatten)}
 .rz-toast:not(:empty) {padding:10px 18px}
-.rz-geschichte .stempel {display:table; margin:1.2em auto; transform:rotate(-4deg)}
+.rz-geschichte {text-align:center; line-height:1.35; padding-bottom:6px}
+.rz-geschichte .seite-titel {margin:0 auto .12em; font-size:clamp(1.9rem,4vw,2.7rem)}
+.rz-vignette {display:block; width:auto; height:clamp(70px,14dvh,148px); margin:auto; transform:rotate(-4deg)}
+.rz-geschichte p {margin:.45em auto; text-wrap:pretty}
+.rz-geschichte .zettel {margin:15px 3px 12px; padding:.7em .5em .4em; font-size:1.32rem}
+.rz-geschichte .stempel {display:table; margin:.6em auto .2em; transform:rotate(-4deg)}
 .rz-daten {text-align:center; font-weight:bold; color:var(--gruen-dunkel)}
 .rz-sterne {font-size:1.4rem; color:var(--rot-dunkel); letter-spacing:.12em; text-shadow:1px 1px var(--gold)}

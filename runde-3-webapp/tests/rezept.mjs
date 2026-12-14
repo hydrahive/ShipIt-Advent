@@ -110,6 +110,9 @@ try {
     if (width < 900) await wischen('geschichte');
     else { await l('[data-hash$="/geschichte"] > a').tap(); await warten(ziel(rezept,'geschichte')); }
     assert.equal(await l('.rz-geschichte .stempel').textContent(),'Elfen-geprüft');
+    assert.match(await l('.rz-vignette').getAttribute('src'),/kapitel-plaetzchen/);
+    assert.match(await l('.rz-daten').innerText(),/Gesamtzeit inkl. Kühlen: 92 min/);
+    assert.ok(await l('.rz-geschichte .stempel').evaluate(s=>s.getBoundingClientRect().bottom <= s.closest('.buch-text').getBoundingClientRect().bottom));
     await bild('geschichte');
     await page.evaluate(id=>window.__R3__.timer.stopp(id),timer.id);
     await gehe('#/inhalt');
