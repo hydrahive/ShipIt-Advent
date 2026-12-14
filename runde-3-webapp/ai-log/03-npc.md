@@ -190,3 +190,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
 - **Ergebnis:** Die griechische Sirupvariante verwendet Petimezi statt Honig; Weinbrand im Buttergebäck bleibt gekennzeichnet.
 - **Belege:** src/data/rezepte/plaetzchen-welt.ts
+
+### 028 · 2026-12-14 01:47 CET · Plätzchen 23–28 aus Mexiko, Europa, Japan und Marokko
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
+- **Ergebnis:** Krumkake nutzt ein Waffeleisen statt des Ofens. Die Matcha-Variante ist als moderne Interpretation ausgewiesen.
+- **Belege:** src/data/rezepte/plaetzchen-welt.ts
