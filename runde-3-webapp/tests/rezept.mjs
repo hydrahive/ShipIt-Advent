@@ -36,7 +36,7 @@ try {
       await page.evaluate(() => document.fonts.ready);
       await page.evaluate(() => Promise.all([...document.querySelectorAll('.rz-foto img')].map(img => img.decode())));
       assert.deepEqual(await l('.buch-text').evaluateAll(els => els.filter(e => e.scrollWidth > e.clientWidth+1).map(e => e.parentNode.dataset.hash)),[]);
-      if (gpu) await page.screenshot({path:`../_work/qa/r3-engine-rezept/${name}-${teil}.png`});
+      if (gpu) await page.screenshot({path:`../_work/qa/r3-engine-gestalt/nachher/${name}-${teil}.png`});
     };
     const warten = hash => page.waitForFunction(h => location.hash === h && !window.__R3__.buch.zustand().aktiv && document.querySelector(`[data-hash="${h}"]`), hash);
     const gehe = async hash => {
@@ -131,7 +131,12 @@ try {
     await gehe('#/timer');
     const zahlen = () => l('.buch-papier > small').evaluateAll(ns => ns.map(n => Number(n.textContent.replace(/\D/g,''))));
     assert.deepEqual(await zahlen(),width >= 900 ? [13,14] : [14]);
+    assert.equal(await l('#buch-reiter [aria-current]').textContent(),'Timer');
     await bild('seitenzahlen');
+    await gehe('#/rezept/kinderpunsch/geschichte');
+    assert.equal(await l('#buch-reiter [aria-current]').textContent(),'Getränke');
+    await bild('reiter');
+    await gehe('#/timer');
     await page.evaluate(()=>window.__R3__.suche.setze({diabetes:true}));
     assert.equal((await zahlen()).at(-1), 6 + 4*diabetes.length);
     geraete.push({name,width,height,sichtbar,menge:50,timer:timer.name,korb});
