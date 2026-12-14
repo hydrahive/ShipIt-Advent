@@ -9,6 +9,8 @@ const NEIGUNG=Math.PI*.30, FUSS_PX=34, RAND=.03;
 
 export function pult(welt:T.Scene,m:Stoff,cam:T.PerspectiveCamera) {
   const wurzel=new T.Group(); wurzel.visible=false; welt.add(wurzel);
+  // Warmer Reflex des Kamins auf der Lesefläche (die Feuerlichter erreichen sie sonst kaum).
+  const licht=new T.PointLight(0xffa458,1.7,2.6,2); licht.position.set(-.35,.34,.52); wurzel.add(licht);
   let inhalt:T.Group|undefined, letzteBox='', kameraX=0, basisX=0;
   const strahl=new T.Raycaster(), ebene=new T.Plane(), punkt=new T.Vector3();
   const schnitt=(px:number,py:number,w:number,h:number,eb:T.Plane)=>{
@@ -21,15 +23,16 @@ export function pult(welt:T.Scene,m:Stoff,cam:T.PerspectiveCamera) {
     // Lokaler Raum: x rechts, y bergauf entlang der Fläche (0 = Fußlinie), z = Normale.
     for(let i=0;i<4;i++) {
       const b=breite/4;
-      holz.add(timberUV(bevel(b-.004,laenge,dick,.006),'z',rnd()*5),[0xe0b58f,0xc79a76,0xf0c9a1,0xd2a47f][i],
+      holz.add(timberUV(bevel(b-.004,laenge,dick,.006),'z',rnd()*5),[0xffe0bc,0xf0c49c,0xfff0d4,0xf5d0a8][i],
         -breite/2+b*(i+.5),laenge/2,-dick/2);
     }
-    holz.add(bevel(breite+.026,.052,.06,.01),0xcba076,0,.004,.018);          // Auflageleiste
+    holz.add(bevel(breite+.026,.052,.06,.01),0xe6bd90,0,.004,.018);          // Auflageleiste
     holz.add(bevel(.062,laenge*.97,.024,.008),0x9a7050,-breite/2+.024,laenge*.51,.026);
     holz.add(bevel(.062,laenge*.97,.024,.008),0x9a7050,breite/2-.024,laenge*.51,.026);
     holz.add(bevel(breite*.98,.064,.034,.008),0x8e6446,0,laenge-.04,-.036);   // Rückriegel
     for(const s of [-1,1]) eisen.add(cylinder3(.011,.052),0x4d3e32,s*(breite/2-.1),.005,.049);
-    const brett=holz.finish(g,m.holz); brett.castShadow=brett.receiveShadow=true;
+    const hell=m.holz.clone(); hell.emissive=new T.Color(0x2c1608); hell.emissiveIntensity=.8;
+    const brett=holz.finish(g,hell); brett.castShadow=brett.receiveShadow=true;
     eisen.finish(g,new T.MeshStandardMaterial({vertexColors:true,metalness:.35,roughness:.82})).castShadow=true;
     // Weicher Kontaktschatten des Buchs auf der Fläche: dunkel entlang der Buchkante.
     const schatten=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{abmessung:{value:new T.Vector2(breite,laenge)}},

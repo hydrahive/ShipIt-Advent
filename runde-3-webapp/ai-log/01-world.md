@@ -612,3 +612,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/036b-world-pult-desktop.md
 - **Ergebnis:** Auf dem Handy verdeckten Zurück, Teilen und Weiter die Leiste. Die Fußlinie richtet sich jetzt nach dem unteren Rand dieser Knopfzeile.
 - **Belege:** src/huette/stube/pult.ts
+
+### 088 · 2026-12-14 06:04 CET · Pultbretter aufhellen und mit eigenem Kaminreflex beleuchten
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036b-world-pult-desktop.md
+- **Ergebnis:** Auf dem Handy erreichte kaum Feuerlicht die Lesefläche; sie wirkte wie eine schwarze Fläche.
+- **Belege:** src/huette/stube/pult.ts
