@@ -64,7 +64,7 @@
 .rz-daten {text-align:center; font-weight:bold; color:var(--gruen-dunkel)}
 .rz-sterne {font-size:1.4rem; color:var(--rot-dunkel); letter-spacing:.12em; text-shadow:1px 1px var(--gold)}
 /* Reserve für die perspektivische Verkürzung am hinteren Buchrand. */
-.buch .rz-zubereitung .rz-start {font-size:15px}
+.buch .rz-zubereitung .rz-start {font-size:15.5px}
 /* Der Ablauf bleibt ein echter Knopf, sieht aber wie ein Tintenstempel aus. */
 .rz .rz-ablauf {text-align:center; margin:5px 0}
 .rz .rz-ablauf .ab-start {
