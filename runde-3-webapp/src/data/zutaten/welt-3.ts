@@ -1,5 +1,23 @@
 import type { Zutat } from '../../core/types.ts';
-// import { fach } from './hilfe.ts';
+import { fach } from './hilfe.ts';
 
+// Richtwerte je 100 g/ml wie in basis.ts. Bei Mischprodukten gilt die genannte Rezeptur.
 export const ZUTATEN: Record<string, Zutat> = Object.create(null);
-// Beispiel: const b = fach(ZUTATEN, 'backzutaten');
+const v = fach(ZUTATEN,'vorrat');
+const m = fach(ZUTATEN,'milch-kuehl');
+const o = fach(ZUTATEN,'obst-gemuese');
+const b = fach(ZUTATEN,'backzutaten');
+const milch: Pick<Zutat,'tierisch'|'allergene'|'unvertraeglich'> = {
+  tierisch:'vegetarisch', allergene:['milch'], unvertraeglich:['laktose'],
+};
+v('milchreis','Rundkornreis für Milchreis',78,0,350);
+fach(ZUTATEN,'tiefkuehl')('sauerkirschen','Sauerkirschen, entsteint, ungezuckert',11,9,50,{unvertraeglich:['fruktose','sorbit']});
+o('kiwi','Kiwi',11,9,61,{unvertraeglich:['fruktose','histamin']});
+o('passionsfrucht','Passionsfrucht',13,11,97,{plural:'Passionsfrüchte',gramm:{stk:18},unvertraeglich:['fruktose']});
+m('mascarpone','Mascarpone',4,4,410,milch);
+fach(ZUTATEN,'getraenke')('espresso','Espresso, ungesüßt',0,0,2);
+b('spekulatiuskekse','Gewürzspekulatius aus Weizen mit Butter und Ei',70,30,480,{
+  ...milch,allergene:['gluten','milch','ei'],unvertraeglich:['laktose','fruktose'],zusatz:29,
+  tausch:[{gegen:'glutenfreie-kekse',loest:['gluten','milch','laktose','ei','vegan'],hinweis:'Reiskekse mit etwas Spekulatiusgewürz bestäuben und nur kurz befeuchten.'}],
+});
+b('glutenfreie-kekse','Reiskekse aus Reismehl, Rapsöl und Zucker, glutenfrei',75,22,445,{zusatz:22,unvertraeglich:['fruktose']});

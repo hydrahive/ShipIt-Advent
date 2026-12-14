@@ -281,3 +281,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
 - **Ergebnis:** Bei nicht zuordenbaren Ohne-Begriffen keine Treffer liefern. Für Mandeln, Butter und Weizen die umfassendere Allergengruppe anwenden.
 - **Belege:** src/data/filter.ts tests/daten.mjs
+
+### 041 · 2026-12-14 03:12 CET · Desserts 2–5: Reiscremes, Pavlova und Weihnachts-Tiramisu
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/026-npc-suesses.md
+- **Ergebnis:** Die norwegische Riskrem und den schwedischen Namen im Text unterscheiden. Spekulatius als zusammengesetzte Zutat erfassen.
+- **Belege:** src/data/rezepte/suesses-welt.ts src/data/zutaten/welt-3.ts
