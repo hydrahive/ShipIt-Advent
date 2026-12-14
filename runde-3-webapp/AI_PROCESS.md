@@ -38,30 +38,31 @@
 **Zahlen** (erzeugt mit `scripts/r3-zahlen.sh` über `scripts/r3-doku.sh`):
 
 <!-- r3-zahlen:start -->
-### Runde 3 aus den Quellen · `d4325fa`
+### Runde 3 aus den Quellen · `2d5c2a7`
 
 Git: `r3-m0..HEAD` auf dem Pfad `runde-3-webapp/`, ohne Tag-Commit. Dateien: aktueller Worktree.
 
 | Kennzahl | Wert |
 |---|---:|
-| Commits | 297 |
-| Mit Agent- und Modell-Trailer | 297/297 (100.0%) |
+| Commits | 393 |
+| Mit Agent- und Modell-Trailer | 393/393 (100.0%) |
 | Agenten (Namen vor /) | 8 |
-| Nummerierte Briefings | 34 |
-| Log-Einträge (00-lead.md) | 28 |
-| Log-Einträge (01-world.md) | 52 |
-| Log-Einträge (02-gameplay.md) | 10 |
+| Nummerierte Briefings | 39 |
+| Log-Einträge (00-lead.md) | 34 |
+| Log-Einträge (01-world.md) | 91 |
+| Log-Einträge (02-gameplay.md) | 14 |
 | Log-Einträge (03-npc.md) | 46 |
 | Log-Einträge (03b-rezepte.md) | 16 |
-| Log-Einträge (04-audio.md) | 31 |
-| Log-Einträge (05-uifx.md) | 27 |
+| Log-Einträge (04-audio.md) | 37 |
+| Log-Einträge (04-realismus.md) | 6 |
+| Log-Einträge (05-uifx.md) | 33 |
 | Log-Einträge (06-qa.md) | 0 |
 | Log-Einträge (07-media.md) | 0 |
-| Aktive Assets | 139 |
+| Aktive Assets | 279 |
 | Testsuiten | 13 |
-| dist/ (Byte, apparente Größe) | 13332041 |
-| TypeScript-Zeilen in src/ | 5792 |
+| dist/ (Byte, apparente Größe) | 19892086 |
+| TypeScript-Zeilen in src/ | 7078 |
 | Rezepte | 118 |
 | Zutaten | 190 |
-Stand: `d4325fa`, 14.12.2026 03:44 CET.
+Stand: `2d5c2a7`, 14.12.2026 06:33 CET.
 <!-- r3-zahlen:end -->
