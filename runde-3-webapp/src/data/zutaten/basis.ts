@@ -19,21 +19,21 @@ b('reis','Reismehl',79,0,360);
 b('staerke','Kartoffelstärke',83,0,335);
 b('mais','Maisstärke',87,0,350);
 b('hafer','Haferflocken, zart',59,1,370,{allergene:gluten});
-b('broesel','Semmelbrösel aus Weizen, vegan',72,3,355,{allergene:gluten,zusatz:3});
-b('zucker','Zucker',100,100,400,{zusatz:100,gramm:{el:15,tl:5},
+b('broesel','Semmelbrösel aus Weizen, vegan',72,3,355,{allergene:gluten,unvertraeglich:fruktose,zusatz:3});
+b('zucker','Zucker',100,100,400,{unvertraeglich:fruktose,zusatz:100,gramm:{el:15,tl:5},
   // „diabetes“ fehlt im Typ loest; der Filter berücksichtigt diesen Ersatz separat.
   tausch:[{gegen:'erythrit',loest:[],hinweis:'Erythrit süßt schwächer und karamellisiert nicht. Nicht für Baiser oder Hefevorteig.'}]});
-b('braun','Brauner Zucker',98,98,390,{zusatz:98});
-b('puder','Puderzucker',100,100,400,{zusatz:100,gramm:{el:10}});
-b('vanillezucker','Vanillezucker',99,99,396,{zusatz:99,gramm:{pck:8}});
+b('braun','Brauner Zucker',98,98,390,{unvertraeglich:fruktose,zusatz:98});
+b('puder','Puderzucker',100,100,400,{unvertraeglich:fruktose,zusatz:100,gramm:{el:10}});
+b('vanillezucker','Vanillezucker',99,99,396,{unvertraeglich:fruktose,zusatz:99,gramm:{pck:8}});
 b('erythrit','Erythrit',0,0,0); // keine anrechenbaren KH
 b('backpulver','Backpulver mit Maisstärke',28,0,120,{gramm:{tl:4,pck:16}});
 b('natron','Natron',0,0,0,{gramm:{tl:5}});
 b('hefe','Trockenhefe',15,0,325,{gramm:{pck:7}});
 b('kakao','Backkakao',14,1,330,{unvertraeglich:histamin,gramm:{el:7}});
-b('schokolade','Zartbitterschokolade 70 % mit Sojalecithin, vegan',34,29,575,{allergene:['soja'],unvertraeglich:histamin,zusatz:29,tausch:[{gegen:'schokopur',loest:['soja'],hinweis:'Schokolade ohne Sojalecithin wählen.'}]});
-b('schokopur','Bitterschokolade 70 % ohne Lecithin, vegan',34,29,575,{unvertraeglich:histamin,zusatz:29});
-b('marzipan','Marzipanrohmasse aus Mandeln',39,35,460,{allergene:nuss,zusatz:33});
+b('schokolade','Zartbitterschokolade 70 % mit Sojalecithin, vegan',34,29,575,{allergene:['soja'],unvertraeglich:['fruktose','histamin'],zusatz:29,tausch:[{gegen:'schokopur',loest:['soja'],hinweis:'Schokolade ohne Sojalecithin wählen.'}]});
+b('schokopur','Bitterschokolade 70 % ohne Lecithin, vegan',34,29,575,{unvertraeglich:['fruktose','histamin'],zusatz:29});
+b('marzipan','Marzipanrohmasse aus Mandeln',39,35,460,{allergene:nuss,unvertraeglich:fruktose,zusatz:33});
 b('orangeat','Orangeat',80,75,325,{zusatz:70,unvertraeglich:fruktose});
 b('zitronat','Zitronat',80,75,325,{zusatz:70,unvertraeglich:fruktose});
 b('gelatine','Gelatine',0,0,340,{tierisch:'fleisch'});

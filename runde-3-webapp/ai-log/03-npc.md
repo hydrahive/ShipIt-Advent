@@ -232,3 +232,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
 - **Ergebnis:** Der Grenzwert berücksichtigt auch Säfte und zählt Honig und Sirup nicht doppelt. Vertrag: jeStueck.freierZucker und hinweisKH.
 - **Belege:** src/core/types.ts src/data/ableitung.ts src/data/filter.ts tests/daten.mjs
+
+### 034 · 2026-12-14 02:23 CET · Saccharose bei Fruktose berücksichtigen und HFI ausschließen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Zuckerarten und gezuckerte Mischprodukte konservativ kennzeichnen. Der Filter dient nur als grobe Orientierung bei Malabsorption.
+- **Belege:** src/data/zutaten/basis.ts src/data/filter.ts tests/daten.mjs

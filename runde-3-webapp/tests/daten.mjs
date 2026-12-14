@@ -42,6 +42,9 @@ for (const a of Object.values(ZUTATEN)) {
   if (/orangeat|zitronat|rosin|essig|(?<!sch)wein(?!brand)|sherry|trocken(pflaumen|obst|früchte)|getrocknete? (aprikosen|feigen|datteln)|cranberry|zitronensaft.*flasche/i.test(kennung)
       && !/ungeschwefelt/i.test(a.name)) assert.ok(a.allergene.includes('sulfite'),`Sulfit prüfen: ${a.id}`);
   const {kh,zucker,zuckerZugesetzt,kcal} = a.naehrwert;
+  if (zuckerZugesetzt > 50 || ['zucker','braun','puder','vanillezucker'].includes(a.id)) {
+    assert.ok(a.unvertraeglich.includes('fruktose'),`Fruktose prüfen: ${a.id}`);
+  }
   assert.ok(kh >= zucker && zucker >= zuckerZugesetzt && zuckerZugesetzt >= 0 && kcal >= 0,a.id);
   for (const t of a.tausch ?? []) assert.ok(ZUTATEN[t.gegen],t.gegen);
 }
@@ -104,6 +107,8 @@ assert.equal(info(probe('zucker',1,'el')).jeStueck.kh,15);
 assert.deepEqual(info(probe('fehlt',1)).unbekannteZutaten,['fehlt']);
 assert.ok(!passt(probe('fehlt',1),{...profil,ohne:['ei']}));
 assert.match(HINWEIS,/keine medizinische Beratung/);
+assert.match(HINWEIS,/Fruktosemalabsorption.*nicht geeignet bei hereditärer Fruktoseintoleranz \(HFI\)/);
+assert.ok(!suche('ohne Fruktose').some(r=>r.id==='kokosmakronen'));
 // Ausschlüsse sind keine Teilwortsuche. Die erwarteten Mengen unabhängig bestimmen.
 for (const [text,ok] of [
   ['ohne ei',a=>!a.allergene.has('ei')], ['vegan',a=>a.vegan], ['vegetarisch',a=>a.vegetarisch],
