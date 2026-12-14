@@ -352,3 +352,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/030-world-huette-3d.md
 - **Ergebnis:** Flackernde Kohlen sitzen hinter den Gitterstäben. Ein Rauchrohr führt bis zur Holzdecke.
 - **Belege:** src/huette/stube/ofen.ts
+
+### 051 · 2026-12-14 02:24 CET · R2-Tanne mit Kerzen, Äpfeln und Zuckerstangen schmücken
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** tree-fir.ts f5fd5e5 mit angepasster Nadeldichte und Sterngeometrie aus tree-decor.ts c5fc9c7. Kerzen werden instanziert.
+- **Belege:** src/huette/stube
