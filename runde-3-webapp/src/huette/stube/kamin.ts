@@ -54,7 +54,7 @@ export function kamin(root:T.Group,m:Stoff) {
   girlande.finish(root,new T.MeshStandardMaterial({vertexColors:true,roughness:.98}));
   kerzen.finish(root,new T.MeshBasicMaterial({color:0xffe994,toneMapped:false}));
   const flamme=fireVisual(root);
-  const funken=partikel(root,8,0xff9a32,.008);
+  const funken=partikel(root,10,0xffad43,.011);
   const glanz=part(root,new T.PlaneGeometry(1.54,1.31),new T.ShaderMaterial({
     transparent:true,blending:T.AdditiveBlending,depthWrite:false,
     vertexShader:'varying vec2 v;void main(){v=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -67,7 +67,7 @@ export function kamin(root:T.Group,m:Stoff) {
   }),0,.41,.49);
   return (t:number,f:number,klein:boolean)=>{
     (glanz.material as T.ShaderMaterial).uniforms.zeit.value=t;
-    flamme(1,t,10); glanz.scale.setScalar(.91+.14*f);
+    flamme(.89+.11*f,t,10); glanz.scale.setScalar(.91+.14*f);
     funken(t,klein,(i,zeit)=>{
       const u=(i*.618+zeit*(.43+.08*(i%4)))%1;
       return [.13*Math.sin(i*17)+.025*Math.sin(zeit*3+i),.17+.42*u,.23+.055*Math.cos(i)];

@@ -20,7 +20,7 @@ export function fireVisual(root:T.Group) {
         float flicker=noise(vec2(rise*7.4+phase,clock*5.4));
         float span=width*(.12+.88*pow(1.-rise,.82))*(.84+.24*flicker);
         float crosswise=abs(p.x-base-bend)/max(span,.002);
-        return (1.-smoothstep(.60,1.08,crosswise))*(1.-smoothstep(.87,1.,rise));
+        return (1.-smoothstep(.29,1.19,crosswise))*(1.-smoothstep(.7,1.,rise));
       }
       void main(){vec2 p=vec2(fireUV.x-.5,fireUV.y);
         // R1-Zungen mit schmaler turbulenter Randzone; das Glutbett bleibt ortsfest.
@@ -31,29 +31,35 @@ export function fireVisual(root:T.Group) {
         float c=tongue(p,.152,.145,.79,5.1);
         float d=tongue(p,.302,.093,.51,7.3);
         float shape=max(max(a,b),max(c,d));
+        float grund=exp(-19.*p.x*p.x-22.*(p.y-.21)*(p.y-.21));
+        shape=max(shape,.95*grund);
         float envelope=smoothstep(.018,.09,p.y)*(1.-smoothstep(.88,1.,p.y));
         envelope*=1.-smoothstep(.41,.5,abs(p.x));
         float heat=shape*(1.-smoothstep(.18,.89,p.y));
         float striation=noise(vec2(p.x*24.+p.y*5.,p.y*13.-clock*7.5));
         heat*=.86+.14*striation;
-        vec3 col=mix(vec3(.48,.016,.002),vec3(1.65,.325,.013),smoothstep(.025,.56,shape));
-        col=mix(col,vec3(2.9,1.43,.34),smoothstep(.44,.94,heat));
-        gl_FragColor=vec4(col,shape*envelope*intensity);
+        vec3 col=mix(vec3(.48,.016,.002),vec3(3.9,.94,.062),smoothstep(.025,.56,shape));
+        col=mix(col,vec3(6.6,3.8,1.34),smoothstep(.44,.94,heat));
+        gl_FragColor=vec4(col,shape*envelope*intensity*(.77+.23*striation));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`});
-  const flames=new T.Group();flames.name='cabin-flame';flames.position.set(firePose.x,.162,firePose.z+.236);root.add(flames);
+  const flames=new T.Group();flames.name='cabin-flame';flames.position.set(firePose.x,.162,firePose.z+.289);root.add(flames);
   const card=new T.PlaneGeometry(.61,.53).translate(0,.265,0);
   part(flames,card,fire).renderOrder=1;
+  // Tiefer Kern zwischen den Scheiten, kein zweiter kopierter Flammenumriss.
+  const kern=part(flames,new T.SphereGeometry(.16,26,12).scale(1.4,.61,.8),
+    new T.MeshBasicMaterial({color:new T.Color(3.8,.56,.05),transparent:true,opacity:.72,depthWrite:false}),0,.05,-.13);
   const bett=new T.ShaderMaterial({uniforms:{clock,intensity},
     vertexShader:`varying vec2 v; void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader:`varying vec2 v; uniform float clock,intensity;
       float hash(vec2 p){return fract(sin(dot(p,vec2(41.8,77.4)))*8391.57);}
       void main(){
-        vec2 g=v*vec2(49.,26.);
-        float facette=hash(floor(g));
-        float kern=1.-smoothstep(.12,.65,length(fract(g)-.5));
-        float hitze=kern*facette*(.79+.21*sin(clock*3.+facette*13.))*intensity;
+        vec2 g=v*vec2(32.,17.);
+        g+=vec2(sin(g.y*1.6)+.4*sin(g.x),sin(g.x*1.43));
+        vec2 i=floor(g),u=smoothstep(vec2(0.),vec2(1.),fract(g));
+        float facette=mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);
+        float hitze=facette*(.68+.26*sin(clock*3.+facette*13.))*intensity;
         gl_FragColor=vec4(.15+hitze*3.1,.022+hitze*hitze*.67,.003+.022*hitze,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -68,7 +74,7 @@ export function fireVisual(root:T.Group) {
   const char=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,emissive:0xff5414,emissiveIntensity:1});
   const coal=coals.finish(root,char);coal.name='cabin-coal-cracks';
   const ash = new T.MeshBasicMaterial({color:0x9b8978,side:T.DoubleSide,transparent:true,opacity:0,depthWrite:false,forceSinglePass:true});
-  const smoke = part(root,new T.PlaneGeometry(.31,.43),ash,firePose.x,.55,firePose.z+.115);
+  const smoke = part(root,new T.PlaneGeometry(.31,.43),ash,firePose.x,.55,firePose.z+.263);
   const smokeClock={value:0};
   ash.onBeforeCompile=shader=>{
     shader.uniforms.smokeAge=smokeClock;
@@ -78,10 +84,11 @@ export function fireVisual(root:T.Group) {
       diffuseColor.a *= (.62+.31*sin(smokeUv.y*16.-smokeAge*4.))*exp(-plume*plume*19.)*smoothstep(.0,.18,smokeUv.y)*(1.-smoothstep(.45,1.,smokeUv.y));`);
   };
   return (f:number,t:number,sinceOff:number)=>{
+    kern.scale.y=.94+.15*Math.sin(t*7.1);
     clock.value=t;intensity.value=f;flames.visible=f>.017;
     flames.scale.y=.94+.09*Math.sin(t*5.7);
     char.emissiveIntensity=.69*f + (sinceOff<9 ? .34*Math.exp(-sinceOff*.8):0);
     smoke.visible=true;
-    ash.opacity=.36+.065*Math.sin(t*2); smokeClock.value=t;
+    ash.opacity=.43+.065*Math.sin(t*2); smokeClock.value=t;
   };
 }

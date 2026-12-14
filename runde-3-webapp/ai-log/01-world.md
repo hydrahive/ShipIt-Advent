@@ -587,3 +587,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/036-world-feuer-r1.md
 - **Ergebnis:** Der Hüttentest prüft das engere Budget aus Auftrag 036 auf allen vier Formaten.
 - **Belege:** tests/huette.mjs
+
+### 083 · 2026-12-14 04:42 CET · Glut entrasteren und Feuerschein am Herd spiegeln
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/036-world-feuer-r1.md
+- **Ergebnis:** Erster Blindvergleich 0/2: Durchgängige helle Basis, weiche Zungenspitzen und eigener R1-Bodenreflex statt punktförmiger Kohlen.
+- **Belege:** src/huette/stube/fire.ts

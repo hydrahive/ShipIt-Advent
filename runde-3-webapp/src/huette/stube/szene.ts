@@ -37,6 +37,8 @@ export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=
   wurf.shadow.autoUpdate=false;
   k.add(wurf,wurf.target);
   let schattenTakt=-1;
+  const boden=new T.PointLight(0xff9f4b,1,3.9,2);
+  boden.position.set(.13,.25,.87);k.add(boden);
   const ofenlicht=new T.PointLight(0xff661e,1,2.4,2);
   ofenlicht.position.set(0,.96,.26);o.add(ofenlicht);
   const kerzen=new T.PointLight(0xffbb60,2,2.9);kerzen.position.set(-.19,1.3,.74);baumgruppe.add(kerzen);
@@ -76,8 +78,9 @@ export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=
     const takt=Math.floor(t*(klein?5:8));
     if(takt!==schattenTakt){wurf.shadow.needsUpdate=true; schattenTakt=takt;}
     const g=.84+.26*Math.sin(t*3.1)+.14*Math.sin(t*8.3);
-    saum.intensity=1.95*(.35+.65*f);
-    feuer.intensity=2.15*f; reflex.intensity=4.75*(.65+.35*f); ofenlicht.intensity=.38*g;
+    saum.intensity=2.55*(.35+.65*f);
+    boden.intensity=1.26*(.80+.20*f);
+    feuer.intensity=2.45*f; reflex.intensity=4.75*(.65+.35*f); ofenlicht.intensity=.38*g;
     kerzen.intensity=2.65+.23*Math.cos(4.4*t);
     flamme(t,f,klein); glut(t,g,klein); tanne.update(t); brett.update(t,klein);
     schnee(t,klein,(i,u)=>[.99*((i*.618+u*.026)%1-.5)+.026*Math.cos(i+u),.56-1.11*((i*.328+u*(.13+.018*(i%6)))%1),.023]);
