@@ -35,22 +35,26 @@ export function init(): void {
   (w.__R3__ ??= {}).planer = { korb, plan, inKorb:api.inKorb, ausKorb:api.ausKorb, setzeFaktor:api.setzeFaktor };
 }
 
-function seite(name: 'backkorb'|'einkauf'|'backplan', titel: string, render: (el: HTMLElement) => void) {
+function seite(name: 'backkorb'|'einkauf'|'backplan', titel: string, render: (el: HTMLElement) => void | (() => void)) {
   registriere(name, (_, el) => {
     const box = document.createElement('section');
     box.className = `pl pl-${name}`;
     el.replaceChildren(box);
     // Native Label- und Aufklappgesten nicht als Buchwischen behandeln.
     box.onpointerdown = e => { if ((e.target as Element).closest("label,summary")) e.stopPropagation(); };
+    let aufraeumen: void | (() => void);
     function zeichne() {
+      aufraeumen?.();
+      aufraeumen = undefined;
       const fokus = box.contains(document.activeElement) && document.activeElement?.getAttribute('aria-label');
       box.innerHTML = `<h2 class="seite-titel">${titel}</h2>`;
-      if (api.korb().length) render(box);
+      if (api.korb().length) aufraeumen = render(box);
       else box.insertAdjacentHTML('beforeend', `<p class="zettel">Huch, nur Krümel im Korb! Such dir etwas Feines aus.</p>
         <a class="knopf gruen" href="#/suche">Rezepte suchen</a>`);
       if (fokus) box.querySelector<HTMLElement>(`[aria-label="${CSS.escape(fokus)}"]`)?.focus({preventScroll:true});
     }
     zeichne();
-    return on('backkorb', zeichne);
+    const abmelden = on('backkorb', zeichne);
+    return () => { abmelden(); aufraeumen?.(); };
   });
 }

@@ -188,3 +188,52 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/012-realismus-appbilder.md
 - **Ergebnis:** bilder/deko/leer-korb.webp, bilder/deko/leer-eieruhr.webp
 - **Belege:** SHA256 in assets.jsonl; Weidenkorb und Sanduhr für leere Seiten
+
+### 024 · 2026-12-14 00:47 CET · Besorgte Zutaten und Vorräte eindeutig unterscheiden
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/013-world-planer-feinschliff.md
+- **Ergebnis:** Häkchen kennzeichnen Einkäufe. Ein Haus verschiebt offene Zeilen in den Vorrat; Liste teilen unterscheidet sich vom Seitenlink.
+- **Belege:** src/planer/einkauf.ts
+
+### 025 · 2026-12-14 00:48 CET · Nur offene Einkaufszeilen mit Datum drucken
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/013-world-planer-feinschliff.md
+- **Ergebnis:** Besorgtes und Vorräte entfallen samt leeren Abteilungen. Offene Posten erhalten leere Kästchen.
+- **Belege:** src/planer/einkauf.ts
+
+### 026 · 2026-12-14 00:48 CET · Rezept- und Ofenspuren auf einer Minutenachse zeichnen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/013-world-planer-feinschliff.md
+- **Ergebnis:** Schraffuren zeigen Wartezeit, rote Balken die einzelnen Backvorgänge. Feste Titel begleiten das horizontale Scrollen.
+- **Belege:** src/planer
+
+### 027 · 2026-12-14 00:49 CET · Backschritte verdichten und Heizart separat wählen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/013-world-planer-feinschliff.md
+- **Ergebnis:** Zeitspannen und Farbpunkte verbinden die Schritte mit den Spuren. Der nächste Start wird im laufenden Tagesplan hervorgehoben.
+- **Belege:** src/planer/backplan.ts
+
+### 028 · 2026-12-14 00:51 CET · Ofenbalken, Temperaturwechsel und Teigruhe nachmessen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/013-world-planer-feinschliff.md
+- **Ergebnis:** Pixelgrenzen belegen getrennte Ofenbelegungen. Eine echte horizontale Touchgeste prüft das Scrollen ohne Blättern.
+- **Belege:** tests/planer.mjs
+
+### 029 · 2026-12-14 00:54 CET · Endzeit in der Achse zeigen und Kontraste verstärken
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/013-world-planer-feinschliff.md
+- **Ergebnis:** Größere Spurbeschriftungen und der Endzeitpunkt erleichtern die Orientierung. Der letzte laufende Schritt bleibt markiert.
+- **Belege:** src/planer
+
+### 030 · 2026-12-14 00:57 CET · Planer-Feinschliff im Kochbuch geprüft
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/013-world-planer-feinschliff.md
+- **Ergebnis:** SwiftShader und Vulkan: je drei Touchgrößen ohne Fehler. Druck ohne Saft und Abrieb; Endzeit 17:12, Temperaturfolgen 175/140/180 °C, Ofenbalken ohne Überschneidung.
+- **Belege:** npm run typecheck; npm run build; SHIPIT_PORT=18257 unter Sperre: node tests/planer.mjs und PLANER_GPU=1 node tests/planer.mjs; _work/qa/r3-world-planer2/
