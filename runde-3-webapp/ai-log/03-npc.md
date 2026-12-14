@@ -204,3 +204,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
 - **Ergebnis:** Asien darf nicht über ähnlich geschriebene Zutaten auf anderen Kontinenten landen.
 - **Belege:** src/data/filter.ts
+
+### 030 · 2026-12-14 01:49 CET · Rezeptliste, ISO-Flaggen und Alkoholfilter dynamisch prüfen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/020-npc-daten-g-fundament.md
+- **Ergebnis:** Im Paketbetrieb melden wir fehlende IDs, DATEN_VOLLSTAENDIG=1 erzwingt die vollständige Lieferung.
+- **Belege:** tests/daten.mjs

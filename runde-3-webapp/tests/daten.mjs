@@ -1,25 +1,50 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { REZEPTE as alle, ZUTATEN, info, skaliere, format, suche, normalisiere, passt,
-  tauschTipps, ALLERGEN_NAMEN, UNVERTRAEGLICH_NAMEN, HINWEIS } from '../src/data/index.ts';
+  LAENDER, KONTINENTE, ALKOHOL_NAME, tauschTipps, ALLERGEN_NAMEN, UNVERTRAEGLICH_NAMEN, HINWEIS } from '../src/data/index.ts';
 
-const vertrag = readFileSync(new URL('../docs/ARCHITEKTUR.md',import.meta.url),'utf8');
-const liste = vertrag.split('### Rezeptliste')[1].split('## Bilder')[0];
-const soll = liste.split('\n').filter(l => /^\| \S+ \(\d+\)/.test(l)).flatMap(l =>
-  [...l.matchAll(/`([a-z-]+)`/g)].map(m => [m[1],l.split(' ')[1]]));
-assert.equal(alle.length,27);
-assert.equal(new Set(alle.map(r => r.id)).size,27);
-assert.deepEqual(alle.map(r => [r.id,r.kategorie]),soll);
+import { ORDNUNG } from '../src/data/rezepte/index.ts';
+import { fach } from '../src/data/zutaten/index.ts';
+
+const liste = readFileSync(new URL('../docs/REZEPTLISTE.md',import.meta.url),'utf8');
+const soll = [];
+let sparte;
+for (const zeile of liste.split('\n')) {
+  const kapitel = zeile.match(/^## \d+\..*\(`([a-z-]+)`\)/);
+  if (kapitel) sparte = kapitel[1];
+  if (!/^\| \d+ \|/.test(zeile)) continue;
+  const [, , name, , land] = zeile.split('|').map(s=>s.trim());
+  const id = name.replace(/ ✱$/,'');
+  assert.ok(sparte && /^[a-z-]+$/.test(id) && /^[a-z]{2}$/.test(land),zeile);
+  assert.ok(LAENDER[land]?.name && KONTINENTE[LAENDER[land].kontinent],land);
+  assert.ok(existsSync(new URL(`../node_modules/flag-icons/flags/4x3/${land}.svg`,import.meta.url)),`Flagge fehlt: ${land}`);
+  soll.push([id,sparte,land]);
+}
+assert.equal(soll.length,118);
+assert.equal(new Set(soll.map(([id])=>id)).size,soll.length);
+assert.deepEqual(ORDNUNG,soll.map(([id])=>id));
+const vorhanden = new Set(alle.map(r=>r.id));
+assert.equal(vorhanden.size,alle.length,'Doppelte Rezept-ID');
+assert.deepEqual(alle.map(r=>[r.id,r.kategorie,r.herkunft.land]),soll.filter(([id])=>vorhanden.has(id)));
+const fehlend = ORDNUNG.filter(id=>!vorhanden.has(id));
+if (fehlend.length) console.warn(`Noch nicht geliefert (${fehlend.length}): ${fehlend.join(', ')}`);
+const probeFach = fach(Object.create(null),'vorrat');
+probeFach('test','Test',0,0,0);
+assert.throws(()=>probeFach('test','Test',0,0,0),/Doppelte Zutat-ID: test/);
 const profil = {text:'',ohne:[],vegan:false,vegetarisch:false,diabetes:false};
 const mit = f => alle.filter(r => passt(r,{...profil,...f}));
 const ohne = (...ohne) => mit({ohne});
 for (const a of Object.values(ZUTATEN)) {
+  assert.equal(typeof a.alkohol,'boolean',a.id);
+  assert.equal(ZUTATEN[a.id],a);
   const {kh,zucker,zuckerZugesetzt,kcal} = a.naehrwert;
   assert.ok(kh >= zucker && zucker >= zuckerZugesetzt && zuckerZugesetzt >= 0 && kcal >= 0,a.id);
   for (const t of a.tausch ?? []) assert.ok(ZUTATEN[t.gegen],t.gegen);
 }
 for (const r of alle) {
   const a = info(r);
+  assert.equal(a.alkohol,r.zutaten.some(({z})=>ZUTATEN[z]?.alkohol),r.id);
+  assert.equal(passt(r,{...profil,ohneAlkohol:true}),!a.alkohol,r.id);
   assert.deepEqual(a.unbekannteZutaten,[],r.id);
   assert.ok(r.geschichte && r.elfentipp && r.schlagworte.length && r.zutaten.length && a.gesamtMinuten > 0);
   for (const s of r.schritte) {
@@ -43,7 +68,12 @@ assert.deepEqual(info(sterne).allergene,new Set(['nuesse','ei']));
 assert.ok(info(alle.find(r => r.id==='kinderpunsch')).vegan);
 const lachs = alle.find(r => r.id==='lachs-kraeuterkruste');
 assert.ok(info(lachs).allergene.has('fisch') && !mit({vegetarisch:true}).includes(lachs));
-assert.deepEqual(mit({vegan:true,diabetes:true,ohne:['gluten','nuesse','fruktose']}).map(r=>r.id),['kartoffelkloesse']);
+const kombiniert = mit({vegan:true,diabetes:true,ohne:['gluten','nuesse','fruktose']});
+assert.ok(kombiniert.some(r=>r.id==='kartoffelkloesse'));
+assert.deepEqual(kombiniert,alle.filter(r=>{
+  const a=info(r);
+  return a.vegan && a.diabetesGeeignet && !a.allergene.has('gluten') && !a.allergene.has('nuesse') && !a.unvertraeglich.has('fruktose');
+}));
 assert.equal(Object.keys(ALLERGEN_NAMEN).length,14);
 assert.equal(Object.keys(UNVERTRAEGLICH_NAMEN).length,4);
 for (const [feld,namen] of [['allergene',ALLERGEN_NAMEN],['unvertraeglich',UNVERTRAEGLICH_NAMEN]]) {
@@ -60,7 +90,7 @@ assert.deepEqual(info(probe('fehlt',1)).unbekannteZutaten,['fehlt']);
 assert.ok(!passt(probe('fehlt',1),{...profil,ohne:['ei']}));
 assert.match(HINWEIS,/keine medizinische Beratung/);
 assert.equal(normalisiere('ÄÖÜ ß Café'),'aou ss cafe');
-assert.equal(suche('platzchen').filter(r=>r.kategorie==='plaetzchen').length,16);
+assert.equal(suche('platzchen').filter(r=>r.kategorie==='plaetzchen').length,ergebnis.plaetzchen);
 assert.ok(suche('lebkuhen').some(r => r.id === 'elisenlebkuchen'));
 assert.ok(suche('lebkuhen').some(r => r.id === 'vegane-lebkuchenmaenner'));
 assert.equal(suche('zimt')[0],sterne);
@@ -78,4 +108,42 @@ assert.equal(format(2,'stk','ei'),'2 Eier');
 const tipps = tauschTipps(kipferl,{...profil,vegan:true,diabetes:true,ohne:['gluten','nuesse']}).join(' ');
 for (const wort of ['Leinsamen','Backmargarine','Mehlmischung','Sonnenblumenkerne','Erythrit']) assert.ok(tipps.includes(wort),wort);
 assert.deepEqual(tauschTipps(probe('milch',100,'ml'),{...profil,ohne:['milch','gluten','nuesse']}),[]);
-console.log(JSON.stringify(ergebnis));
+assert.ok(ALKOHOL_NAME);
+for (const alkohol of ['wein','rum','weinbrand','likoer','sherry','bier']) {
+  const r = probe(alkohol,10,'ml');
+  assert.equal(info(r).alkohol,true,alkohol);
+  assert.equal(passt(r,{...profil,ohneAlkohol:true}),false,alkohol);
+}
+assert.equal(info(alle.find(r=>r.id==='kinderpunsch')).alkohol,false);
+assert.equal(info(alle.find(r=>r.id==='kourabiedes')).alkohol,true);
+for (const [land,daten] of Object.entries(LAENDER)) {
+  const erwartet = alle.filter(r=>r.herkunft.land===land);
+  assert.deepEqual(mit({land}),erwartet);
+  assert.deepEqual(mit({land,kontinent:daten.kontinent}),erwartet);
+  for (const r of erwartet) assert.ok(suche(daten.name).includes(r),land);
+}
+for (const [kontinent,name] of Object.entries(KONTINENTE)) {
+  const erwartet=alle.filter(r=>LAENDER[r.herkunft.land].kontinent===kontinent);
+  assert.deepEqual(mit({kontinent}),erwartet);
+  assert.deepEqual(new Set(suche(name)),new Set(erwartet));
+}
+for (const [text,id] of [['mexiko','mexican-wedding-cookies'],['italien','ricciarelli'],['skandinavien','pepparkakor'],['asien','snowball-matcha'],['siena','ricciarelli']]) {
+  assert.ok(suche(text).some(r=>r.id===id),text);
+}
+assert.deepEqual(mit({land:'mx',kontinent:'europa'}),[]);
+assert.ok(mit({land:'gr',ohneAlkohol:true}).some(r=>r.id==='melomakarona'));
+const sparten = {};
+for (const kategorie of new Set(soll.map(([,k])=>k))) {
+  const rezepte = mit({kategorie});
+  sparten[kategorie]=rezepte.length;
+  if (rezepte.length===soll.filter(([,k])=>k===kategorie).length) {
+    assert.ok(rezepte.length>=20 && rezepte.length<=39,kategorie);
+    assert.ok(rezepte.some(r=>info(r).vegan),`Vegan fehlt: ${kategorie}`);
+    assert.ok(rezepte.some(r=>!info(r).allergene.has('gluten')),`Glutenfrei fehlt: ${kategorie}`);
+    assert.ok(rezepte.some(r=>info(r).diabetesGeeignet),`Zuckerarm fehlt: ${kategorie}`);
+  }
+}
+assert.equal(Object.keys(sparten).length,5);
+if (process.env.DATEN_VOLLSTAENDIG==='1') assert.equal(fehlend.length,0,'Rezeptliste noch unvollständig');
+console.log(JSON.stringify({...ergebnis,sparten,alkohol:alle.filter(r=>info(r).alkohol).length,
+  laender:new Set(alle.map(r=>r.herkunft.land)).size,fehlend:fehlend.length}));
