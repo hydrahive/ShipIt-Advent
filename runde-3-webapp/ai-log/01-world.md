@@ -331,3 +331,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Bildurteil Handy-Folge (openai/gpt-5):** „Kaminfeuer und Ofenglut klar sichtbar, wirken warm und plausibel. Funken kaum erkennbar. Baumlichter stimmig, nicht übertrieben. Mehlstaub sichtbar, aber sehr gleichmäßig – etwas gestellt. Lichtflackern lässt sich in Standbildern kaum beurteilen; die drei Zeitpunkte zeigen kaum Veränderung. Insgesamt eher natürlich, leicht inszeniert.“
 - **Ausschnitt Handy:** „Drei nebeneinander stehende Aufnahmen eines Kaminfeuers: brennende Holzscheite, lodernde Flammen, aufsteigende Funken, unten Glut; dahinter eine gemauerte Feuerstelle.“
 - **Kachel-Maximum** (32 px, Frames 1/8): Desktop gesamt 33,3, Feuer 29,9; Handy gesamt 16,0, Feuer 12,0 von 255.
+
+### 048 · 2026-12-14 02:13 CET · Weltfotos A – Basler Brunsli bis Polvorones
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/029-realismus-weltfotos.md – Paket A
+- **Ergebnis:** basler-brunsli, pepparkakor, melomakarona, kourabiedes, polvorones
+- **Belege:** Mensch-Frage je Motiv: NEIN. SHA256 in assets.jsonl
