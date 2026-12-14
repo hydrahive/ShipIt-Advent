@@ -491,3 +491,14 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/030-world-huette-3d.md
 - **Ergebnis:** 030b: Die beiden kleinen Ankerdateien gelangen nach der ersten Worker-Übernahme in den Laufzeitcache, ohne die Bildfassung zu laden.
 - **Belege:** src/huette/index.ts
+
+### 071 · 2026-12-14 03:32 CET · 030b: Vergleich der 3D-Stände und Leistung
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** a50aa67 gegen 4be7285, jeweils ab-3: zweimal A = nachher. Auf 83c6a4d (nur Cache ergänzt) Tests auf vier Formaten je 60 FPS und 63 Calls, Offline-Test grün.
+- **Belege:** SHIPIT_PORT=18259 unter Sperre: npm run typecheck; npm run build; node tests/huette.mjs; node tests/pwa.mjs; _work/qa/r3-world-huette3d-030b/
+- **A/B-Frage** (openai/gpt-5): Welche Szene wirkt mehr wie eine echte, gemütliche Berghütte, in der das Feuer wirklich brennt? Wähle A oder B mit kurzer Begründung.
+- **Desktop**, Schlüssel 5/Desktop/schluessel.json, ab-3, Seed 3954139399: „A – Die Flammen wirken unregelmäßiger und heller, und ihr warmes Glühen färbt Steine, Tisch und Umgebung. In B sind die Flammen flacher und die Beleuchtung wirkt gleichmäßiger und weniger wie echtes Feuer.“
+- **Handy**, Schlüssel 5/Handy/schluessel.json, ab-3, Seed 2036011210: „A – Die warme, diffuse Lichtstimmung und der stärkere Feuerschein auf Wänden und Buch wirken natürlicher. In B ist das Licht flacher und kühler, wodurch das Feuer weniger „lebendig“ wirkt.“
+- **Einschränkung:** Mit Buch unterscheidet sich auch die Dekoration seit dem Main-Merge. Im vergrößerten Ausschnitt bleiben regelmäßige Formen an Rinde, Steinen und Nadeln sichtbar. Kachel-Maxima (32 px): Desktop Buch 169,0, Kamin 176,2, Handy Buch 67,1, Kamin 88,6 von 255.
