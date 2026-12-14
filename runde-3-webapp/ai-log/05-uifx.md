@@ -190,3 +190,45 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Stil, Deko und Elf (fx, 003/0
 - **Prompt/Auftrag:** prompts/024-fx-licht-schnee-elf.md
 - **Ergebnis:** Lichter und Elf je 3:0, Schnee 2:1 für Nachher. Die inkonsistente Schnee-Gegenprobe wird durch gemessenen Aufbau und Abtrag ergänzt.
 - **Belege:** tests/deko.mjs unter Sperre, Port 18263, Exit 0, RTX 5060 Ti: Handy 0,280, Tablet 0,522, Desktop 0,513 ms pro Schneeframe (je 60), Maximum Haube 10 px, danach 7,12/7,12/5,79 px. Bildpaare gegen 83f07cb, ab-paar.py + openai/gpt-5: ABA/BBB/ABB. _work/qa/r3-fx-licht/test.log, folge-0 bis -9.
+
+### 028 · 2026-12-14 04:28 CET · fix(r3): Schneeböen auf die äußeren Fensterscheiben begrenzen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/035-fx-schnee-draussen.md
+- **Ergebnis:** Nur der aktive Hüttenanker bestimmt das Raster hinter dem Buch. Ohne Anker bleibt es unsichtbar, auch auf dem Einband. World liefert bereits Mehlstaub.
+- **Belege:** src/deko/schnee.ts, index.ts und src/styles/deko.css; src/huette/stube/tisch.ts:65–72 unverändert.
+
+### 029 · 2026-12-14 04:28 CET · test(r3): Schneegrenzen in 3D und Bildrückfall pixelgenau prüfen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/035-fx-schnee-draussen.md
+- **Ergebnis:** Nur innerhalb der Fensterprojektion sind gezeichnete Schneepixel zulässig. Tests erhalten Zeit für den asynchronen Szenenstart.
+- **Belege:** tests/deko.mjs: Einband, Inhalt nach fünf Sekunden, Resize, Fensterbank und 1-ms-Budget.
+
+### 030 · 2026-12-14 04:36 CET · fix(r3): Randmotive in der Kopfzeile des 3D-Buchs halten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/035-fx-schnee-draussen.md
+- **Ergebnis:** Der Gesamtlauf 20 meldet einen Konflikt der Kritzelei mit dem Textfeld. Kleinere Motive schaffen Abstand, der Rechtecktest bleibt streng.
+- **Belege:** Hauptcheckout _work/qa/r3-gesamt-20/deko.log, src/styles/deko.css:106.
+
+### 031 · 2026-12-14 04:37 CET · fix(r3): Flocken direkt auf die kleine Fensterfläche zeichnen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/035-fx-schnee-draussen.md
+- **Ergebnis:** Der GPU-Kaltstart lieferte leere Hilfsbilder. Direkt gezeichnete Kreise und weiche Verläufe brauchen keine separaten Sprite-Kontexte.
+- **Belege:** Pixeltest Handy: vor der Änderung 0 Innenpixel bei 56 × 78 px; erneuter GPU-Lauf folgt.
+
+### 032 · 2026-12-14 04:39 CET · test(r3): Abgeschnittenes Fenster im Bildrückfall prüfen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/035-fx-schnee-draussen.md
+- **Ergebnis:** Beim Tablet liegt das Fenster des Hochformatfotos oberhalb des sichtbaren Ausschnitts. Dort darf kein Ersatzschnee erscheinen.
+- **Belege:** tests/deko.mjs; bei sichtbarem Fenster unverändert Pixelprüfung, sonst unsichtbarer Canvas.
+
+### 033 · 2026-12-14 04:43 CET · docs(r3): GPU-Nachweis für Schnee hinter dem Fenster festhalten
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/035-fx-schnee-draussen.md
+- **Ergebnis:** Auf allen drei Formaten null Deko-Schneepixel außerhalb der Scheibe. Die Hüttenszene besitzt eigene Fensterpartikel, deren Abschaltung world integrieren muss.
+- **Belege:** npm run typecheck, npm run build, SHIPIT_PORT=18263 mit-sperre.sh node tests/deko.mjs: Exit 0, fehler:[], Ø 0,090/0,110/0,130 ms. _work/qa/r3-fx-draussen/{handy,desktop}-inhalt-5s.png; openai/gpt-5 jeweils: Schneit es im Raum? NEIN. Ist Schneetreiben im Fenster sichtbar? JA.

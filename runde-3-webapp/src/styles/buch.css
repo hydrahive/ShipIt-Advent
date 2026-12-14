@@ -95,7 +95,7 @@
 .buch-papier>small {justify-self:start; margin-left:12%}
 .buch-mehr {position:absolute; bottom:2px; left:58%; transform:translateX(-50%) rotate(-2deg); min-height:44px; min-width:44px; padding:0 6px; font:700 1.32rem var(--hand); white-space:nowrap; border:0; color:var(--gruen-dunkel); background:transparent; z-index:1}
 .buch-mehr::after {content:' ↓'; font-size:1.28rem}
-.buch-bogen:has(.buch-aktuell>.buch-mehr:not([hidden])) .buch-papier:not(.buch-aktuell)>.buch-mehr span {display:none}
+.buch-bogen:has(.buch-aktuell>.buch-mehr:not([hidden])) .buch-papier:not(.buch-aktuell)>.buch-mehr {display:none}
 .buch-mehr:hover {text-decoration:underline}
 .buch-inhalt h3 {color:var(--rot-dunkel); font:700 1.8rem var(--hand); margin:.6em 0 .1em; border-bottom:1px solid var(--gold)}
 .buch-inhalt a.buch-konflikt {color:color-mix(in srgb,var(--schwarz) 70%,var(--papier)); font-style:italic; font-size:1rem}
@@ -144,27 +144,31 @@
 #app .buch {
   --winkel:3deg; --hoehe:min(810px,calc(100% - 190px));
   height:var(--hoehe); right:auto; width:min(92vw,660px);
-  perspective:3800px; perspective-origin:50% 50%;
+  perspective:1800px; perspective-origin:50% 50%;
 }
 .buch-buehne {transform:rotateX(var(--winkel)); border-radius:14px}
 .buch:not(.geschlossen) .buch-buehne {
   background:var(--rot-dunkel);
-  box-shadow:0 0 0 6px var(--rot-dunkel),0 12px 0 3px var(--rot-dunkel),0 24px 28px 5px var(--buch-schatten);
+  box-shadow:0 0 0 6px var(--rot-dunkel),0 18px 0 4px var(--tinte),3px 23px 4px var(--buch-schatten),10px 32px 26px 8px var(--buch-schatten);
 }
 .buch:not(.geschlossen) .buch-buehne::before {
-  content:''; position:absolute; inset:99% 3px -11px; border-radius:0 0 14px 14px;
-  background:linear-gradient(to right,transparent 45%,var(--buch-schatten) 50%,transparent 55%),repeating-linear-gradient(var(--papier) 0 2px,color-mix(in srgb,var(--gold),var(--papier)) 2px 3px);
+  content:''; position:absolute; inset:98% 1px -17px; border-radius:0 0 16px 16px; pointer-events:none;
+  background:linear-gradient(90deg,var(--buch-schatten),transparent 6% 43%,var(--buch-schatten) 49%,var(--tinte) 50%,var(--buch-schatten) 51%,transparent 57% 94%,var(--buch-schatten)),
+    repeating-linear-gradient(179.6deg,var(--papier) 0 1px,var(--ocker) 1px 2px,var(--papier) 2px 4px,var(--buch-schatten) 4px 5px);
+  clip-path:polygon(0 0,100% 0,100% 96%,63% 91%,55% 83%,50% 100%,45% 83%,36% 91%,0 96%);
 }
-.buch-papier::after {background:linear-gradient(to right,var(--buch-schatten),transparent 5%,var(--buch-licht) 11%,transparent 30%,transparent 96%,var(--buch-schatten) 104%)}
-.buch-papier>a,.buch-papier>small {font-size:1.04rem}
+.buch-papier::after {background:linear-gradient(to right,var(--tinte),var(--buch-schatten) 1.5%,transparent 7%,var(--buch-licht) 13%,transparent 28%,transparent 96%,var(--buch-schatten) 104%)}
+.buch-papier>a,.buch-papier>small {font-size:1.09rem}
 .buch-papier .buch-text {font:1.08rem/1.4 var(--text)}
-.buch-papier :is(.plakette,.rz-hinweis,.rz-ofen,.rz-start) {font-size:1.04rem}
+.buch-papier :is(.plakette,.rz-hinweis,.rz-ofen) {font-size:1.09rem}
+#app .buch.nah {perspective:2200px}
 .buch-papier .buch-text {padding-inline:clamp(20px,3vw,42px)}
 @media (min-width:900px), (min-width:700px) and (orientation:landscape) {
   #app .buch {
     --hoehe:min(720px,53dvh,calc(100% - 180px));
-    --winkel:clamp(8deg,atan2(calc(var(--flucht-y,32vh) - 5vh),145vh),14deg);
-    width:clamp(54vw,var(--buch-b,56vw),min(57vw,1180px));
+    --winkel:clamp(10deg,atan2(var(--flucht-y,22vh),105vh),12deg);
+    perspective:max(960px,125dvh);
+    width:clamp(53vw,var(--buch-b,55vw),min(55.2vw,1180px));
     left:clamp(calc((100% - 100vw)/2),calc(var(--buch-x,50vw) - 50vw),4vw);
     top:clamp(0px,calc(var(--buch-y,66vh) - 50vh),calc(50% - var(--hoehe)/2 - 68px));
   }
@@ -255,9 +259,9 @@ body:has(#huette) #app .buch.nah {--hoehe:calc(100% - 188px); width:min(94vw,735
 .buch .elf-rand {display:none}
 /* Gestickte Lesebändchen – der Anfang verschwindet unter dem Buchblock. */
 .buch-buehne {z-index:2}
-.buch-fuss {position:absolute; top:calc(100% - 5px); left:7%; width:72%; display:flex; justify-content:space-between; gap:4px; filter:drop-shadow(2px 4px 3px var(--buch-schatten))}
+.buch-fuss {position:absolute; top:calc(100% - 6px); left:7%; width:72%; display:flex; justify-content:space-between; gap:4px; filter:drop-shadow(2px 4px 3px var(--buch-schatten))}
 .buch-fuss button {
-  --stoff:var(--rot-dunkel); cursor:pointer; position:relative; min-height:67px; min-width:90px; padding:16px 14px 9px;
+  --stoff:var(--rot-dunkel); cursor:pointer; position:relative; min-height:69px; min-width:90px; padding:25px 14px 7px;
   color:var(--weiss); font:700 1.18rem var(--hand); border:none;
   background:linear-gradient(to bottom,var(--schwarz),transparent 40%),repeating-linear-gradient(45deg,transparent 0 2px,color-mix(in srgb,var(--weiss) 7%,transparent) 2px 3px),var(--stoff);
   clip-path:polygon(0 0,100% 0,100% 100%,50% 87%,0 100%);
@@ -292,3 +296,53 @@ body:has(#huette) #app .buch.nah {--hoehe:calc(100% - 188px); width:min(94vw,735
   .buch:not(.nah) .buch-menue {font-size:1.16rem; padding-inline:8px; left:5%}
   .buch:not(.nah) .buch-nah {right:5%; font-size:1.16rem}
 }
+/* Offene Fasern vor der dunklen Ledereinfassung, umgelegte Außenecke. */
+.buch-papier {box-shadow:inset 0 0 10px 3px var(--ocker),inset 0 0 32px color-mix(in srgb,var(--ocker) 46%,transparent)}
+.buch-papier::before {
+  content:''; position:absolute; right:1px; bottom:1px; width:36px; height:36px; pointer-events:none; z-index:1;
+  background:linear-gradient(135deg,transparent 36%,var(--buch-schatten) 46%,var(--papier) 50%,var(--ocker) 77%,var(--tinte));
+  clip-path:polygon(0 100%,100% 0,100% 100%); border-radius:0 0 10px 0;
+}
+.buch-papier:first-child:not(:only-child)::before {left:0; right:auto; transform:scaleX(-1)}
+.buch-papier .buch-fleck {width:53px; height:70px; opacity:.34; mask-image:linear-gradient(to right,transparent,var(--schwarz) 30% 70%,transparent)}
+.buch-papier .spur-kakao {height:55px; opacity:.46}
+.buch-papier .spur-mehl {opacity:.85; background-color:var(--buch-schatten); mix-blend-mode:normal; mask-image:radial-gradient(ellipse,var(--schwarz) 18%,transparent 73%)}
+.buch-papier .spur-wasser {opacity:.23}
+/* Zwei Laschen im selben Papier, bündig an der Buchkante. */
+#app .buch .buch-nah,#app .buch .buch-menue {
+  --etikett:color-mix(in srgb,var(--papier) 72%,var(--ocker));
+  color:var(--tinte); background:linear-gradient(95deg,var(--buch-schatten),transparent 8% 93%,var(--buch-schatten)),repeating-linear-gradient(transparent 0 10px,color-mix(in srgb,var(--ocker) 22%,transparent) 10px 11px),var(--etikett);
+  border:1px solid var(--ocker); border-radius:2px 5px 1px 3px; box-shadow:inset 0 -7px 8px var(--buch-schatten),1px 2px 4px var(--buch-schatten);
+  rotate:0deg; transform:none; min-height:56px; z-index:1;
+}
+@media (max-width:959px),(max-height:639px) {
+  #app .buch .buch-nah,#app .buch .buch-menue {bottom:calc(100% - 8px); padding-block:6px 13px; font-size:1.2rem}
+  #app .buch .buch-menue::before {top:auto; bottom:0}
+}
+@media (min-width:960px) and (min-height:640px) {
+  #app .buch .buch-nah {top:calc(100% + 4px); padding-block:19px 6px; min-height:64px; box-shadow:inset 0 15px 8px var(--buch-schatten),2px 3px 4px var(--buch-schatten)}
+  #app .buch .buch-nah::before {top:25px}
+  #app .buch .buch-nah::after {top:40px}
+}
+/* Die beiden Seiten steigen vom Falz aus leicht an. Die Register folgen
+   dem schmaleren, weiter hinten liegenden Buchschnitt. */
+@media (min-width:960px) and (min-height:640px) {
+  #app .buch:not(.nah) {
+    perspective:max(800px,97dvh);
+    --winkel:clamp(11.5deg,atan2(var(--flucht-y,22vh),90vh),12deg);
+    width:clamp(52vw,var(--buch-b,54vw),min(54.5vw,1160px));
+  }
+  .buch:not(.nah) #buch-reiter {inset-inline:3%; bottom:calc(100% - 24px); gap:5px}
+  .buch:not(.nah) #buch-reiter a {font-size:clamp(1rem,1.22vw,1.24rem); transform:rotate(-1.5deg); min-height:63px; padding:4px 2px 18px}
+  .buch:not(.nah) #buch-reiter a:nth-child(even) {transform:rotate(1.5deg)}
+  .buch:not(.nah) #buch-reiter a[data-kapitel="kuchen-stollen"] {max-width:5.5em}
+  .buch:not(.nah) .buch-papier .buch-text {font-size:1.1rem}
+  .buch-bogen>.buch-papier:not(:only-child) {transform:skewY(1.1deg); transform-origin:right center}
+  .buch-bogen>.buch-papier:last-child:not(:only-child) {transform:skewY(-1.1deg); transform-origin:left center}
+  .buch:not(.geschlossen) .buch-buehne {background:linear-gradient(90deg,var(--rot-dunkel),var(--tinte) 50%,var(--rot-dunkel)); box-shadow:0 0 0 6px var(--rot-dunkel),0 19px 0 4px var(--tinte),3px 26px 8px var(--buch-schatten),14px 36px 29px 11px var(--buch-schatten)}
+  .buch:not(.geschlossen) .buch-buehne::before {inset:96% 1px -17px; background:linear-gradient(90deg,var(--buch-schatten),transparent 6% 40%,var(--buch-schatten) 48%,var(--tinte) 50%,var(--buch-schatten) 52%,transparent 60% 94%,var(--buch-schatten)),repeating-linear-gradient(178.9deg,var(--papier) 0 2px,var(--ocker) 2px 3px,var(--papier) 3px 5px,var(--buch-schatten) 5px 6px)}
+  .buch:not(.nah) .buch-papier::after {background:linear-gradient(90deg,var(--tinte),var(--buch-schatten) 2%,transparent 8%,var(--buch-licht) 17%,transparent 48%,transparent 91%,var(--buch-schatten) 105%)}
+}
+
+/* Lead 029: Seit 033 beginnt der Text höher – Randkritzel kleiner und höher, damit sie nie auf Text liegen. */
+.buch .buch-papier > :is(.rand-0,.rand-1) {top:2px; width:22px; height:22px}
