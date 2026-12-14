@@ -69,8 +69,9 @@ export function verweise(nav: HTMLElement, inhalt = false) {
 export function eigeneSeiten() {
   registriere('einband', (_, el) => {
     el.innerHTML = `<div class="buch-praegung">
-      <div aria-hidden="true">✦　❄　✦</div>
+      <div class="buch-medaille" aria-hidden="true"><img src="./bilder/deko/kapitel-plaetzchen.webp" alt="" width="152" height="152"></div>
       <h1>Die Weihnachts&shy;bäckerei</h1>
+      <p>Rezepte aus der Elfenwerkstatt</p>
       <a class="buch-knopf" href="#/inhalt">Aufschlagen ›</a>
     </div>`;
   });

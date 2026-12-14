@@ -16,6 +16,10 @@ export function init(): void {
   }
   const app = document.getElementById('app')!;
   app.innerHTML = `<div class="buch">
+    <div class="buch-tisch" aria-hidden="true">
+      <img src="./bilder/deko/kapitel-getraenke.webp" alt="" width="320" height="320">
+      <img src="./bilder/deko/kapitel-kuchen.webp" alt="" width="320" height="320">
+    </div>
     <div class="buch-buehne"></div>
     <button class="buch-menue" aria-label="Lesezeichen" aria-controls="buch-reiter" aria-expanded="false">☰ Lesezeichen</button>
     <nav id="buch-reiter" aria-label="Lesezeichen"></nav>
