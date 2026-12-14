@@ -543,3 +543,38 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Desktop**, Schlüssel 5/Desktop/schluessel.json, ab-3, Seed 3954139399: „A – Die Flammen wirken unregelmäßiger und heller, und ihr warmes Glühen färbt Steine, Tisch und Umgebung. In B sind die Flammen flacher und die Beleuchtung wirkt gleichmäßiger und weniger wie echtes Feuer.“
 - **Handy**, Schlüssel 5/Handy/schluessel.json, ab-3, Seed 2036011210: „A – Die warme, diffuse Lichtstimmung und der stärkere Feuerschein auf Wänden und Buch wirken natürlicher. In B ist das Licht flacher und kühler, wodurch das Feuer weniger „lebendig“ wirkt.“
 - **Einschränkung:** Mit Buch unterscheidet sich auch die Dekoration seit dem Main-Merge. Im vergrößerten Ausschnitt bleiben regelmäßige Formen an Rinde, Steinen und Nadeln sichtbar. Kachel-Maxima (32 px): Desktop Buch 169,0, Kamin 176,2, Handy Buch 67,1, Kamin 88,6 von 255.
+
+### 078 · 2026-12-14 04:28 CET · Weltfotos C – Malva Pudding bis Baklava
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/029-realismus-weltfotos.md – Paket C
+- **Ergebnis:** malva-pudding, gulab-jamun, treacle-tart, mince-pies, baklava
+- **Belege:** Mensch-Frage je Motiv: NEIN. SHA256 in assets.jsonl
+
+### 079 · 2026-12-14 04:34 CET · Weltfotos C – Gebrannte Mandeln bis Karpfen blau
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/029-realismus-weltfotos.md – Paket C
+- **Ergebnis:** gebrannte-mandeln, chia-zimt-pudding, bratbirne-ohne-zucker, weihnachtsgans, karpfen-blau
+- **Belege:** Mensch-Frage je Motiv: NEIN. SHA256 in assets.jsonl
+
+### 080 · 2026-12-14 04:34 CET · Weltfotos C – Kartoffelsalat bis Bacalhau
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/029-realismus-weltfotos.md – Paket C
+- **Ergebnis:** kartoffelsalat-heiligabend, roast-turkey, beef-wellington, tamales, bacalhau
+- **Belege:** Mensch-Frage je Motiv: NEIN. SHA256 in assets.jsonl
+
+### 081 · 2026-12-14 04:39 CET · Weltfotos C – Pierogi bis Lasagne di Natale
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/029-realismus-weltfotos.md – Paket C
+- **Ergebnis:** pierogi, barszcz, janssons-frestelse, pinnekjott, lasagne-natale
+- **Belege:** Mensch-Frage je Motiv: NEIN. SHA256 in assets.jsonl
+
+### 082 · 2026-12-14 04:39 CET · Weltfotos C – Coq au vin, Pernil und Jollof Rice
+- **Agent/Rolle:** schneekugel-realismus / Bilder
+- **Modell/Tool:** OpenAI ChatGPT / generate_image, analyze_image, Pillow
+- **Prompt/Auftrag:** prompts/029-realismus-weltfotos.md – Paket C
+- **Ergebnis:** coq-au-vin, pernil, jollof-rice
+- **Belege:** Mensch-Frage je Motiv: NEIN. SHA256 in assets.jsonl

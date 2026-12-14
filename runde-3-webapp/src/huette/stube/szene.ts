@@ -19,7 +19,7 @@ export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=
   const flamme=kamin(k,m), glut=ofen(o,m), tanne=baum(baumgruppe), brett=tisch(welt,m);
   kontakte(welt,k,o,baumgruppe);
   const post=atmosphaere(renderer);
-  const schnee=partikel(fenster,110,0xf5fbff,.028);
+  const schnee=partikel(fenster,110,0xf5fbff,.028), flocken=fenster.children[fenster.children.length-1];
   const feuer=new T.PointLight(0xff943b,3,5,2);
   feuer.position.set(0,.425,.287); k.add(feuer);
   feuer.shadow.mapSize.set(384,384); feuer.shadow.camera.near=.04; feuer.shadow.camera.far=1.6;
@@ -63,7 +63,8 @@ export function szene(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,neu:()=
     feuer.intensity=2.76*f; reflex.intensity=5.1*f; ofenlicht.intensity=.38*g;
     kerzen.intensity=2.65+.23*Math.cos(4.4*t);
     flamme(t,f,klein); glut(t,g,klein); tanne.update(t); brett.update(t,klein);
-    schnee(t,klein,(i,u)=>[.99*((i*.618+u*.026)%1-.5)+.026*Math.cos(i+u),.56-1.11*((i*.328+u*(.13+.018*(i%6)))%1),.023]);
+    flocken.visible=!document.documentElement.hasAttribute('data-schnee-aus');
+    if(flocken.visible) schnee(t,klein,(i,u)=>[.99*((i*.618+u*.026)%1-.5)+.026*Math.cos(i+u),.56-1.11*((i*.328+u*(.13+.018*(i%6)))%1),.023]);
     cam.position.x=-x*.0026; cam.rotation.y=y*.00029;
     post.render(welt,cam);
     return f;

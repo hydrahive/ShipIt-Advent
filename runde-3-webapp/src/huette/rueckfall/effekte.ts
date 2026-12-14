@@ -42,7 +42,8 @@ export function zeichne(zug:ReturnType<typeof lichtzug>, a:Anker, t:number, klei
       punkt(ax+ob*.22*sin(5*v+t),ay-v*ob,ob*(.17+.28*v),ob*.36,0xf5dfcb,
         .22*sin(PI*v)*(.5+.5*cos(t*.85)),Art.Dampf);
     }
-    for(let i=0;i<(klein?36:78);i++) {
+    const flocken=document.documentElement.hasAttribute('data-schnee-aus')?0:klein?36:78;
+    for(let i=0;i<flocken;i++) {
       const u=anteil(samen[i]+t*(.1+.16*samen[i+8]));
       const v=anteil(samen[i+24]+.14*sin(3*u+t*.66)+.07*t);
       const r=1.2+1.6*samen[i+30];
