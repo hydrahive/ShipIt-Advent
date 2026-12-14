@@ -296,3 +296,15 @@ body:has(#huette) #app .buch.nah {--hoehe:calc(100% - 188px); width:min(94vw,735
   .buch:not(.nah) .buch-menue {font-size:1.16rem; padding-inline:8px; left:5%}
   .buch:not(.nah) .buch-nah {right:5%; font-size:1.16rem}
 }
+/* Offene Fasern vor der dunklen Ledereinfassung, umgelegte Außenecke. */
+.buch-papier {box-shadow:inset 0 0 10px 3px var(--ocker),inset 0 0 32px color-mix(in srgb,var(--ocker) 46%,transparent)}
+.buch-papier::before {
+  content:''; position:absolute; right:1px; bottom:1px; width:36px; height:36px; pointer-events:none; z-index:1;
+  background:linear-gradient(135deg,transparent 36%,var(--buch-schatten) 46%,var(--papier) 50%,var(--ocker) 77%,var(--tinte));
+  clip-path:polygon(0 100%,100% 0,100% 100%); border-radius:0 0 10px 0;
+}
+.buch-papier:first-child:not(:only-child)::before {left:0; right:auto; transform:scaleX(-1)}
+.buch-papier .buch-fleck {width:53px; height:70px; opacity:.34; mask-image:linear-gradient(to right,transparent,var(--schwarz) 30% 70%,transparent)}
+.buch-papier .spur-kakao {height:55px; opacity:.46}
+.buch-papier .spur-mehl {opacity:.85; background-color:var(--buch-schatten); mix-blend-mode:normal; mask-image:radial-gradient(ellipse,var(--schwarz) 18%,transparent 73%)}
+.buch-papier .spur-wasser {opacity:.23}
