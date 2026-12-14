@@ -21,6 +21,9 @@ export function zubereitung(r: Rezept, el: HTMLElement) {
     });
     schritt.className = 'rz-schritt';
     schritt.setAttribute('aria-pressed', String(erledigt.has(id)));
+    const kreis = element('span', 'rz-nummer', String(nr));
+    kreis.setAttribute('aria-hidden', 'true');
+    schritt.prepend(kreis);
     zeile.append(schritt);
     if (ofen) {
       const modus = ofen.modus === 'ober-unter' ? 'Ober-/Unterhitze' : 'Umluft';
@@ -28,12 +31,15 @@ export function zubereitung(r: Rezept, el: HTMLElement) {
     }
     if (minuten) {
       const name = timerName ?? `Schritt ${nr}`;
-      const uhr = taste(`⏲ ${minuten} min`, `Eieruhr starten: ${name}, ${minuten} Minuten`, () => {
+      const uhr = taste(`${minuten} min`, `Eieruhr starten: ${name}, ${minuten} Minuten`, () => {
         if (!starte(name, minuten, r.id)) return;
         clearTimeout(timeout);
         toast.textContent = `⏲ ${name} · ${minuten} min läuft`;
         timeout = window.setTimeout(() => { toast.textContent = ''; }, 2500);
       });
+      const symbol = element('span', 'rz-uhr');
+      symbol.setAttribute('aria-hidden', 'true');
+      uhr.prepend(symbol);
       uhr.classList.add('rz-start');
       zeile.append(uhr);
     }

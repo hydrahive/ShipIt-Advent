@@ -30,13 +30,21 @@
 .rz-werte h3 {margin-top:0}
 .rz-werte p,.rz-tipps p {margin:.4em 0}
 .rz-hinweis {font-size:.94rem; border-top:1px solid var(--gruen); padding-top:.5em}
-.rz-schritte {padding:0; list-style:none; counter-reset:schritt}
-.rz-schritte li {position:relative; padding:10px 0 14px 42px; border-bottom:1px dotted var(--rot-dunkel); counter-increment:schritt}
-.rz-schritte li::before {content:counter(schritt); position:absolute; left:0; top:12px; width:34px; line-height:34px; border-radius:50%; background:var(--gruen-dunkel); color:var(--weiss); font-weight:bold; text-align:center}
-.rz-schritt {font:700 1.48rem/1.2 var(--hand); color:var(--schwarz); border:0; background:none; padding:0; min-height:44px; width:100%; text-align:left; display:block; cursor:pointer}
+.rz-schritte {padding:0; list-style:none; margin:0}
+.rz-schritte li {padding:8px 0 12px; border-bottom:1px dotted var(--rot-dunkel)}
+.rz-schritt {font:700 1.48rem/1.16 var(--hand); color:var(--schwarz); border:0; background:none; padding:0 0 0 50px; min-height:46px; width:100%; text-align:left; display:block; cursor:pointer; position:relative}
+.rz-nummer {position:absolute; left:3px; top:4px; width:34px; line-height:34px; text-align:center; border-radius:46% 56% 51% 47%; transform:rotate(-8deg); border:2px solid currentColor; color:var(--rot-dunkel); font-size:1.75rem}
+.rz-nummer::before {content:""; position:absolute; inset:-4px -1px -2px -3px; border:1px solid; border-radius:60% 48% 58% 49%; transform:rotate(22deg)}
+.rz-schritte li:nth-child(even) .rz-nummer {transform:rotate(6deg)}
 .rz-schritt[aria-pressed=true] {text-decoration:line-through; color:var(--gruen-dunkel)}
-.rz-schritte li:has([aria-pressed=true])::before {content:'✓'}
-.rz-start,.rz-ofen {display:inline-block; margin:8px 6px 0 0}
+.rz-schritt[aria-pressed=true] .rz-nummer {background:var(--gruen); color:var(--weiss); font-size:0; border-color:var(--gruen-dunkel)}
+.rz-schritt[aria-pressed=true] .rz-nummer::after {content:"✓"; font: bold 26px/34px var(--text)}
+.rz-start,.rz-ofen {margin:7px 0 0 50px; vertical-align:middle}
+.rz-start {gap:10px; border-radius:24px; padding:4px 18px; transform:rotate(-1deg)}
+.rz-ofen {display:inline-block}
+.rz-uhr {width:19px; height:19px; border:2px solid; border-radius:50%; position:relative}
+.rz-uhr::before {content:""; position:absolute; width:5px; height:6px; left:8px; top:2px; border-left:2px solid; border-bottom:2px solid; transform:skewY(24deg)}
+.rz-uhr::after {content:""; position:absolute; left:6px; top:-6px; width:7px; height:3px; background:currentColor; border-radius:2px}
 .rz-toast {position:sticky; bottom:34px; margin:auto; width:fit-content; color:var(--weiss); background:var(--gruen-dunkel); border-radius:10px; pointer-events:none; box-shadow:var(--schatten)}
 .rz-toast:not(:empty) {padding:10px 18px}
 .rz-geschichte .stempel {display:table; margin:1.2em auto; transform:rotate(-4deg)}

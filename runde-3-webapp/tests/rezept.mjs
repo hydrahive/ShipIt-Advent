@@ -94,8 +94,10 @@ try {
     else { await l('[data-hash$="/zubereitung"] > a').tap(); await warten(ziel(rezept,'zubereitung')); }
     await bild('zubereitung');
     assert.equal(await l('.rz-start').count(),rezept.schritte.filter(s=>s.minuten).length);
-    await l('.rz-schritt').first().tap();
+    assert.ok((await l('.rz-uhr').first().boundingBox()).width >= 18);
+    await l('.rz-nummer').first().tap();
     await l('.rz-schritt[aria-pressed=true]').waitFor();
+    await bild('abgehakt');
     await l('.rz-start').first().tap();
     await l('.uhr-band a').waitFor();
     assert.ok(await l('.rz-toast').isVisible());
