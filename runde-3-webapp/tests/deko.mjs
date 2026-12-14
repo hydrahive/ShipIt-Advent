@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { launch, preview } from './tools/browser.mjs';
 
-const qa = '../_work/qa/r3-fx-licht';
+const qa = '../_work/qa/r3-fx-draussen';
 const muster = `<style>
 #probe {position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,var(--gruen),var(--gruen-dunkel));color:var(--schwarz);overflow:auto}
 #probe article {background:var(--weiss);padding:clamp(16px,4vw,48px);width:min(78vw,580px);box-shadow:0 12px 40px #0006; margin:40px auto 174px}
@@ -28,7 +28,7 @@ try {
   browser = await launch({gpu:true});
   for (const [name,width,height,hasTouch] of [['handy',390,844,true],['tablet',820,1180,true],['desktop',1440,900,false]]) {
     const page = await browser.newPage({viewport:{width,height},hasTouch});
-    page.setDefaultTimeout(6000);
+    page.setDefaultTimeout(15000);
     page.on('pageerror', e => fehler.push(e.message));
     page.on('console', m => { if (m.type()==='error') fehler.push(m.location().url+': '+m.text()); });
     page.on('response', r => { if (r.status()>=400) fehler.push(r.url()); });
@@ -40,62 +40,45 @@ try {
     });
     assert.doesNotMatch(gpu,/swiftshader|llvmpipe/i);
     await page.evaluate(()=>Promise.all([...document.querySelectorAll('.puppe img')].map(img=>img.decode())));
-    const wetter = await page.evaluate(()=>{
-      const d=window.__R3__.deko;
-      const vorher=d.messung();
-      d.zeitraffer(60);
-      return {vorher,nachher:d.messung()};
-    });
-    assert(wetter.nachher.hauben.buch>wetter.vorher.hauben.buch);
-    assert(wetter.nachher.hauben.kabel>0 && wetter.nachher.hauben.buch<=10);
-    assert(wetter.nachher.abtrag>0 && wetter.nachher.boeen>=4);
-    await page.screenshot({path:`${qa}/${name}-60s.png`});
-    if(name==='desktop') {
-      await page.screenshot({path:`${qa}/nah.png`,clip:{x:125,y:0,width:440,height:104}});
-      await page.evaluate(()=>{
-        const d=window.__R3__.deko;
-        for(let i=0;i<180 && Math.abs(d.messung().wind)<80;i++) d.zeitraffer(.1);
+    async function scheibe(typ) {
+      await page.waitForFunction(()=>window.__R3__?.huette?.anker()?.fenster && window.__R3__.deko.messung().frames>=10);
+      const pruefung=await page.evaluate(()=>{
+        const {huette,deko}=window.__R3__;
+        const [x,y,w,h]=huette.anker().fenster;
+        const c=document.querySelector('#fensterschnee');
+        const r=c.getBoundingClientRect();
+        const rgba=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+        let innen=0, aussen=0;
+        for(let i=3;i<rgba.length;i+=4) {
+          if(!rgba[i]) continue;
+          const px=r.left+(i>>2)%c.width, py=r.top+Math.floor((i>>2)/c.width);
+          if(px<x || py<y || px+1>x+w || py+1>y+h) aussen++;
+          else if(py<r.bottom-6) innen++;
+        }
+        return {typ:huette.messung().typ,innen,aussen,anker:[x,y,w,h],raster:[r.left,r.top,r.width,r.height],
+          begrenzt:r.left>=x && r.top>=y && r.right<=x+w && r.bottom<=y+h && r.width===c.width && r.height===c.height,
+          hauben:Object.keys(deko.messung().hauben)};
       });
-      assert(Math.abs(await page.evaluate(()=>window.__R3__.deko.messung().wind))>50);
-      for(let i=0;i<10;i++) {
-        await page.mouse.move(i<5?40:1400,i*90);
-        if(i===2) await page.locator('.elf-tipp').click();
-        await page.waitForTimeout(100);
-        await page.screenshot({path:`${qa}/folge-${i}.png`});
-      }
-      await page.locator('.elf-zu').click();
-      // Gleicher Ausgangspunkt für die drei Spruchtests trotz Winkprobe.
-      await page.reload();
-      await page.waitForFunction(()=>window.__R3__?.deko.messung().frames>=10);
-      await page.evaluate(()=>window.__R3__.deko.zeitraffer(60));
+      assert.equal(pruefung.typ,typ);
+      assert(pruefung.begrenzt && pruefung.innen>0 && pruefung.aussen===0,JSON.stringify(pruefung));
+      assert.deepEqual(pruefung.hauben,['fenster']);
+      return pruefung;
     }
-    const messung=await page.evaluate(()=>{
-      const d=window.__R3__.deko;
+    await page.waitForFunction(()=>window.__R3__.huette.fps()>0);
+    const einband=await scheibe('3d');
+    const wetter=await page.evaluate(()=>{
+      const d=window.__R3__.deko, vorher=d.messung();
+      d.zeitraffer(60);
+      const nachher=d.messung();
       d.zeitraffer(90,false);
-      return d.messung();
+      return {vorher,nachher,tau:d.messung().hauben.fenster};
     });
-    assert(messung.hauben.buch<wetter.nachher.hauben.buch);
+    assert(wetter.nachher.hauben.fenster>wetter.vorher.hauben.fenster);
+    assert(wetter.nachher.hauben.fenster<=5 && wetter.tau<wetter.nachher.hauben.fenster);
+    assert(wetter.nachher.boeen>=4);
     await page.waitForFunction(()=>window.__R3__.deko.messung().frames>=60);
     const lauf=await page.evaluate(()=>window.__R3__.deko.messung());
-    assert(lauf.ms<=2,JSON.stringify(lauf));
-    if(name==='desktop') {
-      const fallback=await page.evaluate(()=>{
-        if(document.querySelector('#huette')) return false;
-        const h=document.createElement('div'); h.id='huette';
-        h.style.cssText='position:fixed;inset:0;background:center/cover url(./bilder/huette/quer/szene.webp)';
-        document.body.prepend(h);
-        return true;
-      });
-      await page.waitForTimeout(500);
-      assert(await page.locator('.werkbank').isHidden());
-      const fenster=await page.evaluate(()=>{
-        window.__R3__.deko.zeitraffer(60);
-        return window.__R3__.deko.messung().hauben.fenster;
-      });
-      assert(fenster>0 && fenster<=10);
-      await page.screenshot({path:`${qa}/fenster.png`});
-      if(fallback) await page.locator('#huette').evaluate(el=>el.remove());
-    }
+    assert(lauf.ms<=1,JSON.stringify(lauf));
     async function kopf() {
       const fehler = await page.evaluate(()=>{
         const box = s=>document.querySelector(s).getBoundingClientRect();
@@ -127,6 +110,12 @@ try {
       await page.locator('.buch-lage').waitFor({state:'detached'});
       assert(await blase.isHidden());
       await kopf();
+      if(ziel==='inhalt') {
+        await page.waitForTimeout(5000);
+        const {anker:[x,y,w,h]}=await scheibe('3d');
+        await page.screenshot({path:`${qa}/${name}-inhalt-5s.png`});
+        await page.screenshot({path:`${qa}/${name}-fenster.png`,clip:{x,y,width:w,height:h}});
+      }
       await druck(elf);
       await blase.waitFor();
       sprueche.push(await blase.locator('output').innerText());
@@ -250,14 +239,14 @@ try {
     await page.evaluate(()=>location.hash='/inhalt');
     await page.locator('.staub').first().waitFor({state:'attached'});
 
-    messungen.push({name,hasTouch,sprueche,kontrast,gpu,fonts,frames:lauf.frames,ms:lauf.ms,aufbau:wetter.nachher.hauben.buch,tau:messung.hauben.buch,abtrag:lauf.abtrag,partikel:lauf.anzahl});
+    messungen.push({name,hasTouch,sprueche,kontrast,gpu,fonts,frames:lauf.frames,ms:lauf.ms,einband,aufbau:wetter.nachher.hauben.fenster,tau:wetter.tau,abtrag:lauf.abtrag,partikel:lauf.anzahl});
     await druck(page.locator('.elf-rad'));
     await page.getByLabel('Schnee aus').check();
     await page.reload();
-    await page.waitForSelector('#deko canvas',{state:'attached'});
-    assert(await page.locator('#deko canvas').isHidden());
+    await page.waitForSelector('#fensterschnee',{state:'attached'});
+    assert(await page.locator('#fensterschnee').isHidden());
     await page.evaluate(()=>window.__R3__.deko.schnee(true));
-    await page.locator('#deko canvas').waitFor();
+    await page.locator('#fensterschnee').waitFor();
     await druck(page.locator('.elf-rad'));
     const ruhig = page.getByLabel('Weniger Bewegung');
     await ruhig.check();
@@ -265,9 +254,9 @@ try {
     await page.waitForSelector('html[data-ruhe]');
     await druck(page.locator('.elf-rad'));
     await ruhig.uncheck();
-    await page.locator('#deko canvas').waitFor();
+    await page.locator('#fensterschnee').waitFor();
     await page.emulateMedia({reducedMotion:'reduce'});
-    await page.locator('#deko canvas').waitFor({state:'hidden'});
+    await page.locator('#fensterschnee').waitFor({state:'hidden'});
     const vor = await page.evaluate(()=>window.__R3__.deko.messung().frames);
     await page.evaluate(()=>location.hash='/');
     await page.waitForTimeout(200);
@@ -278,6 +267,16 @@ try {
     await page.focus('.elf-tipp');
     await page.keyboard.press('Shift+Tab');
     assert.equal(await page.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle),'solid');
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.goto(host.url+'?huette=bild#/inhalt');
+    await page.waitForFunction(()=>window.__R3__?.huette?.messung().foto);
+    await scheibe('bild');
+    if(name==='handy') {
+      await page.setViewportSize({width:844,height:390});
+      await page.waitForFunction(()=>window.__R3__.huette.messung().format==='quer' && document.querySelector('#huette img')?.src.includes('/quer/'));
+      await page.waitForTimeout(250);
+      await scheibe('bild');
+    }
     await page.close();
   }
   assert.deepEqual(fehler,[]);

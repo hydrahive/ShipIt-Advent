@@ -197,3 +197,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: Stil, Deko und Elf (fx, 003/0
 - **Prompt/Auftrag:** prompts/035-fx-schnee-draussen.md
 - **Ergebnis:** Nur der aktive Hüttenanker bestimmt das Raster hinter dem Buch. Ohne Anker bleibt es unsichtbar, auch auf dem Einband. World liefert bereits Mehlstaub.
 - **Belege:** src/deko/schnee.ts, index.ts und src/styles/deko.css; src/huette/stube/tisch.ts:65–72 unverändert.
+
+### 029 · 2026-12-14 04:28 CET · test(r3): Schneegrenzen in 3D und Bildrückfall pixelgenau prüfen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/035-fx-schnee-draussen.md
+- **Ergebnis:** Nur innerhalb der Fensterprojektion sind gezeichnete Schneepixel zulässig. Tests erhalten Zeit für den asynchronen Szenenstart.
+- **Belege:** tests/deko.mjs: Einband, Inhalt nach fünf Sekunden, Resize, Fensterbank und 1-ms-Budget.
