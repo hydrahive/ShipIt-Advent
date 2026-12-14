@@ -50,3 +50,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/025-rezepte-kuchen.md
 - **Ergebnis:** Die letzten drei Listenplätze ergänzen Rumfrüchte, Feigen mit Sulfit-Tausch und einen Nusskuchen mit wenig Zuckerzusatz.
 - **Belege:** src/data/rezepte/kuchen-welt.ts, src/data/zutaten/welt-2.ts
+
+### 008 · 2026-12-14 03:15 CET · Gans, Karpfen, Kartoffelsalat und Roast Turkey
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/027-rezepte-festessen.md
+- **Ergebnis:** Die ersten vier Festessen erhalten Garproben, Timer und landestypische Zutaten.
+- **Belege:** src/data/rezepte/festessen-welt.ts, src/data/zutaten/welt-4.ts
