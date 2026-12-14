@@ -53,6 +53,8 @@ for (const r of alle) {
   assert.equal(a.alkohol,r.zutaten.some(({z})=>ZUTATEN[z]?.alkohol),r.id);
   assert.equal(passt(r,{...profil,ohneAlkohol:true}),!a.alkohol,r.id);
   assert.deepEqual(a.unbekannteZutaten,[],r.id);
+  assert.ok(!r.schlagworte.some(t=>/^ohne (Ei|Mehl|Zuckerzusatz)$/i.test(t)),r.id);
+  for (const z of r.zutaten.filter(z=>z.z==='eiweiss')) assert.match(z.notiz ?? '',/aus Eiern/,r.id);
   assert.ok(r.geschichte && r.elfentipp && r.schlagworte.length && r.zutaten.length && a.gesamtMinuten > 0);
   for (const s of r.schritte) {
     assert.ok(s.text && s.timerName && s.minuten > 0 && s.art);
@@ -76,6 +78,7 @@ const [kipferl,sterne] = alle;
 assert.deepEqual(info(sterne).allergene,new Set(['nuesse','ei']));
 assert.ok(info(alle.find(r => r.id==='kinderpunsch')).vegan);
 const lachs = alle.find(r => r.id==='lachs-kraeuterkruste');
+assert.ok(lachs.schritte.some(s=>s.ofen && s.minuten>=12 && s.minuten<=15 && s.text.includes('70 °C')));
 assert.ok(info(lachs).allergene.has('fisch') && !mit({vegetarisch:true}).includes(lachs));
 const kombiniert = mit({vegan:true,diabetes:true,ohne:['gluten','nuesse','fruktose']});
 assert.ok(kombiniert.some(r=>r.id==='kartoffelkloesse'));

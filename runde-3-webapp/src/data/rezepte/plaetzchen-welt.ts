@@ -8,12 +8,12 @@ const gewuerze = [z('zimt',2,'tl'),z('ingwerpulver',1,'tl'),z('nelkenpulver',0.5
 
 export const REZEPTE: Rezept[] = [
   keks('basler-brunsli',{land:'ch',region:'Basel'},'Basler Brunsli','Dunkle Mandelsterne mit Zuckerrand',30,2,2,
-    [z('mandeln',250),z('schokopur',100),z('kakao',1,'el'),z('zimt',0.5,'tl'),z('zucker',140),z('eiweiss',2,'stk')],
+    [z('mandeln',250),z('schokopur',100),z('kakao',1,'el'),z('zimt',0.5,'tl'),z('zucker',140),z('eiweiss',2,'stk',undefined,'aus Eiern')],
     [zeit('Schokolade fein reiben. Einen Esslöffel Zucker zum Ausrollen abnehmen, den Rest mit Mandeln, Kakao, Zimt und Schokolade mischen. Eiweiß leicht schaumig rühren und nach und nach zu einem formbaren Teig einarbeiten.',12,'Schokoladenteig'),
      zeit('Teig auf dem beiseitegestellten Zucker unter Backpapier 1 cm dick ausrollen. Sterne ausstechen und auf zwei Bleche mit Backpapier setzen.',15,'Sterne ausstechen'),
      zeit('Die Oberfläche im Kühlschrank offen antrocknen lassen.',120,'Brunsli trocknen','kuehlen'),
      ofen(220,6,'Die Bleche einzeln auf der mittleren Schiene backen. Die Ränder sollen fest sein, die Mitte noch weich. Auf dem Blech auskühlen lassen.')],
-    'Brunsle, Schokolade, Guetzli, Mandelgebäck, ohne Mehl',
+    'Brunsle, Schokolade, Guetzli, Mandelgebäck',
     'Brunsli gehören in Basel zu den Weihnachtsguetzli. Die dunkle Masse aus Mandeln und Schokolade wird nur kurz gebacken, damit der Kern weich bleibt.',
     'Leg die Schokolade vor dem Reiben kalt. Sonst schminkt sie dir die Finger!'),
 
@@ -24,7 +24,7 @@ export const REZEPTE: Rezept[] = [
      zeit('Natron gründlich mit dem Mehl vermischen. Den Sirup einrühren und den weichen Teig kurz zusammenfügen.',5,'Teig mischen'),kalt(240),
      zeit('Portionsweise zwischen Backpapier nur 2 mm dick ausrollen. Herzen ausstechen und auf Backpapier verteilen.',25,'Herzen formen'),
      ofen(190,6,'Blechweise in der Mitte backen, bis die Ränder etwas dunkler werden. Auf einem Gitter knusprig auskühlen lassen.')],
-    'Ingwerkekse, Pfefferkuchen, Lucia, Schweden, ohne Ei',
+    'Ingwerkekse, Pfefferkuchen, Lucia, Schweden',
     'Zum schwedischen Luciafest werden neben Safrangebäck auch Pepparkakor gereicht. Die dünnen Kekse gibt es als Herzen, Figuren und kleine Schweinchen.',
     'Roll immer nur ein Stück aus und lass den Rest im Kühlschrank auf seinen Auftritt warten!'),
 
@@ -38,7 +38,7 @@ export const REZEPTE: Rezept[] = [
      zeit('Kleine Ovale formen, mit einer Gabel ein Muster eindrücken und auf Backpapier legen. Walnüsse fein hacken.',12,'Ovale prägen'),
      ofen(180,23,'Ein Blech nach dem anderen goldbraun backen. Die heißen Kekse jeweils gleich nach dem Backen in den kalten Sirup geben.'),
      zeit('Pro Keks etwa 15 Sekunden je Seite ziehen lassen. Mit einer Gabel herausheben, auf einem Gitter abtropfen lassen und mit Walnüssen bestreuen.',14,'Eintauchen und bestreuen')],
-    'Petimezi, Orange, Walnüsse, Sirupgebäck, ohne Ei',
+    'Petimezi, Orange, Walnüsse, Sirupgebäck',
     'Melomakarona stehen in Griechenland zur Weihnachtszeit neben Kourabiedes auf dem Tisch. Üblich ist Honigsirup; hier übernimmt der griechische Traubensirup Petimezi die Süße des Honigs.',
     'Knete nicht wie ein Brotbäcker! Sobald der Teig hält, haben die Elfenhände Pause.'),
 
@@ -50,7 +50,7 @@ export const REZEPTE: Rezept[] = [
      zeit('Mehl und Backpulver mischen, mit den Mandeln kurz einarbeiten. Kleine Kugeln formen, auf Backpapier setzen und oben leicht eindrücken.',15,'Kugeln formen'),
      ofen(170,20,'Blechweise auf mittlerer Schiene backen, bis die Unterseiten hellgolden sind.'),
      zeit('Auf dem Blech abkühlen lassen. Einen Teil des übrigen Puderzuckers auf eine Platte sieben, Kekse daraufsetzen und den Rest darüberstäuben.',30,'Gebäck abkühlen','ruhen')],
-    'Kourabies, Mandelkekse, Puderzucker, Brandy, ohne Ei',
+    'Kourabies, Mandelkekse, Puderzucker, Brandy',
     'Kourabiedes sind in Griechenland ein festliches Buttergebäck. Zu Weihnachten verschwinden sie fast unter einer dicken Schicht Puderzucker.',
     'Siebe den Schnee erst auf die kalten Hügel, sonst gibt es Tauwetter!'),
 
@@ -61,17 +61,17 @@ export const REZEPTE: Rezept[] = [
      zeit('Einen Esslöffel Puderzucker abnehmen. Übrigen Zucker mit Zimt, Salz und weichem Schmalz verrühren. Röstmehl und Mandeln zugeben und die krümelige Masse mit den Händen zusammendrücken.',10,'Teig zusammenfügen'),
      zeit('Zwischen Backpapier 1,5 cm dick ausrollen. Mit einem Glas kleine Kreise ausstechen und auf das mit Backpapier belegte Blech setzen.',12,'Taler ausstechen'),
      ofen(180,14,'Auf mittlerer Schiene hellbraun backen. Erst ganz ausgekühlt vom Blech lösen und mit dem restlichen Puderzucker bestäuben.')],
-    'Mantecados, Schmalzgebäck, Andalusien, Zimt, ohne Ei',
+    'Mantecados, Schmalzgebäck, Andalusien, Zimt',
     'In Andalusien werden Polvorones zur Weihnachtszeit oft einzeln in Papier gewickelt. Ihr Name erinnert an das spanische Wort polvo für Staub und an die mürbe Konsistenz.',
     'Ein warmer Polvorón zerbröselt schon beim Anschauen. Lass deinen Pfannenwender noch liegen!'),
 
   keks('ricciarelli',{land:'it',region:'Siena'},'Ricciarelli','Weiche Mandelrauten mit Orangenabrieb',24,2,1,
-    [z('mandeln',250,'g','Teig','blanchiert, fein gemahlen'),z('eiweiss',2,'stk'),z('puder',160,'g','Teig'),
+    [z('mandeln',250,'g','Teig','blanchiert, fein gemahlen'),z('eiweiss',2,'stk',undefined,'aus Eiern'),z('puder',160,'g','Teig'),
      z('orangenabrieb',2,'tl'),z('saft',1,'tl'),z('puder',50,'g','Mantel')],
     [zeit('Eiweiß mit Zitronensaft nur leicht schaumig schlagen. Abrieb, Mandeln und gesiebten Puderzucker für den Teig untermischen, bis eine klebrige Paste entsteht.',8,'Mandelpaste'),kalt(480),
      zeit('Mit Puderzucker für den Mantel eine Rolle formen, in gleich große Stücke schneiden und zu flachen, an den Enden spitzen Ovalen drücken. Dick in Puderzucker wenden und auf Backpapier setzen.',15,'Rauten formen'),
      ofen(150,18,'Auf der mittleren Schiene backen, bis die Oberfläche aufreißt. Die Mitte bleibt weich. Auf dem Blech auskühlen lassen.')],
-    'Toskana, Mandelgebäck, Orange, ohne Mehl, Siena',
+    'Toskana, Mandelgebäck, Orange, Siena',
     'Ricciarelli sind eine Spezialität aus Siena in der Toskana. Der helle Zuckermantel und die längliche Rautenform sind typisch für dieses Weihnachtsgebäck.',
     'Drück die Rauten vor dem Backen seitlich etwas zusammen. Die kleinen Risse werden dein Schneemuster!'),
 
@@ -82,7 +82,7 @@ export const REZEPTE: Rezept[] = [
      zeit('Etwa 20 g schwere Kugeln rollen und mit Abstand auf zwei Bleche mit Backpapier setzen.',10,'Kugeln rollen'),
      ofen(175,15,'Nacheinander backen, bis die Böden leicht gebräunt sind. Kurz auf dem Blech fest werden lassen.'),
      zeit('Die noch warmen Kugeln vorsichtig im restlichen Puderzucker wälzen. Auf einem Gitter auskühlen lassen und nochmals bestäuben.',25,'Kugeln abkühlen','ruhen')],
-    'Polvorones de nuez, Nusskekse, Mexican Wedding Cookies, Schneebälle, ohne Ei',
+    'Polvorones de nuez, Nusskekse, Mexican Wedding Cookies, Schneebälle',
     'In Mexiko sind mürbe Nusskekse als Polvorones de nuez bekannt. Unter dem englischen Namen Mexican Wedding Cookies landen sie auch in den USA auf vielen Weihnachtstellern.',
     'Hack die Pekannüsse mit dem Messer. Der Mixer macht dir sonst heimlich Nussmus!'),
 
@@ -92,7 +92,7 @@ export const REZEPTE: Rezept[] = [
      zeit('Teig in eine mit Backpapier ausgelegte quadratische Form von 20 cm Seitenlänge drücken. Vier Reihen mit je fünf Fingern vorritzen und mehrfach mit der Gabel einstechen.',6,'Finger markieren'),
      zeit('Die Form in den Kühlschrank stellen.',30,'Form kühlen','kuehlen'),
      ofen(160,32,'Auf mittlerer Schiene backen, bis die Ränder blassgolden sind. Noch heiß mit dem übrigen Zucker bestreuen und entlang der Linien schneiden. In der Form auskühlen lassen.')],
-    'Butterkekse, Fingers, Hogmanay, Schottland, ohne Ei',
+    'Butterkekse, Fingers, Hogmanay, Schottland',
     'Shortbread wird in Schottland zu Weihnachten und zum Jahreswechsel Hogmanay verschenkt. Neben länglichen Fingers gibt es runde Kekse und dreieckige Stücke aus einem großen Kreis.',
     'Stell die Gabelzinken schön in Reih und Glied. Durch die Löcher kann der Dampf entkommen!'),
 
@@ -124,7 +124,7 @@ export const REZEPTE: Rezept[] = [
      zeit('Aus dem Teig gut haselnussgroße Kugeln formen und mit etwas Abstand auf ein mit Backpapier ausgelegtes Blech setzen.',10,'Schneebälle rollen'),
      ofen(160,17,'Auf der mittleren Schiene backen, bis die Böden gerade Farbe bekommen. Die Oberseiten sollen grün bleiben.'),
      zeit('Auf dem Blech auskühlen lassen, dann in dem Puderzucker für den Mantel wälzen.',25,'Kekse abkühlen','ruhen')],
-    'Grüntee, Teepulver, Snowball Cookies, Japan, ohne Ei',
+    'Grüntee, Teepulver, Snowball Cookies, Japan',
     'Matcha ist fein vermahlener grüner Tee und wird in Japan auch für Süßspeisen verwendet. Diese Schneebälle sind eine moderne Weihnachtsvariante und kein traditionelles Festgebäck.',
     'Sieb das grüne Pulver mit dem Mehl. Sonst verstecken sich bittere Teeklümpchen unter dem Schnee!'),
 
@@ -135,7 +135,7 @@ export const REZEPTE: Rezept[] = [
      zeit('Die Mandeln abgedeckt quellen lassen.',15,'Mandeln quellen','ruhen'),
      zeit('Mit leicht feuchten Händen kleine Kugeln rollen, in Puderzucker wenden und mit Abstand auf Backpapier setzen. Mit dem Daumen etwas flach drücken.',12,'Kekse formen'),
      ofen(175,13,'In der Ofenmitte backen, bis die Oberfläche aufspringt und die Unterseiten hellgolden sind. Auf dem Blech fest werden lassen.')],
-    'Ghriba, Ghriba aux amandes, Orangenblütenwasser, Mandelgebäck, ohne Mehl',
+    'Ghriba, Ghriba aux amandes, Orangenblütenwasser, Mandelgebäck',
     'In Marokko gibt es viele Ghoriba-Varianten, etwa mit Mandeln, Sesam oder Kokos. Die kleinen Kekse werden Gästen gern zum Tee angeboten und passen auch auf den Adventsteller.',
     'Drück die Mitte nur sanft ein. Die hübschen Risse erledigt der Ofen für dich!'),
 ];
