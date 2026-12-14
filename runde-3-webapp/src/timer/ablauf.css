@@ -12,9 +12,6 @@
 .rz-zubereitung .rz-schritt[data-aktiv] { background:var(--weiss); border-radius:12px; box-shadow:0 0 0 2px var(--gruen); text-decoration:none }
 .rz-zubereitung .rz-start { height:32px; min-height:32px; font-size:14px; padding:0 12px; gap:4px; transform:none; outline:none }
 .rz-start .rz-uhr { scale:.65 }
-.uhr-band a.ablauf-chip { order:-2; flex:none; display:grid; border-radius:12px; line-height:1.12; gap:0; min-height:44px; font-size:14px; box-sizing:border-box }
-.ablauf-chip strong,.ablauf-chip b { font-size:14px; text-align:center }
-@media (max-width:650px) {
-  .uhr-band a.ablauf-chip { max-width:100%; overflow:hidden }
-  .ablauf-chip strong,.ablauf-chip b { display:block; min-width:0; text-overflow:ellipsis; overflow:hidden }
-}
+.uhr-band a.ablauf-chip { order:-2; flex:none; display:grid; grid-template-columns:minmax(0,1fr) auto; border-radius:12px; line-height:1.12; gap:0 6px; min-height:44px; font-size:14px; box-sizing:border-box; max-width:min(100%,24rem) }
+.ablauf-chip strong,.ablauf-chip b { font-size:14px; text-overflow:ellipsis; overflow:hidden }
+.ablauf-chip em,.ablauf-chip time { text-align:right; font:bold 14px/1.1 system-ui; font-variant-numeric:tabular-nums }

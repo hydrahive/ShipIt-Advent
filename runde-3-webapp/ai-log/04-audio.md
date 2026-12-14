@@ -204,3 +204,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
 - **Ergebnis:** Die ältere Spieluhrschleife weicht vier Streicherstücken. Zwei Spieler wechseln ohne direkte Wiederholung; Titel und Jahr stehen im Tonmenü.
 - **Belege:** src/audio/klassik.ts, index.ts, ton.css; tests/timer.mjs prüft Überlappung und Einzelstart in der Zubereitung.
+
+### 030 · 2026-12-14 02:07 CET · Restzeit auch bei langen Rezeptnamen sichtbar halten
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
+- **Ergebnis:** Schrittnummer und Zeit erhalten eine eigene Spalte; der Sand folgt der verbliebenen Zeit.
+- **Belege:** src/timer/ablauf.ts, ablauf.css

@@ -1,3 +1,5 @@
+import { sanduhr, fuellung } from './sand';
+import './ablauf.css';
 import { emit, on } from '../core/events';
 import { KEYS, load, save } from '../core/store';
 import type { Rezept } from '../core/types';
@@ -81,8 +83,6 @@ export function initAblauf() {
   aktualisieren();
 }
 
-import { sanduhr } from './sand';
-import './ablauf.css';
 
 function restzeit(ms: number) {
   const s = Math.ceil(ms / 1000);
@@ -100,6 +100,7 @@ export function ablaufAnzeige(rezept: Rezept, el: HTMLElement): () => void {
   const [start, vor, halt, ok, auslassen, ende] = el.querySelectorAll('button');
   const block = el.querySelector<HTMLElement>('.ab-lauf')!;
   const info = block.querySelector('strong')!;
+  const sand = fuellung(block);
   start.onclick = () => {
     const alt = zustand();
     if (!alt || confirm(`Ablauf „${alt.titel}“ beenden und „${rezept.titel}“ starten?`)) starteAblauf(rezept.id);
@@ -115,6 +116,7 @@ export function ablaufAnzeige(rezept: Rezept, el: HTMLElement): () => void {
     block.hidden = !aktiv;
     el.parentElement?.querySelectorAll('.rz-schritt').forEach((e,i) => e.toggleAttribute('data-aktiv', aktiv && i+1 === z.schritt));
     if (!aktiv) return;
+    sand(z.zeit ? z.restMs / (z.minuten * 60000) : 1);
     const rest = z.zeit ? `noch ${restzeit(z.restMs)}` : z.minuten ? `ca. ${z.minuten} min` : 'Handarbeit';
     const text = `Schritt ${z.schritt} von ${z.von} · ${z.name} · ${z.laeuft ? '' : 'Pause · '}${rest}`;
     if (info.textContent !== text) info.textContent = text;
@@ -122,7 +124,8 @@ export function ablaufAnzeige(rezept: Rezept, el: HTMLElement): () => void {
     ok.hidden = z.zeit;
     ok.disabled = !z.laeuft;
     halt.setAttribute('aria-label', z.laeuft ? 'Pause' : 'Fortsetzen');
-    halt.textContent = z.laeuft ? 'Ⅱ' : '▶';
+    const symbol = z.laeuft ? 'Ⅱ' : '▶';
+    if (halt.textContent !== symbol) halt.textContent = symbol;
   }
   zeichne();
   const aus = on('ablauf', zeichne);
@@ -134,17 +137,19 @@ export function ablaufAnzeige(rezept: Rezept, el: HTMLElement): () => void {
 export function andocken(band: HTMLElement) {
   const chip = document.createElement('a');
   chip.className = 'ablauf-chip';
-  chip.innerHTML = '<strong></strong><b></b>';
+  chip.innerHTML = '<strong></strong><em></em><b></b><time></time>';
+  const [name, nr, schritt, zeit] = chip.children;
   on('ablauf', () => {
     const z = zustand();
     if (!z) return chip.remove();
     if (!chip.isConnected) { band.prepend(chip); band.scrollLeft = 0; }
     chip.href = `#/rezept/${z.rezeptId}/zubereitung`;
-    const titel = `${z.titel} · ${z.schritt}/${z.von}`;
-    const text = `${z.name}${z.zeit ? ' '+restzeit(z.restMs) : ''}${z.laeuft ? '' : ' Ⅱ'}`;
-    if (chip.firstChild!.textContent !== titel) chip.firstChild!.textContent = titel;
-    if (chip.lastChild!.textContent !== text) chip.lastChild!.textContent = text;
-    chip.title = `${titel} ${text}`;
+    const texte = [z.titel, `${z.schritt}/${z.von}`, z.name, `${z.zeit ? restzeit(z.restMs) : ''}${z.laeuft ? '' : ' Ⅱ'}`];
+    [name, nr, schritt, zeit].forEach((teil,i) => {
+      if (teil.textContent !== texte[i]) teil.textContent = texte[i];
+    });
+    chip.title = texte.join(' · ');
+    chip.setAttribute('aria-label', chip.title);
   });
   // Auch Doppelseiten und vom Buch nach der Animation eingesetzte Seiten erfassen.
   function verbinden() {
