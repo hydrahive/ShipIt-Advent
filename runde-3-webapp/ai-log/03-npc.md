@@ -1,6 +1,6 @@
 # KI-Log: NPC/Narrative (Runde 3)
 
-Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
+Format und Regeln: `ai-log/README.md`.
 
 ### 001 · 2026-12-14 00:10 CET · Zutatentabelle und Ersatzmöglichkeiten anlegen
 - **Agent/Rolle:** schneekugel-npc / Daten
@@ -134,3 +134,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/014-npc-doku-werkzeuge.md
 - **Ergebnis:** R3 zählt nummerierte Lead-Abschnitte, erkennt unbesetzte Reserve-Rollen und prüft jede Delegation einzeln. R2 bleibt im Buddy-Modus.
 - **Belege:** scripts/protokoll-check.sh
+
+### 020 · 2026-12-14 01:01 CET · R3-Kennzahlen direkt aus Git, Register, Build und Datentest
+- **Agent/Rolle:** schneekugel-npc / KI-Nachweis
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/014-npc-doku-werkzeuge.md
+- **Ergebnis:** Nur aktive Dateipfade zählen. Das NPC-Log trägt nach den ersten Einträgen keinen Leerstandshinweis mehr.
+- **Belege:** scripts/r3-zahlen.sh
