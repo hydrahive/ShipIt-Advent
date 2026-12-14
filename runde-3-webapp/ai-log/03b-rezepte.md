@@ -92,3 +92,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/028-rezepte-getraenke.md
 - **Ergebnis:** Gewürzweine erhalten Ziehzeiten, die Bowle eine flammenfreie Variante und Eggnog einen ausdrücklich optionalen Rum.
 - **Belege:** src/data/rezepte/getraenke-welt.ts, src/data/zutaten/welt-5.ts
+
+### 014 · 2026-12-14 03:27 CET · Wassail, Ponche, Champurrado, Coquito und Salep
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/028-rezepte-getraenke.md
+- **Ergebnis:** Früchte, Mais und Kokos ergänzen die Getränkekarte. Beim Salep ist die Ersatzbindung ausdrücklich benannt.
+- **Belege:** src/data/rezepte/getraenke-welt.ts, src/data/zutaten/welt-5.ts
