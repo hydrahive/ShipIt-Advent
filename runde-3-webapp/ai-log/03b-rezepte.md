@@ -64,3 +64,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/027-rezepte-festessen.md
 - **Ergebnis:** Vier Festgerichte mit getrennten Garphasen und Milchtausch für den Blätterteig.
 - **Belege:** src/data/rezepte/festessen-welt.ts, src/data/zutaten/welt-4.ts
+
+### 010 · 2026-12-14 03:16 CET · Barszcz, Janssons frestelse, Pinnekjøtt und Lasagne
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/027-rezepte-festessen.md
+- **Ergebnis:** Die Festtafel erhält eine vegane Suppe, zwei nordische Gerichte und italienische Ofenpasta.
+- **Belege:** src/data/rezepte/festessen-welt.ts, src/data/zutaten/welt-4.ts

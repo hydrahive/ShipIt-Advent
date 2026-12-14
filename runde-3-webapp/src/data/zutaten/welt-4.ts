@@ -31,3 +31,12 @@ v('passata','Passierte Tomaten, pur',4,4,30,{unvertraeglich:['histamin','fruktos
 f('bacalhau','Salzkabeljau, bereits entsalzen und gewässert',0,0,95,{...fleisch,allergene:['fisch'],unvertraeglich:['histamin']});
 o('kohl','Wirsing',3,2,27);
 m('quark','Trockener Schichtkäse (Twaróg), mikrobielles Lab',3,3,140,milch);
+
+o('bete','Rote Bete, roh',8,7,43,{unvertraeglich:['fruktose']});
+f('sprotten','Schwedische Ansjovis (Gewürzsprotten in Zucker-Salz-Lake)',10,10,205,{...fleisch,allergene:['fisch'],zusatz:10,unvertraeglich:['histamin','fruktose']});
+f('lammrippen','Lammrippen, gesalzen und getrocknet (Pinnekjøtt)',0,0,320,{...fleisch,unvertraeglich:['histamin']});
+o('steckruebe','Steckrübe',6,5,35,{unvertraeglich:['fruktose']});
+f('hack','Rinderhackfleisch',0,0,220,fleisch);
+v('lasagne','Lasagneplatten aus Hartweizen und Ei, ohne Vorkochen',70,3,365,{tierisch:'vegetarisch',allergene:['gluten','ei']});
+// Traditioneller Parmesan enthält tierisches Lab.
+m('parmesan','Parmesan, gerieben, tierisches Lab',0,0,400,{...fleisch,allergene:['milch'],unvertraeglich:['histamin']});
