@@ -4,6 +4,10 @@ Meilensteine und Releases aller Runden, neueste oben. Jeder Eintrag hat einen Gi
 
 ## Runde 3 – Die Weihnachtsbäckerei
 
+### [r3-abgabe] – 2026-12-14 · Abgabe Runde 3 (vom Auftraggeber gemeldet)
+Abgegeben am 14.12. um 11:47 CET („abgegeben“, N70), Discord-Post im Format wie Runde 1 und 2 ([POST.md](runde-3-webapp/media/POST.md)). Web App: https://hydrahive.github.io/ShipIt-Advent/runde-3/ · Release: https://github.com/hydrahive/ShipIt-Advent/releases/tag/r3-abgabe · Rückblick: [docs/RETRO-R3.md](docs/RETRO-R3.md).
+- Seit `r3-live` nur Doku (Abgabe-Protokoll, Rückblick); App-Code unverändert seit `r3-m2`.
+
 ### [r3-live] – 2026-12-14 09:55 · Fertig, Gestaltung eingefroren (N68/N69)
 Abgeschlossen auf Wunsch des Auftraggebers („nein das reicht so“, N69). Die OpenRouter-Guthaben sind leer (N68), deshalb gibt es keine weiteren Bildprüfungen oder Bilderzeugungen. App-Code unverändert seit `r3-m2`, danach nur Doku, Medien und ein stabilerer Test.
 - Live: https://hydrahive.github.io/ShipIt-Advent/runde-3/ · Post-Text: [media/POST.md](runde-3-webapp/media/POST.md) · 7 Screenshots in [media/](runde-3-webapp/media/)
