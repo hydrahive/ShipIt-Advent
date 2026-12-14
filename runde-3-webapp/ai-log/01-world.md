@@ -408,3 +408,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/030-world-huette-3d.md
 - **Ergebnis:** Browser können trotz getrennter Verbindung online melden. Der bereits gefüllte Shell-Cache hat deshalb Vorrang.
 - **Belege:** src/huette/stube/raum.ts
+
+### 059 · 2026-12-14 02:45 CET · GPU-Messung und nicht bestandenen Blindvergleich melden
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** Bei 60 FPS und 47 Draw Calls blieben Hütte, Rezept und PWA grün. Blindvergleich ab-3 mit Buch (76161af): Desktop A statt B, Handy B statt A. 0/2, nicht übernehmen. Vite warnt vor 604-kB-Chunk. Quelle der R1-Texturen: f27bcd8, 6cfaa7f, 52f4f31.
+- **Belege:** ai-log/01-world.md
