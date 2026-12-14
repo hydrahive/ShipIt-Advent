@@ -23,6 +23,8 @@ export interface Zutat {
   allergene: Allergen[];
   unvertraeglich: Unvertraeglichkeit[];
   tierisch: 'nein' | 'vegetarisch' | 'fleisch';   // 'vegetarisch' = Ei, Milch, Honig …; 'fleisch' = Fleisch/Fisch/Gelatine
+  /** Enthält Alkohol (Wein, Rum, Likör …). Phase G, W3. */
+  alkohol?: boolean;
   /** Nährwerte je 100 g/ml: Kohlenhydrate, davon Zucker, zugesetzter Zucker (Zucker, Honig, Sirup = alles; Obst = 0), kcal. */
   naehrwert: { kh: number; zucker: number; zuckerZugesetzt: number; kcal: number };
   /** Gramm je Einheit, wenn nicht g/ml (z. B. 'stk' Ei = 55, 'el' Zucker = 15, 'pck' Vanillezucker = 8). */
@@ -65,7 +67,11 @@ export interface Rezept {
   geschichte?: string;        // Seite „Geschichte & Tipp“
   elfentipp?: string;         // Klebezettel des Elfen
   bleche?: number;            // Anzahl Bleche bei 'ergibt' (für den Backplan)
+  /** Herkunft (Phase G, W1): ISO-3166-1-alpha-2 klein ('de', 'mx', 'jp'), Region optional ('Nürnberg', 'Provence'). */
+  herkunft?: { land: string; region?: string };   // Pflicht ab Auftrag 019 (Test prüft es)
 }
+
+export type Kontinent = 'europa' | 'afrika' | 'asien' | 'nordamerika' | 'suedamerika' | 'ozeanien';
 
 /** Aus den Zutaten berechnet (src/data/ableitung.ts). Nie von Hand setzen. */
 export interface RezeptInfo {
@@ -75,6 +81,7 @@ export interface RezeptInfo {
   vegetarisch: boolean;
   jeStueck: { kh: number; zucker: number; zuckerZugesetzt: number; kcal: number; be: number; ke: number }; // BE = KH/12, KE = KH/10
   diabetesGeeignet: boolean;  // zuckerZugesetzt je Stück ≤ 5 g
+  alkohol?: boolean;          // Phase G, W3 (Pflicht ab 019)
   gesamtMinuten: number;
   unbekannteZutaten: string[]; // muss leer sein (Test)
 }
@@ -86,6 +93,9 @@ export interface Filter {
   vegetarisch: boolean;
   diabetes: boolean;
   ohne: (Allergen | Unvertraeglichkeit)[];
+  ohneAlkohol?: boolean;     // Phase G, W3
+  land?: string;             // ISO-Code
+  kontinent?: Kontinent;
 }
 
 /** Seiten des Kochbuchs. Jede Seite hat eine Adresse (#/…), siehe src/core/router.ts. */

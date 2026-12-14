@@ -92,6 +92,42 @@ Jeder Auftrag an einen Spezialisten nennt die IDs, die er erfüllen muss. Ein Pu
 - **A3** Medien: mindestens 8 GPU-Screenshots (Handy und Desktop), kurzes Video (≤ 40 s), `media/POST.md` im Format von Runde 1 und 2.
 - **A4** Außendarstellung öffentlich aktuell nach jedem Meilenstein (R-Außen-zuerst, R-Öffentlich).
 
+## Phase G – Berghütte und altes Kochbuch (Auftraggeber N64, 14.12. 01:11 CET)
+Wörtlich in `../docs/GESPRAECH.md` (N64). Diese Punkte **ergänzen bzw. ersetzen** frühere: B3 ersetzt K3 (drei Seiten je Rezept), Z4 ergänzt Z1–Z3, W1 ersetzt die Mengenvorgabe von R1, M1 ersetzt G5 (Musikstil). Das Farbschema aus G1 bleibt als Akzent (Reiter, Deko). Der Grundton ist jetzt warm und alt: Holz, Feuer, vergilbtes Papier.
+
+**Lead-Entscheidungen (14.12. 01:30):**
+- Die Hütte wird als **2,5D-Szene** gebaut: KI-gemalte, fotorealistische Bildebenen (Raum, Kamin, Ofen, Baum, Tisch) mit Parallaxe und echten Echtzeit-Effekten darüber (Feuer-Shader, Glut, Funken, Rauch, Lichtflackern, funkelnde Lichter). Ein komplett modellierter 3D-Raum wirkt bei gleicher Zeit weniger fotorealistisch (Lehre aus R1 und R2).
+- Der Elf wird eine **2,5D-Gliederpuppe** (Kopf, Arme, Mütze getrennt, mit Tiefenparallaxe und Federphysik). `image_to_3d` lieferte in R1 grobe, ungeriggte Figuren (Lehren #037, „image3d-views“). Ein 3D-Versuch ist erlaubt, wenn er den verblindeten A/B-Vergleich gewinnt.
+- Ein Rezept ist **eine Doppelseite**: links Zutaten, rechts Zubereitung mit Timern. Geschichte und Elfentipp wandern als eingeklebte Notiz auf die Zutatenseite. Die Seite „Timer“ je Rezept entfällt, `#/timer` (freie Eieruhren) bleibt.
+- Die Musik ist ein KI-Arrangement (Lyria) gemeinfreier Klassik. Damit fallen weder GEMA noch Rechte an fremden Aufnahmen an (alte Aufnahmen gemeinfreier Werke sind oft noch leistungsschutzrechtlich geschützt).
+
+### Hütte (H)
+- **H1** Hintergrund: altmodische Berghütte. Gemütlicher Kamin in der Ecke, alter Holzbackofen, Weihnachtsbaum mit Zuckerstangen, Lametta und handgemachtem Schmuck (Stroh, Filz, Holz, Salzteig), kleines Fenster mit Schneetreiben. Im Vordergrund ein großer Holztisch, vor dem man steht. Die Tischplatte ist mit Mehl bestäubt, darauf liegen Backsachen verteilt (Nudelholz, Ausstecher, Eier, Schüssel, Zimtstangen, Sternanis …), **nicht zu voll**.
+- **H2** Mindestens 10 kleine Animationen: Kaminfeuer (Flammen, Glut pulsiert, Funken, Rauch, Lichtflackern auf Wand und Tisch), Holzbackofen (Glut hinter der Tür, Hitzeflimmern, Dampf bzw. Rauch am Abzug), Baum (Lichter bzw. Kerzen funkeln, Lametta glitzert, Schmuck pendelt leicht), Fenster (Schneetreiben), Tisch (Mehlstaub tanzt im Licht). Desktop 60 FPS, Handy ≥ 30 FPS mit reduzierter Stufe, `prefers-reduced-motion` gibt ein Standbild. Tab im Hintergrund pausiert alles.
+- **H3** Das Buch liegt auf dem Tisch in leichter Perspektive (Desktop/Tablet quer), bleibt gut lesbar (Text ≥ 15 px effektiv, Kontrast AA) und blätterbar wie bisher. Auf dem Handy nur angedeutete Perspektive.
+
+### Altes Buch (B)
+- **B1** Ein altes Kochbuch: leicht vergilbte Seiten, Kleckse und Flecken (Fett, Kakao, Teigspritzer, mehliger Fingerabdruck), ausgefranste bzw. leicht eingerissene Ränder, Gebrauchsspuren, abgegriffener Einband. Die Lesbarkeit bleibt (Flecken nie unter Text in voller Deckkraft).
+- **B2** Die Sparten-Reiter sind alte, eingeklebte Zettelchen als Marker: verschiedene Papiere, Klebestreifen, Handschrift, leicht schief. Die bisherigen Reiter rechts entfallen.
+- **B3** Ein Rezept ist eine Doppelseite (Handy: 2 Seiten). Links Foto, Herkunftsland mit Flagge, Portionen, Zutaten, Plaketten, eingeklebte Notiz mit Geschichte und Elfentipp. Rechts die Zubereitung mit Timern.
+
+### Ablauf-Timer (Z)
+- **Z4** Die Timer sitzen **in der Zubereitung** und sind kleiner. „▶ Ablauf starten“ startet Schritt 1. Die Schritte laufen **der Reihe nach** ab: Zeit-Schritte automatisch mit Glocke beim Übergang, Arbeits-Schritte ohne Zeit mit „Erledigt ✓“. Der aktuelle Schritt ist hervorgehoben, dazu eine Anzeige „Schritt 3 von 6 · Teig kühlen · noch 12:30“ auf der Seite **und** in der Timer-Leiste. Pause, Zurück und Überspringen sind möglich. Der Ablauf übersteht Neuladen und Hintergrund.
+
+### Rezepte aus aller Welt (W)
+- **W1** Jede der **fünf Sparten** hat **20–39 Rezepte**, gesamt ≥ 110, aus aller Welt. Die Sparten sind Plätzchen & Kekse (`plaetzchen`), Kuchen, Stollen & Festbrote (`kuchen-stollen`), Desserts & Süßes (`suesses`), Festessen (`festessen`) und Getränke (`getraenke`). Jedes Rezept trägt ein **Herkunftsland** (ISO-Code, Flagge als SVG aus `flag-icons` (MIT), Name) und optional eine Region. Suche und Filter funktionieren auch nach Land bzw. Kontinent. Verbindliche ID-Liste: `docs/REZEPTLISTE.md`.
+- **W2** Jedes Rezept hat ein eigenes KI-Foto im einheitlichen Stil, das Gericht ist landestypisch richtig erkennbar.
+- **W3** Allergene, vegan und Zucker werden weiter aus den Zutaten berechnet. Neu: **Alkohol** wird gekennzeichnet (berechnet) und ist filterbar („ohne Alkohol“). Jede Sparte hat vegane, glutenfreie und zuckerarme Rezepte.
+
+### Licht, Schnee, Elf, Musik
+- **L1** Die Lichterkette oben ist größer und **fotorealistisch**: Glaskolben mit Glanzlicht und Glühfaden, Lichthof (Bloom), farbiger Lichtschein auf Szene bzw. Buch, durchhängendes Kabel, sanftes Schwingen im Luftzug, gelegentliches Flackern.
+- **S1** Schnee **effektvoller**: Flocken in Tiefenschichten (Größe, Unschärfe), **Böen** mit Richtungswechsel, **Verwehungen** bzw. Wirbel, Schnee **bleibt liegen** (Oberkante Buch, Reiter-Zettel, Lichterkette, Fensterbank der Hütte) und taut langsam (Wärme vom Kamin). Abschaltbar, ≤ 2 ms je Frame.
+- **E4** Der Elf ist lebendiger: atmet, blinzelt, Kopf folgt Finger bzw. Maus, Mütze mit Glöckchen schwingt mit Federphysik, winkt, backt und freut sich bei Ereignissen. Er wirkt räumlich (Licht vom Kamin, Schatten auf dem Tisch).
+- **M1** Alte Weihnachtsmusik, Klassik mit Streichern, gemeinfreie Vorlagen mit Komponist und Jahr (z. B. Corelli „Weihnachtskonzert“ op. 6 Nr. 8, 1714; Bach „Weihnachtsoratorium“, 1734; Händel „Pifa“ aus dem Messias, 1741; Praetorius „Es ist ein Ros entsprungen“, 1609; Tschaikowsky „Nussknacker“, 1892), als Playlist mit 4–5 Stücken und Überblendung, standardmäßig aus.
+
+### Technik in Phase G
+- **T2** (neu) `dist/` < 30 MB. Rezeptfotos nur bei Bedarf laden (lazy) und erst im Laufzeit-Cache speichern, nicht vorab. Erster Aufruf auf dem Handy < 2,5 MB.
+
 ## Nicht im Umfang (bewusst)
 - Konten, Server, Cloud-Synchronisierung, Live-KI-Aufrufe zur Laufzeit (kein API-Schlüssel im öffentlichen Code).
 - Echte Nährwert-Garantie: Die Werte sind Näherungen aus einer Zutaten-Tabelle (Quelle in `CREDITS.md`).

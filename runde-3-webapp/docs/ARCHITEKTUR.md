@@ -79,3 +79,28 @@ Jedes Modul exportiert `export function init(): void` aus `src/<modul>/index.ts`
 - Jede Rolle liefert eine Suite `tests/<modul>.mjs` (Exit 0 = grün, eine JSON-Zeile auf stdout). `tests/alle.sh` führt alle aus.
 - Sichtbares wird per **GPU**-Bild belegt (`launch({ gpu: true })`), Logik per SwiftShader/headless.
 - Debug-Haken: `window.__R3__ = { gehe, route, … }`. Jedes Modul darf sich unter `window.__R3__.<modul>` eintragen.
+
+## Phase G (ab 14.12. 01:30, Auftraggeber N64) – Ergänzungen zum Vertrag
+### Ebenen (neu)
+```
+body
+├── #huette      z -1   Berghütten-Szene (src/huette): Bildebenen + Effekt-Canvas (Feuer, Glut, Lichter, Staub), pointer-events: none
+├── #app         z 0    Kochbuch – liegt auf dem Tisch (Perspektive per CSS, src/book)
+├── #deko        z 10   Schnee mit Böen und Liegenbleiben, Lichterkette fotorealistisch (src/deko)
+├── #leiste      z 20   Timer-/Ablauf-Leiste, Ton, Backkorb
+├── #elf         z 30   2,5D-Elf (src/deko/elf)
+└── #egg         z 100
+```
+### Hütte (`src/huette/**`, `public/bilder/huette/**`)
+- Bildebenen je Format: `quer/` (16:9, Desktop, Tablet quer) und `hoch/` (9:19,5, Handy). Dateien: `raum.webp` (Raum mit Kamin, Ofen, Baum, Fenster, ohne Tisch), `tisch.webp` (Vordergrund, Tischplatte, Bildoberkante transparent), optional `baum.webp`/`kamin-vorne.webp` als eigene Ebenen für Parallaxe.
+- `public/bilder/huette/<format>/anker.json`: normierte Rechtecke und Punkte (0–1 bezogen auf das Bild) für Effekte: `feuer`, `glut_ofen`, `ofen_abzug`, `fenster`, `baumlichter: [[x,y],…]`, `tisch_buch` (wo das Buch liegt, Fluchtpunkt), `kamin_licht` (Lichtquelle für Flackern). Die Effekte lesen nur `anker.json`, keine Zahlen im Code.
+- Das Bild deckt den Viewport (`object-fit: cover`). `src/huette` rechnet die Anker auf Bildschirmkoordinaten um und meldet sie als CSS-Variablen bzw. `window.__R3__.huette.anker()`.
+
+### Altes Buch und Doppelseite
+- Ein Rezept besteht aus `zutaten` (links) und `zubereitung` (rechts). `teil: 'timer' | 'geschichte'` bleiben als Adressen gültig und leiten auf `zutaten` bzw. `zubereitung` um (alte Links brechen nicht).
+- Reiter: eingeklebte Zettel (`src/book/reiter.ts`).
+
+### Rezeptdaten
+- Zutaten verteilt auf `src/data/zutaten/*.ts` (eine Datei je Auftrag bzw. Sparte), zusammengeführt in `src/data/zutaten/index.ts`. Der Test prüft doppelte IDs dateiübergreifend.
+- `Rezept.herkunft.land` (ISO klein) ist ab Auftrag 020 Pflicht. Flaggen kommen aus `flag-icons` (MIT, `node_modules/flag-icons/flags/4x3/<land>.svg`, per `import.meta.glob` nur die benutzten).
+- Verbindliche ID-Liste: `docs/REZEPTLISTE.md`.

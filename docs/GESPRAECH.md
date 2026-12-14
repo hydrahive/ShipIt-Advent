@@ -705,3 +705,21 @@ Gefunden vom Protokoll-Check (g). Diese Nachrichten aus der Buddy-Session betraf
 
 **08.12. 01:15:07 CET**
 > ok lösche den kram weg behalte nur die infos
+
+## N64 · 2026-12-14 01:11 CET · Auftraggeber (Umgestaltung Runde 3: Berghütte, altes Buch, Weltrezepte)
+> lass uns im hintergrund eine altmodische berghütten flayr gemütlicher kamin in der ecke, einen alten holzbackofen, vor uns ein grosser holzitsch als würden wir davor stehen, mehlverstaubte obderfläche, und alle möglichen kleingkeiten zum backen darauf verteilt, ni9cht zu voll.
+> viele kleine animationen im kamin und ofen. und einen schönen weihnachtsbaum mit zuckerstanken lamette und handgemachtem christbaumschmuck.
+>  auf dem tisch unser buch leichte perspektive aber dennoch gut lesbar und zum blättern.
+> unser buch ist ein altes buch, mit leicht vegilbten seiten und kleksen, es ist ein kpchbuch.
+> die ränder sind leite ausgefranzt und man sieht ihm das alter an.
+> die musik alte weichnachtsmusik, gemafrei, klassik mit streichern.
+>
+> die derzzeitigen spartentabs rechts sehe nicht schön aus, die machen wir passend zum buch aus alten zettelchen, als hätte sich jemand marker reingeklebt. die timer eventuell doch in zubereitung, und alle etwas kleiner und logischer eventuell den ersten starten das sie der reihe nach ablaufen und die zubereitungsstufe nochmal anzeigen wo wir sind.
+>
+> für jede sparte bitte zwichen 20-39 rezepte aus aller welt am besten mit markierung des herkunftslandes.
+>
+> die obere beleuchtung bitte leicht grösser und vor allem effektvolller und fotorealistischer, genauso wie den schnee der geht viel schöner und effektvoller, villeicht mit böehen und wehen auch ein liegenbleiben wäre schön.
+>
+> der niedliche elf unten rechts könnte schönder animiert sein eventuell 3d ?
+### A64 · Lead-Agent (ab 01:15)
+- Wörtlich aus der Plattform übernommen. Umsetzung als Gestaltungsphase G mit neuen Abnahme-Punkten H (Hütte), B (altes Buch), W (Weltrezepte), A (Ablauf-Timer), L/S/E (Licht, Schnee, Elf) in `runde-3-webapp/docs/ZIEL.md`. Entscheidungen des Leads und Plan in der Antwort und im Lead-Log 011.
