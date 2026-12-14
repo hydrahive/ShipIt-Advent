@@ -176,3 +176,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
 - **Ergebnis:** Seite und Leiste erhalten dieselbe aktuelle Schrittnummer.
 - **Belege:** src/core/events.ts
+
+### 026 · 2026-12-14 01:56 CET · Geführte Zubereitung mit Endzeiten und Handarbeit modellieren
+- **Agent/Rolle:** schneekugel-audio / Audio
+- **Modell/Tool:** OpenAI ChatGPT
+- **Prompt/Auftrag:** prompts/023-audio-ablauf-klassik.md
+- **Ergebnis:** Arbeit wartet auf Bestätigung, zeitgebundene Schritte holen verpasste Wechsel nach. Die Suite prüft echte Rezepte per Touch und Zeitsprung.
+- **Belege:** src/timer/ablauf.ts, uhr.ts, tests/ablauf.mjs (Anzeige folgt)

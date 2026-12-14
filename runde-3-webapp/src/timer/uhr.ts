@@ -52,11 +52,14 @@ export function starteFolge(schritte: Abschnitt[], rezeptId?: string) {
   })) return;
   const id = anlegen(schritte, jetzt(), rezeptId);
   tick(true);
+  erlaubeMeldung();
+  return id;
+}
+export function erlaubeMeldung() {
   if (!gefragt && 'Notification' in window && Notification.permission === 'default') {
     gefragt = true;
     try { void Notification.requestPermission()?.catch(() => {}); } catch { /* nicht verfügbar */ }
   }
-  return id;
 }
 
 function aendere(id: string, fn: (t: Timer) => void) {
