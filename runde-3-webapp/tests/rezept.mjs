@@ -116,6 +116,14 @@ try {
     assert.deepEqual(await l('.rz-tipps p').allTextContents(),tauschTipps(REZEPTE.find(r=>r.id==='zimtsterne'),{ohne:['nuesse']}));
     assert.match(await l('.rz-tipps').innerText(),/Sonnenblumenkerne/);
     await bild('profil');
+    // Bei zwei Rezepten folgen auf 2 + 8 Buchseiten vier Planerseiten.
+    await page.evaluate(()=>window.__R3__.suche.setze({kategorie:'getraenke'}));
+    await gehe('#/timer');
+    const zahlen = () => l('.buch-papier > small').evaluateAll(ns => ns.map(n => Number(n.textContent.replace(/\D/g,''))));
+    assert.deepEqual(await zahlen(),width >= 900 ? [13,14] : [14]);
+    await bild('seitenzahlen');
+    await page.evaluate(()=>window.__R3__.suche.setze({diabetes:true}));
+    assert.equal((await zahlen()).at(-1), 6 + 4*diabetes.length);
     geraete.push({name,width,height,menge:50,timer:timer.name,korb});
     await page.close();
   }

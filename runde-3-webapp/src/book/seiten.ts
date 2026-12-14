@@ -11,13 +11,16 @@ const namen = { einband: 'Einband', inhalt: 'Inhalt', suche: 'Suche', backkorb: 
   einkauf: 'Einkaufsliste', backplan: 'Backplan', timer: 'Timer', impressum: 'Impressum' };
 export const titel = (r: Route) => r.seite === 'rezept' ? r.teil[0].toUpperCase() + r.teil.slice(1) : namen[r.seite];
 export const breit = matchMedia('(min-width:900px), (min-width:700px) and (orientation:landscape)');
-export const nummer = (r: Route) => seitenfolge().findIndex(s => zuHash(s) === zuHash(r));
+// Der Einband zählt nicht mit. Inhaltsverzeichnis und Papier benutzen dieselbe Folge.
+function nummern() {
+  return new Map(seitenfolge().map((s, i) => [zuHash(s), i]));
+}
 
 export function folge(r: Route): Route[][] {
   const liste = breit.matches ? doppelseiten().map(([l, rechts]) => rechts ? [l, rechts] : [l])
     : seitenfolge().map(s => [s]);
   // Direktlinks außerhalb der aktuellen Filterfolge bleiben lesbar.
-  if (r.seite === 'rezept' && nummer(r) < 0) {
+  if (r.seite === 'rezept' && !nummern().has(zuHash(r))) {
     const teile = (['zutaten','zubereitung','timer','geschichte'] as const).map(teil => ({ ...r, teil }));
     liste.splice(breit.matches ? 2 : 3, 0, ... (breit.matches ? [teile.slice(0,2), teile.slice(2)] : teile.map(s => [s])));
   }
@@ -25,13 +28,14 @@ export function folge(r: Route): Route[][] {
 }
 
 export function verweise(nav: HTMLElement, inhalt = false) {
+  const seiten = nummern();
   function link(r: Route, label = titel(r)) {
     const a = document.createElement('a');
     a.href = zuHash(r);
     a.textContent = label;
     if (inhalt) {
       const nr = document.createElement('span');
-      nr.textContent = String(nummer(r) > 0 ? nummer(r) : '✧');
+      nr.textContent = String(seiten.get(zuHash(r)) ?? '–');
       a.append(nr);
     }
     nav.append(a);
@@ -124,7 +128,12 @@ export function ausgabe(r: Route) {
       kopf.textContent = `✦　${titel(s)}　✦`;
       kopf.title = 'Direktlink zu dieser Seite';
       const fuss = document.createElement('small');
-      fuss.textContent = `—　${nummer(s) > 0 ? nummer(s) : '✧'}　—`;
+      function nummerieren() {
+        const n = nummern().get(zuHash(s));
+        fuss.textContent = n ? `—　${n}　—` : 'Außerhalb der Auswahl';
+      }
+      nummerieren();
+      aufraeumen.push(on('filter', nummerieren));
       blatt.append(kopf, fuss);
     }
     blatt.insertBefore(papier, blatt.lastChild);
