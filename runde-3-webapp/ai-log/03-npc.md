@@ -309,3 +309,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/026-npc-suesses.md
 - **Ergebnis:** Pfannen- und Ofenverfahren trennen. Die Milchpulvervariante und die nur teilweise Aufnahme des Frittieröls ausdrücklich nennen.
 - **Belege:** src/data/rezepte/suesses-welt.ts src/data/zutaten/welt-3.ts
+
+### 045 · 2026-12-14 03:15 CET · Desserts 17–19: Treacle Tart, Mince Pies und Baklava
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/026-npc-suesses.md
+- **Ergebnis:** Frische Brotkrume statt trockener Brösel verwenden. Mince Pies enthalten Sulfite und Weinbrand, Baklava Weizen, Butter und Pistazien.
+- **Belege:** src/data/rezepte/suesses-welt.ts src/data/zutaten/welt-3.ts

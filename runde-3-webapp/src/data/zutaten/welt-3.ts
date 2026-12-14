@@ -36,3 +36,5 @@ b('schokostreusel','Dunkle Schokostreusel mit Sojalecithin, vegan, glutenfrei',6
 });
 v('weissbrot','Weißbrot vom Vortag aus Weizen, Wasser, Hefe und Salz',49,4,255,{allergene:['gluten'],unvertraeglich:['histamin']});
 m('milchpulver','Vollmilchpulver, ungesüßt',38,38,496,milch);
+v('goldensirup','Golden Syrup, heller Rohrzuckersirup',80,80,320,{zusatz:80,unvertraeglich:['fruktose']});
+m('filo','Dünner Baklava-Filoteig aus Weizen, Wasser und Salz',55,1,285,{allergene:['gluten']});
