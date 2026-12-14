@@ -11,7 +11,7 @@ v('olivenoel','Olivenöl, mild',0,0,824,{gramm:{el:15,tl:5}});
 v('griess','Hartweizengrieß, fein',70,1,350,{allergene:['gluten']});
 v('traubensirup','Traubensirup (Petimezi)',70,68,280,{zusatz:68,unvertraeglich:['fruktose']});
 fach(ZUTATEN,'milch-kuehl')('schmalz','Schweineschmalz, natur',0,0,900,{tierisch:'fleisch'});
-fach(ZUTATEN,'obst-gemuese')('orangenabrieb','Bio-Orangenabrieb',14,2,97,{gramm:{tl:2},unvertraeglich:['fruktose']});
+fach(ZUTATEN,'obst-gemuese')('orangenabrieb','Bio-Orangenabrieb',14,2,97,{gramm:{tl:2},unvertraeglich:['fruktose','histamin']});
 const g = fach(ZUTATEN,'gewuerze');
 g('ingwerpulver','Ingwer, gemahlen',58,3,335,{gramm:{tl:2}});
 g('nelkenpulver','Gewürznelken, gemahlen',32,2,274,{gramm:{tl:2,prise:0.2}});

@@ -267,3 +267,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
 - **Ergebnis:** Die Oberfläche erhält deutsche Dezimalzahlen als Text. Die Filter vergleichen weiterhin ungerundete Werte.
 - **Belege:** src/data/ableitung.ts src/data/index.ts tests/daten.mjs
+
+### 039 · 2026-12-14 02:25 CET · Textfilter auch bei Tauschtipps berücksichtigen
+- **Agent/Rolle:** schneekugel-npc / Daten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/031-npc-korrekturen-018.md
+- **Ergebnis:** Alle 18 Ausschlüsse als Ohne- und Frei-Form prüfen. Bei kombinierten Ausschlüssen keine widersprüchlichen Ersatzvorschläge machen. Orangenabrieb vorsorglich einordnen.
+- **Belege:** src/data/zutaten/welt-1.ts src/data/filter.ts tests/daten.mjs

@@ -164,6 +164,11 @@ const tipps = tauschTipps(kipferl,{...profil,vegan:true,diabetes:true,ohne:['glu
 for (const wort of ['Leinsamen','Backmargarine','Mehlmischung','Sonnenblumenkerne','Erythrit']) assert.ok(tipps.includes(wort),wort);
 assert.deepEqual(tauschTipps(probe('milch',100,'ml'),{...profil,ohne:['milch','gluten','nuesse']}),[]);
 const sulfitProfil={...profil,ohne:['sulfite']};
+for (const wort of [...Object.keys(ALLERGEN_NAMEN),...Object.keys(UNVERTRAEGLICH_NAMEN)]) {
+  assert.deepEqual(suche(`ohne ${wort}`),ohne(wort),wort);
+  assert.deepEqual(suche(`${wort}-frei`),ohne(wort),wort);
+}
+assert.deepEqual(suche('glutenfrei und laktosefrei'),ohne('gluten','laktose'));
 assert.deepEqual(suche('ohne Sulfite'),ohne('sulfite'));
 for (const id of ['christstollen','veganer-stollen','elisenlebkuchen','ofen-rotkohl','bratapfel','hafer-cranberry-kekse']) {
   const r=alle.find(r=>r.id===id);
@@ -172,6 +177,7 @@ for (const id of ['christstollen','veganer-stollen','elisenlebkuchen','ofen-rotk
 }
 assert.match(ZUTATEN.saft.name,/frisch gepresst/);
 assert.ok(!ZUTATEN.saft.allergene.includes('sulfite'));
+assert.deepEqual(tauschTipps(probe('rosinen',50),{...profil,text:'ohne Fruktose',ohne:['sulfite']}),[]);
 assert.deepEqual(tauschTipps(probe('rosinen',50),{...profil,ohne:['sulfite','fruktose']}),[]);
 for (const id of ['reis','staerke','mais','bruehe','backpulver']) {
   assert.match(ZUTATEN[id].name,/glutenfrei/);

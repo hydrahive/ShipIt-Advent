@@ -72,7 +72,7 @@ const alias:Record<string,Absicht> = {
   eier:'ei', eiern:'ei', eiweiss:'ei', fische:'fisch', krebstier:'krebstiere', krebstieren:'krebstiere',
   nuss:'nuesse', nusse:'nuesse', nussen:'nuesse', nuessen:'nuesse', schalenfruchte:'nuesse',
   schalenfruechte:'nuesse', erdnusse:'erdnuss', erdnuesse:'erdnuss', erdnussen:'erdnuss',
-  soja:'soja', milchprodukte:'milch', milchprodukten:'milch', sulfit:'sulfite', sulfiten:'sulfite',
+  schalenfruchten:'nuesse', schalenfruechten:'nuesse', erdnuessen:'erdnuss', milchprodukte:'milch', milchprodukten:'milch', sulfit:'sulfite', sulfiten:'sulfite',
   lupinen:'lupine', weichtier:'weichtiere', weichtieren:'weichtiere', lactose:'laktose', fructose:'fruktose',
 };
 function absicht(wort:string): Absicht | undefined {
@@ -94,6 +94,7 @@ export function erkannteFilter(text:string): Suchfilter {
     if (/^vegetarisch(e|er|es|en|em)?$/.test(w)) { f.vegetarisch=true; continue; }
     if (w==='diabetes' || w==='zuckerarm') { f.diabetes=true; continue; }
     if (w==='ohne') { ohne=true; continue; }
+    if (w==='und' && (woerter[i+1]==='ohne' || woerter[i+1]?.endsWith('frei'))) continue;
     if (ohne && (w==='und' || w==='oder')) continue;
     if (ohne && /^zugesetzt(e|en|em|er)?$/.test(w) && woerter[i+1]==='zucker') {
       f.ohneZuckerzusatz=true; i++; continue;
@@ -151,12 +152,16 @@ function erfuellt(r:Rezept, f:Suchfilter): boolean {
   if (f.ohneAlkohol && a.alkohol) return false;
   if (f.ohneZuckerzusatz && a.jeStueck.zuckerZugesetzt > 0) return false;
   if (f.zuckerfrei && a.jeStueck.zucker > 0) return false;
-  if (f.ohneMehl && r.zutaten.some(({z})=>/mehl/i.test(ZUTATEN[z].name))) return false;
+  if (f.ohneMehl && r.zutaten.some(({z})=>/mehl|semmelbrösel/i.test(ZUTATEN[z].name))) return false;
   return (!f.vegan || a.vegan) && (!f.vegetarisch || a.vegetarisch) && (!f.diabetes || a.diabetesGeeignet) &&
     ![...a.allergene,...a.unvertraeglich].some(x => f.ohne.includes(x));
 }
 
 export function tauschTipps(r:Rezept, f:Filter): string[] {
+  const erkannt=erkannteFilter(f.text);
+  f={...f,ohne:[...f.ohne,...erkannt.ohne],vegan:f.vegan || erkannt.vegan,
+    vegetarisch:f.vegetarisch || erkannt.vegetarisch,diabetes:f.diabetes || erkannt.diabetes,
+    ohneAlkohol:f.ohneAlkohol || erkannt.ohneAlkohol};
   const tipps = new Set<string>();
   for (const {z} of r.zutaten) {
     const a = ZUTATEN[z];
@@ -164,7 +169,7 @@ export function tauschTipps(r:Rezept, f:Filter): string[] {
       const ersatz = ZUTATEN[t.gegen];
       const relevant = t.loest.some(x => x === 'vegan' ? f.vegan : f.ohne.includes(x)) ||
         (f.diabetes && ersatz?.naehrwert.zuckerZugesetzt < a.naehrwert.zuckerZugesetzt);
-      if (relevant && ersatz && !konflikt(ersatz,f)) tipps.add(`${a.name} → ${ersatz.name}: ${t.hinweis}`);
+      if (relevant && ersatz && !(f.ohneAlkohol && ersatz.alkohol) && !konflikt(ersatz,f)) tipps.add(`${a.name} → ${ersatz.name}: ${t.hinweis}`);
     }
   }
   return [...tipps];
