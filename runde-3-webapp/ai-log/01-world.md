@@ -331,3 +331,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Bildurteil Handy-Folge (openai/gpt-5):** „Kaminfeuer und Ofenglut klar sichtbar, wirken warm und plausibel. Funken kaum erkennbar. Baumlichter stimmig, nicht übertrieben. Mehlstaub sichtbar, aber sehr gleichmäßig – etwas gestellt. Lichtflackern lässt sich in Standbildern kaum beurteilen; die drei Zeitpunkte zeigen kaum Veränderung. Insgesamt eher natürlich, leicht inszeniert.“
 - **Ausschnitt Handy:** „Drei nebeneinander stehende Aufnahmen eines Kaminfeuers: brennende Holzscheite, lodernde Flammen, aufsteigende Funken, unten Glut; dahinter eine gemauerte Feuerstelle.“
 - **Kachel-Maximum** (32 px, Frames 1/8): Desktop gesamt 33,3, Feuer 29,9; Handy gesamt 16,0, Feuer 12,0 von 255.
+
+### 048 · 2026-12-14 02:22 CET · Blockstube und Tischprojektion in Metern aufbauen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** R1 craft.ts 6ebc7a5 und propsWood.ts f09beca, Texturen aus Snapshot fb8fa77. Die Kamera projiziert die Buchfläche für das DOM.
+- **Belege:** src/huette/stube
