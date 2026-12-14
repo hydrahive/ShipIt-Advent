@@ -338,3 +338,10 @@ Format und Regeln: `ai-log/README.md`. In Runde 3: World (Bilder 004/012, Egg 00
 - **Prompt/Auftrag:** prompts/030-world-huette-3d.md
 - **Ergebnis:** R1 craft.ts 6ebc7a5 und propsWood.ts f09beca, Texturen aus Snapshot fb8fa77. Die Kamera projiziert die Buchfläche für das DOM.
 - **Belege:** src/huette/stube
+
+### 049 · 2026-12-14 02:23 CET · R1-Kamin mit Scheiten, Glut und Flammenzungen bauen
+- **Agent/Rolle:** schneekugel-world / World
+- **Modell/Tool:** OpenAI GPT-5
+- **Prompt/Auftrag:** prompts/030-world-huette-3d.md
+- **Ergebnis:** Adaption von fire.ts 1ea69f1 und propsMasonry.ts f21f014: Rauch auch bei brennenden Scheiten, Funken im Brennraum.
+- **Belege:** src/huette/stube
