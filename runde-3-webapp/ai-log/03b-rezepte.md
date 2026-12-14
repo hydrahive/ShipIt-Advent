@@ -71,3 +71,10 @@ Format und Regeln: `ai-log/README.md`.
 - **Prompt/Auftrag:** prompts/027-rezepte-festessen.md
 - **Ergebnis:** Die Festtafel erhält eine vegane Suppe, zwei nordische Gerichte und italienische Ofenpasta.
 - **Belege:** src/data/rezepte/festessen-welt.ts, src/data/zutaten/welt-4.ts
+
+### 011 · 2026-12-14 03:17 CET · Coq au vin, Pernil, Jollof Rice und Biryani
+- **Agent/Rolle:** schneekugel-rezepte / Rezeptdaten
+- **Modell/Tool:** OpenAI ChatGPT (API, Modell-ID nicht angezeigt)
+- **Prompt/Auftrag:** prompts/027-rezepte-festessen.md
+- **Ergebnis:** Wein, Brühe und Ghee liefern ihre Filterdaten aus den Zutaten. Der Jollof bleibt vegan.
+- **Belege:** src/data/rezepte/festessen-welt.ts, src/data/zutaten/welt-4.ts

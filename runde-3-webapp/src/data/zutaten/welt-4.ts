@@ -40,3 +40,17 @@ f('hack','Rinderhackfleisch',0,0,220,fleisch);
 v('lasagne','Lasagneplatten aus Hartweizen und Ei, ohne Vorkochen',70,3,365,{tierisch:'vegetarisch',allergene:['gluten','ei']});
 // Traditioneller Parmesan enthält tierisches Lab.
 m('parmesan','Parmesan, gerieben, tierisches Lab',0,0,400,{...fleisch,allergene:['milch'],unvertraeglich:['histamin']});
+
+f('haehnchenkeulen','Hähnchenkeulen mit Knochen',0,0,165,fleisch);
+f('speck','Geräucherter Bauchspeck, nur gesalzen',0,0,385,{...fleisch,unvertraeglich:['histamin']});
+f('schulter','Schweineschulter mit Schwarte, ausgelöst',0,0,260,fleisch);
+g('oregano','Oregano, getrocknet',26,4,265);
+v('langkornreis','Parboiled-Langkornreis, trocken',78,0.5,350);
+o('paprika','Rote Paprikaschote',6,5,32,{unvertraeglich:['fruktose']});
+v('tomatenmark','Tomatenmark, pur',18,12,95,{unvertraeglich:['histamin','fruktose']});
+g('curry','Currypulver aus Kurkuma, Koriander, Kreuzkümmel und Chili',28,3,325);
+v('basmati','Basmatireis, trocken',78,0.5,355);
+m('joghurt','Naturjoghurt, 3,5 % Fett',4.7,4.7,64,{...milch,unvertraeglich:['laktose','histamin']});
+m('ghee','Ghee (Butterreinfett)',0,0,895,{tierisch:'vegetarisch',allergene:['milch'],
+  tausch:[{gegen:'oel',loest:['milch','vegan'],hinweis:'Zum Braten die gleiche Menge Rapsöl verwenden.'}]});
+g('garam-masala','Garam Masala aus Zimt, Kardamom, Nelken, Pfeffer und Kreuzkümmel',30,3,320);
