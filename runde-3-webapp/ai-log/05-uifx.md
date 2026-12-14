@@ -120,3 +120,10 @@ Format und Regeln: `ai-log/README.md`. Noch keine Einträge.
 - **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
 - **Ergebnis:** Beispiele zur Übernahme der Helfer durch Suche und Rezept.
 - **Belege:** docs/STIL.md, Abschnitt Elfenwerkstatt.
+
+### 018 · 2026-12-14 01:11 CET · test(r3): Kopfleiste, Randabstände und 21 Plaketten prüfen
+- **Agent/Rolle:** schneekugel-fx / UI/FX
+- **Modell/Tool:** OpenAI ChatGPT (Modell-ID nicht ausgewiesen)
+- **Prompt/Auftrag:** prompts/016-fx-gestaltung-elf.md
+- **Ergebnis:** Auch mit laufendem Timer und vollem Korb müssen die Bedienelemente getrennt bleiben.
+- **Belege:** tests/deko.mjs; drei Geräte unter Vulkan.

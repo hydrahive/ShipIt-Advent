@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { launch, preview } from './tools/browser.mjs';
 
-const qa = '../_work/qa/r3-fx-elf';
+const qa = '../_work/qa/r3-fx-gestalt';
 const muster = `<style>
 #probe {position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,var(--gruen),var(--gruen-dunkel));color:var(--schwarz);overflow:auto}
 #probe article {background:var(--weiss);padding:clamp(16px,4vw,48px);width:min(78vw,580px);box-shadow:0 12px 40px #0006; margin:40px auto 174px}
@@ -39,6 +39,27 @@ try {
       return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL);
     });
     assert.doesNotMatch(gpu,/swiftshader|llvmpipe/i);
+    async function kopf() {
+      const fehler = await page.evaluate(()=>{
+        const box = s=>document.querySelector(s).getBoundingClientRect();
+        const kreuz = (a,b)=>a.width && b.width && a.left<b.right && a.right>b.left && a.top<b.bottom && a.bottom>b.top;
+        const menue = box('.buch-menue'), draht = box('.kette'), band = box('#leiste');
+        if (kreuz(menue,draht)||kreuz(menue,band)||kreuz(draht,band)) return {menue,draht,band};
+        const rest = [...document.querySelectorAll('#leiste > *')].map(el=>el.getBoundingClientRect());
+        for (const a of rest) {
+          if (a.right>innerWidth || kreuz(a,menue) || kreuz(a,draht) || rest.some(b=>a!==b && kreuz(a,b))) return 'Bedienelemente';
+        }
+        if (box('.elf-tipp').left-box('.elf-rad').right<8) return 'Zahnrad';
+        for (const seite of document.querySelectorAll('.buch-papier')) {
+          const rand = seite.querySelectorAll(':scope > :is(.rand-0,.rand-1,.elf-rand)');
+          if (rand.length<2 || rand.length>3) return 'Rand fehlt';
+          for (const el of rand) for (const text of seite.querySelectorAll(':scope > :is(a,small,.buch-text,.buch-mehr)')) {
+            if (kreuz(el.getBoundingClientRect(),text.getBoundingClientRect())) return [el.className,text.tagName];
+          }
+        }
+      });
+      assert(!fehler,JSON.stringify({name,fehler}));
+    }
     const elf = page.locator('.elf-tipp');
     const druck = l => hasTouch ? l.tap() : l.click();
     const blase = page.locator('.elf-blase');
@@ -48,6 +69,7 @@ try {
       await page.waitForSelector(`[data-hash="#/${ziel==='einband'?'':ziel}"]`);
       await page.locator('.buch-lage').waitFor({state:'detached'});
       assert(await blase.isHidden());
+      await kopf();
       await druck(elf);
       await blase.waitFor();
       sprueche.push(await blase.locator('output').innerText());
@@ -110,6 +132,14 @@ try {
     await page.waitForURL(/#\/rezept\//);
     assert.equal(await page.evaluate(()=>window.faltung),false);
     await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.goto(host.url+'?kopf#/timer');
+    await page.waitForSelector('.uhr-form');
+    await page.evaluate(()=>window.__R3__.planer.inKorb('vanillekipferl'));
+    await druck(page.getByLabel('Timer starten',{exact:true}));
+    await page.waitForSelector('.uhr-band a');
+    await page.waitForSelector('#leiste-korb');
+    await kopf();
+    await page.screenshot({path:`${qa}/${name}-kopf.png`});
     await page.goto(host.url+'?muster');
     await elf.waitFor();
     await page.evaluate(html=>{
@@ -136,6 +166,19 @@ try {
       const index = await (await fetch(host.url)).text();
       await writeFile(`${qa}/muster.html`,index.replace('<head>',`<head><base href="${host.url}">`).replace('</body>',muster+'</body>'));
     }
+    const pfade = await page.evaluate(()=>{
+      const tafel = document.querySelector('#probe article');
+      tafel.replaceChildren();
+      const namen='gluten krebstiere ei fisch erdnuss soja milch nuesse sellerie senf sesam sulfite lupine weichtiere laktose fruktose sorbit histamin vegan vegetarisch diabetes'.split(' ');
+      return namen.map(n=>{
+        const el=window.__R3__.deko.plakette(n,n==='ei'?'🥚 Ei':n==='laktose'?'[L] Laktose':n);
+        tafel.append(el);
+        if (el.textContent.includes('[')||el.textContent.includes('🥚')||el.querySelector('svg').getBoundingClientRect().width!==20) throw Error(n);
+        return el.querySelector('path').getAttribute('d');
+      });
+    });
+    assert.equal(new Set(pfade).size,21);
+    await page.screenshot({path:`${qa}/${name}-plaketten.png`});
     const first = await page.locator('#elf output').textContent();
     await druck(elf);
     assert.notEqual(await page.locator('#elf output').textContent(), first);
