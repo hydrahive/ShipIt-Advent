@@ -99,3 +99,8 @@ Format und Regeln: `ai-log/README.md`. Agent: SHIP-IT Projekt-Agent, Modell: Cla
 - Lead-Bildprüfung (analyze_image, wörtlich gekürzt): quer alle Elemente „Ja“, Fotorealismus 6/10, Gemütlichkeit 7/10, aber **„Zudem steht ein Mann unangekündigt im Bild, dessen Kopf oben abgeschnitten ist“**. Gegenprobe Ausschnitt x 400–1500 / y 0–800: „JA … Mann in einem braunen Strickpullover“. Das verstößt gegen „keine Menschen“ und gegen N64 („als würden wir davor stehen“). hoch: alle Elemente „Ja“, 6/10, „Perspektivbruch … Tischplatte (steile Draufsicht)“, kein Mensch.
 - **Nicht gemergt.** Folgeauftrag 019b an realismus (1c00dc05): Querbild neu ohne Menschen (Hochbild als Referenz, Mensch-Frage Pflicht in jeder Prüfung), Anker neu. Ankerschlüssel bleiben gleich, damit world (022) nicht bricht.
 - Lehre: Bei Personen-Ausschluss die Prüffrage ausdrücklich „Ist ein Mensch zu sehen? JA/NEIN“ stellen. Die allgemeine Elementprüfung des Spezialisten hat ihn übersehen.
+
+## 015 · 2026-12-14 01:51–02:15 CET · Merge 020 (Daten-Fundament Phase G)
+- 020 (91b40e7b, `bb83c5a`): `zutaten/{basis,welt-1..3,hilfe,index}.ts`, `rezepte/<sparte>-welt.ts` (leer vorbereitet), `laender.ts` (35 Länder, 6 Kontinente), Herkunft und Alkohol Pflicht (types.ts, `?` entfernt wie erlaubt), Filter land/kontinent/ohneAlkohol, 12 neue Plätzchen. `test:daten`: 39 Rezepte, 106 Zutaten, Plätzchen 28, 16 Länder, 79 fehlend (Warnung).
+- Besitz ✓. Merge ok. Gesamtlauf 9: 10/10 grün.
+- Restliche 79 Rezepte: Kuchen 21, Süßes 21, Festessen 19, Getränke 18. Pakete je ≤ 11 Rezepte (R-Zuschnitt), auf zwei Daten-Spezialisten verteilt. Zweiter Daten-Spezialist neu angelegt (npc ist ausgelastet, `recherche` darf keine Dateien im Repo besitzen bzw. hat kein file_patch).
