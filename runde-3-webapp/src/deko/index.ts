@@ -85,6 +85,8 @@ export function init(): void {
     aus.disabled = ruhe;
     bewege(!ruhe && !document.hidden);
     schnee.aktiv(!aus.checked && !document.hidden);
+    // Lead 031: Ein Schalter für allen Schnee – auch die Fensterpartikel der 3D-Hütte und der Bildfassung lesen das.
+    document.documentElement.toggleAttribute('data-schnee-aus', aus.checked);
     if (ruhe) deko.querySelectorAll('.staub').forEach(el => el.remove());
   }
   function speichern() { save(key,prefs); anwenden(); }
