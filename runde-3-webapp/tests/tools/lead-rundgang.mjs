@@ -4,7 +4,7 @@ import { launch, preview } from './browser.mjs';
 import { mkdirSync } from 'node:fs';
 const out = process.argv[2] ?? '../_work/qa/r3-rundgang'; mkdirSync(out, { recursive: true });
 const srv = await preview(); const browser = await launch({ gpu: true }); const fehler = [];
-const seiten = ['#/', '#/inhalt', '#/suche', '#/rezept/zimtsterne/timer', '#/timer'];
+const seiten = (process.env.SEITEN ?? '#/,#/inhalt,#/suche,#/rezept/zimtsterne/timer,#/timer').split(',');
 try {
   for (const [name, vp, touch] of [['handy', { width: 390, height: 844 }, true], ['desktop', { width: 1440, height: 900 }, false]]) {
     const page = await browser.newPage({ viewport: vp, hasTouch: touch, isMobile: touch });

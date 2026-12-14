@@ -3,11 +3,11 @@ import type { Rezept } from '../core/types';
 import { ALLERGEN_NAMEN, UNVERTRAEGLICH_NAMEN, HINWEIS, ZUTATEN, format, info, skaliere, tauschTipps } from '../data';
 import { aktuellerFilter, passtProfil } from '../suche/profil';
 import { element, foto, taste } from './papier';
+import { inKorb } from '../planer/korb';
 
 // Pro Rezept merken, auch wenn der Leser kurz zur Eieruhr blättert.
 const mengen = new Map<string, number>();
 const dezimal = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
-type Korb = { inKorb(id: string, faktor: number): void };
 
 function mengenListe(r: Rezept, faktor: number) {
   const liste = element('div', 'rz-mengen');
@@ -68,10 +68,9 @@ export function zutaten(r: Rezept, el: HTMLElement) {
   }
   aktualisiere(0);
   seite.append(regler);
-  const korb = (window as Window & { __R3__?: { planer?: { korb?: Korb } } }).__R3__?.planer?.korb;
-  if (korb?.inKorb) {
+  {
     const knopf = taste('In den Backkorb', 'In den Backkorb', () => {
-      korb.inKorb(r.id, menge / basis);
+      inKorb(r.id, menge / basis);
       meldung.textContent = `${ausgabe.value} im Backkorb`;
     });
     knopf.classList.add('gruen', 'rz-korb');

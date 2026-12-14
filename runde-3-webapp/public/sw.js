@@ -40,7 +40,7 @@ self.addEventListener('fetch', event => {
   const path = req.url.slice(scope.length);
   const navigation = req.mode === 'navigate';
   const media = /^(bilder|audio)\//.test(path);
-  if (!navigation && !media && !/^(assets\/|manifest\.webmanifest$|index\.html$)/.test(path)) return;
+  if (!navigation && !media && !/^(assets\/|manifest\.webmanifest$|index\.html$|favicon\.png$)/.test(path)) return;
   const url = navigation ? local('index.html') : req.url;
   const cache = caches.open(name);
   const hit = cache.then(c => c.match(url));
